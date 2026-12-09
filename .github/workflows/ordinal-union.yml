@@ -1,7 +1,7 @@
 name: Ordinal union transfer
 on:
   push:
-    branches: [ordinal-union-fibering]
+    branches: [ordinal-union-fibering, zero-dimensional-union]
   workflow_dispatch:
 permissions:
   contents: read
