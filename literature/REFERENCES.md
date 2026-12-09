@@ -1,0 +1,32 @@
+# Literature and audit protocol
+
+## Corpus
+
+Elliott Pearl (editor), *Open Problems in Topology II*, Elsevier, 2007, ISBN 9780444522085. [ScienceDirect](https://www.sciencedirect.com/book/9780444522085/open-problems-in-topology-ii); [publisher table of contents](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5). The direct ScienceDirect book page was not available in the research session; the publisher's chapter index and available chapter text, journal abstracts, articles and preprints were used instead. The older 1990 volume and Pearl's 2004 cumulative report are distinct corpora; do not transfer numbering between them.
+
+For P1002–P1004, compare the [Lviv chapter text](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar) with the exact statements in the papers. For P995 the publication explicitly gives the book number. For Malykhin and Efimov use the chapter-qualified titles. For D-spaces compare the local references in Tsaban's preprint to the final edition of the chapter.
+
+## Additional source leads
+
+- [Lin and Zhang, Recent Progress on Point-Countable Covers and Sequence-Covering Mappings (2024)](https://doi.org/10.3390/axioms13100728): 38 historical questions and their developments; crosswalk the questions sourced specifically to Pearl 2007 rather than assuming all are from this volume.
+- [Hart and van Mill, Problems on beta N (2025)](https://arxiv.org/abs/2205.11204): updates the older book's chapter; useful for the 2007 chapter on Čech–Stone remainders and Efimov, but not a direct catalogue of volume II.
+- [Lipham, On indecomposability of beta X (2018)](https://doi.org/10.1016/j.topol.2018.05.003): discusses problems 520 and 521 and equivalent formulations. Do not infer that those problems are settled from the existence of a related example.
+- [Satkiewicz, Transfinite Asymptotic Dimension (2013)](https://arxiv.org/abs/1310.1258): tree, game and covering descriptions and a product theorem.
+
+## Audit requirements
+
+Record book problem number (or explicit chapter-local reference), exact hypothesis and quantifiers, statement of the resolving theorem, DOI or stable URL, date and type of publication, set-theoretic assumptions, remaining variants, and whether the proof has been independently reconstructed. Preserve the distinction between a published solution, a preprint claim, and a formal proof. Use short paraphrases and links rather than republishing the book. For any source whose full text is unavailable, disclose the limitation and avoid inventing theorem numbers. Future review should proceed chapter by chapter across all nine parts.
+
+## Coverage plan
+
+1. General topology (chapters 1–9)
+2. Set-theoretic topology (10–29)
+3. Continuum theory (30–37)
+4. Topological algebra (38–44)
+5. Dynamical systems (45–48)
+6. Computational topology (49)
+7. Functional analysis (50–55)
+8. Dimension theory (56–59)
+9. Invited problems (60–70)
+
+Initial coverage is selective. This list is a work plan, not an assertion that each chapter has been inspected.
