@@ -1,7 +1,7 @@
 # P1003 — Product stability of asymptotic property C
 
-**Status:** Affirmative published solution, Bell–Nagórko (2018).
+**Status:** affirmative published solution, Bell–Nagórko (2018); reconstructed and checked in Lean from P1004 in this project.
 
-[Proof and source guide](proof.md) · [Verification status](verification.md)
+[Complete mathematical proof](proof.md) · [Lean formalization](PropertyCBridge.lean) · [Verification](verification.md)
 
-**Extraction:** Block composition; uniform fibers; compare P1004 and derived/Fibering.
+**Extraction:** exact equivalence of finite-scale obstruction accessibility with real-sequence asymptotic property C, and block composition. The published result is not a novelty claim.

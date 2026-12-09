@@ -38,11 +38,11 @@ jobs:
           python experiments/test_block_rank.py
           node experiments/block-rank-audit.js
 
-      - name: Recheck archived derived theorems
+      - name: Recheck archived solved and derived theorems
         run: |
           set -o pipefail
           lake build P1004
           while IFS= read -r -d '' file; do
             lake env lean -DwarningAsError=true "$file" | tee derived-audit.txt
             if grep -E 'sorryAx|declaration uses .sorry.' derived-audit.txt; then exit 1; fi
-          done < <(find solved/derived -name '*.lean' -print0)
+          done < <(find solved -name '*.lean' ! -path 'solved/P1004/P1004.lean' -print0)

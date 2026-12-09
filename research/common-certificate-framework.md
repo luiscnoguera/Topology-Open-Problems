@@ -30,3 +30,7 @@ Separate book-wide problem resolutions, proven derived theorems, conditional res
 ## New literature bridge
 
 [Lviv Nagata question](lviv-nagata-crosswalk.md): the Higes–Mitra construction uses laminar absorption and finite colors, giving a route from covering certificates to a coarse metric. The preprint numbering differs from the solution paper; do not silently identify printed book numbers. The core Lean extraction passed CI 48373247730 and is archived under solved/derived. Full hierarchy construction and properness remain formal proof obligations.
+
+## Exact sequence/rank bridge (P1003)
+
+The formal equivalence asymptoticC_iff_accessible and P1003_product passed CI 48375985110. [Reconstruction](../solved/P1003/README.md) uses the published property C theorem as a calibration case and derives it from the checked P1004 block scheduler, validating the common framework. It does not claim novelty.
