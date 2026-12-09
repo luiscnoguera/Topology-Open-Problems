@@ -28,7 +28,7 @@ theorem weight_pair (p : A → A → ℝ) (hp : Pseudo p) (i j : A) (h : i ≠ j
   obtain ⟨_,_,hs,_⟩ := hp
   fin_cases i <;> fin_cases j <;> norm_num [w,Fin.ext_iff,Fin.coe_ofNat_eq_mod] at h ⊢
   all_goals
-    (try rw [hs 1 0]); (try rw [hs 2 0]); (try rw [hs 2 1]); ring
+    (try rw [hs 1 0]); (try rw [hs 2 0]); (try rw [hs 2 1]); ring <;> first | rfl | exact hs _ _
 
 section Transfer
 variable {X : Type u} [MetricSpace X] (e : A → X)
@@ -60,7 +60,7 @@ theorem expand (E : ScalarExt e C) (f : A → ℝ) (x : X) :
     E.op f x = f 0*mu E x 0+f 1*mu E x 1+f 2*mu E x 2 := by
   have he : f = (f 0 • indicator 0 + f 1 • indicator 1) + f 2 • indicator 2 := by
     funext i
-    fin_cases i <;> norm_num [indicator,Fin.ext_iff,Fin.coe_ofNat_eq_mod]
+    fin_cases i <;> norm_num [indicator,Fin.ext_iff,Fin.coe_ofNat_eq_mod] <;> rfl
   calc
     E.op f x = E.op ((f 0 • indicator 0 + f 1 • indicator 1) + f 2 • indicator 2) x :=
       congrArg (fun g => E.op g x) he
@@ -133,7 +133,8 @@ theorem Q_bound (E : ScalarExt e C) (p : A → A → ℝ) (hp : Pseudo p)
     · subst j
       simp [hL]
     · calc
-        |f i-f j| ≤ |f i|+|f j| := abs_sub_le _ _ _
+        |f i-f j| ≤ |f i|+|f j| := by
+          simpa only [sub_zero,zero_sub,abs_neg] using abs_sub_le (f i) 0 (f j)
         _ ≤ w p i+w p j := add_le_add (hf i) (hf j)
         _ = p i j := weight_pair p hp i j hij
         _ ≤ _ := h i j
@@ -161,7 +162,7 @@ noncomputable def transfer (E : ScalarExt e C) : KernelExt e C where
   add := fun p q _ _ => Q_add E p q
   smul := fun c p _ _ => Q_smul E c p
   restrict := Q_restrict E
-  bound := Q_bound E
+  bound := fun p L hp hL h => Q_bound E p hp L hL h
 
 theorem three_terminal_comparison : Nonempty (ScalarExt e C) → Nonempty (KernelExt e C) :=
   fun ⟨E⟩ => ⟨transfer E⟩
