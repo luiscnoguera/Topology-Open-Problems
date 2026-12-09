@@ -8,6 +8,7 @@ A research laboratory for the problems collected in Elliott Pearl (ed.), *Open P
 - [Resolved problems](solved/README.md): bibliographic evidence and the mathematical techniques worth reusing.
 - [Literature and audit protocol](literature/REFERENCES.md): sources and coverage limitations.
 - [First structural research direction](research/cover-obstruction-trees.md): covering witnesses, obstruction trees and ordinal ranks, with a concrete target in the Lviv chapter.
+- [P1004 candidate proof](research/P1004-ordinal-product-bound.md): an explicit uniform ordinal product bound, with exact rank comparison and finite abstraction tests; awaiting independent review.
 - [Research methodology](METHODOLOGY.md): criteria for accepting new definitions, counterexamples and proofs.
 
 The [publisher's contents](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) identify 70 chapters in nine parts. This repository starts with a selected, source-linked audit, not an exhaustive transcription or a complete classification of the book. Unreviewed problems are not automatically open. We preserve the book's numbering where verified and use chapter-qualified names elsewhere.
