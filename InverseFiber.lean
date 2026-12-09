@@ -212,3 +212,57 @@ end Algebra
 #print axioms countable_idem_separable
 #print axioms countable_idem_hereditary
 end InverseFiber
+
+
+namespace InverseFiber
+section DenseFibers
+variable {S : Type u} [TopologicalSpace S] {T : Type v}
+
+/-- The exact missing global hypothesis for passing separability
+from fibers to the whole space. No topology on the index set is needed. -/
+def CountableDenseFibers (f : S → T) : Prop :=
+  ∃ J : Set T, J.Countable ∧ Dense (f ⁻¹' J)
+
+theorem relSep_iff_countableDenseFibers (f : S → T)
+    (h : ∀ t : T, RelSep (f ⁻¹' {t})) :
+    RelSep (Set.univ : Set S) ↔ CountableDenseFibers f := by
+  constructor
+  · rintro ⟨D,_,hc,hd⟩
+    refine ⟨f '' D,hc.image f,?_⟩
+    intro x
+    exact closure_mono (fun y hy => ⟨y,hy,rfl⟩) (hd (Set.mem_univ x))
+  · rintro ⟨J,hJ,hd⟩
+    letI : Countable J := hJ.to_subtype
+    let A : J → Set S := fun t => f ⁻¹' {t.val}
+    have he : (⋃ t, A t) = f ⁻¹' J := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨t,ht⟩ := Set.mem_iUnion.mp hx
+        change f x=t.val at ht
+        exact ht.symm ▸ t.property
+      · intro hx
+        exact Set.mem_iUnion.mpr ⟨⟨f x,hx⟩,rfl⟩
+    obtain ⟨D,_,hc,hcl⟩ := relSep_iUnion A (fun t => h t.val)
+    rw [he] at hcl
+    refine ⟨D,Set.subset_univ _,hc,?_⟩
+    intro x _
+    exact (closure_minimal hcl isClosed_closure) (hd x)
+
+/-- With an open projection onto a separable index space, a countable
+dense collection of fibers follows automatically. -/
+theorem openMap_denseFibers [TopologicalSpace T] (f : S → T)
+    (hf : IsOpenMap f) (J : Set T) (hJ : J.Countable) (hd : Dense J) :
+    CountableDenseFibers f := by
+  refine ⟨J,hJ,?_⟩
+  intro x
+  apply mem_closure_iff.mpr
+  intro U hU hx
+  obtain ⟨y,hy,hJy⟩ := (mem_closure_iff.mp (hd (f x))) (f '' U) (hf U hU) ⟨x,hx,rfl⟩
+  obtain ⟨z,hz,rfl⟩ := hy
+  exact ⟨z,hz,hJy⟩
+
+end DenseFibers
+#print axioms relSep_iff_countableDenseFibers
+#print axioms openMap_denseFibers
+end InverseFiber
