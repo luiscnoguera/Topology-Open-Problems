@@ -433,3 +433,239 @@ end Maxima
 #print axioms acc_rank_budget
 #print axioms full_rank_le_max_rank
 end P1004
+
+
+namespace P1004
+
+section Root
+variable (X : Type*) [MetricSpace X]
+
+/-- Accessibility at the empty root suffices for all finite sets.
+Good sets have no children by monotonicity. -/
+theorem wf_of_root (h : Acc (Edge X) (∅ : Finset ℕ)) : WellFounded (Edge X) := by
+  constructor
+  intro s
+  induction s using Finset.induction_on with
+  | empty => exact h
+  | @insert r s hr ih =>
+    by_cases hg : Good X (insert r s)
+    · constructor
+      intro t ht
+      obtain ⟨q, _, rfl, hb⟩ := ht
+      exact (hb (good_mono X (Finset.subset_insert _ _) hg)).elim
+    · exact ih.inv ⟨r, hr, rfl, hg⟩
+
+/-- An inductive presentation of the original ordinal-bound recursion:
+a bound p holds iff each singleton derivative admits a smaller bound.
+At p=0 this forces the residual family to be empty. -/
+inductive RadulLE : Finset ℕ → Ordinal.{0} → Prop
+  | intro (s : Finset ℕ) (p : Ordinal.{0})
+      (h : ∀ t, Edge X t s → ∃ q : Ordinal.{0}, q < p ∧ RadulLE t q) :
+      RadulLE s p
+
+theorem radul_of_acc {s : Finset ℕ} (h : Acc (Edge X) s)
+    (p : Ordinal.{0}) (hp : h.rank ≤ p) : RadulLE X s p := by
+  induction h generalizing p with
+  | intro s hc ih =>
+    constructor
+    intro t ht
+    refine ⟨(hc t ht).rank, ?_, ih t ht _ le_rfl⟩
+    exact (Acc.rank_lt_of_rel (Acc.intro s hc) ht).trans_le hp
+
+theorem acc_of_radul {s : Finset ℕ} {p : Ordinal.{0}} (h : RadulLE X s p) :
+    ∃ ha : Acc (Edge X) s, ha.rank ≤ p := by
+  apply acc_rank_budget (R := Edge X) (RadulLE X) _ p s h
+  intro t q ht t' he
+  cases ht with
+  | intro _ _ hh => exact hh t' he
+
+theorem radul_zero_iff (s : Finset ℕ) :
+    RadulLE X s 0 ↔ ¬ ∃ t, Residual X s t := by
+  rw [residual_nonempty_iff_child]
+  constructor
+  · intro h hex
+    obtain ⟨t, ht⟩ := hex
+    cases h with
+    | intro _ _ hh =>
+      obtain ⟨q, hq, _⟩ := hh t ht
+      exact (not_lt_of_ge (Ordinal.zero_le q)) hq
+  · intro h
+    constructor
+    intro t ht
+    exact (h ⟨t, ht⟩).elim
+
+end Root
+
+section Scheduler
+variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+
+/-- A completed-block certificate plus the unfinished block. Coverage of
+all consumed scales is unnecessary: unused scales receive empty families. -/
+structure BlockState (Y : Type*) [MetricSpace Y] (s : Finset ℕ) where
+  e : Finset ℕ
+  u : Finset ℕ
+  B : ℕ → Finset ℕ
+  eSub : e ⊆ s
+  uSub : u ⊆ s
+  good : ∀ k ∈ e, Good Y (B k)
+  sub : ∀ k ∈ e, B k ⊆ s
+  maxima : ∀ k ∈ e, ∀ r ∈ B k, r ≤ k
+  sep : ∀ k ∈ e, ∀ l ∈ e, k ≠ l → Disjoint (B k) (B l)
+  unfinished : ∀ k ∈ e, Disjoint u (B k)
+
+def emptyState (Y : Type*) [MetricSpace Y] : BlockState Y (∅ : Finset ℕ) where
+  e := ∅
+  u := ∅
+  B := fun _ => ∅
+  eSub := by simp
+  uSub := by simp
+  good := by simp
+  sub := by simp
+  maxima := by simp
+  sep := by simp
+  unfinished := by simp
+
+/-- Every new-maximum obstruction step either extends the unfinished
+block or completes a feasible block and strictly advances the outer tree. -/
+theorem blockState_step (hX : WellFounded (Edge X)) (hY : WellFounded (Edge Y))
+    {s t : Finset ℕ} (st : BlockState Y s) (ht : MaxEdge (X × Y) t s) :
+    ∃ st' : BlockState Y t,
+      Step (rank hY ∅) (rank hX st'.e, rank hY st'.u)
+        (rank hX st.e, rank hY st.u) := by
+  classical
+  obtain ⟨r, hr, rfl, hb⟩ := ht
+  have hrs : r ∉ s := fun h => (lt_irrefl r) (hr r h)
+  have hre : r ∉ st.e := fun h => hrs (st.eSub h)
+  have hru : r ∉ st.u := fun h => hrs (st.uSub h)
+  have hsub {a : Finset ℕ} (ha : a ⊆ s) : a ⊆ insert r s :=
+    fun _ hx => Finset.mem_insert_of_mem (ha hx)
+  have hins {a : Finset ℕ} (ha : a ⊆ s) : insert r a ⊆ insert r s := by
+    intro x hx
+    rcases Finset.mem_insert.mp hx with rfl | hx
+    · exact Finset.mem_insert_self _ _
+    · exact Finset.mem_insert_of_mem (ha hx)
+  have hnewdis (k : ℕ) (hk : k ∈ st.e) :
+      Disjoint (insert r st.u) (st.B k) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    rcases Finset.mem_insert.mp hx with rfl | hx
+    · exact hrs (st.sub k hk hy)
+    · exact Finset.disjoint_left.mp (st.unfinished k hk) hx hy
+  by_cases hg : Good Y (insert r st.u)
+  · let B' : ℕ → Finset ℕ := fun k => if k = r then insert r st.u else st.B k
+    have hgood : ∀ k ∈ insert r st.e, Good Y (B' k) := by
+      intro k hk
+      rcases Finset.mem_insert.mp hk with rfl | hk
+      · simpa [B'] using hg
+      · have hne : k ≠ r := fun h => hre (h ▸ hk)
+        simpa [B', hne] using st.good k hk
+    have hbs : ∀ k ∈ insert r st.e, B' k ⊆ insert r s := by
+      intro k hk
+      rcases Finset.mem_insert.mp hk with rfl | hk
+      · simpa [B'] using hins st.uSub
+      · have hne : k ≠ r := fun h => hre (h ▸ hk)
+        simpa [B', hne] using hsub (st.sub k hk)
+    have hmax : ∀ k ∈ insert r st.e, ∀ q ∈ B' k, q ≤ k := by
+      intro k hk q hq
+      rcases Finset.mem_insert.mp hk with rfl | hk
+      · have hqu : q ∈ insert r st.u := by simpa [B'] using hq
+        rcases Finset.mem_insert.mp hqu with rfl | hqu
+        · exact le_rfl
+        · exact (hr q (st.uSub hqu)).le
+      · have hne : k ≠ r := fun h => hre (h ▸ hk)
+        exact st.maxima k hk q (by simpa [B', hne] using hq)
+    have hsep : ∀ k ∈ insert r st.e, ∀ l ∈ insert r st.e,
+        k ≠ l → Disjoint (B' k) (B' l) := by
+      intro k hk l hl hne
+      rcases Finset.mem_insert.mp hk with rfl | hk
+      · rcases Finset.mem_insert.mp hl with rfl | hl
+        · exact (hne rfl).elim
+        · simpa [B', Ne.symm hne] using hnewdis l hl
+      · have hkr : k ≠ r := fun h => hre (h ▸ hk)
+        rcases Finset.mem_insert.mp hl with rfl | hl
+        · simpa [B', hkr] using (hnewdis k hk).symm
+        · have hlr : l ≠ r := fun h => hre (h ▸ hl)
+          simpa [B', hkr, hlr] using st.sep k hk l hl hne
+    let st' : BlockState Y (insert r s) :=
+      ⟨insert r st.e, ∅, B', hins st.eSub, by simp, hgood, hbs,
+        hmax, hsep, by simp⟩
+    have hbad : ¬ Good X (insert r st.e) := by
+      intro he
+      exact hb (finite_block_product (insert r s) (insert r st.e) B'
+        he hgood hbs hmax hsep)
+    refine ⟨st', Or.inr ⟨?_, rfl⟩⟩
+    exact rank_strict hX ⟨r, hre, rfl, hbad⟩
+  · let st' : BlockState Y (insert r s) :=
+      ⟨st.e, insert r st.u, st.B, hsub st.eSub, hins st.uSub,
+        st.good, fun k hk => hsub (st.sub k hk), st.maxima, st.sep, hnewdis⟩
+    refine ⟨st', Or.inl ⟨rfl, ?_⟩⟩
+    exact rank_strict hY ⟨r, hru, rfl, hg⟩
+
+/-- Product obstruction rank, with arbitrary finite-scale insertions,
+not merely an abstract transition hypothesis. -/
+theorem product_root_bound (hX : Acc (Edge X) (∅ : Finset ℕ))
+    (hY : Acc (Edge Y) (∅ : Finset ℕ)) :
+    ∃ hP : Acc (Edge (X × Y)) (∅ : Finset ℕ),
+      hP.rank ≤ (hY.rank + 1) * hX.rank + hY.rank := by
+  let wx := wf_of_root X hX
+  let wy := wf_of_root Y hY
+  let W : Finset ℕ → Ordinal.{0} → Prop := fun s p =>
+    ∃ st : BlockState Y s, p = potential (rank wy ∅) (rank wx st.e) (rank wy st.u)
+  have hstep : ∀ s p, W s p → ∀ t, MaxEdge (X × Y) t s →
+      ∃ q, q < p ∧ W t q := by
+    intro s p hp t ht
+    obtain ⟨st, rfl⟩ := hp
+    obtain ⟨st', hs⟩ := blockState_step wx wy st ht
+    refine ⟨potential (rank wy ∅) (rank wx st'.e) (rank wy st'.u), ?_, ⟨st', rfl⟩⟩
+    exact ordinal_descent (rank wy ∅) hs
+  have hinit : W ∅ ((hY.rank + 1) * hX.rank + hY.rank) :=
+    ⟨emptyState Y, rfl⟩
+  obtain ⟨hm, hle⟩ := acc_rank_budget W hstep _ _ hinit
+  obtain ⟨hp, hpm⟩ := full_rank_le_max_rank (X × Y) hm
+  exact ⟨hp, hpm.trans hle⟩
+
+/-- Uniform function on countable ordinal bounds. -/
+noncomputable def uniformBound (xi : Ordinal.{0}) : Ordinal.{0} :=
+  (xi + 1) * xi + xi
+
+theorem uniformBound_countable (xi : Ordinal.{0}) (h : xi.card ≤ Cardinal.aleph0) :
+    (uniformBound xi).card ≤ Cardinal.aleph0 := by
+  unfold uniformBound
+  rw [Ordinal.card_add, Ordinal.card_mul, Ordinal.card_add, Ordinal.card_one]
+  have h1 : (1 : Cardinal) ≤ Cardinal.aleph0 := by simp
+  have ha : xi.card + 1 ≤ Cardinal.aleph0 := Cardinal.add_le_aleph0.mpr ⟨h, h1⟩
+  have hm : (xi.card + 1) * xi.card ≤ Cardinal.aleph0 := by
+    calc
+      _ ≤ Cardinal.aleph0 * Cardinal.aleph0 := by gcongr
+      _ = Cardinal.aleph0 := Cardinal.aleph0_mul_aleph0
+  exact Cardinal.add_le_aleph0.mpr ⟨hm, h⟩
+
+/-- P1004 in the singleton-derivative rank convention. Both factors
+have Radul ordinal at most xi; the product has rank at most F(xi). -/
+theorem P1004_uniform (xi : Ordinal.{0}) (hc : xi.card ≤ Cardinal.aleph0)
+    (hX : RadulLE X ∅ xi) (hY : RadulLE Y ∅ xi) :
+    (uniformBound xi).card ≤ Cardinal.aleph0 ∧
+      RadulLE (X × Y) ∅ (uniformBound xi) := by
+  obtain ⟨hx, hxl⟩ := acc_of_radul X hX
+  obtain ⟨hy, hyl⟩ := acc_of_radul Y hY
+  obtain ⟨hp, hpl⟩ := product_root_bound hx hy
+  refine ⟨uniformBound_countable xi hc, radul_of_acc (X × Y) hp _ ?_⟩
+  apply hpl.trans
+  unfold uniformBound
+  have hmul : (hy.rank + 1) * hx.rank ≤ (xi + 1) * xi :=
+    (mul_le_mul_right' (add_le_add_right hyl 1) hx.rank).trans
+      (mul_le_mul_left' hxl (xi + 1))
+  exact (add_le_add_right hmul hy.rank).trans
+    (add_le_add_left hyl ((xi + 1) * xi))
+
+end Scheduler
+
+#print axioms radul_zero_iff
+#print axioms radul_of_acc
+#print axioms acc_of_radul
+#print axioms blockState_step
+#print axioms product_root_bound
+#print axioms uniformBound_countable
+#print axioms P1004_uniform
+
+end P1004
