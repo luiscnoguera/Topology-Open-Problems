@@ -47,6 +47,7 @@ theorem pseudo_smul {p : A → A → ℝ} (hp : Pseudo p) (r : ℝ) (hr : 0 ≤ 
 theorem pseudo_zero : Pseudo (0 : A → A → ℝ) := by
   simp [Pseudo]
 
+omit [Fintype I] in
 theorem pseudo_sum (s : Finset I) (p : I → A → A → ℝ) (hp : ∀ i, Pseudo (p i)) :
     Pseudo (∑ i ∈ s, p i) := by
   classical
@@ -68,6 +69,7 @@ structure Kernel (e : A → X) (C : ℝ) where
 
 variable {e : A → X} {C : ℝ}
 
+omit [Fintype I] in
 theorem map_sum (T : Kernel e C) (s : Finset I) (p : I → A → A → ℝ)
     (hp : ∀ i, Pseudo (p i)) : T.op (∑ i ∈ s, p i)=∑ i ∈ s, T.op (p i) := by
   classical
@@ -148,7 +150,7 @@ theorem E_bound (T : Kernel e C) (B : Certificate e I) (f : A → ℝ) (L : ℝ)
       intro i _
       rw [abs_mul]
       calc
-        _ ≤ |coeff B f i|*T.op (cut (B.b i)) x y :=
+        _ ≤ |coeff B f i| * T.op (cut (B.b i)) x y :=
           mul_le_mul_of_nonneg_left (hg i) (abs_nonneg _)
         _ ≤ (L*B.l i)*T.op (cut (B.b i)) x y :=
           mul_le_mul_of_nonneg_right (hcoeff i) (hn i)
