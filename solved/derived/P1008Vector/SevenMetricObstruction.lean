@@ -139,3 +139,80 @@ end
 #print axioms seven_identity
 #print axioms no_additive_length_extension
 end SevenMetricObstruction
+
+
+namespace SevenMetricObstruction
+section BiInvariant
+variable {G : Type*} [Group G]
+
+/-- The obstruction also works in noncommutative groups, provided
+the selected lengths are conjugation-invariant. -/
+theorem no_additive_biinvariant_length (v : A → G) (N : K → G → ℝ)
+    (htri : ∀ s, Strict s → ∀ x y, N s (x*y) ≤ N s x+N s y)
+    (hinv : ∀ s, Strict s → ∀ x, N s x⁻¹=N s x)
+    (hconj : ∀ s, Strict s → ∀ x y, N s (x*y*x⁻¹)=N s y)
+    (hadd : ∀ s t, Strict s → Strict t → N (s+t)=N s+N t)
+    (hres : ∀ s, Strict s → ∀ a b, N s ((v a)⁻¹*v b)=s a b) : False := by
+  let u := (v 0)⁻¹*v 2
+  let w := (v 3)⁻¹*v 1
+  -- Use an alternating word with two different pairings after cyclic shift.
+  let z := (v 0)⁻¹*v 2*(v 1)⁻¹*v 3
+  have hz : z=u*w⁻¹ := by simp [z,u,w,mul_assoc]
+  have hr0 (i : Fin 7) : N (p i) u=p i 0 2 := hres _ (p_strict i) _ _
+  have hr1 (i : Fin 7) : N (p i) (w⁻¹)=p i 1 3 := by
+    simp only [w,mul_inv_rev,inv_inv]
+    exact hres _ (p_strict i) _ _
+  have hl (i : Fin 7) : p i 0 2-p i 1 3 ≤ N (p i) z := by
+    have ht := htri _ (p_strict i) z w
+    have hzw : z*w=u := by rw [hz,mul_assoc,inv_mul_cancel,mul_one]
+    have hw : N (p i) w=p i 1 3 := by rw [← hinv _ (p_strict i) w,hr1]
+    rw [hzw,hr0,hw] at ht
+    linarith
+  have hl' (i : Fin 7) : p i 1 3-p i 0 2 ≤ N (p i) z := by
+    have ht := htri _ (p_strict i) u⁻¹ z
+    have huz : u⁻¹*z=w⁻¹ := by rw [hz,← mul_assoc,inv_mul_cancel,one_mul]
+    rw [huz,hr1,hinv _ (p_strict i),hr0] at ht
+    linarith
+  have hu (i : Fin 7) : N (p i) z ≤ p i 0 2+p i 1 3 := by
+    rw [hz]
+    simpa only [hr0,hr1] using htri _ (p_strict i) u w⁻¹
+  -- Move the initial inverse letter to the end, then each pair is
+  -- conjugate to a generator difference in the other matching.
+  have hv (i : Fin 7) : N (p i) z ≤ p i 1 2+p i 0 3 := by
+    have hc := hconj (p i) (p_strict i) (v 0) z
+    have he : v 0*z*(v 0)⁻¹=(v 2*(v 1)⁻¹)*(v 3*(v 0)⁻¹) := by
+      dsimp [z]
+      group
+    rw [he] at hc
+    have h2 : N (p i) (v 2*(v 1)⁻¹)=p i 1 2 := by
+      rw [← hres _ (p_strict i) 1 2]
+      have hh := hconj (p i) (p_strict i) (v 1) ((v 1)⁻¹*v 2)
+      simpa only [← mul_assoc,mul_inv_cancel,mul_one,inv_mul_cancel,one_mul] using hh
+    have h3 : N (p i) (v 3*(v 0)⁻¹)=p i 0 3 := by
+      rw [← hres _ (p_strict i) 0 3]
+      have hh := hconj (p i) (p_strict i) (v 0) ((v 0)⁻¹*v 3)
+      simpa only [← mul_assoc,mul_inv_cancel,mul_one,inv_mul_cancel,one_mul] using hh
+    have hh := htri _ (p_strict i) (v 2*(v 1)⁻¹) (v 3*(v 0)⁻¹)
+    rw [hc,h2,h3] at hh
+    exact hh
+  have h0 := hl 0
+  have h1 := hl' 1
+  have h2 := hl 2
+  have h3 := hl' 3
+  have h4 := hu 4
+  have h5 := hu 5
+  have h6 := hv 6
+  norm_num [p,eps,cut,bit,d,Fin.ext_iff,Fin.coe_ofNat_eq_mod] at h0 h1 h2 h3 h4 h5 h6
+  have he := congrArg N seven_identity
+  rw [hadd _ _ (strict_add (strict_add (p_strict 0) (p_strict 1)) (p_strict 2)) (p_strict 3),
+    hadd _ _ (strict_add (p_strict 0) (p_strict 1)) (p_strict 2),
+    hadd _ _ (p_strict 0) (p_strict 1),
+    hadd _ _ (strict_add (p_strict 4) (p_strict 5)) (p_strict 6),
+    hadd _ _ (p_strict 4) (p_strict 5)] at he
+  have hh := congrFun he z
+  simp only [Pi.add_apply] at hh
+  linarith
+
+end BiInvariant
+#print axioms no_additive_biinvariant_length
+end SevenMetricObstruction
