@@ -23,6 +23,7 @@ theorem weight_nonneg (p : A → A → ℝ) (hp : Pseudo p) (i : A) : 0 ≤ w p 
   · linarith [ht 0 1 2]
   · linarith [ht 0 2 1,hs 2 1]
 
+set_option linter.unusedTactic false in
 theorem weight_pair (p : A → A → ℝ) (hp : Pseudo p) (i j : A) (h : i ≠ j) :
     w p i+w p j=p i j := by
   obtain ⟨_,_,hs,_⟩ := hp
@@ -60,7 +61,7 @@ theorem expand (E : ScalarExt e C) (f : A → ℝ) (x : X) :
     E.op f x = f 0*mu E x 0+f 1*mu E x 1+f 2*mu E x 2 := by
   have he : f = (f 0 • indicator 0 + f 1 • indicator 1) + f 2 • indicator 2 := by
     funext i
-    fin_cases i <;> norm_num [indicator,Fin.ext_iff,Fin.coe_ofNat_eq_mod] <;> rfl
+    fin_cases i <;> norm_num [indicator,Fin.ext_iff,Fin.coe_ofNat_eq_mod]; rfl
   calc
     E.op f x = E.op ((f 0 • indicator 0 + f 1 • indicator 1) + f 2 • indicator 2) x :=
       congrArg (fun g => E.op g x) he
