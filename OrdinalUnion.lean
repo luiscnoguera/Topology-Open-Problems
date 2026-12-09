@@ -623,3 +623,35 @@ end SharedScale
 #print axioms shared_union_root_bound
 #print axioms shared_union_symmetric
 end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+variable {X : Type u} [MetricSpace X]
+
+/-- An infinite ordinal absorbs a finite ordinal on its left. Combined
+with saturation this proves the exact union theorem for a finite-rank
+piece and a transfinite-rank piece. -/
+theorem finite_infinite_union_exact (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (n : ℕ) (beta : Ordinal.{0}) (hinf : Ordinal.omega0 ≤ beta)
+    (hA : RadulLE A ∅ (n : Ordinal.{0})) :
+    RadulLE X ∅ beta ↔ RadulLE B ∅ beta := by
+  constructor
+  · intro h
+    obtain ⟨hx, hxl⟩ := acc_of_radul X h
+    have hsim : ∀ a b : Finset ℕ, a = b → ∀ a', Edge B a' a →
+        ∃ b', Edge X b' b ∧ a' = b' := by
+      intro a b hab a' he
+      subst b
+      obtain ⟨r, hr, heq, hbad⟩ := he
+      exact ⟨a', ⟨r, hr, heq, fun hg => hbad (good_restrict B a' hg)⟩, rfl⟩
+    obtain ⟨hb, hbl⟩ := acc_rank_simulation (fun a b : Finset ℕ => a = b) hsim ∅ hx ∅ rfl
+    exact radul_of_acc B hb beta (hbl.trans hxl)
+  · intro hB
+    have h := shared_union_radul_bound B A (by simpa only [Set.union_comm] using hAB)
+      beta (n : Ordinal.{0}) hB hA
+    rw [Ordinal.natCast_add_of_omega0_le hinf n] at h
+    exact h
+
+#print axioms finite_infinite_union_exact
+end OrdinalUnion
