@@ -192,3 +192,80 @@ end Distance
 #print axioms absorb_metric
 #print axioms hierarchical_nagata
 end NagataCertificates
+
+
+namespace NagataCertificates
+open P1004
+section CoverSteps
+variable {X : Type u} [MetricSpace X] {I : Type u}
+
+def thicken (r : ℝ) (U : Set X) : Set X :=
+  {x | ∃ y ∈ U, dist x y < r}
+
+/-- Turn separated colored covers into covers with a controlled
+pair Lebesgue radius, without increasing the number of colors. -/
+theorem thicken_cover (F : I → Set (Set X)) (r D : ℝ)
+    (hr : 0 < r)
+    (hb : ∀ i U, U ∈ F i → ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D)
+    (hs : ∀ i, SeparatedFamily (3*r) (F i))
+    (hc : ∀ x : X, ∃ i U, U ∈ F i ∧ x ∈ U) :
+    ∃ G : I → Set (Set X),
+      (∀ i U, U ∈ G i → ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D+2*r) ∧
+      (∀ i, SeparatedFamily r (G i)) ∧
+      (∀ x y : X, dist x y < r → ∃ i U, U ∈ G i ∧ x ∈ U ∧ y ∈ U) := by
+  let G : I → Set (Set X) := fun i => thicken r '' F i
+  refine ⟨G, ?_, ?_, ?_⟩
+  · intro i U hU x hx y hy
+    obtain ⟨V, hV, rfl⟩ := hU
+    obtain ⟨a, ha, hxa⟩ := hx
+    obtain ⟨b, hb', hyb⟩ := hy
+    have ht := dist_triangle x a y
+    have ht' := dist_triangle a b y
+    rw [dist_comm b y] at ht'
+    have hd := hb i V hV a ha b hb'
+    linarith
+  · intro i U hU V hV hne x hx y hy
+    obtain ⟨A, hA, rfl⟩ := hU
+    obtain ⟨B, hB, rfl⟩ := hV
+    obtain ⟨a, ha, hxa⟩ := hx
+    obtain ⟨b, hb', hyb⟩ := hy
+    have hAB : A ≠ B := fun h => hne (congrArg (thicken r) h)
+    have hsep := hs i A hA B hB hAB a ha b hb'
+    have ht := dist_triangle a x b
+    have ht' := dist_triangle x y b
+    rw [dist_comm a x] at ht
+    linarith
+  · intro x y hxy
+    obtain ⟨i, U, hU, hx⟩ := hc x
+    exact ⟨i, thicken r U, ⟨U, hU, rfl⟩, ⟨x, hx, by simpa using hr⟩,
+      ⟨x, hx, by simpa only [dist_comm y x] using hxy⟩⟩
+
+/-- A legal extension of the hierarchy: absorb all earlier certificates of
+each color, preserve separation and cover radius, and ensure old-to-new
+nesting. This is the local induction step of the Nagata construction. -/
+theorem hierarchy_step (E G : I → Set (Set X)) (r D R : ℝ)
+    (hD : 0 ≤ D)
+    (hE : ∀ i, Laminar (E i))
+    (hb : ∀ i U, U ∈ E i → ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D)
+    (hs : ∀ i, SeparatedFamily (r+2*D) (G i))
+    (hG : ∀ i, BoundedFamily (G i))
+    (hc : ∀ x y : X, dist x y < R → ∃ i U, U ∈ G i ∧ x ∈ U ∧ y ∈ U) :
+    ∃ H : I → Set (Set X),
+      (∀ i, BoundedFamily (H i)) ∧ (∀ i, SeparatedFamily r (H i)) ∧
+      (∀ i U, U ∈ E i → ∀ V ∈ H i, Meets U V → U ⊆ V) ∧
+      (∀ x y : X, dist x y < R → ∃ i U, U ∈ H i ∧ x ∈ U ∧ y ∈ U) := by
+  let H : I → Set (Set X) := fun i => absorb (E i) '' G i
+  have hmetric (i : I) := absorb_metric (E i) (G i) D r hD (hb i) (hs i) (hG i)
+  refine ⟨H, fun i => (hmetric i).1, fun i => (hmetric i).2, ?_, ?_⟩
+  · intro i U hU V hV hmeet
+    obtain ⟨W, _, rfl⟩ := hV
+    exact absorb_laminar (E i) (hE i) W U hU hmeet
+  · intro x y hxy
+    obtain ⟨i, U, hU, hx, hy⟩ := hc x y hxy
+    exact ⟨i, absorb (E i) U, ⟨U, hU, rfl⟩,
+      absorb_contains (E i) U hx, absorb_contains (E i) U hy⟩
+
+end CoverSteps
+#print axioms thicken_cover
+#print axioms hierarchy_step
+end NagataCertificates
