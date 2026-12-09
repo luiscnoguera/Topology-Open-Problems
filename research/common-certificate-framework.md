@@ -42,3 +42,7 @@ The formal equivalence asymptoticC_iff_accessible and P1003_product passed CI 48
 ## Full proper Nagata reconstruction
 
 P1006 (chapter version) is reconstructed and verified, including the maximal separated net and explicit proper target metric. [Proof](../solved/P1006/README.md), CI 48378936663. The previous pending notes are historical. No novelty claim; printed numbering discrepancy remains.
+
+## Cone completion and controlled coarse reindexing
+
+The checked [P1010 transfer](../solved/derived/LipExtension/README.md) extends positive-cone certificates by group completion; the bound depends on diameter/separation. New [P1007 and coarse-rank extraction](linear-nagata-and-coarse-rank.md) uses strengthened laminar separation and scale reindexing. Pending CI is not counted as proof.
