@@ -88,7 +88,7 @@ theorem network_to_secondCountable {I : Type v} [Countable I] (N : I → Set X)
     (hl : ∀ a : X, IsOpen (Ioi a)) (hr : ∀ a : X, IsOpen (Iio a)) :
     SecondCountableTopology X := by
   let B : I × I → Set X := fun i => interior (hull (N i.1 ∪ N i.2))
-  apply (isTopologicalBasis_of_isOpen_of_nhds (s := range B) ?_ ?_).secondCountableTopology
+  apply (TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds (s := range B) ?_ ?_).secondCountableTopology
     (countable_range B)
   · rintro _ ⟨i,rfl⟩
     exact isOpen_interior
@@ -115,7 +115,16 @@ theorem compact_rect_secondCountable (K U V : ℕ → Set X)
     SecondCountableTopology X :=
   network_to_secondCountable (compactNetwork K U) (compact_network K U V hk hcov hrect) hc hl hr
 
+theorem compact_rect_metrizable [T3Space X] (K U V : ℕ → Set X)
+    (hk : ∀ k, IsCompact (K k)) (hcov : ∀ x : X, ∃ k, x ∈ K k)
+    (hrect : RectCover U V) (hc : ConvexBasis (X := X))
+    (hl : ∀ a : X, IsOpen (Ioi a)) (hr : ∀ a : X, IsOpen (Iio a)) :
+    MetrizableSpace X := by
+  letI := compact_rect_secondCountable K U V hk hcov hrect hc hl hr
+  infer_instance
+
 end Ordered
+#print axioms compact_rect_metrizable
 #print axioms compact_network
 #print axioms network_to_secondCountable
 #print axioms compact_rect_secondCountable
