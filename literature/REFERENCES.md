@@ -30,3 +30,7 @@ Record book problem number (or explicit chapter-local reference), exact hypothes
 9. Invited problems (60–70)
 
 Initial coverage is selective. This list is a work plan, not an assertion that each chapter has been inspected.
+
+## P1004 follow-up
+
+The [2013 full text](https://arxiv.org/html/1310.1258) confirms the tree equivalence (Section 1.2), successive-block decomposition (Theorem 7) and product closure (Theorem 9). The [candidate block-rank argument](../research/P1004-block-rank.md) uses these antecedents explicitly. Related rank arithmetic in hereditary spreading families merits further comparison. No exhaustive priority search is claimed.
