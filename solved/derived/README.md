@@ -15,5 +15,6 @@ These are not additional solved numbered book problems. Each directory gives the
 | [Omega union](Union/README.md#rank-at-most-omega-uniform-first-mesh) | Exact conditional omega bound | [48384306351](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48384306351) |
 | [Ordered domains](LipExtension/README.md#ordered-domains-aspect-ratio-free-bound) | lambda <= 2 Lambda under interval-order hypothesis | [48384610342](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48384610342) |
 | [Extension compactness](ExtensionCompactness/README.md) | Fixed-domain finite ambient reduction | [48389439864](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48389439864) |
+| [Three terminals](ThreeTerminal/README.md) | Lambda <= lambda for three-point domains | [48394289691](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48394289691) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
