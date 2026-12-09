@@ -1,7 +1,7 @@
 name: P1010 simplex counterexample
 on:
   push:
-    branches: [p1010-simplex-counterexample]
+    branches: [p1010-simplex-exact-value]
   workflow_dispatch:
 permissions:
   contents: read
