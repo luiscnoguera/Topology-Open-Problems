@@ -8,3 +8,5 @@ Coarse rank transfer: for f:X->Y with both uniform pair controls, choose a stric
 
 - [Linear Nagata CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882)
 - [Coarse rank CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380575181)
+
+Coarse rank CI 48380575181 succeeded; [verified archive](../solved/derived/CoarseRank/README.md). The strengthened hierarchy remains experimental until its independent run succeeds.

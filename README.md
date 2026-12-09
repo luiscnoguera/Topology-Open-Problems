@@ -56,6 +56,7 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Trazas y ultrafiltros | [Reducción de Efimov](solved/derived/Efimov/README.md) | Existencia en ZFC |
 | Jerarquías laminares | [Nagata](solved/derived/Nagata/README.md) | Métricas gruesamente equivalentes | 
 | Conos y retracciones | [Extensiones Lipschitz](solved/derived/LipExtension/README.md) | P1010, comparación parcial con factor 4D/δ |
+| Reindexación gruesa | [Invariancia de trasdim](solved/derived/CoarseRank/README.md) | Puente entre P1004, P1006 y P1007 |
 
 La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
 

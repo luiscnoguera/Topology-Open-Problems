@@ -46,3 +46,5 @@ P1006 (chapter version) is reconstructed and verified, including the maximal sep
 ## Cone completion and controlled coarse reindexing
 
 The checked [P1010 transfer](../solved/derived/LipExtension/README.md) extends positive-cone certificates by group completion; the bound depends on diameter/separation. New [P1007 and coarse-rank extraction](linear-nagata-and-coarse-rank.md) uses strengthened laminar separation and scale reindexing. Pending CI is not counted as proof.
+
+Coarse reindexing is now checked: [rank transfer archive](../solved/derived/CoarseRank/README.md), CI 48380575181. It transports every ordinal upper bound via a strictly increasing scale control.
