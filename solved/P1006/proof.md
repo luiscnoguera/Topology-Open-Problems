@@ -1,0 +1,27 @@
+# P1006 (Lviv chapter numbering): proper Nagata target
+
+## Statement and attribution
+
+The accessible [Lviv chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) labels the question 1006: if a proper metric space X has asdim X <= n, must it be coarsely equivalent to a proper metric space with Nagata's property N2_n? [Higes–Mitra (2008)](https://arxiv.org/abs/0812.1641) give an affirmative proof of the general coarse metric construction and cite book problem 1400. We use P1006 as the chapter-version identifier and retain the numbering discrepancy pending comparison with the printed edition. This is a reconstruction of a known affirmative result, not a novelty claim.
+
+The Lean hypothesis ColoredCovers X n is the standard finite-color characterization of asdim <= n: for every r>0 there are n+1 families of r-separated subsets, a common mesh bound and a cover of X. The common mesh is equivalent to a bound per family since there are finitely many colors. Weak separation at r and strict separation are equivalent as quantified covering properties by increasing the requested radius.
+
+## Proof
+
+1. **Separated proper net.** Zorn's lemma applied to 1-separated subsets gives a maximal such subset Z. Chain unions remain separated. Every x of X has a z in Z within distance <1, since otherwise x could be adjoined. Choose f:X->Z with dist(x,f(x))<1 and f|Z=id. The inherited bounded balls in Z are finite: each lies in an ambient compact closed ball; finitely many ambient open balls of radius 1/3 cover it, and each contains at most one point of Z by the triangle inequality. Restrict the colored covers to Z, preserving mesh and separation.
+
+2. **Thickening.** From n+1 families at separation 3R and mesh D, take open R-neighborhoods of their members. The mesh is at most D+2R and same-color separation at least R. Every pair at distance <R is contained in a common new member (use a member containing the first point).
+
+3. **Laminar saturation.** At each level, enlarge a new set U by adjoining every earlier same-color member meeting U. If the earlier family is laminar, every old member meeting the enlarged U is contained in it: compare it by inclusion with the earlier absorbed member at the intersection point. If old mesh <=M, each added point lies within M of U. Thus mesh increases by at most 2M and separation drops by at most 2M. Choose new pair radius R=2M+k+2 at step k+1; after saturation, same-color separation is at least 1. The accumulated old family stays laminar and bounded.
+
+4. **Recursion and metric.** Start level 0 with singletons; repeatedly select legal extensions. Let W_k(x,y) mean that x,y lie together in some member at a level <=k. This predicate increases with k, is symmetric, separates distinct points at level 0, and is cofinal because the pair radii exceed k. If W_k(x,y) and W_k(y,z), the old mesh bound M_k gives dist(x,z)<=2M_k; at the next level this pair has a common member. Define d*(x,y) as the least such k. It is symmetric, vanishes exactly on the diagonal, and satisfies d*(x,z)<=max(d*(x,y),d*(y,z))+1 when both terms are positive; this is <= their sum. If either term vanishes, the ordinary triangle inequality follows immediately.
+
+5. **Nagata property.** For n+2 points y_i and a fixed x, choose a witnessing member and color at a level <=d*(x,y_i) for each pair (x,y_i). Two witnesses have the same color. Both contain x; ordered by their levels the earlier member is contained in the later one, including equality at the same level. Thus the later member contains both y_i and y_j, giving d*(y_i,y_j)<=d*(x,y_i) after assigning i to the later witness. This is N2_n.
+
+6. **Coarse controls and properness.** If original dist(x,y)<=R, choose an integer k>R; pair cofinality gives d*(x,y)<=k+1. If d*(x,y)<=k, the accumulated mesh M_k bounds the old distance. Hence identity on Z in its two metrics is uniformly bornologous in both directions. Each new closed ball lies in an old bounded ball and is finite, thus compact in the NEW metric topology. The explicit MetricSpace instance and its ProperSpace proof are constructed in Lean. Compose with the net choice f and inclusion g: their composite g f is within 1 of id_X and f g=id_Z. Both maps are bornologous (use the two controls and the triangle inequality), and metrically proper: a bound on the new distance of f(x),f(y) controls the old distance of x,y up to 2; a bound on the old distance of g(z),g(w) controls the new distance via the forward estimate on the net. This verifies the coarse equivalence convention in the chapter. The formal statement directly includes both uniform controls, f|Z=id and dist(x,f(x))<1.
+
+## Formal verification
+
+[Lean source](NagataCertificates.lean) · [CI 48378936663](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663), commit bce2d38c94f0984d5b1bf02bac975f1b36314bb5. Twelve audited theorems, none dependent on sorryAx; absorb_laminar has no axioms, the others use only propext, Classical.choice and Quot.sound. Final theorem NagataCertificates.proper_nagata_target constructs a subset Z, explicit MetricSpace Z and ProperSpace instance, Nagata inequality, coarse control and inverse identities. The written definition crosswalk above identifies the original statement. No peer-review or novelty claim.
+
+Reproduce from repository root: lake build P1004; lake env lean -DwarningAsError=true solved/P1006/NagataCertificates.lean.

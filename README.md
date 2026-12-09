@@ -24,10 +24,11 @@ Ordenados por **importancia estratégica para este programa** (capacidad de gene
 |---:|---|---|---|
 | 1 | [P1004](solved/P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
 | 2 | [P1003](solved/P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
-| 3 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
-| 4 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
-| 5 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
-| 6 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
+| 3 | [P1006](solved/P1006/README.md) — métrica propia de Nagata | Afirmativo, Higes–Mitra (2008); numeración de versión Lviv | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
+| 4 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
+| 5 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
+| 6 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
+| 7 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
 
 No se afirma que los restantes problemas del libro estén abiertos: su clasificación requiere auditoría. La independencia de Malykhin se registra separadamente de las soluciones afirmativas o negativas en ZFC.
 
@@ -41,7 +42,7 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Trazas y ultrafiltros | [Reducción de Efimov](solved/derived/Efimov/README.md) | Existencia en ZFC |
 | Jerarquías laminares | [Nagata](solved/derived/Nagata/README.md) | Métricas gruesamente equivalentes |
 
-La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está localizada; se debe cerrar la construcción jerárquica y la propiedad de ser propio, y confirmar la numeración. [Cola de investigación](research/common-certificate-framework.md).
+La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
 
 ## Organización y reproducción
 

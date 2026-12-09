@@ -38,3 +38,7 @@ The formal equivalence asymptoticC_iff_accessible and P1003_product passed CI 48
 ## New numbered targets
 
 [Inventory](lviv-numbered-inventory.md): P1001, P1005–P1012. Nagata numerical metric and coarse controls now verified (CI 48376531271). P1009 has a published negative solution; retraction transfers may help P1010. P1007 has a remetrization characterization in Sawicki, arXiv:1309.2775, exact scope to review.
+
+## Full proper Nagata reconstruction
+
+P1006 (chapter version) is reconstructed and verified, including the maximal separated net and explicit proper target metric. [Proof](../solved/P1006/README.md), CI 48378936663. The previous pending notes are historical. No novelty claim; printed numbering discrepancy remains.

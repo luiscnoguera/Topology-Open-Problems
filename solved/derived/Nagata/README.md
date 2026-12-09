@@ -1,3 +1,3 @@
-# Nagata hierarchy extraction
+# Nagata extraction — promoted to complete problem reconstruction
 
-[Lean](NagataCertificates.lean) · [CI 48376531271](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48376531271) — nine audits, no sorryAx. From finite colored covers the checked theorem colored_nagata_metric constructs a numerical metric satisfying N2_n, with two-sided uniform coarse control; finite_ball_transfer handles finite balls. Proper-space net and explicit metric structure are still under verification. [Literature crosswalk](../../../research/lviv-nagata-crosswalk.md).
+All twelve theorem audits passed, including the proper target. [Complete proof and Lean archive](../../P1006/README.md) · [CI 48378936663](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663). This directory preserves the connection from laminar saturation to metric reconstruction without duplicating the Lean file.
