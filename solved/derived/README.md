@@ -26,6 +26,7 @@ These are not additional solved numbered book problems. Each directory gives the
 | [P20 rectangular network](RectangularNetwork/README.md) | Sigma-compact GO-space with countable rectangular off-diagonal cover is metrizable | [48421205304](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48421205304) |
 | [Relational certificate calculus](RelationalCertificates/README.md) | Saturation, composition, finite domination; dense countably compact source implies 2-starcompact | [48421914555](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48421914555) |
 | [Observation topology](ObservationTopology/README.md) | Exact reconstruction of topology, continuity and compactness; limitation of existential closure | [48422870600](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48422870600) |
+| [Selection matrices](SelectionMatrices/README.md) | Indexed open/clopen selection and function equivalences; closed shrinking obstruction | [48430139739](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48430139739) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
 
