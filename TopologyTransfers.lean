@@ -20,6 +20,7 @@ def LocalKernel (D : Set X) : Prop :=
   ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
     ∀ y ∈ D, y ∈ U → y = x
 
+omit [T1Space X] in
 theorem localKernel_closed {D : Set X} (h : LocalKernel D) : IsClosed D := by
   rw [← isOpen_compl_iff]
   apply isOpen_iff_mem_nhds.mpr
@@ -69,6 +70,7 @@ theorem finite_stage_kernel (N : X → Set X) (A : ℕ → Finset X)
 
 /-- A finite-stage extension exists whenever the residual target is compact.
 This is the local move in the usual sigma-compact D-space argument. -/
+omit [T1Space X] in
 theorem compact_residual_step (N : X → Set X) (K O : Set X)
     (hN : ∀ x, IsOpen (N x)) (hself : ∀ x, x ∈ N x)
     (hK : IsCompact K) (hO : IsOpen O) :
@@ -129,6 +131,7 @@ theorem closed_tail_point (s : ℕ → X) :
   obtain ⟨x, _, hx⟩ := h
   exact ⟨x, fun N => Set.mem_iInter.mp hx N⟩
 
+omit [CompactSpace X] in
 theorem eventually_closed_contains_tail_point {s : ℕ → X} {x : X}
     (hx : ∀ N : ℕ, x ∈ closure (s '' {n : ℕ | N ≤ n}))
     {U : Set X} (hU : IsClosed U) (h : EventuallyIn s U) :
