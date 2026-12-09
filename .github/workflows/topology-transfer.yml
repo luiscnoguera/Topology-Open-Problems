@@ -1,7 +1,7 @@
 name: Topology transfer verification
 on:
   push:
-    branches: [transfer-topology-lemmas]
+    branches: [transfer-topology-lemmas, efimov-ultrafilter-bridge]
   pull_request:
   workflow_dispatch:
 permissions:
