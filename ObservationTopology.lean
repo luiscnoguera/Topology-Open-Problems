@@ -183,6 +183,66 @@ theorem topology_reconstruction :
 
 end Existing
 
+
+/-- Continuity is exactly local lifting of target observations. -/
+theorem continuous_iff_test_lift
+    (T : Set (Set X)) (hc : Covers T) (hm : LocalMeet T)
+    (S : Set (Set Y)) (hd : Covers S) (hn : LocalMeet S) (f : X → Y) :
+    @Continuous X Y (realize T hc hm) (realize S hd hn) f ↔
+      ∀ x : X, ∀ V ∈ S, f x ∈ V →
+        ∃ U ∈ T, x ∈ U ∧ ∀ y ∈ U, f y ∈ V := by
+  letI : TopologicalSpace X := realize T hc hm
+  letI : TopologicalSpace Y := realize S hd hn
+  constructor
+  · intro h x V hV hx
+    have ho := (tests_open S hd hn V hV).preimage h
+    have hh : ∀ z ∈ f ⁻¹' V, ∃ U ∈ T, z ∈ U ∧ U ⊆ f ⁻¹' V := ho
+    exact hh x hx
+  · intro h
+    apply continuous_def.mpr
+    intro V hV
+    have hv : ∀ z ∈ V, ∃ W ∈ S, z ∈ W ∧ W ⊆ V := hV
+    intro x hx
+    obtain ⟨W,hW,hxW,hWV⟩ := hv (f x) hx
+    obtain ⟨U,hU,hxU,hUW⟩ := h x W hW hxW
+    exact ⟨U,hU,hxU,fun y hy => hWV (hUW y hy)⟩
+
+/-- Compactness means that any assignment of a local observation to each
+point of K has a finite set of witnesses covering K. -/
+def FiniteLocalTests (T : Set (Set X)) (K : Set X) : Prop :=
+  ∀ V : K → Set X, (∀ x : K, V x ∈ T) → (∀ x : K, x.val ∈ V x) →
+    ∃ F : Finset K, K ⊆ ⋃ x ∈ F, V x
+
+theorem compact_iff_local_tests (T : Set (Set X)) (hc : Covers T)
+    (hm : LocalMeet T) (K : Set X) :
+    @IsCompact X (realize T hc hm) K ↔ FiniteLocalTests T K := by
+  classical
+  letI : TopologicalSpace X := realize T hc hm
+  constructor
+  · intro h V hV hx
+    apply h.elim_finite_subcover V (fun x => tests_open T hc hm _ (hV x))
+    intro x hxK
+    exact mem_iUnion.mpr ⟨⟨x,hxK⟩,hx ⟨x,hxK⟩⟩
+  · intro h
+    apply isCompact_iff_finite_subcover.mpr
+    intro I U ho hcov
+    have hw (x : K) : ∃ i : I, ∃ V ∈ T, x.val ∈ V ∧ V ⊆ U i := by
+      obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov x.property)
+      have hh : ∀ y ∈ U i, ∃ W ∈ T, y ∈ W ∧ W ⊆ U i := ho i
+      obtain ⟨V,hV,hx,hVU⟩ := hh x.val hi
+      exact ⟨i,V,hV,hx,hVU⟩
+    choose i V hVT hxV hsub using hw
+    obtain ⟨F,hF⟩ := h V hVT hxV
+    refine ⟨F.image i,?_⟩
+    intro x hx
+    obtain ⟨a,ha⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨haF,hxa⟩ := mem_iUnion.mp ha
+    exact mem_iUnion.mpr ⟨i a,mem_iUnion.mpr
+      ⟨Finset.mem_image.mpr ⟨a,haF,rfl⟩,hsub a hxa⟩⟩
+
+#print axioms continuous_iff_test_lift
+#print axioms compact_iff_local_tests
+
 #print axioms empty_iff_cover
 #print axioms union_iff_localMeet
 #print axioms idempotent
