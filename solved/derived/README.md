@@ -31,3 +31,7 @@ Reproduce from repository root: lake build P1004; lake env lean -DwarningAsError
 ## Improved general union bound and mixed finite/infinite case
 
 [Complete proof](shared-scale-union.md) · [Lean source](OrdinalUnion.lean) · [CI 48372783094](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48372783094). The uniform bound improves to min(beta+alpha,alpha+beta). All eleven audits passed, including finite_infinite_union_exact. Optimality for two infinite ranks remains unresolved here.
+
+## Nagata laminar certificate extraction
+
+[NagataCertificates.lean](NagataCertificates.lean) · [CI 48373247730](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48373247730). Verified laminar absorption, metric diameter/separation control, and reconstruction of an integer-valued metric satisfying Nagata N2_n from an explicitly assumed colored hierarchy. The newer thickening and hierarchy extension theorems are not yet included in this archived snapshot. The hierarchy construction from asdim and properness are not yet fully formalized. See [literature crosswalk and properness supplement](../../research/lviv-nagata-crosswalk.md).

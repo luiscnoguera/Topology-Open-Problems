@@ -29,4 +29,4 @@ Separate book-wide problem resolutions, proven derived theorems, conditional res
 
 ## New literature bridge
 
-[Lviv Nagata question](lviv-nagata-crosswalk.md): the Higes–Mitra construction uses laminar absorption and finite colors, giving a route from covering certificates to a coarse metric. The preprint numbering differs from the solution paper; do not silently identify printed book numbers. The Lean extraction is under test.
+[Lviv Nagata question](lviv-nagata-crosswalk.md): the Higes–Mitra construction uses laminar absorption and finite colors, giving a route from covering certificates to a coarse metric. The preprint numbering differs from the solution paper; do not silently identify printed book numbers. The core Lean extraction passed CI 48373247730 and is archived under solved/derived. Full hierarchy construction and properness remain formal proof obligations.

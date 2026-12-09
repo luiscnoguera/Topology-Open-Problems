@@ -11,3 +11,7 @@ The earlier colored sets meeting a later set are absorbed into it. A laminar fam
 The new branch nagata-laminar-certificates tests absorb_laminar, absorb_metric and hierarchical_nagata. The last theorem reconstructs an integer metric from a finite-color hierarchy under explicit cofinality, zero-level separation, one-level enlargement and nesting hypotheses. The pigeonhole step identifies two of n+2 points in the same color; nesting then establishes the Nagata inequality. These are extractions, not yet the complete construction from asdim or properness formalization. No priority claim.
 
 The next missing bridge is to build an infinite hierarchy of colored covers from finite asdim and verify the net/properness step. This is a promising calibration problem, unlike claiming a new open-problem resolution when a literature proof already exists.
+
+## Lean verification update
+
+The three core extractions passed [CI 48373247730](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48373247730); the exact verified source is archived in [NagataCertificates.lean](../solved/derived/NagataCertificates.lean). No sorryAx. The newer thickening and hierarchy extension theorems are not yet included in this archived snapshot.
