@@ -1,0 +1,30 @@
+name: P1004 Lean verification
+on:
+  push:
+    branches: [p1004-lean-verification, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Check extracted lemmas and audit axioms
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true P1004.lean | tee lean-verification.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' lean-verification.txt; then exit 1; fi
+      - name: Finite regression tests
+        run: python -m unittest discover -s tests -v
