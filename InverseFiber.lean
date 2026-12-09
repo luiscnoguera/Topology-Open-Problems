@@ -230,7 +230,10 @@ theorem relSep_iff_countableDenseFibers (f : S → T)
   · rintro ⟨D,_,hc,hd⟩
     refine ⟨f '' D,hc.image f,?_⟩
     intro x
-    exact closure_mono (fun y hy => ⟨y,hy,rfl⟩) (hd (Set.mem_univ x))
+    have hs : D ⊆ f ⁻¹' (f '' D) := by
+      intro y hy
+      exact ⟨y,hy,rfl⟩
+    exact closure_mono hs (hd (Set.mem_univ x))
   · rintro ⟨J,hJ,hd⟩
     letI : Countable J := hJ.to_subtype
     let A : J → Set S := fun t => f ⁻¹' {t.val}
@@ -240,7 +243,9 @@ theorem relSep_iff_countableDenseFibers (f : S → T)
       · intro hx
         obtain ⟨t,ht⟩ := Set.mem_iUnion.mp hx
         change f x=t.val at ht
-        exact ht.symm ▸ t.property
+        change f x ∈ J
+        rw [ht]
+        exact t.property
       · intro hx
         exact Set.mem_iUnion.mpr ⟨⟨f x,hx⟩,rfl⟩
     obtain ⟨D,_,hc,hcl⟩ := relSep_iUnion A (fun t => h t.val)
