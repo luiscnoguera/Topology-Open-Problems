@@ -230,7 +230,7 @@ namespace TopologyTransfers
 section SigmaCompact
 variable {X : Type u} [TopologicalSpace X] [T1Space X]
 
-omit [T1Space X] in
+omit [TopologicalSpace X] [T1Space X] in
 theorem stage_mono (N : X → Set X) {A B : Finset X} (h : A ⊆ B) :
     stage N A ⊆ stage N B := by
   intro x hx
@@ -243,8 +243,8 @@ theorem stage_open (N : X → Set X) (hN : ∀ x, IsOpen (N x)) (A : Finset X) :
     IsOpen (stage N A) :=
   isOpen_iUnion fun i => isOpen_iUnion fun _ => hN i
 
-omit [T1Space X] in
-theorem stage_union (N : X → Set X) (A B : Finset X) :
+omit [TopologicalSpace X] [T1Space X] in
+theorem stage_union [DecidableEq X] (N : X → Set X) (A B : Finset X) :
     stage N (A ∪ B) = stage N A ∪ stage N B := by
   classical
   ext x
