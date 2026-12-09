@@ -10,3 +10,5 @@ Coarse rank transfer: for f:X->Y with both uniform pair controls, choose a stric
 - [Coarse rank CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380575181)
 
 Coarse rank CI 48380575181 succeeded; [verified archive](../solved/derived/CoarseRank/README.md). The strengthened hierarchy remains experimental until its independent run succeeds.
+
+**Final CI:** 48380853882 succeeded, all fifteen audits passed. [Full alternative coarse characterization and proof](../solved/P1007/README.md) archived. The earlier pending wording is historical.

@@ -36,10 +36,11 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 |---:|---|---|---|
 | 1 | [P1003](solved/P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
 | 2 | [P1006](solved/P1006/README.md) — métrica propia de Nagata | Afirmativo, Higes–Mitra (2008); numeración de versión Lviv | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
-| 3 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
-| 4 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
-| 5 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
-| 6 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
+| 3 | [P1007](solved/P1007/README.md) — caracterización métrica de asdim | Sawicki (2013), resultado anterior; caracterización entera alternativa | [Verificado en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882) |
+| 4 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
+| 5 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
+| 6 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
+| 7 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
 

@@ -48,3 +48,5 @@ P1006 (chapter version) is reconstructed and verified, including the maximal sep
 The checked [P1010 transfer](../solved/derived/LipExtension/README.md) extends positive-cone certificates by group completion; the bound depends on diameter/separation. New [P1007 and coarse-rank extraction](linear-nagata-and-coarse-rank.md) uses strengthened laminar separation and scale reindexing. Pending CI is not counted as proof.
 
 Coarse reindexing is now checked: [rank transfer archive](../solved/derived/CoarseRank/README.md), CI 48380575181. It transports every ordinal upper bound via a strictly increasing scale control.
+
+The strengthened laminar hierarchy now yields [P1007's coarse integer-metric characterization](../solved/P1007/README.md), CI 48380853882. Same-color separation above the accumulated mesh gives diameter <=k and separation >=k in the level metric. Prior Sawicki remetrization is acknowledged; original topology is not preserved in general.

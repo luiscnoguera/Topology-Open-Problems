@@ -4,6 +4,7 @@
 |---|---|---|
 | [P1003](../P1003/README.md) | Bell–Nagórko (2018), antecedentes de Satkiewicz | Lean completa |
 | [P1006](../P1006/README.md) | Higes–Mitra (2008), numeración impresa pendiente | Lean completa |
+| [P1007](../P1007/README.md) | Sawicki (2013), remetrización gruesa y topológica | Caracterización entera gruesa alternativa, Lean completa |
 | [P1002](../P1002/README.md) | Wu–Zhu–Radul (2022) | Pendiente |
 | [P995](../P995/README.md) | van Mill (2009) | Pendiente |
 | [P1009](../P1009/README.md) | Repovš–Zarichnyi (2012) | Pendiente |
