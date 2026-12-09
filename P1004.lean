@@ -264,12 +264,16 @@ theorem residual_nonempty_iff_child (s : Finset ℕ) :
   · rintro ⟨t, r, hr, rfl, hb⟩
     refine ⟨{r}, by simp, ?_, ?_⟩
     · simpa using hr
-    · simpa [Finset.union_comm] using hb
+    · have heq : s ∪ {r} = insert r s := by
+        ext x
+        simp [or_comm]
+      rw [heq]
+      exact hb
 
 end Concrete
 
 section BlockCertificate
-variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+variable {X Y : Type u} [MetricSpace X] [MetricSpace Y]
 
 /-- Completed blocks may use only a subset of the requested scales.
 Any unused scales receive empty families. -/
@@ -363,7 +367,8 @@ theorem acc_rank_budget (W : A → Ordinal.{0} → Prop)
     (hs : ∀ a p, W a p → ∀ a', R a' a → ∃ q, q < p ∧ W a' q)
     (p : Ordinal.{0}) (a : A) (hw : W a p) :
     ∃ ha : Acc R a, ha.rank ≤ p := by
-  induction p using wellFounded_lt.induction generalizing a with
+  have hwf : WellFounded (fun x y : Ordinal.{0} => x < y) := wellFounded_lt
+  induction p using hwf.induction generalizing a with
   | h p ih =>
     have hmatch : ∀ a', R a' a → ∃ ha' : Acc R a', ha'.rank < p := by
       intro a' e
@@ -497,7 +502,7 @@ theorem radul_zero_iff (s : Finset ℕ) :
 end Root
 
 section Scheduler
-variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+variable {X Y : Type u} [MetricSpace X] [MetricSpace Y]
 
 /-- A completed-block certificate plus the unfinished block. Coverage of
 all consumed scales is unnecessary: unused scales receive empty families. -/
