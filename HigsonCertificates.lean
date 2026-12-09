@@ -87,7 +87,9 @@ theorem ratio_bound (a b c d r : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
         (mul_le_mul_of_nonneg_right h1 (by positivity))
         (mul_le_mul_of_nonneg_left h2 (by positivity))
       _ = r*T := by dsimp [T]; ring
-  have heq : r/S*(S*T)=r*T := by field_simp [ne_of_gt hS]
+  have heq : r/S*(S*T)=r*T := by
+    field_simp [ne_of_gt hS]
+    ring
   rwa [heq]
 
 theorem sep_control (A B : Set X) (x y : X) :
@@ -165,6 +167,7 @@ theorem higson_separator (o : X) (A B : Set X) (hA : A.Nonempty) (hB : B.Nonempt
     apply (div_lt_iff₀ hp).mpr
     rw [Metric.infDist_zero_of_mem hx]
     have hh := (div_lt_iff₀ hε).mp (hR x hfar)
+    rw [Metric.infDist_zero_of_mem hx] at hh
     nlinarith
 
 #print axioms distance_sum_grows
