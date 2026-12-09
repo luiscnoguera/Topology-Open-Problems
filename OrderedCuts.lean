@@ -43,6 +43,7 @@ theorem rect_open (hlo : ∀ a : X, IsOpen (Iio a))
     (hhi : ∀ a : X, IsOpen (Ioi a)) (i : Cut X) : IsOpen (rect i) :=
   ((hlo _).prod (hhi _)).union ((hhi _).prod (hlo _))
 
+omit [TopologicalSpace X] in
 theorem rect_cover {D : Set (X × X)} (hD : ∀ z ∈ D, z.1 ≠ z.2) :
     D ⊆ ⋃ i : Cut X, rect i := by
   intro z hz
