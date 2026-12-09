@@ -35,3 +35,7 @@ Sources: [Lviv chapter](https://www.academia.edu/121845275/Problems_from_the_Lvi
 ## Follow-up: explicit candidate ordinal bound
 
 The proposed task above now has a [written candidate proof](p1004-ordinal-product-bound.md). Satkiewicz's Sections 1.1–1.2 already establish the rank comparison, and his Theorem 7 supplies the consecutive-block construction. The follow-up makes the ordinal descent quantitative. See also [alternative abstractions and counterexamples](alternative-abstractions.md). The literature status and scientific priority of P1004 remain under investigation.
+
+## Follow-up (2026-12-09)
+
+The exact root-rank normalization, a rectangular-cover composition lemma and an ordinal-decreasing block scheduler are developed in [P1004-block-rank.md](P1004-block-rank.md). The argument gives a candidate explicit uniform bound, not just a research proposal. Satkiewicz already introduced the increasing obstruction tree and the successive-block mechanism in his 2013 preprint (Sections 1.2 and 2.2). Our candidate quantifies that mechanism; priority and formal verification are pending.
