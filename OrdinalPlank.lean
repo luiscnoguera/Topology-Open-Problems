@@ -145,7 +145,7 @@ end CompactApprox
 
 
 namespace OrdinalPlank
-open Set Topology
+open Set Topology Order
 noncomputable section
 abbrev O := Ordinal.{0}
 def p : O := (Cardinal.aleph 1).ord
@@ -273,7 +273,8 @@ theorem compact_rows_bounded (K : Set Z) (hK : IsCompact K) (hs : K ⊆ P) :
   refine ⟨iSup b,Ordinal.iSup_sequence_lt_omega1 b hb,?_⟩
   intro z hz
   obtain ⟨n,hn⟩ := Ordinal.lt_omega0.mp hz.2.2
-  exact ⟨(hEb n ⟨z,⟨hz.1,hn⟩,rfl⟩).trans (Ordinal.le_iSup b n),hz.2.2.le⟩
+  have hq : z.2 < q := hz.2.2
+  exact ⟨(hEb n ⟨z,⟨hz.1,hn⟩,rfl⟩).trans (Ordinal.le_iSup b n),hq.le⟩
 
 theorem not_AC : ¬ CompactApprox.AC X := by
   intro h
@@ -310,6 +311,7 @@ theorem ambient_test (B : Set X)
   exact ⟨x,h L hL hx,rfl⟩
 
 theorem weak_AC : CompactApprox.WeakAC X := by
+  classical
   apply CompactApprox.weakAC_iff_compact_closed_tests.mpr
   intro B hB
   let D : Set Z := (Subtype.val : X → Z) '' B
@@ -348,7 +350,9 @@ theorem weak_AC : CompactApprox.WeakAC X := by
         intro hz1
         have hz2 : z.2=q := hz.2.2
         have hzEq : z=x.val := Prod.ext (hz1.trans he.symm) (hz2.trans hq.symm)
-        exact hnot (hzEq ▸ hz.1)
+        apply hnot
+        rw [← hzEq]
+        exact hz.1
       obtain ⟨a,hap,ha⟩ := compact_bound E hE hltE
       have hchoose (n : ℕ) : ∃ z : Z, z ∈ D ∧ a < z.1 ∧ (n : O) < z.2 := by
         let V : Set Z := Ioi a ×ˢ Ioi (n : O)
@@ -356,7 +360,6 @@ theorem weak_AC : CompactApprox.WeakAC X := by
         have hxV : x.val ∈ V := ⟨by simpa [he] using hap,by simpa [hq] using Ordinal.nat_lt_omega0 n⟩
         obtain ⟨z,hzV,hzD⟩ := mem_closure_iff.mp hxD V hV hxV
         exact ⟨z,hzD,hzV.1,hzV.2⟩
-      classical
       choose z hzD hza hzn using hchoose
       have hzP (n : ℕ) : z n ∈ P := by
         obtain ⟨y,_,hy⟩ := hzD n
@@ -382,15 +385,19 @@ theorem weak_AC : CompactApprox.WeakAC X := by
       have hG : IsCompact G := hF.image continuous_snd
       have hGne : G.Nonempty := ⟨(z 0).2,z 0,subset_closure (mem_range_self 0),rfl⟩
       obtain ⟨m,hm⟩ := hG.exists_isGreatest hGne
-      have hmq : m≤q := by obtain ⟨y,hy,rfl⟩ := hm.1; exact (hFK hy).2
-      have hqm : q≤m := by
+      have hmq : m ≤ q := by
+        obtain ⟨y,hy,rfl⟩ := hm.1
+        exact (hFK hy).2
+      have hqm : q ≤ m := by
         apply Ordinal.omega0_le.mpr
         intro n
         exact (hzn n).le.trans (hm.2 ⟨z n,subset_closure (mem_range_self n),rfl⟩)
       obtain ⟨y,hy,hyq⟩ := hm.1
       have hyq' : y.2=q := hyq.trans (le_antisymm hmq hqm)
-      have hyD : y ∈ D := htest K hK hKP
-        (closure_mono (by rintro _ ⟨n,rfl⟩; exact ⟨hzD n,hzK n⟩) hy)
+      have hRD : range z ⊆ D ∩ K := by
+        rintro _ ⟨n,rfl⟩
+        exact ⟨hzD n,hzK n⟩
+      have hyD : y ∈ D := htest K hK hKP (closure_mono hRD hy)
       have hya : y.1≤a := ha ⟨y,⟨hyD,⟨(hKP (hFK hy)).1,hyq'⟩⟩,rfl⟩
       exact (not_le_of_gt (lt_succ a)) ((hFK hy).1.1.trans hya)
   obtain ⟨y,hy,hyx⟩ := hmem
@@ -409,7 +416,8 @@ theorem countable_cover_finite {Y : Type*} [TopologicalSpace Y]
   classical
   by_contra hn
   have hw (n : ℕ) : ∃ y : Y, ∀ k ≤ n, y ∉ U k := by
-    have hne := fun h => hn ⟨Finset.range (n+1),h⟩
+    have hne : (⋃ k ∈ Finset.range (n+1), U k) ≠ Set.univ :=
+      fun h => hn ⟨Finset.range (n+1),h⟩
     have he : ¬ (Set.univ : Set Y) ⊆ ⋃ k ∈ Finset.range (n+1), U k := by
       intro h
       exact hne (Set.Subset.antisymm (Set.subset_univ _) h)
