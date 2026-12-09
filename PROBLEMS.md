@@ -40,3 +40,5 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 **P1008 vector variant:** project-developed negative proof, [verified archive](solved/derived/P1008Vector/README.md); priority unverified. Nonabelian left-invariant version remains unresolved in this project.
 
 **P1008 left-invariant case:** [verified abstract free-group construction](solved/derived/LeftWordCost/README.md) gives a positive finite discrete case and proves discontinuity of this operator on nondiscrete generator spaces. The general compact metrizable case remains unresolved here.
+
+**P1011(c):** [verified countable-idempotent special case](solved/derived/InverseFiber/README.md). General Lawson separable-semiltattice case remains unresolved here.

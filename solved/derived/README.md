@@ -21,6 +21,7 @@ These are not additional solved numbered book problems. Each directory gives the
 | [P1008 vector/bi-invariant variants](P1008Vector/README.md) | Negative answers, two independent formal proofs; left invariance remains open here | [48398928148](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48398928148), [48398723231](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48398723231) |
 | [P1008 left-invariant word construction](LeftWordCost/README.md) | Algebraic extension, positive finite discrete case, precise continuity obstruction | [48402179421](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48402179421) |
 | [Stretched cut basis](StretchCutBasis/README.md) | lambda <= K Lambda for a cut certificate of stretch K; finite tree corollary | [48402238124](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48402238124) |
+| [P1011 countable fibers](InverseFiber/README.md) | (Hereditary) separability when the idempotent set is countable | [48406308142](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48406308142) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
 
