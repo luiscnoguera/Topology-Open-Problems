@@ -12,7 +12,7 @@ A research laboratory for the problems collected in Elliott Pearl (ed.), *Open P
 
 The [publisher's contents](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) identify 70 chapters in nine parts. This repository starts with a selected, source-linked audit, not an exhaustive transcription or a complete classification of the book. Unreviewed problems are not automatically open. We preserve the book's numbering where verified and use chapter-qualified names elsewhere.
 
-The initial audit identifies three published ZFC resolutions, one established independence result, one preliminary conditional announcement and two research-status entries. Related literature is kept separately until its exact correspondence to the book is checked. No original solution or Lean-verified result is claimed at this stage.
+The initial audit identifies three published ZFC resolutions, one established independence result, one preliminary conditional announcement and two research-status entries. Related literature is kept separately until its exact correspondence to the book is checked. No externally validated original solution or Lean-verified result is claimed at this stage. A candidate affirmative proof for P1004 has since been developed; its exact ordinal estimate and finite controls are in the research notes.
 
 ## First candidate theorem: P1004
 
@@ -23,6 +23,10 @@ A [quantitative product proof](research/p1004-ordinal-product-bound.md) develops
 ```
 
 In particular F(xi)=(xi+1)·xi+xi would answer Question 1004 affirmatively. This is a complete written candidate argument, awaiting independent expert review, prior-art assessment and Lean verification. It is not included in the externally resolved count. The [alternative abstractions](research/alternative-abstractions.md) record a colored-chain reformulation and two counterexamples to naive uniformization. Finite combinatorial regression tests passed on 26 hereditary spreading families (676 ordered pairs, 8,781 strict edge checks), plus 275 length-threshold checks. Run `python -m unittest discover -s tests -v`. Finite tests are not a proof of the ordinal theorem.
+
+## Candidate proof under review
+
+[Problem 1004: quantitative block-rank bound](research/P1004-block-rank.md) proposes a uniform countable ordinal bound for the transfinite asymptotic dimension of products. It combines the known covering-block construction with an ordinal decreasing potential. The [finite scheduler test](experiments/test_block_rank.py) passed 625 tree-pair cases and 13,600 transition checks; it is not a proof of the transfinite theorem. Independent review, priority research and Lean formalization are pending.
 
 ## Research principle
 
