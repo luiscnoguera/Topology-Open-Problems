@@ -12,4 +12,11 @@ Application: P20 obtains a countable network by finite local test compression; c
 
 [Lean source](ObservationTopology.lean) · [CI 48422614319](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48422614319) at a8874bfdd9d656479f2848f2a28c00b73dba4daf. Six printed audits: empty_iff_cover, union_iff_localMeet, idempotent, closure_realize, exact_reconstruction, topology_reconstruction. Only propext, Classical.choice, Quot.sound; no sorryAx.
 
-Further experimental extensions (continuity, compactness, limitation of single-witness closure) are tested separately on common-observation-topology; do not count as accepted before successful integrated audit.
+
+## Morphisms, compactness, and a necessary limit of the abstraction
+
+The extended module at c87e305f6486397515b761eeec8b263d53267f31 verifies two additional exact equivalences. Continuity between realized observation spaces is equivalent to local lifting of every target test V containing f(x): there is a source test U containing x with f(U)⊆V. A set K is compact iff every assignment of a test V_x containing x to each x∈K has a finite subfamily covering K. The forward direction is compactness; the reverse refines an arbitrary open cover pointwise by tests and lifts the finite test selection back to the original open cover.
+
+The last theorem, single_witness_closure_forces_all_closed, proves that if ordinary closure of every set A in a T1 space is expressible as {x:∃y∈A, R(x,y)} for one fixed relation R, then every subset is closed. Indeed, a witness y gives x∈closure({y})={y}, so x∈A. Thus such an existential saturation represents ordinary closure in a T1 space only when the space is discrete. It is necessary to retain the universal neighborhood quantifier in our common framework. This formally excludes a tempting but invalid generalization of the star calculus.
+
+[Integrated CI 48422870600](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48422870600): nine printed audits, only the standard Lean axioms, no sorryAx. The earlier experimental qualification is superseded. These are classical mechanisms formalized as infrastructure, not new resolutions of numbered problems.
