@@ -1248,12 +1248,14 @@ theorem bary_embed (v : A → V) (a : A) : bary v (embed a)=v a := by
 theorem norm_pseudo (N : V → ℝ) (h : NormLike N) (v : A → V) :
     Pseudo (fun x y : X => N (bary v x-bary v y)) := by
   obtain ⟨hn,hz,hs,ht⟩ := h
-  refine ⟨fun _ _ => hn _,fun x => by rw [sub_self,hz],?_,?_⟩
+  refine ⟨fun _ _ => hn _,fun x => by dsimp; rw [sub_self,hz],?_,?_⟩
   · intro x y
+    dsimp
     have he : bary v x-bary v y=(-1:ℝ) • (bary v y-bary v x) := by module
     rw [he,hs]
     norm_num
   · intro x y z
+    dsimp
     rw [show bary v x-bary v z=(bary v x-bary v y)+(bary v y-bary v z) by abel]
     exact ht _ _
 
@@ -1268,7 +1270,7 @@ theorem norm_bound (N : V → ℝ) (h : NormLike N) (v : A → V) (L : ℝ)
     simpa using mul_le_mul_of_nonneg_left hd hL
   have hhalf (a b : A) : N ((1/2:ℝ) • (v a-v b))≤L*(1/2) := by
     rw [hs]
-    norm_num
+    rw [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
     linarith [hu a b]
   by_cases he : x=y
   · subst y
@@ -1293,7 +1295,7 @@ theorem norm_bound (N : V → ℝ) (h : NormLike N) (v : A → V) (L : ℝ)
       rw [hdist,show bary v x-bary v y=(1/2:ℝ) •
           ((v (ends x).1-v (ends y).1)+(v (ends x).2-v (ends y).2)) by
             unfold bary; module,hs,mul_one]
-      norm_num
+      rw [abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)]
       linarith [ht (v (ends x).1-v (ends y).1) (v (ends x).2-v (ends y).2),
         hu (ends x).1 (ends y).1,hu (ends x).2 (ends y).2]
 
