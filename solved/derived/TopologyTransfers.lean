@@ -312,3 +312,210 @@ theorem sigma_compact_kernel (N : X → Set X)
 end SigmaCompact
 #print axioms sigma_compact_kernel
 end TopologyTransfers
+
+
+namespace TopologyTransfers
+section EfimovBridge
+open Filter
+variable {X : Type u} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+
+/-- In mathlib the compact Hausdorff space of ultrafilters on a discrete
+type is a model of its Stone-Cech compactification. -/
+theorem trace_ultrafilter_mem (s : ℕ → X) (U : Set X)
+    (hU : IsClopen U) (b : Ultrafilter ℕ) :
+    Ultrafilter.extend s b ∈ U ↔ s ⁻¹' U ∈ b := by
+  have ht := (ultrafilter_extend_eq_iff (f := s) (b := b)
+    (c := Ultrafilter.extend s b)).mp rfl
+  constructor
+  · intro hx
+    exact ht (hU.isOpen.mem_nhds hx)
+  · intro h
+    by_contra hx
+    have hcomp : s ⁻¹' Uᶜ ∈ b := ht (hU.compl.isOpen.mem_nhds hx)
+    exact (Ultrafilter.compl_mem_iff_not_mem.mp hcomp) h
+
+/-- The full trace criterion implies an injective continuous Stone-Cech
+extension, using separation of distinct ultrafilters by a subset of ℕ. -/
+theorem full_trace_injective_extend (s : ℕ → X) (hs : FullTrace s) :
+    Function.Injective (Ultrafilter.extend s) := by
+  intro a b hab
+  rw [← Ultrafilter.coe_le_coe]
+  intro A hA
+  obtain ⟨U, hU, hu⟩ := hs A
+  have he : s ⁻¹' U = A := Set.ext hu
+  have hb : Ultrafilter.extend s b ∈ U :=
+    (trace_ultrafilter_mem s U hU b).mpr (he.symm ▸ hA)
+  have ha : s ⁻¹' U ∈ a :=
+    (trace_ultrafilter_mem s U hU a).mp (hab.symm ▸ hb)
+  rwa [he] at ha
+
+/-- An injective extension separates the closures of complementary
+subranges by disjoint compact images of basic clopens. -/
+theorem extend_disjoint_closures (s : ℕ → X)
+    (hs : Function.Injective (Ultrafilter.extend s)) (A : Set ℕ) :
+    Disjoint (closure (s '' A)) (closure (s '' Aᶜ)) := by
+  let E := Ultrafilter.extend s
+  let U : Set (Ultrafilter ℕ) := {b | A ∈ b}
+  let V : Set (Ultrafilter ℕ) := {b | Aᶜ ∈ b}
+  have hU : IsClosed (E '' U) :=
+    ((ultrafilter_isClosed_basic A).isCompact.image (continuous_ultrafilter_extend s)).isClosed
+  have hV : IsClosed (E '' V) :=
+    ((ultrafilter_isClosed_basic Aᶜ).isCompact.image (continuous_ultrafilter_extend s)).isClosed
+  have he (n : ℕ) : E (pure n) = s n :=
+    congrFun (ultrafilter_extend_extends s) n
+  have h1 : closure (s '' A) ⊆ E '' U := by
+    apply closure_minimal _ hU
+    rintro x ⟨n, hn, rfl⟩
+    exact ⟨pure n, by simpa [U, Ultrafilter.mem_pure] using hn, he n⟩
+  have h2 : closure (s '' Aᶜ) ⊆ E '' V := by
+    apply closure_minimal _ hV
+    rintro x ⟨n, hn, rfl⟩
+    exact ⟨pure n, by simpa [V, Ultrafilter.mem_pure] using hn, he n⟩
+  apply Set.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨a, ha, hax⟩ := h1 hx
+  obtain ⟨b, hb, hbx⟩ := h2 hy
+  have hab : a = b := hs (hax.trans hbx.symm)
+  subst b
+  exact (Ultrafilter.compl_mem_iff_not_mem.mp hb) ha
+
+theorem full_trace_iff_injective_extend (hb : ClopenBasis (X := X)) (s : ℕ → X) :
+    FullTrace s ↔ Function.Injective (Ultrafilter.extend s) :=
+  ⟨full_trace_injective_extend s, fun h =>
+    (full_trace_iff_disjoint_closures hb s).mpr (extend_disjoint_closures s h)⟩
+
+/-- Any continuous injection from beta N is determined by its restriction
+to the dense principal ultrafilters. -/
+theorem ultrafilter_copy_iff_full_trace (hb : ClopenBasis (X := X)) :
+    (∃ f : Ultrafilter ℕ → X, Continuous f ∧ Function.Injective f) ↔
+      ∃ s : ℕ → X, FullTrace s := by
+  constructor
+  · rintro ⟨f, hf, hi⟩
+    let s : ℕ → X := fun n => f (pure n)
+    have he : Ultrafilter.extend s = f := by
+      apply Continuous.ext_on denseRange_pure (continuous_ultrafilter_extend s) hf
+      rintro _ ⟨n, rfl⟩
+      exact congrFun (ultrafilter_extend_extends s) n
+    exact ⟨s, (full_trace_iff_injective_extend hb s).mpr (he.symm ▸ hi)⟩
+  · rintro ⟨s, hs⟩
+    exact ⟨Ultrafilter.extend s, continuous_ultrafilter_extend s,
+      full_trace_injective_extend s hs⟩
+
+/-- Exact reformulation of the zero-dimensional obstruction:
+neither an injective convergent sequence nor a beta-N copy. -/
+theorem efimov_trace_reduction (hb : ClopenBasis (X := X)) :
+    ((∀ s : ℕ → X, Function.Injective s → ¬ ∃ x, Converges s x) ∧
+      ¬ ∃ f : Ultrafilter ℕ → X, Continuous f ∧ Function.Injective f) ↔
+    ((∀ s : ℕ → X, Function.Injective s → ∃ U : Set X, IsClopen U ∧ Splits s U) ∧
+      ∀ s : ℕ → X, ¬ FullTrace s) := by
+  classical
+  rw [ultrafilter_copy_iff_full_trace hb]
+  constructor
+  · rintro ⟨hn, ht⟩
+    refine ⟨?_, fun s hs => ht ⟨s, hs⟩⟩
+    intro s hi
+    by_contra h
+    apply hn s hi
+    apply (no_split_iff_converges hb s).mp
+    exact fun U hU hs => h ⟨U, hU, hs⟩
+  · rintro ⟨hn, ht⟩
+    refine ⟨?_, ?_⟩
+    · intro s hi hs
+      obtain ⟨U, hU, hu⟩ := hn s hi
+      exact (no_split_iff_converges hb s).mpr hs U hU hu
+    · rintro ⟨s, hs⟩
+      exact ht s hs
+
+end EfimovBridge
+#print axioms full_trace_iff_injective_extend
+#print axioms ultrafilter_copy_iff_full_trace
+#print axioms efimov_trace_reduction
+end TopologyTransfers
+
+
+namespace TopologyTransfers
+
+section FiniteTrace
+variable {X : Type u} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+
+/-- Finite tests of full trace cannot distinguish any injective sequence
+in a compact Hausdorff space with a clopen basis from a beta-N sequence. -/
+theorem finite_trace_realized (hb : ClopenBasis (X := X)) (s : ℕ → X)
+    (hi : Function.Injective s) (I J : Set ℕ)
+    (hI : I.Finite) (hJ : J.Finite) (hd : Disjoint I J) :
+    ∃ U : Set X, IsClopen U ∧
+      (∀ n ∈ I, s n ∈ U) ∧ (∀ n ∈ J, s n ∉ U) := by
+  have hdis : Disjoint (s '' I) (s '' J) := by
+    apply Set.disjoint_left.mpr
+    rintro x ⟨i, hiI, rfl⟩ ⟨j, hjJ, he⟩
+    have heq : j = i := hi he
+    subst j
+    exact Set.disjoint_left.mp hd hiI hjJ
+  obtain ⟨U, hU, h1, h2⟩ := clopen_separator hb
+    (hI.image s).isClosed (hJ.image s).isClosed hdis
+  exact ⟨U, hU, fun n hn => h1 ⟨n, hn, rfl⟩,
+    fun n hn hmem => h2 hmem ⟨n, hn, rfl⟩⟩
+
+end FiniteTrace
+
+section PairCountermodel
+
+/-- An algebra of traces allowing finite exceptions to equality
+on the pairs (2n,2n+1). This is a combinatorial countermodel, not
+a construction of an Efimov compactum. -/
+def PairTrace (A : Set ℕ) : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, (2*n ∈ A ↔ 2*n+1 ∈ A)
+
+theorem pairTrace_compl {A : Set ℕ} (h : PairTrace A) : PairTrace Aᶜ := by
+  obtain ⟨N, hN⟩ := h
+  exact ⟨N, fun n hn => not_congr (hN n hn)⟩
+
+theorem pairTrace_union {A B : Set ℕ} (hA : PairTrace A) (hB : PairTrace B) :
+    PairTrace (A ∪ B) := by
+  obtain ⟨N, hN⟩ := hA
+  obtain ⟨M, hM⟩ := hB
+  refine ⟨max N M, ?_⟩
+  intro n hn
+  exact or_congr (hN n ((le_max_left _ _).trans hn))
+    (hM n ((le_max_right _ _).trans hn))
+
+theorem pairTrace_finset (A : Finset ℕ) : PairTrace (A : Set ℕ) := by
+  refine ⟨A.sup id + 1, ?_⟩
+  intro n hn
+  have h1 : 2*n ∉ A := by
+    intro h
+    have hle : 2*n ≤ A.sup id := Finset.le_sup (f := id) h
+    omega
+  have h2 : 2*n+1 ∉ A := by
+    intro h
+    have hle : 2*n+1 ≤ A.sup id := Finset.le_sup (f := id) h
+    omega
+  simp [h1, h2]
+
+theorem pairTrace_not_full :
+    ¬ PairTrace {n : ℕ | n % 2 = 0} := by
+  rintro ⟨N, hN⟩
+  have h := hN N le_rfl
+  change (2*N) % 2 = 0 ↔ (2*N+1) % 2 = 0 at h
+  omega
+
+/-- Every trace on the even subsequence is realized by a saturated
+set of pairs, although the entire algebra is proper. -/
+theorem pairTrace_even_full (S : Set ℕ) :
+    ∃ A : Set ℕ, PairTrace A ∧ ∀ n, 2*n ∈ A ↔ n ∈ S := by
+  refine ⟨{m | m / 2 ∈ S}, ⟨0, ?_⟩, ?_⟩
+  · intro n hn
+    change (2*n)/2 ∈ S ↔ (2*n+1)/2 ∈ S
+    have h : (2*n)/2 = (2*n+1)/2 := by omega
+    rw [h]
+  · intro n
+    change (2*n)/2 ∈ S ↔ n ∈ S
+    have h : (2*n)/2 = n := by omega
+    rw [h]
+
+end PairCountermodel
+#print axioms finite_trace_realized
+#print axioms pairTrace_finset
+#print axioms pairTrace_not_full
+#print axioms pairTrace_even_full
+end TopologyTransfers

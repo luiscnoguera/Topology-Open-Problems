@@ -6,7 +6,7 @@ These are not additional resolved numbered problems. Each source is an exact sna
 |---|---|---|
 | [OrdinalUnion.lean](OrdinalUnion.lean) | trasdim(A union B) <= min(beta+1+alpha,alpha+1+beta), for inherited metrics | [48368283533](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48368283533) |
 | [QuantitativeFibering.lean](QuantitativeFibering.lean) | trasdim(X) <= (beta+1)*alpha+beta under a strictly increasing integral control function and a uniform obstruction rank for preimages of bounded base sets; projection specialization | [48369666989](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48369666989) |
-| [TopologyTransfers.lean](TopologyTransfers.lean) | sigma-compact T1 spaces admit a closed discrete neighborhood kernel; partial clopen-trace equivalences for Efimov | [48368110265](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48368110265) |
+| [TopologyTransfers.lean](TopologyTransfers.lean) | sigma-compact T1 spaces admit a closed discrete neighborhood kernel; exact clopen-trace/ultrafilter reduction for zero-dimensional Efimov, finite-pattern limitation and pair-algebra countermodel | [48370464854](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48370464854) |
 
 ## Arguments
 
@@ -19,3 +19,5 @@ D-space: cover successive compact residuals by finitely many assigned neighborho
 Efimov: absence of a splitting clopen is equivalent to convergence in a compact clopen-basis space; full clopen traces are equivalent to disjoint closures of complementary subranges. These are reductions, not a construction of an Efimov compactum.
 
 Reproduce from repository root: lake build P1004; lake env lean -DwarningAsError=true solved/derived/OrdinalUnion.lean (similarly for the other two modules).
+
+[Efimov exact reduction and countermodel notes](efimov-ultrafilter-bridge.md). The archived TopologyTransfers module now includes all thirteen successful audits. The global existence problem remains unresolved.
