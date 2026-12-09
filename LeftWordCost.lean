@@ -363,3 +363,145 @@ end Complete
 #print axioms length_restrict
 #print axioms length_opposite
 end LeftWordCost
+
+
+namespace LeftWordCost
+section MetricCompletion
+variable {A : Type u} [DecidableEq A]
+
+/-- A positive star radius chosen linearly from the input metric. -/
+def radius (d : A → A → ℝ) (o b : A) (x : A) : ℝ :=
+  d x o+d o b
+
+theorem radius_add (d e : A → A → ℝ) (o b : A) :
+    radius (d+e) o b=radius d o b+radius e o b := by
+  funext x
+  simp only [radius,Pi.add_apply]
+  ring
+
+theorem radius_smul (t : ℝ) (d : A → A → ℝ) (o b : A) :
+    radius (t • d) o b=t • radius d o b := by
+  funext x
+  simp only [radius,Pi.smul_apply,smul_eq_mul]
+  ring
+
+def Genuine (d : A → A → ℝ) : Prop :=
+  (∀ x, d x x=0) ∧ (∀ x y, 0≤d x y) ∧
+  (∀ x y, d x y=d y x) ∧ (∀ x y z, d x z≤d x y+d y z) ∧
+  ∀ x y, x≠y → 0<d x y
+
+def starOf (d : A → A → ℝ) (o b : A) (h : Genuine d) : StarData A where
+  d := d
+  s := radius d o b
+  dz := h.1
+  dn := h.2.1
+  ds := h.2.2.1
+  dt := h.2.2.2.1
+  sn := fun x => add_nonneg (h.2.1 x o) (h.2.1 o b)
+  st := by
+    intro x y
+    unfold radius
+    linarith [h.2.2.2.1 x y o]
+  cap := by
+    intro x y
+    unfold radius
+    linarith [h.2.2.2.1 x o y,h.2.2.1 o y,h.2.1 o b]
+
+def extension (o b : A) (d : A → A → ℝ) (x y : FreeGroup A) : ℝ :=
+  length d (radius d o b) (x⁻¹*y)
+
+theorem extension_add (o b : A) (d e : A → A → ℝ) :
+    extension o b (d+e)=extension o b d+extension o b e := by
+  funext x y
+  simp only [extension,radius_add,length_add,Pi.add_apply]
+
+theorem extension_smul (o b : A) (t : ℝ) (d : A → A → ℝ) :
+    extension o b (t • d)=t • extension o b d := by
+  funext x y
+  simp only [extension,radius_smul,length_smul,Pi.smul_apply,smul_eq_mul]
+
+theorem extension_left (o b : A) (d : A → A → ℝ) (g x y : FreeGroup A) :
+    extension o b d (g*x) (g*y)=extension o b d x y := by
+  unfold extension
+  congr 1
+  group
+
+theorem extension_metric (o b : A) (hob : o≠b) (d : A → A → ℝ) (h : Genuine d) :
+    (∀ x y, 0≤extension o b d x y) ∧
+    (∀ x y, extension o b d x y=0 ↔ x=y) ∧
+    (∀ x y, extension o b d x y=extension o b d y x) ∧
+    (∀ x y z, extension o b d x z≤extension o b d x y+extension o b d y z) ∧
+    (∀ a c, extension o b d (FreeGroup.of a) (FreeGroup.of c)=d a c) := by
+  let D := starOf d o b h
+  have hp (a : A) : 0<D.s a := by
+    change 0<d a o+d o b
+    exact add_pos_of_nonneg_of_pos (h.2.1 a o) (h.2.2.2.2 o b hob)
+  have hn (g : FreeGroup A) : 0≤length D.d D.s g :=
+    cost_nonneg D g.toWord
+  refine ⟨?_,?_,?_,?_,?_⟩
+  · intro x y
+    exact hn _
+  · intro x y
+    change length D.d D.s (x⁻¹*y)=0 ↔ x=y
+    constructor
+    · intro hz
+      by_contra hxy
+      have hg : x⁻¹*y≠1 := by
+        intro he
+        apply hxy
+        have hh := congrArg (fun g => x*g) he
+        simpa [mul_assoc] using hh.symm
+      have hpos := length_pos D h.2.2.2.2 hp (x⁻¹*y) hg
+      linarith
+    · rintro rfl
+      rw [inv_mul_cancel,length_zero D]
+  · intro x y
+    change length D.d D.s (x⁻¹*y)=length D.d D.s (y⁻¹*x)
+    rw [← length_inv D (x⁻¹*y)]
+    congr 1
+    group
+  · intro x y z
+    change length D.d D.s (x⁻¹*z)≤length D.d D.s (x⁻¹*y)+length D.d D.s (y⁻¹*z)
+    have he : (x⁻¹*y)*(y⁻¹*z)=x⁻¹*z := by group
+    rw [← he]
+    exact length_subadd D _ _
+  · intro a c
+    exact length_restrict D a c
+
+/-- This particular algebraic construction can be continuous only when
+the generator space is discrete. No impossibility for other extensions
+is asserted. -/
+theorem continuity_forces_discrete [TopologicalSpace A]
+    [TopologicalSpace (FreeGroup A)] [IsTopologicalGroup (FreeGroup A)]
+    (o b : A) (hob : o≠b) (d : A → A → ℝ) (h : Genuine d)
+    (hof : Continuous (FreeGroup.of : A → FreeGroup A))
+    (hcont : Continuous (length d (radius d o b))) :
+    ∀ a : A, IsOpen ({a} : Set A) := by
+  let D := starOf d o b h
+  intro a
+  let f : A → ℝ := fun c => length d (radius d o b) (FreeGroup.of a*(FreeGroup.of c)⁻¹)
+  have hf : Continuous f := hcont.comp (continuous_const.mul hof.inv)
+  have hp : 0 < D.s a := by
+    change 0<d a o+d o b
+    exact add_pos_of_nonneg_of_pos (h.2.1 a o) (h.2.2.2.2 o b hob)
+  have he : f ⁻¹' Set.Iio (D.s a) = {a} := by
+    ext c
+    change f c < D.s a ↔ c=a
+    constructor
+    · intro hc
+      by_contra hne
+      have hv : f c = D.s a+D.s c := length_opposite D a c (Ne.symm hne)
+      linarith [D.sn c]
+    · rintro rfl
+      change length D.d D.s (FreeGroup.of a*(FreeGroup.of a)⁻¹)<D.s a
+      rw [mul_inv_cancel,length_zero D]
+      exact hp
+  rw [← he]
+  exact hf.isOpen_preimage _ isOpen_Iio
+
+end MetricCompletion
+#print axioms extension_metric
+#print axioms extension_left
+#print axioms extension_add
+#print axioms continuity_forces_discrete
+end LeftWordCost
