@@ -334,6 +334,7 @@ theorem signed_cone_transfer (C : ℝ) (hC : 0 ≤ C) (T : KernelExtension A C)
   refine ⟨E,?_,?_,?_,?_⟩
   · intro f x
     change V (posPart (center f)) x.val - V (posPart (-(center f))) x.val + f a = f x
+    dsimp only [V]
     rw [he _ (pos_nonneg _) (hposzero f) x,he _ (pos_nonneg _) (hnegzero f) x,
       pos_difference]
     dsimp [center]
