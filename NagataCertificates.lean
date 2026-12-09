@@ -509,3 +509,173 @@ end CoarseMetric
 #print axioms colored_nagata_metric
 #print axioms finite_ball_transfer
 end NagataCertificates
+
+
+namespace NagataCertificates
+open P1004
+section ProperNet
+variable {X : Type u} [MetricSpace X]
+
+def NetSeparated (Z : Set X) : Prop :=
+  ∀ x ∈ Z, ∀ y ∈ Z, x ≠ y → 1 ≤ dist x y
+
+theorem exists_separated_net :
+    ∃ Z : Set X, NetSeparated Z ∧ ∀ x : X, ∃ z : Z, dist x z.val < 1 := by
+  classical
+  let S : Set (Set X) := {Z | NetSeparated Z}
+  have hchain : ∀ c ⊆ S, IsChain (· ⊆ ·) c → ∃ ub ∈ S, ∀ s ∈ c, s ⊆ ub := by
+    intro c hc h
+    refine ⟨⋃₀ c, ?_, fun s hs x hx => Set.mem_sUnion.mpr ⟨s, hs, hx⟩⟩
+    intro x hx y hy hne
+    obtain ⟨A, hA, hxA⟩ := Set.mem_sUnion.mp hx
+    obtain ⟨B, hB, hyB⟩ := Set.mem_sUnion.mp hy
+    rcases h.total hA hB with hab | hba
+    · exact hc hB x (hab hxA) y hyB hne
+    · exact hc hA x hxA y (hba hyB) hne
+  obtain ⟨Z, hZ⟩ := zorn_subset S hchain
+  refine ⟨Z, hZ.prop, ?_⟩
+  intro x
+  by_contra hn
+  have hfar : ∀ y ∈ Z, 1 ≤ dist x y := by
+    intro y hy
+    exact le_of_not_gt (fun h => hn ⟨⟨y,hy⟩,h⟩)
+  have hnew : insert x Z ∈ S := by
+    intro a ha b hb hne
+    rcases Set.mem_insert_iff.mp ha with hax | ha
+    · subst a
+      rcases Set.mem_insert_iff.mp hb with hbx | hb
+      · exact (hne hbx.symm).elim
+      · exact hfar b hb
+    · rcases Set.mem_insert_iff.mp hb with hbx | hb
+      · subst b
+        rw [dist_comm]
+        exact hfar a ha
+      · exact hZ.prop a ha b hb hne
+  have he : Z = insert x Z := hZ.eq_of_subset hnew (Set.subset_insert x Z)
+  have hx : x ∈ Z := he.symm ▸ Set.mem_insert x Z
+  exact hn ⟨⟨x,hx⟩, by simp⟩
+
+theorem separated_balls_finite [ProperSpace X] (Z : Set X) (hZ : NetSeparated Z)
+    (z : Z) (R : ℝ) : {y : Z | dist z y ≤ R}.Finite := by
+  classical
+  let K := Metric.closedBall z.val R
+  have hK : IsCompact K := isCompact_closedBall _ _
+  have hcov : K ⊆ ⋃ x : X, Metric.ball x (1/3 : ℝ) := by
+    intro x hx
+    exact Set.mem_iUnion.mpr ⟨x, by simp [Metric.mem_ball]⟩
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover
+    (fun x : X => Metric.ball x (1/3 : ℝ)) (fun _ => Metric.isOpen_ball) hcov
+  let A := {y : Z | dist z y ≤ R}
+  have hchoose (y : A) : ∃ q ∈ t, dist y.val.val q < (1/3 : ℝ) := by
+    have hy : y.val.val ∈ K := by
+      change dist y.val.val z.val ≤ R
+      rw [dist_comm]
+      exact y.property
+    obtain ⟨q, hq⟩ := Set.mem_iUnion.mp (ht hy)
+    obtain ⟨hqt, hyq⟩ := Set.mem_iUnion.mp hq
+    exact ⟨q,hqt,hyq⟩
+  choose p hp hp' using hchoose
+  let j : A → {q // q ∈ t} := fun y => ⟨p y, hp y⟩
+  have hj : Function.Injective j := by
+    intro a b hab
+    have he : p a = p b := congrArg Subtype.val hab
+    have ha := hp' a
+    have hb := hp' b
+    have hdist := dist_triangle a.val.val (p a) b.val.val
+    rw [he, dist_comm (p b) b.val.val] at hdist
+    have hab' : a.val.val = b.val.val := by
+      by_contra hn
+      have hsep := hZ _ a.val.property _ b.val.property hn
+      linarith
+    exact Subtype.ext (Subtype.ext hab')
+  letI : Finite A := Finite.of_injective j hj
+  exact Set.toFinite _
+
+theorem colored_restrict (Z : Set X) {n : ℕ} (h : ColoredCovers X n) :
+    ColoredCovers Z n := by
+  intro r hr
+  obtain ⟨F,D,hD,hb,hs,hc⟩ := h r hr
+  let G : Fin (n+1) → Set (Set Z) := fun i =>
+    {V | ∃ U ∈ F i, V = Subtype.val ⁻¹' U}
+  refine ⟨G,D,hD,?_,?_,?_⟩
+  · intro i U hU x hx y hy
+    obtain ⟨V,hV,rfl⟩ := hU
+    exact hb i V hV x.val hx y.val hy
+  · intro i U hU V hV hne x hx y hy
+    obtain ⟨A,hA,rfl⟩ := hU
+    obtain ⟨B,hB,rfl⟩ := hV
+    exact hs i A hA B hB (fun he => hne (congrArg (fun W : Set X => Subtype.val ⁻¹' W) he))
+      x.val hx y.val hy
+  · intro x
+    obtain ⟨i,U,hU,hx⟩ := hc x.val
+    exact ⟨i,Subtype.val ⁻¹' U,⟨U,hU,rfl⟩,hx⟩
+
+/-- Full proper-target statement, expressed with explicit metric structure
+and a coarse inverse given by choosing a nearby point of a separated net. -/
+theorem proper_nagata_target [ProperSpace X] {n : ℕ} (h : ColoredCovers X n) :
+    ∃ (Z : Set X) (m : MetricSpace Z) (f : X → Z),
+      @ProperSpace Z m.toPseudoMetricSpace ∧
+      (∀ x : Z, ∀ y : Fin (n+2) → Z, ∃ i j, i ≠ j ∧
+        m.toDist.dist (y i) (y j) ≤ m.toDist.dist x (y i)) ∧
+      (∀ R : ℝ, ∃ C : ℝ, ∀ x y : X, dist x y ≤ R → m.toDist.dist (f x) (f y) ≤ C) ∧
+      (∀ R : ℝ, ∃ C : ℝ, ∀ x y : Z, m.toDist.dist x y ≤ R → dist x.val y.val ≤ C) ∧
+      (∀ x : X, dist x (f x).val < 1) ∧ (∀ z : Z, f z.val = z) := by
+  classical
+  obtain ⟨Z,hZ,hnear⟩ := exists_separated_net (X := X)
+  have hnear' : ∀ x : X, ∃ z : Z, dist x z.val < 1 ∧
+      ∀ hx : x ∈ Z, z = ⟨x,hx⟩ := by
+    intro x
+    by_cases hx : x ∈ Z
+    · exact ⟨⟨x,hx⟩,by simp,fun _ => rfl⟩
+    · obtain ⟨z,hz⟩ := hnear x
+      exact ⟨z,hz,fun h => (hx h).elim⟩
+  choose f hf using hnear'
+  obtain ⟨d,hzero,hsym,htri,hnag,hforward,hback⟩ :=
+    colored_nagata_metric (colored_restrict Z h)
+  have hfinite := finite_ball_transfer d hback (separated_balls_finite Z hZ)
+  let m : MetricSpace Z := {
+    dist := fun x y => (d x y : ℝ)
+    dist_self := fun x => by rw [(hzero x x).mpr rfl]; norm_num
+    dist_comm := fun x y => by rw [hsym x y]
+    dist_triangle := fun x y z => by exact_mod_cast htri x y z
+    eq_of_dist_eq_zero := fun {x y} hxy => (hzero x y).mp (by exact_mod_cast hxy)
+  }
+  refine ⟨Z,m,f,?_,?_,?_,?_,fun x => (hf x).1,fun z => (hf z.val).2 z.property⟩
+  · letI : MetricSpace Z := m
+    constructor
+    intro x R
+    obtain ⟨k,hk⟩ := exists_nat_gt R
+    apply Set.Finite.isCompact
+    apply (hfinite x k).subset
+    intro y hy
+    have hle : (d x y : ℝ) ≤ R := by
+      change (d y x : ℝ) ≤ R at hy
+      rwa [hsym y x] at hy
+    exact_mod_cast (hle.trans hk.le)
+  · intro x y
+    obtain ⟨i,j,hij,hij'⟩ := hnag x y
+    exact ⟨i,j,hij,by exact_mod_cast hij'⟩
+  · intro R
+    obtain ⟨k,hk⟩ := hforward (R+2)
+    refine ⟨(k : ℝ), ?_⟩
+    intro x y hxy
+    have h1 := dist_triangle (f x).val x (f y).val
+    have h2 := dist_triangle x y (f y).val
+    rw [dist_comm (f x).val x] at h1
+    have h3 := (hf x).1
+    have h4 := (hf y).1
+    have hle : dist (f x).val (f y).val ≤ R+2 := by linarith
+    exact_mod_cast hk (f x) (f y) hle
+  · intro R
+    obtain ⟨k,hk⟩ := exists_nat_gt R
+    obtain ⟨D,hD⟩ := hback k
+    refine ⟨D,?_⟩
+    intro x y hxy
+    change (d x y : ℝ) ≤ R at hxy
+    exact hD x y (by exact_mod_cast (hxy.trans hk.le))
+
+end ProperNet
+#print axioms exists_separated_net
+#print axioms separated_balls_finite
+#print axioms proper_nagata_target
+end NagataCertificates
