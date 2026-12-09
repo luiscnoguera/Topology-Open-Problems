@@ -400,6 +400,40 @@ theorem P1012_candidate : CompactApprox.OmegaBounded X ∧
     CompactApprox.WeakAC X ∧ ¬ CompactApprox.AC X :=
   ⟨omega_bounded,weak_AC,not_AC⟩
 
+
+/-- Explicit countable-open-cover formulation; omega-boundedness suffices. -/
+theorem countable_cover_finite {Y : Type*} [TopologicalSpace Y]
+    (hb : CompactApprox.OmegaBounded Y) (U : ℕ → Set Y)
+    (ho : ∀ n, IsOpen (U n)) (hu : (⋃ n, U n) = Set.univ) :
+    ∃ F : Finset ℕ, (⋃ n ∈ F, U n) = Set.univ := by
+  classical
+  by_contra hn
+  have hw (n : ℕ) : ∃ y : Y, ∀ k ≤ n, y ∉ U k := by
+    have hne := fun h => hn ⟨Finset.range (n+1),h⟩
+    have he : ¬ (Set.univ : Set Y) ⊆ ⋃ k ∈ Finset.range (n+1), U k := by
+      intro h
+      exact hne (Set.Subset.antisymm (Set.subset_univ _) h)
+    obtain ⟨y,_,hy⟩ := Set.not_subset.mp he
+    refine ⟨y,?_⟩
+    intro k hk hyk
+    exact hy (Set.mem_iUnion.mpr ⟨k,Set.mem_iUnion.mpr ⟨Finset.mem_range.mpr (by omega),hyk⟩⟩)
+  choose y hy using hw
+  have hK : IsCompact (closure (Set.range y)) := hb _ (Set.countable_range y)
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover U ho (by rw [hu]; exact Set.subset_univ _)
+  let N := F.sup id
+  have hmem := hF (subset_closure (Set.mem_range_self N))
+  obtain ⟨k,hk⟩ := Set.mem_iUnion.mp hmem
+  obtain ⟨hkF,hyk⟩ := Set.mem_iUnion.mp hk
+  exact hy N k (Finset.le_sup (f := id) hkF) hyk
+
+theorem P1012_countably_compact_candidate :
+    (∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) → (⋃ n, U n) = Set.univ →
+      ∃ F : Finset ℕ, (⋃ n ∈ F, U n) = Set.univ) ∧
+    CompactApprox.WeakAC X ∧ ¬ CompactApprox.AC X :=
+  ⟨countable_cover_finite omega_bounded,weak_AC,not_AC⟩
+
+#print axioms P1012_countably_compact_candidate
+
 #print axioms omega_bounded
 #print axioms not_AC
 #print axioms weak_AC
