@@ -190,3 +190,176 @@ end Group
 #print axioms length_subadd
 #print axioms length_add
 end LeftWordCost
+
+
+namespace LeftWordCost
+section Complete
+variable {A : Type u}
+
+def flip (a : Letter A) : Letter A := (a.1,!a.2)
+
+def endState (prev : Option (Letter A)) : List (Letter A) → Option (Letter A)
+  | [] => prev
+  | a::l => endState (some a) l
+
+theorem endState_snoc (prev : Option (Letter A)) (l : List (Letter A)) (a : Letter A) :
+    endState prev (l++[a]) = some a := by
+  induction l generalizing prev with
+  | nil => rfl
+  | cons b l ih => exact ih (some b)
+
+theorem cost_snoc_from (d : A → A → ℝ) (s : A → ℝ)
+    (prev : Option (Letter A)) (l : List (Letter A)) (a : Letter A) :
+    costFrom d s prev (l++[a]) =
+      costFrom d s prev l+s a.1+adjust d s (endState prev l) a := by
+  induction l generalizing prev with
+  | nil => simp [costFrom,endState]
+  | cons b l ih =>
+    simp only [List.cons_append,costFrom,endState,ih]
+    ring
+
+theorem cost_snoc (d : A → A → ℝ) (s : A → ℝ) (l : List (Letter A)) (a : Letter A) :
+    cost d s (l++[a]) = cost d s l+s a.1+adjust d s (endState none l) a :=
+  cost_snoc_from d s none l a
+
+theorem cost_cons_pair (d : A → A → ℝ) (s : A → ℝ) (a b : Letter A)
+    (l : List (Letter A)) :
+    cost d s (a::b::l) = s a.1+cost d s (b::l)+adjust d s (some a) b := by
+  simp only [cost,costFrom,adjust]
+  ring
+
+theorem adjust_flip (D : StarData A) (a b : Letter A) :
+    adjust D.d D.s (some (flip b)) (flip a) = adjust D.d D.s (some a) b := by
+  rcases a with ⟨a,i⟩
+  rcases b with ⟨b,j⟩
+  cases i <;> cases j <;> simp [flip,adjust,D.ds b a]
+  ring
+
+theorem invRev_single (a : Letter A) : FreeGroup.invRev [a] = [flip a] := by
+  rfl
+
+theorem cost_invRev (D : StarData A) (l : List (Letter A)) :
+    cost D.d D.s (FreeGroup.invRev l) = cost D.d D.s l := by
+  induction l with
+  | nil => simp [FreeGroup.invRev,cost,costFrom]
+  | cons a l ih =>
+    rw [FreeGroup.invRev_cons,invRev_single,cost_snoc,ih]
+    cases l with
+    | nil => simp [FreeGroup.invRev,endState,cost,costFrom,adjust,flip]
+    | cons b l =>
+      have he : endState none (FreeGroup.invRev (b::l)) = some (flip b) := by
+        rw [FreeGroup.invRev_cons,invRev_single,endState_snoc]
+      rw [he,adjust_flip D a b,cost_cons_pair]
+      change cost D.d D.s (b::l)+D.s a.1+adjust D.d D.s (some a) b =
+        D.s a.1+cost D.d D.s (b::l)+adjust D.d D.s (some a) b
+      ring
+
+theorem pair_cost (D : StarData A) (a b : A) (l : List (Letter A)) :
+    cost D.d D.s ((a,false)::(b,true)::l) = D.d a b+cost D.d D.s l := by
+  cases l with
+  | nil => simp [cost,costFrom,adjust]; ring
+  | cons q l =>
+    rcases q with ⟨c,j⟩
+    cases j <;> simp [cost,costFrom,adjust] <;> ring
+
+theorem cost_nonneg (D : StarData A) (l : List (Letter A)) : 0 ≤ cost D.d D.s l := by
+  cases l with
+  | nil => simp [cost,costFrom]
+  | cons a l =>
+    rcases a with ⟨a,i⟩
+    cases l with
+    | nil => simpa [cost,costFrom,adjust] using D.sn a
+    | cons b l =>
+      rcases b with ⟨b,j⟩
+      by_cases h : i=false ∧ j=true
+      · obtain ⟨rfl,rfl⟩ := h
+        rw [pair_cost]
+        exact add_nonneg (D.dn a b) (cost_nonneg D l)
+      · rw [cost_cons_pair]
+        have ha : adjust D.d D.s (some (a,i)) (b,j)=0 := by
+          cases i <;> cases j <;> simp_all [adjust]
+        rw [ha,add_zero]
+        exact add_nonneg (D.sn a) (cost_nonneg D ((b,j)::l))
+termination_by l.length
+
+section Group
+variable [DecidableEq A]
+
+theorem length_inv (D : StarData A) (g : FreeGroup A) :
+    length D.d D.s g⁻¹=length D.d D.s g := by
+  unfold length
+  rw [FreeGroup.toWord_inv,cost_invRev D]
+
+theorem length_zero (D : StarData A) : length D.d D.s (1 : FreeGroup A)=0 := by
+  simp [length,FreeGroup.toWord_one,cost,costFrom]
+
+theorem length_pos (D : StarData A) (hd : ∀ a b, a ≠ b → 0 < D.d a b)
+    (hs : ∀ a, 0 < D.s a) (g : FreeGroup A) (hg : g ≠ 1) :
+    0 < length D.d D.s g := by
+  unfold length
+  cases hw : g.toWord with
+  | nil => exact False.elim (hg (FreeGroup.toWord_eq_nil_iff.mp hw))
+  | cons a l =>
+    rcases a with ⟨a,i⟩
+    cases l with
+    | nil => simpa [cost,costFrom,adjust] using hs a
+    | cons b l =>
+      rcases b with ⟨b,j⟩
+      by_cases h : i=false ∧ j=true
+      · obtain ⟨rfl,rfl⟩ := h
+        have hab : a ≠ b := by
+          intro he
+          subst b
+          apply FreeGroup.reduce.not (L₁ := g.toWord) (L₂ := []) (L₃ := l) (x := a) (b := false)
+          rw [FreeGroup.reduce_toWord,hw]
+          rfl
+        rw [pair_cost]
+        exact add_pos_of_pos_of_nonneg (hd a b hab) (cost_nonneg D l)
+      · rw [cost_cons_pair]
+        have ha : adjust D.d D.s (some (a,i)) (b,j)=0 := by
+          cases i <;> cases j <;> simp_all [adjust]
+        rw [ha,add_zero]
+        exact add_pos_of_pos_of_nonneg (hs a) (cost_nonneg D ((b,j)::l))
+
+theorem length_restrict (D : StarData A) (a b : A) :
+    length D.d D.s ((FreeGroup.of a)⁻¹*FreeGroup.of b)=D.d a b := by
+  by_cases h : a=b
+  · subst b
+    rw [inv_mul_cancel,length_zero,D.dz]
+  · have he : (FreeGroup.of a)⁻¹*FreeGroup.of b =
+        FreeGroup.mk [(a,false),(b,true)] := by
+      rw [show FreeGroup.of a=FreeGroup.mk [(a,true)] by rfl,
+        show FreeGroup.of b=FreeGroup.mk [(b,true)] by rfl,
+        FreeGroup.inv_mk,FreeGroup.mul_mk]
+      rfl
+    unfold length
+    rw [he,FreeGroup.toWord_mk]
+    have hr : FreeGroup.reduce [(a,false),(b,true)] = [(a,false),(b,true)] := by
+      simp [FreeGroup.reduce.cons,h]
+    rw [hr,pair_cost]
+    simp [cost,costFrom]
+
+/-- Opposite order is expensive, even when the original two points are
+arbitrarily close. This identifies the continuity obstruction. -/
+theorem length_opposite (D : StarData A) (a b : A) (h : a ≠ b) :
+    length D.d D.s (FreeGroup.of a*(FreeGroup.of b)⁻¹)=D.s a+D.s b := by
+  have he : FreeGroup.of a*(FreeGroup.of b)⁻¹ =
+      FreeGroup.mk [(a,true),(b,false)] := by
+    rw [show FreeGroup.of a=FreeGroup.mk [(a,true)] by rfl,
+      show FreeGroup.of b=FreeGroup.mk [(b,true)] by rfl,
+      FreeGroup.inv_mk,FreeGroup.mul_mk]
+    rfl
+  unfold length
+  rw [he,FreeGroup.toWord_mk]
+  have hr : FreeGroup.reduce [(a,true),(b,false)] = [(a,true),(b,false)] := by
+    simp [FreeGroup.reduce.cons,h]
+  rw [hr]
+  simp [cost,costFrom,adjust]
+
+end Group
+end Complete
+#print axioms cost_invRev
+#print axioms length_pos
+#print axioms length_restrict
+#print axioms length_opposite
+end LeftWordCost
