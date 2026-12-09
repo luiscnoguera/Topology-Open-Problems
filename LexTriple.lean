@@ -32,8 +32,9 @@ theorem pt_lt_of_lt (a b : EReal) (i j : Fin 3) (h : a<b) : pt a i < pt b j :=
 base projections, then take the largest index occurring over it,
 using index zero when that fiber is not met. -/
 def baseSup (S : Set L) : EReal := sSup (fst '' S)
-def fiberSup (S : Set L) : Fin 3 :=
-  if pt (baseSup S) 2 ∈ S then 2 else if pt (baseSup S) 1 ∈ S then 1 else 0
+def fiberSup (S : Set L) : Fin 3 := by
+  classical
+  exact if pt (baseSup S) 2 ∈ S then 2 else if pt (baseSup S) 1 ∈ S then 1 else 0
 def lexSup (S : Set L) : L := pt (baseSup S) (fiberSup S)
 
 theorem fiber_le (S : Set L) (x : L) (hx : x∈S) (he : fst x=baseSup S) :
@@ -96,10 +97,10 @@ def completeL : CompleteLinearOrder L where
   __ := LinearOrder.toBiheytingAlgebra
   sSup := lexSup
   sInf := fun S => lexSup (lowerBounds S)
-  le_sSup S a ha := (lexSup_lub S).1 ha
-  sSup_le S a ha := (lexSup_lub S).2 ha
-  sInf_le S a ha := (lexSup_lub (lowerBounds S)).2 (fun _ hb => hb ha)
-  le_sInf S a ha := (lexSup_lub (lowerBounds S)).1 ha
+  le_sSup S _ ha := (lexSup_lub S).1 ha
+  sSup_le S _ ha := (lexSup_lub S).2 ha
+  sInf_le S _ ha := (lexSup_lub (lowerBounds S)).2 (fun _ hb => hb ha)
+  le_sInf S _ ha := (lexSup_lub (lowerBounds S)).1 ha
 
 local instance : TopologicalSpace L := Preorder.topology L
 local instance : OrderTopology L := ⟨rfl⟩
@@ -119,8 +120,8 @@ theorem middle_open (a : EReal) : IsOpen ({pt a 1} : Set L) := by
       have h : fst x=a := le_antisymm h2 h1
       have h0 := (lt_lex _ _).mp hx.1
       have h2' := (lt_lex _ _).mp hx.2
-      have h01 : (0 : Fin 3)<snd x := (h0.resolve_left (fun hh => (not_lt_of_ge h1) hh)).2
-      have h12 : snd x<(2 : Fin 3) := (h2'.resolve_left (fun hh => (not_lt_of_ge h2) hh)).2
+      have h01 : (0 : Fin 3) < snd x := (h0.resolve_left (fun hh => (lt_irrefl a) (by simpa only [pt_fst,h] using hh))).2
+      have h12 : snd x < (2 : Fin 3) := (h2'.resolve_left (fun hh => (lt_irrefl a) (by simpa only [pt_fst,h] using hh))).2
       have hindex : snd x=1 := by
         apply Fin.ext
         change 0 < (snd x).val at h01
@@ -131,8 +132,8 @@ theorem middle_open (a : EReal) : IsOpen ({pt a 1} : Set L) := by
     · intro hx
       have he : x=pt a 1 := hx
       subst x
-      exact ⟨(lt_lex _ _).mpr (Or.inr ⟨rfl,by decide⟩),
-        (lt_lex _ _).mpr (Or.inr ⟨rfl,by decide⟩)⟩
+      exact ⟨(lt_lex _ _).mpr (Or.inr ⟨rfl,by change (0 : Fin 3) < 1; decide⟩),
+        (lt_lex _ _).mpr (Or.inr ⟨rfl,by change (1 : Fin 3) < 2; decide⟩)⟩
   rw [← he]
   exact isOpen_Ioo
 
@@ -147,8 +148,8 @@ theorem nonseparable : ¬ ∃ E : Set L, E.Countable ∧ Dense E := by
     intro a b h
     exact EReal.coe_injective (congrArg (fun x : E => fst x.val) h)
   letI : Countable E := hE.to_subtype
-  letI : Countable ℝ := Countable.of_injective f hinj
-  exact not_countable ℝ
+  letI : Countable ℝ := hinj.countable
+  exact not_countable (inferInstance : Countable ℝ)
 
 def D0 : Set (L×L) := {z | fst z.1 ≠ fst z.2}
 def DEnd : Set (L×L) :=
@@ -210,10 +211,10 @@ theorem DEnd_finite : DEnd.Finite := by
   apply hf.subset
   intro z hz
   rcases hz.2.2 with h | h
-  · exact Or.inl ⟨⟨snd z.1,by rw [← h,pt_eta]⟩,
-      ⟨snd z.2,by rw [← h,hz.2.1,pt_eta]⟩⟩
-  · exact Or.inr ⟨⟨snd z.1,by rw [← h,pt_eta]⟩,
-      ⟨snd z.2,by rw [← h,hz.2.1,pt_eta]⟩⟩
+  · exact Or.inl ⟨⟨snd z.1,by change pt _ (snd z.1)=z.1; rw [← h,pt_eta]⟩,
+      ⟨snd z.2,by change pt _ (snd z.2)=z.2; rw [← h,hz.2.1,pt_eta]⟩⟩
+  · exact Or.inr ⟨⟨snd z.1,by change pt _ (snd z.1)=z.1; rw [← h,pt_eta]⟩,
+      ⟨snd z.2,by change pt _ (snd z.2)=z.2; rw [← h,hz.2.1,pt_eta]⟩⟩
 
 theorem D_lindelof : IsLindelof D := by
   unfold D
