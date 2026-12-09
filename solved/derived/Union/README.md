@@ -13,3 +13,5 @@ Let X=A union B with inherited metrics, alpha=trasdim A and beta=trasdim B ordin
 **Consequences and limits.** When one factor has finite rank n and the other infinite rank beta, n+beta=beta; restriction of covers to B gives the opposite inequality. The formal theorem finite_infinite_union_exact proves equivalence of ordinal upper bounds at beta>=omega, assuming A is bounded by n. The mixed case already followed from the earlier sequential estimate by absorption; the new general estimate removes a successor. For two finite ranks use the classical finite-union asdim maximum theorem; for two infinite ranks, the general maximum bound is not established by this argument. Example alpha=beta=omega gives upper bound omega*2, not omega. No novelty or optimality claim.
 
 Lean: [OrdinalUnion.lean](OrdinalUnion.lean), theorems shared_certificate, extend_scale_map, shared_union_root_bound, shared_union_symmetric, finite_infinite_union_exact.
+
+[Verification](verification.md)

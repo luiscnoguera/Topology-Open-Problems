@@ -22,7 +22,11 @@ jobs:
           lake update
           lake exe cache get
       - name: Verify archived source matches canonical module
-        run: cmp P1004.lean solved/P1004/P1004.lean
+        run: |
+          cmp P1004.lean solved/P1004/P1004.lean
+          for f in experiments/* tests/*; do
+            if [ -f "$f" ]; then cmp "$f" "solved/P1004/$f"; fi
+          done
       - name: Check extracted lemmas and audit axioms
         run: |
           set -o pipefail
@@ -38,7 +42,7 @@ jobs:
         run: |
           set -o pipefail
           lake build P1004
-          for file in solved/derived/*.lean; do
+          while IFS= read -r -d '' file; do
             lake env lean -DwarningAsError=true "$file" | tee derived-audit.txt
             if grep -E 'sorryAx|declaration uses .sorry.' derived-audit.txt; then exit 1; fi
-          done
+          done < <(find solved/derived -name '*.lean' -print0)

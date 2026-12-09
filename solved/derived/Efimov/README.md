@@ -19,3 +19,5 @@ A purely combinatorial countermodel is the Boolean algebra of sets A of naturals
 ## Next mathematical obligation
 
 Work with infinite subsets and their restrictions, rather than finite pattern feasibility. A candidate construction must simultaneously split each injective sequence and omit a trace for each such sequence, and preserve both requirements under extension of its Boolean algebra. Countable diagonal arguments and the splitting number explain why merely enumerating finitely or countably many local tests cannot settle the general problem. An explicit global preservation lemma or a counterexample is needed. No additional set-theoretic axiom is assumed in the checked Lean statements.
+
+[Shared Lean module](../TopologyTransfers/TopologyTransfers.lean).

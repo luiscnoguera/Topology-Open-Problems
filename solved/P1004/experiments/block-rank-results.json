@@ -1,0 +1,10 @@
+{
+  "scales": 4,
+  "hereditary_families": 167,
+  "spreading_families": 26,
+  "pairs": 27889,
+  "obstructed_nodes": 409005,
+  "checked_edges": 381116,
+  "partition_equivalence_checks": 10816,
+  "max_finite_slack": 20
+}

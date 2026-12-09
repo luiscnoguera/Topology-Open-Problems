@@ -31,10 +31,14 @@ Consequently F(xi)=(xi+1)*xi+xi suffices. All operations are ordinal. Swapping f
 ## Formal certificate
 
 - [Archived Lean source](P1004.lean) is byte-for-byte identical to the [canonical importable module](../../P1004.lean). Git blob: 6b4f0ad3e25979218cdfa5a2e00c8e81b2994953.
-- [Definition crosswalk and reproduction](../../research/P1004-formal-verification.md).
+- [Definition crosswalk and reproduction](verification.md).
 - Main CI audited 21 theorems including P1004_original, P1004_positive and P1004_uniform. All reported only propext, Classical.choice and Quot.sound, without sorryAx. The auxiliary finite regression suites passed (381116 strict transitions in the largest audit).
 - Reproduce from repository root: lake update; lake exe cache get; lake env lean -DwarningAsError=true P1004.lean. CI checks that the archived copy matches the canonical file.
 
 ## Transfer and scientific limits
 
 P1002 supplies realization examples of all countable ranks. P1003 and Satkiewicz's prior product proof supply the qualitative cover/block construction. The quantitative rank budget is the reusable extraction; see [Satkiewicz 2013](https://arxiv.org/abs/1310.1258), [Bell–Nagórko 2018](https://doi.org/10.2140/agt.2018.18.221) and [Wu–Zhu–Radul 2022](https://doi.org/10.1016/j.topol.2022.108135). This archive is the project's formal resolution, not a claim of peer-reviewed publication, priority or sharpness. Earlier candidate documents are historical.
+
+## Archived material
+
+[Verification report](verification.md) · [Historical proof notes](notes/) · [Experiments](experiments/) · [Regression tests](tests/). Root-level executable paths are retained for compatibility and checked against the archived copies.

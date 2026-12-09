@@ -1,48 +1,55 @@
-# Topology Open Problems
+# Topology Open Problems — programa de investigación
 
-A research laboratory for the problems collected in Elliott Pearl (ed.), *Open Problems in Topology II* (Elsevier, 2007, ISBN 9780444522085). We study published solutions, extract reusable mathematical structures, test equivalent reformulations and eventually verify proofs in Lean 4 and mathlib.
+## Objetivo
 
-## Starting point
+Resolver, o establecer su estado matemático exacto, los problemas de *Open Problems in Topology II*, editado por Elliott Pearl (Elsevier, 2007). Queremos usar los problemas ya resueltos como fuente de herramientas para atacar los que siguen abiertos, no solo recopilar soluciones. El [índice de la editorial](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) contiene 70 capítulos; todavía no hemos auditado todo el libro. [Registro de problemas](PROBLEMS.md) · [Bibliografía](literature/REFERENCES.md).
 
-- [Problem registry](PROBLEMS.md): a dated, preliminary literature audit with separate statuses for established solutions, independence, conditional results, preliminary claims and unresolved verification.
-- [Resolved problems](solved/README.md): bibliographic evidence and the mathematical techniques worth reusing.
-- [Literature and audit protocol](literature/REFERENCES.md): sources and coverage limitations.
-- [First structural research direction](research/cover-obstruction-trees.md): covering witnesses, obstruction trees and ordinal ranks, with a concrete target in the Lviv chapter.
-- [P1004 formal resolution](solved/P1004/README.md): an explicit uniform ordinal product bound, with exact rank comparison and finite abstraction tests; awaiting independent review.
-- [Research methodology](METHODOLOGY.md): criteria for accepting new definitions, counterexamples and proofs.
+## Metodología: extracción, conexión y verificación
 
-The [publisher's contents](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) identify 70 chapters in nine parts. This repository starts with a selected, source-linked audit, not an exhaustive transcription or a complete classification of the book. Unreviewed problems are not automatically open. We preserve the book's numbering where verified and use chapter-qualified names elsewhere.
+1. **Fijar el enunciado.** Comprobar la pregunta original, sus hipótesis, su numeración y la literatura actual; distinguir problemas abiertos, resueltos, independientes y condicionales.
+2. **Extraer la estructura.** De cada solución identificar certificados de factibilidad, obstrucciones, invariantes, reglas de composición, simetrías, rangos o principios de selección.
+3. **Conectar y transformar.** Proponer una definición equivalente o una reducción explícita que haga visible una estructura compartida. Probar ambas implicaciones si se afirma equivalencia. Registrar qué hipótesis se necesitan.
+4. **Atacar el eslabón más débil.** Ordenar los subproblemas por dependencia y dificultad. Resolver primero casos controlables que permitan transferir un lema a varios objetivos; si falla una abstracción, buscar un contraejemplo y ensayar otra.
+5. **Demostrar y someter a pruebas.** Escribir la demostración matemática completa; probar casos extremos y modelos finitos cuando sean pertinentes. Los ensayos finitos no sustituyen una demostración general.
+6. **Formalizar en Lean.** Usar Lean 4.19.0 y mathlib v4.19.0, comprobar definiciones, equivalencias y teorema integrado. Auditar axiomas, descartar `sorryAx`, y ejecutar GitHub Actions. Iterar ante errores.
+7. **Cerrar y reutilizar.** Solo declarar resuelto un problema si la conclusión coincide con el original; archivar en una carpeta propia la prueba, fuentes, Lean (si existe), verificación y experimentos. Los resultados parciales van a `solved/derived/`, claramente etiquetados, y sus abstracciones se incorporan al marco común. La verificación formal no acredita por sí sola prioridad científica ni revisión por pares.
 
-The initial audit identifies three published ZFC resolutions, one established independence result, one preliminary conditional announcement and two research-status entries. Related literature is kept separately until its exact correspondence to the book is checked. No externally validated original solution is claimed. P1004 now has a Lean-verified integrated theorem in the finite-scale derivative convention; see the formal verification report below. Scientific priority and independent review remain open.
+[Protocolo detallado](METHODOLOGY.md) · [Marco común de certificados](research/common-certificate-framework.md).
 
-## Internally verified resolution: P1004
+## Problemas resueltos o decididos
 
-A [quantitative product proof](research/p1004-ordinal-product-bound.md) develops the consecutive-block construction of Satkiewicz (2013) into an ordinal descent argument. For countable ranks a and b, the candidate bound is
+Ordenados por **importancia estratégica para este programa** (capacidad de generar nuevas pruebas, dependencia con otros problemas y grado de formalización), no por una jerarquía universal de relevancia matemática. Las soluciones publicadas se atribuyen a sus autores.
 
-```math
-\mathrm{trasdim}(X\times Y)\le (b+1)\cdot a+b.
-```
+| Prioridad | Problema | Resultado | Estado Lean |
+|---:|---|---|---|
+| 1 | [P1004](solved/P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
+| 2 | [P1003](solved/P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | Reconstrucción pendiente |
+| 3 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
+| 4 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
+| 5 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
 
-In particular F(xi)=(xi+1)·xi+xi answers Question 1004 affirmatively in the formalized convention. This is a complete written argument with its integrated theorem checked in Lean 4; independent expert review and prior-art assessment remain pending. It is not included in the externally resolved count. The [alternative abstractions](research/alternative-abstractions.md) record a colored-chain reformulation and two counterexamples to naive uniformization. Finite combinatorial regression tests passed on 26 hereditary spreading families (676 ordered pairs, 8,781 strict edge checks), plus 275 length-threshold checks. Run `python -m unittest discover -s tests -v`. Finite tests are not a proof of the ordinal theorem.
+No se afirma que los restantes problemas del libro estén abiertos: su clasificación requiere auditoría. La independencia de Malykhin se registra separadamente de las soluciones afirmativas o negativas en ZFC.
 
-## Historical candidate proof notes
+## Teoremas derivados y conexiones
 
-[Problem 1004: quantitative block-rank bound](research/P1004-block-rank.md) proposes a uniform countable ordinal bound for the transfinite asymptotic dimension of products. It combines the known covering-block construction with an ordinal decreasing potential. The [finite scheduler test](experiments/test_block_rank.py) passed 625 tree-pair cases and 13,600 transition checks; it is not a proof of the transfinite theorem. Independent review and priority research are pending. The integrated theorem has been checked in Lean 4.
+| Abstracción | Resultado verificado | Objetivo que ayuda a atacar |
+|---|---|---|
+| Simulación y composición por bloques | [P1004](solved/P1004/README.md), [fibración cuantitativa](solved/derived/Fibering/README.md) | Productos, fibraciones, grupos |
+| Saturación y escalas compartidas | [Uniones](solved/derived/Union/README.md): cota min(α+β, β+α), igualdad en el caso mixto | Optimalidad de uniones |
+| Selección por etapas | [D-espacios σ-compactos](solved/derived/DSpace/README.md) | D-espacios regulares de Lindelöf |
+| Trazas y ultrafiltros | [Reducción de Efimov](solved/derived/Efimov/README.md) | Existencia en ZFC |
+| Jerarquías laminares | [Nagata](solved/derived/Nagata/README.md) | Métricas gruesamente equivalentes |
 
-## Formal verification of P1004
+La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está localizada; se debe cerrar la construcción jerárquica y la propiedad de ser propio, y confirmar la numeración. [Cola de investigación](research/common-certificate-framework.md).
 
-[Archive of the mathematical proof and exact Lean source](solved/P1004/README.md). [Main CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183) passed all 21 theorem audits and all finite regression suites.
+## Organización y reproducción
 
-[Lean source](P1004.lean) · [Verification report and definition crosswalk](research/P1004-formal-verification.md) · [Successful integrated Lean run](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48365598813).
+- [`solved/`](solved/README.md): una subcarpeta por problema, con prueba o fuente de la demostración, documentación, y código/CI cuando estén disponibles.
+- [`solved/derived/`](solved/derived/README.md): teoremas completos de alcance parcial o resultados auxiliares, organizados por tema.
+- `research/`: historial, definiciones candidatas, contraejemplos y trabajo en curso.
+- `literature/`: auditoría bibliográfica. `P1004.lean` en raíz es el módulo canónico importable, comprobado byte a byte con la copia archivada.
+- `experiments/` y `tests/`: rutas de compatibilidad de los ensayos históricos; las copias archivadas de P1004 se comprueban en CI.
 
-The verified theorem `P1004.P1004_uniform` establishes the uniform ordinal bound for the explicit finite-set obstruction recursion. Its proof uses no `sorryAx`; the reported foundational dependencies are `propext`, `Classical.choice` and `Quot.sound`. This is a formal mathematical result, not a claim of previously unknown scientific priority. CI also checks the positive-scale convention and common diameter bounds.
+[GitHub Actions](https://github.com/luiscnoguera/Topology-Open-Problems/actions). Desde la raíz: `lake update`, `lake exe cache get`, `lake build P1004`. El flujo revisa las copias archivadas, los módulos Lean y los ensayos combinatorios.
 
-## Common certificate framework
-
-[Verified derived results](solved/derived/README.md) and [common abstraction framework](research/common-certificate-framework.md) connect rank simulations, block composition, sequential composition and saturation. The framework records scope limits and next proof obligations.
-
-## Research principle
-
-Study what made established solutions possible before attempting the remaining conjectures. A new formulation must preserve the original hypotheses and conclusion (or explicitly state the direction of implication); no weakened statement may be reported as a solution of the original problem. Formal verification is a separate milestone from literature classification.
-
-Last audit: 2026-12-09.
+Última auditoría: 2026-12-09. El proyecto conserva la distinción entre resultados verificados, reconstrucciones pendientes y resultados externos.
