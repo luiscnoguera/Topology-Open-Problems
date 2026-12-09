@@ -1,4 +1,4 @@
-import Mathlib
+import P1004
 
 /-! Metric certificates for the Higson separator bridge (P1001/P1005).
 This establishes slowly oscillating functions, not an inductive-dimension
@@ -289,3 +289,300 @@ end TraceAudit
 #print axioms prescribed_trace_removal
 #print axioms residual_trace_subset
 end HigsonCertificates
+
+
+namespace HigsonCertificates
+section ZeroObstruction
+variable {X : Type u} [MetricSpace X]
+
+/-- Arbitrarily large endpoint distances of bounded-step chains,
+even after deleting any fixed ball. -/
+def BadFar (o : X) (r : ℝ) : Prop :=
+  ∀ R D : ℝ, ∃ (n : ℕ) (x : ℕ → X),
+    (∀ k ≤ n, R ≤ dist o (x k)) ∧
+    (∀ k < n, dist (x k) (x (k+1)) ≤ r) ∧
+    D < dist (x 0) (x n)
+
+def BoundedMiddle (o : X) (f : X → ℝ) : Prop :=
+  ∃ R : ℝ, ∀ x : X, 1/4 ≤ f x → f x ≤ 3/4 → dist o x ≤ R
+
+/-- A sequence of bad far chains can be chosen in mutually separated
+radial shells. Its two endpoint sets are asymptotically disjoint. -/
+theorem badFar_endpoints (o : X) (r : ℝ) (h : BadFar o r) :
+    ∃ (A B : Set X), A.Nonempty ∧ B.Nonempty ∧ AsymSeparated o A B ∧
+      ∀ R : ℝ, ∃ (n : ℕ) (x : ℕ → X),
+        x 0 ∈ A ∧ x n ∈ B ∧
+        (∀ k ≤ n, R ≤ dist o (x k)) ∧
+        (∀ k < n, dist (x k) (x (k+1)) ≤ r) := by
+  classical
+  choose n x hfar hstep hdist using h
+  let t : ℕ → ℝ := Nat.rec 0 (fun k T =>
+    max (dist o (x T k 0)) (dist o (x T k (n T k)))+(k:ℝ)+1)
+  let a (k : ℕ) := x (t k) k 0
+  let b (k : ℕ) := x (t k) k (n (t k) k)
+  have hfa (k : ℕ) : t k ≤ dist o (a k) := hfar _ _ 0 (Nat.zero_le _)
+  have hfb (k : ℕ) : t k ≤ dist o (b k) := hfar _ _ _ le_rfl
+  have ht (k : ℕ) : t (k+1)=max (dist o (a k)) (dist o (b k))+(k:ℝ)+1 := rfl
+  have hta (k : ℕ) : dist o (a k)+(k:ℝ)+1 ≤ t (k+1) := by
+    rw [ht]
+    linarith [le_max_left (dist o (a k)) (dist o (b k))]
+  have htb (k : ℕ) : dist o (b k)+(k:ℝ)+1 ≤ t (k+1) := by
+    rw [ht]
+    linarith [le_max_right (dist o (a k)) (dist o (b k))]
+  have hmono : Monotone t := by
+    apply monotone_nat_of_le_succ
+    intro k
+    linarith [hfa k,hta k,Nat.cast_nonneg (α := ℝ) k]
+  have htk (k : ℕ) : (k:ℝ) ≤ t k := by
+    induction k with
+    | zero => simp [t]
+    | succ k ih =>
+      push_cast
+      linarith [hfa k,hta k,Nat.cast_nonneg (α := ℝ) k]
+  refine ⟨Set.range a,Set.range b,⟨a 0,0,rfl⟩,⟨b 0,0,rfl⟩,?_,?_⟩
+  · intro q
+    obtain ⟨K,hK⟩ := exists_nat_gt q
+    refine ⟨t K,?_⟩
+    rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ hi hj
+    have hiK : K ≤ i := by
+      by_cases hh : i < K
+      · have hm : t (i+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
+        exfalso
+        linarith [hta i,Nat.cast_nonneg (α := ℝ) i]
+      · omega
+    have hjK : K ≤ j := by
+      by_cases hh : j < K
+      · have hm : t (j+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
+        exfalso
+        linarith [htb j,Nat.cast_nonneg (α := ℝ) j]
+      · omega
+    rcases lt_trichotomy i j with hij | hij | hji
+    · have h1 := hmono (Nat.succ_le_of_lt hij)
+      have h2 := dist_triangle o (a i) (b j)
+      have h3 : (K:ℝ) ≤ (i:ℝ) := by exact_mod_cast hiK
+      linarith [hta i,hfb j]
+    · subst j
+      have h1 : (i:ℝ) < dist (a i) (b i) := hdist _ _
+      have h2 : (K:ℝ) ≤ (i:ℝ) := by exact_mod_cast hiK
+      linarith
+    · have h1 := hmono (Nat.succ_le_of_lt hji)
+      have h2 := dist_triangle o (b j) (a i)
+      rw [dist_comm (b j) (a i)] at h2
+      have h3 : (K:ℝ) ≤ (j:ℝ) := by exact_mod_cast hjK
+      linarith [htb j,hfa i]
+  · intro R
+    obtain ⟨k,hk⟩ := exists_nat_gt R
+    refine ⟨n (t k) k,x (t k) k,⟨k,rfl⟩,⟨k,rfl⟩,?_,hstep _ _⟩
+    intro i hi
+    exact hk.le.trans ((htk k).trans (hfar _ _ i hi))
+
+/-- Bounded middle strips for every asymptotically disjoint pair
+exclude the far-chain obstruction at every fixed scale. -/
+theorem bounded_middle_excludes_badFar (o : X)
+    (hcut : ∀ A B : Set X, A.Nonempty → B.Nonempty → AsymSeparated o A B →
+      ∃ f : X → ℝ, Slow o f ∧ Vanishes o A f ∧
+        Vanishes o B (fun x => 1-f x) ∧ BoundedMiddle o f)
+    (r : ℝ) (hr : 0 ≤ r) : ¬ BadFar o r := by
+  intro h
+  obtain ⟨A,B,hA,hB,hsep,hchain⟩ := badFar_endpoints o r h
+  obtain ⟨f,hf,ha,hb,T,hT⟩ := hcut A B hA hB hsep
+  obtain ⟨R,hR⟩ := asymptotic_chain_cut o A B f hf ha hb r hr
+  obtain ⟨n,x,hx0,hxn,hfar,hstep⟩ := hchain (max R T+1)
+  have hfar' (k : ℕ) (hk : k ≤ n) : R ≤ dist o (x k) := by
+    linarith [hfar k hk,le_max_left R T]
+  obtain ⟨k,hk,hlo,hhi⟩ := hR n x hx0 hxn hfar' hstep
+  linarith [hfar k hk,hT (x k) hlo hhi,le_max_right R T]
+
+end ZeroObstruction
+#print axioms badFar_endpoints
+#print axioms bounded_middle_excludes_badFar
+end HigsonCertificates
+
+
+namespace HigsonCertificates
+section ZeroCharacterization
+variable {X : Type u} [MetricSpace X]
+
+def FarBound (o : X) (r R D : ℝ) : Prop :=
+  ∀ (n : ℕ) (x : ℕ → X),
+    (∀ k ≤ n, R ≤ dist o (x k)) →
+    (∀ k < n, dist (x k) (x (k+1)) ≤ r) →
+    dist (x 0) (x n) ≤ D
+
+def ChainBound (r : ℝ) : Prop :=
+  ∃ D : ℝ, ∀ (n : ℕ) (x : ℕ → X),
+    (∀ k < n, dist (x k) (x (k+1)) ≤ r) →
+    dist (x 0) (x n) ≤ D
+
+theorem farBound_of_not_badFar (o : X) (r : ℝ) (h : ¬ BadFar o r) :
+    ∃ R D : ℝ, FarBound o r R D := by
+  classical
+  unfold BadFar at h
+  push_neg at h
+  obtain ⟨R,D,h⟩ := h
+  exact ⟨R,D,fun n x hfar hstep => h n x hfar hstep⟩
+
+theorem endpoint_near (o : X) (r R D : ℝ) (hr : 0 ≤ r) (hD : 0 ≤ D)
+    (hf : FarBound o r R D) (n : ℕ) (x : ℕ → X)
+    (hs : ∀ k < n, dist (x k) (x (k+1)) ≤ r)
+    (hnear : ∃ k ≤ n, dist o (x k) < R) :
+    dist o (x 0) ≤ R+r+D := by
+  classical
+  let p (k : ℕ) : Prop := k ≤ n ∧ dist o (x k) < R
+  have he : ∃ k, p k := hnear
+  let j := Nat.find he
+  have hj : p j := Nat.find_spec he
+  have hprev : ∀ k < j, ¬ p k := fun k hk => Nat.find_min he hk
+  cases hjj : j with
+  | zero =>
+    have hh := hj.2
+    rw [hjj] at hh
+    linarith
+  | succ k =>
+    have hk : k < n := by have hh := hj.1; rw [hjj] at hh; omega
+    have htail : ∀ i ≤ k, R ≤ dist o (x i) := by
+      intro i hi
+      have hij : i < j := by omega
+      have hin : i ≤ n := by omega
+      exact le_of_not_gt (fun hd => hprev i hij ⟨hin,hd⟩)
+    have hbound := hf k x htail (fun i hi => hs i (hi.trans hk))
+    have h1 := dist_triangle o (x (k+1)) (x k)
+    rw [dist_comm (x (k+1)) (x k)] at h1
+    have h2 := dist_triangle o (x k) (x 0)
+    rw [dist_comm (x k) (x 0)] at h2
+    have h3 := hj.2
+    rw [hjj] at h3
+    linarith [hs k hk]
+
+/-- If every far chain has bounded diameter at a fixed scale, then
+every chain has uniformly bounded endpoint distance at that scale. -/
+theorem chainBound_of_farBound (o : X) (r R D : ℝ) (hr : 0 ≤ r)
+    (hD : 0 ≤ D) (hf : FarBound o r R D) : ChainBound (X := X) r := by
+  refine ⟨max D (2*(R+r+D)),?_⟩
+  intro n x hs
+  by_cases hnear : ∃ k ≤ n, dist o (x k) < R
+  · have h0 := endpoint_near o r R D hr hD hf n x hs hnear
+    let y : ℕ → X := fun k => x (n-k)
+    have hrev : ∀ k < n, dist (y k) (y (k+1)) ≤ r := by
+      intro k hk
+      have he : n-(k+1)+1 = n-k := by omega
+      have hlt : n-(k+1)<n := by omega
+      have hh := hs (n-(k+1)) hlt
+      rw [he,dist_comm] at hh
+      exact hh
+    have hnear' : ∃ k ≤ n, dist o (y k) < R := by
+      obtain ⟨k,hk,hd⟩ := hnear
+      refine ⟨n-k,Nat.sub_le _ _,?_⟩
+      dsimp [y]
+      rwa [show n-(n-k)=k by omega]
+    have h1 := endpoint_near o r R D hr hD hf n y hrev hnear'
+    have h1' : dist o (x n) ≤ R+r+D := by simpa [y] using h1
+    have h2 := dist_triangle (x 0) o (x n)
+    rw [dist_comm (x 0) o] at h2
+    exact (show dist (x 0) (x n) ≤ 2*(R+r+D) by linarith).trans (le_max_right _ _)
+  · have hfar : ∀ k ≤ n, R ≤ dist o (x k) := by
+      intro k hk
+      exact le_of_not_gt (fun h => hnear ⟨k,hk,h⟩)
+    exact (hf n x hfar hs).trans (le_max_left _ _)
+
+theorem chainBound_of_bounded_middle (o : X)
+    (hcut : ∀ A B : Set X, A.Nonempty → B.Nonempty → AsymSeparated o A B →
+      ∃ f : X → ℝ, Slow o f ∧ Vanishes o A f ∧
+        Vanishes o B (fun x => 1-f x) ∧ BoundedMiddle o f)
+    (r : ℝ) (hr : 0 ≤ r) : ChainBound (X := X) r := by
+  obtain ⟨R,D,hf⟩ := farBound_of_not_badFar o r
+    (bounded_middle_excludes_badFar o hcut r hr)
+  exact chainBound_of_farBound o r R (max D 0) hr (le_max_right _ _)
+    (fun n x hfar hs => (hf n x hfar hs).trans (le_max_left _ _))
+
+end ZeroCharacterization
+#print axioms farBound_of_not_badFar
+#print axioms chainBound_of_farBound
+#print axioms chainBound_of_bounded_middle
+end HigsonCertificates
+
+
+namespace HigsonCertificates
+section ZeroCover
+variable {X : Type u} [MetricSpace X]
+
+def Reach (r : ℝ) (a b : X) : Prop :=
+  Relation.ReflTransGen (fun x y : X => dist x y ≤ r) a b
+
+theorem reach_symm {r : ℝ} {a b : X} (h : Reach r a b) : Reach r b a := by
+  induction h with
+  | refl => exact Relation.ReflTransGen.refl
+  | tail _ hstep ih =>
+    apply Relation.ReflTransGen.trans _ ih
+    apply Relation.ReflTransGen.single
+    rwa [dist_comm]
+
+theorem reach_sequence {r : ℝ} {a b : X} (h : Reach r a b) :
+    ∃ (n : ℕ) (x : ℕ → X), x 0=a ∧ x n=b ∧
+      ∀ k < n, dist (x k) (x (k+1)) ≤ r := by
+  induction h with
+  | refl => exact ⟨0,fun _ => a,rfl,rfl,fun k hk => by omega⟩
+  | @tail b c _ hstep ih =>
+    obtain ⟨n,x,h0,hn,hs⟩ := ih
+    let y (k : ℕ) := if k ≤ n then x k else c
+    refine ⟨n+1,y,by simpa [y] using h0,by simp [y],?_⟩
+    intro k hk
+    by_cases hkn : k < n
+    · have h1 : k ≤ n := by omega
+      have h2 : k+1 ≤ n := by omega
+      simpa only [y,if_pos h1,if_pos h2] using hs k hkn
+    · have he : k=n := by omega
+      subst k
+      simpa [y,hn] using hstep
+
+def component (r : ℝ) (a : X) : Set X := {x | Reach r a x}
+
+theorem component_eq {r : ℝ} {a b : X} (h : Reach r a b) :
+    component r a = component r b := by
+  ext x
+  constructor
+  · intro hx
+    exact (reach_symm h).trans hx
+  · intro hx
+    exact h.trans hx
+
+theorem good_singleton_of_chainBound (r : ℕ) (h : ChainBound (X := X) (r:ℝ)) :
+    P1004.Good X {r} := by
+  obtain ⟨D,hD⟩ := h
+  let F : ℕ → Set (Set X) := fun _ => Set.range (component (r:ℝ))
+  refine ⟨F,?_,?_,?_⟩
+  · intro k hk
+    refine ⟨D,?_⟩
+    rintro _ ⟨a,rfl⟩ x hx y hy
+    have hxy : Reach (r:ℝ) x y := (reach_symm hx).trans hy
+    obtain ⟨n,z,h0,hn,hs⟩ := reach_sequence hxy
+    rw [← h0,← hn]
+    exact hD n z hs
+  · intro k hk
+    have he : k=r := Finset.mem_singleton.mp hk
+    subst k
+    rintro _ ⟨a,rfl⟩ _ ⟨b,rfl⟩ hne x hx y hy
+    by_contra hlt
+    have hxy : Reach (r:ℝ) x y := Relation.ReflTransGen.single (le_of_lt (lt_of_not_ge hlt))
+    have hab : Reach (r:ℝ) a b := hx.trans (hxy.trans (reach_symm hy))
+    exact hne (component_eq hab)
+  · intro x
+    exact ⟨r,Finset.mem_singleton_self _,component (r:ℝ) x,⟨x,rfl⟩,Relation.ReflTransGen.refl⟩
+
+/-- The bounded-middle separator hypothesis implies the standard
+one-color covering property at every integral scale. -/
+theorem bounded_middle_good_singletons (o : X)
+    (hcut : ∀ A B : Set X, A.Nonempty → B.Nonempty → AsymSeparated o A B →
+      ∃ f : X → ℝ, Slow o f ∧ Vanishes o A f ∧
+        Vanishes o B (fun x => 1-f x) ∧ BoundedMiddle o f) :
+    ∀ r : ℕ, P1004.Good X {r} := by
+  intro r
+  exact good_singleton_of_chainBound r
+    (chainBound_of_bounded_middle o hcut r (by positivity))
+
+end ZeroCover
+#print axioms good_singleton_of_chainBound
+#print axioms bounded_middle_good_singletons
+end HigsonCertificates
+
+
