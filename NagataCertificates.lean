@@ -120,6 +120,7 @@ theorem hierarchical_nagata
     (hnest : ∀ k l i U V, k ≤ l → U ∈ F k i → V ∈ F l i →
       Meets U V → U ⊆ V) :
     ∃ d : X → X → ℕ,
+      d = levelDistance F h ∧
       (∀ x y, d x y = 0 ↔ x = y) ∧
       (∀ x y, d x y = d y x) ∧
       (∀ x y z, d x z ≤ d x y + d y z) ∧
@@ -143,7 +144,7 @@ theorem hierarchical_nagata
       exact ⟨l, hl, i, U, hU, hb, ha⟩
     exact le_antisymm (level_le F h (hswap _ _ _ (level_spec F h y x)))
       (level_le F h (hswap _ _ _ (level_spec F h x y)))
-  refine ⟨d, hz, hs, ?_, ?_⟩
+  refine ⟨d, rfl, hz, hs, ?_, ?_⟩
   · intro x y z
     by_cases hxy : d x y = 0
     · have he := (hz x y).mp hxy
@@ -461,4 +462,49 @@ theorem colored_hierarchy (hc : ColoredCovers X n) :
 end HierarchyConstruction
 #print axioms grow_hierarchy
 #print axioms colored_hierarchy
+end NagataCertificates
+
+
+namespace NagataCertificates
+section CoarseMetric
+variable {X : Type u} [MetricSpace X] {n : ℕ}
+
+/-- Complete numerical metric reconstruction from finite colored covers.
+Both directions of uniform coarse control are part of the conclusion. -/
+theorem colored_nagata_metric (hc : ColoredCovers X n) :
+    ∃ d : X → X → ℕ,
+      (∀ x y, d x y = 0 ↔ x = y) ∧
+      (∀ x y, d x y = d y x) ∧
+      (∀ x y z, d x z ≤ d x y + d y z) ∧
+      (∀ x (y : Fin (n+2) → X), ∃ i j, i ≠ j ∧ d (y i) (y j) ≤ d x (y i)) ∧
+      (∀ R : ℝ, ∃ k : ℕ, ∀ x y, dist x y ≤ R → d x y ≤ k) ∧
+      (∀ k : ℕ, ∃ D : ℝ, ∀ x y, d x y ≤ k → dist x y ≤ D) := by
+  obtain ⟨F, D, h, hself, hzero, hstep, hnest, hb, hco⟩ := colored_hierarchy hc
+  obtain ⟨d, hd, hz, hs, ht, hn⟩ := hierarchical_nagata F h hself hzero hstep hnest
+  refine ⟨d, hz, hs, ht, hn, ?_, ?_⟩
+  · intro R
+    obtain ⟨k, hk⟩ := exists_nat_gt R
+    refine ⟨k+1, ?_⟩
+    intro x y hxy
+    rw [hd]
+    exact level_le F h (hco k x y (hxy.trans_lt hk))
+  · intro k
+    refine ⟨D k, ?_⟩
+    intro x y hxy
+    rw [hd] at hxy
+    exact hb k x y (within_mono F hxy (level_spec F h x y))
+
+/-- The integer metric has finite balls if the original metric has finite
+bounded balls, as happens for a separated net of a proper metric space. -/
+theorem finite_ball_transfer (d : X → X → ℕ)
+    (h : ∀ k : ℕ, ∃ D : ℝ, ∀ x y, d x y ≤ k → dist x y ≤ D)
+    (hf : ∀ (x : X) (R : ℝ), {y : X | dist x y ≤ R}.Finite) :
+    ∀ (x : X) (k : ℕ), {y : X | d x y ≤ k}.Finite := by
+  intro x k
+  obtain ⟨D, hD⟩ := h k
+  exact (hf x D).subset (fun y hy => hD x y hy)
+
+end CoarseMetric
+#print axioms colored_nagata_metric
+#print axioms finite_ball_transfer
 end NagataCertificates
