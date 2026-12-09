@@ -62,3 +62,10 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 **P1011(c):** [verified countable-idempotent special case](solved/derived/InverseFiber/README.md). General Lawson separable-semilattice case remains unresolved here.
 
 **P1012:** [verified compact approximation reduction](solved/derived/CompactApprox/README.md). In weak AC-spaces, AC is equivalent to idempotence; omega-bounded spaces with countably tight compact subspaces cannot be counterexamples. Concrete counterexample now verified in [P1012](solved/P1012/README.md).
+
+## Chapter 2 — star-covering crosswalk
+
+| ID | Question | Status |
+|---|---|---|
+| P34 | CCC pseudocompact space failing 2-starcompactness | [Dense countably compact subspaces excluded in Lean](solved/derived/RelationalCertificates/README.md); general status unverified |
+| P35 | Pseudocompact group failing 2-starcompactness | Same obstruction; general status unverified |

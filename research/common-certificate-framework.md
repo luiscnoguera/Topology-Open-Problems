@@ -54,3 +54,7 @@ The strengthened laminar hierarchy now yields [P1007's coarse integer-metric cha
 ## Ordered cuts and compact networks
 
 [P18](../solved/P18/README.md) uses a countable family of compact separating rectangles but retains uncountably many isolated points. [P19](../solved/P19/README.md) uses cut witnesses and countable selection. [P20](../solved/derived/RectangularNetwork/README.md) makes compactness a finite certificate extraction rule: local exclusion constraints can be compressed to finite intersections. Convex hull then reconstructs an open basis. CI 48421205304 verifies this transfer. Density off the diagonal is not a covering of the entire off-diagonal; the distinction matters.
+
+## Relation calculus: common algebra of saturation and witnesses
+
+[Verified relational module](../solved/derived/RelationalCertificates/README.md), CI 48421914555: Sat_R∘Sat_T = Sat_(R∘T); finite domination transfers under surjective simulations and products; its failure gives an infinite sequence of obstruction witnesses. For a cover incidence relation this recovers star iteration exactly, and yields the P34/P35 exclusion of dense countably compact subspaces. This is a common algebra of certificate mechanisms, not a claim that every topological invariant is finite domination. The compact approximation operator of P1012 uses a different quantifier pattern (a compact witness followed by universal neighborhoods), so it must not be identified with a single existential saturation.
