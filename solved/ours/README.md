@@ -5,8 +5,9 @@
 | [P1004](../P1004/README.md) | Cota ordinal explícita desarrollada en el proyecto | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183) |
 | [P1012](../P1012/README.md) | Contraejemplo ordinal WAC no AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 | [P19](../P19/README.md) | No dense Lindelöf off-diagonal subspace of a Souslin space | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
+| [P18](../P18/README.md) | Contraejemplo compacto lexicográfico | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 
-La prioridad científica de P1004, P1012 y P19 no está establecida. Los [resultados derivados](../derived/README.md) se distinguen de soluciones completas de problemas del libro.
+La prioridad científica de P1004, P1012, P19 y P18 no está establecida. Los [resultados derivados](../derived/README.md) se distinguen de soluciones completas de problemas del libro.
 
 ## Related conjectures resolved in the project
 

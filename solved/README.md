@@ -4,13 +4,14 @@ Ordered by strategic relevance to this research program; independence is distinc
 
 ### Nuestras soluciones — contribuciones del proyecto
 
-Las pruebas de P1004, P1012 y P19 se desarrollaron en este proyecto y pasaron Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
+Las pruebas de P1004, P1012, P19 y P18 se desarrollaron en este proyecto y pasaron Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
 | 1 | [P1004](P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
 | 2 | [P1012](P1012/README.md) — WAC no AC | Contraejemplo ordinal numerablemente compacto | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338); prioridad pendiente |
 | 3 | [P19](P19/README.md) — espacios de Souslin | Negativo, cortes numerables fuera de la diagonal | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678); prioridad pendiente |
+| 4 | [P18](P18/README.md) — separabilidad fuera de la diagonal | Contraejemplo compacto lexicográfico | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712); prioridad pendiente |
 
 ### Soluciones anteriores — resultados de la literatura
 
