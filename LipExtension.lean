@@ -363,7 +363,7 @@ theorem signed_cone_transfer (C : ℝ) (hC : 0 ≤ C) (T : KernelExtension A C)
     have hc : ScalarBound L (center f) := by
       intro x y
       change |(f x-f a)-(f y-f a)| ≤ _
-      convert hf x y using 1 <;> ring
+      convert hf x y using 1; ring
     have hn : ScalarBound L (-(center f)) := by
       intro x y
       change |-center f x - -center f y| ≤ _
