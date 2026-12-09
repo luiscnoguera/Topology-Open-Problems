@@ -1,6 +1,6 @@
 # P1004: formal proof and definition crosswalk
 
-**2026-12-09.** The integrated theorem `P1004.P1004_uniform` in [P1004.lean](../P1004.lean) passed Lean 4.19.0/mathlib v4.19.0 in [run 48365598813](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48365598813), commit `ee759f6659041990ea16c5228539ee6b98bd7c01`. All sixteen printed theorem dependency audits reported only propext, Classical.choice, Quot.sound; the three finite regression tests passed. Later code adds convention checks (see the Actions history).
+**2026-12-09.** The integrated theorem `P1004.P1004_uniform` in [P1004.lean](../P1004.lean) passed Lean 4.19.0/mathlib v4.19.0 in [run 48365598813](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48365598813), commit `ee759f6659041990ea16c5228539ee6b98bd7c01`. All sixteen printed theorem dependency audits reported only propext, Classical.choice, Quot.sound; the three finite regression tests passed. The later convention checks and all 21 theorem audits passed on main in [run 48366703183](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183). See the [resolved archive](../solved/P1004/README.md).
 
 ## Statement and interpretation
 

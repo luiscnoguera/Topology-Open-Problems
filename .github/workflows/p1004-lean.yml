@@ -21,6 +21,8 @@ jobs:
           lean --version
           lake update
           lake exe cache get
+      - name: Verify archived source matches canonical module
+        run: cmp P1004.lean solved/P1004/P1004.lean
       - name: Check extracted lemmas and audit axioms
         run: |
           set -o pipefail

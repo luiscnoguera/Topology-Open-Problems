@@ -1,6 +1,6 @@
 # Established solutions — first batch
 
-These are external mathematical results, not new results of this repository. Classification is based on the cited statements and their match to the problem. We have not yet reproduced the full arguments in Lean.
+This directory distinguishes established external solutions from internally reviewed, Lean-verified resolutions. External results below have not necessarily been reproduced in Lean. Formal verification is distinct from independent peer review and scientific priority.
 
 ## P995 — equivariant compactification of the rationals
 
@@ -33,3 +33,7 @@ Hrušák, van Mill, Ramos-García and Shelah, *Countably compact groups without 
 ## Preliminary announcement — not a settled entry
 
 Boaz Tsaban, *A solution of the D-space Problem*, [arXiv:2609.08039](https://arxiv.org/abs/2609.08039), 7 September 2026. Theorem 1.1 claims a regular hereditarily Lindelöf non-D space of size aleph-one under Jensen's diamond. The abstract and introduction specify the limited independence conclusion at that cardinality and leave the consistency of the universal hereditary assertion open. The author labels the manuscript preliminary and states independent human checking is not yet confirmed. Keep this in the provisional queue; do not elevate it to a published ZFC solution.
+
+## P1004 — uniform ordinal product bound
+
+**Resolved affirmatively in the project's formal model; independently published status and priority unverified.** [Complete mathematical proof](P1004/README.md), [archived Lean formalization](P1004/P1004.lean), [successful main CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183). The uniform function is F(xi)=(xi+1)*xi+xi. Reusable structures: hereditary obstructions, scale domination, block certificates and ordinal budgets.
