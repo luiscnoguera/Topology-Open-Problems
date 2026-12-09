@@ -182,3 +182,254 @@ end OrdinalDescent
 #print axioms ordinal_descent
 #print axioms scheduler_bound
 end P1004
+
+
+namespace P1004
+section Concrete
+variable (X : Type*) [MetricSpace X]
+
+/-- Feasibility at a finite set of natural scales. Each family is bounded
+uniformly in diameter, and separated at its assigned scale. -/
+def Good (s : Finset ℕ) : Prop :=
+  ∃ F : ℕ → Set (Set X),
+    (∀ r ∈ s, BoundedFamily (F r)) ∧
+    (∀ r ∈ s, SeparatedFamily (r : ℝ) (F r)) ∧
+    (∀ x : X, ∃ r ∈ s, ∃ U ∈ F r, x ∈ U)
+
+theorem good_mono {s t : Finset ℕ} (h : s ⊆ t) (hg : Good X s) :
+    Good X t := by
+  classical
+  obtain ⟨F, hb, hs, hc⟩ := hg
+  refine ⟨fun r => if r ∈ s then F r else ∅, ?_, ?_, ?_⟩
+  · intro r hr
+    by_cases hmem : r ∈ s
+    · simpa only [if_pos hmem] using hb r hmem
+    · simp only [if_neg hmem]
+      exact ⟨0, fun U hU => (Set.not_mem_empty U hU).elim⟩
+  · intro r hr
+    by_cases hmem : r ∈ s
+    · simpa only [if_pos hmem] using hs r hmem
+    · simp only [if_neg hmem]
+      exact fun U hU => (Set.not_mem_empty U hU).elim
+  · intro x
+    obtain ⟨r, hr, U, hU, hx⟩ := hc x
+    exact ⟨r, h hr, U, by simpa only [if_pos hr] using hU, hx⟩
+
+/-- Raising every scale cannot turn an obstruction into a good set. -/
+theorem good_pullback (s : Finset ℕ) (f : ℕ → ℕ)
+    (hf : ∀ r ∈ s, r ≤ f r) (hg : Good X (s.image f)) : Good X s := by
+  obtain ⟨F, hb, hs, hc⟩ := hg
+  refine ⟨fun r => F (f r), ?_, ?_, ?_⟩
+  · intro r hr
+    exact hb (f r) (Finset.mem_image.mpr ⟨r, hr, rfl⟩)
+  · intro r hr U hU V hV hne x hx y hy
+    have hle : (r : ℝ) ≤ (f r : ℝ) := by exact_mod_cast hf r hr
+    exact hle.trans (hs (f r) (Finset.mem_image.mpr ⟨r, hr, rfl⟩)
+      U hU V hV hne x hx y hy)
+  · intro x
+    obtain ⟨q, hq, U, hU, hx⟩ := hc x
+    obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hq
+    exact ⟨r, hr, U, hU, hx⟩
+
+/-- Radul's singleton derivative edges. Nodes are finite sets of scales;
+the empty root is included even for the empty metric space. -/
+def Edge (t s : Finset ℕ) : Prop :=
+  ∃ r : ℕ, r ∉ s ∧ t = insert r s ∧ ¬ Good X t
+
+/-- Same tree, restricted to successive new maxima. -/
+def MaxEdge (t s : Finset ℕ) : Prop :=
+  ∃ r : ℕ, (∀ q ∈ s, q < r) ∧ t = insert r s ∧ ¬ Good X t
+
+theorem maxEdge_edge {t s : Finset ℕ} (h : MaxEdge X t s) : Edge X t s := by
+  obtain ⟨r, hr, he, hb⟩ := h
+  exact ⟨r, fun hmem => (lt_irrefl r) (hr r hmem), he, hb⟩
+
+/-- Residual obstruction family in the original finite-set definition. -/
+def Residual (s t : Finset ℕ) : Prop :=
+  t.Nonempty ∧ Disjoint s t ∧ ¬ Good X (s ∪ t)
+
+theorem residual_nonempty_iff_child (s : Finset ℕ) :
+    (∃ t, Residual X s t) ↔ ∃ t, Edge X t s := by
+  constructor
+  · rintro ⟨t, ⟨r, hr⟩, hd, hb⟩
+    have hn : r ∉ s := fun hs => (Finset.disjoint_left.mp hd) hs hr
+    refine ⟨insert r s, r, hn, rfl, ?_⟩
+    intro hg
+    apply hb
+    apply good_mono X _ hg
+    intro q hq
+    rcases Finset.mem_insert.mp hq with rfl | hq
+    · exact Finset.mem_union_right s hr
+    · exact Finset.mem_union_left t hq
+  · rintro ⟨t, r, hr, rfl, hb⟩
+    refine ⟨{r}, by simp, ?_, ?_⟩
+    · simpa using hr
+    · simpa [Finset.union_comm] using hb
+
+end Concrete
+
+section BlockCertificate
+variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+
+/-- Completed blocks may use only a subset of the requested scales.
+Any unused scales receive empty families. -/
+theorem finite_block_product (s e : Finset ℕ) (B : ℕ → Finset ℕ)
+    (he : Good X e) (hg : ∀ k ∈ e, Good Y (B k))
+    (hsub : ∀ k ∈ e, B k ⊆ s)
+    (hmax : ∀ k ∈ e, ∀ r ∈ B k, r ≤ k)
+    (hdis : ∀ k ∈ e, ∀ l ∈ e, k ≠ l → Disjoint (B k) (B l)) :
+    Good (X × Y) s := by
+  classical
+  obtain ⟨F, hFb, hFs, hFc⟩ := he
+  have hG : ∀ k : ℕ, ∃ G : ℕ → Set (Set Y),
+      k ∈ e →
+      (∀ r ∈ B k, BoundedFamily (G r)) ∧
+      (∀ r ∈ B k, SeparatedFamily (r : ℝ) (G r)) ∧
+      (∀ y : Y, ∃ r ∈ B k, ∃ V ∈ G r, y ∈ V) := by
+    intro k
+    by_cases hk : k ∈ e
+    · obtain ⟨G, hb, hs, hc⟩ := hg k hk
+      exact ⟨G, fun _ => ⟨hb, hs, hc⟩⟩
+    · exact ⟨fun _ => ∅, fun h => (hk h).elim⟩
+  choose G hG using hG
+  let P : ℕ → Set (Set (X × Y)) := fun r =>
+    if h : ∃ k ∈ e, r ∈ B k then rectangles (F (Classical.choose h)) (G (Classical.choose h) r)
+    else ∅
+  have hP (k : ℕ) (hk : k ∈ e) (r : ℕ) (hr : r ∈ B k) :
+      P r = rectangles (F k) (G k r) := by
+    have hex : ∃ l ∈ e, r ∈ B l := ⟨k, hk, hr⟩
+    have hchoose := Classical.choose_spec hex
+    have heq : Classical.choose hex = k := by
+      by_contra hn
+      exact (Finset.disjoint_left.mp (hdis _ hchoose.1 k hk hn)) hchoose.2 hr
+    dsimp [P]
+    rw [dif_pos hex, heq]
+  refine ⟨P, ?_, ?_, ?_⟩
+  · intro r hr
+    by_cases h : ∃ k ∈ e, r ∈ B k
+    · obtain ⟨k, hk, hrk⟩ := h
+      rw [hP k hk r hrk]
+      exact rectangles_bounded (hFb k hk) ((hG k hk).1 r hrk)
+    · have hp : P r = ∅ := dif_neg h
+      rw [hp]
+      exact ⟨0, fun U hU => (Set.not_mem_empty U hU).elim⟩
+  · intro r hr
+    by_cases h : ∃ k ∈ e, r ∈ B k
+    · obtain ⟨k, hk, hrk⟩ := h
+      rw [hP k hk r hrk]
+      have hle : (r : ℝ) ≤ (k : ℝ) := by exact_mod_cast hmax k hk r hrk
+      exact rectangles_separated hle (hFs k hk) ((hG k hk).2.1 r hrk)
+    · have hp : P r = ∅ := dif_neg h
+      rw [hp]
+      exact fun U hU => (Set.not_mem_empty U hU).elim
+  · intro z
+    obtain ⟨k, hk, U, hU, hx⟩ := hFc z.1
+    obtain ⟨r, hr, V, hV, hy⟩ := (hG k hk).2.2 z.2
+    refine ⟨r, hsub k hk hr, U ×ˢ V, ?_, ⟨hx, hy⟩⟩
+    rw [hP k hk r hr]
+    exact ⟨U, hU, V, hV, rfl⟩
+
+end BlockCertificate
+
+section Simulations
+variable {A B : Type} {R : A → A → Prop} {S : B → B → Prop}
+
+/-- Relational simulation, rather than a deterministic global map.
+Each source child can be matched by some target child. -/
+theorem acc_rank_simulation (M : A → B → Prop)
+    (hs : ∀ a b, M a b → ∀ a', R a' a → ∃ b', S b' b ∧ M a' b')
+    (b : B) (hb : Acc S b) (a : A) (hm : M a b) :
+    ∃ ha : Acc R a, ha.rank ≤ hb.rank := by
+  induction hb generalizing a with
+  | intro b hchild ih =>
+    have hmatch : ∀ a', R a' a → ∃ ha' : Acc R a',
+        ∃ b' : B, ∃ e : S b' b, ha'.rank ≤ (hchild b' e).rank := by
+      intro a' e
+      obtain ⟨b', eb, hm'⟩ := hs a b hm a' e
+      obtain ⟨ha', hr⟩ := ih b' eb a' hm'
+      exact ⟨ha', b', eb, hr⟩
+    let ha : Acc R a := Acc.intro a (fun a' e => (hmatch a' e).choose)
+    refine ⟨ha, ?_⟩
+    rw [Acc.rank_eq]
+    apply Ordinal.iSup_le
+    intro a'
+    obtain ⟨ha', b', eb, hle⟩ := hmatch a'.val a'.property
+    exact Order.succ_le_of_lt
+      (hle.trans_lt (Acc.rank_lt_of_rel (Acc.intro b hchild) eb))
+
+/-- A state-dependent ordinal budget can certify accessibility and its
+quantitative rank without assuming well-foundedness of the source. -/
+theorem acc_rank_budget (W : A → Ordinal.{0} → Prop)
+    (hs : ∀ a p, W a p → ∀ a', R a' a → ∃ q, q < p ∧ W a' q)
+    (p : Ordinal.{0}) (a : A) (hw : W a p) :
+    ∃ ha : Acc R a, ha.rank ≤ p := by
+  induction p using wellFounded_lt.induction generalizing a with
+  | h p ih =>
+    have hmatch : ∀ a', R a' a → ∃ ha' : Acc R a', ha'.rank < p := by
+      intro a' e
+      obtain ⟨q, hq, hw'⟩ := hs a p hw a' e
+      obtain ⟨ha', hr⟩ := ih q hq a' hw'
+      exact ⟨ha', hr.trans_lt hq⟩
+    let ha : Acc R a := Acc.intro a (fun a' e => (hmatch a' e).choose)
+    refine ⟨ha, ?_⟩
+    rw [Acc.rank_eq]
+    apply Ordinal.iSup_le
+    intro a'
+    exact Order.succ_le_of_lt (hmatch a'.val a'.property).choose_spec
+
+end Simulations
+
+section Maxima
+variable (X : Type*) [MetricSpace X]
+
+def Dominates (s t : Finset ℕ) : Prop :=
+  ∃ f : ℕ → ℕ, s.image f = t ∧ ∀ r ∈ s, r ≤ f r
+
+theorem dominates_simulation {s t : Finset ℕ} (hm : Dominates s t)
+    {s' : Finset ℕ} (he : Edge X s' s) :
+    ∃ t', MaxEdge X t' t ∧ Dominates s' t' := by
+  classical
+  obtain ⟨f, rfl, hf⟩ := hm
+  obtain ⟨r, hr, rfl, hb⟩ := he
+  let t := s.image f
+  let q := max r (t.sup id + 1)
+  let g : ℕ → ℕ := fun n => if n = r then q else f n
+  have hq : ∀ n ∈ t, n < q := by
+    intro n hn
+    have hle : n ≤ t.sup id := Finset.le_sup (f := id) hn
+    exact (Nat.lt_succ_of_le hle).trans_le (le_max_right _ _)
+  have hgi : s.image g = s.image f := by
+    apply Finset.image_congr
+    intro n hn
+    have hne : n ≠ r := fun h => hr (h ▸ hn)
+    simp [g, hne]
+  have hgr : g r = q := by simp [g]
+  have hi : (insert r s).image g = insert q t := by
+    rw [Finset.image_insert, hgr, hgi]
+  have hdom : ∀ n ∈ insert r s, n ≤ g n := by
+    intro n hn
+    rcases Finset.mem_insert.mp hn with rfl | hn
+    · rw [hgr]
+      exact le_max_left _ _
+    · have hne : n ≠ r := fun h => hr (h ▸ hn)
+      simpa [g, hne] using hf n hn
+  refine ⟨insert q t, ⟨q, hq, rfl, ?_⟩, ⟨g, hi, hdom⟩⟩
+  intro hg
+  apply hb
+  apply good_pullback X (insert r s) g hdom
+  rwa [hi]
+
+theorem full_rank_le_max_rank (h : Acc (MaxEdge X) (∅ : Finset ℕ)) :
+    ∃ ha : Acc (Edge X) (∅ : Finset ℕ), ha.rank ≤ h.rank :=
+  acc_rank_simulation Dominates
+    (fun _ _ hm _ he => dominates_simulation X hm he) _ h _
+    ⟨id, by simp, by simp⟩
+
+end Maxima
+
+#print axioms residual_nonempty_iff_child
+#print axioms finite_block_product
+#print axioms acc_rank_simulation
+#print axioms acc_rank_budget
+#print axioms full_rank_le_max_rank
+end P1004
