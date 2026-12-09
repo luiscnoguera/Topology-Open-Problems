@@ -302,13 +302,11 @@ def initialHierarchy (X : Type u) [MetricSpace X] (n : ℕ) : HierarchyState X n
   bounded := by
     rintro i U ⟨z, rfl⟩ x hx y hy
     have he : x = y := (Set.mem_singleton_iff.mp hx).trans (Set.mem_singleton_iff.mp hy).symm
-    subst y
-    simp
+    rw [he, dist_self]
   laminar := by
     rintro i U ⟨x, rfl⟩ V ⟨y, rfl⟩ ⟨z, hz, hz'⟩
     have he : x = y := (Set.mem_singleton_iff.mp hz).symm.trans (Set.mem_singleton_iff.mp hz')
-    subst y
-    exact Or.inl (fun _ h => h)
+    exact Or.inl (fun w hw => Set.mem_singleton_iff.mpr ((Set.mem_singleton_iff.mp hw).trans he))
   lastSub := fun _ => fun _ h => h
 
 /-- Legal next stage with a pair radius exceeding twice all earlier meshes.
@@ -324,12 +322,15 @@ theorem grow_hierarchy (hc : ColoredCovers X n) (S : HierarchyState X n) (k : �
   let R : ℝ := 2*S.mesh+(k : ℝ)+2
   have hR : 0 < R := by dsimp [R]; have := S.nonneg; positivity
   obtain ⟨F, D, hD, hb, hs, hcov⟩ := hc (3*R) (by positivity)
-  obtain ⟨G, hGb, hGs, hGc⟩ := thicken_cover F R D hR hb hs hcov
+  obtain ⟨G, hGb, hGs, hGc⟩ := thicken_cover (X := X) (I := Fin (n+1)) F R D hR hb hs hcov
   let H : Fin (n+1) → Set (Set X) := fun i => absorb (S.old i) '' G i
   have hsep (i : Fin (n+1)) : SeparatedFamily 1 (H i) := by
     have h : SeparatedFamily (1+2*S.mesh) (G i) := by
       intro U hU V hV hn x hx y hy
-      have hle : 1+2*S.mesh ≤ R := by dsimp [R]; positivity
+      have hle : 1+2*S.mesh ≤ R := by
+        dsimp [R]
+        have hkn : (0 : ℝ) ≤ (k : ℝ) := by positivity
+        linarith
       exact hle.trans (hGs i U hU V hV hn x hx y hy)
     exact (absorb_metric (S.old i) (G i) S.mesh 1 S.nonneg (S.bounded i) h
       ⟨D+2*R, hGb i⟩).2
@@ -397,7 +398,7 @@ theorem colored_hierarchy (hc : ColoredCovers X n) :
       (∀ k x y z, Within F k x y → Within F k y z → Within F (k+1) x z) ∧
       (∀ k l i U V, k ≤ l → U ∈ F k i → V ∈ F l i → Meets U V → U ⊆ V) ∧
       (∀ k x y, Within F k x y → dist x y ≤ D k) ∧
-      (∀ k x y, dist x y < (k : ℝ) → Within F (k+1) x y) := by
+      (∀ (k : ℕ) (x y : X), dist x y < (k : ℝ) → Within F (k+1) x y) := by
   classical
   choose next hn using fun (k : ℕ) (S : HierarchyState X n) => grow_hierarchy hc S k
   let S : ℕ → HierarchyState X n := Nat.rec (initialHierarchy X n) (fun k prev => next k prev)
@@ -446,8 +447,7 @@ theorem colored_hierarchy (hc : ColoredCovers X n) :
         obtain ⟨b, rfl⟩ := hV
         obtain ⟨x, hx, hy⟩ := hmeet
         have h : a = b := (Set.mem_singleton_iff.mp hx).symm.trans (Set.mem_singleton_iff.mp hy)
-        subst b
-        exact fun _ h => h
+        exact fun w hw => Set.mem_singleton_iff.mpr ((Set.mem_singleton_iff.mp hw).trans h)
       | succ k =>
         have h := (step k).2.2.2.1 i U hU V hV hmeet
         subst V
