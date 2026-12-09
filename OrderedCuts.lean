@@ -26,14 +26,14 @@ def rect (i : Cut X) : Set (X × X) :=
   (Iio i.b ×ˢ Ioi i.a) ∪ (Ioi i.a ×ˢ Iio i.b)
 
 theorem cut_exists (x y : X) (h : x<y) :
-    ∃ i : Cut X, x<i.b ∧ i.a<y := by
+    ∃ i : Cut X, x < i.b ∧ i.a < y := by
   classical
   by_cases hm : ∃ z : X, x<z ∧ z<y
   · obtain ⟨z,hxz,hzy⟩ := hm
     exact ⟨⟨z,z,le_rfl,fun t ht ht' => (not_lt_of_ge ht.le) ht'⟩,hxz,hzy⟩
   · exact ⟨⟨x,y,h.le,fun z hz hz' => hm ⟨z,hz,hz'⟩⟩,h,h⟩
 
-theorem cut_between (i : Cut X) (x y : X) (hx : x<i.b) (hy : i.a<y) :
+theorem cut_between (i : Cut X) (x y : X) (hx : x < i.b) (hy : i.a < y) :
     x ≤ i.a ∧ i.a ≤ y := by
   refine ⟨le_of_not_gt (fun hh => i.gap x hh hx),hy.le⟩
 
@@ -125,6 +125,7 @@ def CCC (X : Type u) [TopologicalSpace X] : Prop :=
     (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (U i) (U j)) →
     I.Countable
 
+omit [LinearOrder X] in
 theorem iso_countable_of_CCC (h : CCC X) : (Iso X).Countable := by
   apply h (Iso X) (fun x => {x})
   · intro i hi
