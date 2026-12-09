@@ -26,5 +26,8 @@ jobs:
           set -o pipefail
           lake env lean -DwarningAsError=true P1004.lean | tee lean-verification.txt
           if grep -E 'sorryAx|declaration uses .sorry.' lean-verification.txt; then exit 1; fi
-      - name: Finite regression tests
-        run: python -m unittest discover -s tests -v
+      - name: Finite regression tests and exhaustive abstraction audits
+        run: |
+          python -m unittest discover -s tests -v
+          python experiments/test_block_rank.py
+          node experiments/block-rank-audit.js
