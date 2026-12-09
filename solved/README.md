@@ -37,3 +37,7 @@ Boaz Tsaban, *A solution of the D-space Problem*, [arXiv:2609.08039](https://arx
 ## P1004 — uniform ordinal product bound
 
 **Resolved affirmatively in the project's formal model; independently published status and priority unverified.** [Complete mathematical proof](P1004/README.md), [archived Lean formalization](P1004/P1004.lean), [successful main CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183). The uniform function is F(xi)=(xi+1)*xi+xi. Reusable structures: hereditary obstructions, scale domination, block certificates and ordinal budgets.
+
+## Verified derived results (not additional solved book problems)
+
+[Derived theorem archive](derived/README.md): quantitative finite union bound, quantitative fibering under uniform fiber-rank hypotheses, sigma-compact D-space theorem and partial Efimov equivalences. These are complete theorems at their stated scope, not resolutions of the general optimal-union, D-space or Efimov questions.

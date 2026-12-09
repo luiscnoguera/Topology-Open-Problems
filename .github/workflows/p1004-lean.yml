@@ -33,3 +33,12 @@ jobs:
           python -m unittest discover -s tests -v
           python experiments/test_block_rank.py
           node experiments/block-rank-audit.js
+
+      - name: Recheck archived derived theorems
+        run: |
+          set -o pipefail
+          lake build P1004
+          for file in solved/derived/*.lean; do
+            lake env lean -DwarningAsError=true "$file" | tee derived-audit.txt
+            if grep -E 'sorryAx|declaration uses .sorry.' derived-audit.txt; then exit 1; fi
+          done
