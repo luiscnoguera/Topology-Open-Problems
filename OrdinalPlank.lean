@@ -276,9 +276,8 @@ theorem compact_rows_bounded (K : Set Z) (hK : IsCompact K) (hs : K ⊆ P) :
   have hq : z.2 < q := hz.2.2
   exact ⟨(hEb n ⟨z,⟨hz.1,hn⟩,rfl⟩).trans (Ordinal.le_iSup b n),hq.le⟩
 
-theorem not_AC : ¬ CompactApprox.AC X := by
-  intro h
-  obtain ⟨B,hBA,hBc,hpB⟩ := h A corner_closure
+theorem corner_not_step : corner ∉ CompactApprox.Step A := by
+  rintro ⟨B,hBA,hBc,hpB⟩
   let K : Set Z := (Subtype.val : X → Z) '' closure B
   have hk : IsCompact K := hBc.image continuous_subtype_val
   have hs : K ⊆ P := by rintro _ ⟨x,_,rfl⟩; exact x.property
@@ -289,6 +288,9 @@ theorem not_AC : ¬ CompactApprox.AC X := by
   have hp := closure_subtype.mp hpB
   have hc := closure_minimal hsub (isClosed_Iic.prod isClosed_Iic) hp
   exact (not_le_of_gt hbp) hc.1
+
+theorem not_AC : ¬ CompactApprox.AC X :=
+  fun h => corner_not_step (h A corner_closure)
 
 /-- Transfer the compact tests to the ambient product. -/
 theorem ambient_test (B : Set X)
@@ -439,6 +441,77 @@ theorem P1012_countably_compact_candidate :
       ∃ F : Finset ℕ, (⋃ n ∈ F, U n) = Set.univ) ∧
     CompactApprox.WeakAC X ∧ ¬ CompactApprox.AC X :=
   ⟨countable_cover_finite omega_bounded,weak_AC,not_AC⟩
+
+
+/-- Away from the deleted edge, compact vertical sections supply the
+first-step witnesses. At the corner itself there is no such witness. -/
+theorem noncorner_step (x : X) (hx : x ≠ corner) : x ∈ CompactApprox.Step A := by
+  have hlt : x.val.1 < p := by
+    by_contra! hn
+    have he : x.val.1=p := le_antisymm x.property.1 hn
+    have hq : x.val.2=q := x.property.2.2.resolve_left (not_lt.mpr hn)
+    exact hx (Subtype.ext (Prod.ext he hq))
+  by_cases hq : x.val.2=q
+  · let K := (Subtype.val : X → Z) ⁻¹' strip x.val.1
+    have hK := compact_preimage (compact_strip x.val.1) (strip_subset _ hlt)
+    apply (CompactApprox.step_compact_tests A x).mpr
+    refine ⟨K,hK,closure_subtype.mpr ?_⟩
+    let V : Set Z := {x.val.1} ×ˢ Iio q
+    have hV : V ⊆ (Subtype.val : X → Z) '' (A ∩ K) := by
+      intro z hz
+      have hz1 : z.1=x.val.1 := hz.1
+      have hz2 : z.2<q := hz.2
+      have hr : z ∈ rows := ⟨by rw [hz1]; exact hlt,hz2⟩
+      refine ⟨⟨z,rows_subset hr⟩,⟨hr,?_⟩,rfl⟩
+      change z ∈ strip x.val.1
+      exact ⟨hz1.le,hz2.le⟩
+    apply closure_mono hV
+    change x.val ∈ closure ({x.val.1} ×ˢ Iio q)
+    rw [closure_prod_eq]
+    exact ⟨subset_closure (mem_singleton _),hq.symm ▸ limit_mem_closure q Ordinal.isLimit_omega0⟩
+  · apply CompactApprox.subset_step A
+    exact ⟨hlt,lt_of_le_of_ne x.property.2.1 hq⟩
+
+theorem corner_second_step : corner ∈ CompactApprox.Step (CompactApprox.Step A) := by
+  let K := (Subtype.val : X → Z) ⁻¹' topRow
+  have hK := compact_preimage compact_topRow topRow_subset
+  apply (CompactApprox.step_compact_tests (CompactApprox.Step A) corner).mpr
+  refine ⟨K,hK,closure_subtype.mpr ?_⟩
+  let V : Set Z := Iio p ×ˢ {q}
+  have hV : V ⊆ (Subtype.val : X → Z) '' (CompactApprox.Step A ∩ K) := by
+    intro z hz
+    have hz1 : z.1<p := hz.1
+    have hz2 : z.2=q := hz.2
+    have hzT : z ∈ topRow := ⟨hz1.le,hz2⟩
+    let y : X := ⟨z,topRow_subset hzT⟩
+    have hy : y ≠ corner := by
+      intro he
+      exact hz1.ne (congrArg (fun t : X => t.val.1) he)
+    exact ⟨y,⟨noncorner_step y hy,hzT⟩,rfl⟩
+  apply closure_mono hV
+  change (p,q) ∈ closure (Iio p ×ˢ {q})
+  rw [closure_prod_eq]
+  exact ⟨limit_mem_closure p p_limit,subset_closure (mem_singleton _)⟩
+
+theorem exact_two_steps : CompactApprox.Step A = {corner}ᶜ ∧
+    CompactApprox.Step (CompactApprox.Step A) = Set.univ := by
+  constructor
+  · ext x
+    constructor
+    · intro hx
+      intro he
+      have he' : x=corner := he
+      subst x
+      exact corner_not_step hx
+    · intro hx
+      exact noncorner_step x hx
+  · apply Set.Subset.antisymm (Set.subset_univ _)
+    intro x _
+    by_cases hx : x=corner
+    · simpa only [hx] using corner_second_step
+    · exact CompactApprox.subset_step _ (noncorner_step x hx)
+
+#print axioms exact_two_steps
 
 #print axioms P1012_countably_compact_candidate
 
