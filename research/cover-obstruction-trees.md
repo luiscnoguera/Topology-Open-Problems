@@ -39,3 +39,7 @@ The proposed task above now has a [written candidate proof](p1004-ordinal-produc
 ## Follow-up (2026-12-09)
 
 The exact root-rank normalization, a rectangular-cover composition lemma and an ordinal-decreasing block scheduler are developed in [P1004-block-rank.md](P1004-block-rank.md). The argument gives a candidate explicit uniform bound, not just a research proposal. Satkiewicz already introduced the increasing obstruction tree and the successive-block mechanism in his 2013 preprint (Sections 1.2 and 2.2). Our candidate quantifies that mechanism; priority and formal verification are pending.
+
+## Research update — 2026-12-09
+
+The [candidate quantitative product proof](P1004-ordinal-product-bound.md) now gives a root-rank comparison without a successor shift, a consecutive-block cover construction, and a decreasing ordinal potential. It proves the proposed bound (alpha+1)·beta+alpha under the stated definitions. It also compares the tree, hereditary-family and game formulations. The finite abstraction audit enumerates 27,889 pairs of rooted hereditary families on four scales; see [results](../experiments/block-rank-results.json). External status, independent review and Lean formalization remain pending.
