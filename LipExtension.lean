@@ -205,3 +205,181 @@ end Transfer
 #print axioms star_bound
 #print axioms positive_cone_transfer
 end LipExtension
+
+
+namespace LipExtension
+section SignedCone
+variable {A : Type u} {X : Type v}
+
+def posPart (f : A → ℝ) : A → ℝ := fun x => max (f x) 0
+
+theorem pos_nonneg (f : A → ℝ) (x : A) : 0 ≤ posPart f x :=
+  le_max_right _ _
+
+theorem pos_difference (f : A → ℝ) (x : A) :
+    posPart f x - posPart (-f) x = f x := by
+  change max (f x) 0 - max (-f x) 0 = f x
+  by_cases h : 0 ≤ f x
+  · rw [max_eq_left h,max_eq_right (by linarith : -f x ≤ 0)]
+    ring
+  · have h' : f x ≤ 0 := le_of_not_ge h
+    rw [max_eq_right h',max_eq_left (by linarith : 0 ≤ -f x)]
+    ring
+
+theorem pos_smul (c : ℝ) (hc : 0 ≤ c) (f : A → ℝ) :
+    posPart (c • f) = c • posPart f := by
+  funext x
+  change max (c * f x) 0 = c * max (f x) 0
+  by_cases h : 0 ≤ f x
+  · rw [max_eq_left (mul_nonneg hc h),max_eq_left h]
+  · have h' : f x ≤ 0 := le_of_not_ge h
+    rw [max_eq_right (mul_nonpos_of_nonneg_of_nonpos hc h'),max_eq_right h',mul_zero]
+
+def signedExtend (V : (A → ℝ) → X → ℝ) (f : A → ℝ) : X → ℝ :=
+  V (posPart f) - V (posPart (-f))
+
+theorem signed_add (V : (A → ℝ) → X → ℝ)
+    (ha : ∀ f g, (∀ x, 0 ≤ f x) → (∀ x, 0 ≤ g x) →
+      V (f+g) = V f + V g) (f g : A → ℝ) :
+    signedExtend V (f+g) = signedExtend V f + signedExtend V g := by
+  have he : posPart (f+g) + (posPart (-f) + posPart (-g)) =
+      posPart (-(f+g)) + (posPart f + posPart g) := by
+    funext x
+    have h1 := pos_difference f x
+    have h2 := pos_difference g x
+    have h3 := pos_difference (f+g) x
+    simp only [Pi.add_apply] at h3 ⊢
+    linarith
+  have hv := congrArg V he
+  have hnon (p q : A → ℝ) (hp : ∀ x, 0 ≤ p x) (hq : ∀ x, 0 ≤ q x) :
+      ∀ x, 0 ≤ (p+q) x := fun x => add_nonneg (hp x) (hq x)
+  rw [ha _ _ (pos_nonneg _) (hnon _ _ (pos_nonneg _) (pos_nonneg _)),
+    ha _ _ (pos_nonneg _) (pos_nonneg _),
+    ha _ _ (pos_nonneg _) (hnon _ _ (pos_nonneg _) (pos_nonneg _)),
+    ha _ _ (pos_nonneg _) (pos_nonneg _)] at hv
+  funext x
+  have h := congrFun hv x
+  simp only [Pi.add_apply] at h
+  simp only [signedExtend,Pi.sub_apply,Pi.add_apply]
+  linarith
+
+theorem signed_smul (V : (A → ℝ) → X → ℝ)
+    (hs : ∀ (c : ℝ) f, 0 ≤ c → (∀ x, 0 ≤ f x) → V (c • f) = c • V f)
+    (c : ℝ) (f : A → ℝ) :
+    signedExtend V (c • f) = c • signedExtend V f := by
+  have hpos (c : ℝ) (hc : 0 ≤ c) (f : A → ℝ) :
+      signedExtend V (c • f) = c • signedExtend V f := by
+    have hn : -(c • f) = c • (-f) := by
+      funext x
+      simp
+    rw [signedExtend,hn,pos_smul c hc f,pos_smul c hc (-f),
+      hs _ _ hc (pos_nonneg _),hs _ _ hc (pos_nonneg _),signedExtend,smul_sub]
+  by_cases hc : 0 ≤ c
+  · exact hpos c hc f
+  · have hneg : 0 ≤ -c := by linarith
+    have he : c • f = -((-c) • f) := by
+      funext x
+      simp
+    have hnegV (g : A → ℝ) : signedExtend V (-g) = -signedExtend V g := by
+      simp [signedExtend,neg_sub]
+    rw [he,hnegV,hpos _ hneg f,neg_smul,neg_neg]
+
+end SignedCone
+
+section SignedBound
+variable {A : Type u} [MetricSpace A]
+
+theorem pos_lipschitz (f : A → ℝ) (L : ℝ) (h : ScalarBound L f) :
+    ScalarBound L (posPart f) := by
+  intro x y
+  have hh := abs_le.mp (h x y)
+  change |max (f x) 0 - max (f y) 0| ≤ L*dist x y
+  rw [abs_le]
+  by_cases hx : 0 ≤ f x <;> by_cases hy : 0 ≤ f y
+  · rw [max_eq_left hx,max_eq_left hy]
+    exact hh
+  · rw [max_eq_left hx,max_eq_right (le_of_not_ge hy)]
+    constructor <;> linarith [le_of_not_ge hy]
+  · rw [max_eq_right (le_of_not_ge hx),max_eq_left hy]
+    constructor <;> linarith [le_of_not_ge hx]
+  · rw [max_eq_right (le_of_not_ge hx),max_eq_right (le_of_not_ge hy)]
+    constructor <;> linarith
+
+end SignedBound
+
+section ScalarExtension
+variable {X : Type u} [MetricSpace X] (A : Set X)
+
+/-- A full scalar linear extension obtained by group completion of the
+positive cone, with distortion 4D/δ on bounded uniformly discrete domains.
+The hypothesis is a kernel extension on the whole pseudometric cone. -/
+theorem signed_cone_transfer (C : ℝ) (hC : 0 ≤ C) (T : KernelExtension A C)
+    (a : A) (D δ : ℝ) (hD : 0 ≤ D) (hδ : 0 < δ)
+    (hdiam : ∀ x y : A, dist x y ≤ D)
+    (hsep : ∀ x y : A, x ≠ y → δ ≤ dist x y) :
+    ∃ E : (A → ℝ) → X → ℝ,
+      (∀ f x, E f x.val = f x) ∧
+      (∀ f g, E (f+g) = E f + E g) ∧
+      (∀ (c : ℝ) f, E (c • f) = c • E f) ∧
+      (∀ f L, 0 ≤ L → ScalarBound L f → ScalarBound ((4*C*D/δ)*L) (E f)) := by
+  obtain ⟨he,ha,hs,hb⟩ := positive_cone_transfer A C hC T a D δ hD hδ hdiam hsep
+  let V := positiveExtend A T a
+  let center (f : A → ℝ) : A → ℝ := fun x => f x - f a
+  let E (f : A → ℝ) : X → ℝ := signedExtend V (center f) + fun _ => f a
+  have hcenter (f : A → ℝ) : center f a = 0 := by simp [center]
+  have hposzero (f : A → ℝ) : posPart (center f) a = 0 := by
+    simp [posPart,hcenter]
+  have hnegzero (f : A → ℝ) : posPart (-(center f)) a = 0 := by
+    simp [posPart,hcenter]
+  refine ⟨E,?_,?_,?_,?_⟩
+  · intro f x
+    change V (posPart (center f)) x.val - V (posPart (-(center f))) x.val + f a = f x
+    rw [he _ (pos_nonneg _) (hposzero f) x,he _ (pos_nonneg _) (hnegzero f) x,
+      pos_difference]
+    dsimp [center]
+    ring
+  · intro f g
+    have hc : center (f+g) = center f + center g := by
+      funext x
+      simp [center]
+      ring
+    funext x
+    change signedExtend V (center (f+g)) x + (f+g) a =
+      signedExtend V (center f) x + f a + (signedExtend V (center g) x + g a)
+    rw [hc,signed_add V ha]
+    simp only [Pi.add_apply]
+    ring
+  · intro c f
+    have hc : center (c • f) = c • center f := by
+      funext x
+      simp [center,mul_sub]
+    funext x
+    change signedExtend V (center (c • f)) x + c*f a =
+      c*(signedExtend V (center f) x + f a)
+    rw [hc,signed_smul V hs]
+    simp [mul_add]
+  · intro f L hL hf
+    have hc : ScalarBound L (center f) := by
+      intro x y
+      change |(f x-f a)-(f y-f a)| ≤ _
+      convert hf x y using 1 <;> ring
+    have hn : ScalarBound L (-(center f)) := by
+      intro x y
+      change |-center f x - -center f y| ≤ _
+      rw [show -center f x - -center f y = -(center f x-center f y) by ring,abs_neg]
+      exact hc x y
+    have h1 := hb _ L hL (pos_nonneg _) (hposzero f) (pos_lipschitz _ L hc)
+    have h2 := hb _ L hL (pos_nonneg _) (hnegzero f) (pos_lipschitz _ L hn)
+    intro x y
+    have h1' := abs_le.mp (h1 x y)
+    have h2' := abs_le.mp (h2 x y)
+    change |(V (posPart (center f)) x - V (posPart (-(center f))) x + f a) -
+      (V (posPart (center f)) y - V (posPart (-(center f))) y + f a)| ≤ _
+    rw [show (4*C*D/δ)*L = C*(2*L*D/δ)+C*(2*L*D/δ) by ring,add_mul,abs_le]
+    constructor <;> linarith
+
+end ScalarExtension
+#print axioms signed_add
+#print axioms signed_smul
+#print axioms signed_cone_transfer
+end LipExtension
