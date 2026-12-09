@@ -21,3 +21,9 @@ Efimov: absence of a splitting clopen is equivalent to convergence in a compact 
 Reproduce from repository root: lake build P1004; lake env lean -DwarningAsError=true solved/derived/OrdinalUnion.lean (similarly for the other two modules).
 
 [Efimov exact reduction and countermodel notes](efimov-ultrafilter-bridge.md). The archived TopologyTransfers module now includes all thirteen successful audits. The global existence problem remains unresolved.
+
+## Exact union with a zero-dimensional piece
+
+[Updated OrdinalUnion.lean](OrdinalUnion.lean) includes `saturate_family` and `zero_union_radul_exact`, both accepted in [CI 48371499859](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48371499859), commit 2edb041e6681d2c464b968bf39facf5058e6cf07. If A has Radul rank zero and X=A union B, the ordinal upper bounds for X and B are exactly the same. For each requested scale r choose a cover of A of mesh D(r), then reindex B at scales at least 2r+D(r). Saturation gives the combined cover; the edge-by-edge scale simulation transfers the rank. Restriction gives the reverse inequality. The general optimal union bound remains unresolved here.
+
+[Common framework and research priorities](../../research/common-certificate-framework.md).

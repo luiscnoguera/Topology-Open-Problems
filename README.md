@@ -37,6 +37,10 @@ In particular F(xi)=(xi+1)·xi+xi answers Question 1004 affirmatively in the for
 
 The verified theorem `P1004.P1004_uniform` establishes the uniform ordinal bound for the explicit finite-set obstruction recursion. Its proof uses no `sorryAx`; the reported foundational dependencies are `propext`, `Classical.choice` and `Quot.sound`. This is a formal mathematical result, not a claim of previously unknown scientific priority. CI also checks the positive-scale convention and common diameter bounds.
 
+## Common certificate framework
+
+[Verified derived results](solved/derived/README.md) and [common abstraction framework](research/common-certificate-framework.md) connect rank simulations, block composition, sequential composition and saturation. The framework records scope limits and next proof obligations.
+
 ## Research principle
 
 Study what made established solutions possible before attempting the remaining conjectures. A new formulation must preserve the original hypotheses and conclusion (or explicitly state the direction of implication); no weakened statement may be reported as a solution of the original problem. Formal verification is a separate milestone from literature classification.

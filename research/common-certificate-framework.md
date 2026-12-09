@@ -1,0 +1,28 @@
+# A common framework: certificates, obstruction ranks, and preservation
+
+2026-12-09. This is a map of verified proof mechanisms, not a universal solution to the book. The source modules and successful CI runs are in [solved/derived](../solved/derived/README.md).
+
+## Four checked operators
+
+1. Simulation: a relation matching every source obstruction edge to a target obstruction edge transfers accessibility and bounds the source rank by the target rank (P1004.acc_rank_simulation). A state-dependent ordinal budget that decreases on every edge supplies the rank directly (acc_rank_budget). No prior well-foundedness of the source is required.
+2. Block composition: good finite scale sets P,Q and a geometric composition rule produce a certificate for a target predicate T. The potential (beta+1)*rho_P+rho_Q handles the reset. For the generic theorem only new-maximum target edges are required; a further scale-domination simulation is needed to cover all insertions. P1004 and the uniform fibering theorem are checked instances.
+3. Sequential composition: disjoint scale sets cover the two pieces of a union. The phase switch gives beta+1+alpha, or the opposite order. This is an upper bound rather than a proof of optimality.
+4. Saturation: absorb an r-separated family of mesh at most D into a (2r+D)-separated family. This shares scales at the cost of a controlled inflation. The dimension-zero union theorem is verified; it transports a cover at inflated scales of B into an admissible cover of A union B. The threshold is chosen without looking at subsequent challenger scales, so the simulation respects edges.
+
+## Where the abstraction fails
+
+Finite patterns alone cannot detect a copy of beta N: every finite clopen pattern on an injective sequence is realized in compact Hausdorff spaces with clopen basis. A proper trace algebra can become full on an infinite restriction. The verified Efimov reduction uses ultrafilter extensions and infinite traces, not the finite obstruction rank directly. A successful transfer must preserve incompleteness under restrictions and ensure splitting simultaneously; no construction is known in this work.
+
+D-spaces have a related certificate extension problem: compact residuals admit finite legal batches, and sigma-compactness gives a successful schedule. Lindelofness alone does not give finite batches. No proof of the general problem is asserted.
+
+## Prioritized next steps
+
+- Finite-sum question (Satkiewicz §3.5, https://arxiv.org/abs/1310.1258): sharpen sequential composition using saturation at a shared last/first scale. Candidate bound min(beta+alpha,alpha+beta) is under test; not claimed optimal. When one bound is finite and the other infinite, the earlier bound already yields the maximum by ordinal absorption.
+- Seek a multi-scale sharing rule or a genuine metric counterexample to the maximum bound; finite abstract predicates need not be realized by metric spaces.
+- Extract coarse equivalence invariance and quantitative finite product iterations from the checked fibering machinery; compare existing theorems before assigning problem numbers.
+- Extend the D-space covering schedule only with an explicit verified selection hypothesis.
+- For Efimov, require infinite restriction stability, not finite pattern enumeration.
+
+## Acceptance rule
+
+Separate book-wide problem resolutions, proven derived theorems, conditional results and failed extractions. A green Lean check validates the exact statement and its dependencies. Crosswalk with original definitions and literature; do not claim new priority or peer review without evidence. Study further book chapters in the publisher's index before labeling a question open.
