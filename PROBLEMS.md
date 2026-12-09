@@ -32,3 +32,7 @@ SOLVED-ZFC: a published theorem or counterexample matches the problem. INDEPENDE
 This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by selected research leads, alongside P995 and related topological algebra results; the other parts remain to be reviewed. No total count of open or solved problems in the whole book is asserted. See the [publisher's chapter index](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) and the [audit protocol](literature/REFERENCES.md).
 
 [Detailed new inventory and extraction priorities](research/lviv-numbered-inventory.md).
+
+## Provenance
+
+[Project-developed complete proof](solved/ours/README.md): P1004 (priority unverified). [Previously published solutions and independence results](solved/previous/README.md): P1003, P1006, P1002, P995, P1009 and Malykhin. Formal reconstruction is not a novelty claim. Derived results have separate scope and provenance.

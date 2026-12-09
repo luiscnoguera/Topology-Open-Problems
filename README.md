@@ -18,17 +18,31 @@ Resolver, o establecer su estado matemático exacto, los problemas de *Open Prob
 
 ## Problemas resueltos o decididos
 
-Ordenados por **importancia estratégica para este programa** (capacidad de generar nuevas pruebas, dependencia con otros problemas y grado de formalización), no por una jerarquía universal de relevancia matemática. Las soluciones publicadas se atribuyen a sus autores.
+Ordenados por **importancia estratégica para este programa** (capacidad de generar nuevas pruebas, dependencia con otros problemas y grado de formalización), no por una jerarquía universal de relevancia matemática. Las soluciones publicadas se atribuyen a sus autores; las dos categorías se ordenan por separado.
+
+### Nuestras soluciones — contribuciones del proyecto
+
+La prueba de P1004 se desarrolló en este proyecto y pasó Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
 | 1 | [P1004](solved/P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
-| 2 | [P1003](solved/P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
-| 3 | [P1006](solved/P1006/README.md) — métrica propia de Nagata | Afirmativo, Higes–Mitra (2008); numeración de versión Lviv | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
-| 4 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
-| 5 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
-| 6 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
-| 7 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
+
+### Soluciones anteriores — resultados de la literatura
+
+Las reconstrucciones en Lean de resultados conocidos son aportaciones de formalización del proyecto, no nuevas soluciones del problema original.
+
+| Prioridad | Problema | Resultado | Estado Lean |
+|---:|---|---|---|
+| 1 | [P1003](solved/P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
+| 2 | [P1006](solved/P1006/README.md) — métrica propia de Nagata | Afirmativo, Higes–Mitra (2008); numeración de versión Lviv | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
+| 3 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
+| 4 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
+| 5 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
+| 6 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
+
+[Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
+
 
 No se afirma que los restantes problemas del libro estén abiertos: su clasificación requiere auditoría. La independencia de Malykhin se registra separadamente de las soluciones afirmativas o negativas en ZFC.
 
@@ -46,6 +60,7 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 
 ## Organización y reproducción
 
+- [`solved/ours/`](solved/ours/README.md) y [`solved/previous/`](solved/previous/README.md): índices separados por procedencia; se conservan las rutas canónicas para no romper enlaces ni CI.
 - [`solved/`](solved/README.md): una subcarpeta por problema, con prueba o fuente de la demostración, documentación, y código/CI cuando estén disponibles.
 - [`solved/derived/`](solved/derived/README.md): teoremas completos de alcance parcial o resultados auxiliares, organizados por tema.
 - `research/`: historial, definiciones candidatas, contraejemplos y trabajo en curso.

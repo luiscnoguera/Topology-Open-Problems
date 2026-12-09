@@ -1,0 +1,12 @@
+# Soluciones anteriores y resultados de independencia
+
+| Problema | Autoría anterior | Reconstrucción propia |
+|---|---|---|
+| [P1003](../P1003/README.md) | Bell–Nagórko (2018), antecedentes de Satkiewicz | Lean completa |
+| [P1006](../P1006/README.md) | Higes–Mitra (2008), numeración impresa pendiente | Lean completa |
+| [P1002](../P1002/README.md) | Wu–Zhu–Radul (2022) | Pendiente |
+| [P995](../P995/README.md) | van Mill (2009) | Pendiente |
+| [P1009](../P1009/README.md) | Repovš–Zarichnyi (2012) | Pendiente |
+| [Malykhin](../C23-MALYKHIN/README.md) | Hrušák–Ramos-García (2014), independencia | Pendiente |
+
+No se atribuyen al proyecto las soluciones publicadas anteriormente.
