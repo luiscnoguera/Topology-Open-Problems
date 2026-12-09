@@ -428,7 +428,7 @@ variable {X : Type u} [MetricSpace X]
 
 /-- A completed cover of A can share its last scale k with a later cover of B.
 The threshold for the shared scale is selected before the next B-scales arrive. -/
-def SharedCertificate (A B : Set X) (a : Finset ℕ) (k c : ℕ) : Prop :=
+def SharedCertificate (_A B : Set X) (a : Finset ℕ) (k c : ℕ) : Prop :=
   ∀ (b : Finset ℕ) (g : ℕ → ℕ), k ∈ b → Disjoint a b →
     (∀ r ∈ b, r ≤ g r) → c ≤ g k →
     Good B (b.image g) → Good X (a ∪ b)
