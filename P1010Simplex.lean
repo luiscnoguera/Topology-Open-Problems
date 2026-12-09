@@ -1255,10 +1255,10 @@ theorem weight_nonneg (p : A → A → ℝ) (hp : Pseudo p) (i : Fin 7) :
   have h6 : p 0 3+p 1 2 ≤ maxPairSum p := (le_max_right _ _).trans (le_max_right _ _)
   fin_cases i <;> norm_num [weight] <;> linarith
 
+set_option linter.unusedTactic false in
 /-- Every four-point pseudometric is a nonnegative combination of the
 seven cut metrics; this explicit coefficient formula avoids polyhedral
 assumptions or floating-point calculations. -/
-set_option linter.unusedTactic false in
 theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
     p = ∑ i : Fin 7, weight p i • test (cutIndex i) := by
   obtain ⟨_,hz,hs,_⟩ := hp
