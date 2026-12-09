@@ -373,12 +373,14 @@ variable {A : Type u} [DecidableEq A]
 def radius (d : A → A → ℝ) (o b : A) (x : A) : ℝ :=
   d x o+d o b
 
+omit [DecidableEq A] in
 theorem radius_add (d e : A → A → ℝ) (o b : A) :
     radius (d+e) o b=radius d o b+radius e o b := by
   funext x
   simp only [radius,Pi.add_apply]
   ring
 
+omit [DecidableEq A] in
 theorem radius_smul (t : ℝ) (d : A → A → ℝ) (o b : A) :
     radius (t • d) o b=t • radius d o b := by
   funext x
@@ -492,7 +494,8 @@ theorem continuity_forces_discrete [TopologicalSpace A]
       by_contra hne
       have hv : f c = D.s a+D.s c := length_opposite D a c (Ne.symm hne)
       linarith [D.sn c]
-    · rintro rfl
+    · intro heq
+      subst c
       change length D.d D.s (FreeGroup.of a*(FreeGroup.of a)⁻¹)<D.s a
       rw [mul_inv_cancel,length_zero D]
       exact hp
