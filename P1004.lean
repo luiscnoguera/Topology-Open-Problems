@@ -1,8 +1,8 @@
 import Mathlib
 
-/-! P1004: extracted rank, metric product certificate, and ordinal descent.
-This is not yet the full theorem: the Radul derivative/tree identification,
-greedy word automaton, and uniform countable corollary remain separate tasks. -/
+/-! P1004: quantitative product theorem for transfinite asymptotic dimension.
+The finite-scale obstruction recursion, metric block certificate,
+ordinal scheduler and countable uniform bound are formalized below. -/
 namespace P1004
 set_option autoImplicit false
 set_option warningAsError true
@@ -680,5 +680,130 @@ end Scheduler
 #print axioms product_root_bound
 #print axioms uniformBound_countable
 #print axioms P1004_uniform
+
+end P1004
+
+
+namespace P1004
+
+section ConventionAudit
+variable (X : Type*) [MetricSpace X]
+
+/-- The existential derivative recursion is exactly the inductive bound;
+the constructor uses a choice function only to satisfy Lean positivity. -/
+theorem radul_iff_children (s : Finset ℕ) (p : Ordinal.{0}) :
+    RadulLE X s p ↔ ∀ t, Edge X t s → ∃ q : Ordinal.{0}, q < p ∧ RadulLE X t q := by
+  classical
+  constructor
+  · intro h
+    cases h with
+    | intro _ _ q hq hh => exact fun t e => ⟨q t e, hq t e, hh t e⟩
+  · intro h
+    exact RadulLE.intro s p (fun t e => Classical.choose (h t e))
+      (fun t e => (Classical.choose_spec (h t e)).1)
+      (fun t e => (Classical.choose_spec (h t e)).2)
+
+/-- A finite collection of bounded families admits one nonnegative
+diameter bound shared by all its members. -/
+theorem common_family_bound (s : Finset ℕ) (F : ℕ → Set (Set X))
+    (hb : ∀ r ∈ s, BoundedFamily (F r)) :
+    ∃ D : ℝ, 0 ≤ D ∧
+      ∀ r ∈ s, ∀ U ∈ F r, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨0, le_rfl, by simp⟩
+  | @insert r s hr ih =>
+    obtain ⟨D, hD, hd⟩ := ih (fun q hq => hb q (Finset.mem_insert_of_mem hq))
+    obtain ⟨E, he⟩ := hb r (Finset.mem_insert_self _ _)
+    refine ⟨max D E, hD.trans (le_max_left _ _), ?_⟩
+    intro q hq U hU x hx y hy
+    rcases Finset.mem_insert.mp hq with hqr | hqs
+    · subst q
+      exact (he U hU x hx y hy).trans (le_max_right _ _)
+    · exact (hd q hqs U hU x hx y hy).trans (le_max_left _ _)
+
+theorem good_iff_common_bound (s : Finset ℕ) :
+    Good X s ↔ ∃ (F : ℕ → Set (Set X)) (D : ℝ),
+      0 ≤ D ∧ (∀ r ∈ s, ∀ U ∈ F r, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D) ∧
+      (∀ r ∈ s, SeparatedFamily (r : ℝ) (F r)) ∧
+      (∀ x : X, ∃ r ∈ s, ∃ U ∈ F r, x ∈ U) := by
+  constructor
+  · rintro ⟨F, hb, hs, hc⟩
+    obtain ⟨D, hD, hd⟩ := common_family_bound X s F hb
+    exact ⟨F, D, hD, hd, hs, hc⟩
+  · rintro ⟨F, D, _, hd, hs, hc⟩
+    exact ⟨F, fun r hr => ⟨D, hd r hr⟩, hs, hc⟩
+
+/-- Positive-scale convention for the natural numbers in the literature. -/
+def PositiveEdge (t s : Finset ℕ) : Prop :=
+  ∃ r : ℕ, 0 < r ∧ r ∉ s ∧ t = insert r s ∧ ¬ Good X t
+
+theorem shift_positive_simulation {s t : Finset ℕ}
+    (hm : s.image Nat.succ = t) {s' : Finset ℕ} (h : Edge X s' s) :
+    ∃ t', PositiveEdge X t' t ∧ s'.image Nat.succ = t' := by
+  subst t
+  obtain ⟨r, hr, rfl, hb⟩ := h
+  refine ⟨insert (Nat.succ r) (s.image Nat.succ),
+    ⟨Nat.succ r, Nat.zero_lt_succ r, ?_, rfl, ?_⟩, Finset.image_insert _ _ _⟩
+  · intro hmem
+    obtain ⟨q, hq, hqr⟩ := Finset.mem_image.mp hmem
+    exact hr (Nat.succ.inj hqr ▸ hq)
+  · intro hg
+    apply hb
+    apply good_pullback X (insert r s) Nat.succ (fun q _ => Nat.le_succ q)
+    rwa [Finset.image_insert]
+
+theorem positive_root_iff (p : Ordinal.{0}) :
+    RadulLE X ∅ p ↔ ∃ h : Acc (PositiveEdge X) (∅ : Finset ℕ), h.rank ≤ p := by
+  constructor
+  · intro h
+    obtain ⟨ha, hp⟩ := acc_of_radul X h
+    have hsim : ∀ a b : Finset ℕ, a = b → ∀ a', PositiveEdge X a' a →
+        ∃ b', Edge X b' b ∧ a' = b' := by
+      intro a b hab a' he
+      subst b
+      obtain ⟨r, _, hr, heq, hb⟩ := he
+      exact ⟨a', ⟨r, hr, heq, hb⟩, rfl⟩
+    obtain ⟨hpos, hle⟩ := acc_rank_simulation (R := PositiveEdge X) (S := Edge X)
+      (fun a b => a = b) hsim ∅ ha ∅ rfl
+    exact ⟨hpos, hle.trans hp⟩
+  · rintro ⟨hpos, hp⟩
+    obtain ⟨ha, hle⟩ := acc_rank_simulation
+      (R := Edge X) (S := PositiveEdge X)
+      (fun s t => s.image Nat.succ = t)
+      (fun _ _ hm _ he => shift_positive_simulation X hm he) ∅ hpos ∅ (by simp)
+    exact radul_of_acc X ha p (hle.trans hp)
+
+end ConventionAudit
+
+/-- The original question, with strictly positive integral scales and
+one countable function valid uniformly for both metric factors. -/
+theorem P1004_positive {X Y : Type u} [MetricSpace X] [MetricSpace Y]
+    (xi : Ordinal.{0}) (hc : xi.card ≤ Cardinal.aleph0)
+    (hX : ∃ h : Acc (PositiveEdge X) (∅ : Finset ℕ), h.rank ≤ xi)
+    (hY : ∃ h : Acc (PositiveEdge Y) (∅ : Finset ℕ), h.rank ≤ xi) :
+    (uniformBound xi).card ≤ Cardinal.aleph0 ∧
+      ∃ h : Acc (PositiveEdge (X × Y)) (∅ : Finset ℕ), h.rank ≤ uniformBound xi := by
+  obtain ⟨hcount, hprod⟩ := P1004_uniform xi hc
+    ((positive_root_iff X xi).mpr hX) ((positive_root_iff Y xi).mpr hY)
+  exact ⟨hcount, (positive_root_iff (X × Y) (uniformBound xi)).mp hprod⟩
+
+/-- Explicit function on the subtype representing omega_1. -/
+def CountableOrdinal := {o : Ordinal.{0} // o.card ≤ Cardinal.aleph0}
+
+noncomputable def F1004 (xi : CountableOrdinal) : CountableOrdinal :=
+  ⟨uniformBound xi.val, uniformBound_countable xi.val xi.property⟩
+
+theorem P1004_original {X Y : Type u} [MetricSpace X] [MetricSpace Y]
+    (xi : CountableOrdinal)
+    (hx : RadulLE X ∅ xi.val) (hy : RadulLE Y ∅ xi.val) :
+    RadulLE (X × Y) ∅ (F1004 xi).val :=
+  (P1004_uniform xi.val xi.property hx hy).2
+
+#print axioms radul_iff_children
+#print axioms good_iff_common_bound
+#print axioms positive_root_iff
+#print axioms P1004_positive
+#print axioms P1004_original
 
 end P1004
