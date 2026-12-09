@@ -119,7 +119,7 @@ theorem compact_rect_metrizable [T3Space X] (K U V : ℕ → Set X)
     (hk : ∀ k, IsCompact (K k)) (hcov : ∀ x : X, ∃ k, x ∈ K k)
     (hrect : RectCover U V) (hc : ConvexBasis (X := X))
     (hl : ∀ a : X, IsOpen (Ioi a)) (hr : ∀ a : X, IsOpen (Iio a)) :
-    MetrizableSpace X := by
+    TopologicalSpace.MetrizableSpace X := by
   letI := compact_rect_secondCountable K U V hk hcov hrect hc hl hr
   infer_instance
 
