@@ -343,11 +343,11 @@ theorem full_trace_injective_extend (s : ℕ → X) (hs : FullTrace s) :
   intro A hA
   obtain ⟨U, hU, hu⟩ := hs A
   have he : s ⁻¹' U = A := Set.ext hu
-  have ha : Ultrafilter.extend s a ∈ U :=
-    (trace_ultrafilter_mem s U hU a).mpr (he.symm ▸ hA)
-  have hb : s ⁻¹' U ∈ b :=
-    (trace_ultrafilter_mem s U hU b).mp (hab ▸ ha)
-  rwa [he] at hb
+  have hb : Ultrafilter.extend s b ∈ U :=
+    (trace_ultrafilter_mem s U hU b).mpr (he.symm ▸ hA)
+  have ha : s ⁻¹' U ∈ a :=
+    (trace_ultrafilter_mem s U hU a).mp (hab.symm ▸ hb)
+  rwa [he] at ha
 
 /-- An injective extension separates the closures of complementary
 subranges by disjoint compact images of basic clopens. -/
