@@ -32,7 +32,9 @@ def NullTail (f : FunctionMatrix X) (g : ℕ → ℕ) : Prop :=
   ∀ x : X, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, |f n (g n) x| < ε
 
 noncomputable def indicatorBad (U : CoverMatrix X) : FunctionMatrix X :=
-  fun n m x => if x ∈ U n m then 0 else 1
+  by
+    classical
+    exact fun n m x => if x ∈ U n m then 0 else 1
 
 theorem indicator_row_iff (U : CoverMatrix X) :
     RowNull (indicatorBad U) ↔ RowGamma U := by
