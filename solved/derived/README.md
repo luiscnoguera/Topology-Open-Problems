@@ -20,3 +20,5 @@ These are not additional solved numbered book problems. Each directory gives the
 | [Higson separators](HigsonCertificates/README.md) | Quantitative asymptotic separation and slow oscillation | [48396312371](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48396312371) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
+
+| [P1008 vector variant](P1008Vector/README.md) | Negative answer by seven genuine metrics; left-invariant group question remains open here | [48398716428](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48398716428) |

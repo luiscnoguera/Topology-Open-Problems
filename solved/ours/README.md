@@ -9,3 +9,7 @@ La prioridad científica de P1004 no está establecida. Los [resultados derivado
 ## Related conjectures resolved in the project
 
 [Equality of extension constants, P1010 / Repovš–Zarichnyi Question 5.1](../derived/P1010Equality/README.md): negative, lambda=1 < Lambda>=15/14, Lean verified. The original book question's general comparison remains unresolved. Priority and independent review pending.
+
+### Complete variants of questions (not counted as full numbered resolutions)
+
+[P1008 vector-space variant](../derived/P1008Vector/README.md): negative proof verified in Lean; priority unverified. Original left-invariant group question remains unresolved here.
