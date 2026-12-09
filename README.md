@@ -16,6 +16,8 @@ Resolver, o establecer su estado matemático exacto, los problemas de *Open Prob
 
 [Protocolo detallado](METHODOLOGY.md) · [Marco común de certificados](research/common-certificate-framework.md).
 
+Núcleo formal reutilizable: [representación exacta por observaciones](solved/derived/ObservationTopology/README.md) y [cálculo relacional de certificados](solved/derived/RelationalCertificates/README.md). Son herramientas verificadas, no una afirmación de que toda pregunta topológica sea decidible mediante una sola reducción.
+
 ## Problemas resueltos o decididos
 
 Ordenados por **importancia estratégica para este programa** (capacidad de generar nuevas pruebas, dependencia con otros problemas y grado de formalización), no por una jerarquía universal de relevancia matemática. Las soluciones publicadas se atribuyen a sus autores; las dos categorías se ordenan por separado.

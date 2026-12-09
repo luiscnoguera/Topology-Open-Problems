@@ -1,0 +1,192 @@
+import Mathlib
+
+/-! Topological observation systems. This is a formal reconstruction of
+the classical basis/closure representation of topology. It separates
+the test algebra from the realization as a topological space. -/
+namespace ObservationTopology
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v}
+
+def ObsClosure (T : Set (Set X)) (A : Set X) : Set X :=
+  {x | ∀ U ∈ T, x ∈ U → ∃ y ∈ U, y ∈ A}
+
+def Covers (T : Set (Set X)) : Prop :=
+  ∀ x : X, ∃ U ∈ T, x ∈ U
+
+def LocalMeet (T : Set (Set X)) : Prop :=
+  ∀ U ∈ T, ∀ V ∈ T, ∀ x ∈ U ∩ V,
+    ∃ W ∈ T, x ∈ W ∧ W ⊆ U ∩ V
+
+theorem extensive (T : Set (Set X)) (A : Set X) : A ⊆ ObsClosure T A := by
+  intro x hx U _ hxU
+  exact ⟨x,hxU,hx⟩
+
+theorem monotone_cl (T : Set (Set X)) : Monotone (ObsClosure T) := by
+  intro A B h x hx U hU hxU
+  obtain ⟨y,hyU,hyA⟩ := hx U hU hxU
+  exact ⟨y,hyU,h hyA⟩
+
+theorem idempotent (T : Set (Set X)) (A : Set X) :
+    ObsClosure T (ObsClosure T A) = ObsClosure T A := by
+  apply Subset.antisymm _ (extensive T _)
+  intro x hx U hU hxU
+  obtain ⟨y,hyU,hy⟩ := hx U hU hxU
+  exact hy U hU hyU
+
+theorem empty_iff_cover (T : Set (Set X)) :
+    ObsClosure T ∅ = ∅ ↔ Covers T := by
+  classical
+  constructor
+  · intro h x
+    by_contra hn
+    have hx : x ∈ ObsClosure T ∅ := by
+      intro U hU hxU
+      exact False.elim (hn ⟨U,hU,hxU⟩)
+    rw [h] at hx
+    exact hx
+  · intro h
+    apply Subset.antisymm _ (empty_subset _)
+    intro x hx
+    obtain ⟨U,hU,hxU⟩ := h x
+    obtain ⟨y,_,hy⟩ := hx U hU hxU
+    exact False.elim hy
+
+theorem union_iff_localMeet (T : Set (Set X)) :
+    (∀ A B : Set X, ObsClosure T (A ∪ B) = ObsClosure T A ∪ ObsClosure T B) ↔
+    LocalMeet T := by
+  classical
+  constructor
+  · intro hu U hU V hV x hx
+    have h1 : x ∉ ObsClosure T Uᶜ := by
+      intro h
+      obtain ⟨y,hy,hny⟩ := h U hU hx.1
+      exact hny hy
+    have h2 : x ∉ ObsClosure T Vᶜ := by
+      intro h
+      obtain ⟨y,hy,hny⟩ := h V hV hx.2
+      exact hny hy
+    have hn : x ∉ ObsClosure T (Uᶜ ∪ Vᶜ) := by
+      rw [hu]
+      exact fun h => h.elim h1 h2
+    by_contra hb
+    apply hn
+    intro W hW hxW
+    by_contra hh
+    apply hb
+    refine ⟨W,hW,hxW,?_⟩
+    intro y hyW
+    refine ⟨?_,?_⟩
+    · by_contra hy
+      exact hh ⟨y,hyW,Or.inl hy⟩
+    · by_contra hy
+      exact hh ⟨y,hyW,Or.inr hy⟩
+  · intro hm A B
+    apply Subset.antisymm
+    · intro x hx
+      by_cases ha : x ∈ ObsClosure T A
+      · exact Or.inl ha
+      · right
+        intro V hV hxV
+        have hw : ∃ U ∈ T, x ∈ U ∧ ∀ y ∈ U, y ∉ A := by
+          change ¬ (∀ U ∈ T, x ∈ U → ∃ y ∈ U, y ∈ A) at ha
+          push_neg at ha
+          exact ha
+        obtain ⟨U,hU,hxU,hUA⟩ := hw
+        obtain ⟨W,hW,hxW,hsub⟩ := hm U hU V hV x ⟨hxU,hxV⟩
+        obtain ⟨y,hyW,hy⟩ := hx W hW hxW
+        exact ⟨y,(hsub hyW).2,hy.resolve_left (hUA y (hsub hyW).1)⟩
+    · exact union_subset (monotone_cl T subset_union_left)
+        (monotone_cl T subset_union_right)
+
+/-- The topology reconstructed directly from covering and local-meet
+conditions, without assuming a pre-existing topology on X. -/
+def realize (T : Set (Set X)) (hc : Covers T) (hm : LocalMeet T) :
+    TopologicalSpace X where
+  IsOpen O := ∀ x ∈ O, ∃ U ∈ T, x ∈ U ∧ U ⊆ O
+  isOpen_univ := by
+    intro x _
+    obtain ⟨U,hU,hx⟩ := hc x
+    exact ⟨U,hU,hx,subset_univ _⟩
+  isOpen_inter := by
+    intro A B ha hb x hx
+    obtain ⟨U,hU,hxU,hUA⟩ := ha x hx.1
+    obtain ⟨V,hV,hxV,hVB⟩ := hb x hx.2
+    obtain ⟨W,hW,hxW,hWV⟩ := hm U hU V hV x ⟨hxU,hxV⟩
+    exact ⟨W,hW,hxW,fun y hy => ⟨hUA (hWV hy).1,hVB (hWV hy).2⟩⟩
+  isOpen_sUnion := by
+    intro S hS x hx
+    obtain ⟨O,hO,hxO⟩ := mem_sUnion.mp hx
+    obtain ⟨U,hU,hxU,hUO⟩ := hS O hO x hxO
+    exact ⟨U,hU,hxU,hUO.trans (subset_sUnion_of_mem hO)⟩
+
+theorem tests_open (T : Set (Set X)) (hc : Covers T) (hm : LocalMeet T)
+    (U : Set X) (hU : U ∈ T) : @IsOpen X (realize T hc hm) U := by
+  intro x hx
+  exact ⟨U,hU,hx,Subset.rfl⟩
+
+theorem closure_realize (T : Set (Set X)) (hc : Covers T) (hm : LocalMeet T)
+    (A : Set X) : @closure X (realize T hc hm) A = ObsClosure T A := by
+  letI : TopologicalSpace X := realize T hc hm
+  ext x
+  constructor
+  · intro hx U hU hxU
+    exact mem_closure_iff.mp hx U (tests_open T hc hm U hU) hxU
+  · intro hx
+    apply mem_closure_iff.mpr
+    intro O hO hxO
+    have hb : ∀ z ∈ O, ∃ U ∈ T, z ∈ U ∧ U ⊆ O := hO
+    obtain ⟨U,hU,hxU,hUO⟩ := hb x hxO
+    obtain ⟨y,hyU,hyA⟩ := hx U hU hxU
+    exact ⟨y,hUO hyU,hyA⟩
+
+section Existing
+variable [TopologicalSpace X]
+
+def AllTests (X : Type u) [TopologicalSpace X] : Set (Set X) := {U | IsOpen U}
+
+theorem allTests_cover : Covers (AllTests X) := by
+  intro x
+  exact ⟨univ,isOpen_univ,mem_univ _⟩
+
+theorem allTests_meet : LocalMeet (AllTests X) := by
+  intro U hU V hV x hx
+  exact ⟨U∩V,(show IsOpen U from hU).inter hV,hx,Subset.rfl⟩
+
+theorem exact_reconstruction (A : Set X) : ObsClosure (AllTests X) A = closure A := by
+  ext x
+  exact mem_closure_iff.symm
+
+theorem topology_reconstruction :
+    realize (AllTests X) allTests_cover allTests_meet = (inferInstance : TopologicalSpace X) := by
+  apply TopologicalSpace.ext
+  funext O
+  apply propext
+  constructor
+  · intro h
+    have h' : ∀ x ∈ O, ∃ U ∈ AllTests X, x ∈ U ∧ U ⊆ O := h
+    have he : O = ⋃₀ {U : Set X | IsOpen U ∧ U ⊆ O} := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨U,hU,hxU,hUO⟩ := h' x hx
+        exact mem_sUnion.mpr ⟨U,⟨hU,hUO⟩,hxU⟩
+      · intro hx
+        obtain ⟨U,hU,hxU⟩ := mem_sUnion.mp hx
+        exact hU.2 hxU
+    rw [he]
+    exact isOpen_sUnion (fun U hU => hU.1)
+  · intro h x hx
+    exact ⟨O,h,hx,Subset.rfl⟩
+
+end Existing
+
+#print axioms empty_iff_cover
+#print axioms union_iff_localMeet
+#print axioms idempotent
+#print axioms closure_realize
+#print axioms exact_reconstruction
+#print axioms topology_reconstruction
+end ObservationTopology

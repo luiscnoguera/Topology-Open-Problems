@@ -25,6 +25,7 @@ These are not additional solved numbered book problems. Each directory gives the
 | [P1012 compact closure](CompactApprox/README.md) | AC iff one-step idempotence in weak AC-spaces; exclusion criterion | [48406667631](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48406667631) |
 | [P20 rectangular network](RectangularNetwork/README.md) | Sigma-compact GO-space with countable rectangular off-diagonal cover is metrizable | [48421205304](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48421205304) |
 | [Relational certificate calculus](RelationalCertificates/README.md) | Saturation, composition, finite domination; dense countably compact source implies 2-starcompact | [48421914555](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48421914555) |
+| [Observation topology](ObservationTopology/README.md) | Exact topology reconstruction from tests; empty and finite-union closure axioms characterized | [48422614319](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48422614319) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
 
