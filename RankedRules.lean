@@ -659,8 +659,7 @@ theorem weakAC_iff_ruleHull :
     by_contra! hnot
     have hs : Stable CompactRule D := by
       intro x hx
-      by_contra hxD
-      exact hnot x hx hxD
+      exact hnot x hx
     have he : Hull CompactRule D ⊆ D := fun x hx => hx D Subset.rfl hs
     rw [h D] at he
     exact hn (closure_subset_iff_isClosed.mp he)
