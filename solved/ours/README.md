@@ -3,12 +3,13 @@
 | Problema | Contribución | Verificación |
 |---|---|---|
 | [P1004](../P1004/README.md) | Cota ordinal explícita desarrollada en el proyecto | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183) |
+| [P1012](../P1012/README.md) | Contraejemplo ordinal WAC no AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 
-La prioridad científica de P1004 no está establecida. Los [resultados derivados](../derived/README.md) se distinguen de soluciones completas de problemas del libro.
+La prioridad científica de P1004 y P1012 no está establecida. Los [resultados derivados](../derived/README.md) se distinguen de soluciones completas de problemas del libro.
 
 ## Related conjectures resolved in the project
 
-[Equality of extension constants, P1010 / Repovš–Zarichnyi Question 5.1](../derived/P1010Equality/README.md): negative, lambda=1 < Lambda>=15/14, Lean verified. The original book question's general comparison remains unresolved. Priority and independent review pending.
+[Equality of extension constants, P1010 / Repovš–Zarichnyi Question 5.1](../derived/P1010Equality/README.md): negative, lambda=1 < Lambda=15/14, Lean verified. The original book question's general comparison remains unresolved. Priority and independent review pending.
 
 ### Complete variants of questions (not counted as full numbered resolutions)
 

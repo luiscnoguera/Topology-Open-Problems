@@ -22,13 +22,14 @@ Ordenados por **importancia estratégica para este programa** (capacidad de gene
 
 ### Nuestras soluciones — contribuciones del proyecto
 
-La prueba de P1004 se desarrolló en este proyecto y pasó Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
+Las pruebas de P1004 y P1012 se desarrollaron en este proyecto y pasaron Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
 | 1 | [P1004](solved/P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
+| 2 | [P1012](solved/P1012/README.md) — WAC no AC | Contraejemplo ordinal numerablemente compacto | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338); prioridad pendiente |
 
-**Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ≥15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
+**Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ=15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
 
 ### Soluciones anteriores — resultados de la literatura
 

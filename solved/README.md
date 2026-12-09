@@ -4,11 +4,12 @@ Ordered by strategic relevance to this research program; independence is distinc
 
 ### Nuestras soluciones — contribuciones del proyecto
 
-La prueba de P1004 se desarrolló en este proyecto y pasó Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
+Las pruebas de P1004 y P1012 se desarrollaron en este proyecto y pasaron Lean. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
 | 1 | [P1004](P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
+| 2 | [P1012](P1012/README.md) — WAC no AC | Contraejemplo ordinal numerablemente compacto | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338); prioridad pendiente |
 
 ### Soluciones anteriores — resultados de la literatura
 
