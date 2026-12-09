@@ -89,7 +89,7 @@ noncomputable def scalarE (f : A → ℝ) (x : X) : ℝ :=
   (f (ends x).1 + f (ends x).2)/2
 
 theorem scalar_restrict (f : A → ℝ) (a : A) : scalarE f (embed a) = f a := by
-  fin_cases a <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, scalarE,ends,embed] <;> ring_nf <;> congr 1 <;> apply Fin.ext <;> norm_num [Fin.coe_ofNat_eq_mod]
+  fin_cases a <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, scalarE,ends,embed] <;> ring_nf <;> congr 1
 
 theorem scalar_add (f g : A → ℝ) : scalarE (f+g) = scalarE f + scalarE g := by
   funext x
@@ -101,7 +101,7 @@ theorem scalar_smul (c : ℝ) (f : A → ℝ) : scalarE (c • f) = c • scalar
   simp only [scalarE,Pi.smul_apply,smul_eq_mul]
   ring
 
-theorem scalar_bound (f : A → ℝ) (L : ℝ) (hL : 0 ≤ L)
+theorem scalar_bound (f : A → ℝ) (L : ℝ) (_hL : 0 ≤ L)
     (h : ∀ a b : A, |f a-f b| ≤ L*dist4 a b) :
     ∀ x y : X, |scalarE f x-scalarE f y| ≤ L*dist10 x y := by
   have h01 := abs_le.mp (h 0 1)
