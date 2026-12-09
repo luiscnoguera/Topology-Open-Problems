@@ -28,6 +28,8 @@ La prueba de P1004 se desarrolló en este proyecto y pasó Lean. La prioridad ci
 |---:|---|---|---|
 | 1 | [P1004](solved/P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
 
+**Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ≥15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
+
 ### Soluciones anteriores — resultados de la literatura
 
 Las reconstrucciones en Lean de resultados conocidos son aportaciones de formalización del proyecto, no nuevas soluciones del problema original.

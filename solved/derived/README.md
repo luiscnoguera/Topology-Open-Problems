@@ -11,5 +11,6 @@ These are not additional solved numbered book problems. Each directory gives the
 | [Nagata](Nagata/README.md) | Promoted to [complete P1006 reconstruction](../P1006/README.md) | [48378936663](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
 | [Lipschitz extension](LipExtension/README.md) | Cone-to-linear transfer on uniformly discrete bounded domains; P1010 partial | [48380067114](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380067114) |
 | [Coarse rank](CoarseRank/README.md) | Exact coarse invariance of all ordinal upper bounds | [48380575181](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380575181) |
+| [P1010 equality conjecture](P1010Equality/README.md) | Exact finite separation, lambda=1 and Lambda>=15/14 | [48389881664](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48389881664) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).

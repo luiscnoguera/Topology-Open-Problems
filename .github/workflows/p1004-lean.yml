@@ -37,6 +37,7 @@ jobs:
           python -m unittest discover -s tests -v
           python experiments/test_block_rank.py
           node experiments/block-rank-audit.js
+          python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
         run: |
