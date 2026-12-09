@@ -83,6 +83,9 @@ def sourceIndex (D : InverseData S) (x : S) : Idem S := ⟨source D x,source_ide
 def Fiber (D : InverseData S) (e f : S) : Set S :=
   {x | target D x=e ∧ source D x=f}
 
+theorem regular_right (D : InverseData S) (x : S) : x*(D.inv x*x)=x := by
+  rw [← mul_assoc,D.regular]
+
 theorem to_diagonal (D : InverseData S) (a x : S)
     (hx : x ∈ Fiber D (target D a) (source D a)) :
     x*D.inv a ∈ Fiber D (target D a) (target D a) := by
@@ -93,11 +96,17 @@ theorem to_diagonal (D : InverseData S) (a x : S)
   · change target D (x*D.inv a)=target D a
     unfold target at hp ⊢
     unfold source at hq
-    rw [D.rev,D.invol,mul_assoc,← mul_assoc (D.inv a),← hq,← mul_assoc x,D.regular,hp]
+    calc
+      _ = x*(D.inv a*a)*D.inv x := by simp only [D.rev,D.invol,mul_assoc]
+      _ = x*(D.inv x*x)*D.inv x := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D x,hp]
   · change source D (x*D.inv a)=target D a
     unfold source at hq ⊢
     unfold target
-    rw [D.rev,D.invol,mul_assoc,← mul_assoc (D.inv x),hq,← mul_assoc a,D.regular]
+    calc
+      _ = a*(D.inv x*x)*D.inv a := by simp only [D.rev,D.invol,mul_assoc]
+      _ = a*(D.inv a*a)*D.inv a := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D a]
 
 theorem from_diagonal (D : InverseData S) (a g : S)
     (hg : g ∈ Fiber D (target D a) (target D a)) :
@@ -109,11 +118,17 @@ theorem from_diagonal (D : InverseData S) (a g : S)
   · change target D (g*a)=target D a
     unfold target at hp ⊢
     unfold source target at hq
-    rw [D.rev,mul_assoc,← mul_assoc a,← hq,← mul_assoc g,D.regular,hp]
+    calc
+      _ = g*(a*D.inv a)*D.inv g := by simp only [D.rev,mul_assoc]
+      _ = g*(D.inv g*g)*D.inv g := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D g,hp]
   · change source D (g*a)=source D a
     unfold source at hq ⊢
     unfold target at hq
-    rw [D.rev,mul_assoc,← mul_assoc (D.inv g),hq,mul_assoc a, D.regular]
+    calc
+      _ = D.inv a*(D.inv g*g)*a := by simp only [D.rev,mul_assoc]
+      _ = D.inv a*(a*D.inv a)*a := by rw [hq]
+      _ = D.inv a*a := by simp only [mul_assoc,regular_right D a]
 
 theorem fiber_image (D : InverseData S) (a : S) :
     (fun g => g*a) '' Fiber D (target D a) (target D a) =
@@ -125,13 +140,17 @@ theorem fiber_image (D : InverseData S) (a : S) :
   · intro hx
     refine ⟨x*D.inv a,to_diagonal D a x hx,?_⟩
     have hq : D.inv x*x=D.inv a*a := hx.2
-    rw [mul_assoc,← hq,← mul_assoc,D.regular]
+    change (x*D.inv a)*a=x
+    rw [mul_assoc,← hq,regular_right D x]
 
 theorem fiber_cover (D : InverseData S) :
     (⋃ i : Idem S × Idem S, Fiber D i.1.val i.2.val)=Set.univ := by
   ext x
-  simp only [Set.mem_iUnion,Set.mem_univ,true_iff]
-  exact ⟨(targetIndex D x,sourceIndex D x),rfl,rfl⟩
+  constructor
+  · intro _
+    exact Set.mem_univ _
+  · intro _
+    exact Set.mem_iUnion.mpr ⟨(targetIndex D x,sourceIndex D x),rfl,rfl⟩
 
 section Topology
 variable [TopologicalSpace S] [ContinuousMul S]
