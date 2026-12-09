@@ -243,6 +243,32 @@ theorem compact_iff_local_tests (T : Set (Set X)) (hc : Covers T)
 #print axioms continuous_iff_test_lift
 #print axioms compact_iff_local_tests
 
+
+section Limitation
+variable [TopologicalSpace X] [T1Space X]
+
+/-- A single existential relation cannot represent ordinary closure
+on a nondiscrete T1 space. The universal neighborhood quantifier is
+essential; otherwise closure would preserve arbitrary unions. -/
+theorem single_witness_closure_forces_all_closed
+    (R : X → X → Prop)
+    (h : ∀ A : Set X, closure A = {x | ∃ y ∈ A, R x y}) :
+    ∀ A : Set X, IsClosed A := by
+  intro A
+  apply closure_subset_iff_isClosed.mp
+  intro x hx
+  rw [h A] at hx
+  obtain ⟨y,hy,hxy⟩ := hx
+  have hs : x ∈ closure ({y} : Set X) := by
+    rw [h]
+    exact ⟨y,mem_singleton y,hxy⟩
+  rw [isClosed_singleton.closure_eq] at hs
+  have he : x = y := hs
+  rwa [he]
+
+end Limitation
+#print axioms single_witness_closure_forces_all_closed
+
 #print axioms empty_iff_cover
 #print axioms union_iff_localMeet
 #print axioms idempotent
