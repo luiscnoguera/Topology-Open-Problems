@@ -861,3 +861,63 @@ end OmegaUnion
 #print axioms radul_of_omega_cap
 #print axioms omega_union_uniform_first
 end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+section FixedResidual
+variable {X : Type u} [MetricSpace X]
+
+/-- One bounded separated family at each scale leaves a finite-rank remainder.
+This explicit form of the complementary-finite hypothesis supplies
+a first-color diameter cap independent of all subsequent scales. -/
+def FixedFiniteResidual (A : Set X) : Prop :=
+  ∀ k : ℕ, ∃ (F : Set (Set X)) (R : Set X) (D : ℝ) (n : ℕ),
+    0 ≤ D ∧
+    (∀ U ∈ F, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D) ∧
+    SeparatedFamily (k : ℝ) F ∧
+    (∀ x ∈ A, (∃ U ∈ F, x ∈ U) ∨ x ∈ R) ∧
+    RadulLE R ∅ (n : Ordinal.{0})
+
+theorem uniformFirst_of_fixed_residual (A : Set X) (hA : FixedFiniteResidual A) :
+    UniformFirst A := by
+  classical
+  intro k
+  obtain ⟨F,R,D,n,hD,hmesh,hsep,hcov,hrank⟩ := hA k
+  refine ⟨D,n+1,hD,?_⟩
+  intro a hka hcard
+  have hg : Good R a := by
+    apply finite_rank_card_good R n ∅ a (Finset.empty_subset _)
+    · simpa using (show n < a.card by omega)
+    · exact hrank
+  obtain ⟨G,hGb,hGs,hGc⟩ := goodOn_of_good R a hg
+  let H : ℕ → Set (Set X) := fun r => if r=k then F else G r
+  refine ⟨H,?_,?_,?_,?_⟩
+  · intro r hr
+    by_cases hrk : r=k
+    · subst r
+      simpa [H] using (show BoundedFamily F from ⟨D,hmesh⟩)
+    · have hra := (Finset.mem_insert.mp hr).resolve_left hrk
+      simpa only [H,if_neg hrk] using hGb r hra
+  · intro r hr
+    by_cases hrk : r=k
+    · subst r
+      simpa [H] using hsep
+    · have hra := (Finset.mem_insert.mp hr).resolve_left hrk
+      simpa only [H,if_neg hrk] using hGs r hra
+  · intro x hx
+    rcases hcov x hx with ⟨U,hU,hxU⟩ | hxR
+    · exact ⟨k,Finset.mem_insert_self _ _,U,by simpa [H] using hU,hxU⟩
+    · obtain ⟨r,hr,U,hU,hxU⟩ := hGc x hxR
+      have hrk : r ≠ k := fun h => hka (h ▸ hr)
+      exact ⟨r,Finset.mem_insert_of_mem hr,U,by simpa [H,hrk] using hU,hxU⟩
+  · simpa [H] using hmesh
+
+theorem omega_union_fixed_residual (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (hA : FixedFiniteResidual A) (hB : RadulLE B ∅ Ordinal.omega0) :
+    RadulLE X ∅ Ordinal.omega0 :=
+  omega_union_uniform_first A B hAB (uniformFirst_of_fixed_residual A hA) hB
+
+end FixedResidual
+#print axioms omega_union_fixed_residual
+end OrdinalUnion
