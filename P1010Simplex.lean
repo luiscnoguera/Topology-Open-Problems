@@ -1261,11 +1261,18 @@ assumptions or floating-point calculations. -/
 theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
     p = ∑ i : Fin 7, weight p i • test (cutIndex i) := by
   obtain ⟨_,hz,hs,_⟩ := hp
+  have sum7 (g : Fin 7 → ℝ) : (∑ i, g i) =
+      g 0+g 1+g 2+g 3+g 4+g 5+g 6 := by
+    rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,
+      Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ]
+    simp only [Fin.sum_univ_zero,add_zero]
+    change g 0+(g 1+(g 2+(g 3+(g 4+(g 5+g 6))))) = _
+    ring
   funext a b
   simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  rw [sum7]
   fin_cases a <;> fin_cases b <;>
-    norm_num [Fin.sum_univ_succ,weight,cutIndex,test,bit,dist4,Fin.ext_iff,
-      Fin.coe_ofNat_eq_mod]
+    norm_num [weight,cutIndex,test,bit,dist4,Fin.ext_iff,Fin.coe_ofNat_eq_mod]
   all_goals first
     | exact hz _
     | (try rw [hs 1 0]); (try rw [hs 2 0]); (try rw [hs 3 0]);
