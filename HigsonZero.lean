@@ -335,9 +335,7 @@ theorem badFar_endpoints (o : X) (r : ℝ) (h : BadFar o r) :
     linarith [hfa k,hta k,Nat.cast_nonneg (α := ℝ) k]
   have htk (k : ℕ) : (k:ℝ) ≤ t k := by
     induction k with
-    | zero =>
-      change (0:ℝ) ≤ 0
-      exact le_rfl
+    | zero => simp [t]
     | succ k ih =>
       push_cast
       linarith [hfa k,hta k,Nat.cast_nonneg (α := ℝ) k]
@@ -347,15 +345,17 @@ theorem badFar_endpoints (o : X) (r : ℝ) (h : BadFar o r) :
     refine ⟨t K,?_⟩
     rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩ hi hj
     have hiK : K ≤ i := by
-      by_contra hnot
-      have hh : i < K := Nat.lt_of_not_ge hnot
-      have hm : t (i+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
-      linarith [hta i,Nat.cast_nonneg (α := ℝ) i]
+      by_cases hh : i < K
+      · have hm : t (i+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
+        exfalso
+        linarith [hta i,Nat.cast_nonneg (α := ℝ) i]
+      · omega
     have hjK : K ≤ j := by
-      by_contra hnot
-      have hh : j < K := Nat.lt_of_not_ge hnot
-      have hm : t (j+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
-      linarith [htb j,Nat.cast_nonneg (α := ℝ) j]
+      by_cases hh : j < K
+      · have hm : t (j+1) ≤ t K := hmono (Nat.succ_le_of_lt hh)
+        exfalso
+        linarith [htb j,Nat.cast_nonneg (α := ℝ) j]
+      · omega
     rcases lt_trichotomy i j with hij | hij | hji
     · have h1 := hmono (Nat.succ_le_of_lt hij)
       have h2 := dist_triangle o (a i) (b j)
