@@ -547,3 +547,106 @@ end ZeroCover
 #print axioms good_singleton_of_chainBound
 #print axioms bounded_middle_good_singletons
 end HigsonCertificates
+
+
+namespace HigsonCertificates
+section ZeroCharacterization
+variable {X : Type u} [MetricSpace X]
+
+def FarBound (o : X) (r R D : ℝ) : Prop :=
+  ∀ (n : ℕ) (x : ℕ → X),
+    (∀ k ≤ n, R ≤ dist o (x k)) →
+    (∀ k < n, dist (x k) (x (k+1)) ≤ r) →
+    dist (x 0) (x n) ≤ D
+
+def ChainBound (r : ℝ) : Prop :=
+  ∃ D : ℝ, ∀ (n : ℕ) (x : ℕ → X),
+    (∀ k < n, dist (x k) (x (k+1)) ≤ r) →
+    dist (x 0) (x n) ≤ D
+
+theorem farBound_of_not_badFar (o : X) (r : ℝ) (h : ¬ BadFar o r) :
+    ∃ R D : ℝ, FarBound o r R D := by
+  classical
+  unfold BadFar at h
+  push_neg at h
+  obtain ⟨R,D,h⟩ := h
+  exact ⟨R,D,fun n x hfar hstep => h n x hfar hstep⟩
+
+theorem endpoint_near (o : X) (r R D : ℝ) (hr : 0 ≤ r) (hD : 0 ≤ D)
+    (hf : FarBound o r R D) (n : ℕ) (x : ℕ → X)
+    (hs : ∀ k < n, dist (x k) (x (k+1)) ≤ r)
+    (hnear : ∃ k ≤ n, dist o (x k) < R) :
+    dist o (x 0) ≤ R+r+D := by
+  classical
+  let p (k : ℕ) : Prop := k ≤ n ∧ dist o (x k) < R
+  have he : ∃ k, p k := hnear
+  let j := Nat.find he
+  have hj : p j := Nat.find_spec he
+  have hprev : ∀ k < j, ¬ p k := fun k hk => Nat.find_min he hk
+  cases hjj : j with
+  | zero =>
+    have hh := hj.2
+    rw [hjj] at hh
+    linarith
+  | succ k =>
+    have hk : k < n := by have hh := hj.1; rw [hjj] at hh; omega
+    have htail : ∀ i ≤ k, R ≤ dist o (x i) := by
+      intro i hi
+      have hij : i < j := by omega
+      have hin : i ≤ n := by omega
+      exact le_of_not_gt (fun hd => hprev i hij ⟨hin,hd⟩)
+    have hbound := hf k x htail (fun i hi => hs i (hi.trans hk))
+    have h1 := dist_triangle o (x (k+1)) (x k)
+    rw [dist_comm (x (k+1)) (x k)] at h1
+    have h2 := dist_triangle o (x k) (x 0)
+    rw [dist_comm (x k) (x 0)] at h2
+    have h3 := hj.2
+    rw [hjj] at h3
+    linarith [hs k hk]
+
+/-- If every far chain has bounded diameter at a fixed scale, then
+every chain has uniformly bounded endpoint distance at that scale. -/
+theorem chainBound_of_farBound (o : X) (r R D : ℝ) (hr : 0 ≤ r)
+    (hD : 0 ≤ D) (hf : FarBound o r R D) : ChainBound (X := X) r := by
+  refine ⟨max D (2*(R+r+D)),?_⟩
+  intro n x hs
+  by_cases hnear : ∃ k ≤ n, dist o (x k) < R
+  · have h0 := endpoint_near o r R D hr hD hf n x hs hnear
+    let y : ℕ → X := fun k => x (n-k)
+    have hrev : ∀ k < n, dist (y k) (y (k+1)) ≤ r := by
+      intro k hk
+      have he : n-(k+1)+1 = n-k := by omega
+      have hlt : n-(k+1)<n := by omega
+      have hh := hs (n-(k+1)) hlt
+      rw [he,dist_comm] at hh
+      exact hh
+    have hnear' : ∃ k ≤ n, dist o (y k) < R := by
+      obtain ⟨k,hk,hd⟩ := hnear
+      refine ⟨n-k,Nat.sub_le _ _,?_⟩
+      dsimp [y]
+      rwa [show n-(n-k)=k by omega]
+    have h1 := endpoint_near o r R D hr hD hf n y hrev hnear'
+    have h1' : dist o (x n) ≤ R+r+D := by simpa [y] using h1
+    have h2 := dist_triangle (x 0) o (x n)
+    rw [dist_comm (x 0) o] at h2
+    exact (show dist (x 0) (x n) ≤ 2*(R+r+D) by linarith).trans (le_max_right _ _)
+  · have hfar : ∀ k ≤ n, R ≤ dist o (x k) := by
+      intro k hk
+      exact le_of_not_gt (fun h => hnear ⟨k,hk,h⟩)
+    exact (hf n x hfar hs).trans (le_max_left _ _)
+
+theorem chainBound_of_bounded_middle (o : X)
+    (hcut : ∀ A B : Set X, A.Nonempty → B.Nonempty → AsymSeparated o A B →
+      ∃ f : X → ℝ, Slow o f ∧ Vanishes o A f ∧
+        Vanishes o B (fun x => 1-f x) ∧ BoundedMiddle o f)
+    (r : ℝ) (hr : 0 ≤ r) : ChainBound (X := X) r := by
+  obtain ⟨R,D,hf⟩ := farBound_of_not_badFar o r
+    (bounded_middle_excludes_badFar o hcut r hr)
+  exact chainBound_of_farBound o r R (max D 0) hr (le_max_right _ _)
+    (fun n x hfar hs => (hf n x hfar hs).trans (le_max_left _ _))
+
+end ZeroCharacterization
+#print axioms farBound_of_not_badFar
+#print axioms chainBound_of_farBound
+#print axioms chainBound_of_bounded_middle
+end HigsonCertificates
