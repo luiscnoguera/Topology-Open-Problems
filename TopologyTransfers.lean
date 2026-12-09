@@ -1,0 +1,223 @@
+import Mathlib
+
+/-! Transfer experiments: D-space finite-stage certificates and Efimov
+clopen trace obstructions. These lemmas do not settle the open problems. -/
+set_option autoImplicit false
+set_option warningAsError true
+open Set
+universe u
+
+namespace TopologyTransfers
+
+section DSpace
+variable {X : Type u} [TopologicalSpace X] [T1Space X]
+
+def stage (N : X → Set X) (A : Finset X) : Set X :=
+  ⋃ i ∈ A, N i
+
+/-- A local criterion for a closed discrete subset in a T1 space. -/
+def LocalKernel (D : Set X) : Prop :=
+  ∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
+    ∀ y ∈ D, y ∈ U → y = x
+
+theorem localKernel_closed {D : Set X} (h : LocalKernel D) : IsClosed D := by
+  rw [← isOpen_compl_iff]
+  apply isOpen_iff_mem_nhds.mpr
+  intro x hx
+  obtain ⟨U, hU, hxU, hu⟩ := h x
+  apply Filter.mem_of_superset (hU.mem_nhds hxU)
+  intro y hy hyD
+  exact hx (hu y hyD hy ▸ hyD)
+
+/-- If finite batches cover the space, and later centers avoid every
+earlier batch's assigned neighborhoods, their union is a closed discrete
+covering kernel. This isolates the terminal invariant of a covering game. -/
+theorem finite_stage_kernel (N : X → Set X) (A : ℕ → Finset X)
+    (hN : ∀ x, IsOpen (N x))
+    (hcover : ∀ x, ∃ n, x ∈ stage N (A n))
+    (hlate : ∀ n m, n < m → ∀ x ∈ A m, x ∉ stage N (A n)) :
+    ∃ D : Set X, IsClosed D ∧ LocalKernel D ∧
+      (∀ x, ∃ y ∈ D, x ∈ N y) := by
+  classical
+  let D : Set X := {x | ∃ n, x ∈ A n}
+  have hlocal : LocalKernel D := by
+    intro x
+    obtain ⟨n, hn⟩ := hcover x
+    let F := (Finset.range (n + 1)).biUnion A
+    let U := stage N (A n)
+    have hU : IsOpen U := by
+      exact isOpen_iUnion fun i => isOpen_iUnion fun _ => hN i
+    have hfinite : ((↑F : Set X) \ {x}).Finite :=
+      F.finite_toSet.subset fun _ hy => hy.1
+    refine ⟨U \ ((↑F : Set X) \ {x}), hU.sdiff hfinite.isClosed, ⟨hn, ?_⟩, ?_⟩
+    · simp
+    · intro y hy hyU
+      obtain ⟨m, hm⟩ := hy
+      have hmn : m ≤ n := by
+        by_contra h
+        exact hlate n m (Nat.lt_of_not_ge h) y hm hyU.1
+      have hyF : y ∈ F :=
+        Finset.mem_biUnion.mpr ⟨m, Finset.mem_range.mpr (Nat.lt_succ_of_le hmn), hm⟩
+      by_contra hne
+      exact hyU.2 ⟨hyF, by simpa only [Set.mem_singleton_iff] using hne⟩
+  refine ⟨D, localKernel_closed hlocal, hlocal, ?_⟩
+  intro x
+  obtain ⟨n, hn⟩ := hcover x
+  obtain ⟨y, hy⟩ := Set.mem_iUnion.mp hn
+  obtain ⟨hya, hyN⟩ := Set.mem_iUnion.mp hy
+  exact ⟨y, ⟨n, hya⟩, hyN⟩
+
+/-- A finite-stage extension exists whenever the residual target is compact.
+This is the local move in the usual sigma-compact D-space argument. -/
+theorem compact_residual_step (N : X → Set X) (K O : Set X)
+    (hN : ∀ x, IsOpen (N x)) (hself : ∀ x, x ∈ N x)
+    (hK : IsCompact K) (hO : IsOpen O) :
+    ∃ A : Finset X, (∀ x ∈ A, x ∉ O) ∧ K \ O ⊆ stage N A := by
+  classical
+  let Z := {x : X // x ∉ O}
+  have hres : IsCompact (K \ O) := hK.diff hO
+  have hc : K \ O ⊆ ⋃ z : Z, N z.val := by
+    intro x hx
+    exact Set.mem_iUnion.mpr ⟨⟨x, hx.2⟩, hself x⟩
+  obtain ⟨t, ht⟩ := hres.elim_finite_subcover (fun z : Z => N z.val)
+    (fun z => hN z.val) hc
+  refine ⟨t.image Subtype.val, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨z, _, rfl⟩ := Finset.mem_image.mp hx
+    exact z.property
+  · intro x hx
+    obtain ⟨z, hz⟩ := Set.mem_iUnion.mp (ht hx)
+    obtain ⟨hzt, hxN⟩ := Set.mem_iUnion.mp hz
+    exact Set.mem_iUnion.mpr ⟨z.val, Set.mem_iUnion.mpr
+      ⟨Finset.mem_image.mpr ⟨z, hzt, rfl⟩, hxN⟩⟩
+
+end DSpace
+
+section Clopen
+variable {X : Type u} [TopologicalSpace X] [CompactSpace X]
+
+/-- Explicit clopen local basis: no unmentioned separation hypothesis. -/
+def ClopenBasis : Prop :=
+  ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →
+    ∃ V : Set X, IsClopen V ∧ x ∈ V ∧ V ⊆ U
+
+def EventuallyIn (s : ℕ → X) (U : Set X) : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, s n ∈ U
+
+def Splits (s : ℕ → X) (U : Set X) : Prop :=
+  ¬ EventuallyIn s U ∧ ¬ EventuallyIn s Uᶜ
+
+def Converges (s : ℕ → X) (x : X) : Prop :=
+  ∀ U : Set X, IsOpen U → x ∈ U → EventuallyIn s U
+
+/-- Every compact space contains a point in all closed tails. -/
+theorem closed_tail_point (s : ℕ → X) :
+    ∃ x : X, ∀ N : ℕ, x ∈ closure (s '' {n : ℕ | N ≤ n}) := by
+  let T : ℕ → Set X := fun N => closure (s '' {n : ℕ | N ≤ n})
+  have h : ((univ : Set X) ∩ ⋂ N, T N).Nonempty := by
+    apply isCompact_univ.inter_iInter_nonempty T
+    · intro i
+      exact isClosed_closure
+    · intro t
+      let m : ℕ := t.sup id
+      refine ⟨s m, mem_univ _, Set.mem_iInter.mpr ?_⟩
+      intro i
+      apply Set.mem_iInter.mpr
+      intro hi
+      apply subset_closure
+      exact ⟨m, Finset.le_sup (f := id) hi, rfl⟩
+  obtain ⟨x, _, hx⟩ := h
+  exact ⟨x, fun N => Set.mem_iInter.mp hx N⟩
+
+theorem eventually_closed_contains_tail_point {s : ℕ → X} {x : X}
+    (hx : ∀ N : ℕ, x ∈ closure (s '' {n : ℕ | N ≤ n}))
+    {U : Set X} (hU : IsClosed U) (h : EventuallyIn s U) :
+    x ∈ U := by
+  obtain ⟨N, hN⟩ := h
+  apply closure_minimal _ hU (hx N)
+  intro y hy
+  obtain ⟨n, hn, rfl⟩ := hy
+  exact hN n hn
+
+/-- Compact clopen-basis convergence iff no clopen splits the sequence.
+For injective sequences this is an exact obstruction to nontrivial convergence. -/
+theorem no_split_iff_converges (hb : ClopenBasis (X := X)) (s : ℕ → X) :
+    (∀ U : Set X, IsClopen U → ¬ Splits s U) ↔ ∃ x, Converges s x := by
+  classical
+  constructor
+  · intro hs
+    obtain ⟨x, hx⟩ := closed_tail_point s
+    refine ⟨x, ?_⟩
+    intro U hU hxU
+    obtain ⟨V, hV, hxV, hVU⟩ := hb x U hU hxU
+    have hev : EventuallyIn s V := by
+      by_contra hn
+      have hec : EventuallyIn s Vᶜ := by
+        by_contra hnc
+        exact hs V hV ⟨hn, hnc⟩
+      exact (eventually_closed_contains_tail_point hx hV.compl.isClosed hec) hxV
+    obtain ⟨N, hN⟩ := hev
+    exact ⟨N, fun n hn => hVU (hN n hn)⟩
+  · rintro ⟨x, hx⟩ U hU hsplit
+    by_cases h : x ∈ U
+    · exact hsplit.1 (hx U hU.isOpen h)
+    · exact hsplit.2 (hx Uᶜ hU.compl.isOpen h)
+
+/-- Disjoint closed sets in a compact space with a clopen local basis can
+be separated by a clopen, using a finite subcover. -/
+theorem clopen_separator (hb : ClopenBasis (X := X)) {A B : Set X}
+    (hA : IsClosed A) (hB : IsClosed B) (hd : Disjoint A B) :
+    ∃ U : Set X, IsClopen U ∧ A ⊆ U ∧ U ⊆ Bᶜ := by
+  classical
+  let I := {V : Set X // IsClopen V ∧ V ⊆ Bᶜ}
+  have hc : A ⊆ ⋃ i : I, i.val := by
+    intro x hx
+    obtain ⟨V, hV, hxV, hVB⟩ := hb x Bᶜ hB.isOpen_compl
+      (fun hxB => Set.disjoint_left.mp hd hx hxB)
+    exact Set.mem_iUnion.mpr ⟨⟨V, hV, hVB⟩, hxV⟩
+  obtain ⟨t, ht⟩ := hA.isCompact.elim_finite_subcover
+    (fun i : I => i.val) (fun i => i.property.1.isOpen) hc
+  refine ⟨⋃ i ∈ t, i.val, isClopen_biUnion_finset (fun i _ => i.property.1), ht, ?_⟩
+  intro x hx
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
+  obtain ⟨_, hxi⟩ := Set.mem_iUnion.mp hi
+  exact i.property.2 hxi
+
+def FullTrace (s : ℕ → X) : Prop :=
+  ∀ A : Set ℕ, ∃ U : Set X, IsClopen U ∧ ∀ n, s n ∈ U ↔ n ∈ A
+
+/-- Full Boolean trace is equivalent to disjoint closures of every
+complementary pair of subranges. The Stone-Cech embedding step is separate. -/
+theorem full_trace_iff_disjoint_closures (hb : ClopenBasis (X := X)) (s : ℕ → X) :
+    FullTrace s ↔ ∀ A : Set ℕ,
+      Disjoint (closure (s '' A)) (closure (s '' Aᶜ)) := by
+  classical
+  constructor
+  · intro ht A
+    obtain ⟨U, hU, hu⟩ := ht A
+    have h1 : closure (s '' A) ⊆ U := by
+      apply closure_minimal _ hU.isClosed
+      rintro y ⟨n, hn, rfl⟩
+      exact (hu n).mpr hn
+    have h2 : closure (s '' Aᶜ) ⊆ Uᶜ := by
+      apply closure_minimal _ hU.compl.isClosed
+      rintro y ⟨n, hn, rfl⟩
+      exact fun hs => hn ((hu n).mp hs)
+    exact Set.disjoint_left.mpr (fun x hx hy => h2 hy (h1 hx))
+  · intro hd A
+    obtain ⟨U, hU, h1, h2⟩ := clopen_separator hb isClosed_closure isClosed_closure (hd A)
+    refine ⟨U, hU, fun n => ⟨?_, ?_⟩⟩
+    · intro hn
+      by_contra ha
+      exact h2 hn (subset_closure ⟨n, ha, rfl⟩)
+    · intro hn
+      exact h1 (subset_closure ⟨n, hn, rfl⟩)
+
+end Clopen
+
+#print axioms localKernel_closed
+#print axioms finite_stage_kernel
+#print axioms compact_residual_step
+#print axioms no_split_iff_converges
+#print axioms full_trace_iff_disjoint_closures
+end TopologyTransfers
