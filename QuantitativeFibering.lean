@@ -148,7 +148,7 @@ def emptyPredicateState (Q : Finset ℕ → Prop) : PredicateState Q (∅ : Fins
 /-- Every new-maximum obstruction step either extends the unfinished
 block or completes a feasible block and strictly advances the outer tree. -/
 theorem predicate_step (P Q T : Finset ℕ → Prop)
-    (compose : ∀ s e B, P e → (∀ k ∈ e, Q (B k)) →
+    (compose : ∀ (s e : Finset ℕ) (B : ℕ → Finset ℕ), P e → (∀ k ∈ e, Q (B k)) →
       (∀ k ∈ e, B k ⊆ s) → (∀ k ∈ e, ∀ r ∈ B k, r ≤ k) →
       (∀ k ∈ e, ∀ l ∈ e, k ≠ l → Disjoint (B k) (B l)) → T s)
     (hX : WellFounded (PEdge P)) (hY : WellFounded (PEdge Q))
@@ -232,7 +232,7 @@ theorem predicate_step (P Q T : Finset ℕ → Prop)
 
 /-- Generic ordinal composition theorem: geometry is needed only in compose. -/
 theorem predicate_product_budget (P Q T : Finset ℕ → Prop)
-    (compose : ∀ s e B, P e → (∀ k ∈ e, Q (B k)) →
+    (compose : ∀ (s e : Finset ℕ) (B : ℕ → Finset ℕ), P e → (∀ k ∈ e, Q (B k)) →
       (∀ k ∈ e, B k ⊆ s) → (∀ k ∈ e, ∀ r ∈ B k, r ≤ k) →
       (∀ k ∈ e, ∀ l ∈ e, k ≠ l → Disjoint (B k) (B l)) → T s)
     (mp : ∀ {s t}, s ⊆ t → P s → P t)
