@@ -34,3 +34,7 @@ Separate book-wide problem resolutions, proven derived theorems, conditional res
 ## Exact sequence/rank bridge (P1003)
 
 The formal equivalence asymptoticC_iff_accessible and P1003_product passed CI 48375985110. [Reconstruction](../solved/P1003/README.md) uses the published property C theorem as a calibration case and derives it from the checked P1004 block scheduler, validating the common framework. It does not claim novelty.
+
+## New numbered targets
+
+[Inventory](lviv-numbered-inventory.md): P1001, P1005–P1012. Nagata numerical metric and coarse controls now verified (CI 48376531271). P1009 has a published negative solution; retraction transfers may help P1010. P1007 has a remetrization characterization in Sawicki, arXiv:1309.2775, exact scope to review.

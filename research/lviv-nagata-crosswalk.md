@@ -17,3 +17,5 @@ The next missing bridge is to build an infinite hierarchy of colored covers from
 The three core extractions passed [CI 48373247730](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48373247730); the exact verified source is archived in [NagataCertificates.lean](../solved/derived/Nagata/NagataCertificates.lean). No sorryAx. The newer thickening and hierarchy extension theorems are not yet included in this archived snapshot.
 
 Latest CI [48373713579](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48373713579) accepted the two additional lemmas, now archived in the nested Nagata directory.
+
+CI 48376531271 accepted nine audits including colored_hierarchy and colored_nagata_metric with both coarse controls. Exact source is archived; proper target construction remains in the experimental branch.

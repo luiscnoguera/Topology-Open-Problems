@@ -27,6 +27,7 @@ Ordenados por **importancia estratégica para este programa** (capacidad de gene
 | 3 | [P1002](solved/P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
 | 4 | [P995](solved/P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
 | 5 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
+| 6 | [P1009](solved/P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
 
 No se afirma que los restantes problemas del libro estén abiertos: su clasificación requiere auditoría. La independencia de Malykhin se registra separadamente de las soluciones afirmativas o negativas en ZFC.
 
@@ -53,3 +54,5 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 [GitHub Actions](https://github.com/luiscnoguera/Topology-Open-Problems/actions). Desde la raíz: `lake update`, `lake exe cache get`, `lake build P1004`. El flujo revisa las copias archivadas, los módulos Lean y los ensayos combinatorios.
 
 Última auditoría: 2026-12-09. El proyecto conserva la distinción entre resultados verificados, reconstrucciones pendientes y resultados externos.
+
+[Nuevos problemas enumerados del capítulo 60 y mapa de conexiones](research/lviv-numbered-inventory.md).
