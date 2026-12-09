@@ -15,3 +15,9 @@ Let X=A union B with inherited metrics, alpha=trasdim A and beta=trasdim B ordin
 Lean: [OrdinalUnion.lean](OrdinalUnion.lean), theorems shared_certificate, extend_scale_map, shared_union_root_bound, shared_union_symmetric, finite_infinite_union_exact.
 
 [Verification](verification.md)
+
+## Rank at most omega: uniform first mesh
+
+[CI 48384306351](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48384306351) at 615d22eee29e188d9736915348f9fd6222e442b6; all sixteen printed audits passed. The updated source is [OrdinalUnion.lean](OrdinalUnion.lean).
+
+The rank bound omega is equivalent to each fixed scale r having a finite cap on the cardinality of bad finite sets containing r (OmegaCap). If at every scale k, A can be covered using k and any sufficiently large set of other scales, with a uniform diameter cap D(k) for the k-family independent of the other scales (UniformFirst), then trasdim(A union B)<=omega whenever trasdim B<=omega. Fix k, reserve N other scales for A, and choose a shift c>2k+D(k) before requesting the B-cover. B has a finite cardinality cap at k+c. Split any sufficiently large set containing k into N scales for A and a remaining block containing k for B; use shifted scales on B and saturate the shared k-family. This produces OmegaCap for the union. If one k-separated bounded family leaves a fixed finite-rank residual in A, it supplies UniformFirst by covering the residual with sufficiently many other scales. General omega-plus-omega maximum question remains unresolved; the additional hypothesis is not derived from rank alone.

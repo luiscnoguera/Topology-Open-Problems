@@ -20,3 +20,9 @@ The factor D/delta can grow without bound in finite approximations, so this does
 ## Verification
 
 [Lean source](LipExtension.lean) and [CI 48380067114](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380067114), commit 90422e3027ff413038cc479019b07f22e1435753. Seven printed audits, all use only propext, Classical.choice and Quot.sound, no sorryAx. Reproduce from root with lake env lean -DwarningAsError=true solved/derived/LipExtension/LipExtension.lean.
+
+## Ordered domains: aspect-ratio-free bound
+
+[CI 48384610342](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48384610342) at efcf93b1b14ae9bd8077d3db7456e7b96bcfa9ba; ten printed audits, no sorryAx. The updated [Lean source](LipExtension.lean) adds ordered_metric_transfer. If A has a linear order with least point a and d(x,y),d(y,z)<=d(x,z) for x<=y<=z, a bounded cone-linear extension of Lipschitz pseudometrics of norm C gives a real-linear Lipschitz function extension of norm at most 2C.
+
+For an L-Lipschitz f use the symmetric oriented difference o_f(x,y)=f(max(x,y))-f(min(x,y)). The perturbations p=2Ld+o_f and q=2Ld-o_f are pseudometrics: for ordered triples the long-side difference telescopes; the other two inequalities use interval monotonicity and |o_f|<=Ld. Their sum is twice the baseline b=2Ld. Extend p,q,b via T. Define E(f)(x)=T(p)(x,a)-T(b)(x,a)+f(a). Cone linearity makes this independent of the choice of L and gives real linearity. Since T(p)+T(q)=2T(b), the two reverse triangle inequalities give |E(f)(x)-E(f)(y)|<=T(b)(x,y)<=2CLd(x,y). The least-point condition gives exact restriction. No diameter/separation ratio is needed; this is not an unrestricted comparison.

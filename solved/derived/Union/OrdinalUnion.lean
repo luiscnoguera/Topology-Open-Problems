@@ -655,3 +655,269 @@ theorem finite_infinite_union_exact (A B : Set X) (hAB : A ∪ B = Set.univ)
 
 #print axioms finite_infinite_union_exact
 end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+section OmegaUnion
+variable {X : Type u} [MetricSpace X]
+
+def OmegaCap (X : Type u) [MetricSpace X] : Prop :=
+  ∀ r : ℕ, ∃ N : ℕ, ∀ s : Finset ℕ, r ∈ s → N < s.card → Good X s
+
+theorem finite_rank_card_good (X : Type u) [MetricSpace X] (n : ℕ)
+    (s t : Finset ℕ) (hst : s ⊆ t) (hn : s.card+n < t.card)
+    (h : RadulLE X s (n : Ordinal.{0})) : Good X t := by
+  induction n using Nat.strong_induction_on generalizing s t with
+  | h n ih =>
+    classical
+    by_contra hbad
+    have hex : ∃ r ∈ t, r ∉ s := by
+      by_contra! hn'
+      have hle := Finset.card_le_card (show t ⊆ s from hn')
+      omega
+    obtain ⟨r,hrt,hrs⟩ := hex
+    have hsub : insert r s ⊆ t := Finset.insert_subset hrt hst
+    have hbad' : ¬ Good X (insert r s) := fun hg => hbad (good_mono X hsub hg)
+    have e : Edge X (insert r s) s := ⟨r,hrs,rfl,hbad'⟩
+    cases h with
+    | intro _ _ q hq hh =>
+      have hlt := hq _ e
+      obtain ⟨m,hm⟩ := Ordinal.lt_omega0.mp (hlt.trans (Ordinal.nat_lt_omega0 n))
+      rw [hm] at hlt
+      have hmn : m < n := by exact_mod_cast hlt
+      have hc : (insert r s).card = s.card+1 := Finset.card_insert_of_not_mem hrs
+      have hn' : (insert r s).card+m < t.card := by omega
+      exact hbad (ih m hmn (insert r s) t hsub hn' (hm ▸ hh _ e))
+
+theorem omega_cap_of_radul (h : RadulLE X ∅ Ordinal.omega0) : OmegaCap X := by
+  intro r
+  by_cases hg : Good X {r}
+  · exact ⟨0, fun s hs _ => good_mono X (Finset.singleton_subset_iff.mpr hs) hg⟩
+  · have e : Edge X {r} ∅ := ⟨r,by simp,by simp,hg⟩
+    cases h with
+    | intro _ _ q hq hh =>
+      obtain ⟨m,hm⟩ := Ordinal.lt_omega0.mp (hq _ e)
+      refine ⟨m+1,?_⟩
+      intro s hs hn
+      apply finite_rank_card_good X m {r} s (Finset.singleton_subset_iff.mpr hs)
+      · simpa [Nat.add_comm] using hn
+      · exact hm ▸ hh _ e
+
+theorem radul_of_omega_cap (h : OmegaCap X) : RadulLE X ∅ Ordinal.omega0 := by
+  let W : Finset ℕ → Ordinal.{0} → Prop := fun s p =>
+    (s = ∅ ∧ p = Ordinal.omega0) ∨
+      ∃ r ∈ s, ∃ N : ℕ, (∀ t : Finset ℕ, r ∈ t → N < t.card → Good X t) ∧
+        s.card ≤ N ∧ p = ((N-s.card : ℕ) : Ordinal.{0})
+  have hstep : ∀ s p, W s p → ∀ t, Edge X t s → ∃ q, q < p ∧ W t q := by
+    intro s p hw t ht
+    obtain ⟨k,hk,rfl,hbad⟩ := ht
+    rcases hw with ⟨rfl,rfl⟩ | ⟨r,hr,N,hN,hcard,rfl⟩
+    · obtain ⟨N,hN⟩ := h k
+      have hmem : k ∈ insert k (∅ : Finset ℕ) := by simp
+      have hle : (insert k (∅ : Finset ℕ)).card ≤ N :=
+        le_of_not_gt (fun hgt => hbad (hN _ hmem hgt))
+      exact ⟨((N-(insert k (∅ : Finset ℕ)).card : ℕ) : Ordinal.{0}),
+        Ordinal.nat_lt_omega0 _, Or.inr ⟨k,hmem,N,hN,hle,rfl⟩⟩
+    · have hr' : r ∈ insert k s := Finset.mem_insert_of_mem hr
+      have hle : (insert k s).card ≤ N :=
+        le_of_not_gt (fun hgt => hbad (hN _ hr' hgt))
+      have hcd := Finset.card_insert_of_not_mem hk
+      have hlt : N-(insert k s).card < N-s.card := by omega
+      refine ⟨((N-(insert k s).card : ℕ) : Ordinal.{0}), ?_,
+        Or.inr ⟨r,hr',N,hN,hle,rfl⟩⟩
+      exact_mod_cast hlt
+  obtain ⟨ha,hle⟩ := acc_rank_budget W hstep Ordinal.omega0 ∅ (Or.inl ⟨rfl,rfl⟩)
+  exact radul_of_acc X ha _ hle
+
+/-- A single distinguished color has a mesh cap independent of later scales.
+This is stronger than merely having rank at most omega. -/
+def UniformFirst (A : Set X) : Prop :=
+  ∀ k : ℕ, ∃ (D : ℝ) (N : ℕ), 0 ≤ D ∧
+    ∀ a : Finset ℕ, k ∉ a → N ≤ a.card →
+      ∃ F : ℕ → Set (Set X),
+        (∀ r ∈ insert k a, BoundedFamily (F r)) ∧
+        (∀ r ∈ insert k a, SeparatedFamily (r : ℝ) (F r)) ∧
+        (∀ x ∈ A, ∃ r ∈ insert k a, ∃ U ∈ F r, x ∈ U) ∧
+        (∀ U ∈ F k, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D)
+
+theorem fixed_mesh_shared (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (a : Finset ℕ) (k c : ℕ) (D : ℝ) (hD0 : 0 ≤ D)
+    (hthreshold : 2*(k : ℝ)+D ≤ (c : ℝ))
+    (F : ℕ → Set (Set X))
+    (hFb : ∀ r ∈ insert k a, BoundedFamily (F r))
+    (hFs : ∀ r ∈ insert k a, SeparatedFamily (r : ℝ) (F r))
+    (hFc : ∀ x ∈ A, ∃ r ∈ insert k a, ∃ U ∈ F r, x ∈ U)
+    (hD : ∀ U ∈ F k, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D) :
+    SharedCertificate A B a k c := by
+  classical
+  intro b g hk hd hdom hc hb
+  obtain ⟨G, hGb, hGs, hGc⟩ := goodOn_of_good B (b.image g) hb
+  have hgk : g k ∈ b.image g := Finset.mem_image.mpr ⟨k, hk, rfl⟩
+  have hsep : SeparatedFamily (2*(k : ℝ)+D) (G (g k)) := by
+    have hle : (c : ℝ) ≤ (g k : ℝ) := by exact_mod_cast hc
+    intro U hU V hV hne x hx y hy
+    exact hthreshold.trans (hle.trans (hGs (g k) hgk U hU V hV hne x hx y hy))
+  obtain ⟨H, hHb, hHs, hHc⟩ := saturate_family (F k) (G (g k)) (k : ℝ) D
+    (by positivity) hD0 hD
+    (hFs k (Finset.mem_insert_self _ _)) hsep (hGb (g k) hgk)
+  let J : ℕ → Set (Set X) := fun r => if r = k then H else if r ∈ a then F r else G (g r)
+  refine ⟨J, ?_, ?_, ?_⟩
+  · intro r hr
+    by_cases hrk : r = k
+    · subst r
+      simpa only [J, if_pos rfl] using hHb
+    · by_cases hra : r ∈ a
+      · simpa only [J, if_neg hrk, if_pos hra] using hFb r (Finset.mem_insert_of_mem hra)
+      · have hrb := (Finset.mem_union.mp hr).resolve_left hra
+        simpa only [J, if_neg hrk, if_neg hra] using hGb (g r) (Finset.mem_image.mpr ⟨r, hrb, rfl⟩)
+  · intro r hr
+    by_cases hrk : r = k
+    · subst r
+      simpa only [J, if_pos rfl] using hHs
+    · by_cases hra : r ∈ a
+      · simpa only [J, if_neg hrk, if_pos hra] using hFs r (Finset.mem_insert_of_mem hra)
+      · have hrb := (Finset.mem_union.mp hr).resolve_left hra
+        have hle : (r : ℝ) ≤ (g r : ℝ) := by exact_mod_cast hdom r hrb
+        simp only [J, if_neg hrk, if_neg hra]
+        intro U hU V hV hne x hx y hy
+        exact hle.trans (hGs (g r) (Finset.mem_image.mpr ⟨r, hrb, rfl⟩)
+          U hU V hV hne x hx y hy)
+  · intro x
+    have hx : x ∈ A ∪ B := by rw [hAB]; exact Set.mem_univ x
+    rcases hx with hx | hx
+    · obtain ⟨r, hr, U, hU, hxU⟩ := hFc x hx
+      rcases Finset.mem_insert.mp hr with hrk | hra
+      · subst r
+        obtain ⟨V, hV, hxV⟩ := hHc x (Or.inl ⟨U, hU, hxU⟩)
+        exact ⟨k, Finset.mem_union_right _ hk, V, by simpa only [J, if_pos rfl] using hV, hxV⟩
+      · have hrk : r ≠ k := fun he => Finset.disjoint_left.mp hd hra (he.symm ▸ hk)
+        exact ⟨r, Finset.mem_union_left _ hra, U, by simpa only [J, if_neg hrk, if_pos hra] using hU, hxU⟩
+    · obtain ⟨q, hq, U, hU, hxU⟩ := hGc x hx
+      obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hq
+      by_cases hrk : r = k
+      · subst r
+        obtain ⟨V, hV, hxV⟩ := hHc x (Or.inr ⟨U, hU, hxU⟩)
+        exact ⟨k, Finset.mem_union_right _ hk, V, by simpa only [J, if_pos rfl] using hV, hxV⟩
+      · have hra : r ∉ a := fun ha => Finset.disjoint_left.mp hd ha hr
+        exact ⟨r, Finset.mem_union_right _ hr, U, by simpa only [J, if_neg hrk, if_neg hra] using hU, hxU⟩
+
+
+
+theorem omega_union_uniform_first (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (hA : UniformFirst A) (hB : RadulLE B ∅ Ordinal.omega0) :
+    RadulLE X ∅ Ordinal.omega0 := by
+  apply radul_of_omega_cap
+  intro k
+  obtain ⟨D,N,hD,hA'⟩ := hA k
+  obtain ⟨c,hc⟩ := exists_nat_gt (2*(k : ℝ)+D)
+  let g : ℕ → ℕ := fun r => r+c
+  have hg : Function.Injective g := by
+    intro x y he
+    dsimp [g] at he
+    omega
+  obtain ⟨M,hM⟩ := omega_cap_of_radul hB (g k)
+  refine ⟨N+M+1,?_⟩
+  intro s hk hs
+  have hcard : N ≤ (s.erase k).card := by
+    have he := Finset.card_erase_add_one hk
+    omega
+  obtain ⟨a,ha,hac⟩ := Finset.exists_subset_card_eq hcard
+  let b := s \ a
+  have has : a ⊆ s := ha.trans (Finset.erase_subset _ _)
+  have hka : k ∉ a := fun h => (Finset.not_mem_erase k s) (ha h)
+  have hkb : k ∈ b := Finset.mem_sdiff.mpr ⟨hk,hka⟩
+  have hdis : Disjoint a b := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hxb
+    exact (Finset.mem_sdiff.mp hxb).2 hx
+  have hu : a ∪ b = s := by
+    ext x
+    simp only [b,Finset.mem_union,Finset.mem_sdiff]
+    constructor
+    · rintro (hx | ⟨hx,_⟩)
+      · exact has hx
+      · exact hx
+    · intro hx
+      by_cases hx' : x ∈ a
+      · exact Or.inl hx'
+      · exact Or.inr ⟨hx,hx'⟩
+  have hbc : b.card = s.card-N := by
+    dsimp [b]
+    rw [Finset.card_sdiff has,hac]
+  have hbig : M < (b.image g).card := by
+    rw [Finset.card_image_of_injective b hg,hbc]
+    omega
+  have hgood : Good B (b.image g) := hM _ (Finset.mem_image.mpr ⟨k,hkb,rfl⟩) hbig
+  obtain ⟨F,hFb,hFs,hFc,hmesh⟩ := hA' a hka hac.ge
+  have hcert := fixed_mesh_shared A B hAB a k c D hD hc.le F hFb hFs hFc hmesh
+  have hfinal := hcert b g hkb hdis (fun r _ => Nat.le_add_right r c)
+    (Nat.le_add_left c k) hgood
+  rwa [hu] at hfinal
+
+end OmegaUnion
+#print axioms finite_rank_card_good
+#print axioms omega_cap_of_radul
+#print axioms radul_of_omega_cap
+#print axioms omega_union_uniform_first
+end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+section FixedResidual
+variable {X : Type u} [MetricSpace X]
+
+/-- One bounded separated family at each scale leaves a finite-rank remainder.
+This explicit form of the complementary-finite hypothesis supplies
+a first-color diameter cap independent of all subsequent scales. -/
+def FixedFiniteResidual (A : Set X) : Prop :=
+  ∀ k : ℕ, ∃ (F : Set (Set X)) (R : Set X) (D : ℝ) (n : ℕ),
+    0 ≤ D ∧
+    (∀ U ∈ F, ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D) ∧
+    SeparatedFamily (k : ℝ) F ∧
+    (∀ x ∈ A, (∃ U ∈ F, x ∈ U) ∨ x ∈ R) ∧
+    RadulLE R ∅ (n : Ordinal.{0})
+
+theorem uniformFirst_of_fixed_residual (A : Set X) (hA : FixedFiniteResidual A) :
+    UniformFirst A := by
+  classical
+  intro k
+  obtain ⟨F,R,D,n,hD,hmesh,hsep,hcov,hrank⟩ := hA k
+  refine ⟨D,n+1,hD,?_⟩
+  intro a hka hcard
+  have hg : Good R a := by
+    apply finite_rank_card_good R n ∅ a (Finset.empty_subset _)
+    · simpa using (show n < a.card by omega)
+    · exact hrank
+  obtain ⟨G,hGb,hGs,hGc⟩ := goodOn_of_good R a hg
+  let H : ℕ → Set (Set X) := fun r => if r=k then F else G r
+  refine ⟨H,?_,?_,?_,?_⟩
+  · intro r hr
+    by_cases hrk : r=k
+    · subst r
+      simpa [H] using (show BoundedFamily F from ⟨D,hmesh⟩)
+    · have hra := (Finset.mem_insert.mp hr).resolve_left hrk
+      simpa only [H,if_neg hrk] using hGb r hra
+  · intro r hr
+    by_cases hrk : r=k
+    · subst r
+      simpa [H] using hsep
+    · have hra := (Finset.mem_insert.mp hr).resolve_left hrk
+      simpa only [H,if_neg hrk] using hGs r hra
+  · intro x hx
+    rcases hcov x hx with ⟨U,hU,hxU⟩ | hxR
+    · exact ⟨k,Finset.mem_insert_self _ _,U,by simpa [H] using hU,hxU⟩
+    · obtain ⟨r,hr,U,hU,hxU⟩ := hGc x hxR
+      have hrk : r ≠ k := fun h => hka (h ▸ hr)
+      exact ⟨r,Finset.mem_insert_of_mem hr,U,by simpa [H,hrk] using hU,hxU⟩
+  · simpa [H] using hmesh
+
+theorem omega_union_fixed_residual (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (hA : FixedFiniteResidual A) (hB : RadulLE B ∅ Ordinal.omega0) :
+    RadulLE X ∅ Ordinal.omega0 :=
+  omega_union_uniform_first A B hAB (uniformFirst_of_fixed_residual A hA) hB
+
+end FixedResidual
+#print axioms omega_union_fixed_residual
+end OrdinalUnion
