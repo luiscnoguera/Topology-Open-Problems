@@ -406,3 +406,81 @@ end Quantitative
 #print axioms finite_fiber_product
 #print axioms fibering_radul_bound
 end QuantitativeFibering
+
+
+namespace QuantitativeFibering
+open P1004
+section Projection
+variable {X Y : Type u} [MetricSpace X] [MetricSpace Y]
+
+/-- A product projection has uniform fiber covers whenever the other
+factor is feasible at the same scales. -/
+theorem projection_fiber_good (s : Finset ℕ) (h : Good Y s) :
+    FiberGood (Prod.fst : X × Y → X) s := by
+  obtain ⟨F, C, hC, hb, hs, hcov⟩ := (good_iff_common_bound Y s).mp h
+  intro D hD
+  refine ⟨max D C, hD.trans (le_max_left _ _), ?_⟩
+  intro U hU
+  let G : ℕ → Set (Set (X × Y)) := fun r => rectangles ({U} : Set (Set X)) (F r)
+  refine ⟨G, ?_, ?_, ?_, ?_⟩
+  · intro r hr V hV z hz
+    obtain ⟨A, hA, B, hB, rfl⟩ := hV
+    have he : A = U := hA
+    exact he ▸ hz.1
+  · intro r hr V hV x hx y hy
+    obtain ⟨A, hA, B, hB, rfl⟩ := hV
+    have he : A = U := hA
+    subst A
+    rw [Prod.dist_eq]
+    exact max_le_max (hU x.1 hx.1 y.1 hy.1) (hb r hr B hB x.2 hx.2 y.2 hy.2)
+  · intro r hr
+    apply rectangles_separated (e := (r : ℝ)) le_rfl _ (hs r hr)
+    intro A hA B hB hne
+    exact (hne (hA.trans hB.symm)).elim
+  · intro z hz
+    obtain ⟨r, hr, V, hV, hzV⟩ := hcov z.2
+    exact ⟨r, hr, U ×ˢ V, ⟨U, rfl, V, hV, rfl⟩, ⟨hz, hzV⟩⟩
+
+/-- Conversely a single nonempty base point detects the other factor's
+feasibility. Thus the new uniform fiber predicate is exact for projections. -/
+theorem good_of_projection_fiber [Nonempty X] (s : Finset ℕ)
+    (h : FiberGood (Prod.fst : X × Y → X) s) : Good Y s := by
+  classical
+  let x₀ : X := Classical.choice inferInstance
+  obtain ⟨C, _, hC⟩ := h 0 le_rfl
+  have hU : ∀ y ∈ ({x₀} : Set X), ∀ z ∈ ({x₀} : Set X), dist y z ≤ (0 : ℝ) := by
+    intro y hy z hz
+    have hy' : y = x₀ := hy
+    have hz' : z = x₀ := hz
+    subst y
+    subst z
+    simp
+  obtain ⟨F, _, hb, hs, hcov⟩ := hC {x₀} hU
+  let i : Y → X × Y := fun y => (x₀, y)
+  let G : ℕ → Set (Set Y) := fun r => {V | ∃ U ∈ F r, V = i ⁻¹' U}
+  have hdist (a b : Y) : dist (i a) (i b) = dist a b := by
+    simp [i, Prod.dist_eq, max_eq_right dist_nonneg]
+  refine ⟨G, ?_, ?_, ?_⟩
+  · intro r hr
+    refine ⟨C, ?_⟩
+    intro V hV a ha b hb'
+    obtain ⟨U, hU', rfl⟩ := hV
+    rw [← hdist]
+    exact hb r hr U hU' (i a) ha (i b) hb'
+  · intro r hr V hV W hW hne a ha b hb'
+    obtain ⟨U, hU', rfl⟩ := hV
+    obtain ⟨T, hT, rfl⟩ := hW
+    have hne' : U ≠ T := fun he => hne (congrArg (fun Z : Set (X × Y) => i ⁻¹' Z) he)
+    rw [← hdist]
+    exact hs r hr U hU' T hT hne' (i a) ha (i b) hb'
+  · intro y
+    obtain ⟨r, hr, U, hU', hy⟩ := hcov (i y) (by simp [i])
+    exact ⟨r, hr, i ⁻¹' U, ⟨U, hU', rfl⟩, hy⟩
+
+theorem projection_fiber_iff [Nonempty X] (s : Finset ℕ) :
+    FiberGood (Prod.fst : X × Y → X) s ↔ Good Y s :=
+  ⟨good_of_projection_fiber s, projection_fiber_good s⟩
+
+end Projection
+#print axioms projection_fiber_iff
+end QuantitativeFibering
