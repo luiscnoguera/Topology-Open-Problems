@@ -224,3 +224,91 @@ end Clopen
 #print axioms no_split_iff_converges
 #print axioms full_trace_iff_disjoint_closures
 end TopologyTransfers
+
+
+namespace TopologyTransfers
+section SigmaCompact
+variable {X : Type u} [TopologicalSpace X] [T1Space X]
+
+omit [T1Space X] in
+theorem stage_mono (N : X → Set X) {A B : Finset X} (h : A ⊆ B) :
+    stage N A ⊆ stage N B := by
+  intro x hx
+  obtain ⟨y, hy⟩ := Set.mem_iUnion.mp hx
+  obtain ⟨hya, hxy⟩ := Set.mem_iUnion.mp hy
+  exact Set.mem_iUnion.mpr ⟨y, Set.mem_iUnion.mpr ⟨h hya, hxy⟩⟩
+
+omit [T1Space X] in
+theorem stage_open (N : X → Set X) (hN : ∀ x, IsOpen (N x)) (A : Finset X) :
+    IsOpen (stage N A) :=
+  isOpen_iUnion fun i => isOpen_iUnion fun _ => hN i
+
+omit [T1Space X] in
+theorem stage_union (N : X → Set X) (A B : Finset X) :
+    stage N (A ∪ B) = stage N A ∪ stage N B := by
+  classical
+  ext x
+  simp only [stage, Set.mem_iUnion, Finset.mem_union, Set.mem_union]
+  constructor
+  · rintro ⟨i, hi, hx⟩
+    rcases hi with h | h
+    · exact Or.inl ⟨i, h, hx⟩
+    · exact Or.inr ⟨i, h, hx⟩
+  · rintro (⟨i, hi, hx⟩ | ⟨i, hi, hx⟩)
+    · exact ⟨i, Or.inl hi, hx⟩
+    · exact ⟨i, Or.inr hi, hx⟩
+
+/-- Full sigma-compact D-space argument: legal compact-residual steps
+produce a countable closed discrete kernel, not merely a conditional schedule. -/
+theorem sigma_compact_kernel (N : X → Set X)
+    (hN : ∀ x, IsOpen (N x)) (hself : ∀ x, x ∈ N x)
+    (K : ℕ → Set X) (hK : ∀ n, IsCompact (K n))
+    (hcover : ∀ x : X, ∃ n, x ∈ K n) :
+    ∃ D : Set X, IsClosed D ∧ LocalKernel D ∧
+      (∀ x, ∃ y ∈ D, x ∈ N y) := by
+  classical
+  have hstep : ∀ (n : ℕ) (C : Finset X), ∃ A : Finset X,
+      (∀ x ∈ A, x ∉ stage N C) ∧ K n \ stage N C ⊆ stage N A :=
+    fun n C => compact_residual_step N (K n) (stage N C) hN hself
+      (hK n) (stage_open N hN C)
+  choose next hnext using hstep
+  let C : ℕ → Finset X := Nat.rec ∅ (fun n prev => prev ∪ next n prev)
+  let A : ℕ → Finset X := fun n => next n (C n)
+  have hC0 : C 0 = ∅ := rfl
+  have hCs (n : ℕ) : C (n+1) = C n ∪ A n := rfl
+  have hmono : Monotone C := by
+    apply monotone_nat_of_le_succ
+    intro n
+    rw [hCs]
+    exact Finset.subset_union_left
+  have hA (n : ℕ) : A n ⊆ C (n+1) := by
+    rw [hCs]
+    exact Finset.subset_union_right
+  have hprior : ∀ n x, x ∈ stage N (C n) → ∃ m, m < n ∧ x ∈ stage N (A m) := by
+    intro n
+    induction n with
+    | zero =>
+      intro x hx
+      rw [hC0] at hx
+      simp [stage] at hx
+    | succ n ih =>
+      intro x hx
+      rw [hCs, stage_union] at hx
+      rcases hx with hx | hx
+      · obtain ⟨m, hm, hxm⟩ := ih x hx
+        exact ⟨m, Nat.lt_succ_of_lt hm, hxm⟩
+      · exact ⟨n, Nat.lt_succ_self n, hx⟩
+  apply finite_stage_kernel N A hN
+  · intro x
+    obtain ⟨n, hn⟩ := hcover x
+    by_cases h : x ∈ stage N (C n)
+    · obtain ⟨m, _, hm⟩ := hprior n x h
+      exact ⟨m, hm⟩
+    · exact ⟨n, (hnext n (C n)).2 ⟨hn, h⟩⟩
+  · intro n m hnm x hx hxn
+    have hsub : A n ⊆ C m := (hA n).trans (hmono (Nat.succ_le_of_lt hnm))
+    exact (hnext m (C m)).1 x hx (stage_mono N hsub hxn)
+
+end SigmaCompact
+#print axioms sigma_compact_kernel
+end TopologyTransfers
