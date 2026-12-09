@@ -81,7 +81,7 @@ theorem asymptoticC_of_prefix (h : PrefixC X) : AsymptoticC X := by
     intro i
     change s i < max (q (i+1)) (s i+1)
     exact (Nat.lt_succ_self _).trans_le (le_max_right _ _)
-  have hdom : ∀ i, r i ≤ (s i : ℝ) := by
+  have hdom : ∀ i, r i ≤ (↑(s i) : ℝ) := by
     intro i
     cases i with
     | zero => exact hq 0
