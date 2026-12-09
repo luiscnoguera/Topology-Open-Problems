@@ -465,24 +465,27 @@ a bound p holds iff each singleton derivative admits a smaller bound.
 At p=0 this forces the residual family to be empty. -/
 inductive RadulLE : Finset ℕ → Ordinal.{0} → Prop
   | intro (s : Finset ℕ) (p : Ordinal.{0})
-      (h : ∀ t, Edge X t s → ∃ q : Ordinal.{0}, q < p ∧ RadulLE t q) :
+      (q : ∀ t, Edge X t s → Ordinal.{0})
+      (hq : ∀ t e, q t e < p)
+      (h : ∀ t e, RadulLE t (q t e)) :
       RadulLE s p
 
 theorem radul_of_acc {s : Finset ℕ} (h : Acc (Edge X) s)
     (p : Ordinal.{0}) (hp : h.rank ≤ p) : RadulLE X s p := by
   induction h generalizing p with
   | intro s hc ih =>
-    constructor
-    intro t ht
-    refine ⟨(hc t ht).rank, ?_, ih t ht _ le_rfl⟩
-    exact (Acc.rank_lt_of_rel (Acc.intro s hc) ht).trans_le hp
+    refine RadulLE.intro s p (fun t ht => (hc t ht).rank) ?_ ?_
+    · intro t ht
+      exact (Acc.rank_lt_of_rel (Acc.intro s hc) ht).trans_le hp
+    · intro t ht
+      exact ih t ht _ le_rfl
 
 theorem acc_of_radul {s : Finset ℕ} {p : Ordinal.{0}} (h : RadulLE X s p) :
     ∃ ha : Acc (Edge X) s, ha.rank ≤ p := by
   apply acc_rank_budget (R := Edge X) (RadulLE X) _ p s h
   intro t q ht t' he
   cases ht with
-  | intro _ _ hh => exact hh t' he
+  | intro _ _ q hq hh => exact ⟨q t' he, hq t' he, hh t' he⟩
 
 theorem radul_zero_iff (s : Finset ℕ) :
     RadulLE X s 0 ↔ ¬ ∃ t, Residual X s t := by
@@ -491,13 +494,14 @@ theorem radul_zero_iff (s : Finset ℕ) :
   · intro h hex
     obtain ⟨t, ht⟩ := hex
     cases h with
-    | intro _ _ hh =>
-      obtain ⟨q, hq, _⟩ := hh t ht
-      exact (not_lt_of_ge (Ordinal.zero_le q)) hq
+    | intro _ _ q hq _ =>
+      exact (not_lt_of_ge (Ordinal.zero_le (q t ht))) (hq t ht)
   · intro h
-    constructor
-    intro t ht
-    exact (h ⟨t, ht⟩).elim
+    refine RadulLE.intro s 0 (fun _ _ => 0) ?_ ?_
+    · intro t ht
+      exact (h ⟨t, ht⟩).elim
+    · intro t ht
+      exact (h ⟨t, ht⟩).elim
 
 end Root
 
@@ -572,8 +576,9 @@ theorem blockState_step (hX : WellFounded (Edge X)) (hY : WellFounded (Edge Y))
         simpa [B', hne] using hsub (st.sub k hk)
     have hmax : ∀ k ∈ insert r st.e, ∀ q ∈ B' k, q ≤ k := by
       intro k hk q hq
-      rcases Finset.mem_insert.mp hk with rfl | hk
-      · have hqu : q ∈ insert r st.u := by simpa [B'] using hq
+      rcases Finset.mem_insert.mp hk with hkr | hk
+      · subst k
+        have hqu : q ∈ insert r st.u := by simpa [B'] using hq
         rcases Finset.mem_insert.mp hqu with rfl | hqu
         · exact le_rfl
         · exact (hr q (st.uSub hqu)).le
@@ -582,13 +587,16 @@ theorem blockState_step (hX : WellFounded (Edge X)) (hY : WellFounded (Edge Y))
     have hsep : ∀ k ∈ insert r st.e, ∀ l ∈ insert r st.e,
         k ≠ l → Disjoint (B' k) (B' l) := by
       intro k hk l hl hne
-      rcases Finset.mem_insert.mp hk with rfl | hk
-      · rcases Finset.mem_insert.mp hl with rfl | hl
-        · exact (hne rfl).elim
+      rcases Finset.mem_insert.mp hk with heq | hk
+      · subst k
+        rcases Finset.mem_insert.mp hl with heq | hl
+        · subst l
+          exact (hne rfl).elim
         · simpa [B', Ne.symm hne] using hnewdis l hl
       · have hkr : k ≠ r := fun h => hre (h ▸ hk)
-        rcases Finset.mem_insert.mp hl with rfl | hl
-        · simpa [B', hkr] using (hnewdis k hk).symm
+        rcases Finset.mem_insert.mp hl with heq | hl
+        · subst l
+          simpa [B', hkr] using (hnewdis k hk).symm
         · have hlr : l ≠ r := fun h => hre (h ▸ hl)
           simpa [B', hkr, hlr] using st.sep k hk l hl hne
     let st' : BlockState Y (insert r s) :=
