@@ -331,12 +331,18 @@ theorem weak_AC : CompactApprox.WeakAC X := by
       intro U hU hxU
       let V : Set Z := U ∩ Prod.fst ⁻¹' Iio (Order.succ x.val.1)
       have hV : IsOpen V := hU.inter (isOpen_Iio.preimage continuous_fst)
-      obtain ⟨z,hzV,hzD⟩ := mem_closure_iff.mp hxD V hV ⟨hxU,lt_succ _⟩
+      have hxV : x.val ∈ V := by
+        refine ⟨hxU,?_⟩
+        change x.val.1 < Order.succ x.val.1
+        exact Order.lt_succ _
+      obtain ⟨z,hzV,hzD⟩ := mem_closure_iff.mp hxD V hV hxV
       obtain ⟨y,hy,rfl⟩ := hzD
-      exact ⟨y.val,hzV.1,⟨⟨y,hy,rfl⟩,⟨(lt_succ_iff.mp hzV.2),y.property.2.1⟩⟩⟩
+      have hyl : y.val.1 < Order.succ x.val.1 := hzV.2
+      exact ⟨y.val,hzV.1,⟨⟨y,hy,rfl⟩,⟨Order.lt_succ_iff.mp hyl,y.property.2.1⟩⟩⟩
     · have he : x.val.1=p := le_antisymm hxP.1 (le_of_not_gt hlt)
       have hq : x.val.2=q := hxP.2.2.resolve_left hlt
-      by_contra hnot
+      apply Classical.byContradiction
+      intro hnot
       have htop : IsClosed (D ∩ topRow) := by
         apply closure_subset_iff_isClosed.mp
         intro z hz
@@ -447,9 +453,10 @@ theorem P1012_countably_compact_candidate :
 first-step witnesses. At the corner itself there is no such witness. -/
 theorem noncorner_step (x : X) (hx : x ≠ corner) : x ∈ CompactApprox.Step A := by
   have hlt : x.val.1 < p := by
-    by_contra! hn
-    have he : x.val.1=p := le_antisymm x.property.1 hn
-    have hq : x.val.2=q := x.property.2.2.resolve_left (not_lt.mpr hn)
+    apply Classical.byContradiction
+    intro hn
+    have he : x.val.1=p := le_antisymm x.property.1 (le_of_not_gt hn)
+    have hq : x.val.2=q := x.property.2.2.resolve_left hn
     exact hx (Subtype.ext (Prod.ext he hq))
   by_cases hq : x.val.2=q
   · let K := (Subtype.val : X → Z) ⁻¹' strip x.val.1
@@ -468,7 +475,9 @@ theorem noncorner_step (x : X) (hx : x ≠ corner) : x ∈ CompactApprox.Step A 
     apply closure_mono hV
     change x.val ∈ closure ({x.val.1} ×ˢ Iio q)
     rw [closure_prod_eq]
-    exact ⟨subset_closure (mem_singleton _),hq.symm ▸ limit_mem_closure q Ordinal.isLimit_omega0⟩
+    refine ⟨subset_closure (mem_singleton _),?_⟩
+    rw [hq]
+    exact limit_mem_closure q Ordinal.isLimit_omega0
   · apply CompactApprox.subset_step A
     exact ⟨hlt,lt_of_le_of_ne x.property.2.1 hq⟩
 
