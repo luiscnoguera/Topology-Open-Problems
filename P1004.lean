@@ -30,7 +30,7 @@ theorem rank_le_label (h : WellFounded R) (p : A → Ordinal.{u})
     rw [Acc.rank_eq]
     apply Ordinal.iSup_le
     intro b
-    exact succ_le_of_lt ((ih b.val b.property).trans_lt (hp b.val a b.property))
+    exact Order.succ_le_of_lt ((ih b.val b.property).trans_lt (hp b.val a b.property))
 
 theorem rank_map_le (hR : WellFounded R) (hS : WellFounded S)
     (f : A → B) (hf : ∀ a b, R a b → S (f a) (f b)) (a : A) :
@@ -139,9 +139,11 @@ theorem reset_descent (b x x' y : Ordinal.{u}) (h : x' < x) :
     potential b x' b < potential b x y := by
   unfold potential
   have hs : x' + 1 ≤ x := by
-    simpa only [Ordinal.succ_eq_add_one] using (succ_le_of_lt h)
+    change Order.succ x' ≤ x
+    exact Order.succ_le_of_lt h
   have hb : b < b + 1 := by
-    simpa only [Ordinal.succ_eq_add_one] using (Order.lt_succ b)
+    change b < Order.succ b
+    exact Order.lt_succ b
   calc
     (b + 1) * x' + b < (b + 1) * x' + (b + 1) := add_lt_add_left hb _
     _ = (b + 1) * (x' + 1) := by rw [mul_add, mul_one]
