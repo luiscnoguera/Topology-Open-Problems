@@ -651,7 +651,7 @@ theorem proper_nagata_target [ProperSpace X] {n : ℕ} (h : ColoredCovers X n) :
       change (d y x : ℝ) ≤ R at hy
       rw [hsym y x] at hy
       exact_mod_cast (hy.trans hk.le)
-    exact hball.isCompact
+    exact @Set.Finite.isCompact Z m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace _ hball
   · intro x y
     obtain ⟨i,j,hij,hij'⟩ := hnag x y
     refine ⟨i,j,hij,?_⟩
