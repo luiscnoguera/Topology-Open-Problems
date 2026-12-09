@@ -256,3 +256,153 @@ theorem predicate_product_budget (P Q T : Finset ℕ → Prop)
 end Abstract
 #print axioms predicate_product_budget
 end QuantitativeFibering
+
+
+namespace QuantitativeFibering
+open P1004
+
+section Quantitative
+variable {X Y : Type u} [MetricSpace X] [MetricSpace Y]
+
+/-- Reindex base scales using a strictly increasing control function. -/
+def BaseGood (Y : Type u) [MetricSpace Y] (c : ℕ → ℕ) (s : Finset ℕ) : Prop :=
+  Good Y (s.image c)
+
+theorem baseGood_mono (c : ℕ → ℕ) {s t : Finset ℕ} (h : s ⊆ t)
+    (hg : BaseGood Y c s) : BaseGood Y c t :=
+  good_mono Y (Finset.image_subset_image h) hg
+
+theorem base_rank_le (c : ℕ → ℕ) (hc : StrictMono c)
+    (h : Acc (Edge Y) (∅ : Finset ℕ)) :
+    ∃ hb : Acc (PEdge (BaseGood Y c)) (∅ : Finset ℕ), hb.rank ≤ h.rank := by
+  apply acc_rank_simulation (R := PEdge (BaseGood Y c)) (S := Edge Y)
+    (fun s t => s.image c = t) _ ∅ h ∅ (by simp)
+  intro s t he s' hs
+  subst t
+  obtain ⟨r, hr, rfl, hb⟩ := hs
+  refine ⟨insert (c r) (s.image c), ⟨c r, ?_, rfl, ?_⟩, Finset.image_insert _ _ _⟩
+  · intro hm
+    obtain ⟨q, hq, hqr⟩ := Finset.mem_image.mp hm
+    exact hr (hc.injective hqr ▸ hq)
+  · intro hg
+    apply hb
+    unfold BaseGood
+    rwa [Finset.image_insert]
+
+/-- Uniform covers of bounded preimages give the block composition witness
+for the same scheduler as P1004. -/
+theorem finite_fiber_product (f : X → Y) (c : ℕ → ℕ)
+    (hcontrol : ∀ r k : ℕ, r ≤ k → ∀ x y : X,
+      dist x y < (r : ℝ) → dist (f x) (f y) < (c k : ℝ))
+    (s e : Finset ℕ) (B : ℕ → Finset ℕ)
+    (he : BaseGood Y c e) (hg : ∀ k ∈ e, FiberGood f (B k))
+    (hsub : ∀ k ∈ e, B k ⊆ s)
+    (hmax : ∀ k ∈ e, ∀ r ∈ B k, r ≤ k)
+    (hdis : ∀ k ∈ e, ∀ l ∈ e, k ≠ l → Disjoint (B k) (B l)) :
+    Good X s := by
+  classical
+  obtain ⟨F, D, hD, hFb, hFs, hFc⟩ := (good_iff_common_bound Y (e.image c)).mp he
+  have hbase (k : ℕ) (hk : k ∈ e) : c k ∈ e.image c :=
+    Finset.mem_image.mpr ⟨k, hk, rfl⟩
+  have hG : ∀ k : ℕ, ∃ C : ℝ, ∃ G : Set Y → ℕ → Set (Set X),
+      k ∈ e → ∀ U ∈ F (c k),
+        (∀ r ∈ B k, ∀ V ∈ G U r, V ⊆ f ⁻¹' U) ∧
+        (∀ r ∈ B k, ∀ V ∈ G U r, ∀ x ∈ V, ∀ y ∈ V, dist x y ≤ C) ∧
+        (∀ r ∈ B k, SeparatedFamily (r : ℝ) (G U r)) ∧
+        (∀ x, f x ∈ U → ∃ r ∈ B k, ∃ V ∈ G U r, x ∈ V) := by
+    intro k
+    by_cases hk : k ∈ e
+    · obtain ⟨C, _, hC⟩ := hg k hk D hD
+      have hex : ∀ U : Set Y, ∃ G : ℕ → Set (Set X), U ∈ F (c k) →
+          (∀ r ∈ B k, ∀ V ∈ G r, V ⊆ f ⁻¹' U) ∧
+          (∀ r ∈ B k, ∀ V ∈ G r, ∀ x ∈ V, ∀ y ∈ V, dist x y ≤ C) ∧
+          (∀ r ∈ B k, SeparatedFamily (r : ℝ) (G r)) ∧
+          (∀ x, f x ∈ U → ∃ r ∈ B k, ∃ V ∈ G r, x ∈ V) := by
+        intro U
+        by_cases hU : U ∈ F (c k)
+        · obtain ⟨G, hG⟩ := hC U (hFb (c k) (hbase k hk) U hU)
+          exact ⟨G, fun _ => hG⟩
+        · exact ⟨fun _ => ∅, fun h => (hU h).elim⟩
+      choose G hG using hex
+      exact ⟨C, G, fun _ => hG⟩
+    · exact ⟨0, fun _ _ => ∅, fun h => (hk h).elim⟩
+  choose C G hG using hG
+  let H (k r : ℕ) : Set (Set X) := {V | ∃ U ∈ F (c k), V ∈ G k U r}
+  let P : ℕ → Set (Set X) := fun r =>
+    if h : ∃ k ∈ e, r ∈ B k then H (Classical.choose h) r else ∅
+  have hP (k : ℕ) (hk : k ∈ e) (r : ℕ) (hr : r ∈ B k) :
+      P r = H k r := by
+    have hex : ∃ l ∈ e, r ∈ B l := ⟨k, hk, hr⟩
+    have hchoose := Classical.choose_spec hex
+    have heq : Classical.choose hex = k := by
+      by_contra hn
+      exact (Finset.disjoint_left.mp (hdis _ hchoose.1 k hk hn)) hchoose.2 hr
+    dsimp [P]
+    rw [dif_pos hex, heq]
+  refine ⟨P, ?_, ?_, ?_⟩
+  · intro r hr
+    by_cases h : ∃ k ∈ e, r ∈ B k
+    · obtain ⟨k, hk, hrk⟩ := h
+      rw [hP k hk r hrk]
+      refine ⟨C k, ?_⟩
+      intro V hV x hx y hy
+      obtain ⟨U, hU, hv⟩ := hV
+      exact (hG k hk U hU).2.1 r hrk V hv x hx y hy
+    · have hp : P r = ∅ := dif_neg h
+      rw [hp]
+      exact ⟨0, fun V hV => (Set.not_mem_empty V hV).elim⟩
+  · intro r hr
+    by_cases h : ∃ k ∈ e, r ∈ B k
+    · obtain ⟨k, hk, hrk⟩ := h
+      rw [hP k hk r hrk]
+      intro V hV W hW hne x hx y hy
+      obtain ⟨U, hU, hv⟩ := hV
+      obtain ⟨T, hT, hw⟩ := hW
+      by_cases hut : U = T
+      · subst T
+        exact (hG k hk U hU).2.2.1 r hrk V hv W hw hne x hx y hy
+      · have hxU : f x ∈ U := (hG k hk U hU).1 r hrk V hv hx
+        have hyT : f y ∈ T := (hG k hk T hT).1 r hrk W hw hy
+        have hsep := hFs (c k) (hbase k hk) U hU T hT hut (f x) hxU (f y) hyT
+        exact le_of_not_gt (fun hlt => (not_lt_of_ge hsep)
+          (hcontrol r k (hmax k hk r hrk) x y hlt))
+    · have hp : P r = ∅ := dif_neg h
+      rw [hp]
+      exact fun V hV => (Set.not_mem_empty V hV).elim
+  · intro x
+    obtain ⟨q, hq, U, hU, hxU⟩ := hFc (f x)
+    obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hq
+    obtain ⟨r, hr, V, hV, hxV⟩ := (hG k hk U hU).2.2.2 x hxU
+    refine ⟨r, hsub k hk hr, V, ?_, hxV⟩
+    rw [hP k hk r hr]
+    exact ⟨U, hU, hV⟩
+
+/-- Quantitative fibering under one uniform obstruction rank for all bounded
+base diameters, rather than a bound on individual fibers alone. -/
+theorem fibering_radul_bound (f : X → Y) (c : ℕ → ℕ) (hc : StrictMono c)
+    (hcontrol : ∀ r k : ℕ, r ≤ k → ∀ x y : X,
+      dist x y < (r : ℝ) → dist (f x) (f y) < (c k : ℝ))
+    (alpha beta : Ordinal.{0})
+    (hbase : RadulLE Y ∅ alpha)
+    (hfiber : ∃ h : Acc (PEdge (FiberGood f)) (∅ : Finset ℕ), h.rank ≤ beta) :
+    RadulLE X ∅ ((beta + 1) * alpha + beta) := by
+  obtain ⟨hy, hyl⟩ := acc_of_radul Y hbase
+  obtain ⟨hb, hbl⟩ := base_rank_le c hc hy
+  obtain ⟨hf, hfl⟩ := hfiber
+  obtain ⟨hm, hml⟩ := predicate_product_budget (BaseGood Y c) (FiberGood f) (Good X)
+    (finite_fiber_product f c hcontrol) (baseGood_mono c) (fiberGood_mono f) hb hf
+  obtain ⟨hx, hxl⟩ := full_rank_le_max_rank X hm
+  apply radul_of_acc X hx
+  apply hxl.trans (hml.trans _)
+  have hba := hbl.trans hyl
+  have hmul : (hf.rank + 1) * hb.rank ≤ (beta + 1) * alpha :=
+    (mul_le_mul_right' (add_le_add_right hfl 1) hb.rank).trans
+      (mul_le_mul_left' hba (beta + 1))
+  exact (add_le_add_right hmul hf.rank).trans
+    (add_le_add_left hfl ((beta + 1) * alpha))
+
+end Quantitative
+#print axioms base_rank_le
+#print axioms finite_fiber_product
+#print axioms fibering_radul_bound
+end QuantitativeFibering
