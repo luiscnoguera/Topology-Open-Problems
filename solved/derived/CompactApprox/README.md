@@ -1,0 +1,13 @@
+# P1012 — compact approximation as a closure operator
+
+The Lviv chapter asks for a countably compact weak AC-space that is not AC. We do not construct such a space here. Instead we isolate an exact obstruction and exclude a restricted class of potential counterexamples. Source: [Lviv chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar).
+
+Define C(A) as the set of x in the closure of some B contained in A with compact closure. The weak AC condition says that every nonclosed A has a point in C(A) outside A. The strong AC condition says that every point of the closure of A belongs to C(A).
+
+For a T1 weak AC-space, AC is equivalent to idempotence of C. Indeed A⊆C(A)⊆closure(A), and a set stable under C is closed by weak AC. If C(C(A))⊆C(A), then C(A) is closed and contains A, so equals closure(A). The converse is immediate from ordinary closure idempotence. In a Hausdorff space, C(A) is also the union of closure(A∩K) over compact K, since compact sets are closed. Consequently weak AC is exactly the usual k-space closed-set test.
+
+Let Q(A) be the set of points witnessed by countable subsets of A. Q is idempotent: take a countable witness in Q(A), then a countable witness in A for each of its points, and unite these countably many countable witnesses. If every compact subspace has countable tightness, then C(A)⊆Q(A). In a weak AC-space, Q(A) is therefore closed, giving countable tightness of the whole space. If additionally the space is omega-bounded (every countable subset has compact closure), then Q(A)⊆C(A), giving AC. Thus a P1012 counterexample must have either a countable subset with noncompact closure or a compact subspace without countable tightness. Countable compactness alone does not imply omega-boundedness.
+
+The result relates the problem to the obstruction-closure machinery used for P1004 and to compact witnesses used for Efimov and D-spaces. It is a reduction and exclusion criterion, not a new solution or priority claim.
+
+[Lean](CompactApprox.lean) · [CI 48406667631](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48406667631), commit 70b0631d9bb477898b12f511a6ed97723a980e60. Five audited results, only propext, Classical.choice, Quot.sound; no sorryAx. Exact statements: ac_iff_idempotent, weakAC_iff_compact_closed_tests, countStep_idempotent, weakAC_omegaBounded_countTight, compact_count_tightness_of_weakAC.
