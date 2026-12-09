@@ -99,10 +99,10 @@ theorem kernelOn_closed (B : Finset X) (C : ℝ) :
   simp only [KernelOn, Set.setOf_and, Set.setOf_forall]
   repeat' first
     | apply IsClosed.inter
-    | apply isClosed_iInter
-    | intro
-    | apply isClosed_le <;> fun_prop
-    | apply isClosed_eq <;> fun_prop
+    | (apply isClosed_iInter; intro)
+  all_goals first
+    | exact isClosed_le (by fun_prop) (by fun_prop)
+    | exact isClosed_eq (by fun_prop) (by fun_prop)
 
 theorem kernelOn_mono {B D : Finset X} (hBD : B ⊆ D) {C : ℝ} {T : KernelOp A}
     (h : KernelOn A D C T) : KernelOn A B C T := by
