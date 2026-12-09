@@ -89,7 +89,7 @@ def KernelOn (B : Finset X) (C : ℝ) (T : KernelOp A) : Prop :=
     T (p+q) x y = T p x y + T q x y) ∧
   (∀ (c : ℝ) p, 0 ≤ c → Admissible A p → ∀ x ∈ B, ∀ y ∈ B,
     T (c • p) x y = c*T p x y) ∧
-  (∀ p, Admissible A p → ∀ x y : A, x.val ∈ B → y.val ∈ B,
+  (∀ p, Admissible A p → ∀ x y : A, x.val ∈ B → y.val ∈ B →
     T p x.val y.val = p x y) ∧
   (∀ p L, Admissible A p → 0 ≤ L → Bound A p L → ∀ x ∈ B, ∀ y ∈ B,
     T p x y ≤ C*L*dist x y)
@@ -100,6 +100,7 @@ theorem kernelOn_closed (B : Finset X) (C : ℝ) :
   repeat' first
     | apply IsClosed.inter
     | apply isClosed_iInter
+    | intro
     | apply isClosed_le <;> fun_prop
     | apply isClosed_eq <;> fun_prop
 
@@ -140,13 +141,9 @@ theorem kernel_finite_ambient_iff (C : ℝ) (hC : 0 ≤ C) :
     let K : Set (KernelOp A) := {T | ∀ p x y,
       T p x y ∈ Set.Icc 0 (C*cap p*dist x y)}
     have hK : IsCompact K := by
-      apply isCompact_pi_infinite
-      intro p
-      apply isCompact_pi_infinite
-      intro x
-      apply isCompact_pi_infinite
-      intro y
-      exact isCompact_Icc
+      exact isCompact_pi_infinite (s := fun p => {u : X → X → ℝ | ∀ x y, u x y ∈ Set.Icc 0 (C*cap p*dist x y)}) (fun p =>
+        isCompact_pi_infinite (s := fun x => {u : X → ℝ | ∀ y, u y ∈ Set.Icc 0 (C*cap p*dist x y)}) (fun x =>
+          isCompact_pi_infinite (s := fun y => Set.Icc 0 (C*cap p*dist x y)) (fun _ => isCompact_Icc)))
     let P : Finset X → Set (KernelOp A) := fun B => {T | KernelOn A B C T}
     have hlocal (B : Finset X) : (K ∩ P B).Nonempty := by
       obtain ⟨T,hT⟩ := h B
