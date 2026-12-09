@@ -17,7 +17,7 @@ D-spaces have a related certificate extension problem: compact residuals admit f
 
 ## Prioritized next steps
 
-- Finite-sum question (Satkiewicz §3.5, https://arxiv.org/abs/1310.1258): sharpen sequential composition using saturation at a shared last/first scale. Candidate bound min(beta+alpha,alpha+beta) is under test; not claimed optimal. When one bound is finite and the other infinite, the earlier bound already yields the maximum by ordinal absorption.
+- Finite-sum question (Satkiewicz §3.5, https://arxiv.org/abs/1310.1258): sharpen sequential composition using saturation at a shared last/first scale. Bound min(beta+alpha,alpha+beta) is now verified (CI 48372783094); not claimed optimal. When one bound is finite and the other infinite, the earlier bound already yields the maximum by ordinal absorption.
 - Seek a multi-scale sharing rule or a genuine metric counterexample to the maximum bound; finite abstract predicates need not be realized by metric spaces.
 - Extract coarse equivalence invariance and quantitative finite product iterations from the checked fibering machinery; compare existing theorems before assigning problem numbers.
 - Extend the D-space covering schedule only with an explicit verified selection hypothesis.
@@ -26,3 +26,7 @@ D-spaces have a related certificate extension problem: compact residuals admit f
 ## Acceptance rule
 
 Separate book-wide problem resolutions, proven derived theorems, conditional results and failed extractions. A green Lean check validates the exact statement and its dependencies. Crosswalk with original definitions and literature; do not claim new priority or peer review without evidence. Study further book chapters in the publisher's index before labeling a question open.
+
+## New literature bridge
+
+[Lviv Nagata question](lviv-nagata-crosswalk.md): the Higes–Mitra construction uses laminar absorption and finite colors, giving a route from covering certificates to a coarse metric. The preprint numbering differs from the solution paper; do not silently identify printed book numbers. The Lean extraction is under test.

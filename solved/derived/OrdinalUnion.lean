@@ -418,3 +418,240 @@ end ZeroUnion
 #print axioms saturate_family
 #print axioms zero_union_radul_exact
 end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+
+section SharedScale
+variable {X : Type u} [MetricSpace X]
+
+/-- A completed cover of A can share its last scale k with a later cover of B.
+The threshold for the shared scale is selected before the next B-scales arrive. -/
+def SharedCertificate (_A B : Set X) (a : Finset ℕ) (k c : ℕ) : Prop :=
+  ∀ (b : Finset ℕ) (g : ℕ → ℕ), k ∈ b → Disjoint a b →
+    (∀ r ∈ b, r ≤ g r) → c ≤ g k →
+    Good B (b.image g) → Good X (a ∪ b)
+
+theorem shared_certificate (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (a : Finset ℕ) (k : ℕ) (ha : Good A (insert k a)) :
+    ∃ c : ℕ, k ≤ c ∧ SharedCertificate A B a k c := by
+  classical
+  obtain ⟨F, hFb, hFs, hFc⟩ := goodOn_of_good A (insert k a) ha
+  obtain ⟨D, hD⟩ := hFb k (Finset.mem_insert_self _ _)
+  obtain ⟨m, hm⟩ := exists_nat_gt (2*(k : ℝ)+max 0 D)
+  let c := max k m
+  refine ⟨c, le_max_left _ _, ?_⟩
+  intro b g hk hd hdom hc hb
+  obtain ⟨G, hGb, hGs, hGc⟩ := goodOn_of_good B (b.image g) hb
+  have hgk : g k ∈ b.image g := Finset.mem_image.mpr ⟨k, hk, rfl⟩
+  have hsep : SeparatedFamily (2*(k : ℝ)+max 0 D) (G (g k)) := by
+    have hmc : m ≤ g k := (le_max_right k m).trans hc
+    have hle : (m : ℝ) ≤ (g k : ℝ) := by exact_mod_cast hmc
+    intro U hU V hV hne x hx y hy
+    exact hm.le.trans (hle.trans (hGs (g k) hgk U hU V hV hne x hx y hy))
+  obtain ⟨H, hHb, hHs, hHc⟩ := saturate_family (F k) (G (g k)) (k : ℝ) (max 0 D)
+    (by positivity) (le_max_left _ _)
+    (fun U hU x hx y hy => (hD U hU x hx y hy).trans (le_max_right _ _))
+    (hFs k (Finset.mem_insert_self _ _)) hsep (hGb (g k) hgk)
+  let J : ℕ → Set (Set X) := fun r => if r = k then H else if r ∈ a then F r else G (g r)
+  refine ⟨J, ?_, ?_, ?_⟩
+  · intro r hr
+    by_cases hrk : r = k
+    · subst r
+      simpa only [J, if_pos rfl] using hHb
+    · by_cases hra : r ∈ a
+      · simpa only [J, if_neg hrk, if_pos hra] using hFb r (Finset.mem_insert_of_mem hra)
+      · have hrb := (Finset.mem_union.mp hr).resolve_left hra
+        simpa only [J, if_neg hrk, if_neg hra] using hGb (g r) (Finset.mem_image.mpr ⟨r, hrb, rfl⟩)
+  · intro r hr
+    by_cases hrk : r = k
+    · subst r
+      simpa only [J, if_pos rfl] using hHs
+    · by_cases hra : r ∈ a
+      · simpa only [J, if_neg hrk, if_pos hra] using hFs r (Finset.mem_insert_of_mem hra)
+      · have hrb := (Finset.mem_union.mp hr).resolve_left hra
+        have hle : (r : ℝ) ≤ (g r : ℝ) := by exact_mod_cast hdom r hrb
+        simp only [J, if_neg hrk, if_neg hra]
+        intro U hU V hV hne x hx y hy
+        exact hle.trans (hGs (g r) (Finset.mem_image.mpr ⟨r, hrb, rfl⟩)
+          U hU V hV hne x hx y hy)
+  · intro x
+    have hx : x ∈ A ∪ B := by rw [hAB]; exact Set.mem_univ x
+    rcases hx with hx | hx
+    · obtain ⟨r, hr, U, hU, hxU⟩ := hFc x hx
+      rcases Finset.mem_insert.mp hr with hrk | hra
+      · subst r
+        obtain ⟨V, hV, hxV⟩ := hHc x (Or.inl ⟨U, hU, hxU⟩)
+        exact ⟨k, Finset.mem_union_right _ hk, V, by simpa only [J, if_pos rfl] using hV, hxV⟩
+      · have hrk : r ≠ k := fun he => Finset.disjoint_left.mp hd hra (he.symm ▸ hk)
+        exact ⟨r, Finset.mem_union_left _ hra, U, by simpa only [J, if_neg hrk, if_pos hra] using hU, hxU⟩
+    · obtain ⟨q, hq, U, hU, hxU⟩ := hGc x hx
+      obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hq
+      by_cases hrk : r = k
+      · subst r
+        obtain ⟨V, hV, hxV⟩ := hHc x (Or.inr ⟨U, hU, hxU⟩)
+        exact ⟨k, Finset.mem_union_right _ hk, V, by simpa only [J, if_pos rfl] using hV, hxV⟩
+      · have hra : r ∉ a := fun ha => Finset.disjoint_left.mp hd ha hr
+        exact ⟨r, Finset.mem_union_right _ hr, U, by simpa only [J, if_neg hrk, if_neg hra] using hU, hxU⟩
+
+/-- Generic extension of a reindexing on finite scales: keep old images and
+choose a new maximum meeting any specified threshold. -/
+theorem extend_scale_map (b : Finset ℕ) (g : ℕ → ℕ) (r C : ℕ)
+    (hr : r ∉ b) :
+    ∃ q : ℕ, ∃ g' : ℕ → ℕ, q ∉ b.image g ∧ C ≤ q ∧ r ≤ q ∧
+      g' r = q ∧ (∀ k ∈ b, g' k = g k) ∧
+      (insert r b).image g' = insert q (b.image g) := by
+  let q := max (max C r) ((b.image g).sup id + 1)
+  let g' : ℕ → ℕ := fun k => if k = r then q else g k
+  have hq : q ∉ b.image g := by
+    intro h
+    have hle : q ≤ (b.image g).sup id := Finset.le_sup (f := id) h
+    have hlt : (b.image g).sup id + 1 ≤ q := le_max_right _ _
+    omega
+  have he (k : ℕ) (hk : k ∈ b) : g' k = g k := by
+    have hne : k ≠ r := fun h => hr (h ▸ hk)
+    simp [g', hne]
+  have her : g' r = q := by simp [g']
+  have him : b.image g' = b.image g := Finset.image_congr he
+  refine ⟨q, g', hq, (le_max_left C r).trans (le_max_left _ _),
+    (le_max_right C r).trans (le_max_left _ _), her, he, ?_⟩
+  rw [Finset.image_insert, her, him]
+
+/-- The shared-scale switch spends one B-edge immediately on closing A.
+Unlike the disjoint-block scheduler, no extra ordinal successor is needed. -/
+theorem shared_union_root_bound (A B : Set X)
+    (shared : ∀ a k, Good A (insert k a) → ∃ c, k ≤ c ∧ SharedCertificate A B a k c)
+    (hA : Acc (Edge A) (∅ : Finset ℕ))
+    (hB : Acc (Edge B) (∅ : Finset ℕ)) :
+    ∃ h : Acc (Edge X) (∅ : Finset ℕ), h.rank ≤ hB.rank + hA.rank := by
+  classical
+  let wa := wf_of_root A hA
+  let wb := wf_of_root B hB
+  let W : Finset ℕ → Ordinal.{0} → Prop := fun s p =>
+    p = hB.rank + rank wa s ∨
+      ∃ (a b : Finset ℕ) (k c : ℕ) (g : ℕ → ℕ),
+        a ∪ b = s ∧ Disjoint a b ∧ k ∈ b ∧ SharedCertificate A B a k c ∧
+        (∀ r ∈ b, r ≤ g r) ∧ c ≤ g k ∧ p = rank wb (b.image g)
+  have hstep : ∀ s p, W s p → ∀ t, Edge X t s → ∃ q, q < p ∧ W t q := by
+    intro s p hp t ht
+    obtain ⟨r, hr, rfl, hbad⟩ := ht
+    rcases hp with hp | ⟨a, b, k, c, g, hab, hd, hk, hcert, hdom, hc, hp⟩
+    · by_cases hg : Good A (insert r s)
+      · obtain ⟨c, hrc, hcert⟩ := shared s r hg
+        have hdis : Disjoint s ({r} : Finset ℕ) := by simpa using hr
+        have hu : s ∪ {r} = insert r s := by ext q; simp [or_comm]
+        have hbadB : ¬ Good B {c} := by
+          intro hgood
+          apply hbad
+          rw [← hu]
+          apply hcert {r} (fun _ => c) (by simp) hdis
+          · intro q hq
+            have he : q = r := Finset.mem_singleton.mp hq
+            simpa [he] using hrc
+          · exact le_rfl
+          · simpa using hgood
+        have hlt : rank wb ({c} : Finset ℕ) < hB.rank := by
+          exact rank_strict wb ⟨c, by simp, by simp, hbadB⟩
+        refine ⟨rank wb {c}, ?_, Or.inr ⟨s, {r}, r, c, fun _ => c,
+          hu, hdis, by simp, hcert, ?_, le_rfl, ?_⟩⟩
+        · rw [hp]
+          exact hlt.trans_le (Ordinal.le_add_right _ _)
+        · intro q hq
+          have he : q = r := Finset.mem_singleton.mp hq
+          simpa [he] using hrc
+        · simp
+      · refine ⟨hB.rank + rank wa (insert r s), ?_, Or.inl rfl⟩
+        rw [hp]
+        exact add_lt_add_left (rank_strict wa ⟨r, hr, rfl, hg⟩) _
+    · have hra : r ∉ a := fun h => hr (hab ▸ Finset.mem_union_left b h)
+      have hrb : r ∉ b := fun h => hr (hab ▸ Finset.mem_union_right a h)
+      obtain ⟨q, g', hq, _, hrq, hgr, he, him⟩ := extend_scale_map b g r r hrb
+      have hu : a ∪ insert r b = insert r s := by
+        rw [← hab]
+        ext z
+        simp [or_assoc, or_left_comm, or_comm]
+      have hd' : Disjoint a (insert r b) := by
+        apply Finset.disjoint_left.mpr
+        intro z hz hz'
+        rcases Finset.mem_insert.mp hz' with heq | hzb
+        · subst z
+          exact hra hz
+        · exact Finset.disjoint_left.mp hd hz hzb
+      have hdom' : ∀ z ∈ insert r b, z ≤ g' z := by
+        intro z hz
+        rcases Finset.mem_insert.mp hz with rfl | hz
+        · rwa [hgr]
+        · rw [he z hz]
+          exact hdom z hz
+      have hc' : c ≤ g' k := by rwa [he k hk]
+      have hbadB : ¬ Good B (insert q (b.image g)) := by
+        intro hgood
+        apply hbad
+        rw [← hu]
+        apply hcert (insert r b) g' (Finset.mem_insert_of_mem hk) hd' hdom' hc'
+        rwa [him]
+      refine ⟨rank wb (insert q (b.image g)), ?_,
+        Or.inr ⟨a, insert r b, k, c, g', hu, hd', Finset.mem_insert_of_mem hk,
+          hcert, hdom', hc', ?_⟩⟩
+      · rw [hp]
+        exact rank_strict wb ⟨q, hq, rfl, hbadB⟩
+      · rw [him]
+  exact acc_rank_budget W hstep _ ∅ (Or.inl rfl)
+
+theorem shared_union_radul_bound (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (alpha beta : Ordinal.{0}) (hA : RadulLE A ∅ alpha) (hB : RadulLE B ∅ beta) :
+    RadulLE X ∅ (beta + alpha) := by
+  obtain ⟨ha, hla⟩ := acc_of_radul A hA
+  obtain ⟨hb, hlb⟩ := acc_of_radul B hB
+  obtain ⟨h, hle⟩ := shared_union_root_bound A B (shared_certificate A B hAB) ha hb
+  exact radul_of_acc X h _ (hle.trans ((add_le_add_right hlb ha.rank).trans
+    (add_le_add_left hla beta)))
+
+theorem shared_union_symmetric (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (alpha beta : Ordinal.{0}) (hA : RadulLE A ∅ alpha) (hB : RadulLE B ∅ beta) :
+    RadulLE X ∅ (min (beta + alpha) (alpha + beta)) := by
+  by_cases h : beta + alpha ≤ alpha + beta
+  · rw [min_eq_left h]
+    exact shared_union_radul_bound A B hAB alpha beta hA hB
+  · rw [min_eq_right (le_of_not_ge h)]
+    exact shared_union_radul_bound B A (by simpa only [Set.union_comm] using hAB) beta alpha hB hA
+
+end SharedScale
+#print axioms shared_certificate
+#print axioms extend_scale_map
+#print axioms shared_union_root_bound
+#print axioms shared_union_symmetric
+end OrdinalUnion
+
+
+namespace OrdinalUnion
+open P1004
+variable {X : Type u} [MetricSpace X]
+
+/-- An infinite ordinal absorbs a finite ordinal on its left. Combined
+with saturation this proves the exact union theorem for a finite-rank
+piece and a transfinite-rank piece. -/
+theorem finite_infinite_union_exact (A B : Set X) (hAB : A ∪ B = Set.univ)
+    (n : ℕ) (beta : Ordinal.{0}) (hinf : Ordinal.omega0 ≤ beta)
+    (hA : RadulLE A ∅ (n : Ordinal.{0})) :
+    RadulLE X ∅ beta ↔ RadulLE B ∅ beta := by
+  constructor
+  · intro h
+    obtain ⟨hx, hxl⟩ := acc_of_radul X h
+    have hsim : ∀ a b : Finset ℕ, a = b → ∀ a', Edge B a' a →
+        ∃ b', Edge X b' b ∧ a' = b' := by
+      intro a b hab a' he
+      subst b
+      obtain ⟨r, hr, heq, hbad⟩ := he
+      exact ⟨a', ⟨r, hr, heq, fun hg => hbad (good_restrict B a' hg)⟩, rfl⟩
+    obtain ⟨hb, hbl⟩ := acc_rank_simulation (fun a b : Finset ℕ => a = b) hsim ∅ hx ∅ rfl
+    exact radul_of_acc B hb beta (hbl.trans hxl)
+  · intro hB
+    have h := shared_union_radul_bound B A (by simpa only [Set.union_comm] using hAB)
+      beta (n : Ordinal.{0}) hB hA
+    rw [Ordinal.natCast_add_of_omega0_le hinf n] at h
+    exact h
+
+#print axioms finite_infinite_union_exact
+end OrdinalUnion

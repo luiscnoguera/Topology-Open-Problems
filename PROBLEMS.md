@@ -12,6 +12,8 @@ Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](htt
 | C18-EFIMOV | Ch. 18; Ch. 10 local Problem 1 | Existence in ZFC of an Efimov compactum | OPEN-IN-REVIEWED-LITERATURE; conditional examples known | [Hart, ch. 18](https://www.sciencedirect.com/science/article/pii/B9780444522085500181); [2025–26 seminar](https://piotrkoszmider.github.io/seminar/) |
 | P1004 | Ch. 60, Lviv seminar | Uniform countable ordinal bound for product trasdim when both factors have trasdim at most a prescribed countable ordinal | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); LITERATURE-STATUS-UNVERIFIED | [Original chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); [archived proof and Lean](solved/P1004/README.md); [main CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); awaiting independent review and prior-art assessment |
 
+| LVIV-NAGATA | Lviv chapter version labels 1006; Higes–Mitra cite 1400 | Proper coarse-equivalent metric satisfying Nagata N2_n | EXTERNAL-PREPRINT-PROOF-LOCATED; NUMBERING-AND-FORMALIZATION-PENDING | [Higes–Mitra 2008](https://arxiv.org/abs/0812.1641); [properness supplement and extraction](research/lviv-nagata-crosswalk.md) |
+
 The P995 number and negative resolution are established by the original research article, but the book chapter needs direct confirmation. The D-space numbering follows Tsaban's reference to the published chapter; some earlier survey drafts use different local numbering.
 
 ## Status rules
