@@ -40,32 +40,32 @@ def embed (a : A) : X := ⟨a.val, by omega⟩
 def dist4 (x y : A) : ℝ := if x=y then 0 else 1
 
 theorem embed_dist (a b : A) : dist10 (embed a) (embed b) = dist4 a b := by
-  fin_cases a <;> fin_cases b <;> norm_num [dist10,share,ends,embed,dist4]
+  fin_cases a <;> fin_cases b <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,share,ends,embed,dist4]
 
 theorem dist10_symm (x y : X) : dist10 x y = dist10 y x := by
-  fin_cases x <;> fin_cases y <;> norm_num [dist10,share,ends]
+  fin_cases x <;> fin_cases y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,share,ends]
 
 theorem dist10_nonneg (x y : X) : 0 ≤ dist10 x y := by
   classical
   by_cases h : x=y
   · simp [dist10,h]
-  · by_cases h' : share x y <;> norm_num [dist10,h,h']
+  · by_cases h' : share x y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,h,h']
 
 theorem dist10_zero (x y : X) : dist10 x y = 0 ↔ x=y := by
   classical
   by_cases h : x=y
   · simp [dist10,h]
-  · by_cases h' : share x y <;> norm_num [dist10,h,h']
+  · by_cases h' : share x y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,h,h']
 
 theorem dist10_half (x y : X) (h : x≠y) : 1/2 ≤ dist10 x y := by
   classical
-  by_cases h' : share x y <;> norm_num [dist10,h,h']
+  by_cases h' : share x y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,h,h']
 
 theorem dist10_upper (x y : X) : dist10 x y ≤ 1 := by
   classical
   by_cases h : x=y
   · simp [dist10,h]
-  · by_cases h' : share x y <;> norm_num [dist10,h,h']
+  · by_cases h' : share x y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10,h,h']
 
 theorem dist10_triangle (x y z : X) : dist10 x z ≤ dist10 x y + dist10 y z := by
   by_cases h : x=y
@@ -89,7 +89,7 @@ noncomputable def scalarE (f : A → ℝ) (x : X) : ℝ :=
   (f (ends x).1 + f (ends x).2)/2
 
 theorem scalar_restrict (f : A → ℝ) (a : A) : scalarE f (embed a) = f a := by
-  fin_cases a <;> norm_num [scalarE,ends,embed] <;> ring
+  fin_cases a <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, scalarE,ends,embed] <;> ring_nf <;> congr 1 <;> apply Fin.ext <;> norm_num [Fin.coe_ofNat_eq_mod]
 
 theorem scalar_add (f g : A → ℝ) : scalarE (f+g) = scalarE f + scalarE g := by
   funext x
@@ -105,19 +105,19 @@ theorem scalar_bound (f : A → ℝ) (L : ℝ) (hL : 0 ≤ L)
     (h : ∀ a b : A, |f a-f b| ≤ L*dist4 a b) :
     ∀ x y : X, |scalarE f x-scalarE f y| ≤ L*dist10 x y := by
   have h01 := abs_le.mp (h 0 1)
-  norm_num [dist4] at h01
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h01
   have h02 := abs_le.mp (h 0 2)
-  norm_num [dist4] at h02
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h02
   have h03 := abs_le.mp (h 0 3)
-  norm_num [dist4] at h03
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h03
   have h12 := abs_le.mp (h 1 2)
-  norm_num [dist4] at h12
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h12
   have h13 := abs_le.mp (h 1 3)
-  norm_num [dist4] at h13
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h13
   have h23 := abs_le.mp (h 2 3)
-  norm_num [dist4] at h23
+  norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist4] at h23
   intro x y
-  fin_cases x <;> fin_cases y <;> norm_num [scalarE,dist10,share,ends] <;>
+  fin_cases x <;> fin_cases y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, scalarE,dist10,share,ends] <;>
     rw [abs_le] <;> constructor <;>
     linarith [h01.1, h01.2, h02.1, h02.2, h03.1, h03.2, h12.1, h12.2, h13.1, h13.2, h23.1, h23.2]
 
@@ -137,13 +137,13 @@ theorem test_pseudo (i : Fin 8) : Pseudo (test i) := by
   · subst i
     refine ⟨?_,?_,?_,?_⟩
     · intro x y
-      fin_cases x <;> fin_cases y <;> norm_num [test,dist4]
+      fin_cases x <;> fin_cases y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,dist4]
     · intro x
       simp [test,dist4]
     · intro x y
-      fin_cases x <;> fin_cases y <;> norm_num [test,dist4]
+      fin_cases x <;> fin_cases y <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,dist4]
     · intro x y z
-      fin_cases x <;> fin_cases y <;> fin_cases z <;> norm_num [test,dist4]
+      fin_cases x <;> fin_cases y <;> fin_cases z <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,dist4]
   · refine ⟨?_,?_,?_,?_⟩
     · intro x y
       simp only [test,if_neg h]
@@ -158,7 +158,7 @@ theorem test_pseudo (i : Fin 8) : Pseudo (test i) := by
       exact abs_sub_le _ _ _
 
 theorem test_bound (i : Fin 8) (a b : A) : test i a b ≤ dist4 a b := by
-  fin_cases i <;> fin_cases a <;> fin_cases b <;> norm_num [test,bit,dist4]
+  fin_cases i <;> fin_cases a <;> fin_cases b <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,bit,dist4]
 
 theorem pseudo_add {p q : A → A → ℝ} (hp : Pseudo p) (hq : Pseudo q) : Pseudo (p+q) := by
   obtain ⟨hp1,hp2,hp3,hp4⟩ := hp
@@ -176,11 +176,11 @@ theorem pseudo_add {p q : A → A → ℝ} (hp : Pseudo p) (hq : Pseudo q) : Pse
 
 theorem cut_singles : test 0 + test 1 + test 2 + test 3 = (2:ℝ) • test 7 := by
   funext a b
-  fin_cases a <;> fin_cases b <;> norm_num [test,bit,dist4,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  fin_cases a <;> fin_cases b <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,bit,dist4,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
 
 theorem cut_doubles : test 4 + test 5 + test 6 = (2:ℝ) • test 7 := by
   funext a b
-  fin_cases a <;> fin_cases b <;> norm_num [test,bit,dist4,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
+  fin_cases a <;> fin_cases b <;> norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, test,bit,dist4,Pi.add_apply,Pi.smul_apply,smul_eq_mul]
 
 /-- This is exactly the finite-domain cone-extension requirement.
 Every pseudometric on the four-point domain is Lipschitz. -/
@@ -459,148 +459,148 @@ theorem rational_lower_bound (q : Fin 8 → X → X → ℝ) (C : ℝ)
   rw [hSym 6 9 8] at h143
   have h144 : q 7 4 5 ≤ C/2 := by
     have hh := hBound 7 4 5
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h145 : q 7 4 6 ≤ C/2 := by
     have hh := hBound 7 4 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h146 : q 7 5 6 ≤ C/2 := by
     have hh := hBound 7 5 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h147 : q 7 4 7 ≤ C/2 := by
     have hh := hBound 7 4 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h148 : q 7 4 8 ≤ C/2 := by
     have hh := hBound 7 4 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h149 : q 7 7 8 ≤ C/2 := by
     have hh := hBound 7 7 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h150 : q 7 5 7 ≤ C/2 := by
     have hh := hBound 7 5 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h151 : q 7 5 9 ≤ C/2 := by
     have hh := hBound 7 5 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h152 : q 7 7 9 ≤ C/2 := by
     have hh := hBound 7 7 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h153 : q 7 6 8 ≤ C/2 := by
     have hh := hBound 7 6 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h154 : q 7 6 9 ≤ C/2 := by
     have hh := hBound 7 6 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h155 : q 7 8 9 ≤ C/2 := by
     have hh := hBound 7 8 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h156 : q 7 0 4 ≤ C/2 := by
     have hh := hBound 7 0 4
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h157 : q 7 0 5 ≤ C/2 := by
     have hh := hBound 7 0 5
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h158 : q 7 0 6 ≤ C/2 := by
     have hh := hBound 7 0 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h159 : q 7 1 4 ≤ C/2 := by
     have hh := hBound 7 1 4
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h160 : q 7 1 7 ≤ C/2 := by
     have hh := hBound 7 1 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h161 : q 7 1 8 ≤ C/2 := by
     have hh := hBound 7 1 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h162 : q 7 2 5 ≤ C/2 := by
     have hh := hBound 7 2 5
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h163 : q 7 2 7 ≤ C/2 := by
     have hh := hBound 7 2 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h164 : q 7 2 9 ≤ C/2 := by
     have hh := hBound 7 2 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h165 : q 7 3 6 ≤ C/2 := by
     have hh := hBound 7 3 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h166 : q 7 3 8 ≤ C/2 := by
     have hh := hBound 7 3 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h167 : q 7 3 9 ≤ C/2 := by
     have hh := hBound 7 3 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h168 : q 0 0 4 ≤ C/2 := by
     have hh := hBound 0 0 4
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h169 : q 0 0 5 ≤ C/2 := by
     have hh := hBound 0 0 5
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h170 : q 0 0 6 ≤ C/2 := by
     have hh := hBound 0 0 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h171 : q 1 1 4 ≤ C/2 := by
     have hh := hBound 1 1 4
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h172 : q 1 1 7 ≤ C/2 := by
     have hh := hBound 1 1 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h173 : q 1 1 8 ≤ C/2 := by
     have hh := hBound 1 1 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h174 : q 2 2 5 ≤ C/2 := by
     have hh := hBound 2 2 5
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h175 : q 2 2 7 ≤ C/2 := by
     have hh := hBound 2 2 7
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h176 : q 2 2 9 ≤ C/2 := by
     have hh := hBound 2 2 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h177 : q 3 3 6 ≤ C/2 := by
     have hh := hBound 3 3 6
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h178 : q 3 3 8 ≤ C/2 := by
     have hh := hBound 3 3 8
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h179 : q 3 3 9 ≤ C/2 := by
     have hh := hBound 3 3 9
-    norm_num [dist10, share, ends] at hh
-    linarith
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, dist10, share, ends] at hh
+    linarith only [hh]
   have h180 := hDoubles 4 9
   have h181 := hDoubles 5 8
   have h182 := hDoubles 6 7
@@ -645,123 +645,123 @@ theorem rational_lower_bound (q : Fin 8 → X → X → ℝ) (C : ℝ)
   have h221 := hSingles 3 9
   have r222 : q 0 0 1 = 1 := by
     have hh := hRestrict 0 0 1
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r223 : q 0 0 2 = 1 := by
     have hh := hRestrict 0 0 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r224 : q 0 0 3 = 1 := by
     have hh := hRestrict 0 0 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r225 : q 1 0 1 = 1 := by
     have hh := hRestrict 1 0 1
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r226 : q 1 1 2 = 1 := by
     have hh := hRestrict 1 1 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r227 : q 1 1 3 = 1 := by
     have hh := hRestrict 1 1 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r228 : q 2 0 2 = 1 := by
     have hh := hRestrict 2 0 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r229 : q 2 1 2 = 1 := by
     have hh := hRestrict 2 1 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r230 : q 2 2 3 = 1 := by
     have hh := hRestrict 2 2 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r231 : q 3 0 3 = 1 := by
     have hh := hRestrict 3 0 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r232 : q 3 1 3 = 1 := by
     have hh := hRestrict 3 1 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r233 : q 3 2 3 = 1 := by
     have hh := hRestrict 3 2 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r234 : q 4 0 2 = 1 := by
     have hh := hRestrict 4 0 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r235 : q 4 0 3 = 1 := by
     have hh := hRestrict 4 0 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r236 : q 5 0 1 = 1 := by
     have hh := hRestrict 5 0 1
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r237 : q 5 0 3 = 1 := by
     have hh := hRestrict 5 0 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r238 : q 6 0 1 = 1 := by
     have hh := hRestrict 6 0 1
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r239 : q 6 0 2 = 1 := by
     have hh := hRestrict 6 0 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r240 : q 4 1 2 = 1 := by
     have hh := hRestrict 4 1 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r241 : q 4 1 3 = 1 := by
     have hh := hRestrict 4 1 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r242 : q 6 1 3 = 1 := by
     have hh := hRestrict 6 1 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r243 : q 5 1 2 = 1 := by
     have hh := hRestrict 5 1 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r244 : q 5 2 3 = 1 := by
     have hh := hRestrict 5 2 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r245 : q 6 2 3 = 1 := by
     have hh := hRestrict 6 2 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r246 : q 4 0 1 = 0 := by
     have hh := hRestrict 4 0 1
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r247 : q 5 0 2 = 0 := by
     have hh := hRestrict 5 0 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r248 : q 6 0 3 = 0 := by
     have hh := hRestrict 6 0 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r249 : q 6 1 2 = 0 := by
     have hh := hRestrict 6 1 2
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r250 : q 5 1 3 = 0 := by
     have hh := hRestrict 5 1 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have r251 : q 4 2 3 = 0 := by
     have hh := hRestrict 4 2 3
-    norm_num [embed, test, bit] at hh
+    norm_num [Fin.ext_iff, Fin.coe_ofNat_eq_mod, embed, test, bit, dist4] at hh
     exact hh
   have hcertificate : (360:ℝ) ≤ 336*C := by
     linear_combination 4 * h0
