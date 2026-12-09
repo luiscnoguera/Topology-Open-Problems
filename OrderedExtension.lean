@@ -393,6 +393,7 @@ variable {A : Type u} [LinearOrder A] [MetricSpace A]
 def oriented (f : A → ℝ) (x y : A) : ℝ :=
   if x ≤ y then f y - f x else f x - f y
 
+omit [MetricSpace A] in
 theorem oriented_symm (f : A → ℝ) (x y : A) : oriented f x y = oriented f y x := by
   rcases lt_trichotomy x y with h | h | h
   · simp [oriented,h.le,not_le_of_gt h]
@@ -400,6 +401,7 @@ theorem oriented_symm (f : A → ℝ) (x y : A) : oriented f x y = oriented f y 
     rfl
   · simp [oriented,h.le,not_le_of_gt h]
 
+omit [MetricSpace A] in
 theorem oriented_add (f g : A → ℝ) : oriented (f+g) = oriented f + oriented g := by
   funext x y
   by_cases h : x ≤ y
@@ -408,6 +410,7 @@ theorem oriented_add (f g : A → ℝ) : oriented (f+g) = oriented f + oriented 
   · simp only [oriented,if_neg h,Pi.add_apply]
     ring
 
+omit [MetricSpace A] in
 theorem oriented_smul (c : ℝ) (f : A → ℝ) : oriented (c • f) = c • oriented f := by
   funext x y
   by_cases h : x ≤ y
@@ -528,11 +531,13 @@ theorem perturb_admissible (hord : IntervalMetric A) (L : ℝ) (hL : 0 ≤ L)
   obtain ⟨hp,hb⟩ := perturb_pseudo hord L hL f hf
   exact ⟨hp,3*L,by positivity,hb⟩
 
+omit [LinearOrder A] in
 theorem scalar_zero_bound (L : ℝ) (hL : 0 ≤ L) : ScalarBound L (0 : A → ℝ) := by
   intro x y
   simp only [Pi.zero_apply,sub_self,abs_zero]
   exact mul_nonneg hL dist_nonneg
 
+omit [LinearOrder A] in
 theorem scalar_neg_bound (f : A → ℝ) (L : ℝ) (hf : ScalarBound L f) :
     ScalarBound L (-f) := by
   intro x y
@@ -540,6 +545,7 @@ theorem scalar_neg_bound (f : A → ℝ) (L : ℝ) (hf : ScalarBound L f) :
   rw [show -f x - -f y = -(f x-f y) by ring,abs_neg]
   exact hf x y
 
+omit [LinearOrder A] in
 theorem scalar_add_bound (f g : A → ℝ) (L M : ℝ)
     (hf : ScalarBound L f) (hg : ScalarBound M g) : ScalarBound (L+M) (f+g) := by
   intro x y
@@ -547,6 +553,7 @@ theorem scalar_add_bound (f g : A → ℝ) (L M : ℝ)
   rw [show f x+g x-(f y+g y) = (f x-f y)+(g x-g y) by ring,add_mul]
   exact (abs_add_le _ _).trans (add_le_add (hf x y) (hg x y))
 
+omit [LinearOrder A] in
 theorem scalar_smul_bound (f : A → ℝ) (L c : ℝ) (hc : 0 ≤ c)
     (hf : ScalarBound L f) : ScalarBound (c*L) (c • f) := by
   intro x y
