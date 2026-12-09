@@ -392,22 +392,22 @@ theorem double_hit {E : Set X} (h : Hit E)
       by_cases hother : ∃ s ∈ Ioo z e, s ≠ t
       · obtain ⟨s,hs,hst⟩ := hother
         obtain ⟨b,hb,hbE⟩ := h (Ioo z e) ((hr z).inter (hl e)) (iconv z e) s hs t ⟨hzt,hte⟩ hst
-        exact ⟨b,interval z e hzW heW hb,Or.inl (Or.inl hbE),e,heW,heH,hb.2⟩
+        exact ⟨b,⟨interval z e hzW heW hb,Or.inl (Or.inl hbE)⟩,e,⟨heW,heH⟩,hb.2⟩
       · have hadj : Adj t e := ⟨hte,fun s hts hse => hother ⟨s,⟨hzt.trans hts,hse⟩,hts.ne.symm⟩⟩
         have htH : t ∈ Enlarge E := Or.inr ⟨e,heE,prev_eq hadj⟩
-        exact ⟨t,interval z e hzW heW ⟨hzt,hte⟩,htH,e,heW,heH,hte⟩
+        exact ⟨t,⟨interval z e hzW heW ⟨hzt,hte⟩,htH⟩,e,⟨heW,heH⟩,hte⟩
     · have hadj : Adj z e := ⟨hlt,fun t hzt hte => hmid ⟨t,hzt,hte⟩⟩
-      exact ⟨z,hzW,Or.inr ⟨e,heE,prev_eq hadj⟩,e,heW,heH,hlt⟩
+      exact ⟨z,⟨hzW,Or.inr ⟨e,heE,prev_eq hadj⟩⟩,e,⟨heW,heH⟩,hlt⟩
   · by_cases hmid : ∃ t : X, e < t ∧ t < z
     · obtain ⟨t,het,htz⟩ := hmid
       by_cases hother : ∃ s ∈ Ioo e z, s ≠ t
       · obtain ⟨s,hs,hst⟩ := hother
         obtain ⟨b,hb,hbE⟩ := h (Ioo e z) ((hr e).inter (hl z)) (iconv e z) s hs t ⟨het,htz⟩ hst
-        exact ⟨e,heW,heH,b,interval e z heW hzW hb,Or.inl (Or.inl hbE),hb.1⟩
+        exact ⟨e,⟨heW,heH⟩,b,⟨interval e z heW hzW hb,Or.inl (Or.inl hbE)⟩,hb.1⟩
       · have hadj : Adj e t := ⟨het,fun s hes hst => hother ⟨s,⟨hes,hst.trans htz⟩,hst.ne⟩⟩
-        exact ⟨e,heW,heH,t,interval e z heW hzW ⟨het,htz⟩,Or.inl (Or.inr ⟨e,heE,next_eq hadj⟩),het⟩
+        exact ⟨e,⟨heW,heH⟩,t,⟨interval e z heW hzW ⟨het,htz⟩,Or.inl (Or.inr ⟨e,heE,next_eq hadj⟩)⟩,het⟩
     · have hadj : Adj e z := ⟨hgt,fun t het htz => hmid ⟨t,het,htz⟩⟩
-      exact ⟨e,heW,heH,z,hzW,Or.inl (Or.inr ⟨e,heE,next_eq hadj⟩),hgt⟩
+      exact ⟨e,⟨heW,heH⟩,z,⟨hzW,Or.inl (Or.inr ⟨e,heE,next_eq hadj⟩)⟩,hgt⟩
 
 /-- Join ordered open sets by all closed intervals between them.
 Their hull is open and convex, even when the sets themselves are not convex. -/
@@ -450,6 +450,7 @@ noncomputable def box (a b : X) : Set (X×X) := by
 def Region (H : Set X) : Set (X×X) :=
   ⋃ i : H × H, box i.1.val i.2.val
 
+omit [TopologicalSpace X] in
 theorem region_offdiag (H : Set X) (z : X×X) (hz : z∈Region H) : z.1≠z.2 := by
   classical
   obtain ⟨i,hi⟩ := mem_iUnion.mp hz
@@ -558,10 +559,10 @@ theorem E_hits : UnifiedOrdered.Hit E := by
   by_cases he : fst x=fst y
   · by_cases hbot : fst x=⊥
     · refine ⟨x,hx,Or.inl (Or.inr ?_)⟩
-      exact ⟨snd x,by rw [← hbot,pt_eta]⟩
+      exact ⟨snd x,by change pt ⊥ (snd x)=x; rw [← hbot,pt_eta]⟩
     · by_cases htop : fst x=⊤
       · refine ⟨x,hx,Or.inr ?_⟩
-        exact ⟨snd x,by rw [← htop,pt_eta]⟩
+        exact ⟨snd x,by change pt ⊤ (snd x)=x; rw [← htop,pt_eta]⟩
       · have hidx : snd x ≠ snd y := by
           intro hh
           apply hne
