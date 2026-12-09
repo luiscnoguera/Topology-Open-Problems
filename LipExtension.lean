@@ -166,7 +166,7 @@ noncomputable def positiveExtend {C : ℝ} (T : KernelExtension A C) (a : A) (f 
 
 /-- Transfer from a pseudometric extension to a scalar positive-cone
 extension, with the explicit distortion factor 2D/δ. -/
-theorem positive_cone_transfer (C : ℝ) (hC : 0 ≤ C) (T : KernelExtension A C)
+theorem positive_cone_transfer (C : ℝ) (_hC : 0 ≤ C) (T : KernelExtension A C)
     (a : A) (D δ : ℝ) (hD : 0 ≤ D) (hδ : 0 < δ)
     (hdiam : ∀ x y : A, dist x y ≤ D)
     (hsep : ∀ x y : A, x ≠ y → δ ≤ dist x y) :
