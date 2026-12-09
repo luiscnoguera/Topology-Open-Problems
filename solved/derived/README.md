@@ -17,7 +17,7 @@ These are not additional solved numbered book problems. Each directory gives the
 | [Extension compactness](ExtensionCompactness/README.md) | Fixed-domain finite ambient reduction | [48389439864](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48389439864) |
 | [Three terminals](ThreeTerminal/README.md) | Lambda <= lambda for three-point domains | [48394289691](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48394289691) |
 | [Weighted cut basis](CutBasis/README.md) | Norm-preserving kernel-to-scalar transfer under cut-basis certificate | [48395432173](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48395432173) |
-| [Higson separators](HigsonCertificates/README.md) | Quantitative asymptotic separation and slow oscillation | [48396312371](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48396312371) |
+| [Higson separators](HigsonCertificates/README.md) | Separation equivalence, asymptotic chain cuts and residual trace diagnostic | [48399645459](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48399645459) |
 | [P1008 vector/bi-invariant variants](P1008Vector/README.md) | Negative answers, two independent formal proofs; left invariance remains open here | [48398928148](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48398928148), [48398723231](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48398723231) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).

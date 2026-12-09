@@ -174,3 +174,118 @@ theorem higson_separator (o : X) (A B : Set X) (hA : A.Nonempty) (hB : B.Nonempt
 #print axioms ratio_bound
 #print axioms higson_separator
 end HigsonCertificates
+
+
+namespace HigsonCertificates
+section Converse
+variable {X : Type u} [MetricSpace X]
+
+theorem slow_separation_converse (o : X) (A B : Set X) (f : X → ℝ)
+    (hf : Slow o f) (ha : Vanishes o A f)
+    (hb : Vanishes o B (fun x => 1-f x)) : AsymSeparated o A B := by
+  intro r
+  obtain ⟨R,hR⟩ := hf (max r 0) (1/4) (le_max_right _ _) (by norm_num)
+  obtain ⟨S,hS⟩ := ha (1/4) (by norm_num)
+  obtain ⟨T,hT⟩ := hb (1/4) (by norm_num)
+  refine ⟨max R (max S T),?_⟩
+  intro a haA b hbB hra hrb
+  by_contra! hdist
+  have h1 := abs_lt.mp (hR a b ((le_max_left R (max S T)).trans hra)
+    (hdist.trans (le_max_left r 0)))
+  have h2 := abs_lt.mp (hS a haA ((le_max_left S T).trans ((le_max_right R (max S T)).trans hra)))
+  have h3 := abs_lt.mp (hT b hbB ((le_max_right S T).trans ((le_max_right R (max S T)).trans hrb)))
+  change -(1/4:ℝ) < 1-f b ∧ 1-f b < 1/4 at h3
+  linarith
+
+theorem asymSeparated_iff_separator (o : X) (A B : Set X)
+    (hA : A.Nonempty) (hB : B.Nonempty) :
+    AsymSeparated o A B ↔ ∃ f : X → ℝ,
+      Continuous f ∧ (∀ x, 0 ≤ f x ∧ f x ≤ 1) ∧
+        Slow o f ∧ Vanishes o A f ∧ Vanishes o B (fun x => 1-f x) := by
+  constructor
+  · intro h
+    exact ⟨sep A B,higson_separator o A B hA hB h⟩
+  · rintro ⟨f,_,_,hf,ha,hb⟩
+    exact slow_separation_converse o A B f hf ha hb
+
+theorem middle_crossing (g : ℕ → ℝ) (n : ℕ)
+    (h0 : g 0 < 1/4) (hn : 3/4 < g n)
+    (hstep : ∀ k < n, |g (k+1)-g k| < 1/4) :
+    ∃ k ≤ n, 1/4 ≤ g k ∧ g k ≤ 3/4 := by
+  induction n with
+  | zero => linarith
+  | succ n ih =>
+    by_cases hn' : 3/4 < g n
+    · obtain ⟨k,hk,hg⟩ := ih hn' (fun k hk => hstep k (hk.trans (Nat.lt_succ_self n)))
+      exact ⟨k,hk.trans (Nat.le_succ n),hg⟩
+    · have h := (abs_lt.mp (hstep n (Nat.lt_succ_self n))).2
+      exact ⟨n,Nat.le_succ n,by linarith,le_of_not_gt hn'⟩
+
+/-- A slowly oscillating separator gives a fixed middle strip meeting
+every bounded-step chain between the far tails, provided the chain
+stays outside a sufficiently large ball. -/
+theorem asymptotic_chain_cut (o : X) (A B : Set X) (f : X → ℝ)
+    (hf : Slow o f) (ha : Vanishes o A f)
+    (hb : Vanishes o B (fun x => 1-f x)) (r : ℝ) (hr : 0 ≤ r) :
+    ∃ R : ℝ, ∀ (n : ℕ) (x : ℕ → X),
+      x 0 ∈ A → x n ∈ B →
+      (∀ k ≤ n, R ≤ dist o (x k)) →
+      (∀ k < n, dist (x k) (x (k+1)) ≤ r) →
+      ∃ k ≤ n, 1/4 ≤ f (x k) ∧ f (x k) ≤ 3/4 := by
+  obtain ⟨R,hR⟩ := hf r (1/4) hr (by norm_num)
+  obtain ⟨S,hS⟩ := ha (1/4) (by norm_num)
+  obtain ⟨T,hT⟩ := hb (1/4) (by norm_num)
+  refine ⟨max R (max S T),?_⟩
+  intro n x hx0 hxn hfar hstep
+  have h0 := (abs_lt.mp (hS (x 0) hx0
+    ((le_max_left S T).trans ((le_max_right R (max S T)).trans (hfar 0 (Nat.zero_le n)))))).2
+  have hn := (abs_lt.mp (hT (x n) hxn
+    ((le_max_right S T).trans ((le_max_right R (max S T)).trans (hfar n le_rfl))))).2
+  change 1-f (x n) < 1/4 at hn
+  apply middle_crossing (fun k => f (x k)) n h0 (by dsimp; linarith)
+  intro k hk
+  rw [abs_sub_comm]
+  exact hR _ _ ((le_max_left R (max S T)).trans (hfar k hk.le)) (hstep k hk)
+
+end Converse
+
+section TraceAudit
+variable {K : Type u} [TopologicalSpace K]
+
+/-- If the boundary is closed, the complement can be removed by one
+open set with empty trace. This is a diagnostic for definitions
+that constrain only the trace of a removed open set. -/
+theorem empty_trace_removal (B : Set K) (hB : IsClosed B)
+    (X : Set K) (hX : X ⊆ Bᶜ) :
+    ∃ V : Set K, IsOpen V ∧ X \ V = ∅ ∧ V ∩ B = ∅ := by
+  refine ⟨Bᶜ,hB.isOpen_compl,?_,?_⟩
+  · exact Set.diff_eq_empty.mpr hX
+  · exact Set.compl_inter_self B
+
+/-- The same phenomenon persists even if a nonempty prescribed open
+trace is demanded. -/
+theorem prescribed_trace_removal (B : Set K) (hB : IsClosed B)
+    (X : Set K) (hX : X ⊆ Bᶜ) (U : Set K) (hU : IsOpen U) :
+    ∃ V : Set K, IsOpen V ∧ X \ V = ∅ ∧ V ∩ B = U ∩ B := by
+  refine ⟨Bᶜ ∪ U,hB.isOpen_compl.union hU,?_,?_⟩
+  · apply Set.diff_eq_empty.mpr
+    exact hX.trans Set.subset_union_left
+  · ext x
+    simp only [Set.mem_inter_iff,Set.mem_union,Set.mem_compl_iff]
+    tauto
+
+/-- A genuine residual-trace condition must also provide the reverse
+inclusion; the inclusion below follows merely from openness. -/
+theorem residual_trace_subset (B X V : Set K) (hV : IsOpen V) :
+    closure (X \ V) ∩ B ⊆ B \ V := by
+  have h : closure (X \ V) ⊆ Vᶜ :=
+    closure_minimal (fun x hx => hx.2) hV.isClosed_compl
+  intro x hx
+  exact ⟨hx.2,h hx.1⟩
+
+end TraceAudit
+#print axioms asymSeparated_iff_separator
+#print axioms asymptotic_chain_cut
+#print axioms prescribed_trace_removal
+#print axioms residual_trace_subset
+end HigsonCertificates
