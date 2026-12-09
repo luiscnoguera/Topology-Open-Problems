@@ -257,7 +257,7 @@ theorem cost_invRev (D : StarData A) (l : List (Letter A)) :
 theorem pair_cost (D : StarData A) (a b : A) (l : List (Letter A)) :
     cost D.d D.s ((a,false)::(b,true)::l) = D.d a b+cost D.d D.s l := by
   cases l with
-  | nil => simp [cost,costFrom,adjust]; ring
+  | nil => simp [cost,costFrom,adjust]
   | cons q l =>
     rcases q with ⟨c,j⟩
     cases j <;> simp [cost,costFrom,adjust] <;> ring
