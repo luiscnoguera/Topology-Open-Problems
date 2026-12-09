@@ -80,7 +80,7 @@ theorem ratio_bound (a b c d r : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
   have hnum : |(a-c)*(d+1)+(c+1)*(d-b)| ≤ r*T := by
     calc
       _ ≤ |(a-c)*(d+1)|+|(c+1)*(d-b)| := abs_add_le _ _
-      _ = |a-c|*(d+1)+(c+1)*|b-d| := by
+      _ = |a-c| *(d+1)+(c+1)* |b-d| := by
         rw [abs_mul,abs_mul,abs_of_nonneg (by positivity : 0 ≤ d+1),
           abs_of_nonneg (by positivity : 0 ≤ c+1),abs_sub_comm d b]
       _ ≤ r*(d+1)+(c+1)*r := add_le_add
@@ -146,6 +146,7 @@ theorem higson_separator (o : X) (A B : Set X) (hA : A.Nonempty) (hB : B.Nonempt
     apply (div_lt_iff₀ hp).mpr
     rw [Metric.infDist_zero_of_mem hx]
     have hh := (div_lt_iff₀ hε).mp (hR x hfar)
+    rw [Metric.infDist_zero_of_mem hx] at hh
     nlinarith
   · intro ε hε
     obtain ⟨R,hR⟩ := distance_sum_grows o A B hA hB h (1/ε)
