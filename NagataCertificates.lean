@@ -583,6 +583,7 @@ theorem separated_balls_finite [ProperSpace X] (Z : Set X) (hZ : NetSeparated Z)
     have hb := hp' b
     have hdist := dist_triangle a.val.val (p a) b.val.val
     rw [he, dist_comm (p b) b.val.val] at hdist
+    rw [he] at ha
     have hab' : a.val.val = b.val.val := by
       by_contra hn
       have hsep := hZ _ a.val.property _ b.val.property hn
@@ -641,20 +642,21 @@ theorem proper_nagata_target [ProperSpace X] {n : ℕ} (h : ColoredCovers X n) :
     eq_of_dist_eq_zero := fun {x y} hxy => (hzero x y).mp (by exact_mod_cast hxy)
   }
   refine ⟨Z,m,f,?_,?_,?_,?_,fun x => (hf x).1,fun z => (hf z.val).2 z.property⟩
-  · letI : MetricSpace Z := m
-    constructor
+  · refine @ProperSpace.mk Z m.toPseudoMetricSpace ?_
     intro x R
     obtain ⟨k,hk⟩ := exists_nat_gt R
-    apply Set.Finite.isCompact
-    apply (hfinite x k).subset
-    intro y hy
-    have hle : (d x y : ℝ) ≤ R := by
+    have hball : (@Metric.closedBall Z m.toPseudoMetricSpace x R).Finite := by
+      apply (hfinite x k).subset
+      intro y hy
       change (d y x : ℝ) ≤ R at hy
-      rwa [hsym y x] at hy
-    exact_mod_cast (hle.trans hk.le)
+      rw [hsym y x] at hy
+      exact_mod_cast (hy.trans hk.le)
+    exact hball.isCompact
   · intro x y
     obtain ⟨i,j,hij,hij'⟩ := hnag x y
-    exact ⟨i,j,hij,by exact_mod_cast hij'⟩
+    refine ⟨i,j,hij,?_⟩
+    change (d (y i) (y j) : ℝ) ≤ (d x (y i) : ℝ)
+    exact_mod_cast hij'
   · intro R
     obtain ⟨k,hk⟩ := hforward (R+2)
     refine ⟨(k : ℝ), ?_⟩
@@ -665,6 +667,7 @@ theorem proper_nagata_target [ProperSpace X] {n : ℕ} (h : ColoredCovers X n) :
     have h3 := (hf x).1
     have h4 := (hf y).1
     have hle : dist (f x).val (f y).val ≤ R+2 := by linarith
+    change (d (f x) (f y) : ℝ) ≤ (k : ℝ)
     exact_mod_cast hk (f x) (f y) hle
   · intro R
     obtain ⟨k,hk⟩ := exists_nat_gt R
