@@ -53,7 +53,8 @@ theorem step_compact_tests [T2Space X] (A : Set X) (x : X) :
     x ∈ Step A ↔ ∃ K : Set X, IsCompact K ∧ x ∈ closure (A ∩ K) := by
   constructor
   · rintro ⟨B,hB,hK,hx⟩
-    exact ⟨closure B,hK,closure_mono (fun y hy => ⟨hB hy,subset_closure hy⟩) hx⟩
+    have hsub : B ⊆ A ∩ closure B := fun y hy => ⟨hB hy,subset_closure hy⟩
+    exact ⟨closure B,hK,closure_mono hsub hx⟩
   · rintro ⟨K,hK,hx⟩
     refine ⟨A ∩ K,Set.inter_subset_left,?_,hx⟩
     exact hK.of_isClosed_subset isClosed_closure
