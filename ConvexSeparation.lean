@@ -202,7 +202,7 @@ theorem generated_open (G : Set (Set X)) (A : Set X)
 theorem convex_separating_secondCountable [OrderTopology X]
     (G : Set (Set X)) (hc : G.Countable) (ho : ∀ W∈G, IsOpen W ∧ Conv W)
     (hs : Separating G) : SecondCountableTopology X := by
-  refine ⟨⟨G,hc,le_antisymm (TopologicalSpace.le_generateFrom (fun W hW => (ho W hW).1)) ?_⟩⟩
+  refine ⟨⟨G,hc,le_antisymm (le_generateFrom (fun W hW => (ho W hW).1)) ?_⟩⟩
   rw [OrderTopology.topology_eq_generate_intervals (α := X)]
   apply TopologicalSpace.le_generateFrom_iff_subset_isOpen.mpr
   rintro _ ⟨a,rfl | rfl⟩
@@ -211,15 +211,19 @@ theorem convex_separating_secondCountable [OrderTopology X]
     obtain ⟨W,hW,hxW,haW⟩ := hs x a (ne_of_gt hx)
     refine ⟨W,hW,hxW,?_⟩
     intro y hy
-    by_contra hn
-    exact haW ((ho W hW).2 y hy x hxW a (le_of_not_gt hn) hx.le)
+    change a < y
+    by_cases h : a < y
+    · exact h
+    · exact False.elim (haW ((ho W hW).2 y hy x hxW a (le_of_not_gt h) hx.le))
   · apply generated_open
     intro x hx
     obtain ⟨W,hW,hxW,haW⟩ := hs x a (ne_of_lt hx)
     refine ⟨W,hW,hxW,?_⟩
     intro y hy
-    by_contra hn
-    exact haW ((ho W hW).2 x hxW y hy a hx.le (le_of_not_gt hn))
+    change y < a
+    by_cases h : y < a
+    · exact h
+    · exact False.elim (haW ((ho W hW).2 x hxW y hy a hx.le (le_of_not_gt h)))
 
 theorem P20_CCC_excluded [OrderTopology X] [T3Space X]
     (hb : ConvexBasis (X := X)) (hccc : CCC X)
