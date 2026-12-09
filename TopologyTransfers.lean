@@ -68,9 +68,9 @@ theorem finite_stage_kernel (N : X → Set X) (A : ℕ → Finset X)
   obtain ⟨hya, hyN⟩ := Set.mem_iUnion.mp hy
   exact ⟨y, ⟨n, hya⟩, hyN⟩
 
+omit [T1Space X] in
 /-- A finite-stage extension exists whenever the residual target is compact.
 This is the local move in the usual sigma-compact D-space argument. -/
-omit [T1Space X] in
 theorem compact_residual_step (N : X → Set X) (K O : Set X)
     (hN : ∀ x, IsOpen (N x)) (hself : ∀ x, x ∈ N x)
     (hK : IsCompact K) (hO : IsOpen O) :
