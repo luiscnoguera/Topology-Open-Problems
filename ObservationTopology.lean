@@ -48,11 +48,11 @@ theorem empty_iff_cover (T : Set (Set X)) :
     rw [h] at hx
     exact hx
   · intro h
-    apply eq_empty_iff_forall_notMem.mpr
+    apply Subset.antisymm _ (empty_subset _)
     intro x hx
     obtain ⟨U,hU,hxU⟩ := h x
     obtain ⟨y,_,hy⟩ := hx U hU hxU
-    exact hy
+    exact False.elim hy
 
 theorem union_iff_localMeet (T : Set (Set X)) :
     (∀ A B : Set X, ObsClosure T (A ∪ B) = ObsClosure T A ∪ ObsClosure T B) ↔
