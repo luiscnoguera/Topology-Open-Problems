@@ -31,3 +31,7 @@ A candidate strategy is to organize the successive covering choices in the produ
 Neighborhood assignments and selection principles: D-spaces, Menger property and covering games. Filters and ideals: Malykhin, convergence in compacta and the Efimov problem. Equivariant extensions: P995 and group actions. Study the exact preservation theorems within each cluster before seeking a common abstraction.
 
 Sources: [Lviv chapter](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar); [Bell–Nagórko 2018](https://doi.org/10.2140/agt.2018.18.221); [Wu–Zhu–Radul 2022](https://doi.org/10.1016/j.topol.2022.108135); [Satkiewicz 2013](https://arxiv.org/abs/1310.1258).
+
+## Follow-up: explicit candidate ordinal bound
+
+The proposed task above now has a [written candidate proof](p1004-ordinal-product-bound.md). Satkiewicz's Sections 1.1–1.2 already establish the rank comparison, and his Theorem 7 supplies the consecutive-block construction. The follow-up makes the ordinal descent quantitative. See also [alternative abstractions and counterexamples](alternative-abstractions.md). The literature status and scientific priority of P1004 remain under investigation.
