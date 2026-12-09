@@ -23,6 +23,21 @@ Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](htt
 
 The P995 number and negative resolution are established by the original research article, but the book chapter needs direct confirmation. The D-space numbering follows Tsaban's reference to the published chapter; some earlier survey drafts use different local numbering.
 
+## Early-chapter crosswalk (chapter 1, Bennett–Lutzer)
+
+Numbers checked against the printed marginal numbering in the publisher preview. These rows are research leads, not a claim of current openness.
+
+| ID | Chapter question | Topic | Status |
+|---|---|---|---|
+| P1–P3 | Q1 | Perfect GO-spaces, local density and metrizability | Literature audit pending |
+| P4–P6 | Q3–Q5 | Cleavability and divisibility | Literature audit pending |
+| P7–P9 | Q6–Q7 | Compact spaces cleavable over ordered spaces | Literature audit pending |
+| P10–P17 | Q8–Q10 | Monotone refinements and separability | Literature audit pending |
+| P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | [Restricted theorem verified](solved/P19/README.md); general counterexample candidate in [early-p18-lex-triple](https://github.com/luiscnoguera/Topology-Open-Problems/tree/early-p18-lex-triple) |
+| P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
+| P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | Conditional examples stated in book; current status audit pending |
+| P23–P32 | Q14–Q21 | Domain representation, compact subsets, weak perfection, trees, separating families | Literature audit pending |
+
 ## Status rules
 
 SOLVED-ZFC: a published theorem or counterexample matches the problem. INDEPENDENT-ZFC: both sides have relative-consistency evidence; not a proof of either side in ZFC. CONDITIONAL: proof under an extra axiom only. PRELIMINARY: announcement or preprint with a material verification caveat. OPEN-IN-REVIEWED-LITERATURE: a dated credible source reports the question remains open; not a guarantee no later solution exists. STATUS-UNVERIFIED: no conclusion yet. CANDIDATE-PROOF: a local mathematical argument is available but has not yet passed independent or formal verification; the literature status may remain unknown. INTERNAL-PROOF-CANDIDATE: a written repository argument has been supplied but has not been independently verified and is not counted as an established solution. INTERNAL-FORMAL-PROOF-VERIFIED: an explicit theorem and its proof have passed Lean, with the mathematical statement crosswalk documented; independent review and priority research remain separate. Lean verification is recorded independently of literature status.
