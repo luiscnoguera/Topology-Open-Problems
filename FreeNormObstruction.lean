@@ -1158,7 +1158,9 @@ theorem nonneg_of_shift (a b : ℝ) (h : ∀ t : ℝ, 0<t → 0≤a+t*b) : 0≤a
   by_contra! hn
   let t := -a/(2*(|b|+1))
   have hden : 0 < 2*(|b|+1) := by positivity
-  have ht : 0<t := by dsimp [t]; positivity
+  have ht : 0<t := by
+    dsimp [t]
+    exact div_pos (neg_pos.mpr hn) hden
   have he : t*(2*(|b|+1)) = -a := by
     dsimp [t]
     field_simp [ne_of_gt hden]
@@ -1231,17 +1233,16 @@ variable {V : Type} [AddCommGroup V] [Module ℝ V]
 
 def NormLike (N : V → ℝ) : Prop :=
   (∀ z, 0≤N z) ∧ N 0=0 ∧
-  (∀ (c : ℝ) z, N (c • z)=|c|*N z) ∧
+  (∀ (c : ℝ) z, N (c • z)=|c| * N z) ∧
   (∀ x y, N (x+y)≤N x+N y)
 
-def bary (v : A → V) (x : X) : V :=
+noncomputable def bary (v : A → V) (x : X) : V :=
   (1/2:ℝ) • (v (ends x).1+v (ends x).2)
 
 theorem bary_embed (v : A → V) (a : A) : bary v (embed a)=v a := by
   have he : ends (embed a)=(a,a) := by fin_cases a <;> rfl
   unfold bary
   rw [he]
-  simp only
   module
 
 theorem norm_pseudo (N : V → ℝ) (h : NormLike N) (v : A → V) :
