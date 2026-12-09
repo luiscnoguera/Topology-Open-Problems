@@ -1265,13 +1265,20 @@ theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
   simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
   fin_cases a <;> fin_cases b <;>
     norm_num [Fin.sum_univ_succ,weight,cutIndex,test,bit,dist4,Fin.ext_iff,
-      Fin.coe_ofNat_eq_mod,hz,hs 1 0,hs 2 0,hs 3 0,hs 2 1,hs 3 1,hs 3 2] <;> ring
+      Fin.coe_ofNat_eq_mod]
+  all_goals first
+    | exact hz _
+    | (try rw [hs 1 0]); (try rw [hs 2 0]); (try rw [hs 3 0]);
+      (try rw [hs 2 1]); (try rw [hs 3 1]); (try rw [hs 3 2]); ring
 
 theorem U_sum (s : Finset (Fin 7)) (p : Fin 7 → A → A → ℝ) :
     U (∑ i ∈ s, p i)=∑ i ∈ s, U (p i) := by
   classical
   induction s using Finset.induction_on with
-  | empty => simp [U]
+  | empty =>
+    simp only [Finset.sum_empty]
+    funext x y
+    simp [U,Pi.zero_apply]
   | @insert i s hi ih =>
     rw [Finset.sum_insert hi,Finset.sum_insert hi,U_add,ih]
 
