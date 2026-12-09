@@ -20,8 +20,8 @@ def bit (i : Fin 7) (x : A) : ℝ :=
 
 def cut (i : Fin 7) (x y : A) : ℝ := |bit i x-bit i y|
 def d (x y : A) : ℝ := if x=y then 0 else 1
-def eps (i : Fin 7) : ℝ := if i.val<4 then 1/8 else 1/6
-def p (i : Fin 7) : K := fun x y => cut i x y + eps i*d x y
+noncomputable def eps (i : Fin 7) : ℝ := if i.val<4 then 1/8 else 1/6
+noncomputable def p (i : Fin 7) : K := fun x y => cut i x y + eps i*d x y
 
 theorem cut_pseudo (i : Fin 7) : Pseudo (cut i) := by
   refine ⟨fun _ _ => abs_nonneg _,fun x => by simp [cut],fun _ _ => abs_sub_comm _ _,?_⟩
@@ -46,7 +46,7 @@ theorem d_pseudo : Pseudo d := by
     · by_cases h' : y=z
       · subst z
         simp [d]
-      · by_cases h'' : x=z <;> simp [d,h,h',h'']
+      · by_cases h'' : x=z <;> simp [d,h,h',h'',Ne.symm h']
 
 theorem eps_pos (i : Fin 7) : 0<eps i := by
   unfold eps
