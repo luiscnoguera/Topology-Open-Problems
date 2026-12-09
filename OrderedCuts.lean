@@ -25,6 +25,7 @@ structure Cut (X : Type u) [LinearOrder X] where
 def rect (i : Cut X) : Set (X × X) :=
   (Iio i.b ×ˢ Ioi i.a) ∪ (Ioi i.a ×ˢ Iio i.b)
 
+omit [TopologicalSpace X] in
 theorem cut_exists (x y : X) (h : x<y) :
     ∃ i : Cut X, x < i.b ∧ i.a < y := by
   classical
@@ -33,6 +34,7 @@ theorem cut_exists (x y : X) (h : x<y) :
     exact ⟨⟨z,z,le_rfl,fun t ht ht' => (not_lt_of_ge ht.le) ht'⟩,hxz,hzy⟩
   · exact ⟨⟨x,y,h.le,fun z hz hz' => hm ⟨z,hz,hz'⟩⟩,h,h⟩
 
+omit [TopologicalSpace X] in
 theorem cut_between (i : Cut X) (x y : X) (hx : x < i.b) (hy : i.a < y) :
     x ≤ i.a ∧ i.a ≤ y := by
   refine ⟨le_of_not_gt (fun hh => i.gap x hh hx),hy.le⟩
