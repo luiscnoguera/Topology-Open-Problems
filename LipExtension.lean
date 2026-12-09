@@ -157,11 +157,11 @@ structure KernelExtension (C : ℝ) where
   op : (A → A → ℝ) → (X → X → ℝ)
   pseudo : ∀ p, Pseudo p → Pseudo (op p)
   add : ∀ p q, Pseudo p → Pseudo q → op (p+q) = op p + op q
-  smul : ∀ c p, 0 ≤ c → Pseudo p → op (c • p) = c • op p
+  smul : ∀ (c : ℝ) p, 0 ≤ c → Pseudo p → op (c • p) = c • op p
   restrict : ∀ p, Pseudo p → ∀ x y : A, op p x.val y.val = p x y
   bound : ∀ p L, Pseudo p → 0 ≤ L → KernelBound L p → KernelBound (C*L) (op p)
 
-def positiveExtend {C : ℝ} (T : KernelExtension A C) (a : A) (f : A → ℝ) : X → ℝ :=
+noncomputable def positiveExtend {C : ℝ} (T : KernelExtension A C) (a : A) (f : A → ℝ) : X → ℝ :=
   fun x => T.op (star f) x a.val
 
 /-- Transfer from a pseudometric extension to a scalar positive-cone
@@ -173,7 +173,7 @@ theorem positive_cone_transfer (C : ℝ) (hC : 0 ≤ C) (T : KernelExtension A C
     (∀ f, (∀ x, 0 ≤ f x) → f a = 0 → ∀ x : A, positiveExtend A T a f x.val = f x) ∧
     (∀ f g, (∀ x, 0 ≤ f x) → (∀ x, 0 ≤ g x) →
       positiveExtend A T a (f+g) = positiveExtend A T a f + positiveExtend A T a g) ∧
-    (∀ c f, 0 ≤ c → (∀ x, 0 ≤ f x) →
+    (∀ (c : ℝ) f, 0 ≤ c → (∀ x, 0 ≤ f x) →
       positiveExtend A T a (c • f) = c • positiveExtend A T a f) ∧
     (∀ f L, 0 ≤ L → (∀ x, 0 ≤ f x) → f a = 0 → ScalarBound L f →
       ScalarBound (C*(2*L*D/δ)) (positiveExtend A T a f)) := by
