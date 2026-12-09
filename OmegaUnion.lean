@@ -686,7 +686,7 @@ theorem finite_rank_card_good (X : Type u) [MetricSpace X] (n : ℕ)
       obtain ⟨m,hm⟩ := Ordinal.lt_omega0.mp (hlt.trans (Ordinal.nat_lt_omega0 n))
       rw [hm] at hlt
       have hmn : m < n := by exact_mod_cast hlt
-      have hc : (insert r s).card = s.card+1 := Finset.card_insert_of_notMem hrs
+      have hc : (insert r s).card = s.card+1 := Finset.card_insert_of_not_mem hrs
       have hn' : (insert r s).card+m < t.card := by omega
       exact hbad (ih m hmn (insert r s) t hsub hn' (hm ▸ hh _ e))
 
@@ -719,10 +719,10 @@ theorem radul_of_omega_cap (h : OmegaCap X) : RadulLE X ∅ Ordinal.omega0 := by
         le_of_not_gt (fun hgt => hbad (hN _ hmem hgt))
       exact ⟨((N-(insert k (∅ : Finset ℕ)).card : ℕ) : Ordinal.{0}),
         Ordinal.nat_lt_omega0 _, Or.inr ⟨k,hmem,N,hN,hle,rfl⟩⟩
-    · have hr' := Finset.mem_insert_of_mem hr (a := k)
+    · have hr' : r ∈ insert k s := Finset.mem_insert_of_mem hr
       have hle : (insert k s).card ≤ N :=
         le_of_not_gt (fun hgt => hbad (hN _ hr' hgt))
-      have hcd := Finset.card_insert_of_notMem hk
+      have hcd := Finset.card_insert_of_not_mem hk
       have hlt : N-(insert k s).card < N-s.card := by omega
       refine ⟨((N-(insert k s).card : ℕ) : Ordinal.{0}), ?_,
         Or.inr ⟨r,hr',N,hN,hle,rfl⟩⟩
@@ -825,7 +825,7 @@ theorem omega_union_uniform_first (A B : Set X) (hAB : A ∪ B = Set.univ)
   obtain ⟨a,ha,hac⟩ := Finset.exists_subset_card_eq hcard
   let b := s \ a
   have has : a ⊆ s := ha.trans (Finset.erase_subset _ _)
-  have hka : k ∉ a := fun h => (Finset.notMem_erase k s) (ha h)
+  have hka : k ∉ a := fun h => (Finset.not_mem_erase k s) (ha h)
   have hkb : k ∈ b := Finset.mem_sdiff.mpr ⟨hk,hka⟩
   have hdis : Disjoint a b := by
     apply Finset.disjoint_left.mpr
