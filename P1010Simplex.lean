@@ -1059,3 +1059,293 @@ theorem P1010_counterexample :
 #print axioms kernel_lower
 #print axioms P1010_counterexample
 end P1010Simplex
+
+
+namespace P1010Simplex
+section ExactUpper
+
+def termPair (i : Fin 6) : A × A :=
+  match i.val with
+  | 0 => (0,1)
+  | 1 => (0,2)
+  | 2 => (0,3)
+  | 3 => (1,2)
+  | 4 => (1,3)
+  | _ => (2,3)
+
+def numeratorRow (a b : ℕ) : Fin 6 → ℕ :=
+  match a,b with
+  | 0, 1 => ![28,0,0,0,0,0]
+  | 0, 2 => ![0,28,0,0,0,0]
+  | 0, 3 => ![0,0,28,0,0,0]
+  | 0, 4 => ![13,1,1,0,0,0]
+  | 0, 5 => ![1,13,1,0,0,0]
+  | 0, 6 => ![1,1,13,0,0,0]
+  | 0, 7 => ![13,13,1,0,0,0]
+  | 0, 8 => ![13,1,13,0,0,0]
+  | 0, 9 => ![1,13,13,0,0,0]
+  | 1, 2 => ![0,0,0,28,0,0]
+  | 1, 3 => ![0,0,0,0,28,0]
+  | 1, 4 => ![13,0,0,1,1,0]
+  | 1, 5 => ![13,0,0,13,1,0]
+  | 1, 6 => ![13,0,0,1,13,0]
+  | 1, 7 => ![1,0,0,13,1,0]
+  | 1, 8 => ![1,0,0,1,13,0]
+  | 1, 9 => ![1,0,0,13,13,0]
+  | 2, 3 => ![0,0,0,0,0,28]
+  | 2, 4 => ![0,13,0,13,0,1]
+  | 2, 5 => ![0,13,0,1,0,1]
+  | 2, 6 => ![0,13,0,1,0,13]
+  | 2, 7 => ![0,1,0,13,0,1]
+  | 2, 8 => ![0,1,0,13,0,13]
+  | 2, 9 => ![0,1,0,1,0,13]
+  | 3, 4 => ![0,0,13,0,13,1]
+  | 3, 5 => ![0,0,13,0,1,13]
+  | 3, 6 => ![0,0,13,0,1,1]
+  | 3, 7 => ![0,0,1,0,13,13]
+  | 3, 8 => ![0,0,1,0,13,1]
+  | 3, 9 => ![0,0,1,0,1,13]
+  | 4, 5 => ![3,3,0,9,0,0]
+  | 4, 6 => ![3,0,3,0,9,0]
+  | 4, 7 => ![3,9,0,3,0,0]
+  | 4, 8 => ![3,0,9,0,3,0]
+  | 4, 9 => ![0,6,6,6,6,0]
+  | 5, 6 => ![0,3,3,0,0,9]
+  | 5, 7 => ![9,3,0,3,0,0]
+  | 5, 8 => ![6,0,6,6,0,6]
+  | 5, 9 => ![0,3,9,0,0,3]
+  | 6, 7 => ![6,6,0,0,6,6]
+  | 6, 8 => ![9,0,3,0,3,0]
+  | 6, 9 => ![0,9,3,0,0,3]
+  | 7, 8 => ![0,0,0,3,3,9]
+  | 7, 9 => ![0,0,0,3,9,3]
+  | 8, 9 => ![0,0,0,9,3,3]
+  | _,_ => 0
+
+def coef (x y : X) (i : Fin 6) : ℕ :=
+  numeratorRow (min x.val y.val) (max x.val y.val) i
+
+def dist2 (x y : X) : ℕ :=
+  if x.val=y.val then 0 else
+  if (ends x).1.val=(ends y).1.val ∨ (ends x).1.val=(ends y).2.val ∨
+     (ends x).2.val=(ends y).1.val ∨ (ends x).2.val=(ends y).2.val then 1 else 2
+
+theorem dist2_spec (x y : X) : (dist2 x y : ℝ) = 2*dist10 x y := by
+  fin_cases x <;> fin_cases y <;>
+    norm_num [dist2,dist10,share,ends,Fin.ext_iff,Fin.coe_ofNat_eq_mod]
+
+def cutIndex (i : Fin 7) : Fin 8 := ⟨i.val,by omega⟩
+def cutBit (i : Fin 7) (a : A) : Bool :=
+  if i.val<4 then decide (a.val=i.val) else decide (a.val=0 ∨ a.val=i.val-3)
+def cutNat (i : Fin 7) (a b : A) : ℕ := if cutBit i a = cutBit i b then 0 else 1
+
+theorem cutNat_spec (i : Fin 7) (a b : A) :
+    (cutNat i a b : ℝ) = test (cutIndex i) a b := by
+  fin_cases i <;> fin_cases a <;> fin_cases b <;>
+    norm_num [cutNat,cutBit,cutIndex,test,bit,dist4,Fin.ext_iff,Fin.coe_ofNat_eq_mod]
+
+def qNat (i : Fin 7) (x y : X) : ℕ :=
+  ∑ k : Fin 6, coef x y k * cutNat i (termPair k).1 (termPair k).2
+
+theorem nat_triangles : ∀ (i : Fin 7) (x y z : X),
+    qNat i x z ≤ qNat i x y + qNat i y z := by
+  decide
+
+theorem nat_symmetry : ∀ (i : Fin 7) (x y : X), qNat i x y=qNat i y x := by
+  decide
+
+theorem nat_diagonal : ∀ (i : Fin 7) (x : X), qNat i x x=0 := by
+  decide
+
+theorem nat_restrict : ∀ (i : Fin 7) (a b : A),
+    qNat i (embed a) (embed b)=28*cutNat i a b := by
+  decide
+
+theorem nat_norm : ∀ x y : X, (∑ k : Fin 6, coef x y k) ≤ 15*dist2 x y := by
+  decide
+
+noncomputable def U (p : A → A → ℝ) (x y : X) : ℝ :=
+  (∑ k : Fin 6, (coef x y k : ℝ)*p (termPair k).1 (termPair k).2)/28
+
+theorem U_add (p q : A → A → ℝ) : U (p+q)=U p+U q := by
+  funext x y
+  simp only [U,Pi.add_apply,mul_add,Finset.sum_add_distrib]
+  ring
+
+theorem U_smul (c : ℝ) (p : A → A → ℝ) : U (c • p)=c • U p := by
+  funext x y
+  simp only [U,Pi.smul_apply,smul_eq_mul]
+  simp_rw [show ∀ a b : ℝ, a*(c*b)=c*(a*b) by intros; ring,← Finset.mul_sum]
+  ring
+
+theorem U_cut (i : Fin 7) (x y : X) :
+    U (test (cutIndex i)) x y = (qNat i x y : ℝ)/28 := by
+  simp only [U,qNat,Nat.cast_sum,Nat.cast_mul,cutNat_spec]
+
+theorem U_cut_pseudo (i : Fin 7) : Pseudo (U (test (cutIndex i))) := by
+  refine ⟨?_,?_,?_,?_⟩
+  · intro x y
+    rw [U_cut]
+    positivity
+  · intro x
+    rw [U_cut,nat_diagonal]
+    norm_num
+  · intro x y
+    rw [U_cut,U_cut,nat_symmetry i x y]
+  · intro x y z
+    rw [U_cut,U_cut,U_cut]
+    have h : (qNat i x z : ℝ) ≤ (qNat i x y : ℝ)+(qNat i y z : ℝ) := by
+      exact_mod_cast nat_triangles i x y z
+    linarith
+
+theorem U_cut_restrict (i : Fin 7) (a b : A) :
+    U (test (cutIndex i)) (embed a) (embed b)=test (cutIndex i) a b := by
+  rw [U_cut,nat_restrict]
+  push_cast
+  rw [cutNat_spec]
+  ring
+
+noncomputable def maxPairSum (p : A → A → ℝ) : ℝ :=
+  max (p 0 1+p 2 3) (max (p 0 2+p 1 3) (p 0 3+p 1 2))
+
+noncomputable def weight (p : A → A → ℝ) (i : Fin 7) : ℝ :=
+  let M := maxPairSum p
+  match i.val with
+  | 0 => (p 0 1+p 0 2+p 0 3-M)/2
+  | 1 => (p 0 1+p 1 2+p 1 3-M)/2
+  | 2 => (p 0 2+p 1 2+p 2 3-M)/2
+  | 3 => (p 0 3+p 1 3+p 2 3-M)/2
+  | 4 => (M-(p 0 1+p 2 3))/2
+  | 5 => (M-(p 0 2+p 1 3))/2
+  | _ => (M-(p 0 3+p 1 2))/2
+
+theorem weight_nonneg (p : A → A → ℝ) (hp : Pseudo p) (i : Fin 7) :
+    0 ≤ weight p i := by
+  obtain ⟨_,_,hs,ht⟩ := hp
+  have h0 : maxPairSum p ≤ p 0 1+p 0 2+p 0 3 := by
+    unfold maxPairSum
+    apply max_le
+    · linarith [ht 2 0 3,hs 2 0]
+    · apply max_le
+      · linarith [ht 1 0 3,hs 1 0]
+      · linarith [ht 1 0 2,hs 1 0]
+  have h1 : maxPairSum p ≤ p 0 1+p 1 2+p 1 3 := by
+    unfold maxPairSum
+    apply max_le
+    · linarith [ht 2 1 3,hs 2 1]
+    · apply max_le
+      · linarith [ht 0 1 2]
+      · linarith [ht 0 1 3]
+  have h2 : maxPairSum p ≤ p 0 2+p 1 2+p 2 3 := by
+    unfold maxPairSum
+    apply max_le
+    · linarith [ht 0 2 1,hs 2 1]
+    · apply max_le
+      · linarith [ht 1 2 3]
+      · linarith [ht 0 2 3]
+  have h3 : maxPairSum p ≤ p 0 3+p 1 3+p 2 3 := by
+    unfold maxPairSum
+    apply max_le
+    · linarith [ht 0 3 1,hs 3 1]
+    · apply max_le
+      · linarith [ht 0 3 2,hs 3 2]
+      · linarith [ht 1 3 2,hs 3 2]
+  have h4 : p 0 1+p 2 3 ≤ maxPairSum p := le_max_left _ _
+  have h5 : p 0 2+p 1 3 ≤ maxPairSum p := (le_max_left _ _).trans (le_max_right _ _)
+  have h6 : p 0 3+p 1 2 ≤ maxPairSum p := (le_max_right _ _).trans (le_max_right _ _)
+  fin_cases i <;> norm_num [weight] <;> linarith
+
+/-- Every four-point pseudometric is a nonnegative combination of the
+seven cut metrics; this explicit coefficient formula avoids polyhedral
+assumptions or floating-point calculations. -/
+theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
+    p = ∑ i : Fin 7, weight p i • test (cutIndex i) := by
+  obtain ⟨_,hz,hs,_⟩ := hp
+  funext a b
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+  fin_cases a <;> fin_cases b <;>
+    norm_num [Fin.sum_univ_succ,weight,cutIndex,test,bit,dist4,Fin.ext_iff,
+      Fin.coe_ofNat_eq_mod,hz,hs 1 0,hs 2 0,hs 3 0,hs 2 1,hs 3 1,hs 3 2] <;> ring
+
+theorem U_sum (s : Finset (Fin 7)) (p : Fin 7 → A → A → ℝ) :
+    U (∑ i ∈ s, p i)=∑ i ∈ s, U (p i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp [U]
+  | @insert i s hi ih =>
+    rw [Finset.sum_insert hi,Finset.sum_insert hi,U_add,ih]
+
+theorem U_decomposed (p : A → A → ℝ) (hp : Pseudo p) :
+    U p = ∑ i : Fin 7, weight p i • U (test (cutIndex i)) := by
+  calc
+    U p = U (∑ i : Fin 7, weight p i • test (cutIndex i)) :=
+      congrArg U (cut_decomposition p hp)
+    _ = ∑ i : Fin 7, U (weight p i • test (cutIndex i)) := U_sum _ _
+    _ = _ := by simp only [U_smul]
+
+theorem U_pseudo (p : A → A → ℝ) (hp : Pseudo p) : Pseudo (U p) := by
+  have he := U_decomposed p hp
+  have hP (i : Fin 7) := U_cut_pseudo i
+  refine ⟨?_,?_,?_,?_⟩
+  · intro x y
+    rw [he]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+    exact Finset.sum_nonneg (fun i _ => mul_nonneg (weight_nonneg p hp i) ((hP i).1 x y))
+  · intro x
+    rw [he]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+    exact Finset.sum_eq_zero (fun i _ => by rw [(hP i).2.1 x,mul_zero])
+  · intro x y
+    rw [he]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul]
+    exact Finset.sum_congr rfl (fun i _ => by rw [(hP i).2.2.1 x y])
+  · intro x y z
+    rw [he]
+    simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,← Finset.sum_add_distrib,← mul_add]
+    exact Finset.sum_le_sum (fun i _ =>
+      mul_le_mul_of_nonneg_left ((hP i).2.2.2 x y z) (weight_nonneg p hp i))
+
+theorem U_restrict (p : A → A → ℝ) (hp : Pseudo p) (a b : A) :
+    U p (embed a) (embed b)=p a b := by
+  have hd := congrFun (congrFun (cut_decomposition p hp) a) b
+  rw [U_decomposed p hp]
+  simp only [Finset.sum_apply,Pi.smul_apply,smul_eq_mul,U_cut_restrict] at hd ⊢
+  exact hd.symm
+
+theorem U_bound (p : A → A → ℝ)
+    (h : ∀ a b : A, p a b ≤ dist4 a b) (x y : X) :
+    U p x y ≤ (15/14:ℝ)*dist10 x y := by
+  have hd (a b : A) : dist4 a b ≤ 1 := by
+    by_cases he : a=b <;> simp [dist4,he]
+  have hsum : (∑ k : Fin 6, (coef x y k : ℝ)*p (termPair k).1 (termPair k).2) ≤
+      ∑ k : Fin 6, (coef x y k : ℝ) := by
+    apply Finset.sum_le_sum
+    intro k _
+    calc
+      _ ≤ (coef x y k : ℝ)*1 :=
+        mul_le_mul_of_nonneg_left ((h _ _).trans (hd _ _)) (by positivity)
+      _ = _ := mul_one _
+  have hn : (∑ k : Fin 6, (coef x y k : ℝ)) ≤ 15*(dist2 x y : ℝ) := by
+    exact_mod_cast nat_norm x y
+  rw [dist2_spec] at hn
+  unfold U
+  linarith
+
+noncomputable def exactUpper : KernelExtension (15/14:ℝ) where
+  op := U
+  pseudo := U_pseudo
+  add := fun p q _ _ => U_add p q
+  smul := fun c p _ _ => U_smul c p
+  restrict := U_restrict
+  bound := fun p _ h => U_bound p h
+
+theorem exact_kernel_constant :
+    Nonempty (KernelExtension (15/14:ℝ)) ∧ ∀ C, KernelExtension C → (15/14:ℝ)≤C :=
+  ⟨⟨exactUpper⟩,kernel_lower⟩
+
+end ExactUpper
+#print axioms cut_decomposition
+#print axioms nat_triangles
+#print axioms exactUpper
+#print axioms exact_kernel_constant
+end P1010Simplex
