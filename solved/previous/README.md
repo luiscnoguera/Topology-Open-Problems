@@ -11,3 +11,9 @@
 | [Malykhin](../C23-MALYKHIN/README.md) | Hrušák–Ramos-García (2014), independencia | Pendiente |
 
 No se atribuyen al proyecto las soluciones publicadas anteriormente.
+
+## Early chapter: published solutions
+
+- [P15](../P15/README.md): Negative, Gruenhage (2008), Lean reconstruction pending.
+- [P16](../P16/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
+- [P17](../P17/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.

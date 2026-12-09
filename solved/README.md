@@ -26,6 +26,9 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 | 5 | [P995](P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
 | 6 | [C23-MALYKHIN](C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
 | 7 | [P1009](P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
+| 8 | [P15](P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) | Reconstrucción pendiente |
+| 9 | [P16](P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
+| 10 | [P17](P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 
 [Índice de nuestras soluciones](ours/README.md) · [Índice de soluciones anteriores](previous/README.md).
 

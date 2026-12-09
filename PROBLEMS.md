@@ -32,7 +32,10 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P1–P3 | Q1 | Perfect GO-spaces, local density and metrizability | Literature audit pending |
 | P4–P6 | Q3–Q5 | Cleavability and divisibility | Literature audit pending |
 | P7–P9 | Q6–Q7 | Compact spaces cleavable over ordered spaces | Literature audit pending |
-| P10–P17 | Q8–Q10 | Monotone refinements and separability | Literature audit pending |
+| P10–P14 | Q8–Q9 | Monotone refinements and separability | Literature audit pending |
+| P15 | Q10 | Monotone covering properties | SOLVED-ZFC (Negative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P15/README.md) |
+| P16 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P16/README.md) |
+| P17 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P17/README.md) |
 | P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P18/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | Conditional examples stated in book; current status audit pending |
