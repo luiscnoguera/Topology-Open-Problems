@@ -35,12 +35,12 @@ theorem prefix_of_accessible (h : Acc (Edge X) (∅ : Finset ℕ)) : PrefixC X :
       have hk' : k < n := Finset.mem_range.mp hk
       exact (ne_of_lt (hr hk')) heq
     · simp [f, Finset.range_succ, Finset.image_insert]
-  exact (wellFounded_iff_no_descending_seq.mp (wf_of_root X h)).false ⟨f, he⟩
+  exact (WellFounded.wellFounded_iff_no_descending_seq.mp (wf_of_root X h)).false ⟨f, he⟩
 
 theorem accessible_of_prefix (h : PrefixC X) : Acc (Edge X) (∅ : Finset ℕ) := by
   classical
   have hw : WellFounded (MaxEdge X) := by
-    apply wellFounded_iff_no_descending_seq.mpr
+    apply WellFounded.wellFounded_iff_no_descending_seq.mpr
     constructor
     rintro ⟨f, hf⟩
     have hex : ∀ n, ∃ r : ℕ, (∀ q ∈ f n, q < r) ∧
