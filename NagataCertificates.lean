@@ -198,7 +198,7 @@ end NagataCertificates
 namespace NagataCertificates
 open P1004
 section CoverSteps
-variable {X : Type u} [MetricSpace X] {I : Type u}
+variable {X : Type u} [MetricSpace X] {I : Type*}
 
 def thicken (r : ℝ) (U : Set X) : Set X :=
   {x | ∃ y ∈ U, dist x y < r}
@@ -320,6 +320,7 @@ theorem grow_hierarchy (hc : ColoredCovers X n) (S : HierarchyState X n) (k : �
       (∀ i U, U ∈ T.last i → ∀ V ∈ T.last i, Meets U V → U = V) ∧
       (∀ x y : X, dist x y < 2*S.mesh+(k : ℝ)+2 →
         ∃ i U, U ∈ T.last i ∧ x ∈ U ∧ y ∈ U) := by
+  classical
   let R : ℝ := 2*S.mesh+(k : ℝ)+2
   have hR : 0 < R := by dsimp [R]; have := S.nonneg; positivity
   obtain ⟨F, D, hD, hb, hs, hcov⟩ := hc (3*R) (by positivity)
