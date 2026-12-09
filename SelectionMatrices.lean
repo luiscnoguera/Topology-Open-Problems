@@ -236,7 +236,99 @@ theorem dense_tail_no_closed_shrinking (a : ℕ → X)
   have hh : a n ∈ C N := interior_subset hmem
   exact ha n (mem_iInter.mp hh ⟨n,hn⟩)
 
+
+/-- Strong zero-dimensional separation, stated as an explicit hypothesis. -/
+def ClopenSandwich (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ A B : Set X, IsClosed A → IsOpen B → A ⊆ B →
+    ∃ V : Set X, IsClopen V ∧ A ⊆ V ∧ V ⊆ B
+
+theorem indicator_continuous (U : CoverMatrix X)
+    (hc : ∀ n m, IsClopen (U n m)) (n m : ℕ) :
+    Continuous (indicatorBad U n m) := by
+  classical
+  apply continuous_def.mpr
+  intro O hO
+  by_cases h0 : (0 : ℝ) ∈ O <;> by_cases h1 : (1 : ℝ) ∈ O
+  · have he : (indicatorBad U n m) ⁻¹' O = univ := by
+      ext x
+      by_cases hx : x ∈ U n m <;> simp [indicatorBad,hx,h0,h1]
+    rw [he]
+    exact isOpen_univ
+  · have he : (indicatorBad U n m) ⁻¹' O = U n m := by
+      ext x
+      by_cases hx : x ∈ U n m <;> simp [indicatorBad,hx,h0,h1]
+    rw [he]
+    exact (hc n m).2
+  · have he : (indicatorBad U n m) ⁻¹' O = (U n m)ᶜ := by
+      ext x
+      by_cases hx : x ∈ U n m <;> simp [indicatorBad,hx,h0,h1]
+    rw [he]
+    exact (hc n m).1.isOpen_compl
+  · have he : (indicatorBad U n m) ⁻¹' O = ∅ := by
+      ext x
+      by_cases hx : x ∈ U n m <;> simp [indicatorBad,hx,h0,h1]
+    rw [he]
+    exact isOpen_empty
+
+theorem continuous_clopen_threshold (hs : ClopenSandwich X) (f : FunctionMatrix X)
+    (hf : ∀ n m, Continuous (f n m)) (hn : RowNull f) :
+    ∃ V : CoverMatrix X, (∀ n m, IsClopen (V n m)) ∧ RowGamma V ∧
+      ∀ n m, V n m ⊆ threshold f n m := by
+  classical
+  have hw (n m : ℕ) : ∃ V : Set X, IsClopen V ∧
+      {x | |f n m x| ≤ 1 / (2*((n : ℝ)+1))} ⊆ V ∧ V ⊆ threshold f n m := by
+    have hp : 0 < ((n : ℝ)+1) := by positivity
+    have hlt : 1 / (2*((n : ℝ)+1)) < 1 / ((n : ℝ)+1) := by
+      apply (div_lt_div_iff₀ (by positivity) hp).mpr
+      linarith
+    apply hs _ _
+    · exact isClosed_le (hf n m).abs continuous_const
+    · exact isOpen_lt (hf n m).abs continuous_const
+    · intro x hx
+      exact (show |f n m x| ≤ 1 / (2*((n : ℝ)+1)) from hx).trans_lt hlt
+  choose V hV hsub hth using hw
+  refine ⟨V,hV,?_,hth⟩
+  intro n x
+  obtain ⟨M,hM⟩ := hn n x (1 / (2*((n : ℝ)+1))) (by positivity)
+  exact ⟨M,fun m hm => hsub n m (hM m hm).le⟩
+
+theorem clopen_omega_continuous_iff (hs : ClopenSandwich X) :
+    ClopenOmegaSelect X ↔
+      ∀ f : FunctionMatrix X, (∀ n m, Continuous (f n m)) →
+        RowNull f → ∃ g, SmallTail f g := by
+  constructor
+  · intro h f hf hn
+    obtain ⟨V,hV,hrow,hsub⟩ := continuous_clopen_threshold hs f hf hn
+    obtain ⟨g,hg⟩ := h V hV hrow
+    refine ⟨g,threshold_small f g ?_⟩
+    intro F N
+    obtain ⟨n,hn',hh⟩ := hg F N
+    exact ⟨n,hn',fun x hx => hsub n (g n) (hh x hx)⟩
+  · intro h U hU hr
+    obtain ⟨g,hg⟩ := h (indicatorBad U) (indicator_continuous U hU)
+      ((indicator_row_iff U).mpr hr)
+    exact ⟨g,(indicator_omega_iff U g).mp hg⟩
+
+theorem clopen_gamma_continuous_iff (hs : ClopenSandwich X) :
+    ClopenGammaSelect X ↔
+      ∀ f : FunctionMatrix X, (∀ n m, Continuous (f n m)) →
+        RowNull f → ∃ g, NullTail f g := by
+  constructor
+  · intro h f hf hn
+    obtain ⟨V,hV,hrow,hsub⟩ := continuous_clopen_threshold hs f hf hn
+    obtain ⟨g,hg⟩ := h V hV hrow
+    refine ⟨g,threshold_null f g ?_⟩
+    intro x
+    obtain ⟨N,hN⟩ := hg x
+    exact ⟨N,fun n hn' => hsub n (g n) (hN n hn')⟩
+  · intro h U hU hr
+    obtain ⟨g,hg⟩ := h (indicatorBad U) (indicator_continuous U hU)
+      ((indicator_row_iff U).mpr hr)
+    exact ⟨g,(indicator_gamma_iff U g).mp hg⟩
+
 end Topology
+#print axioms clopen_omega_continuous_iff
+#print axioms clopen_gamma_continuous_iff
 #print axioms indicator_omega_iff
 #print axioms indicator_gamma_iff
 #print axioms threshold_small
