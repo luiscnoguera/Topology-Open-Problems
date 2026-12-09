@@ -269,3 +269,196 @@ end CoverSteps
 #print axioms thicken_cover
 #print axioms hierarchy_step
 end NagataCertificates
+
+
+namespace NagataCertificates
+open P1004
+section HierarchyConstruction
+variable {X : Type u} [MetricSpace X] {n : ℕ}
+
+/-- Standard finite-color covering formulation of asdim <= n.
+A common bound is harmless because the number of colors is finite. -/
+def ColoredCovers (X : Type u) [MetricSpace X] (n : ℕ) : Prop :=
+  ∀ r : ℝ, 0 < r → ∃ (F : Fin (n+1) → Set (Set X)) (D : ℝ),
+    0 ≤ D ∧
+    (∀ i U, U ∈ F i → ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ D) ∧
+    (∀ i, SeparatedFamily r (F i)) ∧
+    (∀ x : X, ∃ i U, U ∈ F i ∧ x ∈ U)
+
+structure HierarchyState (X : Type u) [MetricSpace X] (n : ℕ) where
+  old : Fin (n+1) → Set (Set X)
+  last : Fin (n+1) → Set (Set X)
+  mesh : ℝ
+  nonneg : 0 ≤ mesh
+  bounded : ∀ i U, U ∈ old i → ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ mesh
+  laminar : ∀ i, Laminar (old i)
+  lastSub : ∀ i, last i ⊆ old i
+
+def initialHierarchy (X : Type u) [MetricSpace X] (n : ℕ) : HierarchyState X n where
+  old := fun _ => Set.range (fun x : X => ({x} : Set X))
+  last := fun _ => Set.range (fun x : X => ({x} : Set X))
+  mesh := 0
+  nonneg := le_rfl
+  bounded := by
+    rintro i U ⟨z, rfl⟩ x hx y hy
+    have he : x = y := (Set.mem_singleton_iff.mp hx).trans (Set.mem_singleton_iff.mp hy).symm
+    subst y
+    simp
+  laminar := by
+    rintro i U ⟨x, rfl⟩ V ⟨y, rfl⟩ ⟨z, hz, hz'⟩
+    have he : x = y := (Set.mem_singleton_iff.mp hz).symm.trans (Set.mem_singleton_iff.mp hz')
+    subst y
+    exact Or.inl (fun _ h => h)
+  lastSub := fun _ => fun _ h => h
+
+/-- Legal next stage with a pair radius exceeding twice all earlier meshes.
+The accumulated family retains laminarity in each color. -/
+theorem grow_hierarchy (hc : ColoredCovers X n) (S : HierarchyState X n) (k : ℕ) :
+    ∃ T : HierarchyState X n,
+      S.mesh ≤ T.mesh ∧
+      (∀ i, S.old i ⊆ T.old i) ∧
+      (∀ i U, U ∈ S.old i → ∀ V ∈ T.last i, Meets U V → U ⊆ V) ∧
+      (∀ i U, U ∈ T.last i → ∀ V ∈ T.last i, Meets U V → U = V) ∧
+      (∀ x y : X, dist x y < 2*S.mesh+(k : ℝ)+2 →
+        ∃ i U, U ∈ T.last i ∧ x ∈ U ∧ y ∈ U) := by
+  let R : ℝ := 2*S.mesh+(k : ℝ)+2
+  have hR : 0 < R := by dsimp [R]; have := S.nonneg; positivity
+  obtain ⟨F, D, hD, hb, hs, hcov⟩ := hc (3*R) (by positivity)
+  obtain ⟨G, hGb, hGs, hGc⟩ := thicken_cover F R D hR hb hs hcov
+  let H : Fin (n+1) → Set (Set X) := fun i => absorb (S.old i) '' G i
+  have hsep (i : Fin (n+1)) : SeparatedFamily 1 (H i) := by
+    have h : SeparatedFamily (1+2*S.mesh) (G i) := by
+      intro U hU V hV hn x hx y hy
+      have hle : 1+2*S.mesh ≤ R := by dsimp [R]; positivity
+      exact hle.trans (hGs i U hU V hV hn x hx y hy)
+    exact (absorb_metric (S.old i) (G i) S.mesh 1 S.nonneg (S.bounded i) h
+      ⟨D+2*R, hGb i⟩).2
+  have hbound (i : Fin (n+1)) (U : Set X) (hU : U ∈ H i) :
+      ∀ x ∈ U, ∀ y ∈ U, dist x y ≤ 2*S.mesh+D+2*R := by
+    obtain ⟨V, hV, rfl⟩ := hU
+    intro x hx y hy
+    obtain ⟨a, ha, hxa⟩ := absorb_close (S.old i) S.mesh S.nonneg (S.bounded i) V hx
+    obtain ⟨b, hb', hyb⟩ := absorb_close (S.old i) S.mesh S.nonneg (S.bounded i) V hy
+    have h1 := dist_triangle x a y
+    have h2 := dist_triangle a b y
+    rw [dist_comm b y] at h2
+    have h3 := hGb i V hV a ha b hb'
+    linarith
+  have hnest (i : Fin (n+1)) (U : Set X) (hU : U ∈ S.old i) (V : Set X)
+      (hV : V ∈ H i) (hm : Meets U V) : U ⊆ V := by
+    obtain ⟨W, _, rfl⟩ := hV
+    exact absorb_laminar (S.old i) (S.laminar i) W U hU hm
+  have heq (i : Fin (n+1)) (U : Set X) (hU : U ∈ H i) (V : Set X)
+      (hV : V ∈ H i) (hm : Meets U V) : U = V := by
+    by_contra hn
+    obtain ⟨x, hx, hy⟩ := hm
+    have h := hsep i U hU V hV hn x hx x hy
+    rw [dist_self] at h
+    norm_num at h
+  let M : ℝ := 2*S.mesh+D+2*R
+  have hM : S.mesh ≤ M := by dsimp [M]; have := S.nonneg; linarith
+  let T : HierarchyState X n := {
+    old := fun i => S.old i ∪ H i
+    last := H
+    mesh := M
+    nonneg := S.nonneg.trans hM
+    bounded := by
+      intro i U hU x hx y hy
+      rcases hU with hU | hU
+      · exact (S.bounded i U hU x hx y hy).trans hM
+      · exact hbound i U hU x hx y hy
+    laminar := by
+      intro i U hU V hV hm
+      rcases hU with hU | hU
+      · rcases hV with hV | hV
+        · exact S.laminar i U hU V hV hm
+        · exact Or.inl (hnest i U hU V hV hm)
+      · rcases hV with hV | hV
+        · obtain ⟨x, hx, hy⟩ := hm
+          exact Or.inr (hnest i V hV U hU ⟨x, hy, hx⟩)
+        · have h := heq i U hU V hV hm
+          subst V
+          exact Or.inl (fun _ h => h)
+    lastSub := fun _ _ h => Or.inr h
+  }
+  refine ⟨T, hM, fun _ _ h => Or.inl h, hnest, heq, ?_⟩
+  intro x y hxy
+  obtain ⟨i, U, hU, hx, hy⟩ := hGc x y hxy
+  exact ⟨i, absorb (S.old i) U, ⟨U, hU, rfl⟩,
+    absorb_contains (S.old i) U hx, absorb_contains (S.old i) U hy⟩
+
+/-- Build the infinite hierarchy by dependent choices of legal extensions;
+the mesh bounds and cofinal pair radii also control the reconstructed metric. -/
+theorem colored_hierarchy (hc : ColoredCovers X n) :
+    ∃ (F : ℕ → Fin (n+1) → Set (Set X)) (D : ℕ → ℝ),
+      (∀ x y, ∃ k, Within F k x y) ∧
+      (∀ x, Within F 0 x x) ∧
+      (∀ x y, Within F 0 x y → x = y) ∧
+      (∀ k x y z, Within F k x y → Within F k y z → Within F (k+1) x z) ∧
+      (∀ k l i U V, k ≤ l → U ∈ F k i → V ∈ F l i → Meets U V → U ⊆ V) ∧
+      (∀ k x y, Within F k x y → dist x y ≤ D k) ∧
+      (∀ k x y, dist x y < (k : ℝ) → Within F (k+1) x y) := by
+  classical
+  choose next hn using fun (k : ℕ) (S : HierarchyState X n) => grow_hierarchy hc S k
+  let S : ℕ → HierarchyState X n := Nat.rec (initialHierarchy X n) (fun k prev => next k prev)
+  let F : ℕ → Fin (n+1) → Set (Set X) := fun k => (S k).last
+  have step (k : ℕ) :
+      (S k).mesh ≤ (S (k+1)).mesh ∧
+      (∀ i, (S k).old i ⊆ (S (k+1)).old i) ∧
+      (∀ i U, U ∈ (S k).old i → ∀ V ∈ F (k+1) i, Meets U V → U ⊆ V) ∧
+      (∀ i U, U ∈ F (k+1) i → ∀ V ∈ F (k+1) i, Meets U V → U = V) ∧
+      (∀ x y : X, dist x y < 2*(S k).mesh+(k : ℝ)+2 →
+        ∃ i U, U ∈ F (k+1) i ∧ x ∈ U ∧ y ∈ U) := hn k (S k)
+  have hm (i : Fin (n+1)) : Monotone (fun k => (S k).old i) :=
+    monotone_nat_of_le_succ (fun k => (step k).2.1 i)
+  have hb (k : ℕ) (x y : X) (h : Within F k x y) : dist x y ≤ (S k).mesh := by
+    obtain ⟨l, hl, i, U, hU, hx, hy⟩ := h
+    exact (S k).bounded i U (hm i hl ((S l).lastSub i hU)) x hx y hy
+  have hco (k : ℕ) (x y : X) (h : dist x y < (k : ℝ)) : Within F (k+1) x y := by
+    have h' : dist x y < 2*(S k).mesh+(k : ℝ)+2 := by have := (S k).nonneg; linarith
+    obtain ⟨i, U, hU, hx, hy⟩ := (step k).2.2.2.2 x y h'
+    exact ⟨k+1, le_rfl, i, U, hU, hx, hy⟩
+  refine ⟨F, fun k => (S k).mesh, ?_, ?_, ?_, ?_, ?_, hb, hco⟩
+  · intro x y
+    obtain ⟨k, hk⟩ := exists_nat_gt (dist x y)
+    exact ⟨k+1, hco k x y hk⟩
+  · intro x
+    exact ⟨0, le_rfl, ⟨0, Nat.zero_lt_succ n⟩, {x}, ⟨x, rfl⟩, by simp, by simp⟩
+  · intro x y hw
+    have h := hb 0 x y hw
+    change dist x y ≤ 0 at h
+    exact dist_le_zero.mp h
+  · intro k x y z hxy hyz
+    have h : dist x z < 2*(S k).mesh+(k : ℝ)+2 := by
+      have h1 := hb k x y hxy
+      have h2 := hb k y z hyz
+      have h3 := dist_triangle x y z
+      have h4 : (0 : ℝ) ≤ k := by positivity
+      linarith
+    obtain ⟨i, U, hU, hx, hz⟩ := (step k).2.2.2.2 x z h
+    exact ⟨k+1, le_rfl, i, U, hU, hx, hz⟩
+  · intro k l i U V hkl hU hV hmeet
+    by_cases he : k = l
+    · subst l
+      cases k with
+      | zero =>
+        obtain ⟨a, rfl⟩ := hU
+        obtain ⟨b, rfl⟩ := hV
+        obtain ⟨x, hx, hy⟩ := hmeet
+        have h : a = b := (Set.mem_singleton_iff.mp hx).symm.trans (Set.mem_singleton_iff.mp hy)
+        subst b
+        exact fun _ h => h
+      | succ k =>
+        have h := (step k).2.2.2.1 i U hU V hV hmeet
+        subst V
+        exact fun _ h => h
+    · cases l with
+      | zero => omega
+      | succ l =>
+        have hkl' : k ≤ l := by omega
+        exact (step l).2.2.1 i U (hm i hkl' ((S k).lastSub i hU)) V hV hmeet
+
+end HierarchyConstruction
+#print axioms grow_hierarchy
+#print axioms colored_hierarchy
+end NagataCertificates
