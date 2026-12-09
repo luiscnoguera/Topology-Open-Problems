@@ -1258,6 +1258,7 @@ theorem weight_nonneg (p : A → A → ℝ) (hp : Pseudo p) (i : Fin 7) :
 /-- Every four-point pseudometric is a nonnegative combination of the
 seven cut metrics; this explicit coefficient formula avoids polyhedral
 assumptions or floating-point calculations. -/
+set_option linter.unusedTactic false in
 theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
     p = ∑ i : Fin 7, weight p i • test (cutIndex i) := by
   obtain ⟨_,hz,hs,_⟩ := hp
@@ -1276,7 +1277,7 @@ theorem cut_decomposition (p : A → A → ℝ) (hp : Pseudo p) :
   all_goals first
     | exact hz _
     | (try rw [hs 1 0]); (try rw [hs 2 0]); (try rw [hs 3 0]);
-      (try rw [hs 2 1]); (try rw [hs 3 1]); (try rw [hs 3 2]); ring
+      (try rw [hs 2 1]); (try rw [hs 3 1]); (try rw [hs 3 2]); ring <;> first | rfl | exact hs _ _
 
 theorem U_sum (s : Finset (Fin 7)) (p : Fin 7 → A → A → ℝ) :
     U (∑ i ∈ s, p i)=∑ i ∈ s, U (p i) := by
