@@ -41,14 +41,14 @@ theorem adjust_nonpos (D : StarData A) (prev : Option (Letter A)) (a : Letter A)
   | none => simp [adjust]
   | some p =>
     rcases p with ⟨x,c⟩
-    cases b <;> cases c <;> simp [adjust] <;> linarith [D.cap x a]
+    cases b <;> cases c <;> simp [adjust]; linarith [D.cap x a]
 
 theorem start_le (D : StarData A) (prev : Option (Letter A)) (l : List (Letter A)) :
     costFrom D.d D.s prev l ≤ cost D.d D.s l := by
   cases l with
   | nil => simp [cost,costFrom]
   | cons a l =>
-    simp only [cost,costFrom,adjust]
+    change D.s a.1 + adjust D.d D.s prev a + costFrom D.d D.s (some a) l ≤ D.s a.1 + 0 + costFrom D.d D.s (some a) l
     linarith [adjust_nonpos D prev a]
 
 theorem cost_append_from (D : StarData A) (prev : Option (Letter A))
@@ -75,7 +75,7 @@ theorem cancel_head (D : StarData A) (prev : Option (Letter A))
   | none =>
     cases l with
     | nil =>
-      cases b <;> simp [costFrom,adjust,D.dz] <;> linarith [D.sn a]
+      cases b <;> simp [costFrom,adjust,D.dz]; linarith [D.sn a]
     | cons q l =>
       rcases q with ⟨y,c⟩
       cases b <;> cases c <;>
@@ -124,7 +124,7 @@ theorem adjust_add (d e : A → A → ℝ) (s t : A → ℝ)
   | none => simp [adjust]
   | some p =>
     rcases p with ⟨x,c⟩
-    cases b <;> cases c <;> simp [adjust,Pi.add_apply] <;> ring
+    cases b <;> cases c <;> simp [adjust,Pi.add_apply]; ring
 
 theorem cost_add_from (d e : A → A → ℝ) (s t : A → ℝ)
     (p : Option (Letter A)) (l : List (Letter A)) :
@@ -147,7 +147,7 @@ theorem adjust_smul (r : ℝ) (d : A → A → ℝ) (s : A → ℝ)
   | none => simp [adjust]
   | some p =>
     rcases p with ⟨x,c⟩
-    cases b <;> cases c <;> simp [adjust,Pi.smul_apply,smul_eq_mul] <;> ring
+    cases b <;> cases c <;> simp [adjust,Pi.smul_apply,smul_eq_mul]; ring
 
 theorem cost_smul_from (r : ℝ) (d : A → A → ℝ) (s : A → ℝ)
     (p : Option (Letter A)) (l : List (Letter A)) :
