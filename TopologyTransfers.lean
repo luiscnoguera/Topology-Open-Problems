@@ -431,3 +431,91 @@ end EfimovBridge
 #print axioms ultrafilter_copy_iff_full_trace
 #print axioms efimov_trace_reduction
 end TopologyTransfers
+
+
+namespace TopologyTransfers
+
+section FiniteTrace
+variable {X : Type u} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+
+/-- Finite tests of full trace cannot distinguish any injective sequence
+in a compact Hausdorff space with a clopen basis from a beta-N sequence. -/
+theorem finite_trace_realized (hb : ClopenBasis (X := X)) (s : ℕ → X)
+    (hi : Function.Injective s) (I J : Set ℕ)
+    (hI : I.Finite) (hJ : J.Finite) (hd : Disjoint I J) :
+    ∃ U : Set X, IsClopen U ∧
+      (∀ n ∈ I, s n ∈ U) ∧ (∀ n ∈ J, s n ∉ U) := by
+  have hdis : Disjoint (s '' I) (s '' J) := by
+    apply Set.disjoint_left.mpr
+    rintro x ⟨i, hiI, rfl⟩ ⟨j, hjJ, he⟩
+    have heq : j = i := hi he
+    subst j
+    exact Set.disjoint_left.mp hd hiI hjJ
+  obtain ⟨U, hU, h1, h2⟩ := clopen_separator hb
+    (hI.image s).isClosed (hJ.image s).isClosed hdis
+  exact ⟨U, hU, fun n hn => h1 ⟨n, hn, rfl⟩,
+    fun n hn hmem => h2 hmem ⟨n, hn, rfl⟩⟩
+
+end FiniteTrace
+
+section PairCountermodel
+
+/-- An algebra of traces allowing finite exceptions to equality
+on the pairs (2n,2n+1). This is a combinatorial countermodel, not
+a construction of an Efimov compactum. -/
+def PairTrace (A : Set ℕ) : Prop :=
+  ∃ N : ℕ, ∀ n ≥ N, (2*n ∈ A ↔ 2*n+1 ∈ A)
+
+theorem pairTrace_compl {A : Set ℕ} (h : PairTrace A) : PairTrace Aᶜ := by
+  obtain ⟨N, hN⟩ := h
+  exact ⟨N, fun n hn => not_congr (hN n hn)⟩
+
+theorem pairTrace_union {A B : Set ℕ} (hA : PairTrace A) (hB : PairTrace B) :
+    PairTrace (A ∪ B) := by
+  obtain ⟨N, hN⟩ := hA
+  obtain ⟨M, hM⟩ := hB
+  refine ⟨max N M, ?_⟩
+  intro n hn
+  exact or_congr (hN n ((le_max_left _ _).trans hn))
+    (hM n ((le_max_right _ _).trans hn))
+
+theorem pairTrace_finset (A : Finset ℕ) : PairTrace (A : Set ℕ) := by
+  refine ⟨A.sup id + 1, ?_⟩
+  intro n hn
+  have h1 : 2*n ∉ A := by
+    intro h
+    have hle : 2*n ≤ A.sup id := Finset.le_sup (f := id) h
+    omega
+  have h2 : 2*n+1 ∉ A := by
+    intro h
+    have hle : 2*n+1 ≤ A.sup id := Finset.le_sup (f := id) h
+    omega
+  simp [h1, h2]
+
+theorem pairTrace_not_full :
+    ¬ PairTrace {n : ℕ | n % 2 = 0} := by
+  rintro ⟨N, hN⟩
+  have h := hN N le_rfl
+  change (2*N) % 2 = 0 ↔ (2*N+1) % 2 = 0 at h
+  omega
+
+/-- Every trace on the even subsequence is realized by a saturated
+set of pairs, although the entire algebra is proper. -/
+theorem pairTrace_even_full (S : Set ℕ) :
+    ∃ A : Set ℕ, PairTrace A ∧ ∀ n, 2*n ∈ A ↔ n ∈ S := by
+  refine ⟨{m | m / 2 ∈ S}, ⟨0, ?_⟩, ?_⟩
+  · intro n hn
+    change (2*n)/2 ∈ S ↔ (2*n+1)/2 ∈ S
+    have h : (2*n)/2 = (2*n+1)/2 := by omega
+    rw [h]
+  · intro n
+    change (2*n)/2 ∈ S ↔ n ∈ S
+    have h : (2*n)/2 = n := by omega
+    rw [h]
+
+end PairCountermodel
+#print axioms finite_trace_realized
+#print axioms pairTrace_finset
+#print axioms pairTrace_not_full
+#print axioms pairTrace_even_full
+end TopologyTransfers
