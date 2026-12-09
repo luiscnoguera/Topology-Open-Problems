@@ -23,6 +23,7 @@ These are not additional solved numbered book problems. Each directory gives the
 | [Stretched cut basis](StretchCutBasis/README.md) | lambda <= K Lambda for a cut certificate of stretch K; finite tree corollary | [48402238124](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48402238124) |
 | [P1011 countable fibers](InverseFiber/README.md) | (Hereditary) separability when the idempotent set is countable | [48407131544](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48407131544) |
 | [P1012 compact closure](CompactApprox/README.md) | AC iff one-step idempotence in weak AC-spaces; exclusion criterion | [48406667631](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48406667631) |
+| [P20 rectangular network](RectangularNetwork/README.md) | Sigma-compact GO-space with countable rectangular off-diagonal cover is metrizable | [48421205304](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48421205304) |
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
 

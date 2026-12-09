@@ -38,7 +38,7 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P17 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P17/README.md) |
 | P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P18/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
-| P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | Conditional examples stated in book; current status audit pending |
+| P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | [Sigma-compact case excluded in Lean](solved/derived/RectangularNetwork/README.md); general question unresolved here |
 | P23–P32 | Q14–Q21 | Domain representation, compact subsets, weak perfection, trees, separating families | Literature audit pending |
 
 ## Status rules

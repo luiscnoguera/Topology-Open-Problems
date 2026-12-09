@@ -50,3 +50,7 @@ The checked [P1010 transfer](../solved/derived/LipExtension/README.md) extends p
 Coarse reindexing is now checked: [rank transfer archive](../solved/derived/CoarseRank/README.md), CI 48380575181. It transports every ordinal upper bound via a strictly increasing scale control.
 
 The strengthened laminar hierarchy now yields [P1007's coarse integer-metric characterization](../solved/P1007/README.md), CI 48380853882. Same-color separation above the accumulated mesh gives diameter <=k and separation >=k in the level metric. Prior Sawicki remetrization is acknowledged; original topology is not preserved in general.
+
+## Ordered cuts and compact networks
+
+[P18](../solved/P18/README.md) uses a countable family of compact separating rectangles but retains uncountably many isolated points. [P19](../solved/P19/README.md) uses cut witnesses and countable selection. [P20](../solved/derived/RectangularNetwork/README.md) makes compactness a finite certificate extraction rule: local exclusion constraints can be compressed to finite intersections. Convex hull then reconstructs an open basis. CI 48421205304 verifies this transfer. Density off the diagonal is not a covering of the entire off-diagonal; the distinction matters.
