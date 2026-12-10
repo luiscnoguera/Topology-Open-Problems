@@ -36,7 +36,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 2 | 13 | 129 | D-spaces | PARTIAL — D-space local Q1 |
 | 2 | 14 | 135 | Remainder of N | UNEXAMINED — full printed chapter required |
 | 2 | 15 | 143 | Stratifiability | UNEXAMINED — full printed chapter required |
-| 2 | 16 | 151 | Perfect compacta | UNEXAMINED — full printed chapter required |
+| 2 | 16 | 151 | Perfect compacta | PARTIAL — Q3/P365, p.152, common quotient obstruction; remaining statements not audited |
 | 2 | 17 | 161 | Hyperspace selections | UNEXAMINED — full printed chapter required |
 | 2 | 18 | 171 | Efimov | PARTIAL — Efimov core; further questions not enumerated |
 | 2 | 19 | 179 | MAD families | UNEXAMINED — full printed chapter required |
@@ -92,7 +92,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 9 | 69 | 737 | Madrid | UNEXAMINED — full printed chapter required |
 | 9 | 70 | 743 | Universal spaces | UNEXAMINED — full printed chapter required |
 
-Coverage counts: 70/70 chapter locators; 8 chapters with some statement-level work (1,2,3,10,13,18,23,60), 62 without confirmed statement-level work in this inventory. This conservative count does not deny other historical leads. 0/70 certified complete per-problem literature and certificate audit; denominator of all subquestions still unknown. P995 remains a literature lead without a verified chapter locator. Correct prior chapter 1 grouping: printed p.3 Q1 carries P1–P2; its equivalence clause is not separately numbered; Q2 carries P3. Do not treat prior P1–P3/Q1 row as authoritative.
+Coverage counts: 70/70 chapter locators; 9 chapters with some statement-level work (1,2,3,10,13,16,18,23,60), 61 without confirmed statement-level work in this inventory. This conservative count does not deny other historical leads. 0/70 certified complete per-problem literature and certificate audit; denominator of all subquestions still unknown. P995 remains a literature lead without a verified chapter locator. Correct prior chapter 1 grouping: printed p.3 Q1 carries P1–P2; its equivalence clause is not separately numbered; Q2 carries P3. Do not treat prior P1–P3/Q1 row as authoritative.
 
 ## Chapter 3 — exact marginal number / local question crosswalk
 
@@ -310,3 +310,12 @@ Historical checkpoint (superseded for P1011(b)/(c) by current status above): **P
 [CI 48608685669](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669), job 149374701196, exact source commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, archived in main 076b7f1b7a3eeae31e74fd88fe33a3957bb6e678. Ten new standard-axiom audits, full file green. Topology equality iff finite certificate compression; open embedding preserves consonance in restriction direction; generic point makes all tests trivial or singleton for targets with symmetric specialization. Integrated universal_detector_characterization iff SierpinskiPair for every domain in witness universe, assuming hx : ¬ Consonant X (external known Q witness from printed book p.19; not internally formalized). Printed Q8 p.18 imposes no separation restrictions; p.17 explicitly defines compactness without separation; written pair/subspace and partition topology crosswalk. P62 general iff and P63 exact Alexandroff case mathematically closed; not claim self-contained Lean proof of Q dissonance. [Proof](solved/P62-P63/README.md). P76 partial only; R case for completely regular domains is published (Dolecki–Mynard Prop.2.4). Priority unestablished.
 
 P28 successor well-orders candidate 9e7e53c629fc1532cd647d7910e25a6861c38ad4, CI 48608938815; pending audit. General P28 open.
+
+
+## Chapter 16 — first statement-level entry
+
+| ID | Printed page | Local question | Original target | State |
+|---|---:|---|---|---|
+| P365 | 152 | 3 (*) | Under Woodin (*), must a perfect compact product have a metrizable factor? | EXAMINED, partial written ZFC obstruction: any common Hausdorff quotient is metrizable; general (*) case unverified, Lean candidate 48612187589 |
+
+[Printed crosswalk, hypotheses and proof](research/ch16-common-quotient-and-P28-cofinal.md). Printed text and author manuscript checked; printed screenshot unavailable. Chapter16 other questions still not individually audited. P28 cofinal wellorder candidate also documented there; only successor case green, not general classification.

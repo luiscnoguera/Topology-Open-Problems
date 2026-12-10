@@ -135,3 +135,6 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 
 
 **P1011(d) — negative ZFC answers for all six classes:** [written proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1011/P1011d.md), [formal core CI 48587755082](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082). Fragmentability, RN and countable-support embedding obstructions are checked in Lean; Eberlein, Gul'ko and Rosenthal class bridges remain written. All four lettered questions now have mathematical answers; (b) and hereditary (c) were subsequently verified, while the specified (d) bridges remain written; priority not established.
+
+
+**Nuevo capítulo examinado:** [P365, capítulo 16](research/ch16-common-quotient-and-P28-cofinal.md), obstrucción por cociente común, demostración escrita y Lean pendiente. Cobertura conservadora: 70 capítulos localizados, 9 con examen de algún enunciado, ninguno auditado íntegramente. P28 cofinal sin máximo: nuevo candidato parcial; no confundir con caso sucesor ya verificado.
