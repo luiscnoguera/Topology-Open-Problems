@@ -4015,3 +4015,114 @@ theorem CCC_of_centralSpace (D : InverseData S) (hc : Continuous D.inv)
 #print axioms central_translates_closure_eq
 #print axioms CCC_of_centralSpace
 end InverseFiber
+
+
+namespace FiniteMeetCapacity
+open Set Topology
+universe w
+variable {E : Type w} [SemilatticeInf E]
+
+def meetTuple : (n : ℕ) → (Fin (n+1) → E) → E
+  | 0, a => a 0
+  | n+1, a => a 0 ⊓ meetTuple n (fun i => a i.succ)
+
+theorem meetTuple_le (n : ℕ) (a : Fin (n+1) → E) (i : Fin (n+1)) :
+    meetTuple n a ≤ a i := by
+  induction n with
+  | zero =>
+    have he : i=0 := Subsingleton.elim _ _
+    rw [he]
+    exact le_rfl
+  | succ n ih =>
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact inf_le_left
+    · exact inf_le_right.trans (ih _ j)
+
+theorem meetTuple_const (n : ℕ) (e : E) :
+    meetTuple n (fun _ => e)=e := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [meetTuple,ih,inf_idem]
+
+variable [TopologicalSpace E]
+
+theorem meetTuple_cont (hm : Continuous (fun p : E×E => p.1 ⊓ p.2)) (n : ℕ) :
+    Continuous (meetTuple n : (Fin (n+1) → E) → E) := by
+  induction n with
+  | zero => exact continuous_apply 0
+  | succ n ih =>
+    exact hm.comp ((continuous_apply 0).prodMk
+      (ih.comp (continuous_pi fun j => continuous_apply j.succ)))
+
+/-- A fixed number of meets can be controlled by one neighborhood.
+No neighborhood is required to be closed under all finite meets. -/
+theorem finite_meet_neighborhood (hm : Continuous (fun p : E×E => p.1 ⊓ p.2))
+    (n : ℕ) (e : E) (V : Set E) (hV : IsOpen V) (he : e∈V) :
+    ∃ W : Set E, IsOpen W ∧ e∈W ∧
+      ∀ a : Fin (n+1) → E, (∀ j, a j∈W) → meetTuple n a∈V := by
+  let O := meetTuple n ⁻¹' V
+  have ho : IsOpen O := hV.preimage (meetTuple_cont hm n)
+  have hmem : (fun _ : Fin (n+1) => e) ∈ O := by
+    change meetTuple n (fun _ => e) ∈ V
+    rwa [meetTuple_const]
+  obtain ⟨F,U,hU,hsub⟩ := isOpen_pi_iff.mp ho _ hmem
+  let W := ⋂ j : F, U j.val
+  refine ⟨W,isOpen_iInter_of_finite (fun j : F => (hU j.val j.property).1),?_,?_⟩
+  · exact mem_iInter.mpr (fun j : F => (hU j.val j.property).2)
+  · intro a ha
+    exact hsub (fun j hj => mem_iInter.mp (ha j) ⟨j,hj⟩)
+
+/-- Countable finite-arity lower certificates. A local positive mass
+bound need only hold on lower traces; no single countable dense union
+of fibers is assumed. -/
+theorem countable_of_finite_capacity [SecondCountableTopology E]
+    (hm : Continuous (fun p : E×E => p.1 ⊓ p.2))
+    {I : Type w} (e : I → E) (V : I → Set E) (n : I → ℕ)
+    (hV : ∀ i, IsOpen (V i)) (he : ∀ i, e i∈V i)
+    (hcap : ∀ (k : ℕ) (a : Fin (k+1) → I), Function.Injective a →
+      (∀ j, n (a j)=k) → ∀ f : E,
+      (∀ j, f∈V (a j) ∧ f≤e (a j)) → False) :
+    Countable I := by
+  classical
+  obtain ⟨B,hB,_,hb⟩ := exists_countable_basis E
+  have hw (i : I) : ∃ b : B, e i∈b.val ∧
+      ∀ a : Fin (n i+1) → E, (∀ j, a j∈b.val) → meetTuple (n i) a∈V i := by
+    obtain ⟨W,hW,heW,h⟩ := finite_meet_neighborhood hm (n i) (e i) (V i) (hV i) (he i)
+    obtain ⟨b,hbB,heb,hbW⟩ := hb.exists_subset_of_mem_open heW hW
+    exact ⟨⟨b,hbB⟩,heb,fun a ha => h a (fun j => hbW (ha j))⟩
+  choose b heb hmeet using hw
+  letI : Countable B := hB.to_subtype
+  let L (c : ℕ × B) : Set I := {i | (n i,b i)=c}
+  have hfin (c : ℕ × B) : (L c).Finite := by
+    by_contra h
+    let a (j : Fin (c.1+1)) : I := ((Set.Infinite.natEmbedding (L c) h) j.val).val
+    have ha : Function.Injective a := by
+      intro j k heq
+      apply Fin.ext
+      exact (Set.Infinite.natEmbedding (L c) h).injective (Subtype.ext heq)
+    have hc (j : Fin (c.1+1)) : (n (a j),b (a j))=c :=
+      ((Set.Infinite.natEmbedding (L c) h) j.val).property
+    have hn (j : Fin (c.1+1)) : n (a j)=c.1 := congrArg Prod.fst (hc j)
+    have hb' (j : Fin (c.1+1)) : b (a j)=c.2 := congrArg Prod.snd (hc j)
+    let g : Fin (c.1+1) → E := e ∘ a
+    have hg (j : Fin (c.1+1)) : g j ∈ c.2.val := by
+      simpa [g,hb' j] using heb (a j)
+    let f := meetTuple c.1 g
+    apply hcap c.1 a ha hn f
+    intro j
+    refine ⟨?_,meetTuple_le c.1 g j⟩
+    have hh := hmeet (a j)
+    rw [hn j,hb' j] at hh
+    exact hh g hg
+  have hcov : (univ : Set I) ⊆ ⋃ c : ℕ × B, L c :=
+    fun i _ => mem_iUnion.mpr ⟨(n i,b i),rfl⟩
+  letI : Countable (univ : Set I) := ((Set.countable_iUnion (fun c => (hfin c).countable)).mono hcov).to_subtype
+  exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+    fun i j h => congrArg Subtype.val h).countable
+
+#print axioms meetTuple_le
+#print axioms meetTuple_const
+#print axioms meetTuple_cont
+#print axioms finite_meet_neighborhood
+#print axioms countable_of_finite_capacity
+end FiniteMeetCapacity
