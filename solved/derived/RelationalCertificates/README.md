@@ -71,3 +71,11 @@ Final CI 48454413055 verified four more audits, exact blob `aa7f5bdc1fc59b753146
 ## P28: exact convex quotient criterion
 
 [CI 48477458303](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48477458303) SUCCESS, job 148916435056, source commit 8a8e3d8b487a51e710668520ca43389119f7d1d5, blob 6a78207c6df3c124f3ef0ef10a90f63a8a10d1bf, main e54668a090af3f4b42c9ae4ffaa472c21ac93fae. Six standard-axiom audits. For any monotone surjection q:A→J from nonempty real order A, the two-level tree has the required branch order and avoids copies of A among siblings iff neither J nor a fiber contains an ordered copy of A. The uncountable P29 case supplies a separate sufficient condition with no quotient assumption. P28 general classification remains open here. Main aggregate 48477933514 SUCCESS.
+
+## Grafting and diagonal-cut compression
+
+[CI 48480162033](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033) SUCCESS, job 148925482191, branch commit 284d0bc59af2054a0a003ccdf74c772afc658c0c, blob d04e4c5dbc784e2da3b17124c4f94cd656c5d0a1, main archive ca72e3e560d4f702c812079a619fe9131d8708e3. All fourteen new audits standard axioms only; 172 printed axiom audits across the file.
+
+Seven BranchCategory.Graft audits: orderedTree, join_maximal, maximal_join, joinEquiv, no_copy, representation, P28_graft. A monotone quotient can be represented by grafting arbitrary local well-founded ordered trees under roots. Maximal branches and strict lex order are preserved; avoiding A in J and in each local sibling set suffices, without requiring each fiber to avoid A as an order. P28 general still open.
+
+Seven DiagonalRepair audits: countable_separation, separated_intervals_countable, countable_cut_probes, countable_ray_certificates, uncountable_ray_crossing, ray_crossing_smallDiag, P27_order_topology. Small diagonal and Lindelöf pass from a GO-space to its order topology. [P27 affirmative written proof with external metrization bridge](../../P27/README.md). No full Lean metrization theorem claimed.
