@@ -8802,3 +8802,150 @@ theorem dual_wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
 #print axioms reverse_classification
 #print axioms dual_wellorder_classification
 end BranchCategory.WellOrderClassification
+
+
+namespace FunctionCertificates
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+/-- A basis of clopen sets, with no separation axiom required. -/
+def ClopenBasis (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ U : Set X, IsOpen U → ∀ x ∈ U,
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ x ∈ V ∧ V ⊆ U
+
+theorem finite_clopen_union (F : Finset (Set X))
+    (hF : ∀ V∈F, IsOpen V ∧ IsClosed V) :
+    IsOpen (⋃₀ (↑F : Set (Set X))) ∧ IsClosed (⋃₀ (↑F : Set (Set X))) := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => simp
+  | @insert V F hVF ih =>
+    obtain ⟨ho,hc⟩ := ih (fun U h => hF U (Finset.mem_insert_of_mem h))
+    obtain ⟨hVo,hVc⟩ := hF V (Finset.mem_insert_self _ _)
+    rw [Finset.coe_insert,sUnion_insert]
+    exact ⟨hVo.union ho,hVc.union hc⟩
+
+theorem clopen_family_member (hb : ClopenBasis X) (H : Set (Set X))
+    (hH : CompactFamily H) (U : Set X) (hU : U∈H) :
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ V ⊆ U ∧ V∈H := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ IsClosed V ∧ V⊆U}
+  have he : ⋃₀ C = U := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      exact hV.2.2 hxV
+    · intro x hx
+      obtain ⟨V,ho,hc,hxV,hsub⟩ := hb U (hH.1 U hU) x hx
+      exact mem_sUnion.mpr ⟨V,⟨ho,hc,hsub⟩,hxV⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 C (fun V hV => hV.1) (he.symm ▸ hU)
+  obtain ⟨ho,hc⟩ := finite_clopen_union F (fun V hV => ⟨(hF V hV).1,(hF V hV).2.1⟩)
+  refine ⟨⋃₀ (↑F : Set (Set X)),ho,hc,?_,hFH⟩
+  intro x hx
+  obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+  exact (hF V hV).2.2 hxV
+
+theorem compact_clopen_neighborhood (hb : ClopenBasis X)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hsub : K⊆U) :
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ K⊆V ∧ V⊆U := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ IsClosed V ∧ V⊆U}
+  have hcov : K ⊆ ⋃ v : C, v.val := by
+    intro x hx
+    obtain ⟨V,ho,hc,hxV,hVU⟩ := hb U hU x (hsub hx)
+    exact mem_iUnion.mpr ⟨⟨V,ho,hc,hVU⟩,hxV⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun v : C => v.val)
+    (fun v => v.property.1) hcov
+  let T : Finset (Set X) := F.image Subtype.val
+  have hT (V : Set X) (hV : V∈T) : V∈C := by
+    obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp hV
+    exact v.property
+  obtain ⟨ho,hc⟩ := finite_clopen_union T (fun V hV => ⟨(hT V hV).1,(hT V hV).2.1⟩)
+  refine ⟨⋃₀ (↑T : Set (Set X)),ho,hc,?_,?_⟩
+  · intro x hx
+    obtain ⟨v,hv⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨hvF,hxv⟩ := mem_iUnion.mp hv
+    exact mem_sUnion.mpr ⟨v.val,Finset.mem_image.mpr ⟨v,hvF,rfl⟩,hxv⟩
+  · intro x hx
+    obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+    exact (hT V hV).2.2 hxV
+
+theorem clopen_indicator_cont (p q : Z) (V : Set X)
+    (ho : IsOpen V) (hc : IsClosed V) : Continuous (indicator p q V) := by
+  classical
+  apply continuous_def.mpr
+  intro W _
+  by_cases hp : p∈W <;> by_cases hq : q∈W
+  · have he : indicator p q V ⁻¹' W = univ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact isOpen_univ
+  · have he : indicator p q V ⁻¹' W = V := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rwa [he]
+  · have he : indicator p q V ⁻¹' W = Vᶜ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact hc.isOpen_compl
+  · have he : indicator p q V ⁻¹' W = ∅ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact isOpen_empty
+
+/-- Merge only the parts inside a closed V; any intermediate set D
+between K and V agrees with V on every original compact test. -/
+theorem clopen_merge (V : Set X) (hc : IsClosed V)
+    (F : Finset (Set X × Set Z)) (hF : ∀ t∈F, IsCompact t.1) :
+    ∃ K : Set X, IsCompact K ∧ K⊆V ∧
+      ∀ t∈F, t.1∩V ⊆ K := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => exact ⟨∅,isCompact_empty,empty_subset _,by simp⟩
+  | @insert t F ht ih =>
+    obtain ⟨K,hK,hKV,hall⟩ := ih (fun s hs => hF s (Finset.mem_insert_of_mem hs))
+    refine ⟨K ∪ (t.1∩V),hK.union ((hF t (Finset.mem_insert_self _ _)).inter_right hc),
+      union_subset hKV inter_subset_right,?_⟩
+    intro s hs x hx
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact Or.inr hx
+    · exact Or.inl (hall s hs hx)
+
+/-- P76: every target with an open distinguishing two points detects
+consonance on domains with a clopen basis. No specialization condition. -/
+theorem clopen_domain_detector (hb : ClopenBasis X) (p q : Z)
+    (W : Set Z) (hW : IsOpen W) (hp : p∈W) (hq : q∉W) :
+    coTopology X Z = isTopology X Z ↔ Consonant X := by
+  classical
+  constructor
+  · intro h
+    have hcomp := compresses_iff_topologies.mpr h
+    intro H hH U hU
+    obtain ⟨V,hVo,hVc,hVU,hVH⟩ := clopen_family_member hb H hH U hU
+    have he (D : Set X) : indicator p q D ⁻¹' W = D := by
+      ext x; by_cases hx : x∈D <;> simp [indicator,hx,hp,hq]
+    obtain ⟨F,hF,hall⟩ := hcomp H hH W hW (indicator p q V)
+      (clopen_indicator_cont p q V hVo hVc) (by rwa [he])
+    obtain ⟨K,hK,hKV,hmerge⟩ := clopen_merge V hVc F (fun t ht => (hF t ht).1)
+    refine ⟨K,hK,hKV.trans hVU,?_⟩
+    intro O hO hKO
+    obtain ⟨D,hDo,hDc,hKD,hDsub⟩ := compact_clopen_neighborhood hb K (O∩V)
+      hK (hO.inter hVo) (subset_inter hKO hKV)
+    have htest : ∀ t∈F, MapsTo (indicator p q D) t.1 t.2 := by
+      intro t ht x hx
+      have h := (hF t ht).2.2 hx
+      by_cases hxV : x∈V
+      · have hxD : x∈D := hKD (hmerge t ht ⟨hx,hxV⟩)
+        simpa [indicator,hxD,hxV] using h
+      · have hxD : x∉D := fun hm => hxV (hDsub hm).2
+        simpa [indicator,hxD,hxV] using h
+    have hDH := hall (indicator p q D) (clopen_indicator_cont p q D hDo hDc) htest
+    rw [he] at hDH
+    exact hH.2.1 D hDH O hO (hDsub.trans inter_subset_left)
+  · exact consonance_all_targets
+
+#print axioms finite_clopen_union
+#print axioms clopen_family_member
+#print axioms compact_clopen_neighborhood
+#print axioms clopen_indicator_cont
+#print axioms clopen_merge
+#print axioms clopen_domain_detector
+end FunctionCertificates
