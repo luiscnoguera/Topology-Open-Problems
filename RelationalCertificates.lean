@@ -11291,3 +11291,261 @@ theorem tet_joint :
 #print axioms tet_individual_two
 #print axioms tet_joint
 end PersistenceCertificates.JointCycles
+
+
+namespace PersistenceCertificates.Joint
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Boolean coefficients encode the three nonzero pairs over F2. -/
+theorem pair_test {G : Type} [AddZeroClass G] (x y : G) :
+    (∀ s t : Bool, s=true ∨ t=true →
+      (if s then x else 0)+(if t then y else 0)≠0) ↔
+    x≠0 ∧ y≠0 ∧ x+y≠0 := by
+  constructor
+  · intro h
+    exact ⟨by simpa using h true false (Or.inl rfl),
+      by simpa using h false true (Or.inr rfl),
+      by simpa using h true true (Or.inl rfl)⟩
+  · rintro ⟨hx,hy,hxy⟩ s t h
+    cases s <;> cases t <;> simp_all
+
+variable {P V : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+
+theorem robust_three {l u f : P → V} (hf : Admissible l u f)
+    (S : Set P) (Fills : Fin 3 → Set P → Prop)
+    (hm : ∀ i A B, A⊆B → Fills i A → Fills i B) (a b : V) :
+    (∀ g, Admissible l u g → S⊆sublevel g a ∧
+      ∀ i, ¬ Fills i (sublevel g b)) ↔
+    S⊆sublevel (hi u) a ∧ ∀ i, ¬ Fills i (sublevel (lo l) b) := by
+  have h := robust_iff hf S (fun K => ∃ i, Fills i K)
+    (fun A B hAB ⟨i,hi'⟩ => ⟨i,hm i A B hAB hi'⟩) a b
+  simpa only [not_exists] using h
+
+section Dual
+variable {F : Type} [Fintype F] [DecidableEq F]
+def Solves (adj : F → F → Prop) (z : F → F → Bool) (x : F → Bool) : Prop :=
+  ∀ i j, adj i j → xor (x i) (x j)=z i j
+
+def facesOf (x : F → Bool) : Finset F := Finset.univ.filter (fun i => x i=true)
+
+def DualFills (adj : F → F → Prop) (z : F → F → Bool)
+    (face : F → P) (K : Set P) : Prop :=
+  ∃ x, Solves adj z x ∧ ∀ i, x i=true → face i∈K
+
+def ListedFills [DecidableEq P] (B : Finset (Finset P)) (K : Set P) : Prop :=
+  ∃ D∈B, (↑D : Set P) ⊆ K
+
+theorem complement_solves {adj : F → F → Prop} {z : F → F → Bool}
+    {x : F → Bool} (hx : Solves adj z x) : Solves adj z (fun i => !x i) := by
+  intro i j hij
+  have h := hx i j hij
+  cases hi' : x i <;> cases hj : x j <;> simp_all
+
+theorem dual_two [DecidableEq P] (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Solves adj z x)
+    (face : F → P) (K : Set P) :
+    DualFills adj z face K ↔
+      ListedFills { (facesOf x).image face, (facesOf (fun i => !x i)).image face } K := by
+  classical
+  have hs (y : F → Bool) :
+      (↑((facesOf y).image face) : Set P) ⊆ K ↔
+        ∀ i, y i=true → face i∈K := by
+    constructor
+    · intro h i hi'
+      exact h (Finset.mem_image.mpr ⟨i,by simp [facesOf,hi'],rfl⟩)
+    · intro h p hp
+      obtain ⟨i,hi',rfl⟩ := Finset.mem_image.mp hp
+      exact h i (by simpa [facesOf] using hi')
+  constructor
+  · rintro ⟨y,hy,hK⟩
+    rcases two_fillings adj conn o z x y hx hy with h | h
+    · subst y
+      exact ⟨_,by simp,(hs x).mpr hK⟩
+    · subst y
+      exact ⟨_,by simp,(hs (fun i => !x i)).mpr hK⟩
+  · rintro ⟨D,hD,hK⟩
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hD
+    rcases hD with h | h
+    · subst D
+      exact ⟨x,hx,(hs x).mp hK⟩
+    · subst D
+      exact ⟨_,complement_solves hx,(hs (fun i => !x i)).mp hK⟩
+
+theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
+    (hn : ¬ ∃ x, Solves adj z x) (face : F → P) (K : Set P) :
+    ¬ DualFills adj z face K := by
+  rintro ⟨x,hx,_⟩
+  exact hn ⟨x,hx⟩
+
+/-- Existence of a list of at most six filling supports; the actual
+simplicial-boundary interpretation of the dual equations is external. -/
+theorem dual_family [DecidableEq P] (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : Fin 3 → F → F → Bool) (face : F → P) :
+    ∃ B : Finset (Finset P), B.card≤6 ∧
+      ∀ K : Set P, (∃ i, DualFills adj (z i) face K) ↔ ListedFills B K := by
+  classical
+  have h (i : Fin 3) : ∃ B : Finset (Finset P), B.card≤2 ∧
+      ∀ K : Set P, DualFills adj (z i) face K ↔ ListedFills B K := by
+    by_cases hsol : ∃ x, Solves adj (z i) x
+    · obtain ⟨x,hx⟩ := hsol
+      refine ⟨{(facesOf x).image face,(facesOf (fun j => !x j)).image face},?_,?_⟩
+      · exact (Finset.card_insert_le _ _).trans (by simp)
+      · exact dual_two adj conn o (z i) x hx face
+    · exact ⟨∅,by simp,fun K => by simp [ListedFills,dual_none adj (z i) hsol face K]⟩
+  choose B hcard hB using h
+  refine ⟨B 0 ∪ B 1 ∪ B 2,?_,?_⟩
+  · have h01 := Finset.card_union_le (B 0) (B 1)
+    have h012 := Finset.card_union_le (B 0 ∪ B 1) (B 2)
+    have h0 := hcard 0
+    have h1 := hcard 1
+    have h2 := hcard 2
+    omega
+  · intro K
+    simp only [hB,ListedFills,Finset.mem_union]
+    constructor
+    · rintro ⟨i,D,hD,hK⟩
+      fin_cases i
+      · exact ⟨D,Or.inl (Or.inl hD),hK⟩
+      · exact ⟨D,Or.inl (Or.inr hD),hK⟩
+      · exact ⟨D,Or.inr hD,hK⟩
+    · rintro ⟨D,(hD | hD) | hD,hK⟩
+      · exact ⟨0,D,hD,hK⟩
+      · exact ⟨1,D,hD,hK⟩
+      · exact ⟨2,D,hD,hK⟩
+end Dual
+
+variable [DecidableEq P]
+
+def tight (u f : P → V) (S : Finset P) : P → V :=
+  fun p => if p∈S then f p else u p
+
+theorem tight_admissible {l u f : P → V} (hf : Admissible l u f) (S : Finset P) :
+    Admissible (tight l f S) (tight u f S) f := by
+  refine ⟨hf.1,fun p => ?_⟩
+  by_cases h : p∈S <;> simp [tight,h,hf.2 p]
+
+theorem hi_threshold (u : P → V) (p : P) (a : V) :
+    hi u p≤a ↔ ∃ q, p≤q ∧ u q≤a := by
+  classical
+  unfold hi
+  rw [Finset.inf'_le_iff]
+  simp
+
+theorem lo_threshold (l : P → V) (p : P) (b : V) :
+    b<lo l p ↔ ∃ q, q≤p ∧ b<l q := by
+  classical
+  unfold lo
+  rw [Finset.lt_sup'_iff]
+  simp
+
+theorem early_read {l u f : P → V} (hf : Admissible l u f)
+    (S : Finset P) (p : P) (a : V) :
+    hi (tight u f S) p≤a ↔ hi u p≤a ∨ ∃ q∈S, p≤q ∧ f q≤a := by
+  rw [hi_threshold,hi_threshold]
+  constructor
+  · rintro ⟨q,hpq,hq⟩
+    by_cases h : q∈S
+    · exact Or.inr ⟨q,h,hpq,by simpa [tight,h] using hq⟩
+    · exact Or.inl ⟨q,hpq,by simpa [tight,h] using hq⟩
+  · rintro (⟨q,hpq,hq⟩ | ⟨q,hS,hpq,hq⟩)
+    · refine ⟨q,hpq,?_⟩
+      by_cases h : q∈S
+      · simpa [tight,h] using (hf.2 q).2.trans hq
+      · simpa [tight,h] using hq
+    · exact ⟨q,hpq,by simpa [tight,hS] using hq⟩
+
+theorem late_read {l u f : P → V} (hf : Admissible l u f)
+    (S : Finset P) (p : P) (b : V) :
+    b<lo (tight l f S) p ↔ b<lo l p ∨ ∃ q∈S, q≤p ∧ b<f q := by
+  rw [lo_threshold,lo_threshold]
+  constructor
+  · rintro ⟨q,hqp,hq⟩
+    by_cases h : q∈S
+    · exact Or.inr ⟨q,h,hqp,by simpa [tight,h] using hq⟩
+    · exact Or.inl ⟨q,hqp,by simpa [tight,h] using hq⟩
+  · rintro (⟨q,hqp,hq⟩ | ⟨q,hS,hqp,hq⟩)
+    · refine ⟨q,hqp,?_⟩
+      by_cases h : q∈S
+      · simpa [tight,h] using hq.trans_le (hf.2 q).1
+      · simpa [tight,h] using hq
+    · exact ⟨q,hqp,by simpa [tight,hS] using hq⟩
+
+noncomputable def earlyCandidates (f : P → V) (a : V) (p : P) : Finset P := by
+  classical
+  exact Finset.univ.filter (fun q => p≤q ∧ f q≤a)
+
+noncomputable def lateCandidates (f : P → V) (b : V) (D : Finset P) : Finset P := by
+  classical
+  exact Finset.univ.filter (fun q => b<f q ∧ ∃ p∈D, q≤p)
+
+noncomputable def needs (l u f : P → V) (a b : V)
+    (E : Finset P) (B : Finset (Finset P)) : Finset (Finset P) := by
+  classical
+  exact ((E.filter (fun p => ¬ hi u p≤a)).image (earlyCandidates f a)) ∪
+    ((B.filter (fun D => ∀ p∈D, lo l p≤b)).image (lateCandidates f b))
+
+def Hits (R : Finset (Finset P)) (S : Finset P) : Prop :=
+  ∀ D∈R, ∃ q∈S, q∈D
+
+theorem obligations_iff {l u f : P → V} (hf : Admissible l u f)
+    (a b : V) (E : Finset P) (B : Finset (Finset P)) (S : Finset P) :
+    (∀ g, Admissible (tight l f S) (tight u f S) g →
+      (↑E : Set P)⊆sublevel g a ∧ ¬ ListedFills B (sublevel g b)) ↔
+      Hits (needs l u f a b E B) S := by
+  classical
+  rw [robust_iff (tight_admissible hf S) (↑E : Set P) (ListedFills B)
+    (fun A C hAC ⟨D,hD,hsub⟩ => ⟨D,hD,hsub.trans hAC⟩) a b]
+  constructor
+  · rintro ⟨he,hb⟩ D hD
+    simp only [needs,Finset.mem_union,Finset.mem_image,Finset.mem_filter] at hD
+    rcases hD with ⟨p,⟨hp,hn⟩,rfl⟩ | ⟨A,⟨hA,ha⟩,rfl⟩
+    · rcases (early_read hf S p a).mp (he hp) with h | ⟨q,hq,hpq,hqa⟩
+      · exact False.elim (hn h)
+      · exact ⟨q,hq,by simp [earlyCandidates,hpq,hqa]⟩
+    · have hex : ∃ p∈A, b<lo (tight l f S) p := by
+        by_contra hn
+        push_neg at hn
+        exact hb ⟨A,hA,fun p hp => hn p hp⟩
+      obtain ⟨p,hp,hp'⟩ := hex
+      rcases (late_read hf S p b).mp hp' with h | ⟨q,hq,hqp,hqb⟩
+      · exact False.elim ((not_lt_of_ge (ha p hp)) h)
+      · exact ⟨q,hq,by simp only [lateCandidates,Finset.mem_filter,Finset.mem_univ,true_and]; exact ⟨hqb,p,hp,hqp⟩⟩
+  · intro h
+    constructor
+    · intro p hp
+      apply (early_read hf S p a).mpr
+      by_cases hp' : hi u p≤a
+      · exact Or.inl hp'
+      · have hmem : earlyCandidates f a p∈needs l u f a b E B := by
+          simp only [needs,Finset.mem_union,Finset.mem_image,Finset.mem_filter]
+          exact Or.inl ⟨p,⟨hp,hp'⟩,rfl⟩
+        obtain ⟨q,hq,hq'⟩ := h _ hmem
+        have hv : p≤q ∧ f q≤a := by simpa [earlyCandidates] using hq'
+        exact Or.inr ⟨q,hq,hv⟩
+    · rintro ⟨D,hD,hsub⟩
+      by_cases ha : ∀ p∈D, lo l p≤b
+      · have hmem : lateCandidates f b D∈needs l u f a b E B := by
+          simp only [needs,Finset.mem_union,Finset.mem_image,Finset.mem_filter]
+          exact Or.inr ⟨D,⟨hD,ha⟩,rfl⟩
+        obtain ⟨q,hq,hq'⟩ := h _ hmem
+        obtain ⟨hqb,p,hp,hqp⟩ : b<f q ∧ ∃ p∈D, q≤p := by simpa [lateCandidates] using hq'
+        exact (not_lt_of_ge (hsub hp)) ((late_read hf S p b).mpr (Or.inr ⟨q,hq,hqp,hqb⟩))
+      · push_neg at ha
+        obtain ⟨p,hp,hp'⟩ := ha
+        exact (not_lt_of_ge (hsub hp)) ((late_read hf S p b).mpr (Or.inl hp'))
+
+#print axioms pair_test
+#print axioms robust_three
+#print axioms complement_solves
+#print axioms dual_two
+#print axioms dual_none
+#print axioms dual_family
+#print axioms tight_admissible
+#print axioms early_read
+#print axioms late_read
+#print axioms obligations_iff
+end PersistenceCertificates.Joint
