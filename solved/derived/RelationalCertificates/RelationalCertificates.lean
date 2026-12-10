@@ -12419,3 +12419,288 @@ theorem algebraic_rank_iff {F I J C : Type} [Fintype I] [Nonempty I]
 #print axioms algebraic_filling_iff
 #print axioms algebraic_rank_iff
 end PersistenceCertificates.Many
+
+
+namespace PersistenceCertificates.ModuleCost
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Counts
+variable {F V : Type} [Fintype F] [LinearOrder V]
+
+def absent (x : F → V) (t : V) : Finset F :=
+  Finset.univ.filter (fun q => t < x q)
+
+def loss (x : F → V) (t : V) : ℕ := (absent x t).card - 1
+
+def clip (a h x : V) : V := min h (max a x)
+
+theorem mem_absent (x : F → V) (t : V) (q : F) :
+    q ∈ absent x t ↔ t < x q := by simp [absent]
+
+theorem absent_mono {x y : F → V} (hxy : ∀ q, x q ≤ y q) (t : V) :
+    absent x t ⊆ absent y t := by
+  intro q hq
+  exact (mem_absent y t q).mpr ((mem_absent x t q).mp hq |>.trans_le (hxy q))
+
+theorem absent_time (x : F → V) {s t : V} (hst : s ≤ t) :
+    absent x t ⊆ absent x s := by
+  intro q hq
+  exact (mem_absent x s q).mpr (hst.trans_lt ((mem_absent x t q).mp hq))
+
+theorem loss_mono {x y : F → V} (hxy : ∀ q, x q ≤ y q) (t : V) :
+    loss x t ≤ loss y t :=
+  Nat.sub_le_sub_right (Finset.card_le_card (absent_mono hxy t)) 1
+
+omit [Fintype F] in
+theorem clip_threshold (a h t x : V) (hat : a ≤ t) (hth : t < h) :
+    t < clip a h x ↔ t < x := by
+  simp [clip,lt_min_iff,lt_max_iff,hth,not_lt_of_ge hat]
+
+/-- The penultimate-arrival hypotheses are the two threshold-count
+properties of h, including h=a. The surface dimension formula and
+identification of modules by dimension are geometric inputs. -/
+theorem criterion (L f U : F → V) (a h : V) (hah : a ≤ h)
+    (hL : ∀ q, L q ≤ f q) (hU : ∀ q, f q ≤ U q)
+    (before : ∀ t, a ≤ t → t < h → 2 ≤ (absent f t).card)
+    (after : (absent f h).card ≤ 1) :
+    (∀ t, a ≤ t → loss L t = loss U t) ↔
+      (∀ q, clip a h (L q) = clip a h (U q)) ∧
+      (absent U h).card ≤ 1 := by
+  constructor
+  · intro H
+    refine ⟨fun q => ?_,?_⟩
+    · apply le_antisymm
+      · exact min_le_min_left _ (max_le_max_left _ ((hL q).trans (hU q)))
+      · by_contra hn
+        have hd : clip a h (L q) < clip a h (U q) := lt_of_not_ge hn
+        let t := clip a h (L q)
+        have hat : a ≤ t := le_min hah (le_max_left _ _)
+        have hth : t < h := hd.trans_le (min_le_left _ _)
+        have hf := before t hat hth
+        have hc1 := Finset.card_le_card (absent_mono hL t)
+        have hc2 := Finset.card_le_card (absent_mono hU t)
+        have he := H t hat
+        unfold loss at he
+        have hc : (absent U t).card ≤ (absent L t).card := by omega
+        have eq := Finset.eq_of_subset_of_card_le
+          (absent_mono (fun p => (hL p).trans (hU p)) t) hc
+        have hu : q ∈ absent U t := (mem_absent U t q).mpr
+          ((clip_threshold a h t (U q) hat hth).mp hd)
+        rw [← eq] at hu
+        have hl := (clip_threshold a h t (L q) hat hth).mpr
+          ((mem_absent L t q).mp hu)
+        exact (lt_irrefl t) hl
+    · have hc := Finset.card_le_card (absent_mono hL h)
+      have he := H h hah
+      unfold loss at he
+      omega
+  · rintro ⟨hc,hu⟩ t hat
+    by_cases ht : t < h
+    · have he : absent L t = absent U t := by
+        ext q
+        rw [mem_absent,mem_absent,← clip_threshold a h t (L q) hat ht,
+          ← clip_threshold a h t (U q) hat ht,hc q]
+      simp only [loss,he]
+    · have h1 := Finset.card_le_card (absent_time U (le_of_not_gt ht))
+      have h2 := Finset.card_le_card
+        (absent_mono (fun q => (hL q).trans (hU q)) t)
+      unfold loss
+      omega
+end Counts
+
+section Envelope
+variable {P V F : Type} [PartialOrder P] [Fintype P] [DecidableEq P]
+    [LinearOrder V] [Fintype F]
+
+/-- Universal dimension equality and the two admissible extremes.
+Module isomorphism is supplied as an explicit equivalence with loss. -/
+theorem envelope_loss {l u f : P → V} (hf : Admissible l u f)
+    (face : F → P) (a : V) (R : Finset P) :
+    (∀ g, Admissible l u g → (∀ p∈R, g p=f p) →
+      ∀ t, a ≤ t → loss (g ∘ face) t = loss (f ∘ face) t) ↔
+    (∀ t, a ≤ t → loss (lo (Joint.tight l f R) ∘ face) t =
+      loss (hi (Joint.tight u f R) ∘ face) t) := by
+  have ht := Joint.tight_admissible hf R
+  constructor
+  · intro H t hat
+    have hl := (Joint.tight_read_iff hf R).mp (extremes ht).1
+    have hu := (Joint.tight_read_iff hf R).mp (extremes ht).2
+    exact (H _ hl.1 hl.2 t hat).trans (H _ hu.1 hu.2 t hat).symm
+  · intro H g hg hr t hat
+    have htg := (Joint.tight_read_iff hf R).mpr ⟨hg,hr⟩
+    have hl := loss_mono (fun q => (sandwich htg).1 (face q)) t
+    have hu := loss_mono (fun q => (sandwich htg).2 (face q)) t
+    have fl := loss_mono (fun q => (sandwich ht).1 (face q)) t
+    have fu := loss_mono (fun q => (sandwich ht).2 (face q)) t
+    have he := H t hat
+    omega
+
+theorem envelope_criterion {l u f : P → V} (hf : Admissible l u f)
+    (face : F → P) (a h : V) (R : Finset P) (hah : a ≤ h)
+    (before : ∀ t, a ≤ t → t < h → 2 ≤ (absent (f ∘ face) t).card)
+    (after : (absent (f ∘ face) h).card ≤ 1)
+    (Iso : (P → V) → Prop)
+    (bridge : ∀ g, Admissible l u g →
+      (Iso g ↔ ∀ t, a ≤ t → loss (g ∘ face) t = loss (f ∘ face) t)) :
+    (∀ g, Admissible l u g → (∀ p∈R, g p=f p) → Iso g) ↔
+    (∀ q, clip a h (lo (Joint.tight l f R) (face q)) =
+      clip a h (hi (Joint.tight u f R) (face q))) ∧
+      (absent (hi (Joint.tight u f R) ∘ face) h).card ≤ 1 := by
+  have ht := Joint.tight_admissible hf R
+  have he : (∀ g, Admissible l u g → (∀ p∈R, g p=f p) → Iso g) ↔
+      (∀ g, Admissible l u g → (∀ p∈R, g p=f p) →
+        ∀ t, a ≤ t → loss (g ∘ face) t = loss (f ∘ face) t) := by
+    constructor
+    · intro H g hg hr
+      exact (bridge g hg).mp (H g hg hr)
+    · intro H g hg hr
+      exact (bridge g hg).mpr (H g hg hr)
+  rw [he,envelope_loss hf face a R]
+  exact criterion _ _ _ a h hah
+    (fun q => (sandwich ht).1 (face q))
+    (fun q => (sandwich ht).2 (face q)) before after
+end Envelope
+
+section Optimize
+variable {F V : Type} [Fintype F] [DecidableEq F] [LinearOrder V]
+
+def mandatory (L U : F → V) (a h : V) : Finset F :=
+  Finset.univ.filter (fun q => clip a h (L q) ≠ clip a h (U q))
+
+def required (L U : F → V) (a h : V) (p : F) : Finset F :=
+  mandatory L U a h ∪ (absent U h).erase p
+
+def Valid (L f U : F → V) (a h : V) (R : Finset F) : Prop :=
+  (∀ q, clip a h (Joint.tight L f R q) =
+    clip a h (Joint.tight U f R q)) ∧
+    (absent (Joint.tight U f R) h).card ≤ 1
+
+/-- For a fixed possibly absent face p, all other faces must be
+actually present at h and those whose upper bound exceeds h must be read.
+The mandatory clipped observations cannot be omitted. -/
+theorem valid_iff_required [Nonempty F] (L f U : F → V) (a h : V)
+    (R : Finset F) (hU : ∀ q, f q ≤ U q) :
+    Valid L f U a h R ↔
+      ∃ p : F, (∀ q, q ≠ p → f q ≤ h) ∧ required L U a h p ⊆ R := by
+  classical
+  constructor
+  · rintro ⟨hc,ht⟩
+    obtain ⟨p,hp⟩ := Finset.card_le_one_iff_subset_singleton.mp ht
+    refine ⟨p,?_,?_⟩
+    · intro q hqp
+      by_contra hn
+      have hlate : h < Joint.tight U f R q := by
+        by_cases hq : q ∈ R
+        · simpa [Joint.tight,hq] using lt_of_not_ge hn
+        · simpa [Joint.tight,hq] using (lt_of_not_ge hn).trans_le (hU q)
+      exact hqp (Finset.mem_singleton.mp (hp ((mem_absent _ _ _).mpr hlate)))
+    · intro q hq
+      rcases Finset.mem_union.mp hq with hm | ht'
+      · by_contra hn
+        have hh := hc q
+        simp only [Joint.tight,if_neg hn] at hh
+        exact (Finset.mem_filter.mp hm).2 hh
+      · by_contra hn
+        have hlate := (mem_absent U h q).mp (Finset.mem_erase.mp ht').2
+        have hlate' : h < Joint.tight U f R q := by simpa [Joint.tight,hn] using hlate
+        exact (Finset.mem_erase.mp ht').1
+          (Finset.mem_singleton.mp (hp ((mem_absent _ _ _).mpr hlate')))
+  · rintro ⟨p,hp,hR⟩
+    refine ⟨fun q => ?_,Finset.card_le_one_iff_subset_singleton.mpr ⟨p,?_⟩⟩
+    · by_cases hq : q ∈ R
+      · simp [Joint.tight,hq]
+      · simp only [Joint.tight,if_neg hq]
+        by_contra hn
+        exact hq (hR (Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr
+          ⟨Finset.mem_univ q,hn⟩))))
+    · intro q hq
+      apply Finset.mem_singleton.mpr
+      by_contra hn
+      have hlate := (mem_absent _ _ _).mp hq
+      by_cases hqR : q ∈ R
+      · have hh : h < f q := by simpa [Joint.tight,hqR] using hlate
+        exact (not_lt_of_ge (hp q hn)) hh
+      · have hh : h < U q := by simpa [Joint.tight,hqR] using hlate
+        exact hqR (hR (Finset.mem_union.mpr (Or.inr
+          (Finset.mem_erase.mpr ⟨hn,(mem_absent _ _ _).mpr hh⟩))))
+
+def plan (L f U : F → V) (a h : V) (offered : Finset F)
+    (cost : F → ℕ) (p : F) : Option ℕ :=
+  if (Finset.univ.filter (fun q => h < f q)).erase p = ∅ ∧
+      required L U a h p ⊆ offered
+    then some (∑ q ∈ required L U a h p, cost q) else none
+
+def minPlans (v : F → Option ℕ) : List F → Option ℕ
+  | [] => none
+  | p::ps => Joint.best (v p) (minPlans v ps)
+
+theorem minPlans_iff (v : F → Option ℕ) (ps : List F) (budget : ℕ) :
+    Joint.Within (minPlans v ps) budget ↔
+      ∃ p ∈ ps, Joint.Within (v p) budget := by
+  induction ps with
+  | nil => simp [minPlans,Joint.Within]
+  | cons p ps ih => simp [minPlans,Joint.within_best,ih]
+
+theorem plan_iff (L f U : F → V) (a h : V) (offered : Finset F)
+    (cost : F → ℕ) (p : F) (budget : ℕ) :
+    Joint.Within (plan L f U a h offered cost p) budget ↔
+      (∀ q, q ≠ p → f q ≤ h) ∧ required L U a h p ⊆ offered ∧
+      (∑ q ∈ required L U a h p, cost q) ≤ budget := by
+  have he : (Finset.univ.filter (fun q => h < f q)).erase p = ∅ ↔
+      ∀ q, q ≠ p → f q ≤ h := by
+    rw [Finset.eq_empty_iff_forall_not_mem]
+    simp only [Finset.mem_erase,Finset.mem_filter,Finset.mem_univ,true_and]
+    exact forall_congr' (fun q => by
+      rw [not_and,not_lt])
+  unfold plan
+  rw [he]
+  split <;> simp_all [Joint.Within]
+
+/-- Exact budget iff over all finite read sets, not just candidates.
+The algorithm evaluates one plan per possible omitted face. -/
+theorem minimum_spec [Nonempty F] (L f U : F → V) (a h : V)
+    (offered : Finset F) (cost : F → ℕ) (ps : List F)
+    (hall : ∀ p : F, p ∈ ps) (hU : ∀ q, f q ≤ U q) (budget : ℕ) :
+    Joint.Within (minPlans (plan L f U a h offered cost) ps) budget ↔
+      ∃ R : Finset F, R ⊆ offered ∧ Valid L f U a h R ∧
+        (∑ q∈R, cost q) ≤ budget := by
+  rw [minPlans_iff]
+  constructor
+  · rintro ⟨p,_,hp⟩
+    obtain ⟨ha,ho,hc⟩ := (plan_iff L f U a h offered cost p budget).mp hp
+    exact ⟨required L U a h p,ho,
+      (valid_iff_required L f U a h _ hU).mpr ⟨p,ha,Finset.Subset.refl _⟩,hc⟩
+  · rintro ⟨R,ho,hv,hc⟩
+    obtain ⟨p,ha,hr⟩ := (valid_iff_required L f U a h R hU).mp hv
+    refine ⟨p,hall p,(plan_iff L f U a h offered cost p budget).mpr
+      ⟨ha,hr.trans ho,?_⟩⟩
+    exact (Finset.sum_le_sum_of_subset_of_nonneg hr (fun _ _ _ => Nat.zero_le _)).trans hc
+end Optimize
+
+namespace Tetra
+def L (q : Fin 4) : ℕ := ![0,2,3,3] q
+def U (q : Fin 4) : ℕ := ![2,2,5,5] q
+def f₁ (q : Fin 4) : ℕ := ![1,2,3,3] q
+def f₂ (q : Fin 4) : ℕ := ![1,2,4,3] q
+def cost (q : Fin 4) : ℕ := ![1,1,2,7] q
+def solve (f : Fin 4 → ℕ) (offered : Finset (Fin 4)) : Option ℕ :=
+  minPlans (plan L f U 0 3 offered cost) [0,1,2,3]
+theorem tie_cost : solve f₁ Finset.univ = some 3 := by decide
+theorem forced_cost : solve f₂ Finset.univ = some 8 := by decide
+theorem unavailable : solve f₂ {0,1,2} = none := by decide
+theorem horizon_one : (absent f₁ 3).card ≤ 1 := by decide
+theorem horizon_two : (absent f₂ 3).card ≤ 1 := by decide
+#print axioms tie_cost
+#print axioms forced_cost
+#print axioms unavailable
+end Tetra
+
+#print axioms criterion
+#print axioms envelope_loss
+#print axioms envelope_criterion
+#print axioms valid_iff_required
+#print axioms plan_iff
+#print axioms minimum_spec
+end PersistenceCertificates.ModuleCost

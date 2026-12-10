@@ -1,0 +1,33 @@
+name: Chapter 49 module certificate audit
+on:
+  push:
+    branches: [ch49-module-certificates]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lake update
+          lake exe cache get
+      - name: Compile entire archived certificate source and audit axioms
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true solved/derived/RelationalCertificates/RelationalCertificates.lean | tee module-audit.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' module-audit.txt; then exit 1; fi
+      - name: Run existing and new mesh oracles
+        run: |
+          set -o pipefail
+          node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
+          node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
+          node experiments/ch49-rank-persistence.js | diff -u experiments/ch49-rank-persistence-results.json -
+          if [ -f experiments/ch49-module-persistence.js ]; then node experiments/ch49-module-persistence.js | diff -u experiments/ch49-module-persistence-results.json -; fi
