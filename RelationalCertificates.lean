@@ -1963,9 +1963,9 @@ theorem perfect_embedding (f : Y → X) (hf : IsEmbedding f)
   rw [← he]
   exact CategoryWitness.gdelta_preimage f hf.continuous (hp _ isClosed_closure)
 
+omit [TopologicalSpace Y] in
 /-- Weak perfection already implies countable pseudocharacter at
 every point; in ordered spaces this suffices for first countability. -/
-omit [TopologicalSpace Y] in
 theorem weakPerfect_gdelta_point [T1Space X] (h : CategoryWitness.WeakPerfect X)
     (x : X) : IsGδ ({x} : Set X) := by
   obtain ⟨D,hD,hcl⟩ := h {x} isClosed_singleton
@@ -1973,10 +1973,13 @@ theorem weakPerfect_gdelta_point [T1Space X] (h : CategoryWitness.WeakPerfect X)
   have hx : x∈D := by
     by_contra hn
     have he : D=∅ := by
-      apply eq_empty_iff_forall_notMem.mpr
-      intro y hy
-      have he : y=x := hsub hy
-      exact hn (he ▸ hy)
+      ext y
+      constructor
+      · intro hy
+        have he : y=x := hsub hy
+        exact False.elim (hn (he ▸ hy))
+      · intro hy
+        exact False.elim hy
     rw [he,closure_empty] at hcl
     exact (show x∉(∅ : Set X) by simp) (hcl.symm ▸ mem_singleton x)
   have he : D={x} := Subset.antisymm hsub (singleton_subset_iff.mpr hx)
