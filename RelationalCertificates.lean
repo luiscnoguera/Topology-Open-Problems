@@ -10835,7 +10835,7 @@ noncomputable def hi (u : P → V) (p : P) : V := by
 theorem le_lo (l : P → V) {p q : P} (h : q≤p) : l q≤lo l p := by
   classical
   unfold lo
-  exact Finset.le_sup' l (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+  exact Finset.le_sup' l (show q ∈ Finset.univ.filter (fun r : P => r≤p) from Finset.mem_filter.mpr ⟨Finset.mem_univ q,h⟩)
 
 theorem hi_le (u : P → V) {p q : P} (h : p≤q) : hi u p≤u q := by
   classical
@@ -10900,6 +10900,17 @@ theorem robust_iff {l u f : P → V} (hf : Admissible l u f) (S : Set P)
     exact ⟨h.1.trans (sublevel_sandwich hg a).1,
       fun hfill => h.2 (hm _ _ (sublevel_sandwich hg b).2 hfill)⟩
 
+
+theorem bit_cancel (a b c d : Bool) :
+    xor a b=xor c d → xor a c=xor b d := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+theorem bit_zero (a b : Bool) : xor a b=false → b=a := by
+  cases a <;> cases b <;> decide
+
+theorem bit_one (a b : Bool) : xor a b=true → b=(!a) := by
+  cases a <;> cases b <;> decide
+
 /-- Every two solutions of binary face equations differ by a globally
 constant bit when the dual graph is connected. Connectivity expressed
 as propagation of every edge-invariant Boolean observable. -/
@@ -10911,22 +10922,19 @@ theorem two_fillings {F : Type} (adj : F → F → Prop)
     y=x ∨ y=(fun a => !(x a)) := by
   have hlocal : ∀ a b, adj a b → xor (x a) (y a)=xor (x b) (y b) := by
     intro a b hab
-    have h := (hx a b hab).trans (hy a b hab).symm
-    cases ha : x a <;> cases hb : x b <;> cases hc : y a <;> cases hd : y b <;>
-      simp_all
+    exact bit_cancel _ _ _ _ ((hx a b hab).trans (hy a b hab).symm)
   have hglobal := conn (fun a => xor (x a) (y a)) hlocal
   cases ho : xor (x o) (y o)
   · left
     funext a
-    have h := hglobal a o
-    rw [ho] at h
-    cases hx' : x a <;> cases hy' : y a <;> simp_all
+    exact bit_zero _ _ ((hglobal a o).trans ho)
   · right
     funext a
-    have h := hglobal a o
-    rw [ho] at h
-    cases hx' : x a <;> cases hy' : y a <;> simp_all
+    exact bit_one _ _ ((hglobal a o).trans ho)
 
+#print axioms bit_cancel
+#print axioms bit_zero
+#print axioms bit_one
 #print axioms le_lo
 #print axioms hi_le
 #print axioms lo_mono
