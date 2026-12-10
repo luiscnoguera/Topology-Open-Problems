@@ -559,11 +559,13 @@ theorem block_open (U : I → Set X) (hU : ∀ i, IsOpen (U i)) (i : I) :
     IsOpen (Block U i) :=
   isOpen_iUnion (fun j => hU j.val)
 
+omit [TopologicalSpace X] in
 theorem block_contains (U : I → Set X) (i : I) :
     U i ⊆ Block U i := by
   intro x hx
   exact mem_iUnion.mpr ⟨⟨i,component_self _ i⟩,hx⟩
 
+omit [TopologicalSpace X] in
 theorem block_eq_of_meet (U : I → Set X) {i j : I}
     (h : (Block U i ∩ Block U j).Nonempty) :
     Block U i = Block U j := by
@@ -598,6 +600,7 @@ theorem block_closed (U : I → Set X) (hU : ∀ i, IsOpen (U i))
   have h := block_eq_of_meet U ⟨y,hyi,block_contains U j hy⟩
   exact hx (h ▸ block_contains U j hj)
 
+omit [TopologicalSpace X] in
 theorem block_countable_cover (U : I → Set X)
     (h : ∀ i, ({j | (U i ∩ U j).Nonempty} : Set I).Countable) (i : I) :
     (Component (MeetRel U) i).Countable :=
