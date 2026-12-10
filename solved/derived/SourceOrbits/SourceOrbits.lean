@@ -3212,3 +3212,1193 @@ theorem P1011c_hereditary :
 
 #print axioms P1011c_hereditary
 end SplitCuts
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+
+section Assembly
+variable {X T : Type w} [TopologicalSpace X]
+
+/-- For a cellular family, each CCC fiber can meet only countably many members. -/
+theorem cellular_fiber_indices (f : X → T) (A : Set X)
+    (hf : ∀ t, RelCCC (A ∩ f ⁻¹' {t}))
+    {I : Type w} (U : I → Set X) (ho : ∀ i, IsOpen (U i))
+    (hd : ∀ i j, i ≠ j → Disjoint (U i ∩ A) (U j ∩ A)) (t : T) :
+    {i | (U i ∩ (A ∩ f ⁻¹' {t})).Nonempty}.Countable := by
+  let B : Set I := {i | (U i ∩ (A ∩ f ⁻¹' {t})).Nonempty}
+  have h : Countable B := by
+    apply hf t B (fun i => U i.val) (fun i => ho i.val)
+    · exact fun i => i.property
+    · intro i j hij
+      apply Set.disjoint_left.mpr
+      intro x hx hy
+      exact Set.disjoint_left.mp (hd i.val j.val (fun he => hij (Subtype.ext he)))
+        ⟨hx.1,hx.2.1⟩ ⟨hy.1,hy.2.1⟩
+  letI : Countable B := h
+  exact Set.to_countable B
+
+/-- A countable transversal of the labels of each cellular family;
+the transversal may depend on the family. This is weaker than requiring
+a fixed countable collection of fibers dense in the entire space. -/
+def CellularHit (f : X → T) (A : Set X) : Prop :=
+  ∀ (I : Type w) (U : I → Set X), (∀ i, IsOpen (U i)) →
+    (∀ i, (U i ∩ A).Nonempty) →
+    (∀ i j, i ≠ j → Disjoint (U i ∩ A) (U j ∩ A)) →
+    ∃ J : Set T, J.Countable ∧ ∀ i, ∃ x ∈ U i ∩ A, f x ∈ J
+
+theorem relCCC_iff_cellularHit (f : X → T) (A : Set X)
+    (hf : ∀ t, RelCCC (A ∩ f ⁻¹' {t})) :
+    RelCCC A ↔ CellularHit f A := by
+  classical
+  constructor
+  · intro h I U ho hn hd
+    haveI : Countable I := h I U ho hn hd
+    choose x hx using hn
+    exact ⟨range (f ∘ x),Set.countable_range _,fun i => ⟨x i,hx i,mem_range_self i⟩⟩
+  · intro h I U ho hn hd
+    obtain ⟨J,hJ,hh⟩ := h I U ho hn hd
+    letI : Countable J := hJ.to_subtype
+    let B : J → Set I := fun t => {i | (U i ∩ (A ∩ f ⁻¹' {t.val})).Nonempty}
+    have hb : ∀ t : J, (B t).Countable := fun t => cellular_fiber_indices f A hf U ho hd t.val
+    have hc : (univ : Set I) ⊆ ⋃ t : J, B t := by
+      intro i _
+      obtain ⟨x,hx,hJx⟩ := hh i
+      exact mem_iUnion.mpr ⟨⟨f x,hJx⟩,x,hx.1,hx.2,rfl⟩
+    letI : Countable (univ : Set I) := ((Set.countable_iUnion hb).mono hc).to_subtype
+    exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+      fun i j he => congrArg Subtype.val he).countable
+
+theorem relativeWitness_cellularHit (f : X → T) (A : Set X)
+    (hw : RelativeFiberWitness f A) : CellularHit f A := by
+  obtain ⟨J,hJ,hcl⟩ := hw
+  intro I U ho hn hd
+  refine ⟨J,hJ,?_⟩
+  intro i
+  obtain ⟨x,hx,hxA⟩ := hn i
+  obtain ⟨y,hy,hyA,hyJ⟩ := mem_closure_iff.mp (hcl hxA) (U i) (ho i) hx
+  exact ⟨y,⟨hy,hyA⟩,hyJ⟩
+
+end Assembly
+
+/-- A base-only sufficient condition: no uncountable point-countable
+family of lower-cone neighborhoods. R t e means t is below e. -/
+def LowerTraceCaliber (E : Type w) [TopologicalSpace E] (R : E → E → Prop) : Prop :=
+  ∀ (I : Type w) (e : I → E) (V : I → Set E),
+    (∀ i, IsOpen (V i)) → (∀ i, e i ∈ V i) →
+    (∀ t : E, {i | t∈V i ∧ R t (e i)}.Countable) → Countable I
+
+theorem lowerTraceCaliber_of_lowerWitness {E : Type w} [TopologicalSpace E]
+    (R : E → E → Prop) (J : Set E) (hJ : J.Countable)
+    (h : ∀ e, e ∈ closure {t | t∈J ∧ R t e}) :
+    LowerTraceCaliber E R := by
+  intro I e V ho he hc
+  letI : Countable J := hJ.to_subtype
+  let B : J → Set I := fun t => {i | t.val ∈ V i ∧ R t.val (e i)}
+  have hcov : (univ : Set I) ⊆ ⋃ t : J, B t := by
+    intro i _
+    obtain ⟨t,ht,htJ,htR⟩ := mem_closure_iff.mp (h (e i)) (V i) (ho i) (he i)
+    exact mem_iUnion.mpr ⟨⟨t,htJ⟩,ht,htR⟩
+  letI : Countable (univ : Set I) := ((Set.countable_iUnion (fun t : J => hc t.val)).mono hcov).to_subtype
+  exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+    fun i j heq => congrArg Subtype.val heq).countable
+
+section Algebra
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+/-- The source image of each open neighborhood contains a lower-cone
+neighborhood of the source of the chosen point. No Lawson assumption. -/
+theorem source_lower_trace (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (U : Set S) (ho : IsOpen U) (hx : x∈U) :
+    ∃ V : Set (Idem S), IsOpen V ∧ sourceIndex D x∈V ∧
+      ∀ e∈V, source D x*e.val=e.val → ∃ y∈U, sourceIndex D y=e := by
+  let V : Set (Idem S) := (fun e => x*e.val) ⁻¹' U
+  refine ⟨V,ho.preimage (continuous_const.mul idem_val_continuous),?_,?_⟩
+  · change x*(D.inv x*x)∈U
+    rw [regular_right D x]
+    exact hx
+  · intro e he hle
+    refine ⟨x*e.val,he,Subtype.ext ?_⟩
+    change D.inv (x*e.val)*(x*e.val)=e.val
+    rw [D.rev,inv_idem_fixed D hcomm e]
+    calc
+      _ = e.val*(source D x*e.val) := by simp only [source,mul_assoc]
+      _ = e.val := by rw [hle,e.property]
+
+variable [CompactSpace S] [T2Space S]
+
+theorem source_fibers_CCC_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    ∀ e : Idem S, RelCCC ((univ : Set S) ∩ sourceIndex D ⁻¹' {e}) := by
+  intro e
+  have he : (univ : Set S) ∩ sourceIndex D ⁻¹' {e} = {x | source D x=e.val} := by
+    ext x
+    constructor
+    · intro hx
+      exact congrArg Subtype.val (show sourceIndex D x=e from hx.2)
+    · intro hx
+      exact ⟨mem_univ _,Subtype.ext hx⟩
+  rw [he]
+  exact source_orbit_relCCC D hc e.val
+    (orbit_relSep_of_model D (fun e : Idem S => e.val) idem_val_continuous
+      (fun x => ⟨sourceIndex D x,rfl⟩) e.val) hg
+
+/-- Exact reduction of the unrestricted b question to a cellular transversal. -/
+theorem P1011b_iff_cellularHit (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) ↔ CellularHit (sourceIndex D) univ :=
+  relCCC_iff_cellularHit _ _ (source_fibers_CCC_secondCountable D hc hg)
+
+/-- A genuinely weaker target for the lower-witness strategy:
+point-countable lower trace families are countable. -/
+theorem P1011b_of_lowerTraceCaliber (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a)))
+    (hcal : LowerTraceCaliber (Idem S) (fun t e => e.val*t.val=t.val)) :
+    RelCCC (univ : Set S) := by
+  classical
+  intro I U ho hn hd
+  choose x hx using hn
+  choose V hV he htrace using fun i => source_lower_trace D hcomm (x i) (U i) (ho i) (hx i).1
+  apply hcal I (fun i => sourceIndex D (x i)) V hV he
+  intro t
+  apply (cellular_fiber_indices (sourceIndex D) univ
+    (source_fibers_CCC_secondCountable D hc hg) U ho hd t).mono
+  intro i hi
+  obtain ⟨y,hy,hyt⟩ := htrace i t hi.1 hi.2
+  exact ⟨y,hy,mem_univ _,hyt⟩
+
+end Algebra
+#print axioms cellular_fiber_indices
+#print axioms relCCC_iff_cellularHit
+#print axioms relativeWitness_cellularHit
+#print axioms lowerTraceCaliber_of_lowerWitness
+#print axioms source_lower_trace
+#print axioms source_fibers_CCC_secondCountable
+#print axioms P1011b_iff_cellularHit
+#print axioms P1011b_of_lowerTraceCaliber
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber
+
+theorem fragments_max {X : Type*} [TopologicalSpace X] (d e : X → X → ℝ)
+    (hd : Fragments d) (he : Fragments e) : Fragments (fun x y => max (d x y) (e x y)) := by
+  intro A hA ε hε
+  obtain ⟨U,hU,hAU,hsmall⟩ := hd A hA ε hε
+  obtain ⟨V,hV,hAV,hsmall'⟩ := he (A∩U) hAU ε hε
+  refine ⟨U∩V,hU.inter hV,?_,?_⟩
+  · obtain ⟨x,hx⟩ := hAV
+    exact ⟨x,hx.1.1,hx.1.2,hx.2⟩
+  · intro x hx y hy
+    exact max_lt (hsmall x ⟨hx.1,hx.2.1⟩ y ⟨hy.1,hy.2.1⟩)
+      (hsmall' x ⟨⟨hx.1,hx.2.1⟩,hx.2.2⟩ y ⟨⟨hy.1,hy.2.1⟩,hy.2.2⟩)
+
+/-- Base fragmentation plus a GLOBAL fiber-separating fragmenting
+distance gives a separating fragmenting distance on the total space. -/
+theorem fragments_fiber_transfer {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f) (d : Y → Y → ℝ) (e : X → X → ℝ)
+    (hd : Fragments d) (he : Fragments e)
+    (hpos : ∀ x y, x ≠ y → 0 < d x y)
+    (hv : ∀ x y, f x=f y → x≠y → 0 < e x y) :
+    ∃ r : X → X → ℝ, Fragments r ∧ ∀ x y, x≠y → 0 < r x y := by
+  refine ⟨fun x y => max (d (f x) (f y)) (e x y),
+    fragments_max _ _ (fragments_pullback f hf d hd) he,?_⟩
+  intro x y hxy
+  by_cases h : f x=f y
+  · exact (hv x y h hxy).trans_le (le_max_right _ _)
+  · exact (hpos _ _ h).trans_le (le_max_left _ _)
+
+/-- A single global fiber-separating coordinate map combines with
+base sigma coordinates via disjoint union of the index sets. -/
+theorem sigma_fiber_transfer {X Y J K : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f)
+    (g : Y → J → ℝ) (hg : Continuous g) (hi : Function.Injective g)
+    (hs : ∀ y, {j | g y j≠0}.Countable)
+    (v : X → K → ℝ) (hv : Continuous v)
+    (hvs : ∀ x, {k | v x k≠0}.Countable)
+    (hsep : ∀ x y, f x=f y → v x=v y → x=y) :
+    ∃ z : X → (J ⊕ K) → ℝ, Continuous z ∧ Function.Injective z ∧
+      ∀ x, {i | z x i≠0}.Countable := by
+  let z (x : X) : J ⊕ K → ℝ := Sum.elim (g (f x)) (v x)
+  refine ⟨z,continuous_pi (fun i => ?_),?_,?_⟩
+  · cases i with
+    | inl j => exact (continuous_apply j).comp (hg.comp hf)
+    | inr k => exact (continuous_apply k).comp hv
+  · intro x y he
+    apply hsep x y
+    · apply hi
+      funext j
+      exact congrFun he (Sum.inl j)
+    · funext k
+      exact congrFun he (Sum.inr k)
+  · intro x
+    apply ((hs (f x)).image Sum.inl |>.union ((hvs x).image Sum.inr)).mono
+    intro i h
+    cases i with
+    | inl j => exact Or.inl ⟨j,h,rfl⟩
+    | inr k => exact Or.inr ⟨k,h,rfl⟩
+
+variable {I : Type*}
+
+theorem units_same_endpoints (x y : I → Bool) :
+    endpoints (data I) (units x)=endpoints (data I) (units y) := by
+  apply Prod.ext
+  · apply Subtype.ext
+    apply Subtype.ext
+    funext i
+    change unitOf (x i)*rev (unitOf (x i)) = unitOf (y i)*rev (unitOf (y i))
+    cases hx : x i <;> cases hy : y i <;> rfl
+  · apply Subtype.ext
+    apply Subtype.ext
+    funext i
+    change rev (unitOf (x i))*unitOf (x i) = rev (unitOf (y i))*unitOf (y i)
+    cases hx : x i <;> cases hy : y i <;> rfl
+
+/-- The obstruction in (d) is vertical, not only a failure of assembly:
+the unit cube sits entirely inside one endpoint fiber. -/
+theorem no_vertical_fragment (hI : ¬ (univ : Set I).Countable) :
+    ¬ ∃ d : Space I → Space I → ℝ, Fragments d ∧
+      ∀ x y, endpoints (data I) x=endpoints (data I) y → x≠y → 0 < d x y := by
+  rintro ⟨d,hd,hv⟩
+  apply cube_not_fragmented hI (fun x y => d (units x) (units y)) _
+    (fragments_pullback units units_closedEmbedding.continuous d hd)
+  intro x y h
+  exact hv _ _ (units_same_endpoints x y) (units_closedEmbedding.injective.ne h)
+
+#print axioms fragments_max
+#print axioms fragments_fiber_transfer
+#print axioms sigma_fiber_transfer
+#print axioms units_same_endpoints
+#print axioms no_vertical_fragment
+end PartialPermutationCube
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+section Endpoints
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+omit [TopologicalSpace S] [ContinuousMul S] in
+theorem endpoint_fiber_eq (D : InverseData S) (p : Idem S × Idem S) :
+    (univ : Set S) ∩ endpoints D ⁻¹' {p} = Fiber D p.1.val p.2.val := by
+  ext x
+  constructor
+  · intro h
+    have he : endpoints D x=p := h.2
+    exact ⟨congrArg (fun z : Idem S × Idem S => z.1.val) he,
+      congrArg (fun z : Idem S × Idem S => z.2.val) he⟩
+  · intro h
+    exact ⟨mem_univ _,Prod.ext (Subtype.ext h.1) (Subtype.ext h.2)⟩
+
+theorem endpoint_separable_iff (D : InverseData S)
+    (hg : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) ↔ RelativeFiberWitness (endpoints D) univ := by
+  apply relSep_iff_relativeFiberWitness
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_relSep D _ _ hg
+
+theorem endpoint_hereditary_iff (D : InverseData S)
+    (hg : ∀ a : S, HerRelSep (Fiber D (target D a) (target D a))) :
+    HerRelSep (univ : Set S) ↔ ∀ B ⊆ (univ : Set S), RelativeFiberWitness (endpoints D) B := by
+  apply herRelSep_iff_relativeFiberWitness
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_herRelSep D _ _ hg
+
+theorem endpoint_CCC_iff (D : InverseData S)
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) ↔ CellularHit (endpoints D) univ := by
+  apply relCCC_iff_cellularHit
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_relCCC D _ _ hg
+
+end Endpoints
+#print axioms endpoint_fiber_eq
+#print axioms endpoint_separable_iff
+#print axioms endpoint_hereditary_iff
+#print axioms endpoint_CCC_iff
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber MatrixUnitCube
+
+/-- No countably supported vertical coordinate map can separate the
+unit group in the P1011(d) example. Uses the previously checked
+separable sigma-product compression, not a new cardinal estimate. -/
+theorem no_vertical_sigma {J : Type*}
+    (v : Space Index → J → ℝ) (hv : Continuous v)
+    (hs : ∀ x, {j | v x j≠0}.Countable)
+    (hsep : ∀ x y, endpoints (data Index) x=endpoints (data Index) y →
+      v x=v y → x=y) : False := by
+  obtain ⟨D,hDc,hD⟩ := bits_dense
+  let g : (Index → Bool) → J → ℝ := v ∘ units
+  have hg : Continuous g := hv.comp units_closedEmbedding.continuous
+  have hi : Function.Injective g := by
+    intro x y h
+    exact units_closedEmbedding.injective (hsep _ _ (units_same_endpoints x y) h)
+  obtain ⟨d,hpos,hfrag⟩ := sigma_separable_fragments D hD hDc g hg hi (fun x => hs (units x))
+  exact cube_not_fragmented (fun h => index_uncountable (countable_univ_iff.mp h)) d hpos hfrag
+
+#print axioms no_vertical_sigma
+end PartialPermutationCube
+
+namespace JumpGroups
+open Set Topology InverseFiber
+universe w
+variable {E I : Type w} [LinearOrder E] [TopologicalSpace E]
+
+/-- Stronger conclusion than the original nonseparability audit:
+the jump assembly has an uncountable cellular family. -/
+theorem not_CCC (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable I) :
+    ¬ RelCCC (univ : Set (Space p)) := by
+  intro h
+  apply hI
+  apply h I (fun i => {mark p i}) (mark_open p hp)
+  · intro i
+    exact ⟨mark p i,mem_singleton _,mem_univ _⟩
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    exact hij (marks_injective p hp ((mem_singleton_iff.mp hx.1).symm.trans (mem_singleton_iff.mp hy.1)))
+
+#print axioms not_CCC
+end JumpGroups
+
+
+namespace InverseFiber
+open Set Topology
+universe w v
+
+section CompactAssembly
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [CompactSpace S]
+variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
+
+/-- A separable observation space plus transport by a fixed set C
+gives countably many dense translates of C. The map need not be open. -/
+theorem dense_translates_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    ∃ R : Set S, R.Countable ∧
+      (univ : Set S) ⊆ closure (⋃ r : R, (fun c => r.val*c) '' C) := by
+  classical
+  obtain ⟨J,hJsub,hJ,hJcl⟩ := hQ
+  have hrep (j : J) : ∃ x : S, q x=j.val := hJsub j.property
+  choose r hr using hrep
+  letI : Countable J := hJ.to_subtype
+  let R : Set S := range r
+  have hc : IsClosed (q '' closure R) := (isClosed_closure.isCompact.image hq).isClosed
+  have hsub : J ⊆ q '' closure R := by
+    intro j hj
+    let j' : J := ⟨j,hj⟩
+    exact ⟨r j',subset_closure (show r j' ∈ R from mem_range_self j'),hr j'⟩
+  refine ⟨R,Set.countable_range _,?_⟩
+  intro x _
+  have hx : q x ∈ q '' closure R :=
+    closure_minimal hsub hc (hJcl (mem_range_self x))
+  obtain ⟨y,hy,hyq⟩ := hx
+  obtain ⟨c,hcC,hyc⟩ := ht y x hyq
+  have hxcl : x ∈ closure ((fun z : S => z*c) '' R) :=
+    image_closure_subset_closure_image (continuous_id.mul continuous_const) ⟨y,hy,hyc⟩
+  apply closure_mono _ hxcl
+  rintro _ ⟨z,hz,rfl⟩
+  exact mem_iUnion.mpr ⟨⟨z,hz⟩,c,hcC,rfl⟩
+
+theorem relCCC_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (hC : RelCCC C)
+    (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    RelCCC (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := dense_translates_of_compact_observation q hq hQ C ht
+  letI : Countable R := hR.to_subtype
+  exact relCCC_dense_traces _ (fun r : R => (fun c => r.val*c) '' C)
+    (fun _ => subset_univ _) hd
+    (fun r => relCCC_image _ (continuous_const.mul continuous_id) C hC)
+
+theorem relSep_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (hC : RelSep C)
+    (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    RelSep (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := dense_translates_of_compact_observation q hq hQ C ht
+  letI : Countable R := hR.to_subtype
+  obtain ⟨A,_,hA,hcl⟩ := relSep_iUnion
+    (fun r : R => (fun c => r.val*c) '' C)
+    (fun r => relSep_image _ (continuous_const.mul continuous_id) C hC)
+  exact ⟨A,subset_univ _,hA,hd.trans (closure_minimal hcl isClosed_closure)⟩
+
+end CompactAssembly
+
+section Conjugation
+variable {S : Type w} [Semigroup S]
+
+def Centralizer (S : Type w) [Semigroup S] : Set S :=
+  {x | ∀ e : Idem S, x*e.val=e.val*x}
+
+def conjugate (D : InverseData S) (x : S) (e : Idem S) : S :=
+  x*e.val*D.inv x
+
+theorem conjugate_idem (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (e : Idem S) :
+    conjugate D x e * conjugate D x e = conjugate D x e := by
+  have h : e.val*source D x=source D x*e.val := hcomm e (sourceIndex D x)
+  unfold conjugate
+  calc
+    _ = x*(e.val*source D x*e.val)*D.inv x := by simp only [source,mul_assoc]
+    _ = x*(source D x*(e.val*e.val))*D.inv x := by rw [h,mul_assoc (source D x)]
+    _ = x*e.val*D.inv x := by
+      rw [e.property,← mul_assoc x]
+      change (x*(D.inv x*x))*e.val*D.inv x=x*e.val*D.inv x
+      rw [regular_right]
+
+def conjugateIndex (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (e : Idem S) : Idem S :=
+  ⟨conjugate D x e,conjugate_idem D hcomm x e⟩
+
+/-- Equality of endpoint and conjugation observations yields transport
+by the centralizer, not merely by the full maximal group. -/
+theorem central_transporter (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x y : S) (hs : source D x=source D y) (ht : target D x=target D y)
+    (hconj : ∀ e : Idem S, conjugate D x e=conjugate D y e) :
+    ∃ c∈Centralizer S, x*c=y := by
+  let g := D.inv x*y
+  have hi : D.inv x ∈ Fiber D (target D (D.inv y)) (source D (D.inv y)) := by
+    change target D (D.inv x)=target D (D.inv y) ∧
+      source D (D.inv x)=source D (D.inv y)
+    simpa only [target_inv,source_inv] using And.intro hs ht
+  have hg : g ∈ Fiber D (source D x) (source D x) := by
+    simpa only [g,D.invol,target_inv,hs] using to_diagonal D (D.inv y) (D.inv x) hi
+  have hgt : target D g=source D x := hg.1
+  refine ⟨g,?_,?_⟩
+  · intro e
+    have hce : e.val*source D x=source D x*e.val := hcomm e (sourceIndex D x)
+    have hcg : e.val*source D g=source D g*e.val := hcomm e (sourceIndex D g)
+    have ha : g*e.val*D.inv g=source D x*e.val := by
+      calc
+        _ = D.inv x*(conjugate D y e)*x := by simp only [g,conjugate,D.rev,D.invol,mul_assoc]
+        _ = D.inv x*(conjugate D x e)*x := by rw [← hconj e]
+        _ = (source D x*e.val)*source D x := by simp only [conjugate,source,mul_assoc]
+        _ = source D x*e.val := by
+          rw [mul_assoc,hce,← mul_assoc,source_idem]
+    calc
+      g*e.val = (g*source D g)*e.val := by
+        change g*e.val=(g*(D.inv g*g))*e.val
+        rw [regular_right]
+      _ = g*(source D g*e.val) := mul_assoc _ _ _
+      _ = g*(e.val*source D g) := by rw [hcg]
+      _ = (g*e.val*D.inv g)*g := by simp only [source,mul_assoc]
+      _ = (source D x*e.val)*g := by rw [ha]
+      _ = e.val*(source D x*g) := by rw [← hce,mul_assoc]
+      _ = e.val*g := by rw [← hgt]; change e.val*(g*D.inv g*g)=e.val*g; rw [D.regular]
+  · calc
+      x*g = target D x*y := (mul_assoc _ _ _).symm
+      _ = target D y*y := by rw [ht]
+      _ = y := D.regular y
+
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+def ConjugationCode (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (J : Set (Idem S))
+    (x : S) : (Idem S × Idem S) × (J → Idem S) :=
+  (endpoints D x,fun j => conjugateIndex D hcomm x j.val)
+
+omit [T2Space S] [CompactSpace S] in
+theorem code_continuous (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (J : Set (Idem S)) :
+    Continuous (ConjugationCode D hcomm J) := by
+  have ht : Continuous (targetIndex D) := (continuous_id.mul hc).subtype_mk _
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  exact (ht.prodMk hs).prodMk (continuous_pi fun j =>
+    ((continuous_id.mul continuous_const).mul hc).subtype_mk _)
+
+omit [CompactSpace S] in
+theorem code_transport (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (J : Set (Idem S)) (hJ : Dense J) (x y : S)
+    (h : ConjugationCode D hcomm J x=ConjugationCode D hcomm J y) :
+    ∃ c∈Centralizer S, x*c=y := by
+  have hs : source D x=source D y :=
+    congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => z.1.2.val) h
+  have ht : target D x=target D y :=
+    congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => z.1.1.val) h
+  apply central_transporter D hcomm x y hs ht
+  have hclosed : IsClosed {e : Idem S | conjugate D x e=conjugate D y e} :=
+    isClosed_eq ((continuous_const.mul idem_val_continuous).mul continuous_const)
+      ((continuous_const.mul idem_val_continuous).mul continuous_const)
+  have hsub : J ⊆ {e : Idem S | conjugate D x e=conjugate D y e} := by
+    intro e he
+    exact congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => (z.2 ⟨e,he⟩).val) h
+  intro e
+  exact closure_minimal hsub hclosed (hJ e)
+
+/-- New transfer: when idempotents are second countable, countably
+many left translates of the centralizer are dense in S. No Lawson. -/
+theorem countable_central_translates (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] :
+    ∃ R : Set S, R.Countable ∧
+      (univ : Set S) ⊆ closure (⋃ r : R, (fun c => r.val*c) '' Centralizer S) := by
+  obtain ⟨J,_,hJ,hcl⟩ := model_relSep (univ : Set (Idem S))
+  have hd : Dense J := fun e => hcl (mem_univ e)
+  letI : Countable J := hJ.to_subtype
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  let q := ConjugationCode D hcomm J
+  exact dense_translates_of_compact_observation q (code_continuous D hc hcomm J)
+    (model_relSep (range q)) (Centralizer S) (code_transport D hcomm J hd)
+
+theorem CCC_of_centralizer_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] (hC : RelCCC (Centralizer S)) :
+    RelCCC (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  letI : Countable R := hR.to_subtype
+  exact relCCC_dense_traces _ (fun r : R => (fun c => r.val*c) '' Centralizer S)
+    (fun _ => subset_univ _) hd
+    (fun r => relCCC_image _ (continuous_const.mul continuous_id) _ hC)
+
+theorem separable_of_centralizer_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] (hC : RelSep (Centralizer S)) :
+    RelSep (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  letI : Countable R := hR.to_subtype
+  obtain ⟨A,_,hA,hcl⟩ := relSep_iUnion
+    (fun r : R => (fun c => r.val*c) '' Centralizer S)
+    (fun r => relSep_image _ (continuous_const.mul continuous_id) _ hC)
+  exact ⟨A,subset_univ _,hA,hd.trans (closure_minimal hcl isClosed_closure)⟩
+
+end Conjugation
+#print axioms dense_translates_of_compact_observation
+#print axioms relCCC_of_compact_observation
+#print axioms relSep_of_compact_observation
+#print axioms conjugate_idem
+#print axioms central_transporter
+#print axioms code_continuous
+#print axioms code_transport
+#print axioms countable_central_translates
+#print axioms CCC_of_centralizer_secondCountable
+#print axioms separable_of_centralizer_secondCountable
+end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+section CentralizerStructure
+variable {S : Type w} [Semigroup S]
+
+theorem idem_mem_centralizer (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (e : Idem S) : e.val ∈ Centralizer S := hcomm e
+
+theorem centralizer_mul {x y : S} (hx : x∈Centralizer S) (hy : y∈Centralizer S) :
+    x*y∈Centralizer S := by
+  intro e
+  calc
+    (x*y)*e.val = x*(y*e.val) := mul_assoc _ _ _
+    _ = x*(e.val*y) := by rw [hy e]
+    _ = (x*e.val)*y := (mul_assoc _ _ _).symm
+    _ = (e.val*x)*y := by rw [hx e]
+    _ = e.val*(x*y) := mul_assoc _ _ _
+
+theorem centralizer_inv (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (hx : x∈Centralizer S) : D.inv x ∈ Centralizer S := by
+  intro e
+  have h := congrArg D.inv (hx e)
+  rw [D.rev,D.rev,inv_idem_fixed D hcomm e] at h
+  exact h.symm
+
+theorem centralizer_Clifford (D : InverseData S)
+    (x : S) (hx : x∈Centralizer S) : source D x=target D x := by
+  have h₁ : x*target D x=x := (hx (targetIndex D x)).trans (D.regular x)
+  have h₂ : source D x*x=x := (hx (sourceIndex D x)).symm.trans (regular_right D x)
+  have ha : source D x*target D x=source D x := by
+    change (D.inv x*x)*target D x=D.inv x*x
+    rw [mul_assoc,h₁]
+  have hb : source D x*target D x=target D x := by
+    change source D x*(x*D.inv x)=x*D.inv x
+    rw [← mul_assoc,h₂]
+  exact ha.symm.trans hb
+
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S]
+
+theorem centralizer_closed : IsClosed (Centralizer S) := by
+  have h : Centralizer S = ⋂ e : Idem S, {x : S | x*e.val=e.val*x} := by
+    ext x
+    simp [Centralizer]
+  rw [h]
+  exact isClosed_iInter fun e => isClosed_eq (continuous_id.mul continuous_const)
+    (continuous_const.mul continuous_id)
+
+theorem centralizer_compact [CompactSpace S] : IsCompact (Centralizer S) :=
+  centralizer_closed.isCompact
+
+end CentralizerStructure
+#print axioms idem_mem_centralizer
+#print axioms centralizer_mul
+#print axioms centralizer_inv
+#print axioms centralizer_Clifford
+#print axioms centralizer_closed
+#print axioms centralizer_compact
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber MatrixUnitCube
+
+noncomputable def boolAtom (i : Index) : Index → Bool := by
+  classical
+  exact fun j => decide (j=i)
+
+theorem boolAtom_inj : Function.Injective boolAtom := by
+  classical
+  intro i j h
+  by_contra hn
+  have he := congrFun h i
+  simp [boolAtom,hn] at he
+
+theorem boolAtom_lowerTrace (i : Index) (x : Index → Bool) :
+    (x i=true ∧ x≤boolAtom i) ↔ x=boolAtom i := by
+  classical
+  constructor
+  · rintro ⟨hi,hle⟩
+    funext j
+    by_cases hj : j=i
+    · subst j
+      simp [boolAtom,hi]
+    · have h := hle j
+      change x j ≤ decide (j=i) at h
+      simp only [hj,decide_false] at h
+      cases hx : x j
+      · simp [boolAtom,hj,hx]
+      · rw [hx] at h
+        exact False.elim ((show ¬ true ≤ false by decide) h)
+  · intro h
+    rw [h]
+    exact ⟨by simp [boolAtom],le_rfl⟩
+
+/-- This base-only lower-trace condition is not a necessary condition
+for CCC on compact semilattices in general. The cube is separable,
+but its uncountably many atom traces are pairwise disjoint. -/
+theorem ccc_cube_not_lowerTraceCaliber :
+    RelCCC (univ : Set (Index → Bool)) ∧
+      ¬ LowerTraceCaliber (Index → Bool) (fun x y => x≤y) := by
+  obtain ⟨D,hDc,hD⟩ := bits_dense
+  refine ⟨relSep_relCCC ⟨D,subset_univ _,hDc,fun x _ => hD x⟩,?_⟩
+  intro h
+  apply index_uncountable
+  let V (i : Index) : Set (Index → Bool) := {x | x i=true}
+  apply h Index boolAtom V (fun i => (isOpen_discrete ({true} : Set Bool)).preimage
+    (show Continuous (fun x : Index → Bool => x i) from continuous_apply i)) (fun i => by simp [V,boolAtom])
+  intro x
+  have hs : {i : Index | x∈V i ∧ x≤boolAtom i}.Subsingleton := by
+    intro i hi j hj
+    exact boolAtom_inj (((boolAtom_lowerTrace i x).mp hi).symm.trans
+      ((boolAtom_lowerTrace j x).mp hj))
+  exact hs.countable
+
+#print axioms ccc_cube_not_lowerTraceCaliber
+end PartialPermutationCube
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+variable {S : Type w} [Semigroup S]
+
+abbrev CentralSpace (S : Type w) [Semigroup S] := {x : S // x ∈ Centralizer S}
+
+instance centralSpaceSemigroup : Semigroup (CentralSpace S) where
+  mul x y := ⟨x.val*y.val,centralizer_mul x.property y.property⟩
+  mul_assoc x y z := Subtype.ext (mul_assoc x.val y.val z.val)
+
+def centralData (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) : InverseData (CentralSpace S) where
+  inv x := ⟨D.inv x.val,centralizer_inv D hcomm x.val x.property⟩
+  invol x := Subtype.ext (D.invol x.val)
+  rev x y := Subtype.ext (D.rev x.val y.val)
+  regular x := Subtype.ext (D.regular x.val)
+
+def centralIdem (e : Idem (CentralSpace S)) : Idem S :=
+  ⟨e.val.val,congrArg Subtype.val e.property⟩
+
+theorem centralIdem_bijective
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    Function.Bijective (centralIdem : Idem (CentralSpace S) → Idem S) := by
+  constructor
+  · intro x y h
+    exact Subtype.ext (Subtype.ext (congrArg (fun e : Idem S => e.val) h))
+  · intro e
+    exact ⟨⟨⟨e.val,idem_mem_centralizer hcomm e⟩,Subtype.ext e.property⟩,rfl⟩
+
+theorem central_all_commute (x : CentralSpace S) (e : Idem (CentralSpace S)) :
+    x*e.val=e.val*x := Subtype.ext (x.property (centralIdem e))
+
+theorem centralData_Clifford (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (x : CentralSpace S) :
+    source (centralData D hcomm) x=target (centralData D hcomm) x :=
+  Subtype.ext (centralizer_Clifford D x.val x.property)
+
+variable [TopologicalSpace S] [ContinuousMul S]
+
+instance centralSpaceContinuousMul : ContinuousMul (CentralSpace S) where
+  continuous_mul := ((continuous_subtype_val.comp continuous_fst).mul
+    (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+
+omit [ContinuousMul S] in
+theorem centralData_continuous (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    Continuous (centralData D hcomm).inv :=
+  (hc.comp continuous_subtype_val).subtype_mk _
+
+variable [T2Space S] [CompactSpace S]
+
+instance centralSpaceCompact : CompactSpace (CentralSpace S) :=
+  isCompact_iff_compactSpace.mp centralizer_compact
+
+theorem centralIdem_embedding
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    IsEmbedding (centralIdem : Idem (CentralSpace S) → Idem S) := by
+  letI : CompactSpace (Idem (CentralSpace S)) := idem_compact
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  have h : Continuous (centralIdem : Idem (CentralSpace S) → Idem S) :=
+    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  exact (h.isClosedEmbedding (centralIdem_bijective hcomm).1).isEmbedding
+
+theorem centralIdem_secondCountable
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] : SecondCountableTopology (Idem (CentralSpace S)) :=
+  (centralIdem_embedding hcomm).secondCountableTopology
+
+/-- Exact closure equality for the conjugation reduction. -/
+theorem central_translates_closure_eq (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] :
+    ∃ R : Set S, R.Countable ∧
+      closure (⋃ r : R, (fun c => r.val*c) '' Centralizer S) = univ := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  exact ⟨R,hR,Set.eq_univ_of_univ_subset hd⟩
+
+/-- Transfer from the actual centralizer subtype. -/
+theorem CCC_of_centralSpace (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hC : RelCCC (univ : Set (CentralSpace S))) : RelCCC (univ : Set S) := by
+  apply CCC_of_centralizer_secondCountable D hc hcomm
+  intro I U ho hn hd
+  apply hC I (fun i => Subtype.val ⁻¹' U i)
+    (fun i => (ho i).preimage continuous_subtype_val)
+  · intro i
+    obtain ⟨x,hx,hC⟩ := hn i
+    exact ⟨⟨x,hC⟩,hx,mem_univ _⟩
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    exact Set.disjoint_left.mp (hd i j hij) ⟨hx.1,x.property⟩ ⟨hy.1,x.property⟩
+
+#print axioms centralData
+#print axioms centralIdem_bijective
+#print axioms central_all_commute
+#print axioms centralData_Clifford
+#print axioms centralData_continuous
+#print axioms centralIdem_embedding
+#print axioms centralIdem_secondCountable
+#print axioms central_translates_closure_eq
+#print axioms CCC_of_centralSpace
+end InverseFiber
+
+
+namespace FiniteMeetCapacity
+open Set Topology TopologicalSpace
+universe w
+variable {E : Type w} [SemilatticeInf E]
+
+def meetTuple : (n : ℕ) → (Fin (n+1) → E) → E
+  | 0, a => a 0
+  | n+1, a => a 0 ⊓ meetTuple n (fun i => a i.succ)
+
+theorem meetTuple_le (n : ℕ) (a : Fin (n+1) → E) (i : Fin (n+1)) :
+    meetTuple n a ≤ a i := by
+  induction n with
+  | zero =>
+    have he : i=0 := Fin.ext (by omega)
+    rw [he]
+    exact le_rfl
+  | succ n ih =>
+    refine Fin.cases ?_ (fun j => ?_) i
+    · exact inf_le_left
+    · exact inf_le_right.trans (ih _ j)
+
+theorem meetTuple_const (n : ℕ) (e : E) :
+    meetTuple n (fun _ => e)=e := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [meetTuple,ih,inf_idem]
+
+variable [TopologicalSpace E]
+
+theorem meetTuple_cont (hm : Continuous (fun p : E×E => p.1 ⊓ p.2)) (n : ℕ) :
+    Continuous (meetTuple n : (Fin (n+1) → E) → E) := by
+  induction n with
+  | zero => exact continuous_apply 0
+  | succ n ih =>
+    have h0 : Continuous (fun a : Fin (n+1+1) → E => a 0) := continuous_apply 0
+    have ht : Continuous (fun a : Fin (n+1+1) → E => fun j : Fin (n+1) => a j.succ) :=
+      continuous_pi (fun j => continuous_apply j.succ)
+    exact hm.comp (h0.prodMk (ih.comp ht))
+
+/-- A fixed number of meets can be controlled by one neighborhood.
+No neighborhood is required to be closed under all finite meets. -/
+theorem finite_meet_neighborhood (hm : Continuous (fun p : E×E => p.1 ⊓ p.2))
+    (n : ℕ) (e : E) (V : Set E) (hV : IsOpen V) (he : e∈V) :
+    ∃ W : Set E, IsOpen W ∧ e∈W ∧
+      ∀ a : Fin (n+1) → E, (∀ j, a j∈W) → meetTuple n a∈V := by
+  let O := meetTuple n ⁻¹' V
+  have ho : IsOpen O := hV.preimage (meetTuple_cont hm n)
+  have hmem : (fun _ : Fin (n+1) => e) ∈ O := by
+    change meetTuple n (fun _ => e) ∈ V
+    rwa [meetTuple_const]
+  obtain ⟨F,U,hU,hsub⟩ := isOpen_pi_iff.mp ho _ hmem
+  let W := ⋂ j : F, U j.val
+  refine ⟨W,isOpen_iInter_of_finite (fun j : F => (hU j.val j.property).1),?_,?_⟩
+  · exact mem_iInter.mpr (fun j : F => (hU j.val j.property).2)
+  · intro a ha
+    exact hsub (fun j hj => mem_iInter.mp (ha j) ⟨j,hj⟩)
+
+/-- Countable finite-arity lower certificates. A local positive mass
+bound need only hold on lower traces; no single countable dense union
+of fibers is assumed. -/
+theorem countable_of_finite_capacity [SecondCountableTopology E]
+    (hm : Continuous (fun p : E×E => p.1 ⊓ p.2))
+    {I : Type w} (e : I → E) (V : I → Set E) (n : I → ℕ)
+    (hV : ∀ i, IsOpen (V i)) (he : ∀ i, e i∈V i)
+    (hcap : ∀ (k : ℕ) (a : Fin (k+1) → I), Function.Injective a →
+      (∀ j, n (a j)=k) → ∀ f : E,
+      (∀ j, f∈V (a j) ∧ f≤e (a j)) → False) :
+    Countable I := by
+  classical
+  obtain ⟨B,hB,_,hb⟩ := exists_countable_basis E
+  have hw (i : I) : ∃ b : B, e i∈b.val ∧
+      ∀ a : Fin (n i+1) → E, (∀ j, a j∈b.val) → meetTuple (n i) a∈V i := by
+    obtain ⟨W,hW,heW,h⟩ := finite_meet_neighborhood hm (n i) (e i) (V i) (hV i) (he i)
+    obtain ⟨b,hbB,heb,hbW⟩ := hb.exists_subset_of_mem_open heW hW
+    exact ⟨⟨b,hbB⟩,heb,fun a ha => h a (fun j => hbW (ha j))⟩
+  choose b heb hmeet using hw
+  letI : Countable B := hB.to_subtype
+  let L (c : ℕ × B) : Set I := {i | (n i,b i)=c}
+  have hfin (c : ℕ × B) : (L c).Finite := by
+    by_contra h
+    let a (j : Fin (c.1+1)) : I := ((Set.Infinite.natEmbedding (L c) h) j.val).val
+    have ha : Function.Injective a := by
+      intro j k heq
+      apply Fin.ext
+      exact (Set.Infinite.natEmbedding (L c) h).injective (Subtype.ext heq)
+    have hc (j : Fin (c.1+1)) : (n (a j),b (a j))=c :=
+      ((Set.Infinite.natEmbedding (L c) h) j.val).property
+    have hn (j : Fin (c.1+1)) : n (a j)=c.1 := congrArg Prod.fst (hc j)
+    have hb' (j : Fin (c.1+1)) : b (a j)=c.2 := congrArg Prod.snd (hc j)
+    let g : Fin (c.1+1) → E := e ∘ a
+    have hg (j : Fin (c.1+1)) : g j ∈ c.2.val := by
+      simpa [g,hb' j] using heb (a j)
+    let f := meetTuple c.1 g
+    apply hcap c.1 a ha hn f
+    intro j
+    refine ⟨?_,meetTuple_le c.1 g j⟩
+    have hh := hmeet (a j)
+    rw [hn j,hb' j] at hh
+    exact hh g hg
+  have hcov : (univ : Set I) ⊆ ⋃ c : ℕ × B, L c :=
+    fun i _ => mem_iUnion.mpr ⟨(n i,b i),rfl⟩
+  letI : Countable (univ : Set I) := ((Set.countable_iUnion (fun c => (hfin c).countable)).mono hcov).to_subtype
+  exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+    fun i j h => congrArg Subtype.val h).countable
+
+#print axioms meetTuple_le
+#print axioms meetTuple_const
+#print axioms meetTuple_cont
+#print axioms finite_meet_neighborhood
+#print axioms countable_of_finite_capacity
+end FiniteMeetCapacity
+
+
+namespace CliffordCapacity
+open Set Topology InverseFiber
+universe w
+variable {S : Type w} [Semigroup S]
+variable (D : InverseData S)
+theorem source_mul_clifford (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (x y : S) :
+    source D (x*y)=source D x*source D y := by
+  have h : D.inv y*source D x=source D x*D.inv y := hcentral (D.inv y) (sourceIndex D x)
+  unfold source
+  rw [D.rev]
+  calc
+    _ = D.inv y*(source D x*y) := by simp only [source,mul_assoc]
+    _ = (D.inv y*source D x)*y := (mul_assoc _ _ _).symm
+    _ = (source D x*D.inv y)*y := by rw [h]
+    _ = source D x*source D y := mul_assoc _ _ _
+
+theorem source_of_idem (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (e : Idem S) : source D e.val=e.val := by
+  unfold source
+  rw [inv_idem_fixed D (fun e f => hcentral e.val f),e.property]
+
+theorem source_inv_clifford (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (x : S) : source D (D.inv x)=source D x :=
+  (source_inv D x).trans (centralizer_Clifford D x (hcentral x)).symm
+
+abbrev GroupFiber (D : InverseData S) (e : Idem S) := {x : S // source D x=e.val}
+
+def fiberGroup (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (e : Idem S) : Group (GroupFiber D e) := by
+  letI : Mul (GroupFiber D e) :=
+    ⟨fun x y => ⟨x.val*y.val,by
+      rw [source_mul_clifford D hcentral,x.property,y.property,e.property]⟩⟩
+  letI : Inv (GroupFiber D e) :=
+    ⟨fun x => ⟨D.inv x.val,(source_inv_clifford D hcentral x.val).trans x.property⟩⟩
+  letI : One (GroupFiber D e) := ⟨⟨e.val,source_of_idem D hcentral e⟩⟩
+  apply Group.ofLeftAxioms
+  · intro x y z
+    exact Subtype.ext (mul_assoc x.val y.val z.val)
+  · intro x
+    apply Subtype.ext
+    change e.val*x.val=x.val
+    calc
+      e.val*x.val = source D x.val*x.val := congrArg (fun z : S => z*x.val) x.property.symm
+      _ = target D x.val*x.val := congrArg (fun z : S => z*x.val) (centralizer_Clifford D x.val (hcentral x.val))
+      _ = x.val := D.regular x.val
+  · intro x
+    exact Subtype.ext x.property
+
+section Topology
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+omit [T2Space S] [CompactSpace S] in
+def fiberTopologicalGroup (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (hc : Continuous D.inv) (e : Idem S) :
+    @IsTopologicalGroup (GroupFiber D e) inferInstance (fiberGroup D hcentral e) := by
+  letI := fiberGroup D hcentral e
+  exact {
+    continuous_mul := ((continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    continuous_inv := (hc.comp continuous_subtype_val).subtype_mk _ }
+
+theorem fiberCompact (hc : Continuous D.inv) (e : Idem S) :
+    CompactSpace (GroupFiber D e) :=
+  isCompact_iff_compactSpace.mp (isClosed_eq (hc.mul continuous_id)
+    continuous_const : IsClosed {x : S | source D x=e.val}).isCompact
+
+/-- The finite number of left translates required at one fiber also
+covers every nearby lower fiber, using translations by its own group. -/
+theorem local_finite_cover (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (hc : Continuous D.inv) (U : Set S) (hU : IsOpen U)
+    (x : S) (hx : x∈U) :
+    ∃ n : ℕ, ∃ V : Set (Idem S), IsOpen V ∧ sourceIndex D x∈V ∧
+      ∀ f∈V, source D x*f.val=f.val →
+        ∃ F : Finset S, F.card≤n ∧
+          (∀ a∈F, source D a=f.val) ∧
+          ∀ z : S, source D z=f.val → ∃ a∈F, a*z∈U := by
+  classical
+  let e := sourceIndex D x
+  let A := {z : S | source D z=e.val}
+  have hA : IsClosed A := isClosed_eq (hc.mul continuous_id) continuous_const
+  have hcover : A ⊆ ⋃ a : A, (fun z : S => a.val*z) ⁻¹' U := by
+    intro z hz
+    let a := x*D.inv z
+    have ha : a∈A := by
+      change source D (x*D.inv z)=source D x
+      rw [source_mul_clifford D hcentral,source_inv_clifford D hcentral]
+      change source D z=source D x at hz
+      rw [hz,source_idem]
+    have haz : a*z=x := by
+      change (x*D.inv z)*z=x
+      rw [mul_assoc]
+      change x*source D z=x
+      change source D z=source D x at hz
+      rw [hz]
+      exact regular_right D x
+    exact mem_iUnion.mpr ⟨⟨a,ha⟩,by change a*z∈U; rwa [haz]⟩
+  obtain ⟨T,hT⟩ := hA.isCompact.elim_finite_subcover
+    (fun a : A => (fun z : S => a.val*z) ⁻¹' U)
+    (fun _ => hU.preimage (continuous_const.mul continuous_id)) hcover
+  let O : Set S := ⋃ a∈T, (fun z : S => a.val*z) ⁻¹' U
+  have hO : IsOpen O := isOpen_iUnion (fun _ => isOpen_iUnion (fun _ =>
+    hU.preimage (continuous_const.mul continuous_id)))
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  let V : Set (Idem S) := (sourceIndex D '' Oᶜ)ᶜ
+  have hV : IsOpen V := (hO.isClosed_compl.isCompact.image hs).isClosed.isOpen_compl
+  have heV : e∈V := by
+    rintro ⟨z,hz,hze⟩
+    exact hz (hT (congrArg Subtype.val hze))
+  refine ⟨T.card,V,hV,heV,?_⟩
+  intro f hf hfe
+  let F : Finset S := T.image (fun a => a.val*f.val)
+  refine ⟨F,Finset.card_image_le,?_,?_⟩
+  · intro b hb
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hb
+    rw [source_mul_clifford D hcentral,source_of_idem D hcentral]
+    exact (congrArg (fun z : S => z*f.val) a.property).trans hfe
+  · intro z hz
+    have hzO : z∈O := by
+      by_contra h
+      exact hf ⟨z,h,Subtype.ext hz⟩
+    obtain ⟨a,ha⟩ := mem_iUnion.mp hzO
+    obtain ⟨haT,haz⟩ := mem_iUnion.mp ha
+    refine ⟨a.val*f.val,Finset.mem_image.mpr ⟨a,haT,rfl⟩,?_⟩
+    change a.val*z∈U at haz
+    have hfix : f.val*z=z := by
+      calc
+        f.val*z = source D z*z := congrArg (fun a : S => a*z) hz.symm
+        _ = target D z*z := congrArg (fun a : S => a*z) (centralizer_Clifford D z (hcentral z))
+        _ = z := D.regular z
+    rwa [mul_assoc,hfix]
+
+end Topology
+
+#print axioms source_mul_clifford
+#print axioms fiberGroup
+#print axioms fiberTopologicalGroup
+#print axioms fiberCompact
+#print axioms local_finite_cover
+end CliffordCapacity
+
+
+namespace CliffordCapacity
+open Set Topology TopologicalSpace InverseFiber MeasureTheory
+open scoped BigOperators ENNReal
+universe w
+
+/-- Haar probability rules out n+1 disjoint opens that each cover a compact
+group using at most n left translations. No second countability of G. -/
+theorem compact_group_capacity {G : Type w} [TopologicalSpace G] [Group G]
+    [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
+    (n : ℕ) (U : Fin (n+1) → Set G) (ho : ∀ i, IsOpen (U i))
+    (hd : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hcov : ∀ i, ∃ F : Finset G, F.card≤n ∧
+      ∀ z : G, ∃ a∈F, a*z∈U i) : False := by
+  classical
+  letI : MeasurableSpace G := borel G
+  letI : BorelSpace G := ⟨rfl⟩
+  let μ : Measure G := Measure.haarMeasure (⊤ : PositiveCompacts G)
+  haveI : μ.IsMulLeftInvariant := Measure.isMulLeftInvariant_haarMeasure _
+  have hμ : μ univ=1 := by
+    simpa [μ] using (Measure.haarMeasure_self (K₀ := (⊤ : PositiveCompacts G)))
+  have hmass (i : Fin (n+1)) : (1 : ℝ≥0∞) ≤ (n : ℝ≥0∞)*μ (U i) := by
+    obtain ⟨F,hF,hcover⟩ := hcov i
+    have hsub : (univ : Set G) ⊆ ⋃ a : F, (fun z : G => a.val*z) ⁻¹' U i := by
+      intro z _
+      obtain ⟨a,ha,haz⟩ := hcover z
+      exact mem_iUnion.mpr ⟨⟨a,ha⟩,haz⟩
+    calc
+      1 = μ univ := hμ.symm
+      _ ≤ μ (⋃ a : F, (fun z : G => a.val*z) ⁻¹' U i) := measure_mono hsub
+      _ ≤ ∑' a : F, μ ((fun z : G => a.val*z) ⁻¹' U i) := measure_iUnion_le _
+      _ = (F.card : ℝ≥0∞)*μ (U i) := by
+        rw [tsum_fintype]
+        simp only [measure_preimage_mul,Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
+      _ ≤ (n : ℝ≥0∞)*μ (U i) := mul_le_mul_right' (by exact_mod_cast hF) _
+  have hsum : (∑ i : Fin (n+1), μ (U i)) ≤ 1 := by
+    rw [← tsum_fintype,← measure_iUnion hd (fun i => (ho i).measurableSet),← hμ]
+    exact measure_mono (subset_univ _)
+  have hbad : ((n+1 : ℕ) : ℝ≥0∞) ≤ (n : ℝ≥0∞) := by
+    calc
+      _ = ∑ _i : Fin (n+1), (1 : ℝ≥0∞) := by simp
+      _ ≤ ∑ i : Fin (n+1), (n : ℝ≥0∞)*μ (U i) :=
+        Finset.sum_le_sum (fun i _ => hmass i)
+      _ = (n : ℝ≥0∞)*(∑ i : Fin (n+1), μ (U i)) := (Finset.mul_sum _ _ _).symm
+      _ ≤ (n : ℝ≥0∞)*1 := mul_le_mul_left' hsum _
+      _ = _ := mul_one _
+  have hnat : n+1≤n := by exact_mod_cast hbad
+  omega
+
+section Semigroup
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+theorem fiber_cover_capacity (D : InverseData S) (hc : Continuous D.inv)
+    (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (f : Idem S) (n : ℕ) (U : Fin (n+1) → Set S)
+    (ho : ∀ i, IsOpen (U i))
+    (hd : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hcov : ∀ i, ∃ F : Finset S, F.card≤n ∧
+      (∀ a∈F, source D a=f.val) ∧
+      ∀ z : S, source D z=f.val → ∃ a∈F, a*z∈U i) : False := by
+  classical
+  let G := GroupFiber D f
+  letI : Group G := fiberGroup D hcentral f
+  letI : IsTopologicalGroup G := fiberTopologicalGroup D hcentral hc f
+  letI : CompactSpace G := fiberCompact D hc f
+  let W (i : Fin (n+1)) : Set G := Subtype.val ⁻¹' U i
+  apply compact_group_capacity n W (fun i => (ho i).preimage continuous_subtype_val)
+  · intro i j hij
+    exact Set.disjoint_left.mpr (fun z hz hw => Set.disjoint_left.mp (hd hij) hz hw)
+  · intro i
+    obtain ⟨F,hF,hsrc,hc⟩ := hcov i
+    let a (z : F) : G := ⟨z.val,hsrc z.val z.property⟩
+    let T : Finset G := F.attach.image a
+    refine ⟨T,(Finset.card_image_le).trans (by simpa using hF),?_⟩
+    intro z
+    obtain ⟨b,hb,hbz⟩ := hc z.val z.property
+    refine ⟨a ⟨b,hb⟩,Finset.mem_image.mpr ⟨⟨b,hb⟩,Finset.mem_attach _ _,rfl⟩,?_⟩
+    exact hbz
+
+/-- Direct Clifford CCC theorem. Compact group Haar and finitely many
+controlled meets replace Lawson and metrizability of all groups. -/
+theorem Clifford_CCC_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
+    [SecondCountableTopology (Idem S)] :
+    RelCCC (univ : Set S) := by
+  classical
+  let hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val := fun e f => hcentral e.val f
+  letI : SemilatticeInf (Idem S) := idemSemilattice hcomm
+  have hm : Continuous (fun p : Idem S×Idem S => p.1 ⊓ p.2) := by
+    change Continuous (fun p : Idem S×Idem S => idemMul hcomm p.1 p.2)
+    exact ((idem_val_continuous.comp continuous_fst).mul
+      (idem_val_continuous.comp continuous_snd)).subtype_mk _
+  intro I U ho hn hd
+  choose x hx using hn
+  choose n V hV he hcover using
+    fun i => local_finite_cover D hcentral hc (U i) (ho i) (x i) (hx i).1
+  apply FiniteMeetCapacity.countable_of_finite_capacity hm
+    (fun i => sourceIndex D (x i)) V n hV he
+  intro k a ha hn' f hf
+  apply fiber_cover_capacity D hc hcentral f k (U ∘ a) (fun i => ho (a i))
+  · intro i j hij
+    have hh := hd (a i) (a j) (ha.ne hij)
+    simpa only [Function.comp_apply,inter_univ] using hh
+  · intro i
+    have hh : (sourceIndex D (x (a i)) ⊓ f : Idem S) = f := inf_eq_right.mpr (hf i).2
+    have hle := congrArg (fun e : Idem S => e.val) hh
+    change source D (x (a i))*f.val=f.val at hle
+    obtain ⟨F,hF,hsrc,hcov⟩ := hcover (a i) f (hf i).1 hle
+    exact ⟨F,by simpa only [hn' i] using hF,hsrc,hcov⟩
+
+end Semigroup
+
+#print axioms compact_group_capacity
+#print axioms fiber_cover_capacity
+#print axioms Clifford_CCC_secondCountable
+end CliffordCapacity
+
+namespace InverseFiber
+open Set Topology
+universe w
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+
+/-- The original P1011(b): only compact topological inverse semigroup
+and second-countable idempotents. No Lawson or group-size assumption. -/
+theorem P1011b_general (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] : RelCCC (univ : Set S) := by
+  letI : SecondCountableTopology (Idem (CentralSpace S)) := centralIdem_secondCountable hcomm
+  exact CCC_of_centralSpace D hc hcomm
+    (CliffordCapacity.Clifford_CCC_secondCountable (centralData D hcomm)
+      (centralData_continuous D hc hcomm) central_all_commute)
+
+#print axioms P1011b_general
+end InverseFiber
