@@ -397,17 +397,19 @@ theorem star_disjoint_expansion_countable (h : StarCountable X)
   have hw (d : D) : ∃ z : E, z.val∈V d := by
     obtain ⟨O,hO,hdO,z,hzO,hzE⟩ := hcov d.val
     rcases mem_insert_iff.mp hO with he | ⟨e,rfl⟩
-    · have hh : d.val∉D := he ▸ hdO
+    · have hh : d.val ∈ Dᶜ := he ▸ hdO
       exact False.elim (hh d.property)
     · have he : d=e := by
-        by_contra hn
-        exact Set.disjoint_left.mp (hd d e hn) (hx d) hdO
+        by_cases heq : d = e
+        · exact heq
+        · exact False.elim (Set.disjoint_left.mp (hd d e heq) (hx d) hdO)
       exact ⟨⟨z,hzE⟩,he.symm ▸ hzO⟩
   choose g hg using hw
   have hinj : Function.Injective g := by
     intro d e he
-    by_contra hn
-    exact Set.disjoint_left.mp (hd d e hn) (hg d) (he.symm ▸ hg e)
+    by_cases heq : d = e
+    · exact heq
+    · exact False.elim (Set.disjoint_left.mp (hd d e heq) (hg d) (he.symm ▸ hg e))
   letI : Countable E := hE.to_subtype
   letI : Countable D := hinj.countable
   exact Set.to_countable D
