@@ -1,6 +1,6 @@
 # P28 — complete classification of nonempty real well-orders and reverse well-orders
 
-Status: complete mathematical classification of this family (not of P28 generally). Lean candidate with integrated iff statements, see audit below. P28 printed marginal 28, Question 19, Bennett–Lutzer p.6, publisher [preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=19), screenshot rechecked this cycle. It asks for subsets A of R order-isomorphic to a tree's branch space, such that no linearly ordered node (equivalence class of elements with the same strict predecessor set) contains an ordered copy of A. This is not the separate countable-carrier question P29. No general scattered-order solution claimed.
+Status: complete mathematical classification of this family (not of P28 generally). Integrated iff statements verified in Lean, see audit below. P28 printed marginal 28, Question 19, Bennett–Lutzer p.6, publisher [preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=19), screenshot rechecked this cycle. It asks for subsets A of R order-isomorphic to a tree's branch space, such that no linearly ordered node (equivalence class of elements with the same strict predecessor set) contains an ordered copy of A. This is not the separate countable-carrier question P29. No general scattered-order solution claimed.
 
 ## The classification and singleton convention
 
@@ -22,4 +22,11 @@ Prior art: Will Funk and David Lutzer, [Branch Space Representations of Lines](h
 
 ## Lean audit
 
-Branch chapter2-relational-certificates, source RelationalCertificates.lean. Declarations BranchCategory.WellOrderClassification.countable_no_max, omega_of_nat_embedding, singleton_rep, singleton_no_nonempty_tree, wellorder_classification, reverse_classification, dual_wellorder_classification. All seven printed standard axioms in 48615044508 (job 149397458433); whole run failed only on an unrelated unused section hypothesis in P76. First 48614506212 failed on nonexistent finite maximal API, absent PartialOrder Empty, and pushed negation; corrected by ascending sequence, explicit empty order, and using the strict inequality directly. Current combined candidate [48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454), commit af3844ce56f0712bfa799fd89548ab9e3feb834b, blob 23b47acf423e25884078f481026ecb18aafe2393. Do not archive until whole run passes. 
+Branch chapter2-relational-certificates, source RelationalCertificates.lean. Declarations BranchCategory.WellOrderClassification.countable_no_max, omega_of_nat_embedding, singleton_rep, singleton_no_nonempty_tree, wellorder_classification, reverse_classification, dual_wellorder_classification. All seven printed standard axioms in 48615044508 (job 149397458433); whole run failed only on an unrelated unused section hypothesis in P76. First 48614506212 failed on nonexistent finite maximal API, absent PartialOrder Empty, and pushed negation; corrected by ascending sequence, explicit empty order, and using the strict inequality directly. Final verified combined source [48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454), commit af3844ce56f0712bfa799fd89548ab9e3feb834b, blob 23b47acf423e25884078f481026ecb18aafe2393. Whole run passed; archived as below. 
+
+
+## Final verified evidence
+
+[CI 48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454) SUCCESS, job 149398665176, source [commit af3844c](https://github.com/luiscnoguera/Topology-Open-Problems/commit/af3844ce56f0712bfa799fd89548ab9e3feb834b), exact blob `23b47acf423e25884078f481026ecb18aafe2393`. Whole file verified with all 16 new theorem audits using only `propext`, `Classical.choice`, `Quot.sound`; no sorryAx. Earlier failures 48614506212, 48614815963, 48615044508 and 48615184408 superseded. Prior main aggregate 48613629602 now SUCCESS.
+
+[Exact archived Lean source](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/RelationalCertificates.lean).

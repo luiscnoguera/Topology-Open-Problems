@@ -8582,3 +8582,427 @@ theorem common_quotient_diagonal [CompactSpace X] [CompactSpace Y] [T2Space K]
 #print axioms closed_surjective_gdelta_iff
 #print axioms common_quotient_diagonal
 end CommonQuotient
+
+
+namespace BranchCategory.WellOrderClassification
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+def Representable (A : Set ℝ) : Prop :=
+  ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+    OrderedRepresentation A I L ∧ NoSiblingCopy A L
+
+def Two (A : Set ℝ) : Prop :=
+  ∃ a b : A, a < b ∧ ∀ x : A, x = a ∨ x = b
+
+def Omega (A : Set ℝ) : Prop :=
+  ∃ e : A ≃ ℕ, ∀ x y : A, x.val < y.val ↔ e x < e y
+
+def OmegaStar (A : Set ℝ) : Prop :=
+  ∃ e : A ≃ ℕ, ∀ x y : A, x.val < y.val ↔ e y < e x
+
+/-- Countability follows from disjoint rational successor gaps. -/
+theorem countable_no_max (A : Set ℝ)
+    (hw : WellFounded ((· < ·) : A → A → Prop))
+    (hn : ∀ x : A, ∃ y : A, x < y) : Countable A := by
+  classical
+  let S (x : A) : Set A := {y | x < y}
+  have hS (x : A) : (S x).Nonempty := hn x
+  let s (x : A) : A := hw.min (S x) (hS x)
+  have hlt (x : A) : x < s x := hw.min_mem (S x) (hS x)
+  have hle (x y : A) (h : x < y) : s x ≤ y :=
+    hw.min_le (show y ∈ S x from h)
+  have hgap (x : A) : ∃ r : ℚ, x.val < (r : ℝ) ∧ (r : ℝ) < (s x).val :=
+    exists_rat_btwn (show x.val < (s x).val from hlt x)
+  choose r hr hr' using hgap
+  have hinj : Function.Injective r := by
+    intro x y h
+    rcases lt_trichotomy x y with hxy | he | hyx
+    · exfalso
+      have hh : (s x).val ≤ y.val := hle x y hxy
+      have h' := hr' x
+      rw [h] at h'
+      exact (not_lt_of_ge (hh.trans (hr y).le)) h'
+    · exact he
+    · exfalso
+      have hh : (s y).val ≤ x.val := hle y x hyx
+      have h' := hr' y
+      rw [← h] at h'
+      exact (not_lt_of_ge (hh.trans (hr x).le)) h'
+  exact hinj.countable
+
+/-- Any nonempty linear order without maximum which embeds into N has
+order type omega; well-foundedness is not needed for this implication. -/
+theorem omega_of_nat_embedding (A : Set ℝ) (ha : A.Nonempty)
+    (hn : ∀ x : A, ∃ y : A, x < y)
+    (g : A → ℕ) (hg : Function.Injective g)
+    (ho : ∀ x y : A, x.val < y.val ↔ g x < g y) : Omega A := by
+  classical
+  letI : Nonempty A := ha.to_subtype
+  let next (x : A) : A := Classical.choose (hn x)
+  have hnext (x : A) : x < next x := Classical.choose_spec (hn x)
+  let seq : ℕ → A := Nat.rec (Classical.choice inferInstance) (fun _ x => next x)
+  have hseq : StrictMono seq := strictMono_nat_of_lt_succ (fun n => hnext (seq n))
+  letI : Infinite A := Infinite.of_injective seq hseq.injective
+  let k : A ≃ range g := Equiv.ofInjective g hg
+  letI : Infinite (range g) := Infinite.of_injective k k.injective
+  let j := Nat.Subtype.orderIsoOfNat (range g)
+  let e : A ≃ ℕ := k.trans j.symm.toEquiv
+  refine ⟨e,fun x y => ?_⟩
+  change x.val < y.val ↔ j.symm (k x) < j.symm (k y)
+  rw [j.symm.lt_iff_lt]
+  exact ho x y
+
+/-- The one-point case is represented by the empty tree, whose only
+maximal chain is empty. For a nonempty tree this case is impossible. -/
+theorem singleton_rep (A : Set ℝ) (a : A) (ha : ∀ x : A, x = a) :
+    Representable A := by
+  classical
+  letI : PartialOrder Empty :=
+    { le := fun _ _ => False
+      le_refl := fun x => nomatch x
+      le_trans := fun x => nomatch x
+      le_antisymm := fun x => nomatch x }
+  let L : Empty → Empty → Prop := fun _ _ => False
+  have hT : OrderedTree Empty L := by
+    refine ⟨⟨fun x => nomatch x⟩,?_,?_,?_,?_⟩
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+  have hm : MaxChain (∅ : Set Empty) := by
+    constructor
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+  let m : {M : Set Empty // MaxChain M} := ⟨∅,hm⟩
+  have hall (b : {M : Set Empty // MaxChain M}) : b = m := by
+    apply Subtype.ext
+    ext t
+    exact nomatch t
+  let f : A ≃ {M : Set Empty // MaxChain M} :=
+    { toFun := fun _ => m, invFun := fun _ => a,
+      left_inv := fun x => (ha x).symm, right_inv := fun b => (hall b).symm }
+  refine ⟨Empty,inferInstance,L,⟨hT,f,?_⟩,?_⟩
+  · intro x y
+    constructor
+    · intro h
+      have hxy : x < y := h
+      rw [ha x,ha y] at hxy
+      exact (lt_irrefl a hxy).elim
+    · rintro ⟨t,_,_⟩
+      exact nomatch t
+  · rintro ⟨g,_,_,_⟩
+    exact nomatch g a
+
+theorem singleton_no_nonempty_tree (A : Set ℝ) (a : A)
+    (ha : ∀ x : A, x = a) {I : Type} [PartialOrder I] [Nonempty I]
+    (L : I → I → Prop) (hT : OrderedTree I L) : ¬ NoSiblingCopy A L := by
+  classical
+  let i : I := Classical.choice inferInstance
+  intro h
+  apply h
+  refine ⟨fun _ => i,fun x y _ => (ha x).trans (ha y).symm,?_,?_⟩
+  · intro x y hn
+    exact False.elim (hn ((ha x).trans (ha y).symm))
+  · intro x y
+    rw [ha x,ha y]
+    exact ⟨fun hh => False.elim ((lt_irrefl a.val) hh),
+      fun hh => False.elim (hT.asymm i i hh hh)⟩
+
+theorem wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
+    (hw : WellFounded ((· < ·) : A → A → Prop)) :
+    Representable A ↔ ¬ Two A ∧ ¬ Omega A := by
+  classical
+  constructor
+  · rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    refine ⟨?_,?_⟩
+    · rintro ⟨a,b,hab,hall⟩
+      exact FiniteCuts.two_point_obstruction a b hab hall L hR hN
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omega_obstruction A L hR hN e he
+  · rintro ⟨hTwo,hOm⟩
+    by_cases hm : ∃ m : A, ∀ x : A, x ≤ m
+    · obtain ⟨m,hm⟩ := hm
+      by_cases hsingle : ∀ x : A, x=m
+      · exact singleton_rep A m hsingle
+      · push_neg at hsingle
+        obtain ⟨a,ha'⟩ := hsingle
+        have ham : a < m := lt_of_le_of_ne (hm a) ha'
+        have hthird : ∃ c : A, c ≠ a ∧ c ≠ m := by
+          by_contra h
+          push_neg at h
+          exact hTwo ⟨a,m,ham,fun x => by
+            by_cases hx : x=a
+            · exact Or.inl hx
+            · exact Or.inr (h x hx)⟩
+        obtain ⟨c,hca,hcm⟩ := hthird
+        exact ConvexQuotient.P28_wellorder_max A hw m hm a m c ha' hca.symm hcm.symm
+    · push_neg at hm
+      have hn : ∀ x : A, ∃ y : A, x < y := fun x => by
+        obtain ⟨y,hy⟩ := hm x
+        exact ⟨y,hy⟩
+      letI : Countable A := countable_no_max A hw hn
+      letI : Nonempty A := ha.to_subtype
+      obtain ⟨u,hu⟩ := exists_surjective_nat A
+      apply ConvexQuotient.P28_enumerated_wellorder_no_max A hw u hu hn
+      rintro ⟨g,hg,ho⟩
+      exact hOm (omega_of_nat_embedding A ha hn g hg ho)
+
+/-- Representation and the two-point obstruction transport both ways
+under order reversal. -/
+theorem reverse_classification (A B : Set ℝ) (k : A ≃ B)
+    (hk : ∀ x y : A, x.val < y.val ↔ (k y).val < (k x).val) :
+    (Representable A ↔ Representable B) ∧
+    (Two A ↔ Two B) ∧ (Omega A ↔ OmegaStar B) := by
+  have hi (x y : B) : x.val < y.val ↔ (k.symm y).val < (k.symm x).val := by
+    simpa using (hk (k.symm y) (k.symm x)).symm
+  have transfer (X Y : Set ℝ) (e : X ≃ Y)
+      (he : ∀ x y : X, x.val < y.val ↔ (e y).val < (e x).val) :
+      Representable X → Representable Y := by
+    rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    exact ⟨I,hI,Extremal.Reverse L,Extremal.reverse_rep X Y L e he hR hN⟩
+  have two_transfer (X Y : Set ℝ) (e : X ≃ Y)
+      (he : ∀ x y : X, x.val < y.val ↔ (e y).val < (e x).val) :
+      Two X → Two Y := by
+    rintro ⟨a,b,hab,hall⟩
+    refine ⟨e b,e a,(he a b).mp hab,fun y => ?_⟩
+    rcases hall (e.symm y) with h | h
+    · exact Or.inr (by simpa using congrArg e h)
+    · exact Or.inl (by simpa using congrArg e h)
+  refine ⟨⟨transfer A B k hk,transfer B A k.symm hi⟩,
+    ⟨two_transfer A B k hk,two_transfer B A k.symm hi⟩,?_⟩
+  constructor
+  · rintro ⟨e,he⟩
+    exact ⟨k.symm.trans e,fun x y => (hi x y).trans (he (k.symm y) (k.symm x))⟩
+  · rintro ⟨e,he⟩
+    exact ⟨k.trans e,fun x y => (hk x y).trans (he (k y) (k x))⟩
+
+theorem dual_wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
+    (hw : WellFounded ((· > ·) : A → A → Prop)) :
+    Representable A ↔ ¬ Two A ∧ ¬ OmegaStar A := by
+  let B := (fun x : ℝ => -x) '' A
+  let k := Extremal.negEquiv A
+  have hk (x y : A) : x.val < y.val ↔ (k y).val < (k x).val := by
+    change x.val < y.val ↔ -y.val < -x.val
+    exact neg_lt_neg_iff.symm
+  have hi (x y : B) : x.val < y.val ↔ (k.symm y).val < (k.symm x).val := by
+    simpa using (hk (k.symm y) (k.symm x)).symm
+  have hb : B.Nonempty := ha.image _
+  have hwb : WellFounded ((· < ·) : B → B → Prop) :=
+    (InvImage.wf k.symm hw).mono (fun x y h => (hi x y).mp h)
+  obtain ⟨hR,hT,hO⟩ := reverse_classification B A k.symm hi
+  exact hR.symm.trans ((wellorder_classification B hb hwb).trans
+    (and_congr (not_congr hT) (not_congr hO)))
+
+#print axioms countable_no_max
+#print axioms omega_of_nat_embedding
+#print axioms singleton_rep
+#print axioms singleton_no_nonempty_tree
+#print axioms wellorder_classification
+#print axioms reverse_classification
+#print axioms dual_wellorder_classification
+end BranchCategory.WellOrderClassification
+
+
+namespace FunctionCertificates
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+/-- A basis of clopen sets, with no separation axiom required. -/
+def ClopenBasis (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ U : Set X, IsOpen U → ∀ x ∈ U,
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ x ∈ V ∧ V ⊆ U
+
+theorem finite_clopen_union (F : Finset (Set X))
+    (hF : ∀ V∈F, IsOpen V ∧ IsClosed V) :
+    IsOpen (⋃₀ (↑F : Set (Set X))) ∧ IsClosed (⋃₀ (↑F : Set (Set X))) := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => simp
+  | @insert V F hVF ih =>
+    obtain ⟨ho,hc⟩ := ih (fun U h => hF U (Finset.mem_insert_of_mem h))
+    obtain ⟨hVo,hVc⟩ := hF V (Finset.mem_insert_self _ _)
+    rw [Finset.coe_insert,sUnion_insert]
+    exact ⟨hVo.union ho,hVc.union hc⟩
+
+theorem clopen_family_member (hb : ClopenBasis X) (H : Set (Set X))
+    (hH : CompactFamily H) (U : Set X) (hU : U∈H) :
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ V ⊆ U ∧ V∈H := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ IsClosed V ∧ V⊆U}
+  have he : ⋃₀ C = U := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      exact hV.2.2 hxV
+    · intro x hx
+      obtain ⟨V,ho,hc,hxV,hsub⟩ := hb U (hH.1 U hU) x hx
+      exact mem_sUnion.mpr ⟨V,⟨ho,hc,hsub⟩,hxV⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 C (fun V hV => hV.1) (he.symm ▸ hU)
+  obtain ⟨ho,hc⟩ := finite_clopen_union F (fun V hV => ⟨(hF V hV).1,(hF V hV).2.1⟩)
+  refine ⟨⋃₀ (↑F : Set (Set X)),ho,hc,?_,hFH⟩
+  intro x hx
+  obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+  exact (hF V hV).2.2 hxV
+
+theorem compact_clopen_neighborhood (hb : ClopenBasis X)
+    (K U : Set X) (hK : IsCompact K) (hU : IsOpen U) (hsub : K⊆U) :
+    ∃ V : Set X, IsOpen V ∧ IsClosed V ∧ K⊆V ∧ V⊆U := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ IsClosed V ∧ V⊆U}
+  have hcov : K ⊆ ⋃ v : C, v.val := by
+    intro x hx
+    obtain ⟨V,ho,hc,hxV,hVU⟩ := hb U hU x (hsub hx)
+    exact mem_iUnion.mpr ⟨⟨V,ho,hc,hVU⟩,hxV⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun v : C => v.val)
+    (fun v => v.property.1) hcov
+  let T : Finset (Set X) := F.image Subtype.val
+  have hT (V : Set X) (hV : V∈T) : V∈C := by
+    obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp hV
+    exact v.property
+  obtain ⟨ho,hc⟩ := finite_clopen_union T (fun V hV => ⟨(hT V hV).1,(hT V hV).2.1⟩)
+  refine ⟨⋃₀ (↑T : Set (Set X)),ho,hc,?_,?_⟩
+  · intro x hx
+    obtain ⟨v,hv⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨hvF,hxv⟩ := mem_iUnion.mp hv
+    exact mem_sUnion.mpr ⟨v.val,Finset.mem_image.mpr ⟨v,hvF,rfl⟩,hxv⟩
+  · intro x hx
+    obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+    exact (hT V hV).2.2 hxV
+
+theorem clopen_indicator_cont (p q : Z) (V : Set X)
+    (ho : IsOpen V) (hc : IsClosed V) : Continuous (indicator p q V) := by
+  classical
+  apply continuous_def.mpr
+  intro W _
+  by_cases hp : p∈W <;> by_cases hq : q∈W
+  · have he : indicator p q V ⁻¹' W = univ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact isOpen_univ
+  · have he : indicator p q V ⁻¹' W = V := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rwa [he]
+  · have he : indicator p q V ⁻¹' W = Vᶜ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact hc.isOpen_compl
+  · have he : indicator p q V ⁻¹' W = ∅ := by
+      ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact isOpen_empty
+
+omit [TopologicalSpace Z] in
+/-- Merge only the parts inside a closed V; any intermediate set D
+between K and V agrees with V on every original compact test. -/
+theorem clopen_merge (V : Set X) (hc : IsClosed V)
+    (F : Finset (Set X × Set Z)) (hF : ∀ t∈F, IsCompact t.1) :
+    ∃ K : Set X, IsCompact K ∧ K⊆V ∧
+      ∀ t∈F, t.1∩V ⊆ K := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => exact ⟨∅,isCompact_empty,empty_subset _,by simp⟩
+  | @insert t F ht ih =>
+    obtain ⟨K,hK,hKV,hall⟩ := ih (fun s hs => hF s (Finset.mem_insert_of_mem hs))
+    refine ⟨K ∪ (t.1∩V),hK.union ((hF t (Finset.mem_insert_self _ _)).inter_right hc),
+      union_subset hKV inter_subset_right,?_⟩
+    intro s hs x hx
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact Or.inr hx
+    · exact Or.inl (hall s hs hx)
+
+/-- P76: every target with an open distinguishing two points detects
+consonance on domains with a clopen basis. No specialization condition. -/
+theorem clopen_domain_detector (hb : ClopenBasis X) (p q : Z)
+    (W : Set Z) (hW : IsOpen W) (hp : p∈W) (hq : q∉W) :
+    coTopology X Z = isTopology X Z ↔ Consonant X := by
+  classical
+  constructor
+  · intro h
+    have hcomp := compresses_iff_topologies.mpr h
+    intro H hH U hU
+    obtain ⟨V,hVo,hVc,hVU,hVH⟩ := clopen_family_member hb H hH U hU
+    have he (D : Set X) : indicator p q D ⁻¹' W = D := by
+      ext x; by_cases hx : x∈D <;> simp [indicator,hx,hp,hq]
+    obtain ⟨F,hF,hall⟩ := hcomp H hH W hW (indicator p q V)
+      (clopen_indicator_cont p q V hVo hVc) (by rwa [he])
+    obtain ⟨K,hK,hKV,hmerge⟩ := clopen_merge V hVc F (fun t ht => (hF t ht).1)
+    refine ⟨K,hK,hKV.trans hVU,?_⟩
+    intro O hO hKO
+    obtain ⟨D,hDo,hDc,hKD,hDsub⟩ := compact_clopen_neighborhood hb K (O∩V)
+      hK (hO.inter hVo) (subset_inter hKO hKV)
+    have htest : ∀ t∈F, MapsTo (indicator p q D) t.1 t.2 := by
+      intro t ht x hx
+      have h := (hF t ht).2.2 hx
+      by_cases hxV : x∈V
+      · have hxD : x∈D := hKD (hmerge t ht ⟨hx,hxV⟩)
+        simpa [indicator,hxD,hxV] using h
+      · have hxD : x∉D := fun hm => hxV (hDsub hm).2
+        simpa [indicator,hxD,hxV] using h
+    have hDH := hall (indicator p q D) (clopen_indicator_cont p q D hDo hDc) htest
+    rw [he] at hDH
+    exact hH.2.1 D hDH O hO (hDsub.trans inter_subset_left)
+  · exact consonance_all_targets
+
+#print axioms finite_clopen_union
+#print axioms clopen_family_member
+#print axioms compact_clopen_neighborhood
+#print axioms clopen_indicator_cont
+#print axioms clopen_merge
+#print axioms clopen_domain_detector
+end FunctionCertificates
+
+
+namespace FunctionCertificates
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+universe clopenU
+variable {Z : Type*} [TopologicalSpace Z]
+
+def DistinguishablePair (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∃ (p q : Z) (W : Set Z), IsOpen W ∧ p∈W ∧ q∉W
+
+theorem no_pair_indiscrete (h : ¬ DistinguishablePair Z) :
+    ∀ W : Set Z, IsOpen W → W=∅ ∨ W=univ := by
+  classical
+  intro W hW
+  by_cases h0 : W=∅
+  · exact Or.inl h0
+  · right
+    apply eq_univ_of_forall
+    intro q
+    by_contra hq
+    obtain ⟨p,hp⟩ := nonempty_iff_ne_empty.mpr h0
+    exact h ⟨p,q,W,hW,hp,hq⟩
+
+theorem indiscrete_compresses {X : Type*} [TopologicalSpace X]
+    (h : ∀ W : Set Z, IsOpen W → W=∅ ∨ W=univ) : Compresses X Z := by
+  intro H hH W hW f hf hmem
+  refine ⟨∅,by simp,?_⟩
+  intro g hg hgtest
+  rcases h W hW with rfl | rfl
+  · simpa only [preimage_empty] using hmem
+  · simpa only [preimage_univ] using hmem
+
+/-- Sharp universal classification over clopen-basis domains.
+A known dissonant clopen-basis space (e.g. Q) witnesses necessity. -/
+theorem clopen_universal_detector {X : Type clopenU} [TopologicalSpace X]
+    (hb : ClopenBasis X) (hx : ¬ Consonant X) :
+    (∀ (Y : Type clopenU) [TopologicalSpace Y], ClopenBasis Y →
+      coTopology Y Z = isTopology Y Z → Consonant Y) ↔ DistinguishablePair Z := by
+  classical
+  constructor
+  · intro h
+    by_contra hn
+    exact hx (h X hb (compresses_iff_topologies.mp
+      (indiscrete_compresses (no_pair_indiscrete hn))))
+  · rintro ⟨p,q,W,hW,hp,hq⟩ Y _ hY hEq
+    exact (clopen_domain_detector hY p q W hW hp hq).mp hEq
+
+#print axioms no_pair_indiscrete
+#print axioms indiscrete_compresses
+#print axioms clopen_universal_detector
+end FunctionCertificates

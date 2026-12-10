@@ -16,4 +16,11 @@ If Z is indiscrete (no open distinguishes points), every open has preimage empty
 
 ## Lean
 
-FunctionCertificates.ClopenBasis is explicitly defined; finite_clopen_union, clopen_family_member, compact_clopen_neighborhood, clopen_indicator_cont, clopen_merge, clopen_domain_detector; no_pair_indiscrete, indiscrete_compresses, clopen_universal_detector. First six mathematical audits all standard in 48614815963, but complete run failed (P28 elaboration and unused target topology variable in clopen_merge). Removed unnecessary section premise in af3844ce56f0712bfa799fd89548ab9e3feb834b, exact blob 23b47acf423e25884078f481026ecb18aafe2393, [CI 48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454) pending at checkpoint. Keep in research until whole run passes.
+FunctionCertificates.ClopenBasis is explicitly defined; finite_clopen_union, clopen_family_member, compact_clopen_neighborhood, clopen_indicator_cont, clopen_merge, clopen_domain_detector; no_pair_indiscrete, indiscrete_compresses, clopen_universal_detector. First six mathematical audits all standard in 48614815963, but complete run failed (P28 elaboration and unused target topology variable in clopen_merge). Removed unnecessary section premise in af3844ce56f0712bfa799fd89548ab9e3feb834b, exact blob 23b47acf423e25884078f481026ecb18aafe2393, [CI 48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454) SUCCESS; exact source archived as below.
+
+
+## Final verified evidence
+
+[CI 48615372454](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48615372454) SUCCESS, job 149398665176, source [commit af3844c](https://github.com/luiscnoguera/Topology-Open-Problems/commit/af3844ce56f0712bfa799fd89548ab9e3feb834b), exact blob `23b47acf423e25884078f481026ecb18aafe2393`. Whole file verified with all 16 new theorem audits using only `propext`, `Classical.choice`, `Quot.sound`; no sorryAx. Earlier failures 48614506212, 48614815963, 48615044508 and 48615184408 superseded. Prior main aggregate 48613629602 now SUCCESS.
+
+[Exact archived Lean source](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/RelationalCertificates.lean).
