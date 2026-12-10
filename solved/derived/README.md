@@ -47,3 +47,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Fiber observations](FiberObservation/README.md): residual Lindelöfness, dense lifts, separability and P20 reconstruction; [CI 48439793661](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48439793661).
 - [Fiber kernels](FiberKernel/README.md): D-property preserved by continuous closed maps with compact fibers (in the preimage direction), plus trace allocation; [CI 48439952835](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48439952835).
 - [Separating parameters](../P32/README.md): verified separable wcU LOTS case; [CI 48440205279](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279). Full P32 answered by prior literature, not by this partial formalization.
+
+- [Fixed-source orbit transfer](SourceOrbits/README.md): relative openness of the target quotient, lower-witness separability criterion for P1011(c); six new verified lemmas, [CI 48441493142](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48441493142). Full P1011(c) unresolved.
+- [Exact fiber observation calculus](FiberObservation/README.md): six additional verified laws and equivalences, [CI 48442043155](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48442043155).
