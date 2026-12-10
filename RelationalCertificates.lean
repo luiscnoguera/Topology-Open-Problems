@@ -12249,7 +12249,7 @@ theorem row_gain (W : Submodule K M) (v : M) :
       have he : x=0 := by simpa using hx
       subst x
       exact Submodule.zero_mem _
-    change Module.finrank K (W ⊔ Submodule.span K ({0} : Set M)) ≤ Module.finrank K W+1
+    unfold addRow
     rw [hs,sup_bot_eq]
     omega
   · rw [finrank_span_singleton hv] at h
