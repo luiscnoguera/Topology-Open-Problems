@@ -11378,12 +11378,14 @@ def DualFills (adj : F → F → Prop) (z : F → F → Bool)
 def ListedFills [DecidableEq P] (B : Finset (Finset P)) (K : Set P) : Prop :=
   ∃ D∈B, (↑D : Set P) ⊆ K
 
+omit [Fintype F] [DecidableEq F] in
 theorem complement_solves {adj : F → F → Prop} {z : F → F → Bool}
     {x : F → Bool} (hx : Solves adj z x) : Solves adj z (fun i => !x i) := by
   intro i j hij
   have h := hx i j hij
   cases hi' : x i <;> cases hj : x j <;> simp_all
 
+omit [PartialOrder P] [Fintype P] in
 theorem dual_two [DecidableEq P] (adj : F → F → Prop)
     (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
     (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Solves adj z x)
@@ -11415,6 +11417,7 @@ theorem dual_two [DecidableEq P] (adj : F → F → Prop)
     · subst D
       exact ⟨_,complement_solves hx,(hs (fun i => !x i)).mp hK⟩
 
+omit [PartialOrder P] [Fintype P] [Fintype F] [DecidableEq F] in
 theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
     (hn : ¬ ∃ x, Solves adj z x) (face : F → P) (K : Set P) :
     ¬ DualFills adj z face K := by
@@ -11464,11 +11467,13 @@ variable [DecidableEq P]
 def tight (u f : P → V) (S : Finset P) : P → V :=
   fun p => if p∈S then f p else u p
 
+omit [Fintype P] in
 theorem tight_admissible {l u f : P → V} (hf : Admissible l u f) (S : Finset P) :
     Admissible (tight l f S) (tight u f S) f := by
   refine ⟨hf.1,fun p => ?_⟩
   by_cases h : p∈S <;> simp [tight,h,hf.2 p]
 
+omit [DecidableEq P] in
 theorem hi_threshold (u : P → V) (p : P) (a : V) :
     hi u p≤a ↔ ∃ q, p≤q ∧ u q≤a := by
   classical
@@ -11476,6 +11481,7 @@ theorem hi_threshold (u : P → V) (p : P) (a : V) :
   rw [Finset.inf'_le_iff]
   simp
 
+omit [DecidableEq P] in
 theorem lo_threshold (l : P → V) (p : P) (b : V) :
     b<lo l p ↔ ∃ q, q≤p ∧ b<l q := by
   classical
