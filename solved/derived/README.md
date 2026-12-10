@@ -62,3 +62,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Feeble compactness and countable clopen components](RelationalCertificates/README.md): five + six new audited theorems for P22, P34, P35; CI 48448053441.
 
 - [Constraint compression and local finite refinement](RelationalCertificates/README.md): exact finite-intersection compactness equivalence, fiber realization, and P22 locally finite refinement, eight new audits, CI 48449352359.
+
+- [Cone pruning and compact fiber intersection law](RelationalCertificates/README.md): six verified audits, CI 48450199318; [P31 affirmative implication](../P31/README.md) and exact compact-fiber characterization via finite intersections.
