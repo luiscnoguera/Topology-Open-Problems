@@ -39,7 +39,8 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P18/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients, priority unverified; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
-| P23–P32 | Q14–Q21 | Domain representation, compact subsets, weak perfection, trees, separating families | Literature audit pending |
+| P23–P31 | Q14–Q20 | Domain representation, compact subsets, weak perfection, trees | Literature audit pending |
+| P32 | Q21 | Metrizability of a LOTS with sigma-closed-discrete dense set and wcU function | SOLVED-ZFC (affirmative, van Wouwe 1979 + Gruenhage–Zenor 2009); separable case Lean verified; [archive](solved/P32/README.md) |
 
 ## Status rules
 
@@ -59,7 +60,7 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 
 **P1008 left-invariant case:** [verified abstract free-group construction](solved/derived/LeftWordCost/README.md) gives a positive finite discrete case and proves discontinuity of this operator on nondiscrete generator spaces. The general compact metrizable case remains unresolved here.
 
-**P1011(c):** [verified countable-idempotent special case](solved/derived/InverseFiber/README.md). General Lawson separable-semilattice case remains unresolved here.
+**P1011(c):** [verified countable-idempotent special case](solved/derived/InverseFiber/README.md). General Lawson separable-semilattice case remains unresolved here. [Verified fiber-observation transfer](solved/derived/FiberObservation/README.md) weakens openness to nonempty interior of images of nonempty open sets.
 
 **P1012:** [verified compact approximation reduction](solved/derived/CompactApprox/README.md). In weak AC-spaces, AC is equivalent to idempotence; omega-bounded spaces with countably tight compact subspaces cannot be counterexamples. Concrete counterexample now verified in [P1012](solved/P1012/README.md).
 
