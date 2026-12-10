@@ -253,3 +253,102 @@ theorem P20_from_Bernstein (hB : ¬ B.Countable)
 #print axioms P20_from_Bernstein
 end
 end BernsteinFibers
+
+
+/-! Common fiber-observation calculus. This is an experimental extraction,
+not a new numbered-problem resolution. -/
+namespace FiberObservation
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {S : Type u} {T : Type v} [TopologicalSpace S] [TopologicalSpace T]
+
+/-- Countably compress open-cover witnesses over the good base, then
+cover the closed exceptional residual. No continuity of p is needed. -/
+theorem lindelof_residual [SecondCountableTopology T] (p : S → T) (B : Set T)
+    (hFib : ∀ y : T, y ∉ B → IsLindelof (p ⁻¹' {y}))
+    (hLift : ∀ y : T, y ∉ B → ∀ O : Set S, IsOpen O →
+      p ⁻¹' {y} ⊆ O → ∃ V : Set T, IsOpen V ∧ y ∈ V ∧ p ⁻¹' V ⊆ O)
+    (hRes : ∀ F : Set T, IsClosed F → F ⊆ B → IsLindelof (p ⁻¹' F)) :
+    IsLindelof (univ : Set S) := by
+  classical
+  apply isLindelof_iff_countable_subcover.mpr
+  intro I U ho hcov
+  have hw (a : Bᶜ) : ∃ L : Set I, ∃ V : Set T,
+      L.Countable ∧ IsOpen V ∧ a.val ∈ V ∧ p ⁻¹' V ⊆ ⋃ i ∈ L, U i := by
+    obtain ⟨L,hL,hcover⟩ := (hFib a.val a.property).elim_countable_subcover U ho
+      ((Set.subset_univ _).trans hcov)
+    have hOpen : IsOpen (⋃ i ∈ L, U i) :=
+      isOpen_iUnion (fun i => isOpen_iUnion (fun _ => ho i))
+    obtain ⟨V,hV,ha,hsub⟩ := hLift a.val a.property _ hOpen hcover
+    exact ⟨L,V,hL,hV,ha,hsub⟩
+  choose L V hL hV ha hsub using hw
+  obtain ⟨J,hJ,hEq⟩ := isOpen_iUnion_countable V hV
+  let F : Set T := (⋃ a : Bᶜ, V a)ᶜ
+  have hFB : F ⊆ B := by
+    intro a haF
+    by_contra hna
+    exact haF (mem_iUnion.mpr ⟨⟨a,hna⟩,ha ⟨a,hna⟩⟩)
+  let K : Set S := p ⁻¹' F
+  have hK : IsLindelof K := hRes F (isOpen_iUnion hV).isClosed_compl hFB
+  obtain ⟨J',hJ',hcover⟩ := hK.elim_countable_subcover U ho
+    ((Set.subset_univ _).trans hcov)
+  letI : Countable J := hJ.to_subtype
+  let C : Set I := ⋃ a : J, L a.val
+  have hC : C.Countable := Set.countable_iUnion (fun a : J => hL a.val)
+  refine ⟨C ∪ J',hC.union hJ',?_⟩
+  intro x _
+  by_cases hx : x ∈ K
+  · obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover hx)
+    obtain ⟨hiJ,hxU⟩ := mem_iUnion.mp hi
+    exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Or.inr hiJ,hxU⟩⟩
+  · have hp : p x ∈ ⋃ a : Bᶜ, V a := by
+      by_contra hn
+      exact hx hn
+    rw [← hEq] at hp
+    obtain ⟨a,ha'⟩ := mem_iUnion.mp hp
+    obtain ⟨haJ,hxa⟩ := mem_iUnion.mp ha'
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (hsub a hxa)
+    obtain ⟨hiL,hxU⟩ := mem_iUnion.mp hi
+    have hiC : i ∈ C := mem_iUnion.mpr ⟨⟨a,haJ⟩,hiL⟩
+    exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Or.inl hiC,hxU⟩⟩
+
+/-- The dual observation transfer: nonempty open images need only
+contain a nonempty open set, rather than themselves be open. -/
+theorem dense_lift_of_image_interior (p : S → T)
+    (h : ∀ U : Set S, IsOpen U → U.Nonempty →
+      ∃ V : Set T, IsOpen V ∧ V.Nonempty ∧ V ⊆ p '' U)
+    (J : Set T) (hd : Dense J) : Dense (p ⁻¹' J) := by
+  intro x
+  apply mem_closure_iff.mpr
+  intro U hU hx
+  obtain ⟨V,hV,⟨v,hv⟩,hsub⟩ := h U hU ⟨x,hx⟩
+  obtain ⟨y,hy,hyJ⟩ := mem_closure_iff.mp (hd v) V hV hv
+  obtain ⟨z,hz,rfl⟩ := hsub hy
+  exact ⟨z,hz,hyJ⟩
+
+#print axioms lindelof_residual
+#print axioms dense_lift_of_image_interior
+end FiberObservation
+
+namespace BernsteinFibers
+open Set Topology TopologicalSpace Prod.Lex
+variable {B : Set ℝ}
+
+/-- Recover the P20 Lindelöf mechanism from the generic residual theorem. -/
+theorem lindelof_via_observation
+    (hs : ∀ F : Set ℝ, IsClosed F → F ⊆ B → F.Countable) :
+    IsLindelof (univ : Set (X B)) := by
+  apply FiberObservation.lindelof_residual (pi (B:=B)) B
+  · intro y _
+    exact (countable_preimage {y} (Set.countable_singleton y)).isLindelof
+  · intro y hy O ho hsub
+    apply pi_local_lift y hy O ho
+    apply hsub
+    rfl
+  · intro F hF hFB
+    exact (countable_preimage F (hs F hF hFB)).isLindelof
+
+#print axioms lindelof_via_observation
+end BernsteinFibers
