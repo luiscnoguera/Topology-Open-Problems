@@ -8952,3 +8952,56 @@ theorem clopen_domain_detector (hb : ClopenBasis X) (p q : Z)
 #print axioms clopen_merge
 #print axioms clopen_domain_detector
 end FunctionCertificates
+
+
+namespace FunctionCertificates
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+universe clopenU
+variable {Z : Type*} [TopologicalSpace Z]
+
+def DistinguishablePair (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∃ (p q : Z) (W : Set Z), IsOpen W ∧ p∈W ∧ q∉W
+
+theorem no_pair_indiscrete (h : ¬ DistinguishablePair Z) :
+    ∀ W : Set Z, IsOpen W → W=∅ ∨ W=univ := by
+  classical
+  intro W hW
+  by_cases h0 : W=∅
+  · exact Or.inl h0
+  · right
+    apply eq_univ_of_forall
+    intro q
+    by_contra hq
+    obtain ⟨p,hp⟩ := nonempty_iff_ne_empty.mpr h0
+    exact h ⟨p,q,W,hW,hp,hq⟩
+
+theorem indiscrete_compresses {X : Type*} [TopologicalSpace X]
+    (h : ∀ W : Set Z, IsOpen W → W=∅ ∨ W=univ) : Compresses X Z := by
+  intro H hH W hW f hf hmem
+  refine ⟨∅,by simp,?_⟩
+  intro g hg hgtest
+  rcases h W hW with rfl | rfl
+  · simpa only [preimage_empty] using hmem
+  · simpa only [preimage_univ] using hmem
+
+/-- Sharp universal classification over clopen-basis domains.
+A known dissonant clopen-basis space (e.g. Q) witnesses necessity. -/
+theorem clopen_universal_detector {X : Type clopenU} [TopologicalSpace X]
+    (hb : ClopenBasis X) (hx : ¬ Consonant X) :
+    (∀ (Y : Type clopenU) [TopologicalSpace Y], ClopenBasis Y →
+      coTopology Y Z = isTopology Y Z → Consonant Y) ↔ DistinguishablePair Z := by
+  classical
+  constructor
+  · intro h
+    by_contra hn
+    exact hx (h X hb (compresses_iff_topologies.mp
+      (indiscrete_compresses (no_pair_indiscrete hn))))
+  · rintro ⟨p,q,W,hW,hp,hq⟩ Y _ hY hEq
+    exact (clopen_domain_detector hY p q W hW hp hq).mp hEq
+
+#print axioms no_pair_indiscrete
+#print axioms indiscrete_compresses
+#print axioms clopen_universal_detector
+end FunctionCertificates
