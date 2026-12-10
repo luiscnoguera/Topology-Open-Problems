@@ -2023,3 +2023,122 @@ theorem P14_of_firstCountable_lindelof [LinearOrder Y] [T1Space Y]
 #print axioms HereditaryCompression.weakPerfect_go_countable_base
 #print axioms P14_of_firstCountable_lindelof
 end MonotoneCompression
+
+
+namespace PointCountableCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} [TopologicalSpace X]
+
+def PC (B : Set (Set X)) : Prop := ∀ x : X, {V ∈ B | x∈V}.Countable
+def Base (B : Set (Set X)) : Prop :=
+  (∀ V∈B, IsOpen V) ∧ ∀ x : X, ∀ U : Set X, IsOpen U → x∈U →
+    ∃ V∈B, x∈V ∧ V⊆U
+
+/-- Local bases glue along any point-countable open cover.
+The global base has point-countable fibers by a countable union. -/
+theorem glue (C : Set (Set X)) (hC : PC C)
+    (hcover : ∀ x : X, ∃ U∈C, x∈U)
+    (B : C → Set (Set X))
+    (hB : ∀ U, PC (B U))
+    (hsub : ∀ U, ∀ V∈B U, V⊆U.val)
+    (hopen : ∀ U, ∀ V∈B U, IsOpen V)
+    (hlocal : ∀ U : C, ∀ x∈U.val, ∀ V : Set X, IsOpen V → x∈V →
+      ∃ W∈B U, x∈W ∧ W⊆V) :
+    ∃ A : Set (Set X), PC A ∧ Base A := by
+  let A := ⋃ U : C, B U
+  refine ⟨A,?_,?_,?_⟩
+  · intro x
+    let I : Set C := {U | x∈U.val}
+    have hi : I.Countable := by
+      let g : I → {U ∈ C | x∈U} := fun U =>
+        ⟨U.val.val,U.val.property,U.property⟩
+      letI : Countable {U ∈ C | x∈U} := (hC x).to_subtype
+      have hg : Function.Injective g := fun a b he =>
+        Subtype.ext (Subtype.ext (congrArg Subtype.val he))
+      letI : Countable I := hg.countable
+      exact Set.to_countable I
+    letI : Countable I := hi.to_subtype
+    apply (Set.countable_iUnion (fun U : I => hB U.val x)).mono
+    rintro V ⟨hV,hxV⟩
+    obtain ⟨U,hUV⟩ := mem_iUnion.mp hV
+    exact mem_iUnion.mpr ⟨⟨U,hsub U V hUV hxV⟩,hUV,hxV⟩
+  · intro V hV
+    obtain ⟨U,hUV⟩ := mem_iUnion.mp hV
+    exact hopen U V hUV
+  · intro x U hU hx
+    obtain ⟨V,hV,hxV⟩ := hcover x
+    obtain ⟨W,hW,hxW,hWU⟩ := hlocal ⟨V,hV⟩ x hxV U hU hx
+    exact ⟨W,mem_iUnion.mpr ⟨⟨V,hV⟩,hW⟩,hxW,hWU⟩
+
+theorem pair_intersections_pc (C : Set (Set X)) (hC : PC C) :
+    PC {W | ∃ U∈C, ∃ V∈C, W=U∩V} := by
+  intro x
+  let I := {U∈C | x∈U}
+  letI : Countable I := (hC x).to_subtype
+  let g (p : I × I) : Set X := p.1.val ∩ p.2.val
+  apply (Set.countable_range g).mono
+  rintro W ⟨⟨U,hU,V,hV,rfl⟩,hx⟩
+  exact ⟨(⟨U,hU,hx.1⟩,⟨V,hV,hx.2⟩),rfl⟩
+
+section Ordered
+variable [LinearOrder X]
+
+/-- Every finite interval test at x is compressed to two members of
+a point-countable convex separating family. -/
+theorem convex_pair_base (C : Set (Set X))
+    (hC : PC C) (hopen : ∀ V∈C, IsOpen V)
+    (hconv : ∀ V∈C, OrdConnected V)
+    (hcover : ∀ x : X, ∃ V∈C, x∈V)
+    (hsep : ∀ x y : X, x≠y → ∃ V∈C, x∈V ∧ y∉V)
+    (hinterval : ∀ x : X, ∀ U : Set X, IsOpen U → x∈U →
+      ∃ a b : Option X,
+        (∀ l, a=some l → l<x) ∧ (∀ r, b=some r → x<r) ∧
+        {y | (∀ l, a=some l → l<y) ∧ (∀ r, b=some r → y<r)}⊆U) :
+    ∃ B : Set (Set X), PC B ∧ Base B := by
+  let B : Set (Set X) := {W | ∃ U∈C, ∃ V∈C, W=U∩V}
+  refine ⟨B,pair_intersections_pc C hC,?_,?_⟩
+  · rintro W ⟨U,hU,V,hV,rfl⟩
+    exact (hopen U hU).inter (hopen V hV)
+  · intro x U hU hx
+    obtain ⟨a,b,ha,hb,hsub⟩ := hinterval x U hU hx
+    have hleft : ∃ V∈C, x∈V ∧ ∀ y∈V, ∀ l, a=some l → l<y := by
+      cases a with
+      | none =>
+        obtain ⟨V,hV,hxV⟩ := hcover x
+        exact ⟨V,hV,hxV,fun y hy l he => by cases he⟩
+      | some l =>
+        have hl := ha l rfl
+        obtain ⟨V,hV,hxV,hlV⟩ := hsep x l (ne_of_gt hl)
+        refine ⟨V,hV,hxV,?_⟩
+        intro y hy k he
+        have hek : l=k := Option.some.inj he
+        subst k
+        by_contra hn
+        exact hlV ((hconv V hV).out hy hxV ⟨le_of_not_gt hn,hl.le⟩)
+    have hright : ∃ V∈C, x∈V ∧ ∀ y∈V, ∀ r, b=some r → y<r := by
+      cases b with
+      | none =>
+        obtain ⟨V,hV,hxV⟩ := hcover x
+        exact ⟨V,hV,hxV,fun y hy r he => by cases he⟩
+      | some r =>
+        have hr := hb r rfl
+        obtain ⟨V,hV,hxV,hrV⟩ := hsep x r (ne_of_lt hr)
+        refine ⟨V,hV,hxV,?_⟩
+        intro y hy k he
+        have hek : r=k := Option.some.inj he
+        subst k
+        by_contra hn
+        exact hrV ((hconv V hV).out hxV hy ⟨hr.le,le_of_not_gt hn⟩)
+    obtain ⟨V,hV,hxV,hVl⟩ := hleft
+    obtain ⟨W,hW,hxW,hWr⟩ := hright
+    exact ⟨V∩W,⟨V,hV,W,hW,rfl⟩,⟨hxV,hxW⟩,
+      fun y hy => hsub ⟨hVl y hy.1,hWr y hy.2⟩⟩
+
+end Ordered
+#print axioms glue
+#print axioms pair_intersections_pc
+#print axioms convex_pair_base
+end PointCountableCompression
