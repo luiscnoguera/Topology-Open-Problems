@@ -5535,7 +5535,7 @@ instance : PartialOrder (Node K) where
     · obtain ⟨rfl,h⟩ := hab
       obtain ⟨e,k⟩ := hba
       have he : e=rfl := Subsingleton.elim _ _
-      subst e
+      rw [he] at k
       exact congrArg (Node.inner _) (le_antisymm h k)
 
 theorem inner_le {j : J} {t u : K j} :
@@ -5543,7 +5543,7 @@ theorem inner_le {j : J} {t u : K j} :
   constructor
   · rintro ⟨e,h⟩
     have he : e=rfl := Subsingleton.elim _ _
-    subst e
+    rw [he] at h
     exact h
   · intro h
     exact ⟨rfl,h⟩
@@ -5566,22 +5566,28 @@ theorem treeLike (hT : ∀ j, TreeLike (K j)) : TreeLike (Node K) := by
   intro t a b ha hb
   cases t with
   | root j =>
-    cases a <;> cases b <;> try contradiction
-    exact Or.inl (ha.trans hb.symm)
+    cases a with
+    | root k =>
+      cases b with
+      | root m => exact Or.inl (show k=m from (show k=j from ha).trans (show m=j from hb).symm)
+      | inner m u => exact False.elim hb
+    | inner k s => exact False.elim ha
   | inner j t =>
     cases a with
     | root k =>
       cases b with
-      | root m => exact Or.inl (ha.trans hb.symm)
+      | root m => exact Or.inl (show k=m from (show k=j from ha).trans (show m=j from hb).symm)
       | inner m u =>
         obtain ⟨rfl,_⟩ := hb
         exact Or.inl ha
     | inner k s =>
-      obtain ⟨rfl,ha'⟩ := ha
+      obtain ⟨e,ha'⟩ := ha
+      subst k
       cases b with
       | root m => exact Or.inr hb
       | inner m u =>
-        obtain ⟨rfl,hb'⟩ := hb
+        obtain ⟨e,hb'⟩ := hb
+        subst m
         rcases hT j t s u ha' hb' with h | h
         · exact Or.inl (inner_le.mpr h)
         · exact Or.inr (inner_le.mpr h)
@@ -5654,7 +5660,7 @@ theorem inner_lex [LinearOrder J] (L : ∀ j, K j → K j → Prop)
   constructor
   · rintro ⟨e,h⟩
     have he : e=rfl := Subsingleton.elim _ _
-    subst e
+    rw [he] at h
     exact h
   · intro h
     exact ⟨rfl,h⟩
@@ -5693,6 +5699,7 @@ theorem orderedTree [LinearOrder J] (L : ∀ j, K j → K j → Prop)
 def Join (j : J) (M : Set (K j)) : Set (Node K) :=
   insert (Node.root j) (Node.inner j '' M)
 
+omit [∀ j, PartialOrder (K j)] in
 theorem inner_mem_join {j : J} {M : Set (K j)} {t : K j} :
     Node.inner j t∈Join j M ↔ t∈M := by
   constructor
@@ -5777,9 +5784,10 @@ theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
         · have e : j=k := h
           subst k
           exact inner_mem_join.mpr ha
-    · rintro (rfl | ⟨t,ht,rfl⟩)
-      · exact hj
-      · exact ht
+    · intro ha
+      rcases ha with he' | ⟨t,ht,he'⟩
+      · exact he'.symm ▸ hj
+      · exact he' ▸ (show Node.inner j t∈M from ht)
   refine ⟨j,B,⟨?_,?_⟩,he⟩
   · intro s hs t ht
     rcases hM.1 (Node.inner j s) hs (Node.inner j t) ht with h | h
@@ -5789,9 +5797,11 @@ theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
     rcases hM.2 (Node.inner j t) with h | ⟨a,ha,hn⟩
     · exact Or.inl h
     · rw [he] at ha
-      rcases ha with rfl | ⟨s,hs,rfl⟩
-      · exact False.elim (hn (Or.inr rfl))
-      · refine Or.inr ⟨s,hs,?_⟩
+      rcases ha with he' | ⟨s,hs,he'⟩
+      · rw [he'] at hn
+        exact False.elim (hn (Or.inr rfl))
+      · rw [← he'] at hn
+        refine Or.inr ⟨s,hs,?_⟩
         rintro (h | h)
         · exact hn (Or.inl (inner_le.mpr h))
         · exact hn (Or.inr (inner_le.mpr h))
@@ -5808,6 +5818,7 @@ set_option autoImplicit false
 set_option warningAsError true
 variable {J : Type} {K : J → Type} [∀ j, PartialOrder (K j)]
 
+omit [∀ j, PartialOrder (K j)] in
 theorem root_mem_join {j k : J} {M : Set (K k)} :
     Node.root j∈Join k M ↔ j=k := by
   constructor
@@ -5956,16 +5967,14 @@ theorem representation {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
     (Join (q x) (f (q x) ⟨x,rfl⟩).val) (Join (q y) (f (q y) ⟨y,rfl⟩).val)
   by_cases he : q x=q y
   · have h := hord (q x) ⟨x,rfl⟩ ⟨y,he.symm⟩
-    constructor
-    · intro hxy
-      have hh := h.mp hxy
-      have hh' := (join_lex_same L (q x) _ _).mpr hh
-      -- proof irrelevance for the local fiber witness after rewriting
-      simpa only [he] using hh'
-    · intro hxy
-      apply h.mpr
-      apply (join_lex_same L (q x) _ _).mp
-      simpa only [he] using hxy
+    have hJoin : ∀ j k : J, ∀ hj : q y=j, ∀ hk : q y=k,
+        Join j (f j ⟨y,hj⟩).val = Join k (f k ⟨y,hk⟩).val := by
+      intro j k hj hk
+      have hjk := hj.symm.trans hk
+      subst k
+      rfl
+    rw [hJoin (q y) (q x) rfl he.symm,join_lex_same]
+    exact h
   · rw [join_lex_distinct L he]
     constructor
     · intro hxy
