@@ -7980,18 +7980,21 @@ theorem merge_indicator_tests (p q : Z) (hs : ∀ W : Set Z, IsOpen W → q∈W 
     by_cases hq : q∈t.2
     · refine ⟨K,hK,hKU,?_⟩
       intro V hV s hst
-      rcases Finset.mem_insert.mp hst with rfl | hst
-      · intro x _
+      rcases Finset.mem_insert.mp hst with he | hst
+      · subst s
+        intro x _
         by_cases hx : x∈V <;> simp [indicator,hx,hq,hs t.2 ho hq]
       · exact hKV V hV s hst
     · have htu : t.1 ⊆ U := by
         intro x hx
-        by_contra hn
+        apply Classical.byContradiction
+        intro hn
         exact hq (by simpa [indicator,hn] using hm hx)
       refine ⟨K∪t.1,hK.union hc,union_subset hKU htu,?_⟩
       intro V hV s hst
-      rcases Finset.mem_insert.mp hst with rfl | hst
-      · intro x hx
+      rcases Finset.mem_insert.mp hst with he | hst
+      · subst s
+        intro x hx
         have hxu := htu hx
         have hxv := hV (Or.inr hx)
         have hp : p∈t.2 := by simpa [indicator,hxu] using hm hx
