@@ -31,3 +31,8 @@ Hypothesis test: singleton target yields equality trivially for any domain (incl
 ## Sources and next steps
 
 Dolecki–Mynard [arXiv:1002.2886](https://arxiv.org/abs/1002.2886), Prop 2.4 and Thm 2.10; Jordan [2010](https://doi.org/10.1016/j.topol.2009.09.002) and erratum above; [On the greatest splitting topology (2008)](https://www.sciencedirect.com/science/article/pii/S0166864108002162); [Consonant spaces of countable type and Menger property (2024)](https://www.sciencedirect.com/science/article/abs/pii/S0166864123003486); [Menger and consonant sets in the Sacks model](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/menger-and-consonant-sets-in-the-sacks-model/F66EDC80A522213A369AE2C0FB200683). Literature not exhaustive. Next formalize the generated-topology bridge, inspect P71 erratum, and retrieve chapter 49/45 or chapter 52 statements to diversify beyond Part 1.
+
+
+### Cycle checkpoint: Chapter 3 and next undercovered block
+
+- FunctionCertificates first run [48596034403](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48596034403) failed during elaboration: substitution lost `t`, and `by_contra` introduced a decidability goal. Repaired on `chapter2-relational-certificates`, commit `832375b4492405bc9eb5319d59ada802f759be67`, exact blob `17ffa5dba071c30011ec4593f77e785a2e6c7b88`, [run 48596892590](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48596892590) in progress at last check. Candidate remains in research, not solved. Check all four declarations, exact blob and axioms before promoting; separately prove the generated-topology crosswalk. Main archive CI [48596816448](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48596816448) also pending at checkpoint.
