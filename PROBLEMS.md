@@ -40,7 +40,9 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients, priority unverified; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | P22 | Q13 (second) | Souslin space hereditarily paracompact off the diagonal | Equivalent to existence of a Souslin tree (relative independence); published Proposition 4.3; [archive](solved/P22/README.md); partial Lean reconstruction CI 48446470147 |
-| P23–P31 | Q14–Q20 | Domain representation, compact subsets, weak perfection, trees | Literature audit pending |
+| P23–P29 | Q14–Q19 | Domain representation, compact subsets, weak perfection, trees | Partial reductions; literature audit pending |
+| P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; published existence + verified reduction); [archive](solved/P30/README.md) |
+| P31 | Q20 (second) | Full-height Souslin subtree by pruning | INTERNAL-FORMAL-PROOF-VERIFIED (structural theorem; written crosswalk); [archive](solved/P31/README.md) |
 | P32 | Q21 | Metrizability of a LOTS with sigma-closed-discrete dense set and wcU function | SOLVED-ZFC (affirmative, van Wouwe 1979 + Gruenhage–Zenor 2009); separable case Lean verified; [archive](solved/P32/README.md) |
 
 ## Status rules
@@ -85,3 +87,5 @@ P20: integrated ZFC proof verified and archived; both separate obligations disch
 **P22 follow-on:** clopen countable-component decomposition verified, CI 48448053441. **P34/P35:** feeble compactness + countable first-star domination implies finite double-star domination, CI 48448053441; general questions remain unresolved here.
 
 **P31:** affirmative implication by full-height interior-cone pruning. [Complete written argument and verified structural theorem](solved/P31/README.md), CI 48450199318. Original tree/ordinal crosswalk written, not separately formalized; priority and independent review pending.
+
+**P30:** affirmative using Todorčević (1995), Theorems 6 and 8. Chain-cover obstruction and gamma-to-Lindelöf verified [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510); published construction not formalized. **P26:** open/closed inheritance and dense trace criterion verified. **P34/P35:** feebly compact spaces are 3-starcompact; finite crossings suffice for 2-starcompactness. General questions remain unresolved.
