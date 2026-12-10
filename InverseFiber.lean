@@ -4126,3 +4126,137 @@ theorem countable_of_finite_capacity [SecondCountableTopology E]
 #print axioms finite_meet_neighborhood
 #print axioms countable_of_finite_capacity
 end FiniteMeetCapacity
+
+
+namespace CliffordCapacity
+open Set Topology InverseFiber
+universe w
+variable {S : Type w} [Semigroup S]
+variable (D : InverseData S)
+variable (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
+
+theorem source_mul_clifford (x y : S) :
+    source D (x*y)=source D x*source D y := by
+  have h := hcentral (D.inv y) (sourceIndex D x)
+  unfold source
+  rw [D.rev]
+  calc
+    _ = D.inv y*(source D x*y) := by simp only [source,mul_assoc]
+    _ = (D.inv y*source D x)*y := (mul_assoc _ _ _).symm
+    _ = (source D x*D.inv y)*y := by rw [h]
+    _ = source D x*source D y := mul_assoc _ _ _
+
+theorem source_of_idem (e : Idem S) : source D e.val=e.val := by
+  unfold source
+  rw [inv_idem_fixed D (fun e f => hcentral e.val f),e.property]
+
+theorem source_inv_clifford (x : S) : source D (D.inv x)=source D x :=
+  (source_inv D x).trans (centralizer_Clifford D x (hcentral x)).symm
+
+abbrev GroupFiber (D : InverseData S) (e : Idem S) := {x : S // source D x=e.val}
+
+def fiberGroup (e : Idem S) : Group (GroupFiber D e) := by
+  letI : Mul (GroupFiber D e) :=
+    ⟨fun x y => ⟨x.val*y.val,by
+      rw [source_mul_clifford D hcentral,x.property,y.property,e.property]⟩⟩
+  letI : Inv (GroupFiber D e) :=
+    ⟨fun x => ⟨D.inv x.val,(source_inv_clifford D hcentral x.val).trans x.property⟩⟩
+  letI : One (GroupFiber D e) := ⟨⟨e.val,source_of_idem D hcentral e⟩⟩
+  apply Group.ofLeftAxioms
+  · intro x y z
+    exact Subtype.ext (mul_assoc x.val y.val z.val)
+  · intro x
+    apply Subtype.ext
+    change e.val*x.val=x.val
+    rw [← x.property,← centralizer_Clifford D x.val (hcentral x.val)]
+    exact D.regular x.val
+  · intro x
+    exact Subtype.ext x.property
+
+section Topology
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+def fiberTopologicalGroup (hc : Continuous D.inv) (e : Idem S) :
+    @IsTopologicalGroup (GroupFiber D e) (fiberGroup D hcentral e) inferInstance := by
+  letI := fiberGroup D hcentral e
+  exact {
+    continuous_mul := ((continuous_subtype_val.comp continuous_fst).mul
+      (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+    continuous_inv := (hc.comp continuous_subtype_val).subtype_mk _ }
+
+theorem fiberCompact (hc : Continuous D.inv) (e : Idem S) :
+    CompactSpace (GroupFiber D e) :=
+  isCompact_iff_compactSpace.mp (isClosed_eq (hc.mul continuous_id)
+    continuous_const : IsClosed {x : S | source D x=e.val}).isCompact
+
+/-- The finite number of left translates required at one fiber also
+covers every nearby lower fiber, using translations by its own group. -/
+theorem local_finite_cover (hc : Continuous D.inv) (U : Set S) (hU : IsOpen U)
+    (x : S) (hx : x∈U) :
+    ∃ n : ℕ, ∃ V : Set (Idem S), IsOpen V ∧ sourceIndex D x∈V ∧
+      ∀ f∈V, source D x*f.val=f.val →
+        ∃ F : Finset S, F.card≤n ∧
+          (∀ a∈F, source D a=f.val) ∧
+          ∀ z : S, source D z=f.val → ∃ a∈F, a*z∈U := by
+  classical
+  let e := sourceIndex D x
+  let A := {z : S | source D z=e.val}
+  have hA : IsClosed A := isClosed_eq (hc.mul continuous_id) continuous_const
+  have hcover : A ⊆ ⋃ a : A, (fun z : S => a.val*z) ⁻¹' U := by
+    intro z hz
+    let a := x*D.inv z
+    have ha : a∈A := by
+      change source D (x*D.inv z)=source D x
+      rw [source_mul_clifford D hcentral,source_inv_clifford D hcentral]
+      change source D z=source D x at hz
+      rw [hz,source_idem]
+    have haz : a*z=x := by
+      change (x*D.inv z)*z=x
+      rw [mul_assoc]
+      change x*source D z=x
+      change source D z=source D x at hz
+      rw [hz]
+      exact regular_right D x
+    exact mem_iUnion.mpr ⟨⟨a,ha⟩,by change a*z∈U; rwa [haz]⟩
+  obtain ⟨T,hT⟩ := hA.isCompact.elim_finite_subcover
+    (fun a : A => (fun z : S => a.val*z) ⁻¹' U)
+    (fun _ => hU.preimage (continuous_const.mul continuous_id)) hcover
+  let O : Set S := ⋃ a∈T, (fun z : S => a.val*z) ⁻¹' U
+  have hO : IsOpen O := isOpen_iUnion (fun _ => isOpen_iUnion (fun _ =>
+    hU.preimage (continuous_const.mul continuous_id)))
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  let V : Set (Idem S) := (sourceIndex D '' Oᶜ)ᶜ
+  have hV : IsOpen V := (hO.isClosed_compl.isCompact.image hs).isClosed.isOpen_compl
+  have heV : e∈V := by
+    rintro ⟨z,hz,hze⟩
+    exact hz (hT (congrArg Subtype.val hze))
+  refine ⟨T.card,V,hV,heV,?_⟩
+  intro f hf hfe
+  let F : Finset S := T.image (fun a => a.val*f.val)
+  refine ⟨F,Finset.card_image_le,?_,?_⟩
+  · intro b hb
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hb
+    rw [source_mul_clifford D hcentral,source_of_idem D hcentral]
+    exact (congrArg (fun z : S => z*f.val) a.property).trans hfe
+  · intro z hz
+    have hzO : z∈O := by
+      by_contra h
+      exact hf ⟨z,h,Subtype.ext hz⟩
+    obtain ⟨a,ha⟩ := mem_iUnion.mp hzO
+    obtain ⟨haT,haz⟩ := mem_iUnion.mp ha
+    refine ⟨a.val*f.val,Finset.mem_image.mpr ⟨a,haT,rfl⟩,?_⟩
+    change a.val*z∈U at haz
+    have hfix : f.val*z=z := by
+      rw [← hz,← centralizer_Clifford D z (hcentral z)]
+      exact D.regular z
+    rwa [mul_assoc,hfix]
+
+end Topology
+
+#print axioms source_mul_clifford
+#print axioms fiberGroup
+#print axioms fiberTopologicalGroup
+#print axioms fiberCompact
+#print axioms local_finite_cover
+end CliffordCapacity
