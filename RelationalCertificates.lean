@@ -4740,3 +4740,53 @@ theorem P10_converse_reduction
 #print axioms P10_under_SH
 #print axioms P10_converse_reduction
 end SouslinRepair
+
+
+namespace SouslinRepair
+open Set Topology HereditaryCompression MonotoneCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X] [T1Space X]
+
+/-- P14 under SH, with the refinement operator constructed rather
+than imported from the general first-countable GO theorem. -/
+theorem P14_under_SH (hSH : SouslinLOTS.{u}) (hGO : ConvexLocal X)
+    (hp : Perfect X) (hm : MonotoneLindelof X) (S : Set X) :
+    MonotoneLindelof S := by
+  have hHL := perfect_hereditary_trace (monotone_lindelof_trace hm) hp
+  have hS_L := lindelof_image_trace_lift (Subtype.val : S → X)
+    (hHL (range (Subtype.val : S → X)))
+    (fun U hU => IsEmbedding.subtypeVal.isInducing.isOpen_iff.mp hU)
+  have hpS : Perfect S := perfect_embedding (Subtype.val : S → X) IsEmbedding.subtypeVal hp
+  have hS_HL := perfect_hereditary_trace hS_L hpS
+  have hS_GO := OrderedCategory.convexLocal_subtype hGO S
+  obtain ⟨D,hDc,hD⟩ := SH_lots_to_go hSH hS_GO (hereditary_trace_ccc hS_HL)
+  exact MonotoneRepair.separable_ordered_monotone hS_GO hS_HL D hDc hD
+    (perfect_go_countable_base hS_GO hpS)
+
+#print axioms P14_under_SH
+end SouslinRepair
+
+namespace BranchCategory
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- P28: a countable tree cannot contain a copy of an
+uncountable real order in any sibling set (indeed anywhere). -/
+theorem P28_uncountable_carrier_case (A : Set ℝ) (hA : ¬ A.Countable)
+    (hG : ∃ D⊆A, D.Countable ∧ IsGδ (A \ D)) :
+    ∃ (I : Type) (_ : PartialOrder I) (_ : Countable I) (C : I → Set ℝ),
+      CarrierModel A C ∧ ¬ ∃ f : A → I, Function.Injective f := by
+  have hne : A.Nonempty := by
+    by_contra hn
+    exact hA (Set.not_nonempty_iff_eq_empty.mp hn ▸ Set.countable_empty)
+  obtain ⟨I,hI,hIc,C,hC⟩ := (countable_carrier_iff A hne).mpr hG
+  letI := hIc
+  refine ⟨I,hI,hIc,C,hC,?_⟩
+  rintro ⟨f,hf⟩
+  exact hA (letI : Countable A := hf.countable; Set.to_countable A)
+
+#print axioms P28_uncountable_carrier_case
+end BranchCategory
