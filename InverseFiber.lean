@@ -796,7 +796,10 @@ theorem orbit_relSep_of_model [SecondCountableTopology E]
     · rintro ⟨x,hx,rfl⟩
       obtain ⟨f,hf⟩ := hs (D.inv x)
       rw [source_inv] at hf
-      exact ⟨f,by rw [hf]; exact ⟨x,hx,rfl⟩,hf⟩
+      refine ⟨f,?_,hf⟩
+      change i f ∈ A
+      rw [hf]
+      exact ⟨x,hx,rfl⟩
   change RelSep A
   rw [← he]
   exact relSep_image i hi _ (model_relSep _)
