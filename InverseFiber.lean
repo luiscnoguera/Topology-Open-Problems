@@ -3788,3 +3788,120 @@ end Conjugation
 #print axioms CCC_of_centralizer_secondCountable
 #print axioms separable_of_centralizer_secondCountable
 end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+section CentralizerStructure
+variable {S : Type w} [Semigroup S]
+
+theorem idem_mem_centralizer (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (e : Idem S) : e.val ∈ Centralizer S := hcomm e
+
+theorem centralizer_mul {x y : S} (hx : x∈Centralizer S) (hy : y∈Centralizer S) :
+    x*y∈Centralizer S := by
+  intro e
+  calc
+    (x*y)*e.val = x*(y*e.val) := mul_assoc _ _ _
+    _ = x*(e.val*y) := by rw [hy e]
+    _ = (x*e.val)*y := (mul_assoc _ _ _).symm
+    _ = (e.val*x)*y := by rw [hx e]
+    _ = e.val*(x*y) := mul_assoc _ _ _
+
+theorem centralizer_inv (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (hx : x∈Centralizer S) : D.inv x ∈ Centralizer S := by
+  intro e
+  have h := congrArg D.inv (hx e)
+  rw [D.rev,D.rev,inv_idem_fixed D hcomm e] at h
+  exact h.symm
+
+theorem centralizer_Clifford (D : InverseData S)
+    (x : S) (hx : x∈Centralizer S) : source D x=target D x := by
+  have h₁ : x*target D x=x := (hx (targetIndex D x)).trans (D.regular x)
+  have h₂ : source D x*x=x := (hx (sourceIndex D x)).symm.trans (regular_right D x)
+  have ha : source D x*target D x=source D x := by
+    change (D.inv x*x)*target D x=D.inv x*x
+    rw [mul_assoc,h₁]
+  have hb : source D x*target D x=target D x := by
+    change source D x*(x*D.inv x)=x*D.inv x
+    rw [← mul_assoc,h₂]
+  exact ha.symm.trans hb
+
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S]
+
+theorem centralizer_closed : IsClosed (Centralizer S) := by
+  have h : Centralizer S = ⋂ e : Idem S, {x : S | x*e.val=e.val*x} := by
+    ext x
+    simp [Centralizer]
+  rw [h]
+  exact isClosed_iInter fun e => isClosed_eq (continuous_id.mul continuous_const)
+    (continuous_const.mul continuous_id)
+
+theorem centralizer_compact [CompactSpace S] : IsCompact (Centralizer S) :=
+  centralizer_closed.isCompact
+
+end CentralizerStructure
+#print axioms idem_mem_centralizer
+#print axioms centralizer_mul
+#print axioms centralizer_inv
+#print axioms centralizer_Clifford
+#print axioms centralizer_closed
+#print axioms centralizer_compact
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber MatrixUnitCube
+
+noncomputable def boolAtom (i : Index) : Index → Bool := fun j => decide (j=i)
+
+theorem boolAtom_inj : Function.Injective boolAtom := by
+  classical
+  intro i j h
+  by_contra hn
+  have he := congrFun h i
+  simp [boolAtom,hn] at he
+
+theorem boolAtom_lowerTrace (i : Index) (x : Index → Bool) :
+    (x i=true ∧ x≤boolAtom i) ↔ x=boolAtom i := by
+  classical
+  constructor
+  · rintro ⟨hi,hle⟩
+    funext j
+    by_cases hj : j=i
+    · subst j
+      simp [boolAtom,hi]
+    · have h := hle j
+      change x j ≤ decide (j=i) at h
+      simp only [hj,decide_false] at h
+      cases hx : x j
+      · simp [boolAtom,hj,hx]
+      · rw [hx] at h
+        exact False.elim ((show ¬ true ≤ false by decide) h)
+  · intro h
+    rw [h]
+    exact ⟨by simp [boolAtom],le_rfl⟩
+
+/-- This base-only lower-trace condition is not a necessary condition
+for CCC on compact semilattices in general. The cube is separable,
+but its uncountably many atom traces are pairwise disjoint. -/
+theorem ccc_cube_not_lowerTraceCaliber :
+    RelCCC (univ : Set (Index → Bool)) ∧
+      ¬ LowerTraceCaliber (Index → Bool) (fun x y => x≤y) := by
+  obtain ⟨D,hDc,hD⟩ := bits_dense
+  refine ⟨relSep_relCCC ⟨D,subset_univ _,hDc,fun x _ => hD x⟩,?_⟩
+  intro h
+  apply index_uncountable
+  let V (i : Index) : Set (Index → Bool) := {x | x i=true}
+  apply h Index boolAtom V (fun i => (isOpen_discrete ({true} : Set Bool)).preimage
+    (continuous_apply i)) (fun i => by simp [V,boolAtom])
+  intro x
+  have hs : {i : Index | x∈V i ∧ x≤boolAtom i}.Subsingleton := by
+    intro i hi j hj
+    exact boolAtom_inj (((boolAtom_lowerTrace i x).mp hi).symm.trans
+      ((boolAtom_lowerTrace j x).mp hj))
+  exact hs.countable
+
+#print axioms ccc_cube_not_lowerTraceCaliber
+end PartialPermutationCube
