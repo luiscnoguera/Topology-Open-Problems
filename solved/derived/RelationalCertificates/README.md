@@ -83,3 +83,14 @@ Seven DiagonalRepair audits: countable_separation, separated_intervals_countable
 ### Final Gδ image bridge (verified)
 
 [CI 48485761909](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485761909) SUCCESS, job 148944113023, branch commit `951dfeb62b049f2f24074b3cf83f58ba3c571f66`, blob `62138c4e1c8dbcf042e4e5bc880c4a97f85b6e9c`, archived verbatim in main `8a1cdad830146084dc9f77a014936d6fbc86fbc2`. Four additional audited declarations: `fiber_closed`, `fiber_gdelta`, `trace_of_gdelta_image`, `twoStar_of_gdelta_image`. All thirteen CoordinateCompression audits use only standard Lean axioms. This formally connects compact Gδ-preserving product maps and Gδ-dense subsets to the product theorem and continuous image transfer. The classical group completion and compact-group representation theorems remain explicit external inputs; no full internal group theorem or priority claim.
+
+
+## Exact Gδ trace lifting and P34 (partial)
+
+[CI 48490262673](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490262673) SUCCESS, job 148959150731, branch commit 2fcfc37fcbc9517fa5919c356c897ea7103d14eb, blob 50992b741e150765ab13e57d7caace844b08f47c, archived main 43187c768b57a24728305ec7354422d624ee1801. Four standard-axiom audits: gdeltaDense_of_feeble, fullTrace_iff_fiberInterior, twoStar_of_fiberInterior, P34_fiber_compactification.
+
+A dense feebly compact subspace G of a regular ambient Z meets every nonempty Gδ of Z. Proof: around a point of the Gδ take open shrinks of each countably many defining opens; finite intersections meet G, and an open-tail cluster point in G belongs to all the corresponding closed shrinks. This uses the existing openTailCluster_of_feeble.
+
+For an arbitrary map f from a product, all Gδ-dense G⊆Z have full countable coordinate traces in f^-1(G) iff the image of each nonempty countable-coordinate fiber contains a nonempty Gδ subset of Z. Necessity uses the complement of a fiber image lacking such a subset; sufficiency is direct intersection. Unlike the old sufficient Gδ-image premise, this exact condition (FiberInterior) need not make the full image Gδ. No continuity or compactness is needed for the equivalence itself.
+
+For continuous surjective f from a compact product with countable factor bases, if FiberInterior f holds and G⊆Z is dense feebly compact in regular Z, then G is 2-starcompact. No CCC assumption is required for this exclusion theorem. It applies to the product-type compactifications used for P35 and narrows the possible P34 counterexamples, but it does not establish that every CCC pseudocompact space has such a compactification. P34 general remains unresolved.
