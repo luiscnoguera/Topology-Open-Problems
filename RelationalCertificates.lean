@@ -9019,8 +9019,8 @@ theorem mixed_sequences (A : Set ℝ) (h : ¬ OneSided A) :
   have hlt : ¬ WellFounded ((· < ·) : A → A → Prop) := fun hw => h (Or.inl hw)
   have hgt : ¬ WellFounded ((· > ·) : A → A → Prop) := fun hw => h (Or.inr hw)
   rw [WellFounded.wellFounded_iff_no_descending_seq] at hlt hgt
-  obtain ⟨down,hd⟩ := Classical.not_not.mp hlt
-  obtain ⟨up,hu⟩ := Classical.not_not.mp hgt
+  obtain ⟨⟨down,hd⟩⟩ := not_isEmpty_iff.mp hlt
+  obtain ⟨⟨up,hu⟩⟩ := not_isEmpty_iff.mp hgt
   exact ⟨up,down,strictMono_nat_of_lt_succ hu,strictAnti_nat_of_succ_lt hd⟩
 
 theorem mixed_quotient_obstructions (A : Set ℝ) (h : ¬ OneSided A)
@@ -9131,13 +9131,13 @@ theorem chain_through {I : Type} [PartialOrder I] (t : I) :
     have hI : insert a M ∈ T := by
       refine ⟨mem_insert_of_mem _ hM.1.1,?_⟩
       intro b hb c hc
-      rcases mem_insert_iff.mp hb with rfl | hb
-      · rcases mem_insert_iff.mp hc with rfl | hc
-        · exact Or.inl le_rfl
-        · exact hn c hc
-      · rcases mem_insert_iff.mp hc with rfl | hc
-        · exact (hn b hb).symm
-        · exact hM.1.2 b hb c hc
+      rcases mem_insert_iff.mp hb with he | hb'
+      · rcases mem_insert_iff.mp hc with he' | hc'
+        · rw [he,he']; exact Or.inl le_rfl
+        · rw [he]; exact hn c hc'
+      · rcases mem_insert_iff.mp hc with he' | hc'
+        · rw [he']; exact (hn b hb').symm
+        · exact hM.1.2 b hb' c hc'
     exact ha (hM.2 hI (subset_insert _ _) (mem_insert _ _))
 
 /-- A sibling copy of the mixed whole in any local representation
@@ -9237,7 +9237,7 @@ theorem clopens_countable [CompactSpace X] [SecondCountableTopology X] :
       exact mem_iUnion.mpr ⟨b.val,mem_iUnion.mpr ⟨Finset.mem_image.mpr ⟨b,hbT,rfl⟩,hxb⟩⟩
   letI : Countable (range F) := (Set.countable_range F).to_subtype
   exact (show Function.Injective (fun U : Clopens X => (⟨U.val,hcover U⟩ : range F)) from
-    fun U V h => Subtype.ext (congrArg Subtype.val h)).countable
+    fun U V h => Subtype.ext (congrArg (fun z : range F => z.val) h)).countable
 
 /-- The binary observation image has precisely the original clopens
 as pullbacks of its coordinate clopens. -/
@@ -9250,7 +9250,7 @@ theorem coordinate_clopen (U : Clopens X) :
   refine ⟨⟨V,(isOpen_discrete _).preimage hg,(isClosed_discrete _).preimage hg⟩,?_⟩
   ext x
   change indicator true false U.val x ∈ ({true} : Set Bool) ↔ x∈U.val
-  by_cases hx : x∈U.val <;> simp [indicator,hx]
+  by_cases hx : x∈U.val <;> simp [FunctionCertificates.indicator,hx]
 
 /-- Exact P374 witness reformulation at the observation-image level.
 Second countability of the image is equivalent to countability of clopens. -/
