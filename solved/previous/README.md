@@ -25,3 +25,5 @@ No se atribuyen al proyecto las soluciones publicadas anteriormente.
 - [P30](../P30/README.md): affirmative in ZFC using Todorčević's 1995 gamma Countryman lines (Theorems 6, 8); exclusion of Souslin suborders and gamma-to-Lindelöf formally verified. Published existence construction not formalized.
 
 - [P10–P14](../derived/RelationalCertificates/MonotoneCovering.md): five literature-based answers from Gruenhage (2008), Theorem 5.1. P10/P11 equivalent to SH, P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
+
+- [P52](../P52/README.md): no universal cardinal bound on extent, Song (2003), published discretely star-Lindelöf (a)-spaces of arbitrarily large extent. Primary abstract checked; construction not formalized.
