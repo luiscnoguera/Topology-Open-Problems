@@ -9591,7 +9591,7 @@ def RatSiblingCopy {I : Type} [PartialOrder I] (L : I → I → Prop) : Prop :=
 
 theorem countable_embeds_rat (A : Set ℝ) [Countable A] :
     Nonempty (A ↪o ℚ) :=
-  Order.embedding_from_countable_to_dense
+  Order.embedding_from_countable_to_dense A ℚ
 
 /-- Bi-embeddability gives exactly the same forbidden node copies,
 not an assertion that the branch order itself is isomorphic to Q. -/
@@ -9622,7 +9622,7 @@ theorem rat_interval_embedding (a b : ℚ) (hab : a<b) :
   obtain ⟨d,hcd,hdb⟩ := exists_between hcb
   letI : Nontrivial (Ioo a b) :=
     ⟨⟨⟨c,hac,hcb⟩,⟨d,hac.trans hcd,hdb⟩,fun h => hcd.ne (congrArg Subtype.val h)⟩⟩
-  obtain ⟨e⟩ : Nonempty (ℚ ↪o Ioo a b) := Order.embedding_from_countable_to_dense
+  obtain ⟨e⟩ : Nonempty (ℚ ↪o Ioo a b) := Order.embedding_from_countable_to_dense ℚ (Ioo a b)
   exact ⟨e.trans (OrderEmbedding.subtype _),fun q => (e q).property⟩
 
 theorem reverse_no_rat {I : Type} [PartialOrder I] (L : I → I → Prop)
@@ -9656,13 +9656,14 @@ theorem avoid_left {I : Type} [PartialOrder I] (L : I → I → Prop)
     · rw [he]
     rcases b.property.1 _ (hd p) _ (hd q) with h | h
     · exact h
-    · by_contra hn
+    · apply Classical.byContradiction
+      intro hn
       have hlt : d q<d p := lt_of_le_of_ne h (fun hh => hn hh.ge)
       have hmem : d q∈(g p).val :=
         maximal_downward hT.tree (g p).property (ha p) (((hs p).2 _).mpr hlt).le
       exact hnotd q (branch_cylinder_convex hT.tree L hT.asymm
         (g p).property (g q).property b.property
-        ((hord p q).mp (lt_of_le_of_ne hpq he)) (hleft q) hmem (hd q))
+        ((hord p q).mp (lt_of_le_of_ne hpq he)) ⟨a q,ha q,d q,hd q,hs q,hl q⟩ hmem (hd q))
   let D := range d
   have hD : D.Nonempty := ⟨d 0,mem_range_self _⟩
   obtain ⟨p,hp⟩ := hT.wf.min_mem D hD
@@ -9670,7 +9671,8 @@ theorem avoid_left {I : Type} [PartialOrder I] (L : I → I → Prop)
     apply le_antisymm (hmono hq)
     rcases b.property.1 _ (hd p) _ (hd q) with h | h
     · exact h
-    · by_contra hn
+    · apply Classical.byContradiction
+      intro hn
       have hlt : d q<d p := lt_of_le_of_ne h (fun he => hn he.ge)
       rw [hp] at hlt
       exact hT.wf.not_lt_min D hD (mem_range_self q) hlt
@@ -9679,9 +9681,8 @@ theorem avoid_left {I : Type} [PartialOrder I] (L : I → I → Prop)
   let v (q : ℚ) := a (u q)
   have hS (x y : ℚ) (hne : v x≠v y) : Sibling (v x) (v y) := by
     refine ⟨hne,fun t => ?_⟩
-    exact ((hs (u x)).2 t).trans
-      ((by rw [hsame x,hsame y] : t<d (u x) ↔ t<d (u y))).trans
-      ((hs (u y)).2 t).symm
+    have hh : t<d (u x) ↔ t<d (u y) := by rw [hsame x,hsame y]
+    exact ((hs (u x)).2 t).trans (hh.trans ((hs (u y)).2 t).symm)
   have hnon : ¬ Function.Injective v := by
     intro hv
     apply hNo
@@ -9829,7 +9830,7 @@ theorem countable_nonscattered_obstruction (A : Set ℝ) [Countable A]
   obtain ⟨M,hM,hsub⟩ := chain_extend (range c) hchain
   obtain ⟨n,hn'⟩ := hu (f.symm ⟨M,hM⟩)
   have he : f (u n)=⟨M,hM⟩ := by rw [hn',f.apply_symm_apply]
-  have hmem : c (n+1)∈(f (u n)).val := by rw [he]; exact hsub (mem_range_self _)
+  have hmem : c (n+1)∈(f (u n)).val := by rw [he]; exact hsub ⟨n+1,rfl⟩
   exact (hn (seq n) n).2 hmem
 
 #print axioms countable_embeds_rat
@@ -9840,4 +9841,28 @@ theorem countable_nonscattered_obstruction (A : Set ℝ) [Countable A]
 #print axioms avoid_branch
 #print axioms chain_extend
 #print axioms countable_nonscattered_obstruction
+end BranchCategory.CountableFrontier
+
+namespace BranchCategory.CountableFrontier
+open Set WellOrderClassification ScatteredCertificates
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Exact countable classification with the external Hausdorff
+existence input explicit. No additional axioms are introduced. -/
+theorem P28_countable_classification (A : Set ℝ) [Countable A]
+    (ha : A.Nonempty)
+    (hausdorff : ¬ Nonempty (ℚ ↪o A) → IntDecomp A) :
+    Representable A ↔ ¬ Nonempty (ℚ ↪o A) ∧
+      ¬ Two A ∧ ¬ Omega A ∧ ¬ OmegaStar A := by
+  constructor
+  · intro hR
+    have hsc : ¬ Nonempty (ℚ ↪o A) := by
+      rintro ⟨e⟩
+      exact countable_nonscattered_obstruction A e hR
+    exact ⟨hsc,(P28_int_decomp_classification A ha (hausdorff hsc)).mp hR⟩
+  · rintro ⟨hsc,hrest⟩
+    exact (P28_int_decomp_classification A ha (hausdorff hsc)).mpr hrest
+
+#print axioms P28_countable_classification
 end BranchCategory.CountableFrontier
