@@ -1,0 +1,180 @@
+{
+  "required": {
+    "individual1": 2,
+    "individual2": 2,
+    "joint": 3,
+    "read01Individual": true,
+    "read01Joint": false,
+    "read012Joint": true
+  },
+  "cases": [
+    {
+      "name": "tetra all intervals [0,2]",
+      "cycles": [
+        0,
+        1
+      ],
+      "faces": 4,
+      "variables": 4,
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "admissible": 81,
+      "subsets": 16,
+      "comparisons": 1296,
+      "classes": 256,
+      "certified": 11,
+      "actualIndependent": 5,
+      "hist": {
+        "3": 5,
+        "impossible": 76
+      },
+      "fillMasks": [
+        1,
+        14,
+        2,
+        13,
+        3,
+        12
+      ]
+    },
+    {
+      "name": "tetra unequal costs, edge and vertex readings",
+      "cycles": [
+        0,
+        1
+      ],
+      "faces": 4,
+      "variables": 6,
+      "weights": [
+        4,
+        1,
+        3,
+        5,
+        2,
+        4
+      ],
+      "admissible": 84,
+      "subsets": 64,
+      "comparisons": 5376,
+      "classes": 1242,
+      "certified": 2,
+      "actualIndependent": 1,
+      "hist": {
+        "15": 1,
+        "impossible": 83
+      },
+      "fillMasks": [
+        1,
+        14,
+        2,
+        13,
+        3,
+        12
+      ]
+    },
+    {
+      "name": "octa face-only tied b, unequal costs",
+      "cycles": [
+        0,
+        1
+      ],
+      "faces": 8,
+      "variables": 8,
+      "weights": [
+        4,
+        1,
+        3,
+        5,
+        2,
+        4,
+        1,
+        3
+      ],
+      "admissible": 256,
+      "subsets": 256,
+      "comparisons": 65536,
+      "classes": 6561,
+      "certified": 3367,
+      "actualIndependent": 63,
+      "hist": {
+        "6": 32,
+        "7": 16,
+        "8": 12,
+        "9": 2,
+        "10": 1,
+        "impossible": 193
+      },
+      "fillMasks": [
+        1,
+        254,
+        2,
+        253,
+        3,
+        252
+      ]
+    },
+    {
+      "name": "tetra repeated cycle, impossible",
+      "cycles": [
+        0,
+        0
+      ],
+      "faces": 4,
+      "variables": 4,
+      "weights": [
+        4,
+        1,
+        3,
+        5
+      ],
+      "admissible": 81,
+      "subsets": 16,
+      "comparisons": 1296,
+      "classes": 256,
+      "certified": 0,
+      "actualIndependent": 0,
+      "hist": {
+        "impossible": 81
+      },
+      "fillMasks": [
+        1,
+        14,
+        1,
+        14,
+        0,
+        15
+      ]
+    }
+  ],
+  "totalComparisons": 73504,
+  "totalCostComparisons": 502,
+  "correlated": {
+    "allowedFaceVectors": [
+      [
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        2
+      ]
+    ],
+    "coordinateMin": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "trueCost": 0,
+    "intervalHullCost": 1,
+    "pointwiseMinimumAdmissibleInCorrelatedFamily": false
+  }
+}
