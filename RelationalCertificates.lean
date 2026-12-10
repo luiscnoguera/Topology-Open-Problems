@@ -2056,8 +2056,10 @@ theorem glue (C : Set (Set X)) (hC : PC C)
       let g : I → {U ∈ C | x∈U} := fun U =>
         ⟨U.val.val,U.val.property,U.property⟩
       letI : Countable {U ∈ C | x∈U} := (hC x).to_subtype
-      have hg : Function.Injective g := fun a b he =>
-        Subtype.ext (Subtype.ext (congrArg Subtype.val he))
+      have hg : Function.Injective g := by
+        intro a b he
+        have he' : a.val.val = b.val.val := congrArg (fun z : {U ∈ C | x∈U} => z.val) he
+        exact Subtype.ext (Subtype.ext he')
       letI : Countable I := hg.countable
       exact Set.to_countable I
     letI : Countable I := hi.to_subtype
@@ -2073,6 +2075,7 @@ theorem glue (C : Set (Set X)) (hC : PC C)
     obtain ⟨W,hW,hxW,hWU⟩ := hlocal ⟨V,hV⟩ x hxV U hU hx
     exact ⟨W,mem_iUnion.mpr ⟨⟨V,hV⟩,hW⟩,hxW,hWU⟩
 
+omit [TopologicalSpace X] in
 theorem pair_intersections_pc (C : Set (Set X)) (hC : PC C) :
     PC {W | ∃ U∈C, ∃ V∈C, W=U∩V} := by
   intro x
