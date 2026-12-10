@@ -83,3 +83,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 
 - [AC discrete-factor classification](CompactApprox/README.md): nine audited results, CI 48460232860 and 48460724096, arbitrary Hausdorff Y passes the indexed fan test iff discrete; compact factors iff finite.
 - [Finite-fiber arbitrary-test realization](RelationalCertificates/README.md): six audited results, CI 48460465048, including weak perfection preservation by continuous open finite-to-one surjections.
+
+- [P38 exact relative star criterion](FiberKernel/README.md): seven audited results, CI 48461133601. Compact slice construction is star-Lindelof iff its ambient trace satisfies relative star compression; full existence characterization in terms of compact carriers by standard compactification crosswalk, not general P38 classification.
