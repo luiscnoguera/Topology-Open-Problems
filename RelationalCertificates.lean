@@ -12045,7 +12045,7 @@ theorem span_iff (s : F → W) (A : Set F)
       have hm : (1,s i) ∈ S := Submodule.subset_span ⟨i,hi,rfl⟩
       have hh : L (1,s i) ∈ S.map L := ⟨_,hm,rfl⟩
       rw [hmap] at hh
-      exact Submodule.mem_bot.mp hh
+      simpa using hh
     let φ : Module.Dual K W := L.comp (LinearMap.inr K K W)
     have hdec (c : K) (w : W) : L (c,w)=c * L (1,0) + φ w := by
       have he : (c,w) = c • ((1 : K),(0 : W)) + ((0 : K),w) := by simp
@@ -12060,8 +12060,9 @@ theorem span_iff (s : F → W) (A : Set F)
         rw [hdec,hz] at hh
         simp at hh
         apply hL
-        ext x
-        rcases x with ⟨c,w⟩
+        apply LinearMap.ext
+        rintro ⟨c,w⟩
+        change L (c,w)=0
         rw [hdec,hz,hh]
         simp
       apply h
@@ -12173,7 +12174,7 @@ theorem scan_compare (step : S → M → S) (rank : S → ℕ)
   | cons x xs ih =>
     rcases x with ⟨v,w,t⟩
     change (∀ y∈xs, w≤y.2.1) ∧ SortedWeights xs at hsort
-    have hpw := hp (v,w,t) (List.mem_cons_self ..)
+    have hpw : p≤w := hp (v,w,t) (List.mem_cons_self ..)
     let g' := step g v
     let c' := if t then step c v else c
     have hc' : c'≤g' := by
@@ -12212,7 +12213,12 @@ theorem scan_compare (step : S → M → S) (rank : S → ℕ)
       greedyCost step rank g' xs + p*d ≤
       (if t then w else 0) + chosenCost xs
     rw [hgi,hcj]
-    omega
+    calc
+      w*i + greedyCost step rank g' xs + p*d ≤ w*i + greedyCost step rank g' xs + w*d := Nat.add_le_add_left hpd _
+      _ = (w*d + w*i) + greedyCost step rank g' xs := by ac_rfl
+      _ ≤ (w*d' + w*j) + greedyCost step rank g' xs := Nat.add_le_add_right hw _
+      _ = w*j + (greedyCost step rank g' xs + w*d') := by ac_rfl
+      _ ≤ w*j + chosenCost xs := Nat.add_le_add_left hrec _
 
 theorem greedy_optimal_cost (step : S → M → S) (rank : S → ℕ)
     (hmono : ∀ {s t}, s≤t → rank s≤rank t)
@@ -12236,7 +12242,14 @@ theorem row_gain (W : Submodule K M) (v : M) :
   have h := Submodule.finrank_sup_add_finrank_inf_eq W (Submodule.span K {v})
   by_cases hv : v=0
   · subst v
-    simp [addRow]
+    have hs : Submodule.span K ({0} : Set M)=⊥ := by
+      apply le_antisymm _ bot_le
+      apply Submodule.span_le.mpr
+      intro x hx
+      have he : x=0 := by simpa using hx
+      subst x
+      exact Submodule.zero_mem _
+    simp [addRow,hs]
   · rw [finrank_span_singleton hv] at h
     unfold addRow
     omega
@@ -12244,8 +12257,8 @@ theorem row_gain (W : Submodule K M) (v : M) :
 theorem linear_greedy_optimal (xs : List (M × ℕ × Bool))
     (hsort : SortedWeights xs) (W : Submodule K M)
     (hfinal : allState addRow W xs = chosenState addRow W xs) :
-    greedyCost addRow (Module.finrank K) W xs ≤ chosenCost xs := by
-  apply greedy_optimal_cost addRow (Module.finrank K)
+    greedyCost addRow (fun T : Submodule K M => Module.finrank K T) W xs ≤ chosenCost xs := by
+  apply greedy_optimal_cost addRow (fun T : Submodule K M => Module.finrank K T)
     (fun h => Submodule.finrank_mono h) (fun _ _ => le_sup_left)
     (fun h _ => sup_le_sup h le_rfl) row_gain xs hsort W
   rw [hfinal]
@@ -12405,12 +12418,12 @@ theorem linear_skip (W : Submodule K M) (v : M)
   exact h (Submodule.finrank_lt_finrank_of_lt hlt)
 
 theorem linear_greedy_witness (xs : List (M × ℕ × Bool)) (W : Submodule K M) :
-    chosenState addRow W (greedyTags addRow (Module.finrank K) W xs) =
+    chosenState addRow W (greedyTags addRow (fun T : Submodule K M => Module.finrank K T) W xs) =
       allState addRow W xs ∧
-    chosenCost (greedyTags addRow (Module.finrank K) W xs) =
-      greedyCost addRow (Module.finrank K) W xs :=
-  ⟨tags_span addRow (Module.finrank K) linear_skip xs W,
-    tags_cost addRow (Module.finrank K) xs W⟩
+    chosenCost (greedyTags addRow (fun T : Submodule K M => Module.finrank K T) W xs) =
+      greedyCost addRow (fun T : Submodule K M => Module.finrank K T) W xs :=
+  ⟨tags_span addRow (fun T : Submodule K M => Module.finrank K T) linear_skip xs W,
+    tags_cost addRow (fun T : Submodule K M => Module.finrank K T) xs W⟩
 
 theorem linear_impossible (xs : List (M × ℕ × Bool)) (W : Submodule K M)
     (h : allState addRow W xs ≠ ⊤) :
