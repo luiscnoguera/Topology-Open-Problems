@@ -9334,7 +9334,7 @@ theorem point_plateau [CompletelyRegularSpace X] (U : Set X) (hU : IsOpen U)
     rw [hr1 y hn] at hy
     norm_num at hy
   refine ⟨V,isOpen_lt hr continuous_const,by change r x < 1/4; rw [hrx]; norm_num,
-    fun y hy => hC (le_trans (le_of_lt hy) (by norm_num)),?_⟩
+    fun y hy => hC (show r y ≤ 1/2 from le_trans (le_of_lt (show r y < 1/4 from hy)) (by norm_num)),?_⟩
   refine ⟨⟨fun y => max 0 (min 1 (2-4*r y)),C,?_,isClosed_le hr continuous_const,hC,?_,?_,?_⟩⟩
   · exact continuous_const.max (continuous_const.min
       (continuous_const.sub (continuous_const.mul hr)))
