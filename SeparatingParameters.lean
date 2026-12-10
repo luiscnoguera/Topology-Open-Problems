@@ -263,7 +263,10 @@ theorem dense_parameters (D : Set P) (hd : Dense D) (f : P → X → ℝ)
   intro x y hxy
   obtain ⟨p,hp⟩ := hs x y hxy
   let O : Set P := {q | f q x ≠ f q y}
-  have hO : IsOpen O := isOpen_ne (hc x) (hc y)
+  have hO : IsOpen O := by
+    change IsOpen {q | f q x ≠ f q y}
+    have h : IsOpen {q : P | f q x - f q y ≠ 0} := isOpen_ne.preimage ((hc x).sub (hc y))
+    simpa only [sub_ne_zero] using h
   obtain ⟨q,hq,hqD⟩ := mem_closure_iff.mp (hd p) O hO hp
   exact ⟨⟨q,hqD⟩,hq⟩
 
@@ -331,7 +334,10 @@ theorem offdiag_dense [T2Space X] (D : Set X) (hD : D.Countable) (hd : Dense D) 
   apply mem_closure_iff.mpr
   intro O hO hp
   obtain ⟨W,hW,hpre⟩ := isOpen_induced_iff.mp hO
-  have hpW : p.val∈W := by rw [← hpre]; exact hp
+  have hpW : p.val∈W := by
+    change p ∈ Subtype.val ⁻¹' W
+    rw [hpre]
+    exact hp
   obtain ⟨U,V,hU,hV,hx,hy,hsub⟩ := isOpen_prod_iff.mp hW p.val.1 p.val.2 hpW
   obtain ⟨L,R,hL,hR,hxL,hyR,hdis⟩ := t2_separation p.property
   obtain ⟨a,ha,haD⟩ := mem_closure_iff.mp (hd p.val.1) (U∩L) (hU.inter hL) ⟨hx,hxL⟩
