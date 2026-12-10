@@ -3401,3 +3401,208 @@ end Certificates
 #print axioms chainTests_realize
 #print axioms carrierModel_countable_repair
 end BranchCategory
+
+
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+def CutCell (F : Finset ℝ) (x : ℝ) : Set ℝ :=
+  {y | ∀ a∈F, (y<a ↔ x<a) ∧ (a<y ↔ a<x)}
+
+theorem cutCell_self (F : Finset ℝ) (x : ℝ) : x∈CutCell F x :=
+  fun _ _ => ⟨Iff.rfl,Iff.rfl⟩
+
+theorem cutCell_eq (F : Finset ℝ) {x y : ℝ} (hy : y∈CutCell F x) :
+    CutCell F y=CutCell F x := by
+  ext z
+  constructor
+  · intro hz a ha
+    exact ⟨(hz a ha).1.trans (hy a ha).1,(hz a ha).2.trans (hy a ha).2⟩
+  · intro hz a ha
+    exact ⟨(hz a ha).1.trans (hy a ha).1.symm,(hz a ha).2.trans (hy a ha).2.symm⟩
+
+theorem cutCell_mono {F G : Finset ℝ} (h : F⊆G) (x : ℝ) :
+    CutCell G x⊆CutCell F x := fun _ hz a ha => hz a (h ha)
+
+theorem cutCell_countable (F : Finset ℝ) : (range (CutCell F)).Countable := by
+  classical
+  let T := (↑F : Set ℝ) → Bool × Bool
+  let g (s : T) : Set ℝ := {y | ∀ a : (↑F : Set ℝ),
+    decide (y<a.val)=(s a).1 ∧ decide (a.val<y)=(s a).2}
+  apply (Set.finite_range g).countable.mono
+  rintro _ ⟨x,rfl⟩
+  refine ⟨fun a => (decide (x<a.val),decide (a.val<x)),?_⟩
+  ext y
+  simp only [g,CutCell,mem_setOf_eq,decide_eq_decide]
+  constructor
+  · intro h a ha
+    exact h ⟨a,ha⟩
+  · intro h a
+    exact h a.val a.property
+
+theorem cutCell_convex (F : Finset ℝ) (x : ℝ) : OrdConnected (CutCell F x) := by
+  constructor
+  intro a ha b hb y hy
+  intro t ht
+  constructor
+  · constructor
+    · intro h
+      exact (ha t ht).1.mp (hy.1.trans_lt h)
+    · intro h
+      exact hy.2.trans_lt ((hb t ht).1.mpr h)
+  · constructor
+    · intro h
+      exact (hb t ht).2.mp (h.trans_le hy.2)
+    · intro h
+      exact ((ha t ht).2.mpr h).trans_le hy.1
+
+theorem cutCell_open_or_singleton (F : Finset ℝ) (x : ℝ) :
+    IsOpen (CutCell F x) ∨ CutCell F x={x} := by
+  classical
+  by_cases hx : x∈F
+  · right
+    ext y
+    constructor
+    · intro hy
+      have hl := (hy x hx).1
+      have hr := (hy x hx).2
+      exact le_antisymm (le_of_not_gt (fun h => lt_irrefl x (hr.mp h)))
+        (le_of_not_gt (fun h => lt_irrefl x (hl.mp h)))
+    · intro hy
+      have he : y=x := hy
+      exact he.symm ▸ cutCell_self F x
+  · left
+    have he : CutCell F x = ⋂ a : (↑F : Set ℝ), (if x<a.val then Iio a.val else Ioi a.val) := by
+      ext y
+      constructor
+      · intro hy
+        apply mem_iInter.mpr
+        intro a
+        by_cases h : x<a.val
+        · simpa [h] using (hy a.val a.property).1.mpr h
+        · have h' : a.val<x := lt_of_le_of_ne (le_of_not_gt h)
+            (fun he => hx (he ▸ a.property))
+          simpa [h] using (hy a.val a.property).2.mpr h'
+      · intro hy a ha
+        have hm := mem_iInter.mp hy (⟨a,ha⟩ : (↑F : Set ℝ))
+        by_cases h : x<a
+        · have hy' : y<a := by simpa [h] using hm
+          exact ⟨⟨fun _ => h,fun _ => hy'⟩,⟨fun h' => False.elim (not_lt_of_ge hy'.le h'),
+            fun h' => False.elim (not_lt_of_ge h.le h')⟩⟩
+        · have h' : a<x := lt_of_le_of_ne (le_of_not_gt h) (fun he => hx (he ▸ ha))
+          have hy' : a<y := by simpa [h] using hm
+          exact ⟨⟨fun h'' => False.elim (not_lt_of_ge hy'.le h''),fun h'' => False.elim (h h'')⟩,
+            ⟨fun _ => h',fun _ => hy'⟩⟩
+    rw [he]
+    exact isOpen_iInter_of_finite (fun a => by split_ifs <;> exact isOpen_Iio <|> exact isOpen_Ioi)
+
+/-- Countable disjoint convex cells covering an arbitrary open
+subset of the real line, with compact closure inside that open
+set and uniformly small diameter. Finite endpoint repairs replace
+the usual dyadic grid construction. -/
+theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<ε) :
+    ∃ P : Set (Set ℝ), P.Countable ∧ P.Pairwise Disjoint ∧
+      (∀ x∈O, ∃ B∈P, x∈B) ∧
+      ∀ B∈P, B.Nonempty ∧ OrdConnected B ∧
+        (IsOpen B ∨ ∃ x : ℝ, B={x}) ∧
+        IsCompact (closure B) ∧ closure B⊆O ∧
+        ∀ x∈closure B, ∀ y∈closure B, dist x y≤ε := by
+  classical
+  obtain ⟨p,hp⟩ := exists_surjective_nat (ℚ × ℚ)
+  let a (n : ℕ) : ℝ := (p n).1
+  let b (n : ℕ) : ℝ := (p n).2
+  let Good (n : ℕ) : Prop := Icc (a n) (b n)⊆O ∧ b n-a n≤ε
+  let U (n : ℕ) : Set ℝ := if Good n then Ioo (a n) (b n) else ∅
+  let F (n : ℕ) : Finset ℝ :=
+    (Finset.range (n+1)).image a ∪ (Finset.range (n+1)).image b
+  have hFa (n : ℕ) : a n∈F n :=
+    Finset.mem_union_left _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
+  have hFb (n : ℕ) : b n∈F n :=
+    Finset.mem_union_right _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
+  have hFm {n m : ℕ} (h : n≤m) : F n⊆F m := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with ha | hb
+    · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp ha
+      exact Finset.mem_union_left _ (Finset.mem_image.mpr
+        ⟨k,Finset.mem_range.mpr (by have := Finset.mem_range.mp hk; omega),rfl⟩)
+    · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hb
+      exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨k,Finset.mem_range.mpr (by have := Finset.mem_range.mp hk; omega),rfl⟩)
+  have hconst {n m : ℕ} (hnm : n≤m) {x y : ℝ} (hy : y∈CutCell (F m) x) :
+      (y∈U n ↔ x∈U n) := by
+    have hya := (hy (a n) (hFm hnm (hFa n))).2
+    have hyb := (hy (b n) (hFm hnm (hFb n))).1
+    unfold U
+    split_ifs
+    · exact and_congr hya hyb
+    · rfl
+  have hcover (x : ℝ) (hx : x∈O) : ∃ n, x∈U n := by
+    obtain ⟨δ,hδ,hball⟩ := Metric.isOpen_iff.mp hO x hx
+    let t := min (δ/2) (ε/4)
+    have ht : 0<t := lt_min (by linarith) (by linarith)
+    have htδ : t<δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+    have htε : t≤ε/4 := min_le_right _ _
+    obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn (show x-t<x by linarith)
+    obtain ⟨s,hs1,hs2⟩ := exists_rat_btwn (show x<x+t by linarith)
+    obtain ⟨n,hn⟩ := hp (q,s)
+    have ha : a n=(q : ℝ) := congrArg (fun z : ℚ × ℚ => (z.1 : ℝ)) hn
+    have hb : b n=(s : ℝ) := congrArg (fun z : ℚ × ℚ => (z.2 : ℝ)) hn
+    have hg : Good n := by
+      constructor
+      · intro y hy
+        apply hball
+        rw [Metric.mem_ball,Real.dist_eq,abs_lt]
+        rw [ha,hb] at hy
+        exact ⟨by linarith [hy.1],by linarith [hy.2]⟩
+      · rw [ha,hb]
+        linarith
+    exact ⟨n,by simp only [U,if_pos hg,mem_Ioo,ha,hb]; exact ⟨hq2,hs1⟩⟩
+  let Q (n : ℕ) : Set (Set ℝ) :=
+    {B | ∃ x∈U n, (∀ k<n,x∉U k) ∧ B=CutCell (F n) x}
+  let P := ⋃ n,Q n
+  refine ⟨P,Set.countable_iUnion (fun n => (cutCell_countable (F n)).mono ?_),?_,?_,?_⟩
+  · rintro B ⟨x,_,_,rfl⟩
+    exact ⟨x,rfl⟩
+  · intro B hB C hC hne
+    apply Set.disjoint_left.mpr
+    intro z hzB hzC
+    obtain ⟨n,x,hx,hxmin,rfl⟩ := mem_iUnion.mp hB
+    obtain ⟨m,y,hy,hymin,rfl⟩ := mem_iUnion.mp hC
+    rcases lt_trichotomy n m with hnm | hnm | hmn
+    · have hzU := (hconst (le_refl n) hzB).mpr hx
+      exact hymin n hnm ((hconst hnm.le hzC).mp hzU)
+    · subst m
+      exact hne ((cutCell_eq _ hzB).symm.trans (cutCell_eq _ hzC))
+    · have hzU := (hconst (le_refl m) hzC).mpr hy
+      exact hxmin m hmn ((hconst hmn.le hzB).mp hzU)
+  · intro x hx
+    have he := hcover x hx
+    let n := Nat.find he
+    exact ⟨CutCell (F n) x,mem_iUnion.mpr ⟨n,x,Nat.find_spec he,
+      fun k hk => Nat.find_min he hk,rfl⟩,cutCell_self _ _⟩
+  · intro B hB
+    obtain ⟨n,x,hx,_,rfl⟩ := mem_iUnion.mp hB
+    have hg : Good n := by
+      by_contra hn
+      simp [U,hn] at hx
+    have hsub : CutCell (F n) x⊆Icc (a n) (b n) := by
+      intro y hy
+      have h := (hconst (le_refl n) hy).mpr hx
+      simp only [U,if_pos hg,mem_Ioo] at h
+      exact ⟨h.1.le,h.2.le⟩
+    have hcl := closure_minimal hsub isClosed_Icc
+    refine ⟨⟨x,cutCell_self _ _⟩,cutCell_convex _ _,?_,
+      isCompact_Icc.of_isClosed_subset isClosed_closure hcl,hcl.trans hg.1,?_⟩
+    · rcases cutCell_open_or_singleton (F n) x with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨x,h⟩
+    · intro y hy z hz
+      rw [Real.dist_eq,abs_le]
+      exact ⟨by linarith [(hcl hy).1,(hcl hz).2,hg.2],
+        by linarith [(hcl hy).2,(hcl hz).1,hg.2]⟩
+
+#print axioms cutCell_countable
+#print axioms small_cell_partition
+end BranchCategory
