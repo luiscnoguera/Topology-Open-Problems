@@ -20,3 +20,5 @@ La prioridad científica de P1004, P1012, P19 y P18 no está establecida. Los [r
 ## Reconstrucción completa con ingredientes publicados
 
 - [P20](../P20/README.md): respuesta afirmativa en ZFC mediante fibras de Bernstein, [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252). Prioridad de la respuesta exacta no establecida; no se afirma una construcción original.
+
+- [P31](../P31/README.md): affirmative implication by interior-cone pruning; complete written argument, [verified structural theorem](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48450199318), standard tree crosswalk written. Priority unverified.
