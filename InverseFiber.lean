@@ -2418,7 +2418,7 @@ def data (p : I → E) : InverseFiber.InverseData (Space p) where
   rev x y := comm p x y
   regular x := by
     apply Subtype.ext
-    exact Prod.ext (by simp) (funext (fun i => allowed_reg (x.property i)))
+    exact Prod.ext (by change min (min x.val.1 x.val.1) x.val.1 = x.val.1; simp) (funext (fun i => allowed_reg (x.property i)))
 
 theorem inverse_unique (p : I → E) (x y : Space p) (h : x*y*x=x) (k : y*x*y=y) :
     y=x := by
@@ -2482,15 +2482,15 @@ theorem closed_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
       ({x | x.2 i=M.one} ∩ {x | p i ≤ x.1}) ∪ ({x | x.2 i=M.swap} ∩ {x | x.1=p i})) := by
     ext x
     simp only [mem_setOf_eq,mem_iInter,mem_union,mem_inter_iff,mem_compl_iff,Allowed]
-    exact forall_congr' (fun _ => or_assoc)
+    exact forall_congr' (fun _ => or_assoc.symm)
   rw [he]
   apply isClosed_iInter
   intro i
   have hv (m : M) : IsClosed {x : E × (I → M) | x.2 i=m} :=
     isClosed_eq ((continuous_apply i).comp continuous_snd) continuous_const
-  have hcut : IsClosed {x : E × (I → M) | p i ≤ x.1} := (hc i).2.preimage continuous_fst
+  have hcut : IsClosed {x : E × (I → M) | p i ≤ x.1} := (hc i).1.preimage continuous_fst
   have hcut' : IsClosed {x : E × (I → M) | p i ≤ x.1}ᶜ :=
-    ((hc i).1.preimage continuous_fst).isClosed_compl
+    ((hc i).2.preimage continuous_fst).isClosed_compl
   exact ((hv _).inter hcut').union ((hv _).inter hcut) |>.union
     ((hv _).inter (isClosed_eq continuous_fst continuous_const))
 
@@ -2517,8 +2517,10 @@ theorem mark_open (p : I → E) (hp : Function.Injective p) (i : I) :
         subst j
         exact h
   rw [he]
-  exact (isOpen_discrete ({M.swap} : Set M)).preimage
-    ((continuous_apply i).comp (continuous_snd.comp continuous_subtype_val))
+  have hs : Continuous (fun x : Space p => x.val.2) := continuous_snd.comp
+    (continuous_subtype_val : Continuous (fun x : Space p => x.val))
+  have hv : Continuous (fun x : Space p => x.val.2 i) := (continuous_apply i).comp hs
+  exact (isOpen_discrete ({M.swap} : Set M)).preimage hv
 
 end Topology
 #print axioms allowed_mul
