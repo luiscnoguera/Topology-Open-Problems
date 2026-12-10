@@ -154,3 +154,7 @@ Lindelof + small diagonal + convex neighborhood base gives a countable convex co
 ### Verification update
 
 Both new composition mechanisms passed CI 48480162033 and were archived in main ca72e3e560d4f702c812079a619fe9131d8708e3. Seven Graft and seven DiagonalRepair audits, standard axioms only. [P27 proof](../solved/P27/README.md). Grafting is a global branch-realization principle; countable ray compression is a global separation principle. Both use the same local-certificate/global-reconstruction architecture, but no universal equivalence or new foundational axiom is claimed.
+
+## Countable coordinate blocker closure and petal realization (P35)
+
+[CI 48485220106](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106) SUCCESS: countable_roots, disjoint_sequence, avoid_finite, realize_petals, compatible_petals, root_center, finite_cylinder_stars, twoStar_of_trace, twoStar_continuous_image. Local finite conflicts generate a countable closed coordinate set; disjoint petals allow countably many finite certificates to be jointly realized; compactness of the root cover yields finitely many double-star witnesses. The mechanism combines finite conflict elimination with full countable fiber traces and compact compression, without separability or countable extent. [P35](../solved/P35/README.md) uses external classical compact group representation and completion results. P34 general CCC pseudocompact spaces not resolved by this argument.
