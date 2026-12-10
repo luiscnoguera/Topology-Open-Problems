@@ -12661,7 +12661,8 @@ theorem plan_iff (L f U : F → V) (a h : V) (offered : Finset F)
   unfold plan
   split
   · rename_i hp
-    simp only [Joint.Within,he.mp hp.1,hp.2,true_and]
+    change (∑ q ∈ required L U a h p, cost q) ≤ budget ↔ _
+    exact ⟨fun hc => ⟨he.mp hp.1,hp.2,hc⟩,fun hh => hh.2.2⟩
   · rename_i hn
     simp only [Joint.Within,false_iff]
     intro hh
@@ -12727,6 +12728,7 @@ variable {P V F : Type} [PartialOrder P] [Fintype P] [DecidableEq P]
 def faceReads (face : F → P) (R : Finset P) : Finset F :=
   Finset.univ.filter (fun i => face i ∈ R)
 
+omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 theorem mem_faceReads (face : F → P) (R : Finset P) (i : F) :
     i ∈ faceReads face R ↔ face i ∈ R := by simp [faceReads]
 
@@ -12853,8 +12855,9 @@ theorem module_minimum [Nonempty F] {l u f : P → V} (hf : Admissible l u f)
     ∃ S : Finset F, S ⊆ offered ∧
       (∀ g, Admissible l u g → (∀ p∈S.image face, g p=f p) → Iso g) ∧
       (∑ i∈S,cost i) ≤ budget := by
-  rw [minimum_spec _ _ _ a h offered cost ps hall
-    (fun i => (sandwich hf).2 (face i)) budget]
+  have hU : ∀ i, (f ∘ face) i ≤ (hi u ∘ face) i :=
+    fun i => (sandwich hf).2 (face i)
+  rw [minimum_spec (lo l ∘ face) (f ∘ face) (hi u ∘ face) a h offered cost ps hall hU budget]
   have hs (S : Finset F) :
       Valid (lo l ∘ face) (f ∘ face) (hi u ∘ face) a h S ↔
         (∀ g, Admissible l u g → (∀ p∈S.image face, g p=f p) → Iso g) := by
@@ -12877,4 +12880,36 @@ theorem module_minimum [Nonempty F] {l u f : P → V} (hf : Admissible l u f)
 #print axioms normalized_valid
 #print axioms module_minimum
 end Normalize
+end PersistenceCertificates.ModuleCost
+
+
+namespace PersistenceCertificates.ModuleCost
+set_option autoImplicit false
+set_option warningAsError true
+/-- The two threshold properties of the penultimate arrival follow
+from any choice of two distinct indices realizing the top two values,
+allowing equal top values. -/
+theorem penultimate_counts {F V : Type} [Fintype F] [DecidableEq F]
+    [LinearOrder V] (f : F → V) (a : V) (p q : F) (hpq : p ≠ q)
+    (hmax : f q ≤ f p) (hrest : ∀ i, i ≠ p → f i ≤ f q) :
+    (∀ t, a ≤ t → t < max a (f q) → 2 ≤ (absent f t).card) ∧
+      (absent f (max a (f q))).card ≤ 1 := by
+  constructor
+  · intro t hat ht
+    have hq : t < f q := (lt_max_iff.mp ht).resolve_left (not_lt_of_ge hat)
+    have hs : ({p,q} : Finset F) ⊆ absent f t := by
+      intro i hi
+      simp only [Finset.mem_insert,Finset.mem_singleton] at hi
+      rcases hi with rfl | rfl
+      · exact (mem_absent f t p).mpr (hq.trans_le hmax)
+      · exact (mem_absent f t q).mpr hq
+    have hc := Finset.card_le_card hs
+    simpa [hpq] using hc
+  · apply Finset.card_le_one_iff_subset_singleton.mpr
+    refine ⟨p,?_⟩
+    intro i hi
+    apply Finset.mem_singleton.mpr
+    by_contra hn
+    exact (not_lt_of_ge ((hrest i hn).trans (le_max_right a (f q)))) ((mem_absent f _ i).mp hi)
+#print axioms penultimate_counts
 end PersistenceCertificates.ModuleCost
