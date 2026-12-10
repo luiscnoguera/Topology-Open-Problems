@@ -11998,3 +11998,264 @@ theorem joint_dual_minimum {l u f : P → V} (hf : Admissible l u f)
 #print axioms tight_read_iff
 #print axioms joint_dual_minimum
 end PersistenceCertificates.Joint
+
+
+namespace PersistenceCertificates.RankCycles
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+abbrev K := ZMod 2
+
+section Affine
+variable {F W : Type} [AddCommGroup W] [Module K W]
+
+def rows (s : F → W) (A : Set F) : Set (K × W) :=
+  (fun i => ((1 : K),s i)) '' A
+
+def AffineBad (s : F → W) (A : Set F) : Prop :=
+  ∃ φ : Module.Dual K W, φ ≠ 0 ∧ ∃ c : K, ∀ i ∈ A, φ (s i)=c
+
+theorem span_iff (s : F → W) (A : Set F)
+    (hpos : ∃ φ : Module.Dual K W, φ ≠ 0) :
+    Submodule.span K (rows s A) = ⊤ ↔ ¬ AffineBad s A := by
+  classical
+  constructor
+  · intro h
+    rintro ⟨φ,hφ,c,hc⟩
+    let L : Module.Dual K (K × W) :=
+      φ.comp (LinearMap.snd K K W) - c • LinearMap.fst K K W
+    have hker : Submodule.span K (rows s A) ≤ LinearMap.ker L := by
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i,hi,rfl⟩
+      change φ (s i) - c * 1 = 0
+      rw [hc i hi,mul_one,sub_self]
+    apply hφ
+    ext w
+    have hw : ((0 : K),w) ∈ Submodule.span K (rows s A) := by rw [h]; trivial
+    have hz := hker hw
+    change φ w - c * 0 = 0 at hz
+    simpa using hz
+  · intro h
+    by_contra hn
+    let S := Submodule.span K (rows s A)
+    have hS : S < ⊤ := lt_top_iff_ne_top.mpr hn
+    obtain ⟨L,hL,hmap⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hS
+      (inferInstance : Module.Free K ((K × W) ⧸ S))
+    have hzero (i : F) (hi : i ∈ A) : L (1,s i)=0 := by
+      have hm : (1,s i) ∈ S := Submodule.subset_span ⟨i,hi,rfl⟩
+      have hh : L (1,s i) ∈ S.map L := ⟨_,hm,rfl⟩
+      rw [hmap] at hh
+      exact Submodule.mem_bot.mp hh
+    let φ : Module.Dual K W := L.comp (LinearMap.inr K K W)
+    have hdec (c : K) (w : W) : L (c,w)=c * L (1,0) + φ w := by
+      have he : (c,w) = c • ((1 : K),(0 : W)) + ((0 : K),w) := by simp
+      calc
+        L (c,w) = L (c • ((1 : K),(0 : W)) + ((0 : K),w)) := congrArg L he
+        _ = _ := by rw [map_add,map_smul]; rfl
+    by_cases he : A.Nonempty
+    · obtain ⟨i,hi⟩ := he
+      have hφ : φ ≠ 0 := by
+        intro hz
+        have hh := hzero i hi
+        rw [hdec,hz] at hh
+        simp at hh
+        apply hL
+        ext x
+        rcases x with ⟨c,w⟩
+        rw [hdec,hz,hh]
+        simp
+      apply h
+      refine ⟨φ,hφ,-L (1,0),fun i hi => ?_⟩
+      have hh := hzero i hi
+      rw [hdec,one_mul] at hh
+      exact eq_neg_of_add_eq_zero_right hh
+    · obtain ⟨ψ,hψ⟩ := hpos
+      exact h ⟨ψ,hψ,0,fun i hi => False.elim (he ⟨i,hi⟩)⟩
+
+theorem rank_iff [FiniteDimensional K W] (s : F → W) (A : Set F)
+    (hpos : ∃ φ : Module.Dual K W, φ ≠ 0) :
+    Module.finrank K (Submodule.span K (rows s A)) =
+      Module.finrank K (K × W) ↔ ¬ AffineBad s A := by
+  rw [← span_iff s A hpos]
+  constructor
+  · intro h
+    by_contra hn
+    have hl := Submodule.finrank_lt_finrank_of_lt
+      (lt_top_iff_ne_top.mpr hn : Submodule.span K (rows s A) < ⊤)
+    rw [finrank_top] at hl
+    omega
+  · intro h
+    rw [h,finrank_top]
+end Affine
+
+section Filtration
+variable {P V : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+
+theorem robust_many {l u f : P → V} (hf : Admissible l u f)
+    (S : Set P) {I : Type} (B : I → Set P → Prop)
+    (hm : ∀ i A D, A⊆D → B i A → B i D) (a b : V) :
+    (∀ g, Admissible l u g → S⊆sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)) ↔
+    S⊆sublevel (hi u) a ∧ ∀ i, ¬ B i (sublevel (lo l) b) := by
+  simpa only [not_exists] using
+    robust_iff hf S (fun A => ∃ i, B i A)
+      (fun A D hAD ⟨i,hi⟩ => ⟨i,hm i A D hAD hi⟩) a b
+
+/-- The geometric bridge is explicit: globally fillable combinations
+are indexed by nonzero linear functionals on the signature space. -/
+theorem robust_rank {F W : Type} [AddCommGroup W] [Module K W]
+    {l u f : P → V} (hf : Admissible l u f)
+    (S : Set P) (s : F → W) (face : F → P) (Bad : Set P → Prop)
+    (hm : ∀ A D, A⊆D → Bad A → Bad D)
+    (bridge : ∀ A, Bad A ↔ AffineBad s {i | face i ∉ A})
+    (hpos : ∃ φ : Module.Dual K W, φ ≠ 0) (a b : V) :
+    (∀ g, Admissible l u g → S⊆sublevel g a ∧ ¬ Bad (sublevel g b)) ↔
+    S⊆sublevel (hi u) a ∧
+      Submodule.span K (rows s {i | b < lo l (face i)}) = ⊤ := by
+  rw [robust_iff hf S Bad hm,bridge,← span_iff s _ hpos]
+  have he : {i : F | face i ∉ sublevel (lo l) b} = {i : F | b < lo l (face i)} := by
+    ext i
+    simp [sublevel]
+  rw [he]
+
+theorem excluded_read [DecidableEq P] {F : Type}
+    {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (face : F → P) (b : V) :
+    {i : F | b < lo (Joint.tight l f R) (face i)} =
+      {i | b < lo l (face i)} ∪
+      {i | ∃ q∈R, q≤face i ∧ b<f q} := by
+  ext i
+  exact Joint.late_read hf R (face i) b
+end Filtration
+
+section Scan
+variable {M S : Type} [PartialOrder S]
+def allState (step : S → M → S) : S → List (M × ℕ × Bool) → S
+  | s, [] => s
+  | s, x::xs => allState step (step s x.1) xs
+
+def chosenState (step : S → M → S) : S → List (M × ℕ × Bool) → S
+  | s, [] => s
+  | s, x::xs => chosenState step (if x.2.2 then step s x.1 else s) xs
+
+def chosenCost : List (M × ℕ × Bool) → ℕ
+  | [] => 0
+  | x::xs => (if x.2.2 then x.2.1 else 0) + chosenCost xs
+
+def greedyCost (step : S → M → S) (rank : S → ℕ) :
+    S → List (M × ℕ × Bool) → ℕ
+  | _, [] => 0
+  | s, x::xs =>
+    (if rank s < rank (step s x.1) then x.2.1 else 0) +
+      greedyCost step rank (step s x.1) xs
+
+def SortedWeights : List (M × ℕ × Bool) → Prop
+  | [] => True
+  | x::xs => (∀ y∈xs, x.2.1≤y.2.1) ∧ SortedWeights xs
+
+/-- Weighted rank-gap invariant. The Boolean tags describe an arbitrary
+competitor, and have no effect on the greedy scan. -/
+theorem scan_compare (step : S → M → S) (rank : S → ℕ)
+    (hmono : ∀ {s t}, s≤t → rank s≤rank t)
+    (hstep : ∀ s v, s≤step s v)
+    (hstepmono : ∀ {s t}, s≤t → ∀ v, step s v≤step t v)
+    (hgain : ∀ s v, rank (step s v)≤rank s+1)
+    (xs : List (M × ℕ × Bool)) (hsort : SortedWeights xs)
+    (g c : S) (hle : c≤g) (p : ℕ)
+    (hp : ∀ x∈xs, p≤x.2.1)
+    (hfinal : rank (allState step g xs)=rank (chosenState step c xs)) :
+    greedyCost step rank g xs + p*(rank g-rank c) ≤ chosenCost xs := by
+  induction xs generalizing g c p with
+  | nil =>
+    simp only [allState,chosenState] at hfinal
+    simp [greedyCost,chosenCost,hfinal]
+  | cons x xs ih =>
+    rcases x with ⟨v,w,t⟩
+    change (∀ y∈xs, w≤y.2.1) ∧ SortedWeights xs at hsort
+    have hpw := hp (v,w,t) (List.mem_cons_self ..)
+    let g' := step g v
+    let c' := if t then step c v else c
+    have hc' : c'≤g' := by
+      cases t
+      · exact hle.trans (hstep g v)
+      · exact hstepmono hle v
+    have hfinal' : rank (allState step g' xs)=rank (chosenState step c' xs) := hfinal
+    have hrec := ih hsort.2 g' c' hc' w hsort.1 hfinal'
+    let d := rank g-rank c
+    let d' := rank g'-rank c'
+    let i := if rank g < rank g' then 1 else 0
+    let j := if t then 1 else 0
+    have hd : rank c+d=rank g := Nat.add_sub_of_le (hmono hle)
+    have hd' : rank c'+d'=rank g' := Nat.add_sub_of_le (hmono hc')
+    have hg : rank g'=rank g+i := by
+      have h1 := hmono (hstep g v)
+      have h2 := hgain g v
+      change rank g'≤rank g+1 at h2
+      change rank g≤rank g' at h1
+      unfold i
+      split <;> omega
+    have hc : rank c'≤rank c+j := by
+      cases t
+      · simp [c',j]
+      · simpa [c',j] using hgain c v
+    have hgap : d+i≤d'+j := by omega
+    have hw := Nat.mul_le_mul_left w hgap
+    rw [Nat.mul_add,Nat.mul_add] at hw
+    have hpd := Nat.mul_le_mul_right d hpw
+    have hgi : (if rank g < rank g' then w else 0)=w*i := by
+      unfold i
+      split <;> simp
+    have hcj : (if t then w else 0)=w*j := by cases t <;> simp [j]
+    change greedyCost step rank g' xs + w*d' ≤ chosenCost xs at hrec
+    change (if rank g < rank g' then w else 0) +
+      greedyCost step rank g' xs + p*d ≤
+      (if t then w else 0) + chosenCost xs
+    rw [hgi,hcj]
+    omega
+
+theorem greedy_optimal_cost (step : S → M → S) (rank : S → ℕ)
+    (hmono : ∀ {s t}, s≤t → rank s≤rank t)
+    (hstep : ∀ s v, s≤step s v)
+    (hstepmono : ∀ {s t}, s≤t → ∀ v, step s v≤step t v)
+    (hgain : ∀ s v, rank (step s v)≤rank s+1)
+    (xs : List (M × ℕ × Bool)) (hsort : SortedWeights xs) (s : S)
+    (hfinal : rank (allState step s xs)=rank (chosenState step s xs)) :
+    greedyCost step rank s xs ≤ chosenCost xs := by
+  simpa using scan_compare step rank hmono hstep hstepmono hgain
+    xs hsort s s le_rfl 0 (fun _ _ => Nat.zero_le _) hfinal
+end Scan
+
+section LinearScan
+variable {M : Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
+def addRow (W : Submodule K M) (v : M) : Submodule K M :=
+  W ⊔ Submodule.span K {v}
+
+theorem row_gain (W : Submodule K M) (v : M) :
+    Module.finrank K (addRow W v)≤Module.finrank K W+1 := by
+  have h := Submodule.finrank_sup_add_finrank_inf_eq W (Submodule.span K {v})
+  by_cases hv : v=0
+  · subst v
+    simp [addRow]
+  · rw [finrank_span_singleton hv] at h
+    unfold addRow
+    omega
+
+theorem linear_greedy_optimal (xs : List (M × ℕ × Bool))
+    (hsort : SortedWeights xs) (W : Submodule K M)
+    (hfinal : allState addRow W xs = chosenState addRow W xs) :
+    greedyCost addRow (Module.finrank K) W xs ≤ chosenCost xs := by
+  apply greedy_optimal_cost addRow (Module.finrank K)
+    (fun h => Submodule.finrank_mono h) (fun _ _ => le_sup_left)
+    (fun h _ => sup_le_sup_right h _) row_gain xs hsort W
+  rw [hfinal]
+end LinearScan
+
+#print axioms span_iff
+#print axioms rank_iff
+#print axioms robust_many
+#print axioms robust_rank
+#print axioms excluded_read
+#print axioms scan_compare
+#print axioms greedy_optimal_cost
+#print axioms row_gain
+#print axioms linear_greedy_optimal
+end PersistenceCertificates.RankCycles
