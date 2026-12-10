@@ -8552,7 +8552,9 @@ theorem closed_surjective_gdelta_iff (p : X → K) (hp : Continuous p)
           intro n
           by_contra hnot
           exact (mem_iInter.mp hy n) ⟨x,hnot,rfl⟩
-        exact hEq.symm ▸ hx
+        change x ∈ p ⁻¹' D
+        rw [hEq]
+        exact hx
     rw [hDV]
     exact IsGδ.iInter (fun n => (hV n).isGδ)
   · exact CategoryWitness.gdelta_preimage p hp
