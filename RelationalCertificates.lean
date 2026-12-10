@@ -9577,3 +9577,266 @@ theorem P28_int_decomp_classification (A : Set ℝ) (ha : A.Nonempty)
 #print axioms decomp_suborder_positive
 #print axioms P28_int_decomp_classification
 end BranchCategory.ScatteredCertificates
+
+
+namespace BranchCategory.CountableFrontier
+open Set WellOrderClassification
+set_option autoImplicit false
+set_option warningAsError true
+
+def RatSiblingCopy {I : Type} [PartialOrder I] (L : I → I → Prop) : Prop :=
+  ∃ g : ℚ → I, Function.Injective g ∧
+    (∀ x y, x≠y → Sibling (g x) (g y)) ∧
+    ∀ x y, x<y ↔ L (g x) (g y)
+
+theorem countable_embeds_rat (A : Set ℝ) [Countable A] :
+    Nonempty (A ↪o ℚ) :=
+  Order.embedding_from_countable_to_dense
+
+/-- Bi-embeddability gives exactly the same forbidden node copies,
+not an assertion that the branch order itself is isomorphic to Q. -/
+theorem no_copy_iff_no_rat (A : Set ℝ) [Countable A] (e : ℚ ↪o A)
+    {I : Type} [PartialOrder I] (L : I → I → Prop) :
+    NoSiblingCopy A L ↔ ¬ RatSiblingCopy L := by
+  constructor
+  · intro h
+    rintro ⟨g,hg,hs,ho⟩
+    obtain ⟨k⟩ := countable_embeds_rat A
+    apply h
+    refine ⟨g ∘ k,hg.comp k.injective,fun x y hxy => hs _ _ (k.injective.ne hxy),?_⟩
+    intro x y
+    exact k.lt_iff_lt.symm.trans (ho _ _)
+  · intro h
+    rintro ⟨g,hg,hs,ho⟩
+    apply h
+    refine ⟨g ∘ e,hg.comp e.injective,fun x y hxy => hs _ _ (e.injective.ne hxy),?_⟩
+    intro x y
+    exact e.lt_iff_lt.symm.trans (ho _ _)
+
+theorem rat_interval_embedding (a b : ℚ) (hab : a<b) :
+    ∃ e : ℚ ↪o ℚ, ∀ q, a<e q ∧ e q<b := by
+  letI : DenselyOrdered (Ioo a b) := ⟨fun x y hxy => by
+    obtain ⟨z,hxz,hzy⟩ := exists_between (show x.val<y.val from hxy)
+    exact ⟨⟨z,x.property.1.trans hxz,hzy.trans y.property.2⟩,hxz,hzy⟩⟩
+  obtain ⟨c,hac,hcb⟩ := exists_between hab
+  obtain ⟨d,hcd,hdb⟩ := exists_between hcb
+  letI : Nontrivial (Ioo a b) :=
+    ⟨⟨⟨c,hac,hcb⟩,⟨d,hac.trans hcd,hdb⟩,fun h => hcd.ne (congrArg Subtype.val h)⟩⟩
+  obtain ⟨e⟩ : Nonempty (ℚ ↪o Ioo a b) := Order.embedding_from_countable_to_dense
+  exact ⟨e.trans (OrderEmbedding.subtype _),fun q => (e q).property⟩
+
+theorem reverse_no_rat {I : Type} [PartialOrder I] (L : I → I → Prop)
+    (h : ¬ RatSiblingCopy L) : ¬ RatSiblingCopy (Extremal.Reverse L) := by
+  rintro ⟨g,hg,hs,ho⟩
+  apply h
+  refine ⟨fun q => g (-q),fun x y hxy => neg_injective (hg hxy),
+    fun x y hxy => hs _ _ (fun he => hxy (neg_injective he)),?_⟩
+  intro x y
+  exact neg_lt_neg_iff.symm.trans (ho (-y) (-x))
+
+/-- If all rational branches lie to the left of b, find a cylinder
+containing an entire rational subcopy and avoiding b. No subtree
+restriction or assertion of preservation of its maximal branches. -/
+theorem avoid_left {I : Type} [PartialOrder I] (L : I → I → Prop)
+    (hT : OrderedTree I L) (hNo : ¬ RatSiblingCopy L)
+    (b : {M : Set I // MaxChain M})
+    (g : ℚ → {M : Set I // MaxChain M})
+    (hord : ∀ p q, p<q ↔ BranchLex L (g p).val (g q).val)
+    (hleft : ∀ q, BranchLex L (g q).val b.val) :
+    ∃ t : I, t∉b.val ∧ ∃ r : ℚ ↪o ℚ, ∀ q, t∈(g (r q)).val := by
+  classical
+  choose a ha d hd hs hl using hleft
+  have hnot (q : ℚ) : a q∉b.val :=
+    fun hm => sibling_incompatible (hs q) (b.property.1 _ hm _ (hd q))
+  have hnotd (q : ℚ) : d q∉(g q).val :=
+    fun hm => sibling_incompatible (hs q) ((g q).property.1 _ (ha q) _ hm)
+  have hmono : Monotone d := by
+    intro p q hpq
+    by_cases he : p=q
+    · rw [he]
+    rcases b.property.1 _ (hd p) _ (hd q) with h | h
+    · exact h
+    · by_contra hn
+      have hlt : d q<d p := lt_of_le_of_ne h (fun hh => hn hh.ge)
+      have hmem : d q∈(g p).val :=
+        maximal_downward hT.tree (g p).property (ha p) (((hs p).2 _).mpr hlt).le
+      exact hnotd q (branch_cylinder_convex hT.tree L hT.asymm
+        (g p).property (g q).property b.property
+        ((hord p q).mp (lt_of_le_of_ne hpq he)) (hleft q) hmem (hd q))
+  let D := range d
+  have hD : D.Nonempty := ⟨d 0,mem_range_self _⟩
+  obtain ⟨p,hp⟩ := hT.wf.min_mem D hD
+  have hconst (q : ℚ) (hq : q≤p) : d q=d p := by
+    apply le_antisymm (hmono hq)
+    rcases b.property.1 _ (hd p) _ (hd q) with h | h
+    · exact h
+    · by_contra hn
+      have hlt : d q<d p := lt_of_le_of_ne h (fun he => hn he.ge)
+      exact hT.wf.not_lt_min D (mem_range_self q) (hp ▸ hlt)
+  obtain ⟨u,hu⟩ := rat_interval_embedding (p-1) p (by linarith)
+  have hsame (q : ℚ) : d (u q)=d p := hconst _ (hu q).2.le
+  let v (q : ℚ) := a (u q)
+  have hS (x y : ℚ) (hne : v x≠v y) : Sibling (v x) (v y) := by
+    refine ⟨hne,fun t => ?_⟩
+    exact ((hs (u x)).2 t).trans
+      ((by rw [hsame x,hsame y] : t<d (u x) ↔ t<d (u y))).trans
+      ((hs (u y)).2 t).symm
+  have hnon : ¬ Function.Injective v := by
+    intro hv
+    apply hNo
+    refine ⟨v,hv,fun x y hxy => hS x y (hv.ne hxy),?_⟩
+    intro x y
+    constructor
+    · intro hxy
+      have hsxy := hS x y (hv.ne hxy.ne)
+      rcases hT.sibling_total _ _ hsxy with h | h
+      · exact h
+      · exact False.elim ((not_lt_of_ge (u.monotone hxy.le))
+          ((hord _ _).mpr ⟨_,ha (u y),_,ha (u x),⟨hsxy.1.symm,fun t => (hsxy.2 t).symm⟩,h⟩))
+    · intro hxy
+      have hne : v x≠v y := by
+        intro he
+        have hh : L (v x) (v x) := by simpa only [← he] using hxy
+        exact hT.asymm _ _ hh hh
+      exact u.lt_iff_lt.mp ((hord _ _).mpr ⟨_,ha (u x),_,ha (u y),hS x y hne,hxy⟩)
+  unfold Function.Injective at hnon
+  push_neg at hnon
+  obtain ⟨x,y,he,hne⟩ := hnon
+  have finish (x y : ℚ) (hxy : x<y) (he : v x=v y) :
+      ∃ t : I, t∉b.val ∧ ∃ r : ℚ ↪o ℚ, ∀ q, t∈(g (r q)).val := by
+    obtain ⟨w,hw⟩ := rat_interval_embedding x y hxy
+    refine ⟨v x,hnot (u x),w.trans u,fun q => ?_⟩
+    change v x∈(g (u (w q))).val
+    exact branch_cylinder_convex hT.tree L hT.asymm
+      (g (u x)).property (g (u (w q))).property (g (u y)).property
+      ((hord _ _).mp (u.strictMono (hw q).1))
+      ((hord _ _).mp (u.strictMono (hw q).2))
+      (ha (u x)) (he.symm ▸ ha (u y))
+  rcases lt_or_gt_of_ne hne with hxy | hyx
+  · exact finish x y hxy he
+  · exact finish y x hyx he.symm
+
+/-- Any rational copy in the branches has a rational subcopy contained
+in a cylinder avoiding any one prescribed branch. -/
+theorem avoid_branch (A : Set ℝ) {I : Type} [PartialOrder I]
+    (L : I → I → Prop) (hT : OrderedTree I L) (hNo : ¬ RatSiblingCopy L)
+    (f : A ≃ {M : Set I // MaxChain M})
+    (ho : ∀ x y : A, x.val<y.val ↔ BranchLex L (f x).val (f y).val)
+    (g : ℚ → A) (hg : StrictMono g) (b : A) :
+    ∃ t : I, t∉(f b).val ∧ ∃ r : ℚ → ℚ, Function.Injective r ∧
+      (∀ x y, x<y ↔ r x<r y) ∧ ∀ q, t∈(f (g (r q))).val := by
+  classical
+  by_cases h : ∃ q, g q<b
+  · obtain ⟨p,hp⟩ := h
+    obtain ⟨u,hu⟩ := rat_interval_embedding (p-1) p (by linarith)
+    have hord (x y : ℚ) : x<y ↔ BranchLex L (f (g (u x))).val (f (g (u y))).val :=
+      u.lt_iff_lt.symm.trans (hg.lt_iff_lt.symm.trans (ho _ _))
+    obtain ⟨t,ht,r,hr⟩ := avoid_left L hT hNo (f b) (fun q => f (g (u q))) hord
+      (fun q => (ho _ _).mp ((hg (hu q).2).trans hp))
+    exact ⟨t,ht,u ∘ r,u.injective.comp r.injective,fun x y => r.lt_iff_lt.symm.trans u.lt_iff_lt.symm,hr⟩
+  · push_neg at h
+    obtain ⟨u,hu⟩ := rat_interval_embedding (1:ℚ) 2 (by norm_num)
+    have hord (x y : ℚ) : x<y ↔ BranchLex (Extremal.Reverse L)
+        (f (g (u (-x)))).val (f (g (u (-y)))).val :=
+      neg_lt_neg_iff.symm.trans (u.lt_iff_lt.symm.trans
+        (hg.lt_iff_lt.symm.trans ((ho _ _).trans (Extremal.reverse_lex L _ _).symm)))
+    obtain ⟨t,ht,r,hr⟩ := avoid_left (Extremal.Reverse L) (Extremal.reverse_tree L hT)
+      (reverse_no_rat L hNo) (f b) (fun q => f (g (u (-q)))) hord
+      (fun q => (Extremal.reverse_lex L _ _).mpr ((ho _ _).mp
+        ((h 0).trans_lt (hg ((by norm_num : (0:ℚ)<1).trans (hu (-q)).1)))))
+    refine ⟨t,ht,fun q => u (-(r (-q))),?_,?_,fun q => hr (-q)⟩
+    · intro x y he
+      exact neg_injective (r.injective (neg_injective (u.injective he)))
+    · intro x y
+      rw [u.lt_iff_lt,neg_lt_neg_iff,r.lt_iff_lt,neg_lt_neg_iff]
+
+/-- Any chain (not just a singleton) extends to a maximal branch. -/
+theorem chain_extend {I : Type} [PartialOrder I] (S : Set I)
+    (hS : ∀ a∈S, ∀ b∈S, Compatible a b) :
+    ∃ M : Set I, MaxChain M ∧ S⊆M := by
+  classical
+  let T : Set (Set I) := {M | S⊆M ∧ ∀ a∈M, ∀ b∈M, Compatible a b}
+  have hc : ∀ C ⊆ T, IsChain (fun a b : Set I => a ⊆ b) C →
+      ∃ B∈T, ∀ A∈C, A⊆B := by
+    intro C hC hchain
+    by_cases hne : C.Nonempty
+    · obtain ⟨M,hM⟩ := hne
+      refine ⟨⋃₀ C,⟨fun x hx => mem_sUnion.mpr ⟨M,hM,(hC hM).1 hx⟩,?_⟩,
+        fun A hA => subset_sUnion_of_mem hA⟩
+      intro a ha b hb
+      obtain ⟨P,hP,haP⟩ := mem_sUnion.mp ha
+      obtain ⟨Q,hQ,hbQ⟩ := mem_sUnion.mp hb
+      by_cases he : P=Q
+      · exact (hC hP).2 a haP b (he.symm ▸ hbQ)
+      · rcases hchain hP hQ he with hp | hq
+        · exact (hC hQ).2 a (hp haP) b hbQ
+        · exact (hC hP).2 a haP b (hq hbQ)
+    · exact ⟨S,⟨Subset.rfl,hS⟩,fun A hA => False.elim (hne ⟨A,hA⟩)⟩
+  obtain ⟨M,hM⟩ := zorn_subset T hc
+  refine ⟨M,⟨hM.1.2,?_⟩,hM.1.1⟩
+  intro a
+  by_cases ha : a∈M
+  · exact Or.inl ha
+  · right
+    by_contra hn
+    push_neg at hn
+    have hI : insert a M ∈ T := by
+      refine ⟨hM.1.1.trans (subset_insert _ _),?_⟩
+      intro b hb c hc
+      rcases mem_insert_iff.mp hb with he | hb'
+      · rcases mem_insert_iff.mp hc with he' | hc'
+        · rw [he,he']; exact Or.inl le_rfl
+        · rw [he]; exact hn c hc'
+      · rcases mem_insert_iff.mp hc with he' | hc'
+        · rw [he']; exact (hn b hb').symm
+        · exact hM.1.2 b hb' c hc'
+    exact ha (hM.2 hI (subset_insert _ _) (mem_insert _ _))
+
+/-- Diagonalize against an enumeration of all branches, preserving a
+rational subcopy in every chosen cone. -/
+theorem countable_nonscattered_obstruction (A : Set ℝ) [Countable A]
+    (e : ℚ ↪o A) : ¬ Representable A := by
+  classical
+  rintro ⟨I,hI,L,hR,hN⟩
+  letI := hI
+  obtain ⟨hT,f,ho⟩ := hR
+  letI : Nonempty A := ⟨e 0⟩
+  have hNo := (no_copy_iff_no_rat A e L).mp hN
+  obtain ⟨u,hu⟩ := exists_surjective_nat A
+  let Rich (t : I) : Prop := ∃ g : ℚ → A, StrictMono g ∧ ∀ q, t∈(f (g q)).val
+  obtain ⟨t,_,r,_,hr,ht⟩ := avoid_branch A L hT hNo f ho e e.strictMono (u 0)
+  have hinit : Rich t := ⟨e ∘ r,fun _ _ h => e.strictMono ((hr _ _).mp h),ht⟩
+  have hstep (s : {t : I // Rich t}) (n : ℕ) :
+      ∃ v : {t : I // Rich t}, s.val≤v.val ∧ v.val∉(f (u n)).val := by
+    by_cases hs : s.val∈(f (u n)).val
+    · obtain ⟨g,hg,hmem⟩ := s.property
+      obtain ⟨v,hv,r,_,hr,hvr⟩ := avoid_branch A L hT hNo f ho g hg (u n)
+      refine ⟨⟨v,⟨g ∘ r,fun _ _ h => hg ((hr _ _).mp h),hvr⟩⟩,?_,hv⟩
+      rcases (f (g (r 0))).property.1 _ (hmem (r 0)) _ (hvr 0) with h | h
+      · exact h
+      · exact False.elim (hv (maximal_downward hT.tree (f (u n)).property hs h))
+    · exact ⟨s,le_rfl,hs⟩
+  choose next hn using hstep
+  let seq : ℕ → {t : I // Rich t} := Nat.rec ⟨t,hinit⟩ (fun n s => next s n)
+  let c (n : ℕ) : I := (seq n).val
+  have hm : Monotone c := monotone_nat_of_le_succ (fun n => (hn (seq n) n).1)
+  have hchain : ∀ a∈range c, ∀ b∈range c, Compatible a b := by
+    rintro a ⟨i,rfl⟩ b ⟨j,rfl⟩
+    rcases le_total i j with h | h
+    · exact Or.inl (hm h)
+    · exact Or.inr (hm h)
+  obtain ⟨M,hM,hsub⟩ := chain_extend (range c) hchain
+  obtain ⟨n,hn'⟩ := hu (f.symm ⟨M,hM⟩)
+  have he : f (u n)=⟨M,hM⟩ := by rw [hn',f.apply_symm_apply]
+  have hmem : c (n+1)∈(f (u n)).val := by rw [he]; exact hsub (mem_range_self _)
+  exact (hn (seq n) n).2 hmem
+
+#print axioms countable_embeds_rat
+#print axioms no_copy_iff_no_rat
+#print axioms rat_interval_embedding
+#print axioms reverse_no_rat
+#print axioms avoid_left
+#print axioms avoid_branch
+#print axioms chain_extend
+#print axioms countable_nonscattered_obstruction
+end BranchCategory.CountableFrontier
