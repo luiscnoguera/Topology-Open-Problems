@@ -5516,7 +5516,7 @@ def Below : Node K → Node K → Prop
   | .root j, .root k => j=k
   | .root j, .inner k _ => j=k
   | .inner _ _, .root _ => False
-  | .inner j t, .inner k u => ∃ e : j=k, e ▸ t ≤ u
+  | .inner j t, .inner k u => ∃ e : j=k, (e ▸ t) ≤ u
 
 instance : PartialOrder (Node K) where
   le := Below
@@ -5799,4 +5799,197 @@ theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
 #print axioms orderedTree
 #print axioms join_maximal
 #print axioms maximal_join
+end BranchCategory.Graft
+
+
+namespace BranchCategory.Graft
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+variable {J : Type} {K : J → Type} [∀ j, PartialOrder (K j)]
+
+theorem root_mem_join {j k : J} {M : Set (K k)} :
+    Node.root j∈Join k M ↔ j=k := by
+  constructor
+  · rintro (he | ⟨t,ht,he⟩)
+    · exact Node.root.inj he
+    · cases he
+  · intro he
+    exact Or.inl (congrArg Node.root he)
+
+noncomputable def joinEquiv [Nonempty J] :
+    (Σ j : J, {M : Set (K j) // MaxChain M}) ≃ {M : Set (Node K) // MaxChain M} :=
+  Equiv.ofBijective (fun p => ⟨Join p.1 p.2.val,join_maximal p.1 _ p.2.property⟩) (by
+    constructor
+    · intro p q he
+      rcases p with ⟨j,B⟩
+      rcases q with ⟨k,C⟩
+      have he' : Join j B.val=Join k C.val := congrArg Subtype.val he
+      have hjk : j=k := root_mem_join.mp (he' ▸ (show Node.root j∈Join j B.val from Or.inl rfl))
+      subst k
+      have hBC : B=C := Subtype.ext (by
+        ext t
+        rw [← inner_mem_join,he',inner_mem_join])
+      subst C
+      rfl
+    · intro M
+      obtain ⟨j,B,hB,he⟩ := maximal_join M.val M.property
+      exact ⟨⟨j,⟨B,hB⟩⟩,Subtype.ext he.symm⟩)
+
+section Ordered
+variable [LinearOrder J]
+
+theorem join_lex_distinct (L : ∀ j, K j → K j → Prop)
+    {j k : J} (hne : j≠k) (M : Set (K j)) (N : Set (K k)) :
+    BranchLex (Lex L) (Join j M) (Join k N) ↔ j<k := by
+  constructor
+  · rintro ⟨a,ha,b,hb,hs,hl⟩
+    rcases ha with rfl | ⟨t,ht,rfl⟩ <;> rcases hb with rfl | ⟨u,hu,rfl⟩
+    · exact hl
+    · exact False.elim hl
+    · exact False.elim hl
+    · exact False.elim (hne (inner_sibling_same hs))
+  · intro h
+    exact ⟨Node.root j,Or.inl rfl,Node.root k,Or.inl rfl,root_sibling hne,h⟩
+
+theorem join_lex_same (L : ∀ j, K j → K j → Prop)
+    (j : J) (M N : Set (K j)) :
+    BranchLex (Lex L) (Join j M) (Join j N) ↔ BranchLex (L j) M N := by
+  constructor
+  · rintro ⟨a,ha,b,hb,hs,hl⟩
+    rcases ha with rfl | ⟨t,ht,rfl⟩ <;> rcases hb with rfl | ⟨u,hu,rfl⟩
+    · exact False.elim (hs.1 rfl)
+    · exact False.elim hl
+    · exact False.elim hl
+    · exact ⟨t,ht,u,hu,inner_sibling_iff.mp hs,(inner_lex L).mp hl⟩
+  · rintro ⟨t,ht,u,hu,hs,hl⟩
+    exact ⟨Node.inner j t,inner_mem_join.mpr ht,Node.inner j u,inner_mem_join.mpr hu,
+      inner_sibling_iff.mpr hs,(inner_lex L).mpr hl⟩
+
+/-- Unlike the two-level quotient theorem, a fiber may contain
+the whole original order: only its internal sibling orders matter. -/
+theorem no_copy (A : Set ℝ) (hne : A.Nonempty) (L : ∀ j, K j → K j → Prop)
+    (hJ : ¬ ConvexQuotient.EmbedsIndex A J)
+    (hK : ∀ j, NoSiblingCopy A (L j)) : NoSiblingCopy A (Lex L) := by
+  classical
+  rintro ⟨f,hf,hs,ho⟩
+  obtain ⟨x,hx⟩ := hne
+  let a : A := ⟨x,hx⟩
+  cases he : f a with
+  | root j =>
+    have hw (y : A) : ∃ k, f y=Node.root k := by
+      by_cases hy : y=a
+      · exact ⟨j,hy ▸ he⟩
+      · have hh := hs y a hy
+        rw [he] at hh
+        cases hy' : f y with
+        | root k => exact ⟨k,rfl⟩
+        | inner k t =>
+          rw [hy'] at hh
+          exact False.elim (root_inner_not_sibling j k t ⟨hh.1.symm,fun v => (hh.2 v).symm⟩)
+    choose g hg using hw
+    apply hJ
+    refine ⟨g,fun y z h => hf ((hg y).trans ((congrArg Node.root h).trans (hg z).symm)),?_⟩
+    intro y z
+    rw [ho y z,hg y,hg z]
+    rfl
+  | inner j t =>
+    have hw (y : A) : ∃ u : K j, f y=Node.inner j u := by
+      by_cases hy : y=a
+      · exact ⟨t,hy ▸ he⟩
+      · have hh := hs y a hy
+        rw [he] at hh
+        cases hy' : f y with
+        | root k =>
+          rw [hy'] at hh
+          exact False.elim (root_inner_not_sibling k j t hh)
+        | inner k u =>
+          rw [hy'] at hh
+          have hkj := inner_sibling_same hh
+          subst k
+          exact ⟨u,rfl⟩
+    choose g hg using hw
+    apply hK j
+    refine ⟨g,fun y z h => hf ((hg y).trans ((congrArg (Node.inner j) h).trans (hg z).symm)),?_,?_⟩
+    · intro y z hn
+      have hh := hs y z hn
+      rw [hg y,hg z] at hh
+      exact inner_sibling_iff.mp hh
+    · intro y z
+      rw [ho y z,hg y,hg z,inner_lex]
+
+def Fiber {A : Set ℝ} (q : A → J) (j : J) := {x : A // q x=j}
+
+noncomputable def fiberEquiv {A : Set ℝ} (q : A → J)
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M}) :
+    A ≃ Σ j : J, {M : Set (K j) // MaxChain M} where
+  toFun x := ⟨q x,f (q x) ⟨x,rfl⟩⟩
+  invFun p := ((f p.1).symm p.2).val
+  left_inv x := by simp
+  right_inv p := by
+    obtain ⟨j,M⟩ := p
+    let x := (f j).symm M
+    have hj : q x.val=j := x.property
+    refine Sigma.ext hj ?_
+    have hx : HEq (f (q x.val) ⟨x.val,rfl⟩) (f j x) := by
+      obtain ⟨y,hy⟩ := x
+      dsimp at hj ⊢
+      subst j
+      rfl
+    exact hx.trans (heq_of_eq ((f j).apply_symm_apply M))
+
+/-- Grafting ordered branch representations across arbitrary convex
+quotients preserves the exact order and realizes every maximal branch. -/
+theorem representation {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
+    (hm : Monotone q) (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j))
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M})
+    (hord : ∀ j (x y : Fiber q j), x.val.val<y.val.val ↔
+      BranchLex (L j) (f j x).val (f j y).val) :
+    OrderedRepresentation A (Node K) (Lex L) := by
+  classical
+  obtain ⟨a,ha⟩ := hne
+  letI : Nonempty J := ⟨q ⟨a,ha⟩⟩
+  refine ⟨orderedTree L hT,(fiberEquiv q f).trans joinEquiv,?_⟩
+  intro x y
+  change x.val<y.val ↔ BranchLex (Lex L)
+    (Join (q x) (f (q x) ⟨x,rfl⟩).val) (Join (q y) (f (q y) ⟨y,rfl⟩).val)
+  by_cases he : q x=q y
+  · have h := hord (q x) ⟨x,rfl⟩ ⟨y,he.symm⟩
+    constructor
+    · intro hxy
+      have hh := h.mp hxy
+      have hh' := (join_lex_same L (q x) _ _).mpr hh
+      -- proof irrelevance for the local fiber witness after rewriting
+      simpa only [he] using hh'
+    · intro hxy
+      apply h.mpr
+      apply (join_lex_same L (q x) _ _).mp
+      simpa only [he] using hxy
+  · rw [join_lex_distinct L he]
+    constructor
+    · intro hxy
+      exact lt_of_le_of_ne (hm hxy.le) he
+    · intro hxy
+      exact lt_of_not_ge (fun hn => (not_lt_of_ge (hm hn)) hxy)
+
+/-- General P28 composition theorem. Neither the number of fibers
+nor their cardinalities need be countable. -/
+theorem P28_graft {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
+    (hm : Monotone q) (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j))
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M})
+    (hord : ∀ j (x y : Fiber q j), x.val.val<y.val.val ↔
+      BranchLex (L j) (f j x).val (f j y).val)
+    (hJ : ¬ ConvexQuotient.EmbedsIndex A J)
+    (hK : ∀ j, NoSiblingCopy A (L j)) :
+    ∃ (I : Type) (_ : PartialOrder I) (R : I → I → Prop),
+      OrderedRepresentation A I R ∧ NoSiblingCopy A R :=
+  ⟨Node K,inferInstance,Lex L,representation q hne hm L hT f hord,no_copy A hne L hJ hK⟩
+
+end Ordered
+#print axioms joinEquiv
+#print axioms no_copy
+#print axioms representation
+#print axioms P28_graft
 end BranchCategory.Graft
