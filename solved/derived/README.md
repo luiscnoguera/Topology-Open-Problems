@@ -100,3 +100,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - **P28 convex quotient criterion:** [six audited results](RelationalCertificates/README.md), CI 48477458303. Exact height-two nondegeneracy iff plus uncountable P29 transfer; not full classification.
 
 - **P28 graft and P27 diagonal transfer:** fourteen new standard-axiom audits, [CI 48480162033](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033), [details](RelationalCertificates/README.md). P27 [written affirmative argument](../P27/README.md) with two external classical results. P28 general unresolved.
+
+- **Countable coordinate compression (P35):** [written proof and verified central theorem](../P35/README.md), CI 48485220106, nine clean audits; arbitrary full-countable-trace subspace of compact product with countable cylinder bases is 2-starcompact. Continuous-image transfer verified. External group structure bridges explicit.
