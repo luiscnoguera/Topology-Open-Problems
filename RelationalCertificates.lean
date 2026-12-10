@@ -7657,3 +7657,98 @@ theorem ccc_double_cover (hc : ConePruning.CCC Y) (U : Set (Set Y)) (hU : OpenCo
 
 #print axioms ccc_double_cover
 end RelationalCertificates.DenseExtension
+
+
+namespace BranchCategory.Extremal
+open Set
+variable {I : Type} [PartialOrder I]
+
+def SamePred (a b : I) : Prop := ∀ t, t<a ↔ t<b
+
+def Rightmost (L : I → I → Prop) (a : I) : Prop :=
+  ∀ b, SamePred a b → ¬ L a b
+
+def Good (L : I → I → Prop) (a : I) : Prop :=
+  ∀ b ≤ a, Rightmost L b
+
+theorem min_below (wf : WellFounded ((· < ·) : I → I → Prop))
+    (P : I → Prop) (a : I) (ha : P a) :
+    ∃ b ≤ a, P b ∧ ∀ c < b, ¬ P c := by
+  induction a using wf.induction with
+  | h a ih =>
+    by_cases h : ∃ c < a, P c
+    · obtain ⟨c,hc,hp⟩ := h
+      obtain ⟨b,hbc,hb,hm⟩ := ih c hc hp
+      exact ⟨b,hbc.trans hc.le,hb,hm⟩
+    · exact ⟨a,le_rfl,ha,fun c hc hp => h ⟨c,hc,hp⟩⟩
+
+theorem good_chain (L : I → I → Prop) (hT : OrderedTree I L)
+    {a b : I} (ha : Good L a) (hb : Good L b) : Compatible a b := by
+  by_contra hn
+  obtain ⟨c,hca,hcb,hc⟩ := min_below hT.wf (fun x => ¬ x≤b) a (fun h => hn (Or.inl h))
+  obtain ⟨d,hdb,hda,hd⟩ := min_below hT.wf (fun x => ¬ x≤a) b (fun h => hn (Or.inr h))
+  have hs : Sibling c d := by
+    refine ⟨fun h => hcb (h ▸ hdb),?_⟩
+    intro t
+    constructor
+    · intro ht
+      have htb : t≤b := not_not.mp (hc t ht)
+      rcases hT.tree b t d htb hdb with h | h
+      · exact lt_of_le_of_ne h (fun he => hda (he ▸ ht.le.trans hca))
+      · exact False.elim (hda (h.trans (ht.le.trans hca)))
+    · intro ht
+      have hta : t≤a := not_not.mp (hd t ht)
+      rcases hT.tree a t c hta hca with h | h
+      · exact lt_of_le_of_ne h (fun he => hcb (he ▸ ht.le.trans hdb))
+      · exact False.elim (hcb (h.trans (ht.le.trans hdb)))
+  rcases hT.sibling_total c d hs with h | h
+  · exact ha c hca d hs.2 h
+  · exact hb d hdb c (fun t => (hs.2 t).symm) h
+
+/-- Choosing a rightmost member of every sibling class creates a
+maximal branch that has no lexicographically greater branch. -/
+theorem rightmost_branch (L : I → I → Prop) (hT : OrderedTree I L)
+    (hmax : ∀ a, ∃ b, SamePred a b ∧ Rightmost L b) :
+    ∃ M : Set I, MaxChain M ∧ ∀ N : Set I, ¬ BranchLex L M N := by
+  classical
+  let M : Set I := {x | Good L x}
+  refine ⟨M,⟨fun a ha b hb => good_chain L hT ha hb,?_⟩,?_⟩
+  · intro a
+    by_cases ha : Good L a
+    · exact Or.inl ha
+    · apply Or.inr
+      obtain ⟨c,hca,hc,hm⟩ := min_below hT.wf (fun x => ¬ Good L x) a ha
+      obtain ⟨b,hs,hb⟩ := hmax c
+      have hgood : Good L b := by
+        intro d hd
+        by_cases he : d=b
+        · simpa [he] using hb
+        · have hdc : d<c := (hs d).mpr (lt_of_le_of_ne hd he)
+          exact (not_not.mp (hm d hdc) : Good L d) d le_rfl
+      have hne : c≠b := fun he => hc (he ▸ hgood)
+      have hsb : Sibling c b := ⟨hne,hs⟩
+      refine ⟨b,hgood,?_⟩
+      rintro (hab | hba)
+      · exact sibling_incompatible hsb (Or.inl (hca.trans hab))
+      · exact sibling_incompatible hsb (hT.tree a c b hca hba)
+  · rintro N ⟨a,ha,b,_,hs,hab⟩
+    exact (show Good L a from ha) a le_rfl b hs.2 hab
+
+theorem branch_rep_has_max (A : Set ℝ) (L : I → I → Prop)
+    (h : OrderedRepresentation A I L)
+    (hmax : ∀ a, ∃ b, SamePred a b ∧ Rightmost L b) :
+    ∃ x : A, ∀ y : A, y.val ≤ x.val := by
+  obtain ⟨hT,f,hord⟩ := h
+  obtain ⟨M,hM,hno⟩ := rightmost_branch L hT hmax
+  let x := f.symm ⟨M,hM⟩
+  refine ⟨x,fun y => le_of_not_gt (fun hxy => ?_)⟩
+  have hlex := (hord x y).mp hxy
+  have he : f x=⟨M,hM⟩ := f.apply_symm_apply _
+  rw [he] at hlex
+  exact hno _ hlex
+
+#print axioms min_below
+#print axioms good_chain
+#print axioms rightmost_branch
+#print axioms branch_rep_has_max
+end BranchCategory.Extremal
