@@ -1,0 +1,464 @@
+import Mathlib
+
+/-! Countable fiber transfer for P1011(c).
+The algebra uses the identities of an inverse semigroup, without
+assuming the maximal Clifford subsemigroup contains every maximal group.
+The countability hypothesis is on the idempotents themselves, not just
+on a dense subset of the semilattice. -/
+namespace InverseFiber
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {S : Type u}
+
+def RelSep [TopologicalSpace S] (A : Set S) : Prop :=
+  ∃ D : Set S, D ⊆ A ∧ D.Countable ∧ A ⊆ closure D
+
+def HerRelSep [TopologicalSpace S] (A : Set S) : Prop :=
+  ∀ B : Set S, B ⊆ A → RelSep B
+
+section General
+variable [TopologicalSpace S]
+theorem relSep_image {T : Type v} [TopologicalSpace T] (f : S → T)
+    (hf : Continuous f) (A : Set S) (h : RelSep A) : RelSep (f '' A) := by
+  obtain ⟨D,hDA,hcount,hcl⟩ := h
+  refine ⟨f '' D,Set.image_mono hDA,hcount.image f,?_⟩
+  rintro _ ⟨x,hx,rfl⟩
+  exact image_closure_subset_closure_image hf ⟨x,hcl hx,rfl⟩
+
+theorem relSep_iUnion {I : Type v} [Countable I] (A : I → Set S)
+    (h : ∀ i, RelSep (A i)) : RelSep (⋃ i, A i) := by
+  classical
+  choose D hDA hcount hcl using h
+  refine ⟨⋃ i, D i,?_,Set.countable_iUnion hcount,?_⟩
+  · intro x hx
+    obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hx
+    exact Set.mem_iUnion.mpr ⟨i,hDA i hi⟩
+  · intro x hx
+    obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hx
+    exact closure_mono (Set.subset_iUnion D i) (hcl i hi)
+
+theorem herRelSep_image {T : Type v} [TopologicalSpace T] (f : S → T)
+    (hf : Continuous f) (A : Set S) (h : HerRelSep A) : HerRelSep (f '' A) := by
+  intro B hB
+  let P := A ∩ f ⁻¹' B
+  have hp : P ⊆ A := Set.inter_subset_left
+  have he : f '' P = B := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact hx.2
+    · intro hy
+      obtain ⟨x,hx,rfl⟩ := hB hy
+      exact ⟨x,⟨hx,hy⟩,rfl⟩
+  rw [← he]
+  exact relSep_image f hf P (h P hp)
+end General
+
+section Algebra
+variable [Semigroup S]
+structure InverseData (S : Type u) [Semigroup S] where
+  inv : S → S
+  invol : ∀ x, inv (inv x)=x
+  rev : ∀ x y, inv (x*y)=inv y*inv x
+  regular : ∀ x, x*inv x*x=x
+
+def source (D : InverseData S) (x : S) : S := D.inv x*x
+def target (D : InverseData S) (x : S) : S := x*D.inv x
+def Idem (S : Type u) [Semigroup S] := {e : S // e*e=e}
+
+theorem source_idem (D : InverseData S) (x : S) :
+    source D x*source D x=source D x := by
+  unfold source
+  rw [mul_assoc,← mul_assoc x, D.regular]
+
+theorem target_idem (D : InverseData S) (x : S) :
+    target D x*target D x=target D x := by
+  unfold target
+  rw [← mul_assoc,D.regular]
+
+def targetIndex (D : InverseData S) (x : S) : Idem S := ⟨target D x,target_idem D x⟩
+def sourceIndex (D : InverseData S) (x : S) : Idem S := ⟨source D x,source_idem D x⟩
+
+def Fiber (D : InverseData S) (e f : S) : Set S :=
+  {x | target D x=e ∧ source D x=f}
+
+theorem regular_right (D : InverseData S) (x : S) : x*(D.inv x*x)=x := by
+  rw [← mul_assoc,D.regular]
+
+theorem to_diagonal (D : InverseData S) (a x : S)
+    (hx : x ∈ Fiber D (target D a) (source D a)) :
+    x*D.inv a ∈ Fiber D (target D a) (target D a) := by
+  rcases hx with ⟨hp,hq⟩
+  change target D x = target D a at hp
+  change source D x = source D a at hq
+  refine ⟨?_,?_⟩
+  · change target D (x*D.inv a)=target D a
+    unfold target at hp ⊢
+    unfold source at hq
+    calc
+      _ = x*(D.inv a*a)*D.inv x := by simp only [D.rev,D.invol,mul_assoc]
+      _ = x*(D.inv x*x)*D.inv x := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D x,hp]
+  · change source D (x*D.inv a)=target D a
+    unfold source at hq ⊢
+    unfold target
+    calc
+      _ = a*(D.inv x*x)*D.inv a := by simp only [D.rev,D.invol,mul_assoc]
+      _ = a*(D.inv a*a)*D.inv a := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D a]
+
+theorem from_diagonal (D : InverseData S) (a g : S)
+    (hg : g ∈ Fiber D (target D a) (target D a)) :
+    g*a ∈ Fiber D (target D a) (source D a) := by
+  rcases hg with ⟨hp,hq⟩
+  change target D g = target D a at hp
+  change source D g = target D a at hq
+  refine ⟨?_,?_⟩
+  · change target D (g*a)=target D a
+    unfold target at hp ⊢
+    unfold source target at hq
+    calc
+      _ = g*(a*D.inv a)*D.inv g := by simp only [D.rev,mul_assoc]
+      _ = g*(D.inv g*g)*D.inv g := by rw [hq]
+      _ = a*D.inv a := by rw [regular_right D g,hp]
+  · change source D (g*a)=source D a
+    unfold source at hq ⊢
+    unfold target at hq
+    calc
+      _ = D.inv a*(D.inv g*g)*a := by simp only [D.rev,mul_assoc]
+      _ = D.inv a*(a*D.inv a)*a := by rw [hq]
+      _ = D.inv a*a := by simp only [mul_assoc,regular_right D a]
+
+theorem fiber_image (D : InverseData S) (a : S) :
+    (fun g => g*a) '' Fiber D (target D a) (target D a) =
+      Fiber D (target D a) (source D a) := by
+  ext x
+  constructor
+  · rintro ⟨g,hg,rfl⟩
+    exact from_diagonal D a g hg
+  · intro hx
+    refine ⟨x*D.inv a,to_diagonal D a x hx,?_⟩
+    have hq : D.inv x*x=D.inv a*a := hx.2
+    change (x*D.inv a)*a=x
+    rw [mul_assoc,← hq,regular_right D x]
+
+theorem fiber_cover (D : InverseData S) :
+    (⋃ i : Idem S × Idem S, Fiber D i.1.val i.2.val)=Set.univ := by
+  ext x
+  constructor
+  · intro _
+    exact Set.mem_univ _
+  · intro _
+    exact Set.mem_iUnion.mpr ⟨(targetIndex D x,sourceIndex D x),rfl,rfl⟩
+
+section Topology
+variable [TopologicalSpace S] [ContinuousMul S]
+
+theorem fiber_relSep (D : InverseData S) (e f : S)
+    (h : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (Fiber D e f) := by
+  by_cases hne : (Fiber D e f).Nonempty
+  · obtain ⟨a,ha⟩ := hne
+    have he : target D a=e := ha.1
+    have hf : source D a=f := ha.2
+    rw [← he,← hf,← fiber_image D a]
+    exact relSep_image (fun g => g*a) (continuous_id.mul continuous_const) _ (h a)
+  · have he : Fiber D e f = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
+    rw [he]
+    exact ⟨∅,Set.Subset.rfl,Set.countable_empty,Set.empty_subset _⟩
+
+theorem fiber_herRelSep (D : InverseData S) (e f : S)
+    (h : ∀ a : S, HerRelSep (Fiber D (target D a) (target D a))) :
+    HerRelSep (Fiber D e f) := by
+  by_cases hne : (Fiber D e f).Nonempty
+  · obtain ⟨a,ha⟩ := hne
+    have he : target D a=e := ha.1
+    have hf : source D a=f := ha.2
+    rw [← he,← hf,← fiber_image D a]
+    exact herRelSep_image (fun g => g*a) (continuous_id.mul continuous_const) _ (h a)
+  · have he : Fiber D e f = ∅ := Set.not_nonempty_iff_eq_empty.mp hne
+    rw [he]
+    intro B hB
+    have hb : B = ∅ := Set.eq_empty_of_subset_empty hB
+    rw [hb]
+    exact ⟨∅,Set.Subset.rfl,Set.countable_empty,Set.empty_subset _⟩
+
+theorem countable_idem_separable [Countable (Idem S)] (D : InverseData S)
+    (h : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (Set.univ : Set S) := by
+  rw [← fiber_cover D]
+  exact relSep_iUnion _ (fun i => fiber_relSep D i.1.val i.2.val h)
+
+theorem countable_idem_hereditary [Countable (Idem S)] (D : InverseData S)
+    (h : ∀ a : S, HerRelSep (Fiber D (target D a) (target D a))) :
+    HerRelSep (Set.univ : Set S) := by
+  intro B _
+  let F : Idem S × Idem S → Set S := fun i => B ∩ Fiber D i.1.val i.2.val
+  have he : (⋃ i, F i) = B := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi⟩ := Set.mem_iUnion.mp hx
+      exact hi.1
+    · intro hx
+      exact Set.mem_iUnion.mpr ⟨(targetIndex D x,sourceIndex D x),hx,rfl,rfl⟩
+  rw [← he]
+  exact relSep_iUnion F (fun i => fiber_herRelSep D i.1.val i.2.val h _ Set.inter_subset_right)
+
+end Topology
+end Algebra
+#print axioms fiber_image
+#print axioms countable_idem_separable
+#print axioms countable_idem_hereditary
+end InverseFiber
+
+
+namespace InverseFiber
+section DenseFibers
+variable {S : Type u} [TopologicalSpace S] {T : Type v}
+
+/-- The exact missing global hypothesis for passing separability
+from fibers to the whole space. No topology on the index set is needed. -/
+def CountableDenseFibers (f : S → T) : Prop :=
+  ∃ J : Set T, J.Countable ∧ Dense (f ⁻¹' J)
+
+theorem relSep_iff_countableDenseFibers (f : S → T)
+    (h : ∀ t : T, RelSep (f ⁻¹' {t})) :
+    RelSep (Set.univ : Set S) ↔ CountableDenseFibers f := by
+  constructor
+  · rintro ⟨D,_,hc,hd⟩
+    refine ⟨f '' D,hc.image f,?_⟩
+    intro x
+    have hs : D ⊆ f ⁻¹' (f '' D) := by
+      intro y hy
+      exact ⟨y,hy,rfl⟩
+    exact closure_mono hs (hd (Set.mem_univ x))
+  · rintro ⟨J,hJ,hd⟩
+    letI : Countable J := hJ.to_subtype
+    let A : J → Set S := fun t => f ⁻¹' {t.val}
+    have he : (⋃ t, A t) = f ⁻¹' J := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨t,ht⟩ := Set.mem_iUnion.mp hx
+        change f x=t.val at ht
+        change f x ∈ J
+        rw [ht]
+        exact t.property
+      · intro hx
+        exact Set.mem_iUnion.mpr ⟨⟨f x,hx⟩,rfl⟩
+    obtain ⟨D,_,hc,hcl⟩ := relSep_iUnion A (fun t => h t.val)
+    rw [he] at hcl
+    refine ⟨D,Set.subset_univ _,hc,?_⟩
+    intro x _
+    exact (closure_minimal hcl isClosed_closure) (hd x)
+
+/-- With an open projection onto a separable index space, a countable
+dense collection of fibers follows automatically. -/
+theorem openMap_denseFibers [TopologicalSpace T] (f : S → T)
+    (hf : IsOpenMap f) (J : Set T) (hJ : J.Countable) (hd : Dense J) :
+    CountableDenseFibers f := by
+  refine ⟨J,hJ,?_⟩
+  intro x
+  apply mem_closure_iff.mpr
+  intro U hU hx
+  obtain ⟨y,hy,hJy⟩ := (mem_closure_iff.mp (hd (f x))) (f '' U) (hf U hU) ⟨x,hx,rfl⟩
+  obtain ⟨z,hz,rfl⟩ := hy
+  exact ⟨z,hz,hJy⟩
+
+end DenseFibers
+#print axioms relSep_iff_countableDenseFibers
+#print axioms openMap_denseFibers
+end InverseFiber
+
+
+namespace InverseFiber
+section SourceOrbits
+open Set
+variable {S : Type u} [Semigroup S]
+
+theorem target_inv (D : InverseData S) (x : S) :
+    target D (D.inv x) = source D x := by
+  simp only [target,source,D.invol]
+
+theorem source_inv (D : InverseData S) (x : S) :
+    source D (D.inv x) = target D x := by
+  simp only [target,source,D.invol]
+
+theorem right_group_transport (D : InverseData S) (z g : S)
+    (hg : g ∈ Fiber D (source D z) (source D z)) :
+    z*g ∈ Fiber D (target D z) (source D z) := by
+  have h1 : g * D.inv g = D.inv z * z := hg.1
+  have h2 : D.inv g * g = D.inv z * z := hg.2
+  refine ⟨?_,?_⟩
+  · change (z*g)*D.inv (z*g)=z*D.inv z
+    rw [D.rev]
+    calc
+      _ = z*(g*D.inv g)*D.inv z := by simp only [mul_assoc]
+      _ = z*D.inv z := by rw [h1,regular_right D z]
+  · change D.inv (z*g)*(z*g)=D.inv z*z
+    rw [D.rev]
+    calc
+      _ = D.inv g*(D.inv z*z)*g := by simp only [mul_assoc]
+      _ = D.inv g*(g*D.inv g)*g := by rw [h1]
+      _ = D.inv g*g := by rw [mul_assoc,D.regular]
+      _ = D.inv z*z := h2
+
+theorem same_fiber_transporter (D : InverseData S) (x y : S)
+    (hs : source D x=source D y) (ht : target D x=target D y) :
+    ∃ g : S, g ∈ Fiber D (source D x) (source D x) ∧ x*g=y := by
+  have hi : D.inv x ∈ Fiber D (target D (D.inv y)) (source D (D.inv y)) := by
+    change target D (D.inv x)=target D (D.inv y) ∧
+      source D (D.inv x)=source D (D.inv y)
+    simpa only [target_inv,source_inv] using And.intro hs ht
+  have hg := to_diagonal D (D.inv y) (D.inv x) hi
+  have hg' : D.inv x*y ∈ Fiber D (source D x) (source D x) := by
+    simpa only [D.invol,target_inv,hs] using hg
+  refine ⟨D.inv x*y,hg',?_⟩
+  calc
+    x*(D.inv x*y) = target D x*y := (mul_assoc _ _ _).symm
+    _ = target D y*y := by rw [ht]
+    _ = y := D.regular y
+
+section Topology
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+/-- Relative openness of the target map on a fixed source fiber.
+Right multiplication by a group element transports all members of a fiber.
+Compactness makes the target quotient closed. -/
+theorem source_orbit_relative_open (D : InverseData S) (hc : Continuous D.inv)
+    (e : S) (U : Set S) (hU : IsOpen U) :
+    ∃ V : Set S, IsOpen V ∧
+      V ∩ (target D '' {x | source D x=e}) =
+        target D '' (U ∩ {x | source D x=e}) := by
+  let A : Set S := {x | source D x=e}
+  let W : Set S := {x | target D x ∈ target D '' (U∩A)}
+  have hs : Continuous (source D) := hc.mul continuous_id
+  have ht : Continuous (target D) := continuous_id.mul hc
+  have hA : IsClosed A := isClosed_eq hs continuous_const
+  have hloc : ∀ x ∈ A, x∈W → ∃ V : Set S, IsOpen V ∧ x∈V ∧ V∩A ⊆ W := by
+    intro x hx hxW
+    obtain ⟨y,hy,hyx⟩ := hxW
+    have hxs : source D x=e := hx
+    have hys : source D y=e := hy.2
+    obtain ⟨g,hg,hxy⟩ := same_fiber_transporter D x y (hxs.trans hys.symm) hyx.symm
+    let V : Set S := (fun z => z*g) ⁻¹' U
+    refine ⟨V,hU.preimage (continuous_id.mul continuous_const),?_,?_⟩
+    · change x*g ∈ U
+      rw [hxy]
+      exact hy.1
+    · intro z hz
+      have hzs : source D z=e := hz.2
+      have hg' : g ∈ Fiber D (source D z) (source D z) := by
+        rw [hxs] at hg
+        rwa [hzs]
+      have hzg := right_group_transport D z g hg'
+      have hzgT : target D (z*g)=target D z := hzg.1
+      have hzgS : source D (z*g)=source D z := hzg.2
+      exact ⟨z*g,⟨hz.1,hzgS.trans hzs⟩,hzgT⟩
+  have hbad : IsClosed (A \ W) := by
+    rw [← isOpen_compl_iff]
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    by_cases ha : x∈A
+    · have hw : x∈W := by
+        by_contra h
+        exact hx ⟨ha,h⟩
+      obtain ⟨V,hV,hxV,hsub⟩ := hloc x ha hw
+      apply Filter.mem_of_superset (hV.mem_nhds hxV)
+      intro z hz hbad
+      exact hbad.2 (hsub ⟨hz,hbad.1⟩)
+    · apply Filter.mem_of_superset (hA.isOpen_compl.mem_nhds ha)
+      intro z hz hbad
+      exact hz hbad.1
+  let V : Set S := (target D '' (A \ W))ᶜ
+  refine ⟨V,(hbad.isCompact.image ht).isClosed.isOpen_compl,?_⟩
+  change V ∩ target D '' A = target D '' (U∩A)
+  ext t
+  constructor
+  · rintro ⟨htV,x,hx,rfl⟩
+    by_contra h
+    exact htV ⟨x,⟨hx,h⟩,rfl⟩
+  · rintro ⟨x,hx,rfl⟩
+    refine ⟨?_,⟨x,hx.2,rfl⟩⟩
+    rintro ⟨z,hz,he⟩
+    exact hz.2 ⟨x,hx,he.symm⟩
+
+/-- Fixed source fibers are separable when the target orbit and
+maximal groups are separable. No openness of the full pair map is assumed. -/
+theorem source_orbit_separable (D : InverseData S) (hc : Continuous D.inv)
+    (e : S) (hOrbit : RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep {x | source D x=e} := by
+  obtain ⟨J,hJsub,hJcount,hJcl⟩ := hOrbit
+  letI : Countable J := hJcount.to_subtype
+  let F : J → Set S := fun t => Fiber D t.val e
+  obtain ⟨K,hKsub,hKcount,hKcl⟩ :=
+    relSep_iUnion F (fun t => fiber_relSep D t.val e hGroup)
+  refine ⟨K,?_,hKcount,?_⟩
+  · intro x hx
+    obtain ⟨t,ht⟩ := mem_iUnion.mp (hKsub hx)
+    exact ht.2
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨V,hV,hEq⟩ := source_orbit_relative_open D hc e U hU
+    have hxIm : target D x ∈ target D '' (U∩{z | source D z=e}) :=
+      ⟨x,⟨hxU,hx⟩,rfl⟩
+    rw [← hEq] at hxIm
+    obtain ⟨t,htV,htJ⟩ := mem_closure_iff.mp
+      (hJcl hxIm.2) V hV hxIm.1
+    have htIm : t ∈ target D '' (U∩{z | source D z=e}) := by
+      rw [← hEq]
+      exact ⟨htV,hJsub htJ⟩
+    obtain ⟨z,hz,hzt⟩ := htIm
+    have hzcl : z∈closure K :=
+      hKcl (mem_iUnion.mpr ⟨⟨t,htJ⟩,hzt,hz.2⟩)
+    exact mem_closure_iff.mp hzcl U hU hz.1
+
+omit [T2Space S] [CompactSpace S] in
+/-- Lower witnesses in a countable set of idempotents yield dense
+source fibers, via multiplication on the right. -/
+theorem dense_source_from_lower (D : InverseData S) (J : Set S)
+    (h : ∀ x : S, source D x ∈ closure
+      {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e}) :
+    Dense (source D ⁻¹' J) := by
+  intro x
+  let A : Set S := {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e}
+  have hx : x∈closure ((fun e => x*e) '' A) :=
+    image_closure_subset_closure_image (continuous_const.mul continuous_id)
+      ⟨source D x,h x,regular_right D x⟩
+  apply closure_mono _ hx
+  rintro z ⟨e,he,rfl⟩
+  change source D (x*e)∈J
+  have heq : source D (x*e)=e := by
+    change D.inv (x*e)*(x*e)=e
+    rw [D.rev,he.2.1]
+    calc
+      _ = e*(source D x*e) := by simp only [source,mul_assoc]
+      _ = e := by rw [he.2.2.2,he.2.2.1]
+  rw [heq]
+  exact he.1
+
+theorem separable_of_lower_source (D : InverseData S) (hc : Continuous D.inv)
+    (J : Set S) (hJ : J.Countable)
+    (h : ∀ x : S, source D x ∈ closure
+      {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e})
+    (hOrbit : ∀ e : S, RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) := by
+  apply (relSep_iff_countableDenseFibers (source D) _).mpr
+  · exact ⟨J,hJ,dense_source_from_lower D J h⟩
+  · intro e
+    exact source_orbit_separable D hc e (hOrbit e) hGroup
+
+end Topology
+end SourceOrbits
+#print axioms right_group_transport
+#print axioms same_fiber_transporter
+#print axioms source_orbit_relative_open
+#print axioms source_orbit_separable
+#print axioms dense_source_from_lower
+#print axioms separable_of_lower_source
+end InverseFiber
