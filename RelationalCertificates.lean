@@ -340,3 +340,126 @@ end Topology
 #print axioms minimal_below
 #print axioms star_countable_rectangle_refinement
 end MinimalRectangles
+
+
+namespace RelationalCertificates
+open Set Topology
+section FeebleTransfer
+universe w
+variable {X : Type w} [TopologicalSpace X]
+
+def Feeble (X : Type w) [TopologicalSpace X] : Prop :=
+  ∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) →
+    (∀ x : X, ∃ n, x∈U n) →
+    ∃ F : Finset ℕ, Dense (⋃ n∈F, U n)
+
+def OpenTailCluster (X : Type w) [TopologicalSpace X] : Prop :=
+  ∀ V : ℕ → Set X, (∀ n, IsOpen (V n)) →
+    (∀ n, (V n).Nonempty) →
+    ∃ x : X, ∀ O : Set X, IsOpen O → x∈O →
+      ∀ N : ℕ, ∃ n ≥ N, (O∩V n).Nonempty
+
+theorem feeble_of_openTailCluster (h : OpenTailCluster X) : Feeble X := by
+  classical
+  intro U hU hcov
+  by_contra hn
+  have hW (n : ℕ) : ∃ V : Set X, IsOpen V ∧ V.Nonempty ∧
+      Disjoint V (⋃ i∈Finset.range (n+1), U i) := by
+    have hnd : ¬ Dense (⋃ i∈Finset.range (n+1), U i) :=
+      fun hd => hn ⟨Finset.range (n+1),hd⟩
+    have hex : ∃ x : X, x∉closure (⋃ i∈Finset.range (n+1), U i) := by
+      by_contra hh
+      apply hnd
+      intro x
+      by_contra hx
+      exact hh ⟨x,hx⟩
+    obtain ⟨x,hx⟩ := hex
+    refine ⟨(closure (⋃ i∈Finset.range (n+1), U i))ᶜ,
+      isClosed_closure.isOpen_compl,⟨x,hx⟩,?_⟩
+    exact Set.disjoint_left.mpr (fun _ hv hu => hv (subset_closure hu))
+  choose V hV hnV hdV using hW
+  obtain ⟨x,hx⟩ := h V hV hnV
+  obtain ⟨i,hi⟩ := hcov x
+  obtain ⟨n,hn,⟨z,hzu,hzv⟩⟩ := hx (U i) (hU i) hi i
+  exact Set.disjoint_left.mp (hdV n) hzv
+    (mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Finset.mem_range.mpr (by omega),hzu⟩⟩)
+
+theorem openTailCluster_of_feeble (h : Feeble X) : OpenTailCluster X := by
+  classical
+  intro V hV hne
+  by_contra hn
+  let T : ℕ → Set X := fun n => ⋃ i : ℕ, ⋃ (_ : n≤i), V i
+  let U : ℕ → Set X := fun n => (closure (T n))ᶜ
+  have hcov : ∀ x : X, ∃ n, x∈U n := by
+    intro x
+    by_contra hh
+    apply hn
+    refine ⟨x,?_⟩
+    intro O hO hx N
+    have hc : x∈closure (T N) := by
+      by_contra hnot
+      exact hh ⟨N,hnot⟩
+    obtain ⟨z,hzO,hzT⟩ := mem_closure_iff.mp hc O hO hx
+    obtain ⟨n,hnz⟩ := mem_iUnion.mp hzT
+    obtain ⟨hle,hzV⟩ := mem_iUnion.mp hnz
+    exact ⟨n,hle,z,hzO,hzV⟩
+  obtain ⟨F,hF⟩ := h U (fun _ => isClosed_closure.isOpen_compl) hcov
+  let N := F.sup id
+  obtain ⟨x,hx⟩ := hne N
+  obtain ⟨z,hzV,hzU⟩ := mem_closure_iff.mp (hF x) (V N) (hV N) hx
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hzU
+  obtain ⟨hiF,hzi⟩ := mem_iUnion.mp hi
+  have hle : i≤N := Finset.le_sup (f:=id) hiF
+  exact hzi (subset_closure (mem_iUnion.mpr ⟨N,mem_iUnion.mpr ⟨hle,hzV⟩⟩))
+
+theorem feeble_iff_openTailCluster : Feeble X ↔ OpenTailCluster X :=
+  ⟨openTailCluster_of_feeble,feeble_of_openTailCluster⟩
+
+theorem coverRel_open (U : Set (Set X)) (hU : OpenCover U) (y : X) :
+    IsOpen {x | CoverRel U x y} := by
+  have he : {x | CoverRel U x y} =
+      ⋃ V : {V : Set X // V∈U ∧ y∈V}, V.val := by
+    ext x
+    constructor
+    · rintro ⟨V,hV,hx,hy⟩
+      exact mem_iUnion.mpr ⟨⟨V,hV,hy⟩,hx⟩
+    · intro hx
+      obtain ⟨V,hxV⟩ := mem_iUnion.mp hx
+      exact ⟨V.val,V.property.1,hxV,V.property.2⟩
+  rw [he]
+  exact isOpen_iUnion (fun V => hU.1 V.val V.property.1)
+
+theorem feeble_countable_stars_two_star (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U) (d : ℕ → X)
+    (hd : ∀ x : X, ∃ n, CoverRel U x (d n)) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  classical
+  let V : ℕ → Set X := fun n => {x | CoverRel U x (d n)}
+  obtain ⟨F,hF⟩ := h V (fun n => coverRel_open U hU (d n)) hd
+  refine ⟨F.image d,?_⟩
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨z,hz,hzF⟩ := mem_closure_iff.mp (hF x) O (hU.1 O hO) hx
+  obtain ⟨n,hn⟩ := mem_iUnion.mp hzF
+  obtain ⟨hnF,hnz⟩ := mem_iUnion.mp hn
+  exact ⟨d n,Finset.mem_image.mpr ⟨n,hnF,rfl⟩,
+    z,⟨O,hO,hx,hz⟩,hnz⟩
+
+theorem feeble_dense_sequence_two_star (h : Feeble X)
+    (d : ℕ → X) (hd : DenseRange d)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  apply feeble_countable_stars_two_star h U hU d
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨z,hz,hzr⟩ := mem_closure_iff.mp (hd x) O (hU.1 O hO) hx
+  obtain ⟨n,rfl⟩ := hzr
+  exact ⟨n,O,hO,hx,hz⟩
+
+end FeebleTransfer
+#print axioms feeble_of_openTailCluster
+#print axioms openTailCluster_of_feeble
+#print axioms feeble_iff_openTailCluster
+#print axioms feeble_countable_stars_two_star
+#print axioms feeble_dense_sequence_two_star
+end RelationalCertificates
