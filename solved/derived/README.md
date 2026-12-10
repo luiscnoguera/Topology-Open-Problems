@@ -178,3 +178,6 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 
 - [P28 scattered real orders](RelationalCertificates/P28Scattered.md): complete scattered family, using Hausdorff decomposition and inductive certificate theorem.
+
+
+- [P28 complete countable classification](RelationalCertificates/P28CountableClassification.md): countable nonscattered obstruction by branch avoidance, exact forbidden-copy equivalence with Q, and positive scattered family using classical Hausdorff decomposition. Not full P28.
