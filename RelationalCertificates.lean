@@ -1497,3 +1497,103 @@ theorem weakPerfect_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
 
 #print axioms weakPerfect_closedEmbedding
 end CategoryWitness
+
+
+namespace HereditaryCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+def LindelofTrace (A : Set X) : Prop :=
+  ∀ U : Set (Set X), (∀ V∈U, IsOpen V) →
+    (∀ x∈A, ∃ V∈U, x∈V) →
+    ∃ W⊆U, W.Countable ∧ ∀ x∈A, ∃ V∈W, x∈V
+
+def Perfect (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ C : Set X, IsClosed C → IsGδ C
+
+theorem closed_trace (h : LindelofTrace (univ : Set X))
+    (A : Set X) (hA : IsClosed A) : LindelofTrace A := by
+  classical
+  intro U hU hcov
+  let V := insert Aᶜ U
+  have hV : ∀ O∈V, IsOpen O := by
+    intro O hO
+    rcases mem_insert_iff.mp hO with he | hm
+    · rw [he]
+      exact hA.isOpen_compl
+    · exact hU O hm
+  have hcover : ∀ x∈(univ : Set X), ∃ O∈V, x∈O := by
+    intro x _
+    by_cases hx : x∈A
+    · obtain ⟨O,hO,hxO⟩ := hcov x hx
+      exact ⟨O,mem_insert_of_mem _ hO,hxO⟩
+    · exact ⟨Aᶜ,mem_insert _ _,hx⟩
+  obtain ⟨W,hW,hWc,hWcov⟩ := h V hV hcover
+  refine ⟨W∩U,inter_subset_right,hWc.mono inter_subset_left,?_⟩
+  intro x hx
+  obtain ⟨O,hO,hxO⟩ := hWcov x (mem_univ x)
+  rcases mem_insert_iff.mp (hW hO) with he | hm
+  · exact False.elim (hxO (he ▸ hx))
+  · exact ⟨O,⟨hO,hm⟩,hxO⟩
+
+theorem countable_union_trace {I : Type*} [Countable I] (A : I → Set X)
+    (hA : ∀ i, LindelofTrace (A i)) : LindelofTrace (⋃ i, A i) := by
+  classical
+  intro U hU hcov
+  have hw (i : I) : ∃ W⊆U, W.Countable ∧ ∀ x∈A i, ∃ V∈W, x∈V :=
+    hA i U hU (fun x hx => hcov x (mem_iUnion.mpr ⟨i,hx⟩))
+  choose W hsub hc hcover using hw
+  refine ⟨⋃ i, W i,?_,Set.countable_iUnion hc,?_⟩
+  · intro V hV
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hV
+    exact hsub i hi
+  · intro x hx
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+    obtain ⟨V,hV,hxV⟩ := hcover i x hi
+    exact ⟨V,mem_iUnion.mpr ⟨i,hV⟩,hxV⟩
+
+/-- The finite/countable cover compression of a perfect Lindelof
+space extends to every open trace. -/
+theorem perfect_open_trace (h : LindelofTrace (univ : Set X))
+    (hp : Perfect X) (A : Set X) (hA : IsOpen A) : LindelofTrace A := by
+  obtain ⟨T,hT,hTc,he⟩ := hp Aᶜ hA.isClosed_compl
+  letI : Countable T := hTc.to_subtype
+  have hEq : A=⋃ V : T, V.valᶜ := by
+    ext x
+    constructor
+    · intro hx
+      by_contra hn
+      have h : x∈⋂₀ T := mem_sInter.mpr (fun V hV => by
+        by_contra hv
+        exact hn (mem_iUnion.mpr ⟨⟨V,hV⟩,hv⟩))
+      rw [← he] at h
+      exact h hx
+    · intro hx
+      obtain ⟨V,hV⟩ := mem_iUnion.mp hx
+      by_contra hn
+      have h : x∈⋂₀ T := by
+        rw [← he]
+        exact hn
+      exact hV (mem_sInter.mp h V.val V.property)
+  rw [hEq]
+  exact countable_union_trace _ (fun V => closed_trace h _ (hT V.val V.property).isClosed_compl)
+
+/-- Every subset of a perfect Lindelof space is Lindelof, by
+compressing the union of the ambient open cover first. -/
+theorem perfect_hereditary_trace (h : LindelofTrace (univ : Set X))
+    (hp : Perfect X) (A : Set X) : LindelofTrace A := by
+  intro U hU hcov
+  have hO : IsOpen (⋃₀ U) := isOpen_sUnion hU
+  obtain ⟨W,hW,hWc,hWcov⟩ := perfect_open_trace h hp _ hO U hU
+    (fun x hx => mem_sUnion.mp hx)
+  exact ⟨W,hW,hWc,fun x hx => hWcov x (mem_sUnion.mpr (hcov x hx))⟩
+
+
+#print axioms closed_trace
+#print axioms countable_union_trace
+#print axioms perfect_open_trace
+#print axioms perfect_hereditary_trace
+end HereditaryCompression
