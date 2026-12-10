@@ -1405,3 +1405,95 @@ theorem no_uncountable_ccc_suborder {Y : Type v} [LinearOrder Y]
 #print axioms sigmaChains_suborder
 #print axioms no_uncountable_ccc_suborder
 end ChainCompression
+
+
+namespace ChainCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe w
+variable {Z : Type w} [TopologicalSpace Z]
+
+/-- The gamma property applied to finite unions of cover members
+gives a countable subcover of the original cover. -/
+def Gamma (Z : Type w) [TopologicalSpace Z] : Prop :=
+  ∀ U : Set (Set Z), (∀ O∈U, IsOpen O) →
+    (∀ F : Finset Z, ∃ O∈U, (↑F : Set Z)⊆O) →
+    ∃ s : ℕ → Set Z, (∀ n, s n∈U) ∧
+      ∀ x : Z, ∃ N : ℕ, ∀ n≥N, x∈s n
+
+theorem gamma_lindelof (h : Gamma Z) (U : Set (Set Z))
+    (hU : ∀ O∈U, IsOpen O) (hcov : ∀ x : Z, ∃ O∈U, x∈O) :
+    ∃ V⊆U, V.Countable ∧ ∀ x : Z, ∃ O∈V, x∈O := by
+  classical
+  let W : Set (Set Z) := {O | ∃ F : Finset U, O=⋃ V∈F, V.val}
+  have hW : ∀ O∈W, IsOpen O := by
+    rintro O ⟨F,rfl⟩
+    exact isOpen_iUnion (fun V => isOpen_iUnion (fun _ => hU V.val V.property))
+  have hw : ∀ F : Finset Z, ∃ O∈W, (↑F : Set Z)⊆O := by
+    intro F
+    choose pick hp using hcov
+    let g (x : Z) : U := ⟨pick x,(hp x).1⟩
+    refine ⟨⋃ V∈F.image g, V.val,⟨F.image g,rfl⟩,?_⟩
+    intro x hx
+    exact mem_iUnion.mpr ⟨g x,mem_iUnion.mpr ⟨Finset.mem_image.mpr ⟨x,hx,rfl⟩,(hp x).2⟩⟩
+  obtain ⟨s,hs,hall⟩ := h W hW hw
+  choose F hF using hs
+  let V : Set (Set Z) := ⋃ n : ℕ, Subtype.val '' (↑(F n) : Set U)
+  have hVc : V.Countable := Set.countable_iUnion (fun n =>
+    ((F n).finite_toSet.image Subtype.val).countable)
+  refine ⟨V,?_,hVc,?_⟩
+  · intro O hO
+    obtain ⟨n,hn⟩ := mem_iUnion.mp hO
+    obtain ⟨A,_,rfl⟩ := hn
+    exact A.property
+  · intro x
+    obtain ⟨N,hN⟩ := hall x
+    have hx := hN N le_rfl
+    rw [hF N] at hx
+    obtain ⟨A,hA⟩ := mem_iUnion.mp hx
+    obtain ⟨hAF,hxA⟩ := mem_iUnion.mp hA
+    exact ⟨A.val,mem_iUnion.mpr ⟨N,A,hAF,rfl⟩,hxA⟩
+
+#print axioms gamma_lindelof
+end ChainCompression
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Closed subspaces inherit weak perfection, even when the subspace
+itself is not G-delta. Thus the general hereditary question reduces
+to dense embeddings into closed ambient traces. -/
+theorem weakPerfect_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
+    (hX : WeakPerfect X) : WeakPerfect Y := by
+  intro A hA
+  have hC : IsClosed (f '' A) := hf.isClosedMap A hA
+  obtain ⟨D,hD,hcl⟩ := hX _ hC
+  have hsub : D⊆range f := fun x hx => by
+    have hxC : x∈f '' A := hcl ▸ subset_closure hx
+    obtain ⟨y,_,rfl⟩ := hxC
+    exact ⟨y,rfl⟩
+  refine ⟨f ⁻¹' D,gdelta_preimage f hf.continuous hD,?_⟩
+  rw [hf.isEmbedding.isInducing.closure_eq_preimage_closure_image]
+  have he : f '' (f ⁻¹' D)=D := by
+    ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      exact hy
+    · intro hx
+      obtain ⟨y,rfl⟩ := hsub hx
+      exact ⟨y,hx,rfl⟩
+  rw [he,hcl]
+  ext y
+  constructor
+  · rintro ⟨z,hz,he⟩
+    exact hf.injective he ▸ hz
+  · intro hy
+    exact ⟨y,hy,rfl⟩
+
+#print axioms weakPerfect_closedEmbedding
+end CategoryWitness
