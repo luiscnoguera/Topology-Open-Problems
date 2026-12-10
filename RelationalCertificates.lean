@@ -6002,3 +6002,299 @@ end Ordered
 #print axioms representation
 #print axioms P28_graft
 end BranchCategory.Graft
+
+
+namespace DiagonalRepair
+open Set Topology HereditaryCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X]
+
+/-- Usual small diagonal, expressed for arbitrary uncountable sets.
+This is equivalent to the omega-one formulation by taking a subset
+of cardinality aleph-one. -/
+def SmallDiag (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ P : Set (X×X), (∀ p∈P, p.1≠p.2) → ¬ P.Countable →
+    ∃ W : Set (X×X), IsOpen W ∧ (∀ x : X, (x,x)∈W) ∧ ¬ (P \ W).Countable
+
+def ConvexCover (U : Set (Set X)) : Prop :=
+  (∀ V∈U, IsOpen V ∧ OrdConnected V) ∧ ∀ x : X, ∃ V∈U, x∈V
+
+def Separated (U : Set (Set X)) (p : X×X) : Prop :=
+  ∀ V∈U, ¬ (p.1∈V ∧ p.2∈V)
+
+theorem countable_separation (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1≠p.2) (hn : ¬ P.Countable) :
+    ∃ U : Set (Set X), ConvexCover U ∧ U.Countable ∧
+      ¬ {p∈P | Separated U p}.Countable := by
+  classical
+  obtain ⟨W,hW,hdiag,hWc⟩ := hS P hP hn
+  let V : Set (Set X) := {O | IsOpen O ∧ OrdConnected O ∧ O ×ˢ O⊆W}
+  have hcov (x : X) : ∃ O∈V, x∈O := by
+    obtain ⟨B,hB,C,hC,hsub⟩ := mem_nhds_prod_iff.mp (hW.mem_nhds (hdiag x))
+    obtain ⟨D,hDB,hDo,hxD⟩ := mem_nhds_iff.mp hB
+    obtain ⟨E,hEC,hEo,hxE⟩ := mem_nhds_iff.mp hC
+    obtain ⟨O,hO,hxO,hsub',hconv⟩ := hGO.2 x (D∩E) (hDo.inter hEo) ⟨hxD,hxE⟩
+    refine ⟨O,⟨hO,hconv,?_⟩,hxO⟩
+    rintro ⟨a,b⟩ ⟨ha,hb⟩
+    exact hsub ⟨hDB (hsub' ha).1,hEC (hsub' hb).2⟩
+  obtain ⟨U,hUV,hUc,hU⟩ := hL V (fun O hO => hO.1) (fun x _ => hcov x)
+  refine ⟨U,⟨fun O hO => ⟨(hUV hO).1,(hUV hO).2.1⟩,fun x => hU x (mem_univ x)⟩,hUc,?_⟩
+  intro hc
+  apply hWc
+  apply hc.mono
+  rintro p ⟨hp,hpW⟩
+  exact ⟨hp,fun O hO h => hpW ((hUV hO).2.2 h)⟩
+
+/-- A family of genuinely disjoint ordered intervals cannot be
+uncountable: a convex cover member separates at most one of them
+in the same orientation. This also handles adjacent pairs. -/
+theorem separated_intervals_countable (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1<p.2)
+    (hd : ∀ p∈P, ∀ q∈P, p≠q → p.2≤q.1 ∨ q.2≤p.1) :
+    P.Countable := by
+  classical
+  by_contra hn
+  obtain ⟨U,hU,hUc,hbad⟩ := countable_separation hGO hL hS P
+    (fun p hp => (hP p hp).ne) hn
+  let B (V : Set X) := {p∈P | Separated U p ∧ p.1∈V}
+  have hB (V : U) : (B V.val).Countable := by
+    apply Set.Subsingleton.countable
+    intro p hp q hq
+    by_contra hne
+    rcases hd p hp.1 q hq.1 hne with h | h
+    · exact hp.2.1 V.val V.property ⟨hp.2.2,
+        (hU.1 V.val V.property).2.out hp.2.2 hq.2.2 ⟨(hP p hp.1).le,h⟩⟩
+    · exact hq.2.1 V.val V.property ⟨hq.2.2,
+        (hU.1 V.val V.property).2.out hq.2.2 hp.2.2 ⟨(hP q hq.1).le,h⟩⟩
+  letI : Countable U := hUc.to_subtype
+  apply hbad
+  apply (Set.countable_iUnion hB).mono
+  rintro p ⟨hp,hsep⟩
+  obtain ⟨V,hV,hpV⟩ := hU.2 p.1
+  exact mem_iUnion.mpr ⟨⟨V,hV⟩,hp,hsep,hpV⟩
+
+/-- Maximal disjoint *closed* interval carriers give cofinal and
+coinitial countable probes for every subset of the order. No
+separability, topology on the subset, or transfinite recursion. -/
+theorem countable_cut_probes (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (A : Set X) :
+    ∃ D E : Set X, D⊆A ∧ E⊆A ∧ D.Countable ∧ E.Countable ∧
+      (∀ x∈A, ∃ d∈D, x≤d) ∧ (∀ x∈A, ∃ e∈E, e≤x) := by
+  classical
+  let S : Set (Set X) := {U | ∃ a∈A, ∃ b∈A, a<b ∧ U=Icc a b}
+  obtain ⟨M,hM,hd,hm⟩ := OrderedCategory.maximal_disjoint S (fun U hU => by
+    obtain ⟨a,_,b,_,hab,rfl⟩ := hU
+    exact ⟨a,le_rfl,hab.le⟩)
+  have hw (V : M) : ∃ a∈A, ∃ b∈A, a<b ∧ V.val=Icc a b := hM V.property
+  choose a ha b hb hab he using hw
+  let P : Set (X×X) := range (fun V : M => (a V,b V))
+  have hPc : P.Countable := by
+    apply separated_intervals_countable hGO hL hS P
+    · rintro p ⟨V,rfl⟩
+      exact hab V
+    · rintro p ⟨V,rfl⟩ q ⟨W,rfl⟩ hn
+      have hne : V≠W := fun h => hn (congrArg (fun V : M => (a V,b V)) h)
+      have hdis := hd V.property W.property (fun h => hne (Subtype.ext h))
+      rw [he V,he W] at hdis
+      by_contra h
+      have hv : a V < b W := lt_of_not_ge (fun h' => h (Or.inr h'))
+      have hw' : a W < b V := lt_of_not_ge (fun h' => h (Or.inl h'))
+      rcases le_total (a V) (a W) with hl | hl
+      · exact Set.disjoint_left.mp hdis ⟨hl,hw'.le⟩ ⟨le_rfl,(hab W).le⟩
+      · exact Set.disjoint_left.mp hdis ⟨le_rfl,(hab V).le⟩ ⟨hl,hv.le⟩
+  letI : Countable P := hPc.to_subtype
+  let g : M → P := fun V => ⟨(a V,b V),⟨V,rfl⟩⟩
+  have hg : Function.Injective g := by
+    intro V W h
+    have h' := congrArg Subtype.val h
+    apply Subtype.ext
+    rw [he V,he W,congrArg Prod.fst h',congrArg Prod.snd h']
+  letI : Countable M := hg.countable
+  let D := range b
+  let E := range a
+  have hDA : D⊆A := by rintro x ⟨V,rfl⟩; exact hb V
+  have hEA : E⊆A := by rintro x ⟨V,rfl⟩; exact ha V
+  have hright : ∃ R⊆A, R.Countable ∧ ∀ x∈A, ∃ y∈R, x≤y := by
+    by_cases hmax : ∃ x∈A, ∀ y∈A, y≤x
+    · obtain ⟨x,hx,hmax⟩ := hmax
+      exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmax y hy⟩⟩
+    · refine ⟨D,hDA,Set.countable_range _,?_⟩
+      intro x hx
+      by_contra h
+      obtain ⟨y,hy,hxy⟩ : ∃ y∈A, x<y := by
+        by_contra hn
+        exact hmax ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨V,hV,hnd⟩ := hm (Icc x y) ⟨x,hx,y,hy,hxy,rfl⟩
+      let t : M := ⟨V,hV⟩
+      have ht : b t<x := lt_of_not_ge (fun h' => h ⟨b t,⟨t,rfl⟩,h'⟩)
+      apply hnd
+      rw [show V=Icc (a t) (b t) from he t]
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hz.1.trans hz'.2)) ht)
+  have hleft : ∃ R⊆A, R.Countable ∧ ∀ x∈A, ∃ y∈R, y≤x := by
+    by_cases hmin : ∃ x∈A, ∀ y∈A, x≤y
+    · obtain ⟨x,hx,hmin⟩ := hmin
+      exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmin y hy⟩⟩
+    · refine ⟨E,hEA,Set.countable_range _,?_⟩
+      intro x hx
+      by_contra h
+      obtain ⟨y,hy,hyx⟩ : ∃ y∈A, y<x := by
+        by_contra hn
+        exact hmin ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨V,hV,hnd⟩ := hm (Icc y x) ⟨y,hy,x,hx,hyx,rfl⟩
+      let t : M := ⟨V,hV⟩
+      have ht : x<a t := lt_of_not_ge (fun h' => h ⟨a t,⟨t,rfl⟩,h'⟩)
+      apply hnd
+      rw [show V=Icc (a t) (b t) from he t]
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hz'.1.trans hz.2)) ht)
+  obtain ⟨R,hRA,hRc,hR⟩ := hright
+  obtain ⟨Q,hQA,hQc,hQ⟩ := hleft
+  exact ⟨R,Q,hRA,hQA,hRc,hQc,hR,hQ⟩
+
+def LowerHull (V : Set X) : Set X := {x | ∃ y∈V, x≤y}
+
+/-- Every pair separated by a countable convex cover admits a
+separating *ray* certificate from one fixed countable family. -/
+theorem countable_ray_certificates (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (U : Set (Set X)) (hU : ConvexCover U) (hUc : U.Countable) :
+    ∃ B : Set (X×X), B.Countable ∧ (∀ q∈B, q.1<q.2) ∧
+      ∀ p : X×X, p.1<p.2 → Separated U p →
+      ∃ q∈B, p.1≤q.1 ∧ q.2≤p.2 := by
+  classical
+  have hD (V : U) := countable_cut_probes hGO hL hS (LowerHull V.val)
+  have hE (V : U) := countable_cut_probes hGO hL hS (LowerHull V.val)ᶜ
+  choose D D' hDA hD'A hDc hD'c hDco hD'co using hD
+  choose E' E hE'A hEA hE'c hEc hE'co hEco using hE
+  let B := ⋃ V : U, (D V ×ˢ E V)
+  letI : Countable U := hUc.to_subtype
+  have hBc : B.Countable := Set.countable_iUnion (fun V => (hDc V).prod (hEc V))
+  refine ⟨B,hBc,?_,?_⟩
+  · intro q hq
+    obtain ⟨V,hq⟩ := mem_iUnion.mp hq
+    have h1 := hDA V hq.1
+    have h2 := hEA V hq.2
+    obtain ⟨z,hz,hqz⟩ := h1
+    exact lt_of_not_ge (fun h => h2 ⟨z,hz,h.trans hqz⟩)
+  · intro p hp hsep
+    obtain ⟨V,hV,hpV⟩ := hU.2 p.1
+    let v : U := ⟨V,hV⟩
+    have hx : p.1∈LowerHull V := ⟨p.1,hpV,le_rfl⟩
+    have hy : p.2∈(LowerHull V)ᶜ := by
+      rintro ⟨z,hz,hpz⟩
+      exact hsep V hV ⟨hpV,(hU.1 V hV).2.out hpV hz ⟨hp.le,hpz⟩⟩
+    obtain ⟨d,hd,hpd⟩ := hDco v p.1 hx
+    obtain ⟨e,he,hep⟩ := hEco v p.2 hy
+    exact ⟨(d,e),mem_iUnion.mpr ⟨v,hd,he⟩,hpd,hep⟩
+
+theorem uncountable_ray_crossing (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1<p.2) (hn : ¬ P.Countable) :
+    ∃ a b : X, a<b ∧ ¬ {p∈P | p.1≤a ∧ b≤p.2}.Countable := by
+  classical
+  obtain ⟨U,hU,hUc,hbad⟩ := countable_separation hGO hL hS P
+    (fun p hp => (hP p hp).ne) hn
+  obtain ⟨B,hBc,hB,hcert⟩ := countable_ray_certificates hGO hL hS U hU hUc
+  by_contra hn'
+  letI : Countable B := hBc.to_subtype
+  have hc (q : B) : {p∈P | p.1≤q.val.1 ∧ q.val.2≤p.2}.Countable := by
+    by_contra h
+    exact hn' ⟨q.val.1,q.val.2,hB _ q.property,h⟩
+  apply hbad
+  apply (Set.countable_iUnion hc).mono
+  rintro p ⟨hp,hsep⟩
+  obtain ⟨q,hq,hpq⟩ := hcert p (hP p hp) hsep
+  exact mem_iUnion.mpr ⟨⟨q,hq⟩,hp,hpq⟩
+
+/-- An order-only consequence of small diagonal plus Lindelof.
+It holds in any topology making the strict rays open. -/
+theorem ray_crossing_smallDiag (hR : ∀ x : X, IsOpen (Ioi x) ∧ IsOpen (Iio x))
+    (h : ∀ P : Set (X×X), (∀ p∈P, p.1<p.2) → ¬ P.Countable →
+      ∃ a b : X, a<b ∧ ¬ {p∈P | p.1≤a ∧ b≤p.2}.Countable) :
+    SmallDiag X := by
+  classical
+  intro P hP hn
+  let A := {p∈P | p.1<p.2}
+  let B := {p∈P | p.2<p.1}
+  have hcov : P⊆A∪B := fun p hp => (lt_or_gt_of_ne (hP p hp)).elim
+    (fun h => Or.inl ⟨hp,h⟩) (fun h => Or.inr ⟨hp,h⟩)
+  have hW (a b : X) (hab : a<b) :
+      ∃ W : Set (X×X), IsOpen W ∧ (∀ x : X, (x,x)∈W) ∧
+        ∀ p : X×X, (p.1≤a ∧ b≤p.2) ∨ (p.2≤a ∧ b≤p.1) → p∉W := by
+    let W := (Iio b ×ˢ Iio b) ∪ (Ioi a ×ˢ Ioi a)
+    refine ⟨W,((hR b).2.prod (hR b).2).union ((hR a).1.prod (hR a).1),?_,?_⟩
+    · intro x
+      rcases lt_or_ge x b with h | h
+      · exact Or.inl ⟨h,h⟩
+      · exact Or.inr ⟨hab.trans_le h,hab.trans_le h⟩
+    · intro p hp hw
+      rcases hp with hp | hp <;> rcases hw with hw | hw
+      · exact not_lt_of_ge hp.2 hw.2
+      · exact not_lt_of_ge hp.1 hw.1
+      · exact not_lt_of_ge hp.2 hw.1
+      · exact not_lt_of_ge hp.1 hw.2
+  by_cases hA : A.Countable
+  · have hB : ¬ B.Countable := fun hb => hn ((hA.union hb).mono hcov)
+    let C := Prod.swap '' B
+    have hC : ¬ C.Countable := by
+      intro hc
+      apply hB
+      apply (hc.image Prod.swap).mono
+      intro p hp
+      exact ⟨p.swap,⟨p,hp,rfl⟩,by cases p; rfl⟩
+    obtain ⟨a,b,hab,hc⟩ := h C (by rintro _ ⟨p,hp,rfl⟩; exact hp.2) hC
+    obtain ⟨W,hWo,hWd,hsep⟩ := hW a b hab
+    refine ⟨W,hWo,hWd,?_⟩
+    intro hp
+    apply hc
+    apply (hp.image Prod.swap).mono
+    rintro q ⟨⟨p,hp,rfl⟩,hq⟩
+    exact ⟨p,⟨hp.1,hsep p (Or.inr hq)⟩,rfl⟩
+  · obtain ⟨a,b,hab,hc⟩ := h A (fun p hp => hp.2) hA
+    obtain ⟨W,hWo,hWd,hsep⟩ := hW a b hab
+    refine ⟨W,hWo,hWd,?_⟩
+    intro hp
+    exact hc (hp.mono (fun p h => ⟨h.1.1,hsep p (Or.inl h.2)⟩))
+
+omit [TopologicalSpace X] in
+/-- P27 bridge: small diagonal descends to the coarser order
+topology under Lindelof, without assuming CCC of the GO topology. -/
+theorem P27_order_topology [tGO : TopologicalSpace X]
+    (hGO : @ConvexLocal X _ tGO)
+    (hL : @LindelofTrace X tGO univ) (hS : @SmallDiag X tGO) :
+    @SmallDiag X (Preorder.topology X) ∧
+      @LindelofTrace X (Preorder.topology X) univ := by
+  have hcross := @uncountable_ray_crossing X _ tGO hGO hL hS
+  let t : TopologicalSpace X := Preorder.topology X
+  have ht : ∀ V : Set X, @IsOpen X t V → @IsOpen X tGO V := by
+    intro V hv
+    change TopologicalSpace.GenerateOpen _ V at hv
+    induction hv with
+    | basic U hU =>
+      rcases hU with ⟨a,rfl | rfl⟩
+      · exact (hGO.1 a).1
+      · exact (hGO.1 a).2
+    | univ => exact @isOpen_univ X tGO
+    | inter U W hU hW ihU ihW => exact @IsOpen.inter X tGO U W ihU ihW
+    | sUnion S hS ih => exact @isOpen_sUnion X tGO S ih
+  constructor
+  · letI : TopologicalSpace X := t
+    letI : OrderTopology X := ⟨rfl⟩
+    exact @ray_crossing_smallDiag X _ t (fun x => ⟨isOpen_Ioi,isOpen_Iio⟩) hcross
+  · intro U hU hcov
+    exact hL U (fun V hV => ht V (hU V hV)) hcov
+
+#print axioms countable_separation
+#print axioms separated_intervals_countable
+#print axioms countable_cut_probes
+#print axioms countable_ray_certificates
+#print axioms uncountable_ray_crossing
+#print axioms ray_crossing_smallDiag
+#print axioms P27_order_topology
+end DiagonalRepair
