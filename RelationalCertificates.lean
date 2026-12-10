@@ -11549,3 +11549,201 @@ theorem obligations_iff {l u f : P → V} (hf : Admissible l u f)
 #print axioms late_read
 #print axioms obligations_iff
 end PersistenceCertificates.Joint
+
+
+namespace PersistenceCertificates.Joint
+open Set
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Algorithm
+variable {Q O : Type} [DecidableEq Q] [DecidableEq O]
+
+def Within : Option ℕ → ℕ → Prop
+  | none,_ => False
+  | some n,k => n≤k
+
+def best : Option ℕ → Option ℕ → Option ℕ
+  | none,y => y
+  | x,none => x
+  | some x,some y => some (min x y)
+
+def pay (c : ℕ) (x : Option ℕ) : Option ℕ := x.map (fun n => c+n)
+
+theorem within_best (x y : Option ℕ) (k : ℕ) :
+    Within (best x y) k ↔ Within x k ∨ Within y k := by
+  cases x <;> cases y <;> simp [best,Within,min_le_iff]
+
+theorem within_pay (c : ℕ) (x : Option ℕ) (k : ℕ) :
+    Within (pay c x) k ↔ ∃ j, Within x j ∧ c+j≤k := by
+  cases x with
+  | none => simp [pay,Within]
+  | some n =>
+    change c+n≤k ↔ ∃ j : ℕ, n≤j ∧ c+j≤k
+    constructor
+    · intro h
+      exact ⟨n,le_rfl,h⟩
+    · rintro ⟨j,hj,h⟩
+      omega
+
+/-- Include/exclude recurrence on remaining obligations, not on
+completions. Memoization on (suffix, R) is a computational refinement. -/
+def dp (cover : Q → Finset O) (cost : Q → ℕ) :
+    List Q → Finset O → Option ℕ
+  | [],R => if R=∅ then some 0 else none
+  | q::qs,R => best (dp cover cost qs R)
+      (pay (cost q) (dp cover cost qs (R \ cover q)))
+
+def Covers (cover : Q → Finset O) (R : Finset O) (S : Finset Q) : Prop :=
+  ∀ o∈R, ∃ q∈S, o∈cover q
+
+/-- Independent specification: an actual finite set of inspections
+inside the offered list, meeting all obligations and the budget. -/
+def Feasible (cover : Q → Finset O) (cost : Q → ℕ)
+    (items : List Q) (R : Finset O) (k : ℕ) : Prop :=
+  ∃ S : Finset Q, S⊆items.toFinset ∧ Covers cover R S ∧ (∑ q∈S, cost q)≤k
+
+theorem dp_optimal (cover : Q → Finset O) (cost : Q → ℕ)
+    (items : List Q) (R : Finset O) (k : ℕ) :
+    Within (dp cover cost items R) k ↔ Feasible cover cost items R k := by
+  induction items generalizing R k with
+  | nil =>
+    by_cases hR : R=∅
+    · subst R
+      constructor
+      · intro _
+        exact ⟨∅,by simp,by simp [Covers],by simp⟩
+      · intro _
+        simp [dp,Within]
+    · constructor
+      · intro h
+        simp [dp,hR,Within] at h
+      · rintro ⟨S,hS,hcov,_⟩
+        exfalso
+        apply hR
+        apply Finset.eq_empty_iff_forall_notMem.mpr
+        intro o ho
+        obtain ⟨q,hq,_⟩ := hcov o ho
+        simpa using hS hq
+  | cons q qs ih =>
+    simp only [dp,within_best,within_pay,ih]
+    constructor
+    · rintro (⟨S,hS,hcov,hcost⟩ | ⟨j,S,hS,hcov,hcost,hbudget⟩)
+      · refine ⟨S,?_,hcov,hcost⟩
+        intro x hx
+        simp only [List.toFinset_cons,Finset.mem_insert]
+        exact Or.inr (hS hx)
+      · refine ⟨insert q S,?_,?_,?_⟩
+        · intro x hx
+          simp only [List.toFinset_cons,Finset.mem_insert] at *
+          exact hx.imp_right (fun hx' => hS hx')
+        · intro o ho
+          by_cases hc : o∈cover q
+          · exact ⟨q,Finset.mem_insert_self _ _,hc⟩
+          · obtain ⟨x,hx,ho'⟩ := hcov o (Finset.mem_sdiff.mpr ⟨ho,hc⟩)
+            exact ⟨x,Finset.mem_insert_of_mem hx,ho'⟩
+        · by_cases hq : q∈S
+          · rw [Finset.insert_eq_of_mem hq]
+            omega
+          · rw [Finset.sum_insert hq]
+            omega
+    · rintro ⟨S,hS,hcov,hcost⟩
+      by_cases hq : q∈S
+      · right
+        refine ⟨∑ x∈S.erase q,cost x,S.erase q,?_,?_,le_rfl,?_⟩
+        · intro x hx
+          have hh := hS (Finset.mem_of_mem_erase hx)
+          simp only [List.toFinset_cons,Finset.mem_insert] at hh
+          exact hh.resolve_left (Finset.ne_of_mem_erase hx)
+        · intro o ho
+          obtain ⟨x,hx,hx'⟩ := hcov o (Finset.mem_sdiff.mp ho).1
+          have hne : x≠q := by
+            intro he
+            subst x
+            exact (Finset.mem_sdiff.mp ho).2 hx'
+          exact ⟨x,Finset.mem_erase.mpr ⟨hne,hx⟩,hx'⟩
+        · have he := Finset.sum_erase_add S cost hq
+          omega
+      · left
+        refine ⟨S,?_,hcov,hcost⟩
+        intro x hx
+        have hh := hS hx
+        simp only [List.toFinset_cons,Finset.mem_insert] at hh
+        exact hh.resolve_left (fun he => hq (he ▸ hx))
+
+theorem hit_dp_optimal {P : Type} [DecidableEq P]
+    (R : Finset (Finset P)) (cost : P → ℕ) (items : List P) (k : ℕ) :
+    Within (dp (fun q => R.filter (fun D => q∈D)) cost items R) k ↔
+    ∃ S : Finset P, S⊆items.toFinset ∧ Hits R S ∧ (∑ q∈S,cost q)≤k := by
+  rw [dp_optimal]
+  simp only [Feasible,Covers,Hits,Finset.mem_filter]
+  constructor
+  · rintro ⟨S,hS,h,hc⟩
+    exact ⟨S,hS,fun D hD => by
+      obtain ⟨q,hq,_,hqd⟩ := h D hD
+      exact ⟨q,hq,hqd⟩,hc⟩
+  · rintro ⟨S,hS,h,hc⟩
+    exact ⟨S,hS,fun D hD => by
+      obtain ⟨q,hq,hqd⟩ := h D hD
+      exact ⟨q,hq,hD,hqd⟩,hc⟩
+
+end Algorithm
+
+variable {P V : Type} [PartialOrder P] [Fintype P] [DecidableEq P] [LinearOrder V]
+
+/-- End-to-end optimality for interval observations and a supplied
+exact finite filling family for the three chains. Integer positive
+costs are a special case of the natural costs allowed here. -/
+theorem joint_minimum {l u f : P → V} (hf : Admissible l u f)
+    (a b : V) (E : Finset P) (B : Finset (Finset P))
+    (Fills : Fin 3 → Set P → Prop)
+    (hB : ∀ K, (∃ i, Fills i K) ↔ ListedFills B K)
+    (cost : P → ℕ) (items : List P) (k : ℕ) :
+    Within (dp (fun q => (needs l u f a b E B).filter (fun D => q∈D))
+      cost items (needs l u f a b E B)) k ↔
+    ∃ S : Finset P, S⊆items.toFinset ∧
+      (∀ g, Admissible (tight l f S) (tight u f S) g →
+        (↑E : Set P)⊆sublevel g a ∧ ∀ i, ¬ Fills i (sublevel g b)) ∧
+      (∑ q∈S,cost q)≤k := by
+  rw [hit_dp_optimal]
+  constructor
+  · rintro ⟨S,hS,h,hc⟩
+    refine ⟨S,hS,?_,hc⟩
+    intro g hg
+    have hh := (obligations_iff hf a b E B S).mpr h g hg
+    exact ⟨hh.1,fun i hi' => hh.2 ((hB _).mp ⟨i,hi'⟩)⟩
+  · rintro ⟨S,hS,h,hc⟩
+    refine ⟨S,hS,(obligations_iff hf a b E B S).mp ?_,hc⟩
+    intro g hg
+    have hh := h g hg
+    refine ⟨hh.1,fun hfill => ?_⟩
+    obtain ⟨i,hi'⟩ := (hB _).mpr hfill
+    exact hh.2 i hi'
+
+namespace Tetra
+-- Faces 0,1,2,3. All edges are guaranteed, every actual face value is
+-- 2, interval [0,2], b=1, and every inspection costs 1.
+def B0 : Finset (Finset (Fin 4)) := {{0},{1,2,3}}
+def B1 : Finset (Finset (Fin 4)) := {{1},{0,2,3}}
+def Bsum : Finset (Finset (Fin 4)) := {{0,1},{2,3}}
+def solve (R : Finset (Finset (Fin 4))) : Option ℕ :=
+  dp (fun q => R.filter (fun D => q∈D)) (fun _ => 1) [0,1,2,3] R
+
+theorem individual_zero : solve B0=some 2 := by decide
+theorem individual_one : solve B1=some 2 := by decide
+theorem independent_two : solve (B0∪B1∪Bsum)=some 3 := by decide
+theorem individual_not_joint :
+    Hits B0 ({0,1} : Finset (Fin 4)) ∧ Hits B1 {0,1} ∧
+      ¬ Hits (B0∪B1∪Bsum) {0,1} := by decide
+
+#print axioms individual_zero
+#print axioms individual_one
+#print axioms independent_two
+#print axioms individual_not_joint
+end Tetra
+
+#print axioms dp_optimal
+#print axioms hit_dp_optimal
+#print axioms joint_minimum
+end PersistenceCertificates.Joint
