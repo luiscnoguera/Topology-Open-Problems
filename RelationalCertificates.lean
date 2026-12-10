@@ -7228,3 +7228,165 @@ end Product
 #print axioms skeletal_gdelta_lift
 #print axioms P34_skeletal_compactification
 end CoordinateCompression.CompactLifting
+
+
+namespace CoordinateCompression.CompactLifting
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe v
+variable {L : Type v} [TopologicalSpace L]
+
+/-- A compact tower encoded by independent switches, rather than by
+the ordinal omega+1. All switches on gives a continuous section. -/
+def Tower (F : ℕ → Set L) : Set ((ℕ → Bool) × L) :=
+  {p | ∀ n, p.1 n=false → p.2∈F n}
+
+abbrev TowerSpace (F : ℕ → Set L) := ↥(Tower F)
+
+theorem tower_closed (F : ℕ → Set L) (hc : ∀ n, IsClosed (F n)) :
+    IsClosed (Tower F) := by
+  have he : Tower F = ⋂ n : ℕ,
+      (((fun p : (ℕ → Bool) × L => p.1 n) ⁻¹' {true}) ∪ Prod.snd ⁻¹' F n) := by
+    ext p
+    constructor
+    · intro hp
+      apply mem_iInter.mpr
+      intro n
+      cases h : p.1 n
+      · exact Or.inr (hp n h)
+      · exact Or.inl h
+    · intro hp n hn
+      rcases mem_iInter.mp hp n with h | h
+      · have he' : p.1 n=true := h
+        simp [hn] at he'
+      · exact h
+  rw [he]
+  exact isClosed_iInter (fun n =>
+    ((isClosed_discrete ({true} : Set Bool)).preimage
+      ((continuous_apply n).comp continuous_fst)).union ((hc n).preimage continuous_snd))
+
+def towerMap (F : ℕ → Set L) (p : TowerSpace F) : L := p.val.2
+
+def towerSection (F : ℕ → Set L) (y : L) : TowerSpace F :=
+  ⟨(fun _ => true,y),fun n h => by cases h⟩
+
+theorem towerMap_continuous (F : ℕ → Set L) : Continuous (towerMap F) :=
+  continuous_snd.comp continuous_subtype_val
+
+theorem towerSection_continuous (F : ℕ → Set L) : Continuous (towerSection F) := by
+  apply Continuous.subtype_mk
+  exact continuous_const.prodMk continuous_id
+
+theorem tower_split (F : ℕ → Set L) :
+    Function.RightInverse (towerSection F) (towerMap F) := fun _ => rfl
+
+/-- Finite restrictions only force finitely many closed constraints.
+The maximal active constraint is enough to extend the pattern
+to a point over G. -/
+theorem tower_dense (G : Set L) (hG : Dense G) (F : ℕ → Set L)
+    (hm : Antitone F) (hd : ∀ n, F n ⊆ closure (F n ∩ G)) :
+    Dense (towerMap F ⁻¹' G) := by
+  classical
+  intro p
+  apply mem_closure_iff.mpr
+  intro O hO hp
+  obtain ⟨W,hW,hEq⟩ := isOpen_induced_iff.mp hO
+  have hpW : p.val∈W := by
+    change p∈Subtype.val ⁻¹' W
+    rw [hEq]
+    exact hp
+  obtain ⟨V,hV,Q,hQ,hsub⟩ := mem_nhds_prod_iff.mp (hW.mem_nhds hpW)
+  obtain ⟨V',hV'V,hVo,hpV⟩ := mem_nhds_iff.mp hV
+  obtain ⟨Q',hQ'Q,hQo,hpQ⟩ := mem_nhds_iff.mp hQ
+  obtain ⟨J,A,hA,hJV⟩ := isOpen_pi_iff.mp hVo p.val.1 hpV
+  let D := J.filter (fun n => p.val.1 n=false)
+  have hz : ∃ z∈Q', z∈G ∧ ∀ n∈D, z∈F n := by
+    by_cases hD : D.Nonempty
+    · let k := D.max' hD
+      have hk : k∈D := Finset.max'_mem D hD
+      have hpF : p.val.2∈F k := p.property k (Finset.mem_filter.mp hk).2
+      obtain ⟨z,hzQ,hzF,hzG⟩ := mem_closure_iff.mp (hd k hpF) Q' hQo hpQ
+      exact ⟨z,hzQ,hzG,fun n hn => hm (Finset.le_max' D n hn) hzF⟩
+    · obtain ⟨z,hzQ,hzG⟩ := mem_closure_iff.mp (hG p.val.2) Q' hQo hpQ
+      exact ⟨z,hzQ,hzG,fun n hn => False.elim (hD ⟨n,hn⟩)⟩
+  obtain ⟨z,hzQ,hzG,hzF⟩ := hz
+  let t : ℕ → Bool := fun n => if n∈J then p.val.1 n else true
+  have ht : (t,z)∈Tower F := by
+    intro n hn
+    by_cases hj : n∈J
+    · have h0 : p.val.1 n=false := by simpa [t,hj] using hn
+      exact hzF n (Finset.mem_filter.mpr ⟨hj,h0⟩)
+    · simp [t,hj] at hn
+  let q : TowerSpace F := ⟨(t,z),ht⟩
+  refine ⟨q,?_,hzG⟩
+  rw [← hEq]
+  apply hsub
+  refine ⟨hV'V (hJV ?_),hQ'Q hzQ⟩
+  intro n hn
+  change t n ∈ A n
+  have hj : n∈J := hn
+  simpa [t,hj] using (hA n hj).2
+
+def towerZero (F : ℕ → Set L) : Set (TowerSpace F) :=
+  {p | ∀ n, p.val.1 n=false}
+
+theorem towerZero_closed (F : ℕ → Set L) : IsClosed (towerZero F) := by
+  have he : towerZero F = ⋂ n : ℕ, (fun p : TowerSpace F => p.val.1 n) ⁻¹' {false} := by
+    ext p
+    exact ⟨fun h => mem_iInter.mpr h,fun h n => mem_iInter.mp h n⟩
+  rw [he]
+  exact isClosed_iInter (fun n =>
+    (isClosed_discrete ({false} : Set Bool)).preimage
+      ((continuous_apply n).comp (continuous_fst.comp continuous_subtype_val)))
+
+theorem towerZero_gdelta (F : ℕ → Set L) : IsGδ (towerZero F) := by
+  have he : towerZero F = ⋂ n : ℕ, (fun p : TowerSpace F => p.val.1 n) ⁻¹' {false} := by
+    ext p
+    exact ⟨fun h => mem_iInter.mpr h,fun h n => mem_iInter.mp h n⟩
+  rw [he]
+  exact IsGδ.iInter (fun n =>
+    ((isOpen_discrete ({false} : Set Bool)).preimage
+      ((continuous_apply n).comp (continuous_fst.comp continuous_subtype_val))).isGδ)
+
+theorem towerZero_nonempty [CompactSpace L] (F : ℕ → Set L)
+    (hm : Antitone F) (hc : ∀ n, IsClosed (F n)) (hn : ∀ n, (F n).Nonempty) :
+    (towerZero F).Nonempty := by
+  obtain ⟨z,hz⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed F
+    (fun n => hm (Nat.le_succ n)) hn (hc 0).isCompact hc
+  exact ⟨⟨(fun _ => false,z),fun n _ => mem_iInter.mp hz n⟩,fun _ => rfl⟩
+
+/-- The universal lifting property for split maps has an exact
+closed-sequence characterization. It suffices to test maps from
+compact Hausdorff spaces in the same universe as L. -/
+theorem universal_split_iff_closedSequenceMeet [CompactSpace L] [T2Space L]
+    (G : Set L) (hG : Dense G) :
+    ClosedSequenceMeet G ↔
+      ∀ (K : Type v) [TopologicalSpace K] [CompactSpace K] [T2Space K],
+        ∀ (f : K → L), Continuous f →
+          (∃ s : L → K, Continuous s ∧ Function.RightInverse s f) →
+          Dense (f ⁻¹' G) → ∀ C : Set K, IsClosed C → IsGδ C →
+            C.Nonempty → (C ∩ f ⁻¹' G).Nonempty := by
+  constructor
+  · intro hm K _ _ _ f hf _ hd C _ hC hn
+    exact dense_preimage_of_closedSequenceMeet f hf G hm hd C hC hn
+  · intro h A hm hc hn
+    let F (n : ℕ) := closure (A n ∩ G)
+    have hF : Antitone F := fun _ _ hle => closure_mono (inter_subset_inter (hm hle) Subset.rfl)
+    have hFc (n : ℕ) : IsClosed (F n) := isClosed_closure
+    have hFn (n : ℕ) : (F n).Nonempty := (hn n).mono subset_closure
+    have hFA (n : ℕ) : F n ⊆ A n := closure_minimal inter_subset_left (hc n)
+    have hD (n : ℕ) : F n ⊆ closure (F n ∩ G) :=
+      closure_mono (fun _ hx => ⟨subset_closure hx,hx.2⟩)
+    letI : CompactSpace (TowerSpace F) := isCompact_iff_compactSpace.mp (tower_closed F hFc).isCompact
+    obtain ⟨p,hp,hpG⟩ := h (TowerSpace F) (towerMap F) (towerMap_continuous F)
+      ⟨towerSection F,towerSection_continuous F,tower_split F⟩
+      (tower_dense G hG F hF hD) (towerZero F) (towerZero_closed F)
+      (towerZero_gdelta F) (towerZero_nonempty F hF hFc hFn)
+    exact ⟨p.val.2,mem_iInter.mpr (fun n => hFA n (p.property n (hp n))),hpG⟩
+
+#print axioms tower_closed
+#print axioms tower_dense
+#print axioms towerZero_nonempty
+#print axioms universal_split_iff_closedSequenceMeet
+end CoordinateCompression.CompactLifting
