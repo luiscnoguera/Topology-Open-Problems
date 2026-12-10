@@ -39,6 +39,7 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P18/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients, priority unverified; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| P22 | Q13 (second) | Souslin space hereditarily paracompact off the diagonal | Equivalent to existence of a Souslin tree (relative independence); published Proposition 4.3; [archive](solved/P22/README.md); partial Lean reconstruction CI 48446470147 |
 | P23–P31 | Q14–Q20 | Domain representation, compact subsets, weak perfection, trees | Literature audit pending |
 | P32 | Q21 | Metrizability of a LOTS with sigma-closed-discrete dense set and wcU function | SOLVED-ZFC (affirmative, van Wouwe 1979 + Gruenhage–Zenor 2009); separable case Lean verified; [archive](solved/P32/README.md) |
 
@@ -77,6 +78,6 @@ P20: integrated ZFC proof verified and archived; both separate obligations disch
 
 **P1011(c), source orbit refinement:** [six verified lemmas](solved/derived/SourceOrbits/README.md) remove the assumption of openness of the full pair projection, but countable lower approximation and target orbit separability remain obligations for the original general question.
 
-**P1011(c), compact second-countable Lawson model:** [integrated verified special case](solved/derived/SourceOrbits/README.md), CI 48444425452. The full separable and hereditary variants are not closed; the actual idempotent subtype crosswalk remains.
+**P1011(c), compact second-countable Lawson model:** [integrated verified special case](solved/derived/SourceOrbits/README.md), CI 48444425452. The full separable and hereditary variants are not closed; the actual idempotent subtype crosswalk now verified in CI 48445401606.
 
 **P1012, derived map invariance:** [WAC perfect-map and AC finite-fiber perfect-map equivalences](solved/derived/CompactApprox/README.md), CI 48444050145 and 48444563689. Original numbered solution unchanged.
