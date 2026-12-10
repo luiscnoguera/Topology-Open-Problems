@@ -330,11 +330,39 @@ theorem dense_lift_of_image_interior (p : S → T)
 
 #print axioms lindelof_residual
 #print axioms dense_lift_of_image_interior
+
+/-- Countable dense observations and countable dense fiber witnesses
+give a countable dense set in the entire domain. This extends the open-map
+sufficient condition of the P1011 fiber-transfer extraction. -/
+theorem separable_of_image_interior (p : S → T)
+    (h : ∀ U : Set S, IsOpen U → U.Nonempty →
+      ∃ V : Set T, IsOpen V ∧ V.Nonempty ∧ V ⊆ p '' U)
+    (J : Set T) (hJ : J.Countable) (hd : Dense J)
+    (hFib : ∀ y : T, ∃ D : Set S, D.Countable ∧ p ⁻¹' {y} ⊆ closure D) :
+    ∃ W : Set S, W.Countable ∧ Dense W := by
+  classical
+  choose D hD hcl using hFib
+  letI : Countable J := hJ.to_subtype
+  let W : Set S := ⋃ a : J, D a.val
+  have hW : W.Countable := Set.countable_iUnion (fun a : J => hD a.val)
+  have hpre : p ⁻¹' J ⊆ closure W := by
+    intro x hx
+    let a : J := ⟨p x,hx⟩
+    have hmem : x ∈ p ⁻¹' {a.val} := by rfl
+    have hs : D a.val ⊆ W := Set.subset_iUnion (fun a : J => D a.val) a
+    exact closure_mono hs (hcl a.val hmem)
+  refine ⟨W,hW,?_⟩
+  intro x
+  exact (closure_minimal hpre isClosed_closure) (dense_lift_of_image_interior p h J hd x)
+
+#print axioms separable_of_image_interior
+
 end FiberObservation
 
 namespace BernsteinFibers
 open Set Topology TopologicalSpace Prod.Lex
 variable {B : Set ℝ}
+local instance (B : Set ℝ) : TopologicalSpace (X B) := Preorder.topology _
 
 /-- Recover the P20 Lindelöf mechanism from the generic residual theorem. -/
 theorem lindelof_via_observation
