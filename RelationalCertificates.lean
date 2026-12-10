@@ -12530,3 +12530,40 @@ theorem coordinate_rank_iff {F : Type} (r : ℕ) (hr : 0<r)
 #print axioms dual_signature_bridge
 #print axioms coordinate_rank_iff
 end PersistenceCertificates.RankCycles
+
+
+namespace PersistenceCertificates.RankCycles
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Exact cost-feasibility reduction for an arbitrary finite set of
+reads under guaranteed birth and the explicit signature bridge. -/
+theorem rank_read_certificate {P V F W : Type} [PartialOrder P] [Fintype P]
+    [DecidableEq P] [LinearOrder V] [AddCommGroup W] [Module K W]
+    {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (S : Set P) (s : F → W) (face : F → P) (v : P → W)
+    (Bad : Set P → Prop) (hm : ∀ A D, A⊆D → Bad A → Bad D)
+    (bridge : ∀ A, Bad A ↔ AffineBad s {i | face i ∉ A})
+    (hpos : ∃ φ : Module.Dual K W, φ ≠ 0) (a b : V)
+    (hbirth : S⊆sublevel (hi u) a)
+    (hne : ∀ q∈R, b<f q → ∃ i, q≤face i)
+    (hsame : ∀ q∈R, b<f q → ∀ i, q≤face i → s i=v q) :
+    (∀ g, Admissible l u g → (∀ p∈R, g p=f p) →
+      S⊆sublevel g a ∧ ¬ Bad (sublevel g b)) ↔
+    Submodule.span K (rows s {i | b < lo l (face i)}) ⊔
+      Submodule.span K (rows v {q | q∈R ∧ b<f q}) = ⊤ := by
+  have he : (∀ g, Admissible l u g → (∀ p∈R, g p=f p) →
+      S⊆sublevel g a ∧ ¬ Bad (sublevel g b)) ↔
+      (∀ g, Admissible (Joint.tight l f R) (Joint.tight u f R) g →
+      S⊆sublevel g a ∧ ¬ Bad (sublevel g b)) := by
+    simp only [Joint.tight_read_iff hf,and_imp]
+  rw [he,robust_rank (Joint.tight_admissible hf R) S s face Bad hm bridge hpos,
+    reading_span hf R face s v b hne hsame]
+  have hb : S⊆sublevel (hi (Joint.tight u f R)) a := by
+    intro p hp
+    exact (Joint.early_read hf R p a).mpr (Or.inl (hbirth hp))
+  simp only [hb,true_and]
+
+#print axioms rank_read_certificate
+end PersistenceCertificates.RankCycles
