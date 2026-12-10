@@ -9006,3 +9006,84 @@ theorem clopen_universal_detector {X : Type clopenU} [TopologicalSpace X]
 #print axioms indiscrete_compresses
 #print axioms clopen_universal_detector
 end FunctionCertificates
+
+
+namespace BranchCategory.FiniteMixedSums
+open Set MixedCuts WellOrderClassification
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem mixed_sequences (A : Set ℝ) (h : ¬ OneSided A) :
+    ∃ up down : ℕ → A, StrictMono up ∧ StrictAnti down := by
+  classical
+  have hlt : ¬ WellFounded ((· < ·) : A → A → Prop) := fun hw => h (Or.inl hw)
+  have hgt : ¬ WellFounded ((· > ·) : A → A → Prop) := fun hw => h (Or.inr hw)
+  rw [WellFounded.wellFounded_iff_no_descending_seq] at hlt hgt
+  push_neg at hlt hgt
+  obtain ⟨down,hd⟩ := hlt
+  obtain ⟨up,hu⟩ := hgt
+  exact ⟨up,down,strictMono_nat_of_lt_succ hu,strictAnti_nat_of_succ_lt hd⟩
+
+theorem mixed_quotient_obstructions (A : Set ℝ) (h : ¬ OneSided A)
+    {J : Type} [LinearOrder J] (q : A → J) (hJ : OneSided J)
+    (hF : ∀ j, OneSided {x : A // q x = j}) :
+    ¬ ConvexQuotient.EmbedsIndex A J ∧
+      ∀ j, ¬ ConvexQuotient.EmbedsFiber q j := by
+  obtain ⟨up,down,hu,hd⟩ := mixed_sequences A h
+  constructor
+  · rintro ⟨g,_,hg⟩
+    exact no_mixed_embedding up down hu hd hJ g (fun {x y} hxy => (hg x y).mp hxy)
+  · intro j
+    rintro ⟨g,_,hq,hg⟩
+    exact no_mixed_embedding up down hu hd (hF j) (fun x => ⟨g x,hq x⟩)
+      (fun {x y} hxy => (hg x y).mp hxy)
+
+theorem P28_mixed_onesided_sum (A : Set ℝ) (ha : A.Nonempty)
+    (h : ¬ OneSided A) {J : Type} [LinearOrder J]
+    (q : A → J) (hs : Function.Surjective q) (hm : Monotone q)
+    (hJ : OneSided J) (hF : ∀ j, OneSided {x : A // q x = j}) :
+    Representable A := by
+  obtain ⟨hindex,hfiber⟩ := mixed_quotient_obstructions A h q hJ hF
+  exact ConvexQuotient.P28_convex_quotient q ha hs hm hindex hfiber
+
+theorem P28_finite_onesided_classification (A : Set ℝ) (ha : A.Nonempty)
+    (n : ℕ) (q : A → Fin (n+1)) (hs : Function.Surjective q) (hm : Monotone q)
+    (hF : ∀ j, OneSided {x : A // q x = j}) :
+    Representable A ↔ ¬ Two A ∧ ¬ Omega A ∧ ¬ OmegaStar A := by
+  classical
+  constructor
+  · rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    refine ⟨?_,?_,?_⟩
+    · rintro ⟨a,b,hab,hall⟩
+      exact FiniteCuts.two_point_obstruction a b hab hall L hR hN
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omega_obstruction A L hR hN e he
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omegaStar_obstruction A L hR hN e he
+  · rintro ⟨hTwo,hOm,hOms⟩
+    by_cases h : OneSided A
+    · rcases h with hw | hw
+      · exact (wellorder_classification A ha hw).mpr ⟨hTwo,hOm⟩
+      · exact (dual_wellorder_classification A ha hw).mpr ⟨hTwo,hOms⟩
+    · exact P28_mixed_onesided_sum A ha h q hs hm (Or.inl (InvImage.wf Fin.val Nat.lt_wfRel.wf)) hF
+
+theorem P28_two_opposite_blocks (A : Set ℝ) (q : A → Fin 2)
+    (hs : Function.Surjective q) (hm : Monotone q)
+    (h0 : WellFounded ((· < ·) : {x : A // q x = 0} → {x : A // q x = 0} → Prop))
+    (h1 : WellFounded ((· > ·) : {x : A // q x = 1} → {x : A // q x = 1} → Prop))
+    (h : ¬ OneSided A) : Representable A := by
+  obtain ⟨a,_⟩ := hs 0
+  apply P28_mixed_onesided_sum A ⟨a.val,a.property⟩ h q hs hm
+    (Or.inl (InvImage.wf Fin.val Nat.lt_wfRel.wf))
+  intro j
+  fin_cases j
+  · exact Or.inl h0
+  · exact Or.inr h1
+
+#print axioms mixed_sequences
+#print axioms mixed_quotient_obstructions
+#print axioms P28_mixed_onesided_sum
+#print axioms P28_finite_onesided_classification
+#print axioms P28_two_opposite_blocks
+end BranchCategory.FiniteMixedSums
