@@ -4578,7 +4578,7 @@ theorem ccc_convex_cover (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
           obtain ⟨y,hy,hyx⟩ := hneg
           exact ((hS B (hM hB)).2.1).out hy hz ⟨hyx.le,hz'.le⟩
         obtain ⟨e,he,hxe⟩ := hE U x hxA
-        let t : D U ∪ E U := ⟨e,Or.inr he⟩
+        let t : ↥(D U ∪ E U) := ⟨e,Or.inr he⟩
         obtain ⟨z,hzV,hzB⟩ := (hVT U t).2
         have hxV' : x∈V U t :=
           ((hS _ (hVT U t).1).2.1).out hzV (hxV U t) ⟨hr z hzB,hxe⟩
@@ -4681,11 +4681,17 @@ theorem go_dense_repair [T1Space X] (hGO : ConvexLocal X) (hc : ConePruning.CCC 
 theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
     (hGO : ConvexLocal X) (hc : ConePruning.CCC X) : SeparableWitness X := by
   let t : TopologicalSpace X := Preorder.topology X
-  have ht : ‹TopologicalSpace X› ≤ t := by
-    apply TopologicalSpace.le_generateFrom
-    rintro U ⟨a,rfl | rfl⟩
-    · exact (hGO.1 a).1
-    · exact (hGO.1 a).2
+  have ht : ∀ V : Set X, @IsOpen X t V → IsOpen V := by
+    intro V hv
+    change TopologicalSpace.GenerateOpen _ V at hv
+    induction hv with
+    | basic U hU =>
+      rcases hU with ⟨a,rfl | rfl⟩
+      · exact (hGO.1 a).1
+      · exact (hGO.1 a).2
+    | univ => exact isOpen_univ
+    | inter U W hU hW ihU ihW => exact ihU.inter ihW
+    | sUnion S hS ih => exact isOpen_sUnion ih
   have hccc : @ConePruning.CCC X t := by
     intro U hU hd
     exact hc U (fun V hV => ⟨ht V (hU V hV).1,(hU V hV).2⟩) hd
@@ -4701,7 +4707,7 @@ theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
     letI : OrderTopology X := ⟨rfl⟩
     obtain ⟨x,hx⟩ := hne
     exact mem_closure_iff.mp (hD x) (Ioo a b) isOpen_Ioo hx
-  exact go_dense_repair hGO hc D hDc hIntervals
+  exact @go_dense_repair X ‹LinearOrder X› ‹TopologicalSpace X› ‹T1Space X› hGO hc D hDc hIntervals
 
 /-- The forward direction of P10, under the standard LOTS
 formulation of the Souslin hypothesis. -/
