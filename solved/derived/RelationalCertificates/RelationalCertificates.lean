@@ -8367,3 +8367,67 @@ theorem universal_detector_characterization {Z : Type*} [TopologicalSpace Z]
 #print axioms GenericExtension.add_embedding
 #print axioms universal_detector_characterization
 end FunctionCertificates
+
+
+namespace BranchCategory.ConvexQuotient
+open Set
+
+/-- Order embeddings of a well-order into itself cannot move any point
+strictly to the left. The induction uses the original well-founded order. -/
+theorem monotone_self_ge {L : Type} [LinearOrder L]
+    (hw : WellFounded ((· < ·) : L → L → Prop))
+    (g : L → L) (hg : StrictMono g) : ∀ x, x ≤ g x := by
+  intro x
+  induction x using hw.induction with
+  | h x ih =>
+    by_contra hn
+    have hlt : g x < x := lt_of_not_ge hn
+    exact (not_lt_of_ge (ih (g x) hlt)) (hg hlt)
+
+/-- All real well-orders of successor type with at least three points
+admit the required nondegenerate representation: split off the last point.
+This applies to infinite successor ordinals as well as finite orders. -/
+theorem P28_wellorder_max (A : Set ℝ) (hw : WellFounded ((· < ·) : A → A → Prop))
+    (m : A) (hm : ∀ x : A, x ≤ m)
+    (a b c : A) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  classical
+  let q : A → Bool := fun x => decide (x=m)
+  have hother : ∃ x : A, x≠m := by
+    by_cases ha : a=m
+    · exact ⟨b,fun h => hab (ha.trans h.symm)⟩
+    · exact ⟨a,ha⟩
+  obtain ⟨d,hd⟩ := hother
+  have hsurj : Function.Surjective q := by
+    intro j
+    cases j
+    · exact ⟨d,by simp [q,hd]⟩
+    · exact ⟨m,by simp [q]⟩
+  have hmono : Monotone q := by
+    intro x y hxy
+    by_cases hx : x=m
+    · have hy : y = m := le_antisymm (hm y) (by simpa only [hx] using hxy)
+      simp [q,hx,hy]
+    · simp [q,hx]
+  apply P28_convex_quotient q ⟨m.val,m.property⟩ hsurj hmono
+  · rintro ⟨g,hg,_⟩
+    cases ha : g a <;> cases hb : g b <;> cases hc : g c <;>
+      first
+      | exact hab (hg (ha.trans hb.symm))
+      | exact hac (hg (ha.trans hc.symm))
+      | exact hbc (hg (hb.trans hc.symm))
+  · intro j
+    rintro ⟨g,hg,hq,ho⟩
+    have hs : StrictMono g := fun x y h => (ho x y).mp h
+    cases j
+    · have hgm : g m=m := le_antisymm (hm (g m)) (monotone_self_ge hw g hs m)
+      have hh := hq m
+      simp [q,hgm] at hh
+    · have hga : g a=m := by simpa [q] using hq a
+      have hgb : g b=m := by simpa [q] using hq b
+      exact hab (hg (hga.trans hgb.symm))
+
+#print axioms monotone_self_ge
+#print axioms P28_wellorder_max
+end BranchCategory.ConvexQuotient
