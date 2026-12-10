@@ -3497,7 +3497,10 @@ theorem cutCell_open_or_singleton (F : Finset ℝ) (x : ℝ) :
           exact ⟨⟨fun h'' => False.elim (not_lt_of_ge hy'.le h''),fun h'' => False.elim (h h'')⟩,
             ⟨fun _ => h',fun _ => hy'⟩⟩
     rw [he]
-    exact isOpen_iInter_of_finite (fun a => by split_ifs <;> exact isOpen_Iio <|> exact isOpen_Ioi)
+    exact isOpen_iInter_of_finite (fun a => by
+      split_ifs
+      · exact isOpen_Iio
+      · exact isOpen_Ioi)
 
 /-- Countable disjoint convex cells covering an arbitrary open
 subset of the real line, with compact closure inside that open
@@ -3509,12 +3512,12 @@ theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<�
       ∀ B∈P, B.Nonempty ∧ OrdConnected B ∧
         (IsOpen B ∨ ∃ x : ℝ, B={x}) ∧
         IsCompact (closure B) ∧ closure B⊆O ∧
-        ∀ x∈closure B, ∀ y∈closure B, dist x y≤ε := by
+        ∀ x∈closure B, ∀ y∈closure B, dist x y ≤ ε := by
   classical
   obtain ⟨p,hp⟩ := exists_surjective_nat (ℚ × ℚ)
   let a (n : ℕ) : ℝ := (p n).1
   let b (n : ℕ) : ℝ := (p n).2
-  let Good (n : ℕ) : Prop := Icc (a n) (b n)⊆O ∧ b n-a n≤ε
+  let Good (n : ℕ) : Prop := Icc (a n) (b n)⊆O ∧ b n - a n ≤ ε
   let U (n : ℕ) : Set ℝ := if Good n then Ioo (a n) (b n) else ∅
   let F (n : ℕ) : Finset ℝ :=
     (Finset.range (n+1)).image a ∪ (Finset.range (n+1)).image b
@@ -3522,7 +3525,7 @@ theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<�
     Finset.mem_union_left _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
   have hFb (n : ℕ) : b n∈F n :=
     Finset.mem_union_right _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
-  have hFm {n m : ℕ} (h : n≤m) : F n⊆F m := by
+  have hFm {n m : ℕ} (h : n ≤ m) : F n⊆F m := by
     intro x hx
     rcases Finset.mem_union.mp hx with ha | hb
     · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp ha
@@ -3531,7 +3534,7 @@ theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<�
     · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hb
       exact Finset.mem_union_right _ (Finset.mem_image.mpr
         ⟨k,Finset.mem_range.mpr (by have := Finset.mem_range.mp hk; omega),rfl⟩)
-  have hconst {n m : ℕ} (hnm : n≤m) {x y : ℝ} (hy : y∈CutCell (F m) x) :
+  have hconst {n m : ℕ} (hnm : n ≤ m) {x y : ℝ} (hy : y∈CutCell (F m) x) :
       (y∈U n ↔ x∈U n) := by
     have hya := (hy (a n) (hFm hnm (hFa n))).2
     have hyb := (hy (b n) (hFm hnm (hFb n))).1
@@ -3561,7 +3564,7 @@ theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<�
         linarith
     exact ⟨n,by simp only [U,if_pos hg,mem_Ioo,ha,hb]; exact ⟨hq2,hs1⟩⟩
   let Q (n : ℕ) : Set (Set ℝ) :=
-    {B | ∃ x∈U n, (∀ k<n,x∉U k) ∧ B=CutCell (F n) x}
+    {B | ∃ x∈U n, (∀ k < n, x ∉ U k) ∧ B=CutCell (F n) x}
   let P := ⋃ n,Q n
   refine ⟨P,Set.countable_iUnion (fun n => (cutCell_countable (F n)).mono ?_),?_,?_,?_⟩
   · rintro B ⟨x,_,_,rfl⟩
@@ -3830,7 +3833,7 @@ theorem countable_repair_scheme {A D : Set ℝ} (hne : A.Nonempty)
   have hp : 0<dist y x := dist_pos.mpr hn
   obtain ⟨n,hn'⟩ := exists_nat_gt (1/dist y x)
   have hbound := (hSmall n).2.2 y (subset_closure (hy.2 (n+1))) x (hx n)
-  have hpos : 0<(n : ℝ)+1 := by positivity
+  have hpos : 0 < (n : ℝ)+1 := by positivity
   have h1 : 1 < (n : ℝ)*dist y x := (div_lt_iff₀ hp).mp hn'
   have h2 : dist y x*((n : ℝ)+1)≤1 := (le_div_iff₀ hpos).mp hbound
   nlinarith
