@@ -2703,13 +2703,15 @@ theorem herRelSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
   · intro ha B hB
     exact (relSep_iff_relativeFiberWitness f B (hf B hB)).mpr (ha B hB)
 
-theorem relCCC_of_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+universe w
+
+theorem relCCC_of_relativeFiberWitness {X T : Type w} [TopologicalSpace X]
     (f : X → T) (A : Set X) (h : ∀ t : T, RelCCC (A ∩ f ⁻¹' {t}))
     (hw : RelativeFiberWitness f A) : RelCCC A := by
   obtain ⟨J,hJ,hcl⟩ := hw
   letI : Countable J := hJ.to_subtype
   let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
-  apply relCCC_dense_traces A B (fun _ => inter_subset_left) _ (fun (t : J) => h t.val)
+  apply relCCC_dense_traces (J := J) A B (fun _ => inter_subset_left) _ (fun t => h t.val)
   apply hcl.trans
   apply closure_mono
   intro x hx
@@ -2835,7 +2837,7 @@ theorem group_HS (p : I → E) (hp : Function.Injective p) (a : Space p) :
     exact hF x (by simpa using hh)
   exact ⟨A,Subset.rfl,F.finite_toSet.countable.mono hs,subset_closure⟩
 
-def baseIndex (p : I → E) (e : E) : Idem (Space p) :=
+noncomputable def baseIndex (p : I → E) (e : E) : Idem (Space p) :=
   ⟨base p e,base_idem p e⟩
 
 theorem idem_HS (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
@@ -2849,23 +2851,21 @@ theorem idem_HS (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
   rw [← he]
   exact herRelSep_image (baseIndex p) hcont _ hHS
 
+def idemProd (p : I → E) (a b : Idem (Space p)) : Idem (Space p) :=
+  ⟨a.val*b.val,by
+    rcases idempotents_product_select p a b with h|h
+    · rw [h]; exact a.property
+    · rw [h]; exact b.property⟩
+
+omit [TopologicalSpace E] in
 theorem idem_local_meet (p : I → E) (V : Set (Idem (Space p))) :
-    ∀ a∈V, ∀ b∈V,
-      (⟨a.val*b.val,by
-        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
-          exact Subtype.property _⟩ : Idem (Space p)) ∈ V := by
+    ∀ a∈V, ∀ b∈V, idemProd p a b ∈ V := by
   intro a ha b hb
   rcases idempotents_product_select p a b with h|h
-  · have he : (⟨a.val*b.val,by
-        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
-          exact Subtype.property _⟩ : Idem (Space p)) = a := Subtype.ext h
-    rw [he]
-    exact ha
-  · have he : (⟨a.val*b.val,by
-        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
-          exact Subtype.property _⟩ : Idem (Space p)) = b := Subtype.ext h
-    rw [he]
-    exact hb
+  · have he : idemProd p a b = a := Subtype.ext h
+    rw [he]; exact ha
+  · have he : idemProd p a b = b := Subtype.ext h
+    rw [he]; exact hb
 
 end Topology
 
