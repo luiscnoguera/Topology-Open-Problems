@@ -68,6 +68,7 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 | [P1010 — conjetura de igualdad](solved/derived/P1010Equality/README.md) | Contraejemplo exacto: λ = 1 y Λ = 15/14. La pregunta de comparación general no se decide con este ejemplo. |
 | [P365 — cociente común](research/ch16-common-quotient-and-P28-cofinal.md) | Si un producto de compactos Hausdorff es perfecto, todo cociente Hausdorff común de sus factores es metrizable. |
 | [Cap. 49, 5.3 — certificados de persistencia](solved/derived/RelationalCertificates/Ch49RobustPersistence.md) | Criterio necesario y suficiente y costo mínimo de certificar un ciclo en filtraciones por intervalos sobre superficies cerradas; las correlaciones requieren otro criterio. |
+| [Cap. 49, 5.3 — independencia de dos ciclos persistentes](solved/derived/RelationalCertificates/Ch49JointPersistence.md) | Costo mínimo exacto de un certificado conjunto por intervalos en superficies cerradas: aparición y exclusión de hasta seis rellenos; caso de caras mediante firmas binarias. |
 | [P1144 — aproximación de espacios de soluciones](research/P1144-compatible-approximation.md) | Pegado por coincidencia de aproximantes o intersección compatible de velocidades; inclusiones semicontinuas superiores localmente acotadas con valores compactos convexos. |
 
 [Más resultados derivados](solved/derived/README.md) · [Marco de certificados](research/common-certificate-framework.md)

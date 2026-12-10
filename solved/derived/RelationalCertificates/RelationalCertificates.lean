@@ -10945,3 +10945,531 @@ theorem two_fillings {F : Type} (adj : F → F → Prop)
 #print axioms robust_iff
 #print axioms two_fillings
 end PersistenceCertificates
+
+
+namespace PersistenceCertificates.JointCycles
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+variable {P V : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+
+/-- The three predicates represent the three nonzero coefficient vectors
+of F2^2. Identification with simplicial homology is a mathematical input. -/
+theorem three_robust {l u f : P → V} (hf : Admissible l u f)
+    (S T : Set P) (B : Fin 3 → Set P → Prop)
+    (hm : ∀ i A D, A ⊆ D → B i A → B i D) (a b : V) :
+    (∀ g, Admissible l u g →
+      S ∪ T ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)) ↔
+      S ∪ T ⊆ sublevel (hi u) a ∧ ∀ i, ¬ B i (sublevel (lo l) b) := by
+  simpa only [not_exists] using
+    (robust_iff hf (S ∪ T) (fun A => ∃ i, B i A)
+      (fun A D h ⟨i,hi'⟩ => ⟨i,hm i A D h hi'⟩) a b)
+
+theorem complement_equations (a b : Bool) : xor (!a) (!b) = xor a b := by
+  cases a <;> cases b <;> decide
+
+def Equations {F : Type} (adj : F → F → Prop) (z : F → F → Bool)
+    (x : F → Bool) : Prop :=
+  ∀ a b, adj a b → xor (x a) (x b) = z a b
+
+def DualFills {F : Type} (adj : F → F → Prop) (z : F → F → Bool)
+    (A : Set F) : Prop :=
+  ∃ x : F → Bool, Equations adj z x ∧ ∀ a, x a = true → a ∈ A
+
+theorem dual_two_supports {F : Type} (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ x y, adj x y → h x = h y) → ∀ x y, h x = h y)
+    (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Equations adj z x)
+    (A : Set F) :
+    DualFills adj z A ↔
+      ({a | x a = true} : Set F) ⊆ A ∨ ({a | x a = false} : Set F) ⊆ A := by
+  constructor
+  · rintro ⟨y,hy,hs⟩
+    rcases two_fillings adj conn o z x y hx hy with he | he
+    · left
+      subst y
+      exact hs
+    · right
+      intro a ha
+      apply hs
+      rw [he]
+      change x a = false at ha
+      simp [ha]
+  · rintro (h | h)
+    · exact ⟨x,hx,h⟩
+    · refine ⟨fun a => !(x a),?_,?_⟩
+      · intro a b hab
+        exact (complement_equations (x a) (x b)).trans (hx a b hab)
+      · intro a ha
+        apply h
+        change x a = false
+        simpa using ha
+
+theorem dual_no_support {F : Type} (adj : F → F → Prop)
+    (z : F → F → Bool) (h : ¬ ∃ x, Equations adj z x) (A : Set F) :
+    ¬ DualFills adj z A := by
+  rintro ⟨x,hx,_⟩
+  exact h ⟨x,hx⟩
+
+variable [DecidableEq P]
+
+def lowerRead (l f : P → V) (R : Finset P) (p : P) : V :=
+  if p ∈ R then f p else l p
+
+def upperRead (u f : P → V) (R : Finset P) (p : P) : V :=
+  if p ∈ R then f p else u p
+
+omit [Fintype P] in
+theorem read_admissible {l u f : P → V} (hf : Admissible l u f) (R : Finset P) :
+    Admissible (lowerRead l f R) (upperRead u f R) f := by
+  refine ⟨hf.1,fun p => ?_⟩
+  by_cases hp : p ∈ R
+  · simp [lowerRead,upperRead,hp]
+  · simpa [lowerRead,upperRead,hp] using hf.2 p
+
+omit [Fintype P] in
+theorem read_iff {l u f g : P → V} (hf : Admissible l u f) (R : Finset P) :
+    Admissible (lowerRead l f R) (upperRead u f R) g ↔
+    Admissible l u g ∧ ∀ p ∈ R, g p = f p := by
+  constructor
+  · intro hg
+    have he : ∀ p ∈ R, g p = f p := by
+      intro p hp
+      have h := hg.2 p
+      simp [lowerRead,upperRead,hp] at h
+      exact le_antisymm h.2 h.1
+    refine ⟨⟨hg.1,fun p => ?_⟩,he⟩
+    by_cases hp : p ∈ R
+    · rw [he p hp]; exact hf.2 p
+    · simpa [lowerRead,upperRead,hp] using hg.2 p
+  · rintro ⟨hg,he⟩
+    refine ⟨hg.1,fun p => ?_⟩
+    by_cases hp : p ∈ R
+    · simp [lowerRead,upperRead,hp,he p hp]
+    · simpa [lowerRead,upperRead,hp] using hg.2 p
+
+omit [DecidableEq P] in
+theorem hi_at (u : P → V) (p : P) (a : V) :
+    hi u p ≤ a ↔ ∃ q, p ≤ q ∧ u q ≤ a := by
+  classical
+  unfold hi
+  rw [Finset.inf'_le_iff]
+  simp
+
+omit [DecidableEq P] in
+theorem lo_after (l : P → V) (p : P) (b : V) :
+    b < lo l p ↔ ∃ q, q ≤ p ∧ b < l q := by
+  classical
+  unfold lo
+  rw [← not_le, Finset.sup'_le_iff]
+  push_neg
+  simp
+
+theorem birth_read {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (p : P) (a : V) :
+    hi (upperRead u f R) p ≤ a ↔
+    hi u p ≤ a ∨ ∃ q ∈ R, p ≤ q ∧ f q ≤ a := by
+  rw [hi_at,hi_at]
+  constructor
+  · rintro ⟨q,hpq,hq⟩
+    by_cases hR : q ∈ R
+    · exact Or.inr ⟨q,hR,hpq,by simpa [upperRead,hR] using hq⟩
+    · exact Or.inl ⟨q,hpq,by simpa [upperRead,hR] using hq⟩
+  · rintro (⟨q,hpq,hq⟩ | ⟨q,hR,hpq,hq⟩)
+    · refine ⟨q,hpq,?_⟩
+      by_cases hR : q ∈ R
+      · simpa [upperRead,hR] using (hf.2 q).2.trans hq
+      · simpa [upperRead,hR] using hq
+    · exact ⟨q,hpq,by simpa [upperRead,hR] using hq⟩
+
+theorem death_read {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (p : P) (b : V) :
+    b < lo (lowerRead l f R) p ↔
+    b < lo l p ∨ ∃ q ∈ R, q ≤ p ∧ b < f q := by
+  rw [lo_after,lo_after]
+  constructor
+  · rintro ⟨q,hqp,hq⟩
+    by_cases hR : q ∈ R
+    · exact Or.inr ⟨q,hR,hqp,by simpa [lowerRead,hR] using hq⟩
+    · exact Or.inl ⟨q,hqp,by simpa [lowerRead,hR] using hq⟩
+  · rintro (⟨q,hqp,hq⟩ | ⟨q,hR,hqp,hq⟩)
+    · refine ⟨q,hqp,?_⟩
+      by_cases hR : q ∈ R
+      · simpa [lowerRead,hR] using hq.trans_le (hf.2 q).1
+      · simpa [lowerRead,hR] using hq
+    · exact ⟨q,hqp,by simpa [lowerRead,hR] using hq⟩
+
+/-- Bs is the list of ALL global filling supports of the three
+nonzero combinations (at most six on a connected closed surface).
+The exact boundary-to-support bridge is stated separately. -/
+def Bad (Bs : Finset (Finset P)) (A : Set P) : Prop :=
+  ∃ B ∈ Bs, (↑B : Set P) ⊆ A
+
+omit [PartialOrder P] [Fintype P] [DecidableEq P] in
+theorem bad_mono (Bs : Finset (Finset P)) (A D : Set P)
+    (h : A ⊆ D) : Bad Bs A → Bad Bs D := by
+  rintro ⟨B,hB,hs⟩
+  exact ⟨B,hB,hs.trans h⟩
+
+def Covers {I O : Type} (hit : I → O → Prop) (Oset : Finset O) (R : Finset I) : Prop :=
+  ∀ o ∈ Oset, ∃ q ∈ R, hit q o
+
+instance {I O : Type} (hit : I → O → Prop) [DecidableRel hit]
+    (Oset : Finset O) (R : Finset I) : Decidable (Covers hit Oset R) := by
+  unfold Covers
+  infer_instance
+
+noncomputable def obligations (l u : P → V) (S : Finset P) (Bs : Finset (Finset P))
+    (a b : V) : Finset (P ⊕ Finset P) := by
+  classical
+  exact (S.filter (fun p => ¬ hi u p ≤ a)).image Sum.inl ∪
+    (Bs.filter (fun B => ∀ p ∈ B, lo l p ≤ b)).image Sum.inr
+
+def hits (f : P → V) (a b : V) (q : P) : P ⊕ Finset P → Prop
+  | .inl p => p ≤ q ∧ f q ≤ a
+  | .inr B => ∃ p ∈ B, q ≤ p ∧ b < f q
+
+theorem obligations_iff {l u f : P → V} (hf : Admissible l u f)
+    (S : Finset P) (Bs : Finset (Finset P)) (a b : V) (R : Finset P) :
+    (∀ g, Admissible l u g → (∀ p ∈ R, g p = f p) →
+      (↑S : Set P) ⊆ sublevel g a ∧ ¬ Bad Bs (sublevel g b)) ↔
+      Covers (hits f a b) (obligations l u S Bs a b) R := by
+  classical
+  have h0 := robust_iff (read_admissible hf R) (↑S : Set P) (Bad Bs) (bad_mono Bs) a b
+  have h1 : (∀ g, Admissible l u g → (∀ p ∈ R, g p = f p) →
+      (↑S : Set P) ⊆ sublevel g a ∧ ¬ Bad Bs (sublevel g b)) ↔
+      (∀ g, Admissible (lowerRead l f R) (upperRead u f R) g →
+      (↑S : Set P) ⊆ sublevel g a ∧ ¬ Bad Bs (sublevel g b)) := by
+    constructor
+    · intro h g hg
+      exact h g ((read_iff hf R).mp hg).1 ((read_iff hf R).mp hg).2
+    · intro h g hg he
+      exact h g ((read_iff hf R).mpr ⟨hg,he⟩)
+  rw [h1,h0]
+  constructor
+  · rintro ⟨hbirth,hdeath⟩ o ho
+    cases o with
+    | inl p =>
+      have hp : p ∈ S ∧ ¬ hi u p ≤ a := by simpa [obligations] using ho
+      have hh : hi (upperRead u f R) p ≤ a := hbirth hp.1
+      exact ((birth_read hf R p a).mp hh).resolve_left hp.2
+    | inr B =>
+      have hB : B ∈ Bs ∧ ∀ p ∈ B, lo l p ≤ b := by simpa [obligations] using ho
+      have hbad : ¬ ∀ p ∈ B, lo (lowerRead l f R) p ≤ b :=
+        fun h => hdeath ⟨B,hB.1,fun p hp => h p hp⟩
+      push_neg at hbad
+      obtain ⟨p,hp,hp'⟩ := hbad
+      obtain ⟨q,hq,hqp,hq'⟩ := ((death_read hf R p b).mp hp').resolve_left
+        (not_lt_of_ge (hB.2 p hp))
+      exact ⟨q,hq,p,hp,hqp,hq'⟩
+  · intro hc
+    refine ⟨?_,?_⟩
+    · intro p hp
+      change hi (upperRead u f R) p ≤ a
+      apply (birth_read hf R p a).mpr
+      by_cases h : hi u p ≤ a
+      · exact Or.inl h
+      · have ho : Sum.inl p ∈ obligations l u S Bs a b := by
+          have hh : p ∈ S ∧ ¬ hi u p ≤ a := ⟨hp,h⟩
+          simpa [obligations] using hh
+        exact Or.inr (hc _ ho)
+    · rintro ⟨B,hB,hfill⟩
+      by_cases h : ∀ p ∈ B, lo l p ≤ b
+      · have ho : Sum.inr B ∈ obligations l u S Bs a b := by
+          have hh : B ∈ Bs ∧ ∀ p ∈ B, lo l p ≤ b := ⟨hB,h⟩
+          simpa [obligations] using hh
+        obtain ⟨q,hq,p,hp,hqp,hq'⟩ := hc _ ho
+        exact (not_lt_of_ge (hfill hp)) ((death_read hf R p b).mpr
+          (Or.inr ⟨q,hq,hqp,hq'⟩))
+      · push_neg at h
+        obtain ⟨p,hp,hp'⟩ := h
+        exact (not_lt_of_ge (hfill hp)) ((death_read hf R p b).mpr (Or.inl hp'))
+
+/-- A separate explicit bridge identifies the finite family of filling
+supports with the three chain-boundary predicates. -/
+theorem joint_certificate {l u f : P → V} (hf : Admissible l u f)
+    (S T : Finset P) (Bs : Finset (Finset P)) (B : Fin 3 → Set P → Prop)
+    (bridge : ∀ A, Bad Bs A ↔ ∃ i, B i A) (a b : V) (R : Finset P) :
+    (∀ g, Admissible l u g → (∀ p ∈ R, g p = f p) →
+      (↑(S ∪ T) : Set P) ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)) ↔
+      Covers (hits f a b) (obligations l u (S ∪ T) Bs a b) R := by
+  simpa only [bridge,not_exists] using obligations_iff hf (S ∪ T) Bs a b R
+
+section Optimizer
+variable {I O : Type} [DecidableEq I]
+
+def cost (w : I → ℕ) (R : Finset I) : ℕ := ∑ q ∈ R, w q
+
+theorem cover_reduce (hit : I → O → Prop) (Oset : Finset O)
+    (R : Finset I) (h : Covers hit Oset R) :
+    ∃ T ⊆ R, Covers hit Oset T ∧ T.card ≤ Oset.card := by
+  classical
+  choose q hq hhit using fun o : Oset => h o.val o.property
+  let T := Oset.attach.image q
+  refine ⟨T,?_,?_,?_⟩
+  · intro x hx
+    obtain ⟨o,_,rfl⟩ := Finset.mem_image.mp hx
+    exact hq o
+  · intro o ho
+    exact ⟨q ⟨o,ho⟩,Finset.mem_image.mpr ⟨⟨o,ho⟩,Finset.mem_attach _ _,rfl⟩,hhit ⟨o,ho⟩⟩
+  · exact Finset.card_image_le.trans_eq Finset.card_attach
+
+/-- Enumerate all allowed reading subsets of size at most the number
+of obligations, filter by exact coverage, and return the minimum.
+Top means impossible. Natural weights; real positive weights in text. -/
+def coverMin (hit : I → O → Prop) [DecidableRel hit]
+    (Oset : Finset O) (allowed : Finset I) (w : I → ℕ) : WithTop ℕ :=
+  ((allowed.powerset.filter (fun R => R.card ≤ Oset.card ∧ Covers hit Oset R)).image
+    (cost w)).min
+
+theorem coverMin_le (hit : I → O → Prop) [DecidableRel hit]
+    (Oset : Finset O) (allowed : Finset I) (w : I → ℕ)
+    (R : Finset I) (hr : R ⊆ allowed) (hc : Covers hit Oset R) :
+    coverMin hit Oset allowed w ≤ (cost w R : WithTop ℕ) := by
+  obtain ⟨T,ht,hcover,hcard⟩ := cover_reduce hit Oset R hc
+  have hcost : cost w T ≤ cost w R := by
+    unfold cost
+    exact Finset.sum_le_sum_of_subset ht
+  unfold coverMin
+  apply le_trans (Finset.min_le (Finset.mem_image.mpr ⟨T,?_,rfl⟩))
+    (WithTop.coe_le_coe.mpr hcost)
+  exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (ht.trans hr),hcard,hcover⟩
+
+omit [DecidableEq I] in
+theorem coverMin_attained (hit : I → O → Prop) [DecidableRel hit]
+    (Oset : Finset O) (allowed : Finset I) (w : I → ℕ) (n : ℕ)
+    (hn : coverMin hit Oset allowed w = (n : WithTop ℕ)) :
+    ∃ R ⊆ allowed, Covers hit Oset R ∧ R.card ≤ Oset.card ∧ cost w R = n := by
+  unfold coverMin at hn
+  obtain ⟨R,hR,he⟩ := Finset.mem_image.mp (Finset.mem_of_min hn)
+  have hh := Finset.mem_filter.mp hR
+  exact ⟨R,Finset.mem_powerset.mp hh.1,hh.2.2,hh.2.1,he⟩
+
+theorem coverMin_impossible (hit : I → O → Prop) [DecidableRel hit]
+    (Oset : Finset O) (allowed : Finset I) (w : I → ℕ) :
+    coverMin hit Oset allowed w = ⊤ ↔
+      ¬ ∃ R ⊆ allowed, Covers hit Oset R := by
+  constructor
+  · rintro h ⟨R,hR,hc⟩
+    have hh := coverMin_le hit Oset allowed w R hR hc
+    rw [h] at hh
+    exact (WithTop.coe_ne_top (a:=cost w R)) (top_le_iff.mp hh)
+  · intro h
+    unfold coverMin
+    apply Finset.min_eq_top.mpr
+    apply Finset.eq_empty_iff_forall_not_mem.mpr
+    intro n hn
+    obtain ⟨R,hR,_⟩ := Finset.mem_image.mp hn
+    have hh := Finset.mem_filter.mp hR
+    exact h ⟨R,Finset.mem_powerset.mp hh.1,hh.2.2⟩
+
+end Optimizer
+
+/-- Concrete tetrahedron: the six filling supports for boundaries of
+F0, F1 and their sum. All faces are late and birth is guaranteed. -/
+def tetFill (i : Fin 6) : Finset (Fin 4) :=
+  if i = 0 then {0} else if i = 1 then {1,2,3} else if i = 2 then {1}
+  else if i = 3 then {0,2,3} else if i = 4 then {0,1} else {2,3}
+
+def tetHit (q : Fin 4) (i : Fin 6) : Prop := q ∈ tetFill i
+instance : DecidableRel tetHit := fun q i => inferInstanceAs (Decidable (q ∈ tetFill i))
+
+theorem tet_individual_one :
+    coverMin tetHit {0,1} Finset.univ (fun _ => 1) = (2 : WithTop ℕ) := by decide
+
+theorem tet_individual_two :
+    coverMin tetHit {2,3} Finset.univ (fun _ => 1) = (2 : WithTop ℕ) := by decide
+
+theorem tet_joint :
+    coverMin tetHit Finset.univ Finset.univ (fun _ => 1) = (3 : WithTop ℕ) := by decide
+
+#print axioms three_robust
+#print axioms dual_two_supports
+#print axioms dual_no_support
+#print axioms read_iff
+#print axioms birth_read
+#print axioms death_read
+#print axioms obligations_iff
+#print axioms joint_certificate
+#print axioms cover_reduce
+#print axioms coverMin_le
+#print axioms coverMin_attained
+#print axioms coverMin_impossible
+#print axioms tet_individual_one
+#print axioms tet_individual_two
+#print axioms tet_joint
+
+theorem tet_read01_not_joint :
+    Covers tetHit {0,1} {0,1} ∧ Covers tetHit {2,3} {0,1} ∧
+    ¬ Covers tetHit Finset.univ {0,1} := by decide
+
+#print axioms tet_read01_not_joint
+
+/-- The verified minimizer applied to the actual three-predicate
+certificate, with a stated bridge to all filling supports. -/
+theorem joint_minimum_spec {l u f : P → V} (hf : Admissible l u f)
+    (S T : Finset P) (Bs : Finset (Finset P)) (B : Fin 3 → Set P → Prop)
+    (bridge : ∀ A, Bad Bs A ↔ ∃ i, B i A)
+    (a b : V) [DecidableRel (hits f a b)] (allowed : Finset P) (w : P → ℕ) :
+    let Cert := fun R : Finset P => ∀ g, Admissible l u g →
+      (∀ p ∈ R, g p = f p) →
+      (↑(S ∪ T) : Set P) ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)
+    let m := coverMin (hits f a b) (obligations l u (S ∪ T) Bs a b) allowed w
+    (∀ R ⊆ allowed, Cert R → m ≤ (cost w R : WithTop ℕ)) ∧
+    (∀ n : ℕ, m = (n : WithTop ℕ) →
+      ∃ R ⊆ allowed, Cert R ∧ cost w R = n) ∧
+    (m = ⊤ ↔ ¬ ∃ R ⊆ allowed, Cert R) := by
+  dsimp only
+  refine ⟨?_,?_,?_⟩
+  · intro R hR hc
+    exact coverMin_le _ _ _ _ R hR ((joint_certificate hf S T Bs B bridge a b R).mp hc)
+  · intro n hn
+    obtain ⟨R,hR,hc,_,he⟩ := coverMin_attained _ _ _ _ n hn
+    exact ⟨R,hR,(joint_certificate hf S T Bs B bridge a b R).mpr hc,he⟩
+  · rw [coverMin_impossible]
+    simp only [joint_certificate hf S T Bs B bridge a b]
+
+omit [Fintype P] [DecidableEq P] in
+theorem early_late_disjoint (f : P → V) (a b : V) (hab : a ≤ b)
+    (q p : P) (B : Finset P) :
+    ¬ (hits f a b q (.inl p) ∧ hits f a b q (.inr B)) := by
+  rintro ⟨⟨_,he⟩,_,_,_,hl⟩
+  exact (not_lt_of_ge (he.trans hab)) hl
+
+#print axioms joint_minimum_spec
+#print axioms early_late_disjoint
+
+/-- Boolean coefficients encode the three nonzero pairs over F2. -/
+theorem pair_test {G : Type} [AddZeroClass G] (x y : G) :
+    (∀ s t : Bool, s=true ∨ t=true →
+      (if s then x else 0)+(if t then y else 0)≠0) ↔
+    x≠0 ∧ y≠0 ∧ x+y≠0 := by
+  constructor
+  · intro h
+    exact ⟨by simpa using h true false (Or.inl rfl),
+      by simpa using h false true (Or.inr rfl),
+      by simpa using h true true (Or.inl rfl)⟩
+  · rintro ⟨hx,hy,hxy⟩ s t h
+    cases s <;> cases t <;> simp_all
+
+
+section FiniteDual
+variable {F : Type} [Fintype F]
+def facesOf (x : F → Bool) : Finset F := Finset.univ.filter (fun i => x i=true)
+
+def FaceFills (adj : F → F → Prop) (z : F → F → Bool)
+    (face : F → P) (K : Set P) : Prop :=
+  ∃ x, Equations adj z x ∧ ∀ i, x i=true → face i∈K
+
+omit [Fintype F] in
+theorem complement_solves {adj : F → F → Prop} {z : F → F → Bool}
+    {x : F → Bool} (hx : Equations adj z x) : Equations adj z (fun i => !x i) := by
+  intro i j hij
+  have h := hx i j hij
+  cases hi' : x i <;> cases hj : x j <;> simp_all
+
+omit [PartialOrder P] [Fintype P] in
+theorem dual_two (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Equations adj z x)
+    (face : F → P) (K : Set P) :
+    FaceFills adj z face K ↔
+      Bad { (facesOf x).image face, (facesOf (fun i => !x i)).image face } K := by
+  classical
+  have hs (y : F → Bool) :
+      (↑((facesOf y).image face) : Set P) ⊆ K ↔
+        ∀ i, y i=true → face i∈K := by
+    constructor
+    · intro h i hi'
+      exact h (Finset.mem_image.mpr ⟨i,by simp [facesOf,hi'],rfl⟩)
+    · intro h p hp
+      obtain ⟨i,hi',rfl⟩ := Finset.mem_image.mp hp
+      exact h i (by simpa [facesOf] using hi')
+  constructor
+  · rintro ⟨y,hy,hK⟩
+    rcases two_fillings adj conn o z x y hx hy with h | h
+    · subst y
+      exact ⟨_,by simp,(hs x).mpr hK⟩
+    · subst y
+      exact ⟨_,by simp,(hs (fun i => !x i)).mpr hK⟩
+  · rintro ⟨D,hD,hK⟩
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hD
+    rcases hD with h | h
+    · subst D
+      exact ⟨x,hx,(hs x).mp hK⟩
+    · subst D
+      exact ⟨_,complement_solves hx,(hs (fun i => !x i)).mp hK⟩
+
+omit [PartialOrder P] [Fintype P] [DecidableEq P] [Fintype F] in
+theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
+    (hn : ¬ ∃ x, Equations adj z x) (face : F → P) (K : Set P) :
+    ¬ FaceFills adj z face K := by
+  rintro ⟨x,hx,_⟩
+  exact hn ⟨x,hx⟩
+
+/- Existence of a list of at most six filling supports; the actual
+simplicial-boundary interpretation of the dual equations is external. -/
+omit [PartialOrder P] [Fintype P] in
+theorem dual_family (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : Fin 3 → F → F → Bool) (face : F → P) :
+    ∃ B : Finset (Finset P), B.card≤6 ∧
+      ∀ K : Set P, (∃ i, FaceFills adj (z i) face K) ↔ Bad B K := by
+  classical
+  have h (i : Fin 3) : ∃ B : Finset (Finset P), B.card≤2 ∧
+      ∀ K : Set P, FaceFills adj (z i) face K ↔ Bad B K := by
+    by_cases hsol : ∃ x, Equations adj (z i) x
+    · obtain ⟨x,hx⟩ := hsol
+      refine ⟨{(facesOf x).image face,(facesOf (fun j => !x j)).image face},?_,?_⟩
+      · exact (Finset.card_insert_le _ _).trans (by simp)
+      · exact dual_two adj conn o (z i) x hx face
+    · exact ⟨∅,by simp,fun K => by simp [Bad,dual_none adj (z i) hsol face K]⟩
+  choose B hcard hB using h
+  refine ⟨B 0 ∪ B 1 ∪ B 2,?_,?_⟩
+  · have h01 := Finset.card_union_le (B 0) (B 1)
+    have h012 := Finset.card_union_le (B 0 ∪ B 1) (B 2)
+    have h0 := hcard 0
+    have h1 := hcard 1
+    have h2 := hcard 2
+    omega
+  · intro K
+    simp only [hB,Bad,Finset.mem_union]
+    constructor
+    · rintro ⟨i,D,hD,hK⟩
+      fin_cases i
+      · exact ⟨D,Or.inl (Or.inl hD),hK⟩
+      · exact ⟨D,Or.inl (Or.inr hD),hK⟩
+      · exact ⟨D,Or.inr hD,hK⟩
+    · rintro ⟨D,(hD | hD) | hD,hK⟩
+      · exact ⟨0,D,hD,hK⟩
+      · exact ⟨1,D,hD,hK⟩
+      · exact ⟨2,D,hD,hK⟩
+/-- Integrated construction of at most six filling supports from the
+three dual systems. The only geometric bridge identifies the actual
+chain-boundary predicate with the binary dual equations. -/
+theorem joint_dual_certificate (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : Fin 3 → F → F → Bool) (face : F → P)
+    {l u f : P → V} (hf : Admissible l u f)
+    (S T : Finset P) (B : Fin 3 → Set P → Prop)
+    (geometric : ∀ i A, B i A ↔ FaceFills adj (z i) face A)
+    (a b : V) :
+    ∃ Bs : Finset (Finset P), Bs.card ≤ 6 ∧
+      (∀ A, Bad Bs A ↔ ∃ i, B i A) ∧
+      ∀ R : Finset P,
+        (∀ g, Admissible l u g → (∀ p ∈ R, g p = f p) →
+          (↑(S ∪ T) : Set P) ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)) ↔
+          Covers (hits f a b) (obligations l u (S ∪ T) Bs a b) R := by
+  obtain ⟨Bs,hcard,hB⟩ := dual_family adj conn o z face
+  have bridge (A : Set P) : Bad Bs A ↔ ∃ i, B i A := by
+    rw [← hB A]
+    simp only [geometric]
+  exact ⟨Bs,hcard,bridge,fun R => joint_certificate hf S T Bs B bridge a b R⟩
+
+end FiniteDual
+
+#print axioms joint_dual_certificate
+#print axioms pair_test
+#print axioms dual_family
+end PersistenceCertificates.JointCycles
+

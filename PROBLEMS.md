@@ -69,7 +69,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
 | 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
 | 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
-| 6 | 49 | 493 | Computational topology | PARTIAL — Q5.3 author p.513 / preprint p.512, robust fixed-cycle certificate; other statements not audited |
+| 6 | 49 | 493 | Computational topology | PARTIAL — Q5.3 author p.513 / preprint p.512, robust fixed-cycle and joint two-cycle certificates; other statements not audited |
 | 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
 | 7 | 51 | 561 | ODEs | PARTIAL — P1144/Q4 preprint p.562, compatible approximation; final question page and remaining statements not audited |
 | 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
@@ -393,7 +393,7 @@ P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpin
 
 | Problem | Source and page | Exact scope | Status |
 |---|---|---|---|
-| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact robust fixed-cycle persistence and minimum certificate cost for interval-constrained finite filtrations on closed surfaces; correlations counterexample, reproducible exhaustive tests. [Proof](solved/derived/RelationalCertificates/Ch49RobustPersistence.md). No full topological classification. |
+| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact minimum certificate cost for one fixed persistent cycle and two jointly independent persistent cycles in interval-constrained finite filtrations on closed surfaces; arbitrary simplex inspections and explicit correlation obstruction. [One cycle](solved/derived/RelationalCertificates/Ch49RobustPersistence.md), [two cycles](solved/derived/RelationalCertificates/Ch49JointPersistence.md). No full topological classification. |
 | P1144 | Filippov ch.51 Q4, preprint p.562; final printed question page not verified | Local closure of R_ceu(V) in R_c(V) implies global closure? | PARTIAL — compatible local approximants glue; compatible intersections of local compact convex velocity sets also suffice; global affirmative family for locally bounded USC nonempty compact convex-valued inclusions; scalar counterexample to naive interpolation, not to P1144. [Proof](research/P1144-compatible-approximation.md). General compatibility problem unresolved. |
 
 These are two examined statements, not complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.

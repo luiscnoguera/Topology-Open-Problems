@@ -1,0 +1,82 @@
+# Chapter 49 Q5.3 — minimum joint certificate for two independent persistent cycles
+
+## Scope and earlier results
+
+This is the two-class extension of [Ch49RobustPersistence.md](Ch49RobustPersistence.md), not a solution of the full reconstruction question in Blackmore–Peters, Computational topology, Open Problems in Topology II (2007), Q5.3 (author p.513 / preprint p.512). The earlier source audit and precise question are in that note. Reuse PersistenceCertificates.robust_iff and two_fillings, and the existing mesh/fills/dual routines; no reproof of their previously established core. P1144 unchanged.
+
+Let K triangulate a finite connected closed surface, P its nonempty simplices ordered by face inclusion, a≤b real scales, z1,z2 fixed simplicial 1-cycles over F2. Each simplex p has bounds l(p)≤u(p); admissible filtrations are monotone f:P→R within them. Fix an actual admissible f, an allowed finite set Q⊆P of inspection coordinates, and positive additive costs c(q). A read of q reveals exactly f(q). A reading set R⊆Q is a positive joint certificate if, for EVERY admissible g agreeing with f on R, both cycles exist in K_a(g) and their images in H_1(K_b(g);F2) are linearly independent. Minimize sum_{q∈R} c(q), with infinity if no certificate. This is the instance-specific minimum positive certificate, not adaptive minimax query complexity or an algorithm for discovering the unknown f. All derivations below permit zero costs too; the formal optimizer uses natural-valued weights and exact arithmetic, so positive integer weights and rational weights after common scaling are covered. The written theorem works for arbitrary positive real weights.
+
+## 1. Exact joint envelope equivalence
+
+Let S=supp(z1)∪supp(z2). Tighten bounds at each observed q to f(q), obtaining l_R,u_R. The compatible completions are exactly the monotone functions with these tightened bounds (actual f is a witness). The earlier envelope theorem gives L_R(p)=max_{q≤p} l_R(q) and U_R(p)=min_{p≤q} u_R(q), both admissible. Every compatible g satisfies L_R≤g≤U_R, and K_a(U_R)⊆K_a(g), K_b(g)⊆K_b(L_R).
+
+The three nonzero coefficient pairs over F2 are (1,0),(0,1),(1,1). Independence of two homology classes is equivalent to nonvanishing of z1,z2,z1+z2 in H_1. A cycle represents zero exactly when it is a simplicial boundary. The sum has support within S. Hence the universal certificate is equivalent to S⊆K_a(U_R) and none of the three chains bounds in K_b(L_R). Sufficiency follows from inclusions and monotonicity of the boundary predicate. Necessity uses U_R to test birth and L_R to test all three boundary predicates; both are compatible completions. No need to realize both extrema in a single completion. Equivalently apply robust_iff with S and the monotone predicate “at least one of the three bounds.” This also covers zero/repeated cycles: the zero combination has the empty filling and makes independence impossible. Ties at a are present; at b a simplex with value b is present, not late.
+
+## 2. Dual fillings and six obligations
+
+For each of the three chains w∈{z1,z2,z1+z2}, label each dual edge by the coefficient of the corresponding primal edge in w. A binary face assignment x is a global filling iff x_F+x_G=w_e mod 2 for each shared edge e. This is the simplicial boundary formula: every primal edge belongs to exactly two triangles and the coefficient of its boundary is the sum of those two coefficients. The dual graph is connected for a connected closed triangulated surface. If an odd labelled dual cycle exists there is no solution; conversely all cycle parities even permit assignment by path propagation from a root. This is the already established dual proof from Ch49RobustPersistence. If one solution exists, its complement also solves, and two_fillings implies every solution is one of these two. The two supports are distinct because there is at least one face. The zero chain yields the empty support and the whole face set.
+
+Let Bs be the finite union of all such filling supports, deduplicated, so |Bs|≤6. If w is globally nonbounding there is no support to add. For every subcomplex A⊆K, w bounds in A iff one of its global filling supports is entirely in A: extension by zero gives one direction, restriction of a supported chain gives the other. In particular at b the relevant bad event is that some B∈Bs is contained in K_b. A zero support always creates an unsatisfiable obligation. No globally nonbounding combination should be assigned spurious obligations.
+
+## 3. Face-only and guaranteed birth
+
+With original envelopes L,U, let D={B∈Bs: every F∈B has L(F)≤b}. A support not in D is already excluded by the original bounds and must not be charged. If all support edges are guaranteed at a and only faces may be inspected, reading q with f(q)>b excludes exactly the supports containing q among D. Indeed no distinct face has q as a proper face, and the tightened lower bound of a triangle changes only via its own read when reads are restricted to faces. A nonlate reading cannot raise its lower envelope above b. Thus the exact optimum is min of sum c(q) over R⊆{q∈Q:f(q)>b} meeting each B∈D. No coverage if some obligation has no allowed late reading. Empty D has minimum zero. This is a finite weighted hitting set with at most six obligations.
+
+A further closed-form simplification, not required for the generic optimizer: the kernel of the map F2²→H1(K;F2) has dimension r=0,1 or 2. If r=0, none of the three combinations bounds globally and there are no late obligations. If r=1, only one combination bounds and its two complementary supports must both be hit (unless already excluded); face-only cost is the sum of their two cheapest necessary late reads, as before. If r=2, choose global fillings x1,x2; every face has signature s=(x1(F),x2(F))∈F2². A nonzero combination with coefficients alpha is excluded on both complementary sides iff absent faces realize both values of alpha·s. This holds for all three nonzero alpha iff the set of signatures of guaranteed absent faces has at least three distinct elements. With at most two signatures, there is a nonzero alpha annihilating their difference (or any alpha if singleton); with at least three, no fiber of a nonzero functional (of size two) can contain all of them. Thus define d_s=0 if a face of signature s is already guaranteed absent, otherwise the minimum cost of an allowed actually late face of that signature, or infinity if none. Exact late cost is the sum of the three smallest of the four d_s. A signature class may be empty. This includes repeated cycles: at most two signatures can occur, so the cost is infinity. This sharper face-only formula is a written consequence; the implementation uses the generic bounded-cover method, not the four-signature shortcut.
+
+## 4. All simplex readings: exact reduction
+
+Let E={p∈S: U(p)>a} and D as above. The finite universe of obligations is the disjoint union E ⊔ D. For each allowed q, let its coverage be:
+- early obligation p∈E when p≤q and f(q)≤a;
+- late obligation B∈D when f(q)>b and some F∈B has q≤F.
+
+The following exact threshold equivalences are central:
+U_R(p)≤a iff U(p)≤a or some q∈R satisfies p≤q and f(q)≤a.
+b<L_R(p) iff b<L(p) or some q∈R satisfies q≤p and b<f(q).
+
+For the first, a finite minimum is ≤a iff some term is ≤a. If the witnessing updated upper bound is unobserved it was already ≤a; if observed its value is f(q). Conversely an original upper-bound witness is still ≤a after tightening because f(q)≤u(q); a suitable read is a new witness. The second follows identically from a finite maximum, with strict late threshold and l(q)≤f(q). No assumption of independent choice of values despite face constraints is made: realizability was established via the monotone envelopes.
+
+Therefore birth is certified iff each E obligation is covered. Each support B in Bs is excluded in K_b(L_R) iff some face in B has b<L_R(F). If it was already excluded no read is needed, otherwise the second equivalence says exactly that a late observation covers B. This proves the iff between joint certification and complete coverage, including vertex/edge propagation to incident faces and triangle observations forcing all its boundary edges early. Actual f remains admissible after every observation, so a false target in f has no positive certificate. With all simplices allowed, observing all coordinates certifies exactly when the actual target holds; with a restricted Q, a true target may remain uncertifiable.
+
+## 5. Optimizer and proof
+
+For an arbitrary finite obligation set O and allowed Q, H(q)⊆O is the coverage of each reading. Enumerate subsets R⊆Q with |R|≤|O| and retain those with union H(q)=O (relative to O); return minimum sum of weights, infinity if none. Every such cover is a genuine certificate by §4. Conversely, from any cover choose one witnessing reading per obligation. Their image is a subset R'⊆R of cardinal at most |O|, still covers O, and costs no more (positive/nonnegative weights). Hence the bounded search finds a genuine global minimum and detects impossibility. When O empty, empty set is optimal. The mathematical algorithm may generate subsets by size, costing at most Σ_{j≤min(|Q|,|O|)} binom(|Q|,j) coverage tests; the executable and Lean use powerset enumeration filtered by size. No claim of optimized runtime for that implementation.
+
+Early and late reading classes are disjoint because a≤b. A read with a<f(q)≤b covers neither. Thus C_min=C_birth+C_late with extended nonnegative values, where the two minima cover E and D separately. Proof: any joint certificate splits into disjoint early/late subsets covering the respective families and with sum of costs ≤ its original cost; conversely union of two optimal covers costs exactly their sum and covers all obligations. In particular at most six late reads are necessary (possibly fewer); more than six total may be required when birth is not guaranteed. The generic implementation minimizes the union directly, which is equivalent and has the same bound for the late-only model.
+
+## 6. Required tetrahedron test
+
+K=boundary of tetrahedron, all edges and vertices fixed at 0, face intervals [0,2], actual f(F_i)=2, a=0,b=1, unit costs and Q=all faces. z1=boundary(F0), z2=boundary(F1). The six supports are:
+z1: {0}, {1,2,3}; z2: {1}, {0,2,3}; sum: {0,1}, {2,3}. Each individual minimum is 2 because the two complementary supports are disjoint and nonempty, and reading one face from each suffices. For joint independence the singleton obligations force 0 and 1; {2,3} forces a further distinct reading. Reading {0,1,2} or {0,1,3} meets all six. Thus minima exactly 2,2,3. After just {0,1}, the compatible completion (2,2,1,1) makes F2+F3 a filling of the sum, although neither z1 nor z2 individually bounds. This explains why individual nonvanishing is insufficient. The Lean concrete test computes these three minima on the six supplied supports, and tests two readings cover both individual obligations but not joint. The geometric identification of these supports uses the written simplicial boundary calculation above.
+
+## 7. Correlations: no extrapolation
+
+Allow only face vectors (2,2,2,1) and (2,2,1,2) with the same fixed skeleton. Both satisfy independence, so no readings are required. Their coordinate minimum (2,2,1,1) is NOT a compatible completion and its possible final complex fills the sum. Treating this correlated family as its interval hull wrongly demands a read of F2 or F3 (cost 1 for either actual vector). The exact fallback for arbitrary correlations is the earlier hitting-set description: every bad completion g must disagree with actual f on some inspected coordinate. This is not the same as the envelope test and may be computationally expensive. If all completations are good the empty certificate works.
+
+## 8. Reproducible audit
+
+Reuse the existing mesh, fills and dual functions in experiments/ch49-persistence-certificates.js by exporting them without changing its earlier audit; the new script independently enumerates every supported 2-chain for each candidate completion (xor of face boundaries), so the oracle is not derived from the dual-cover algorithm. The three dual filling lists are separately compared to all global chain supports. For each subset of variable coordinates the oracle groups all compatible integer assignments by the exact read values and takes the conjunction of their birth/independence tests. Compare the resulting Boolean with the recomputed envelope and with exact obligation coverage. Minimize reading costs exhaustively and compare to the bounded optimizer for each realization. Fixed coordinates need never be read since their value is already known and costs positive. Bounds, scales and fixed readings are integers in these models; monotone extrema are also integral, so these finite oracle cases exactly test the threshold predicates for the specified integer observations. No discretization of arbitrary real-valued data claimed.
+
+Commands from repo root:
+```sh
+node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
+node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
+```
+[Joint script](../../../experiments/ch49-joint-persistence.js), [results](../../../experiments/ch49-joint-persistence-results.json).
+
+| model | admissible | reading sets | comparisons | actual independent |
+|---|---:|---:|---:|---:|
+| tetra, [0,2] faces, unit costs | 81 | 16 | 1296 | 5 |
+| tetra, unequal costs, uncertain edge/vertex and preexcluded faces | 84 | 64 | 5376 | 1 |
+| octa, face values 1 or 2, unequal costs | 256 | 256 | 65536 | 63 |
+| tetra, repeated cycle | 81 | 16 | 1296 | 0 |
+
+Total 73504 certificate comparisons and 502 instance minimum comparisons, all agree. Ties at b, birth failures, already excluded supports, nonuniform weights, zero combination and impossible cases are present. The correlated two-vector example checked separately. The numeric model uses small bit masks limited to the given meshes; it is not an implementation for arbitrary large mesh sizes.
+
+## 9. Formal scope and geometric boundary
+
+Namespace PersistenceCertificates.JointCycles extends the exact archived earlier module. Theorems three_robust and pair_test give the conjunction of the three nonzero combinations and the robust envelope iff; dual_two_supports and dual_family implement the binary equations and at most six finite filling supports using two_fillings. The face map sends each dual vertex to its primal triangle. joint_dual_certificate makes the geometric hypothesis explicit: for each of the three actual boundary predicates B i and set A, B i A iff the corresponding binary system has a solution supported on faces in A. The preceding written §2 proves that identification for actual subcomplexes; to instantiate the formal statement on arbitrary subsets one may define B i A as existence of an ambient filling supported on faces in A, agreeing with actual boundaries on subcomplexes. No Lean simplicial homology library representation or proof of connectedness of a triangulated surface's dual is claimed. Connectivity is explicitly the propagation property for Boolean edge invariants. The formal dual-family theorem proves the cardinal bound, existence or nonexistence of assignments by classical cases; the efficient graph parity procedure is justified in writing and tested, not certified executable Lean.
+
+read_iff, birth_read, death_read, obligations_iff and joint_certificate implement the exact reading and coverage equivalences for all finite posets and linearly ordered filtration values. cover_reduce, coverMin_le, coverMin_attained, coverMin_impossible and joint_minimum_spec prove the actual bounded optimizer's lower bound, attainment and impossibility, with natural additive weights. The tests tet_individual_one, tet_individual_two, tet_joint and tet_read01_not_joint evaluate by kernel decide, not native_decide. No claim that the separate signature shortcut or C_birth+C_late equality was internally formalized; early_late_disjoint is the checked disjointness step, and the generic optimizer covers the union of both types directly. Consult RESEARCH_HANDOFF.md for exact commit, test run and axioms.
+
+This is a complete result for the two-fixed-cycle certification model, a partial result for Q5.3. Independence of two persistent classes is not recovery of the whole persistence module or the full topological isomorphism type.

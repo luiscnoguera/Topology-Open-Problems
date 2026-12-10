@@ -1,5 +1,4 @@
 // Run: node experiments/ch49-persistence-certificates.js
-function audit() {
   const pc=x=>{let n=0;while(x){x&=x-1;n++}return n};
   const xor=(a,b)=>a^b;
   function mesh(faces) {
@@ -16,6 +15,7 @@ function audit() {
   function fills(M,z){let r=[];for(let s=0;s<(1<<M.faces.length);s++){let m=0;M.masks.forEach((v,i)=>{if(s>>i&1)m^=v});if(m===z)r.push(s)}return r}
   function dual(M,z){const labels=Array(M.faces.length).fill(-1);labels[0]=0;let q=[0];for(let p=0;p<q.length;p++){const i=q[p];for(let e=0;e<M.incident.length;e++){const [a,b]=M.incident[e];if(a!==i&&b!==i)continue;const j=a===i?b:a,v=labels[i]^(z>>e&1);if(labels[j]<0){labels[j]=v;q.push(j)}else if(labels[j]!==v)return []}}
     if(labels.some(x=>x<0))throw Error("disconnected dual");let s=labels.reduce((m,x,i)=>m|(x<<i),0);return [s,((1<<labels.length)-1)^s].sort((a,b)=>a-b)}
+function audit() {
   function check(name,faces,variableEdge,alphabet) {
     const M=mesh(faces), z=M.masks[0], e= M.incident.findIndex((v,i)=>(z>>i&1)!==0), nf=faces.length, nv=nf+(variableEdge?1:0), costs=Array.from({length:nv},(_,i)=>1+(i*7+3)%5), F=fills(M,z);
     if(JSON.stringify(F)!==JSON.stringify(dual(M,z)))throw Error("dual mismatch");
@@ -57,4 +57,5 @@ function audit() {
   if(!allowed.every(isGood)||isGood(coordinateMin))throw Error("correlation");
   return {surface:[check("tetrahedron: 3 values, one uncertain edge",tetra,true,[0,1,2]),check("octahedron: 2 face values, fixed skeleton",octa,false,[1,2])],torus:{faces:T.faces.length,edges:T.edges.length,fillCount:0,dualParityObstruction:true},correlated:{allowed,coordinateMin,allPersistent:true,possibleUnionBounds:true}};
 }
-console.log(JSON.stringify(audit(),null,2));
+module.exports={mesh,fills,dual,audit};
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));
