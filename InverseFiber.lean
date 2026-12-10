@@ -3212,3 +3212,259 @@ theorem P1011c_hereditary :
 
 #print axioms P1011c_hereditary
 end SplitCuts
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+
+section Assembly
+variable {X T : Type w} [TopologicalSpace X]
+
+/-- For a cellular family, each CCC fiber can meet only countably many members. -/
+theorem cellular_fiber_indices (f : X → T) (A : Set X)
+    (hf : ∀ t, RelCCC (A ∩ f ⁻¹' {t}))
+    {I : Type w} (U : I → Set X) (ho : ∀ i, IsOpen (U i))
+    (hd : ∀ i j, i ≠ j → Disjoint (U i ∩ A) (U j ∩ A)) (t : T) :
+    {i | (U i ∩ (A ∩ f ⁻¹' {t})).Nonempty}.Countable := by
+  let B : Set I := {i | (U i ∩ (A ∩ f ⁻¹' {t})).Nonempty}
+  have h : Countable B := by
+    apply hf t B (fun i => U i.val) (fun i => ho i.val)
+    · exact fun i => i.property
+    · intro i j hij
+      apply Set.disjoint_left.mpr
+      intro x hx hy
+      exact Set.disjoint_left.mp (hd i.val j.val (fun he => hij (Subtype.ext he)))
+        ⟨hx.1,hx.2.1⟩ ⟨hy.1,hy.2.1⟩
+  letI : Countable B := h
+  exact Set.to_countable B
+
+/-- A countable transversal of the labels of each cellular family;
+the transversal may depend on the family. This is weaker than requiring
+a fixed countable collection of fibers dense in the entire space. -/
+def CellularHit (f : X → T) (A : Set X) : Prop :=
+  ∀ (I : Type w) (U : I → Set X), (∀ i, IsOpen (U i)) →
+    (∀ i, (U i ∩ A).Nonempty) →
+    (∀ i j, i ≠ j → Disjoint (U i ∩ A) (U j ∩ A)) →
+    ∃ J : Set T, J.Countable ∧ ∀ i, ∃ x ∈ U i ∩ A, f x ∈ J
+
+theorem relCCC_iff_cellularHit (f : X → T) (A : Set X)
+    (hf : ∀ t, RelCCC (A ∩ f ⁻¹' {t})) :
+    RelCCC A ↔ CellularHit f A := by
+  classical
+  constructor
+  · intro h I U ho hn hd
+    haveI : Countable I := h I U ho hn hd
+    choose x hx using hn
+    exact ⟨range (f ∘ x),Set.countable_range _,fun i => ⟨x i,hx i,mem_range_self i⟩⟩
+  · intro h I U ho hn hd
+    obtain ⟨J,hJ,hh⟩ := h I U ho hn hd
+    letI : Countable J := hJ.to_subtype
+    let B : J → Set I := fun t => {i | (U i ∩ (A ∩ f ⁻¹' {t.val})).Nonempty}
+    have hb : ∀ t : J, (B t).Countable := fun t => cellular_fiber_indices f A hf U ho hd t.val
+    have hc : (univ : Set I) ⊆ ⋃ t : J, B t := by
+      intro i _
+      obtain ⟨x,hx,hJx⟩ := hh i
+      exact mem_iUnion.mpr ⟨⟨f x,hJx⟩,x,hx.1,hx.2,rfl⟩
+    letI : Countable (univ : Set I) := ((Set.countable_iUnion hb).mono hc).to_subtype
+    exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+      fun i j he => congrArg Subtype.val he).countable
+
+theorem relativeWitness_cellularHit (f : X → T) (A : Set X)
+    (hw : RelativeFiberWitness f A) : CellularHit f A := by
+  obtain ⟨J,hJ,hcl⟩ := hw
+  intro I U ho hn hd
+  refine ⟨J,hJ,?_⟩
+  intro i
+  obtain ⟨x,hx,hxA⟩ := hn i
+  obtain ⟨y,hy,hyA,hyJ⟩ := mem_closure_iff.mp (hcl hxA) (U i) (ho i) hx
+  exact ⟨y,⟨hy,hyA⟩,hyJ⟩
+
+end Assembly
+
+/-- A base-only sufficient condition: no uncountable point-countable
+family of lower-cone neighborhoods. R t e means t is below e. -/
+def LowerTraceCaliber (E : Type w) [TopologicalSpace E] (R : E → E → Prop) : Prop :=
+  ∀ (I : Type w) (e : I → E) (V : I → Set E),
+    (∀ i, IsOpen (V i)) → (∀ i, e i ∈ V i) →
+    (∀ t : E, {i | t∈V i ∧ R t (e i)}.Countable) → Countable I
+
+theorem lowerTraceCaliber_of_lowerWitness {E : Type w} [TopologicalSpace E]
+    (R : E → E → Prop) (J : Set E) (hJ : J.Countable)
+    (h : ∀ e, e ∈ closure {t | t∈J ∧ R t e}) :
+    LowerTraceCaliber E R := by
+  intro I e V ho he hc
+  letI : Countable J := hJ.to_subtype
+  let B : J → Set I := fun t => {i | t.val ∈ V i ∧ R t.val (e i)}
+  have hcov : (univ : Set I) ⊆ ⋃ t : J, B t := by
+    intro i _
+    obtain ⟨t,ht,htJ,htR⟩ := mem_closure_iff.mp (h (e i)) (V i) (ho i) (he i)
+    exact mem_iUnion.mpr ⟨⟨t,htJ⟩,ht,htR⟩
+  letI : Countable (univ : Set I) := ((Set.countable_iUnion (fun t : J => hc t.val)).mono hcov).to_subtype
+  exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+    fun i j heq => congrArg Subtype.val heq).countable
+
+section Algebra
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+/-- The source image of each open neighborhood contains a lower-cone
+neighborhood of the source of the chosen point. No Lawson assumption. -/
+theorem source_lower_trace (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (U : Set S) (ho : IsOpen U) (hx : x∈U) :
+    ∃ V : Set (Idem S), IsOpen V ∧ sourceIndex D x∈V ∧
+      ∀ e∈V, source D x*e.val=e.val → ∃ y∈U, sourceIndex D y=e := by
+  let V : Set (Idem S) := (fun e => x*e.val) ⁻¹' U
+  refine ⟨V,ho.preimage (continuous_const.mul idem_val_continuous),?_,?_⟩
+  · change x*source D x∈U
+    rw [regular_right D x]
+    exact hx
+  · intro e he hle
+    refine ⟨x*e.val,he,Subtype.ext ?_⟩
+    change D.inv (x*e.val)*(x*e.val)=e.val
+    rw [D.rev,inv_idem_fixed D hcomm e]
+    calc
+      _ = e.val*(source D x*e.val) := by simp only [source,mul_assoc]
+      _ = e.val := by rw [hle,e.property]
+
+variable [CompactSpace S] [T2Space S]
+
+theorem source_fibers_CCC_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    ∀ e : Idem S, RelCCC ((univ : Set S) ∩ sourceIndex D ⁻¹' {e}) := by
+  intro e
+  have he : (univ : Set S) ∩ sourceIndex D ⁻¹' {e} = {x | source D x=e.val} := by
+    ext x
+    constructor
+    · intro hx
+      exact congrArg Subtype.val (show sourceIndex D x=e from hx.2)
+    · intro hx
+      exact ⟨mem_univ _,Subtype.ext hx⟩
+  rw [he]
+  exact source_orbit_relCCC D hc e.val
+    (orbit_relSep_of_model D (fun e : Idem S => e.val) idem_val_continuous
+      (fun x => ⟨sourceIndex D x,rfl⟩) e.val) hg
+
+/-- Exact reduction of the unrestricted b question to a cellular transversal. -/
+theorem P1011b_iff_cellularHit (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) ↔ CellularHit (sourceIndex D) univ :=
+  relCCC_iff_cellularHit _ _ (source_fibers_CCC_secondCountable D hc hg)
+
+/-- A genuinely weaker target for the lower-witness strategy:
+point-countable lower trace families are countable. -/
+theorem P1011b_of_lowerTraceCaliber (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a)))
+    (hcal : LowerTraceCaliber (Idem S) (fun t e => e.val*t.val=t.val)) :
+    RelCCC (univ : Set S) := by
+  classical
+  intro I U ho hn hd
+  choose x hx using hn
+  choose V hV he htrace using fun i => source_lower_trace D hcomm (x i) (U i) (ho i) (hx i).1
+  apply hcal I (fun i => sourceIndex D (x i)) V hV he
+  intro t
+  apply (cellular_fiber_indices (sourceIndex D) univ
+    (source_fibers_CCC_secondCountable D hc hg) U ho hd t).mono
+  intro i hi
+  obtain ⟨y,hy,hyt⟩ := htrace i t hi.1 hi.2
+  exact ⟨y,hy,mem_univ _,hyt⟩
+
+end Algebra
+#print axioms cellular_fiber_indices
+#print axioms relCCC_iff_cellularHit
+#print axioms relativeWitness_cellularHit
+#print axioms lowerTraceCaliber_of_lowerWitness
+#print axioms source_lower_trace
+#print axioms source_fibers_CCC_secondCountable
+#print axioms P1011b_iff_cellularHit
+#print axioms P1011b_of_lowerTraceCaliber
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber
+
+theorem fragments_max {X : Type*} [TopologicalSpace X] (d e : X → X → ℝ)
+    (hd : Fragments d) (he : Fragments e) : Fragments (fun x y => max (d x y) (e x y)) := by
+  intro A hA ε hε
+  obtain ⟨U,hU,hAU,hsmall⟩ := hd A hA ε hε
+  obtain ⟨V,hV,hAV,hsmall'⟩ := he (A∩U) hAU ε hε
+  refine ⟨U∩V,hU.inter hV,?_,?_⟩
+  · obtain ⟨x,hx⟩ := hAV
+    exact ⟨x,hx.1.1,hx.1.2,hx.2⟩
+  · intro x hx y hy
+    exact max_lt (hsmall x ⟨hx.1,hx.2.1⟩ y ⟨hy.1,hy.2.1⟩)
+      (hsmall' x ⟨⟨hx.1,hx.2.1⟩,hx.2.2⟩ y ⟨⟨hy.1,hy.2.1⟩,hy.2.2⟩)
+
+/-- Base fragmentation plus a GLOBAL fiber-separating fragmenting
+distance gives a separating fragmenting distance on the total space. -/
+theorem fragments_fiber_transfer {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f) (d : Y → Y → ℝ) (e : X → X → ℝ)
+    (hd : Fragments d) (he : Fragments e)
+    (hpos : ∀ x y, x ≠ y → 0 < d x y)
+    (hv : ∀ x y, f x=f y → x≠y → 0 < e x y) :
+    ∃ r : X → X → ℝ, Fragments r ∧ ∀ x y, x≠y → 0 < r x y := by
+  refine ⟨fun x y => max (d (f x) (f y)) (e x y),
+    fragments_max _ _ (fragments_pullback f hf d hd) he,?_⟩
+  intro x y hxy
+  by_cases h : f x=f y
+  · exact (hv x y h hxy).trans_le (le_max_right _ _)
+  · exact (hpos _ _ h).trans_le (le_max_left _ _)
+
+/-- A single global fiber-separating coordinate map combines with
+base sigma coordinates via disjoint union of the index sets. -/
+theorem sigma_fiber_transfer {X Y J K : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f)
+    (g : Y → J → ℝ) (hg : Continuous g) (hi : Function.Injective g)
+    (hs : ∀ y, {j | g y j≠0}.Countable)
+    (v : X → K → ℝ) (hv : Continuous v)
+    (hvs : ∀ x, {k | v x k≠0}.Countable)
+    (hsep : ∀ x y, f x=f y → v x=v y → x=y) :
+    ∃ z : X → (J ⊕ K) → ℝ, Continuous z ∧ Function.Injective z ∧
+      ∀ x, {i | z x i≠0}.Countable := by
+  let z (x : X) : J ⊕ K → ℝ := Sum.elim (g (f x)) (v x)
+  refine ⟨z,continuous_pi (fun i => ?_),?_,?_⟩
+  · cases i with
+    | inl j => exact (continuous_apply j).comp (hg.comp hf)
+    | inr k => exact (continuous_apply k).comp hv
+  · intro x y he
+    apply hsep x y
+    · apply hi
+      funext j
+      exact congrFun he (Sum.inl j)
+    · funext k
+      exact congrFun he (Sum.inr k)
+  · intro x
+    apply ((hs (f x)).image Sum.inl |>.union ((hvs x).image Sum.inr)).mono
+    intro i h
+    cases i with
+    | inl j => exact Or.inl ⟨j,h,rfl⟩
+    | inr k => exact Or.inr ⟨k,h,rfl⟩
+
+variable {I : Type*}
+
+theorem units_same_endpoints (x y : I → Bool) :
+    endpoints (data I) (units x)=endpoints (data I) (units y) := by
+  apply Prod.ext <;> apply Subtype.ext <;> apply Subtype.ext <;> funext i <;>
+    change _ = _ <;> cases hx : x i <;> cases hy : y i <;> simp [endpoints,target,source,data,units,unitOf,inverse,hx,hy,rev] <;> rfl
+
+/-- The obstruction in (d) is vertical, not only a failure of assembly:
+the unit cube sits entirely inside one endpoint fiber. -/
+theorem no_vertical_fragment (hI : ¬ (univ : Set I).Countable) :
+    ¬ ∃ d : Space I → Space I → ℝ, Fragments d ∧
+      ∀ x y, endpoints (data I) x=endpoints (data I) y → x≠y → 0 < d x y := by
+  rintro ⟨d,hd,hv⟩
+  apply cube_not_fragmented hI (fun x y => d (units x) (units y)) _
+    (fragments_pullback units units_closedEmbedding.continuous d hd)
+  intro x y h
+  exact hv _ _ (units_same_endpoints x y) (units_closedEmbedding.injective.ne h)
+
+#print axioms fragments_max
+#print axioms fragments_fiber_transfer
+#print axioms sigma_fiber_transfer
+#print axioms units_same_endpoints
+#print axioms no_vertical_fragment
+end PartialPermutationCube
