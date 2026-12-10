@@ -1,0 +1,13 @@
+# P32 — affirmative answer from published results
+
+Original: Bennett–Lutzer, chapter 1, Question 21, printed number 32, [publisher preview p. 6](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=19). Given a LOTS X with a sigma-closed-discrete dense set and a jointly continuous map ((X² minus diagonal) × X) → R separating the two parameter points, must X be metrizable?
+
+**Yes, in ZFC, by combining established results.** Van Wouwe, *GO-spaces and generalizations of metrizability* (1979), [Corollary to Theorem 2.1.6, p. 29](https://ir.cwi.nl/pub/12970/12970D.pdf#page=39), implies that X is a paracompact p-space. The function in the problem is precisely the weakly continuously Urysohn (wcU) property. Gruenhage–Zenor, [Weakly continuously Urysohn spaces](https://doi.org/10.1016/j.topol.2009.03.017) (2009), [preprint](https://webhome.auburn.edu/~gruengf/preprints/stepathm5.pdf), Theorem 1 and Corollary 2, show that a regular submetacompact wDelta-space with wcU is a Moore space. Paracompact p-spaces are submetacompact and wDelta, and paracompact Moore spaces are metrizable. This answers P32 without additional set-theoretic axioms. Compare Bennett–Lutzer, Proposition 2.6, [continuous separating families](https://www.math.wm.edu/~lutzer/papers/ContinSepFamilies.pdf), which treats the stronger uniform-continuity-in-parameter hypothesis.
+
+## Lean reconstruction (separable case, not the full published theorem)
+
+[SeparatingParameters.lean](SeparatingParameters.lean) was archived from the verified branch p32-separating-parameters; matching source blob cc90006433ab4ea429d36620306b028478311a34. [CI 48440205279](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279) passed; all eight printed audits use only standard Lean axioms (one uses only propext and Quot.sound), no sorryAx.
+
+The general extraction: strict separation is an open condition in the parameter, so a dense parameter set suffices. Countable continuous separating functions yield countable off-diagonal rectangles. In a separable Hausdorff space the off-diagonal has a countable dense subset; for a LOTS, the earlier CCC convex-separation theorem then produces second countability and metrizability. This reconstructs the separable case using the P20 machinery and relates to Theorem 3 of Gruenhage–Zenor. It is not a formal proof of the general sigma-closed-discrete case and not a novel solution.
+
+Next formal target: reconstruct the wDelta branching refinement argument of Theorem 1, then its metrization bridge. The literature solution and formalization status must be tracked separately.
