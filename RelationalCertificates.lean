@@ -6116,7 +6116,12 @@ theorem countable_cut_probes (hGO : ConvexLocal X)
     intro V W h
     have h' : (a V,b V) = (a W,b W) := congrArg Subtype.val h
     apply Subtype.ext
-    rw [he V,he W,congrArg Prod.fst h',congrArg Prod.snd h']
+    have ha' : a V = a W := congrArg Prod.fst h'
+    have hb' : b V = b W := congrArg Prod.snd h'
+    calc
+      V.val = Icc (a V) (b V) := he V
+      _ = Icc (a W) (b W) := congrArg₂ Icc ha' hb'
+      _ = W.val := (he W).symm
   letI : Countable M := hg.countable
   let D := range b
   let E := range a
