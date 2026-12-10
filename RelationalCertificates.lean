@@ -7086,9 +7086,9 @@ theorem feeble_interior_sequence (G : Set L) (hG : Dense G) (hp : Feeble G)
 
 variable [CompactSpace K] [RegularSpace K] [T2Space L]
 
+omit [CompactSpace K] in
 /-- A nonempty Gδ set contains the intersection of a nested
 sequence of nonempty closed neighborhoods of a chosen point. -/
-omit [CompactSpace K] in
 theorem gdelta_shrink (C : Set K) (hC : IsGδ C) (hn : C.Nonempty) :
     ∃ U : ℕ → Set K, (∀ n, IsOpen (U n)) ∧ (∀ n, (U n).Nonempty) ∧
       Antitone U ∧ (⋂ n, closure (U n)) ⊆ C := by
@@ -7132,9 +7132,9 @@ theorem gdelta_shrink (C : Set K) (hC : IsGδ C) (hn : C.Nonempty) :
   rw [hk] at hmem
   exact hmem
 
+omit [RegularSpace K] in
 /-- A compact fiber realizes the limit of a nested sequence of
 closed-image witnesses. -/
-omit [RegularSpace K] in
 theorem image_inter_sequence (f : K → L) (hf : Continuous f)
     (U : ℕ → Set K) (hm : Antitone U) (hc : ∀ n, IsClosed (U n))
     {z : L} (hz : ∀ n, z ∈ f '' U n) :
@@ -7156,7 +7156,7 @@ theorem dense_preimage_of_closedSequenceMeet (f : K → L) (hf : Continuous f)
   intro C hC hn
   obtain ⟨U,ho,hne,hm,hsub⟩ := gdelta_shrink C hC hn
   let F (n : ℕ) := f '' closure (U n)
-  have hc (n : ℕ) : IsClosed (F n) := (isCompact_closure.image hf).isClosed
+  have hc (n : ℕ) : IsClosed (F n) := (isClosed_closure.isCompact.image hf).isClosed
   have hF : Antitone F := fun _ _ h => image_mono (closure_mono (hm h))
   have hN (n : ℕ) : (F n ∩ G).Nonempty := by
     obtain ⟨a,ha⟩ := hne n
@@ -7165,7 +7165,10 @@ theorem dense_preimage_of_closedSequenceMeet (f : K → L) (hf : Continuous f)
   obtain ⟨z,hz,hzG⟩ := hG F hF hc hN
   obtain ⟨x,hx,he⟩ := image_inter_sequence f hf (fun n => closure (U n))
     (fun _ _ h => closure_mono (hm h)) (fun _ => isClosed_closure) (fun n => mem_iInter.mp hz n)
-  exact ⟨x,hsub hx,he.symm ▸ hzG⟩
+  refine ⟨x,hsub hx,?_⟩
+  change f x∈G
+  rw [he]
+  exact hzG
 
 /-- Skeletal maps preserve the needed countable trace certificates
 over dense feebly compact targets. No CCC or openness assumption. -/
@@ -7176,7 +7179,7 @@ theorem skeletal_gdelta_lift (f : K → L) (hf : Continuous f)
   intro C hC hn
   obtain ⟨U,ho,hne,hm,hsub⟩ := gdelta_shrink C hC hn
   let F (n : ℕ) := f '' closure (U n)
-  have hc (n : ℕ) : IsClosed (F n) := (isCompact_closure.image hf).isClosed
+  have hc (n : ℕ) : IsClosed (F n) := (isClosed_closure.isCompact.image hf).isClosed
   have hF : Antitone F := fun _ _ h => image_mono (closure_mono (hm h))
   have hN (n : ℕ) : (interior (F n)).Nonempty := by
     apply (hsk (U n) (ho n) (hne n)).mono
@@ -7185,7 +7188,10 @@ theorem skeletal_gdelta_lift (f : K → L) (hf : Continuous f)
   obtain ⟨z,hz,hzG⟩ := feeble_interior_sequence G hG hp F hF hc hN
   obtain ⟨x,hx,he⟩ := image_inter_sequence f hf (fun n => closure (U n))
     (fun _ _ h => closure_mono (hm h)) (fun _ => isClosed_closure) (fun n => mem_iInter.mp hz n)
-  exact ⟨x,hsub hx,he.symm ▸ hzG⟩
+  refine ⟨x,hsub hx,?_⟩
+  change f x∈G
+  rw [he]
+  exact hzG
 end General
 
 section Product
