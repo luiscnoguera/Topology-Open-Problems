@@ -9866,3 +9866,114 @@ theorem P28_countable_classification (A : Set ℝ) [Countable A]
 
 #print axioms P28_countable_classification
 end BranchCategory.CountableFrontier
+
+
+namespace BranchCategory.RigidUncountable
+open Set WellOrderClassification ConvexQuotient
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Rigidity here means absence of any proper self-embedding, not
+merely absence of nonidentity order automorphisms. -/
+def EmbeddingRigid (A : Set ℝ) : Prop :=
+  ∀ g : A → A, StrictMono g → ∀ x, g x=x
+
+theorem rigid_fibers_avoid (A : Set ℝ) (hr : EmbeddingRigid A)
+    {J : Type} [LinearOrder J] [Nontrivial J] (q : A → J)
+    (hs : Function.Surjective q) :
+    ∀ j, ¬ EmbedsFiber q j := by
+  intro j
+  rintro ⟨g,_,hg,ho⟩
+  obtain ⟨k,hk⟩ := exists_ne j
+  obtain ⟨x,hx⟩ := hs k
+  have he := hr g (fun _ _ hxy => (ho _ _).mp hxy) x
+  have hj := hg x
+  rw [he,hx] at hj
+  exact hk hj
+
+/-- Any monotone quotient of an embedding-rigid uncountable order
+onto a countable nontrivial order supplies the exact P28 certificate. -/
+theorem rigid_countable_quotient (A : Set ℝ) (hA : ¬ A.Countable)
+    (hr : EmbeddingRigid A) {J : Type} [LinearOrder J] [Countable J] [Nontrivial J]
+    (q : A → J) (hs : Function.Surjective q) (hm : Monotone q) :
+    Representable A := by
+  have hne : A.Nonempty := by
+    by_contra hn
+    exact hA (Set.not_nonempty_iff_eq_empty.mp hn ▸ Set.countable_empty)
+  apply P28_convex_quotient q hne hs hm
+  · rintro ⟨g,hg,_⟩
+    letI : Countable A := hg.countable
+    exact hA (Set.to_countable A)
+  · exact rigid_fibers_avoid A hr q hs
+
+theorem P28_rigid_uncountable (A : Set ℝ) (hA : ¬ A.Countable)
+    (hr : EmbeddingRigid A) : Representable A := by
+  classical
+  have hne : A.Nonempty := by
+    by_contra hn
+    exact hA (Set.not_nonempty_iff_eq_empty.mp hn ▸ Set.countable_empty)
+  obtain ⟨a,ha⟩ := hne
+  have hother : ∃ b∈A, b≠a := by
+    by_contra hn
+    push_neg at hn
+    exact hA ((Set.countable_singleton a).mono (fun x hx => mem_singleton_iff.mpr (hn x hx)))
+  obtain ⟨b,hb,hba⟩ := hother
+  have hpair : ∃ x y : A, x<y := by
+    rcases lt_or_gt_of_ne hba with h | h
+    · exact ⟨⟨b,hb⟩,⟨a,ha⟩,h⟩
+    · exact ⟨⟨a,ha⟩,⟨b,hb⟩,h⟩
+  obtain ⟨x,y,hxy⟩ := hpair
+  let q (z : A) : Bool := decide (y≤z)
+  have hs : Function.Surjective q := by
+    intro j
+    cases j
+    · exact ⟨x,by simp [q,not_le_of_gt hxy]⟩
+    · exact ⟨y,by simp [q]⟩
+  have hm : Monotone q := by
+    intro z w hzw
+    by_cases hz : y≤z
+    · have hw := hz.trans hzw
+      simp [q,hz,hw]
+    · simp [q,hz]
+  exact rigid_countable_quotient A hA hr q hs hm
+
+/-- No uncountable Gdelta subset implies failure of the P29
+countable deletion condition; the perfect-set theorem is external. -/
+theorem no_countable_repair (A : Set ℝ) (hA : ¬ A.Countable)
+    (hthin : ∀ B⊆A, IsGδ B → B.Countable) :
+    ¬ ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  rintro ⟨D,_,hDc,hG⟩
+  have hB := hthin (A \ D) diff_subset hG
+  apply hA
+  exact (hB.union hDc).mono (fun x hx => by
+    by_cases h : x∈D
+    · exact Or.inr h
+    · exact Or.inl ⟨hx,h⟩)
+
+theorem no_countable_tree (A : Set ℝ) (hA : ¬ A.Countable)
+    (hthin : ∀ B⊆A, IsGδ B → B.Countable) :
+    ¬ ∃ (I : Type) (_ : PartialOrder I) (_ : Countable I) (L : I → I → Prop),
+      OrderedRepresentation A I L := by
+  have hne : A.Nonempty := by
+    by_contra hn
+    exact hA (Set.not_nonempty_iff_eq_empty.mp hn ▸ Set.countable_empty)
+  intro h
+  exact no_countable_repair A hA hthin ((P29_ordered_tree_iff A hne).mp h)
+
+/-- A genuinely new positive family outside the P29 filter.
+The existence of embedding-rigid Bernstein sets is supplied separately
+by a transfinite construction, not asserted by this theorem. -/
+theorem rigid_outside_P29 (A : Set ℝ) (hA : ¬ A.Countable)
+    (hr : EmbeddingRigid A) (hthin : ∀ B⊆A, IsGδ B → B.Countable) :
+    Representable A ∧
+      ¬ ∃ (I : Type) (_ : PartialOrder I) (_ : Countable I) (L : I → I → Prop),
+        OrderedRepresentation A I L :=
+  ⟨P28_rigid_uncountable A hA hr,no_countable_tree A hA hthin⟩
+
+#print axioms rigid_fibers_avoid
+#print axioms rigid_countable_quotient
+#print axioms P28_rigid_uncountable
+#print axioms no_countable_repair
+#print axioms no_countable_tree
+#print axioms rigid_outside_P29
+end BranchCategory.RigidUncountable

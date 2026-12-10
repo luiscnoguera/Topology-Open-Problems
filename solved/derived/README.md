@@ -181,3 +181,6 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 
 - [P28 complete countable classification](RelationalCertificates/P28CountableClassification.md): countable nonscattered obstruction by branch avoidance, exact forbidden-copy equivalence with Q, and positive scattered family using classical Hausdorff decomposition. Not full P28.
+
+
+- [P28 embedding-rigid Bernstein orders](RelationalCertificates/P28RigidBernstein.md): positive uncountable family outside P29; verified quotient and no-countable-tree theorems, written ZFC existence, published countable-node reduction.
