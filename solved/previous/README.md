@@ -17,3 +17,5 @@ No se atribuyen al proyecto las soluciones publicadas anteriormente.
 - [P15](../P15/README.md): Negative, Gruenhage (2008), Lean reconstruction pending.
 - [P16](../P16/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
 - [P17](../P17/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
+
+- [P32](../P32/README.md): Affirmative, van Wouwe (1979) + Gruenhage–Zenor (2009); separable case Lean verified, full reconstruction pending.
