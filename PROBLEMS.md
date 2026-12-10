@@ -76,3 +76,7 @@ P20: CCC counterexamples excluded in Lean; complete affirmative construction now
 P20: integrated ZFC proof verified and archived; both separate obligations discharged.
 
 **P1011(c), source orbit refinement:** [six verified lemmas](solved/derived/SourceOrbits/README.md) remove the assumption of openness of the full pair projection, but countable lower approximation and target orbit separability remain obligations for the original general question.
+
+**P1011(c), compact second-countable Lawson model:** [integrated verified special case](solved/derived/SourceOrbits/README.md), CI 48444425452. The full separable and hereditary variants are not closed; the actual idempotent subtype crosswalk remains.
+
+**P1012, derived map invariance:** [WAC perfect-map and AC finite-fiber perfect-map equivalences](solved/derived/CompactApprox/README.md), CI 48444050145 and 48444563689. Original numbered solution unchanged.
