@@ -467,3 +467,98 @@ theorem propertyA_closed_image (p : X → Y) (hc : Continuous p)
 #print axioms discreteStar_closed_image
 #print axioms propertyA_closed_image
 end FiberKernel
+
+
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem star_of_countable_dense (D : Set X) (hc : D.Countable)
+    (hd : Dense D) : StarCountable X := by
+  intro U hU
+  refine ⟨D,hc,?_⟩
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨z,hzO,hzD⟩ := mem_closure_iff.mp (hd x) O (hU.1 O hO) hx
+  exact ⟨O,hO,hx,z,hzO,hzD⟩
+
+/-- A dense countable set remains dense in every intermediate
+subspace. This is the carrier form of the extension construction. -/
+theorem countable_dense_intermediate (S D : Set X)
+    (hd : Dense D) (hc : D.Countable) (hsub : D⊆S) :
+    ∃ E : Set S, E.Countable ∧ Dense E := by
+  let E : Set S := Subtype.val ⁻¹' D
+  have hE : E.Countable := by
+    let g : E → D := fun x => ⟨x.val.val,x.property⟩
+    letI : Countable D := hc.to_subtype
+    have hg : Function.Injective g := by
+      intro x y he
+      have he' : x.val.val=y.val.val := congrArg (fun z : D => z.val) he
+      exact Subtype.ext (Subtype.ext he')
+    letI : Countable E := hg.countable
+    exact Set.to_countable E
+  refine ⟨E,hE,?_⟩
+  intro x
+  apply mem_closure_iff.mpr
+  intro U hU hx
+  obtain ⟨V,hV,he⟩ := isOpen_induced_iff.mp hU
+  have hxV : x.val∈V := by
+    rw [← he] at hx
+    exact hx
+  obtain ⟨z,hzV,hzD⟩ := mem_closure_iff.mp (hd x.val) V hV hxV
+  refine ⟨⟨z,hsub hzD⟩,?_,hzD⟩
+  rw [← he]
+  exact hzV
+
+/-- Keep a prescribed trace on a closed horizontal slice and all
+points of its complement. A countable dense product carrier avoiding
+the slice makes the resulting extension star-Lindelof. -/
+def SliceExtension (A : Set X) (t : Y) : Set (X × Y) :=
+  {z | z.2 ≠ t ∨ z.1∈A}
+
+theorem slice_extension_star (A : Set X) (t : Y)
+    (D : Set X) (E : Set Y) (hcD : D.Countable) (hcE : E.Countable)
+    (hdD : Dense D) (hdE : Dense E) (ht : t∉E) :
+    StarCountable (SliceExtension A t) := by
+  have hsub : D ×ˢ E ⊆ SliceExtension A t := by
+    intro z hz
+    exact Or.inl (fun h => ht (h ▸ hz.2))
+  obtain ⟨F,hF,hFd⟩ := countable_dense_intermediate _ _ (hdD.prod hdE)
+    (hcD.prod hcE) hsub
+  exact star_of_countable_dense F hF hFd
+
+def sliceInclusion (A : Set X) (t : Y) (a : A) : SliceExtension A t :=
+  ⟨(a.val,t),Or.inr a.property⟩
+
+theorem slice_inclusion_closed [T1Space Y] (A : Set X) (t : Y) :
+    IsClosed (range (sliceInclusion A t)) := by
+  have he : range (sliceInclusion A t) =
+      (fun z : SliceExtension A t => z.val.2) ⁻¹' {t} := by
+    ext z
+    constructor
+    · rintro ⟨a,rfl⟩
+      exact rfl
+    · intro hz
+      have ht : z.val.2=t := hz
+      have hA : z.val.1∈A := z.property.resolve_left (fun h => h ht)
+      exact ⟨⟨z.val.1,hA⟩,Subtype.ext (Prod.ext rfl ht.symm)⟩
+  rw [he]
+  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
+
+theorem slice_inclusion_embedding (A : Set X) (t : Y) :
+    IsEmbedding (sliceInclusion A t) := by
+  have hc : Continuous (sliceInclusion A t) := by
+    exact (continuous_subtype_val.prodMk continuous_const).subtype_mk _
+  have hp : Continuous (fun z : SliceExtension A t => z.val.1) :=
+    continuous_fst.comp continuous_subtype_val
+  exact IsEmbedding.of_comp hc hp (show IsEmbedding (Subtype.val : A → X) from IsEmbedding.subtypeVal)
+
+#print axioms star_of_countable_dense
+#print axioms countable_dense_intermediate
+#print axioms slice_extension_star
+#print axioms slice_inclusion_closed
+#print axioms slice_inclusion_embedding
+end FiberKernel
