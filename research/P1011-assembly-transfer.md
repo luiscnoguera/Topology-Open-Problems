@@ -30,3 +30,8 @@ Positive class transfer: continuous p:S->Y, base separating fragmenting distance
 
 Existing verified RelativeFiberWitness/source-orbit transport and concrete counterexamples: see solved/derived/SourceOrbits and existing P1011 archives.
 First 19 new audited declarations all standard axioms in run 48599932346, commit 1fa516c3b69d1bee29b572d91ec8937ac059b4a0, but whole run failed solely on unused topology section variables in endpoint_fiber_eq. Corrected in babfe80eb46e1c15667e2647329df87906d595ee (48600763667). Compact observation/conjugation candidate added in 2256e975d1a8e124426d5a0b41808cad18468a5b (48600652299). Latest added centralizer structure and Boolean-cube nonnecessity in 0dc6ea88aa33690f61fc268c0c16b75a2925ec58, blob 7a286a5eab37748868a461ee45a36ba0ac91819f, run 48601035259. Archive only after complete green and axiom audit. Written proofs above are distinct from pending formal status. Branch p1011-countable-fiber-transfer.
+
+
+## Direct proof follow-up
+
+The previous missing Clifford condition now has a complete written proof via finite Haar capacity, independent of Banakh 2003 full text. See [P1011b-finite-haar-capacity.md](P1011b-finite-haar-capacity.md). This uses finite-arity meets and local uniform group translate covers, not a fixed countable dense union of source fibers. Formal certification still pending; see RESEARCH_HANDOFF.md.
