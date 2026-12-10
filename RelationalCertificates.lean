@@ -8028,3 +8028,143 @@ theorem consonance_detector (p q : Z)
 #print axioms merge_indicator_tests
 #print axioms consonance_detector
 end FunctionCertificates
+
+
+namespace FunctionCertificates
+open Set TopologicalSpace
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+def coTest (K : Set X) (W : Set Z) : Set C(X,Z) :=
+  {f | MapsTo f K W}
+
+def isTest (H : Set (Set X)) (W : Set Z) : Set C(X,Z) :=
+  {f | f ⁻¹' W ∈ H}
+
+def coSubbase (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    Set (Set C(X,Z)) :=
+  {A | ∃ K W, IsCompact K ∧ IsOpen W ∧ A=coTest K W}
+
+def isSubbase (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    Set (Set C(X,Z)) :=
+  {A | ∃ H W, CompactFamily H ∧ IsOpen W ∧ A=isTest H W}
+
+def coTopology (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    TopologicalSpace C(X,Z) := generateFrom (coSubbase X Z)
+
+def isTopology (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    TopologicalSpace C(X,Z) := generateFrom (isSubbase X Z)
+
+def compactGenerator (K : Set X) : Set (Set X) :=
+  {V | IsOpen V ∧ K ⊆ V}
+
+theorem generator_compact (K : Set X) (hK : IsCompact K) :
+    CompactFamily (compactGenerator K) := by
+  classical
+  refine ⟨fun V hV => hV.1,fun U hU V hV hUV => ⟨hV,hU.2.trans hUV⟩,?_⟩
+  intro A hA hKA
+  have hcov : K ⊆ ⋃ a : A, a.val := by
+    intro x hx
+    obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp (hKA.2 hx)
+    exact mem_iUnion.mpr ⟨⟨V,hV⟩,hxV⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun a : A => a.val)
+    (fun a => hA a.val a.property) hcov
+  let T := F.image Subtype.val
+  refine ⟨T,?_,?_,?_⟩
+  · intro V hV
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hV
+    exact a.property
+  · apply isOpen_sUnion
+    intro V hV
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hV
+    exact hA a.val a.property
+  · intro x hx
+    obtain ⟨a,ha⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨haF,hxa⟩ := mem_iUnion.mp ha
+    exact mem_sUnion.mpr ⟨a.val,Finset.mem_image.mpr ⟨a,haF,rfl⟩,hxa⟩
+
+theorem is_finer_co : isTopology X Z ≤ coTopology X Z := by
+  apply generateFrom_anti
+  rintro A ⟨K,W,hK,hW,rfl⟩
+  refine ⟨compactGenerator K,W,generator_compact K hK,hW,?_⟩
+  ext f
+  exact ⟨fun h => ⟨hW.preimage f.continuous,h⟩,fun h => h.2⟩
+
+/-- Every open in the generated compact-open topology has a finite
+certificate at each member. This is the missing topology bridge. -/
+theorem co_open_certificate (A : Set C(X,Z)) (hA : @IsOpen _ (coTopology X Z) A)
+    (f : C(X,Z)) (hf : f∈A) :
+    ∃ F : Finset (Set X × Set Z),
+      (∀ t∈F, IsCompact t.1 ∧ IsOpen t.2 ∧ MapsTo f t.1 t.2) ∧
+      ∀ g : C(X,Z), (∀ t∈F, MapsTo g t.1 t.2) → g∈A := by
+  classical
+  change GenerateOpen (coSubbase X Z) A at hA
+  induction hA with
+  | basic A h =>
+    obtain ⟨K,W,hK,hW,rfl⟩ := h
+    refine ⟨{(K,W)},?_,?_⟩
+    · intro t ht
+      rcases Finset.mem_singleton.mp ht with rfl
+      exact ⟨hK,hW,hf⟩
+    · intro g hg
+      exact hg (K,W) (Finset.mem_singleton_self _)
+  | univ => exact ⟨∅,by simp,fun _ _ => mem_univ _⟩
+  | inter U V hU hV ihU ihV =>
+    obtain ⟨F,hF,hsubF⟩ := ihU hf.1
+    obtain ⟨G,hG,hsubG⟩ := ihV hf.2
+    refine ⟨F∪G,?_,?_⟩
+    · intro t ht
+      exact (Finset.mem_union.mp ht).elim (hF t) (hG t)
+    · intro g hg
+      exact ⟨hsubF g (fun t ht => hg t (Finset.mem_union.mpr (Or.inl ht))),
+        hsubG g (fun t ht => hg t (Finset.mem_union.mpr (Or.inr ht)))⟩
+  | sUnion B hB ih =>
+    obtain ⟨U,hUB,hfU⟩ := mem_sUnion.mp hf
+    obtain ⟨F,hF,hsub⟩ := ih U hUB hfU
+    exact ⟨F,hF,fun g hg => mem_sUnion.mpr ⟨U,hUB,hsub g hg⟩⟩
+
+theorem compresses_iff_topologies :
+    Compresses X Z ↔ coTopology X Z = isTopology X Z := by
+  classical
+  constructor
+  · intro h
+    apply le_antisymm _ is_finer_co
+    apply le_generateFrom_iff_subset_isOpen.mpr
+    rintro A ⟨H,W,hH,hW,rfl⟩
+    letI : TopologicalSpace C(X,Z) := coTopology X Z
+    apply isOpen_iff_mem_nhds.mpr
+    intro f hf
+    obtain ⟨F,hF,hsub⟩ := h H hH W hW f f.continuous hf
+    let V : Set C(X,Z) := ⋂ t : F, coTest t.val.1 t.val.2
+    have hV : IsOpen V := isOpen_iInter_of_finite (fun t : F =>
+      isOpen_generateFrom_of_mem ⟨t.val.1,t.val.2,(hF t.val t.property).1,
+        (hF t.val t.property).2.1,rfl⟩)
+    have hfV : f∈V := mem_iInter.mpr (fun t : F => (hF t.val t.property).2.2)
+    apply Filter.mem_of_superset (hV.mem_nhds hfV)
+    intro g hg
+    exact hsub g g.continuous (fun t ht => mem_iInter.mp hg ⟨t,ht⟩)
+  · intro h H hH W hW f hf hmem
+    let A : Set C(X,Z) := isTest H W
+    have hA : @IsOpen _ (coTopology X Z) A := by
+      rw [h]
+      exact isOpen_generateFrom_of_mem ⟨H,W,hH,hW,rfl⟩
+    obtain ⟨F,hF,hsub⟩ := co_open_certificate A hA ⟨f,hf⟩ hmem
+    exact ⟨F,hF,fun g hg htest => hsub ⟨g,hg⟩ htest⟩
+
+/-- Exact printed topology equality, not merely an auxiliary predicate. -/
+theorem sierpinski_topology_detector (p q : Z)
+    (hs : ∀ W : Set Z, IsOpen W → q∈W → p∈W)
+    (W : Set Z) (hW : IsOpen W) (hp : p∈W) (hq : q∉W) :
+    coTopology X Z = isTopology X Z ↔ Consonant X :=
+  compresses_iff_topologies.symm.trans (consonance_detector p q hs W hW hp hq)
+
+theorem consonance_all_targets (h : Consonant X) :
+    coTopology X Z = isTopology X Z :=
+  compresses_iff_topologies.mp (consonant_compresses h)
+
+#print axioms generator_compact
+#print axioms is_finer_co
+#print axioms co_open_certificate
+#print axioms compresses_iff_topologies
+#print axioms sierpinski_topology_detector
+#print axioms consonance_all_targets
+end FunctionCertificates
