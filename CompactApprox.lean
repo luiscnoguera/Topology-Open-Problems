@@ -579,7 +579,7 @@ theorem tail_open (f : I → ℕ) : IsOpen (tail f) := by
   exact ⟨f i,fun _ hn => hn⟩
 
 theorem tail_closed (f : I → ℕ) : IsClosed (tail f) :=
-  (open_no_tip (tail f)ᶜ (by simp [tail])).isClosed_compl
+  isOpen_compl_iff.mp (open_no_tip (tail f)ᶜ (by simp [tail]))
 
 theorem point_closed (i : I) (n : ℕ) : IsClosed ({Cone.pt i n} : Set (Cone I)) := by
   apply isOpen_compl_iff.mp
@@ -781,4 +781,58 @@ theorem product_not_AC : ¬ CompactApprox.AC (Fan × Seq) :=
 #print axioms limit_closure
 #print axioms limit_not_step
 #print axioms product_not_AC
+end FanObstruction
+
+
+namespace FanObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem fan_weakAC : CompactApprox.WeakAC Fan := by
+  intro A hA
+  by_contra hn
+  apply hA
+  apply isClosed_of_closure_subset
+  intro x hx
+  by_contra hnot
+  exact hn ⟨x,cone_AC A hx,hnot⟩
+
+theorem projection_compact_fibers (y : Fan) :
+    IsCompact ((Prod.fst : Fan × Seq → Fan) ⁻¹' {y}) := by
+  have he : (Prod.fst : Fan × Seq → Fan) ⁻¹' {y} =
+      (fun z : Seq => (y,z)) '' (univ : Set Seq) := by
+    ext x
+    constructor
+    · intro hx
+      have hx' : x.1=y := hx
+      exact ⟨x.2,mem_univ _,Prod.ext hx'.symm rfl⟩
+    · rintro ⟨z,_,rfl⟩
+      rfl
+  rw [he]
+  exact isCompact_univ.image (continuous_const.prodMk continuous_id)
+
+theorem product_weakAC : CompactApprox.WeakAC (Fan × Seq) :=
+  (CompactApprox.weakAC_perfect_iff (Prod.fst : Fan × Seq → Fan)
+    continuous_fst isClosedMap_fst_of_compactSpace
+    (fun y => ⟨(y,Cone.tip),rfl⟩) projection_compact_fibers).mpr fan_weakAC
+
+/-- An open perfect surjection can fail to lift AC. All spaces,
+topologies, compactness, and the obstruction are explicit. -/
+theorem open_perfect_AC_counterexample :
+    Continuous (Prod.fst : Fan × Seq → Fan) ∧
+    IsOpenMap (Prod.fst : Fan × Seq → Fan) ∧
+    IsClosedMap (Prod.fst : Fan × Seq → Fan) ∧
+    Function.Surjective (Prod.fst : Fan × Seq → Fan) ∧
+    (∀ y : Fan, IsCompact ((Prod.fst : Fan × Seq → Fan) ⁻¹' {y})) ∧
+    CompactApprox.AC Fan ∧ CompactApprox.WeakAC (Fan × Seq) ∧
+    ¬ CompactApprox.AC (Fan × Seq) :=
+  ⟨continuous_fst,isOpenMap_fst,isClosedMap_fst_of_compactSpace,
+    (fun y => ⟨(y,Cone.tip),rfl⟩),projection_compact_fibers,
+    cone_AC,product_weakAC,product_not_AC⟩
+
+#print axioms fan_weakAC
+#print axioms projection_compact_fibers
+#print axioms product_weakAC
+#print axioms open_perfect_AC_counterexample
 end FanObstruction
