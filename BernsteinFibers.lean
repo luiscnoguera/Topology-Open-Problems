@@ -275,7 +275,7 @@ theorem lindelof_residual [SecondCountableTopology T] (p : S → T) (B : Set T)
   classical
   apply isLindelof_iff_countable_subcover.mpr
   intro I U ho hcov
-  have hw (a : Bᶜ) : ∃ L : Set I, ∃ V : Set T,
+  have hw (a : (Bᶜ : Set T)) : ∃ L : Set I, ∃ V : Set T,
       L.Countable ∧ IsOpen V ∧ a.val ∈ V ∧ p ⁻¹' V ⊆ ⋃ i ∈ L, U i := by
     obtain ⟨L,hL,hcover⟩ := (hFib a.val a.property).elim_countable_subcover U ho
       ((Set.subset_univ _).trans hcov)
@@ -285,7 +285,7 @@ theorem lindelof_residual [SecondCountableTopology T] (p : S → T) (B : Set T)
     exact ⟨L,V,hL,hV,ha,hsub⟩
   choose L V hL hV ha hsub using hw
   obtain ⟨J,hJ,hEq⟩ := isOpen_iUnion_countable V hV
-  let F : Set T := (⋃ a : Bᶜ, V a)ᶜ
+  let F : Set T := (⋃ a : (Bᶜ : Set T), V a)ᶜ
   have hFB : F ⊆ B := by
     intro a haF
     by_contra hna
@@ -303,7 +303,7 @@ theorem lindelof_residual [SecondCountableTopology T] (p : S → T) (B : Set T)
   · obtain ⟨i,hi⟩ := mem_iUnion.mp (hcover hx)
     obtain ⟨hiJ,hxU⟩ := mem_iUnion.mp hi
     exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Or.inr hiJ,hxU⟩⟩
-  · have hp : p x ∈ ⋃ a : Bᶜ, V a := by
+  · have hp : p x ∈ ⋃ a : (Bᶜ : Set T), V a := by
       by_contra hn
       exact hx hn
     rw [← hEq] at hp
