@@ -2654,3 +2654,125 @@ end Topology
 #print axioms base_mul_cont
 #print axioms not_relSep
 end JumpGroups
+
+
+namespace InverseFiber
+open Set Topology
+
+/-- A countable set of labels sees a relative subset densely. -/
+def RelativeFiberWitness {X T : Type*} [TopologicalSpace X] (f : X → T) (A : Set X) : Prop :=
+  ∃ J : Set T, J.Countable ∧ A ⊆ closure (A ∩ f ⁻¹' J)
+
+/-- Exact relative compression, without continuity or openness of the label map. -/
+theorem relSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, RelSep (A ∩ f ⁻¹' {t})) :
+    RelSep A ↔ RelativeFiberWitness f A := by
+  constructor
+  · rintro ⟨D,hDA,hDc,hcl⟩
+    refine ⟨f '' D,hDc.image f,?_⟩
+    apply hcl.trans
+    apply closure_mono
+    exact fun x hx => ⟨hDA hx,x,hx,rfl⟩
+  · rintro ⟨J,hJ,hcl⟩
+    letI : Countable J := hJ.to_subtype
+    let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
+    have he : (⋃ t, B t) = A ∩ f ⁻¹' J := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨t,ht⟩ := mem_iUnion.mp hx
+        have heq : f x=t.val := ht.2
+        exact ⟨ht.1,heq.symm ▸ t.property⟩
+      · intro hx
+        exact mem_iUnion.mpr ⟨⟨f x,hx.2⟩,hx.1,rfl⟩
+    obtain ⟨D,hD,hDc,hcov⟩ := relSep_iUnion B (fun t => h t.val)
+    rw [he] at hD hcov
+    exact ⟨D,hD.trans inter_subset_left,hDc,hcl.trans (closure_minimal hcov isClosed_closure)⟩
+
+theorem herRelSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, HerRelSep (A ∩ f ⁻¹' {t})) :
+    HerRelSep A ↔ ∀ B ⊆ A, RelativeFiberWitness f B := by
+  have hf (B : Set X) (hB : B ⊆ A) (t : T) : RelSep (B ∩ f ⁻¹' {t}) :=
+    h t _ (inter_subset_inter hB (Subset.rfl))
+  constructor
+  · intro ha B hB
+    exact (relSep_iff_relativeFiberWitness f B (hf B hB)).mp (ha B hB)
+  · intro ha B hB
+    exact (relSep_iff_relativeFiberWitness f B (hf B hB)).mpr (ha B hB)
+
+theorem relCCC_of_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, RelCCC (A ∩ f ⁻¹' {t}))
+    (hw : RelativeFiberWitness f A) : RelCCC A := by
+  obtain ⟨J,hJ,hcl⟩ := hw
+  letI : Countable J := hJ.to_subtype
+  let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
+  apply relCCC_dense_traces A B (fun _ => inter_subset_left) _ (fun t => h t.val)
+  apply hcl.trans
+  apply closure_mono
+  intro x hx
+  exact mem_iUnion.mpr ⟨⟨f x,hx.2⟩,hx.1,rfl⟩
+
+#print axioms relSep_iff_relativeFiberWitness
+#print axioms herRelSep_iff_relativeFiberWitness
+#print axioms relCCC_of_relativeFiberWitness
+end InverseFiber
+
+namespace OneSidedDensity
+open Set Topology InverseFiber
+
+def RightGap (A : Set ℝ) : Set ℝ :=
+  {x ∈ A | ∃ b : ℝ, x<b ∧ ∀ y∈A, x<y → b≤y}
+
+theorem rightGap_countable (A : Set ℝ) : (RightGap A).Countable := by
+  classical
+  have hg (x : RightGap A) : ∃ q : ℚ, x.val < (q:ℝ) ∧
+      ∀ y∈A, x.val<y → (q:ℝ)<y := by
+    obtain ⟨b,hb,hgap⟩ := x.property.2
+    obtain ⟨q,hxq,hqb⟩ := exists_rat_btwn hb
+    exact ⟨q,hxq,fun y hy hxy => hqb.trans_le (hgap y hy hxy)⟩
+  choose q hq hsep using hg
+  have hi : Function.Injective q := by
+    intro x y he
+    apply Subtype.ext
+    rcases lt_trichotomy x.val y.val with h | h | h
+    · exact False.elim (not_lt_of_ge (le_of_lt (hq y)) (he ▸ hsep x y.val y.property.1 h))
+    · exact h
+    · exact False.elim (not_lt_of_ge (le_of_lt (hq x)) (he.symm ▸ hsep y x.val x.property.1 h))
+  letI : Countable (RightGap A) := hi.countable
+  exact Set.to_countable _
+
+/-- Every one-sided continuous real parametrization has hereditarily
+separable image. No global continuity for the Euclidean topology is assumed. -/
+theorem right_image_HS {X : Type*} [TopologicalSpace X] (f : ℝ → X)
+    (h : ∀ a : ℝ, ∀ U : Set X, IsOpen U → f a∈U →
+      ∃ b>a, ∀ t : ℝ, a≤t → t<b → f t∈U) :
+    HerRelSep (range f) := by
+  intro B hB
+  let A : Set ℝ := f ⁻¹' B
+  obtain ⟨D,hDA,hDc,hDcl⟩ := InverseFiber.model_relSep A
+  let W := D ∪ RightGap A
+  have hW : W ⊆ A := union_subset hDA (fun _ hx => hx.1)
+  refine ⟨f '' W,?_,(hDc.union (rightGap_countable A)).image _,?_⟩
+  · rintro _ ⟨a,ha,rfl⟩
+    exact hW ha
+  · intro x hx
+    obtain ⟨a,rfl⟩ := hB hx
+    have ha : a∈A := hx
+    apply mem_closure_iff.mpr
+    intro U hU hfU
+    obtain ⟨b,hab,hb⟩ := h a U hU hfU
+    by_cases hg : a∈RightGap A
+    · exact ⟨f a,hfU,a,Or.inr hg,rfl⟩
+    · have hsome : ∃ y∈A, a<y ∧ y<b := by
+        by_contra hn
+        apply hg
+        refine ⟨ha,b,hab,?_⟩
+        intro y hy hay
+        exact le_of_not_gt (fun hyb => hn ⟨y,hy,hay,hyb⟩)
+      obtain ⟨y,hy,hay,hyb⟩ := hsome
+      obtain ⟨t,ht,htD⟩ := mem_closure_iff.mp (hDcl hy) (Ioo a b) isOpen_Ioo ⟨hay,hyb⟩
+      exact ⟨f t,hb t ht.1.le ht.2,t,Or.inl htD,rfl⟩
+
+#print axioms rightGap_countable
+#print axioms right_image_HS
+end OneSidedDensity
