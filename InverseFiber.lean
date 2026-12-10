@@ -1215,6 +1215,7 @@ abbrev Space (I : Type u) := {x : I → B // Good x}
 
 theorem good_mul (x y : Space I) : Good (fun i => x.val i*y.val i) := by
   intro i j hij h
+  change x.val j*y.val j=B.zero
   by_cases hx : Diag (x.val i)
   · have hy : ¬ Diag (y.val i) := fun hy => h (b_diag_mul _ _ hx hy)
     rw [y.property i j hij hy,b_mul_zero]
@@ -1230,6 +1231,7 @@ instance : Semigroup (Space I) where
 def inverse (x : Space I) : Space I :=
   ⟨fun i => binv (x.val i),fun i j hij h => by
     have hx : ¬ Diag (x.val i) := fun hx => h ((b_diag_inv _).mpr hx)
+    change binv (x.val j)=B.zero
     rw [x.property i j hij hx]
     rfl⟩
 
