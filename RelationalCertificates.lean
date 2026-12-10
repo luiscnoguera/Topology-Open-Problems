@@ -1431,6 +1431,7 @@ theorem gamma_lindelof (h : Gamma Z) (U : Set (Set Z))
     rintro O ⟨F,rfl⟩
     exact isOpen_iUnion (fun V => isOpen_iUnion (fun _ => hU V.val V.property))
   have hw : ∀ F : Finset Z, ∃ O∈W, (↑F : Set Z)⊆O := by
+    intro F
     choose pick hp using hcov
     let g (x : Z) : U := ⟨pick x,(hp x).1⟩
     refine ⟨⋃ V∈F.image g, V.val,⟨F.image g,rfl⟩,?_⟩
