@@ -64,3 +64,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Constraint compression and local finite refinement](RelationalCertificates/README.md): exact finite-intersection compactness equivalence, fiber realization, and P22 locally finite refinement, eight new audits, CI 48449352359.
 
 - [Cone pruning and compact fiber intersection law](RelationalCertificates/README.md): six verified audits, CI 48450199318; [P31 affirmative implication](../P31/README.md) and exact compact-fiber characterization via finite intersections.
+
+- [Chain compression, category traces and star depth](RelationalCertificates/README.md): twelve audited theorems, including P30 reconstruction, open/closed weak-perfection inheritance, and feeble compactness implying 3-starcompactness. [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510).
