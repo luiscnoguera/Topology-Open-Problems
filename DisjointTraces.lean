@@ -1026,7 +1026,7 @@ variable {I : Type u}
 
 /-- Finite directed conflicts of bounded out-degree have a vertex
 with at most twice that many undirected conflicts. -/
-theorem low_incoming (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ d)
+theorem low_incoming [DecidableEq I] (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ d)
     (S : Finset I) (hne : S.Nonempty) :
     ∃ x∈S, (S.filter (fun y => x∈F y)).card ≤ d := by
   classical
@@ -1052,8 +1052,9 @@ theorem finite_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ 
     (S : Finset I) :
     ∃ c : I → Fin (2*d+1), ∀ x∈S, ∀ y∈S, x≠y → y∈F x → c x≠c y := by
   classical
-  induction S using Finset.strongInductionOn with
-  | h S ih =>
+  refine Finset.strongInductionOn S ?_
+  intro S ih
+  ·
     by_cases hS : S.Nonempty
     · obtain ⟨x,hx,hdeg⟩ := low_incoming F d hb S hS
       obtain ⟨c,hc⟩ := ih (S.erase x) (Finset.erase_ssubset hx)
@@ -1114,14 +1115,15 @@ theorem bounded_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤
           exact ⟨h.1,h.2,h1.trans h2.symm⟩
       rw [he]
       exact isOpen_iUnion (fun k =>
-        ((isOpen_discrete : IsOpen ({k} : Set C)).preimage (continuous_apply p.1)).inter
+        ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.1)).inter
           ((isOpen_discrete : IsOpen ({k} : Set C)).preimage (continuous_apply p.2)))
     · have he : U p=∅ := by
         ext c
         exact ⟨fun hc => False.elim (h ⟨hc.1,hc.2.1⟩),fun hc => False.elim hc⟩
       rw [he]
       exact isOpen_empty
-  by_contra hn
+  apply Classical.byContradiction
+  intro hn
   have hcov : (univ : Set (I → C)) ⊆ ⋃ p, U p := by
     intro c _
     by_contra h
@@ -1154,7 +1156,8 @@ theorem countable_free_color (F : I → Finset I) :
   intro x y hxy hy he
   have h1 := congrArg Prod.fst he
   have h2 := congrArg Prod.snd he
-  dsimp at h1 h2
+  change (F x).card = (F y).card at h1
+  change (c (F x).card x).val = (c (F y).card y).val at h2
   have hmem : y∈G (F x).card x := by simp [G,hy]
   apply hc (F x).card x y hxy hmem
   apply Fin.ext
