@@ -3857,7 +3857,9 @@ end InverseFiber
 namespace PartialPermutationCube
 open Set Topology InverseFiber MatrixUnitCube
 
-noncomputable def boolAtom (i : Index) : Index → Bool := fun j => decide (j=i)
+noncomputable def boolAtom (i : Index) : Index → Bool := by
+  classical
+  exact fun j => decide (j=i)
 
 theorem boolAtom_inj : Function.Injective boolAtom := by
   classical
@@ -3898,7 +3900,7 @@ theorem ccc_cube_not_lowerTraceCaliber :
   apply index_uncountable
   let V (i : Index) : Set (Index → Bool) := {x | x i=true}
   apply h Index boolAtom V (fun i => (isOpen_discrete ({true} : Set Bool)).preimage
-    (continuous_apply i)) (fun i => by simp [V,boolAtom])
+    (show Continuous (fun x : Index → Bool => x i) from continuous_apply i)) (fun i => by simp [V,boolAtom])
   intro x
   have hs : {i : Index | x∈V i ∧ x≤boolAtom i}.Subsingleton := by
     intro i hi j hj
@@ -3908,3 +3910,108 @@ theorem ccc_cube_not_lowerTraceCaliber :
 
 #print axioms ccc_cube_not_lowerTraceCaliber
 end PartialPermutationCube
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+variable {S : Type w} [Semigroup S]
+
+abbrev CentralSpace (S : Type w) [Semigroup S] := {x : S // x ∈ Centralizer S}
+
+instance centralSpaceSemigroup : Semigroup (CentralSpace S) where
+  mul x y := ⟨x.val*y.val,centralizer_mul x.property y.property⟩
+  mul_assoc x y z := Subtype.ext (mul_assoc x.val y.val z.val)
+
+def centralData (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) : InverseData (CentralSpace S) where
+  inv x := ⟨D.inv x.val,centralizer_inv D hcomm x.val x.property⟩
+  invol x := Subtype.ext (D.invol x.val)
+  rev x y := Subtype.ext (D.rev x.val y.val)
+  regular x := Subtype.ext (D.regular x.val)
+
+def centralIdem (e : Idem (CentralSpace S)) : Idem S :=
+  ⟨e.val.val,congrArg Subtype.val e.property⟩
+
+theorem centralIdem_bijective
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    Function.Bijective (centralIdem : Idem (CentralSpace S) → Idem S) := by
+  constructor
+  · intro x y h
+    exact Subtype.ext (Subtype.ext (congrArg Subtype.val h))
+  · intro e
+    exact ⟨⟨⟨e.val,idem_mem_centralizer hcomm e⟩,Subtype.ext e.property⟩,rfl⟩
+
+theorem central_all_commute (x : CentralSpace S) (e : Idem (CentralSpace S)) :
+    x*e.val=e.val*x := Subtype.ext (x.property (centralIdem e))
+
+theorem centralData_Clifford (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (x : CentralSpace S) :
+    source (centralData D hcomm) x=target (centralData D hcomm) x :=
+  Subtype.ext (centralizer_Clifford D x.val x.property)
+
+variable [TopologicalSpace S] [ContinuousMul S]
+
+instance centralSpaceContinuousMul : ContinuousMul (CentralSpace S) where
+  continuous_mul := ((continuous_subtype_val.comp continuous_fst).mul
+    (continuous_subtype_val.comp continuous_snd)).subtype_mk _
+
+theorem centralData_continuous (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    Continuous (centralData D hcomm).inv :=
+  (hc.comp continuous_subtype_val).subtype_mk _
+
+variable [T2Space S] [CompactSpace S]
+
+instance centralSpaceCompact : CompactSpace (CentralSpace S) :=
+  isCompact_iff_compactSpace.mp centralizer_compact
+
+theorem centralIdem_embedding
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    IsEmbedding (centralIdem : Idem (CentralSpace S) → Idem S) := by
+  letI : CompactSpace (Idem (CentralSpace S)) := idem_compact
+  have h : Continuous (centralIdem : Idem (CentralSpace S) → Idem S) :=
+    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
+  exact (h.isClosedEmbedding (centralIdem_bijective hcomm).1).isEmbedding
+
+theorem centralIdem_secondCountable
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] : SecondCountableTopology (Idem (CentralSpace S)) :=
+  (centralIdem_embedding hcomm).secondCountableTopology
+
+/-- Exact closure equality for the conjugation reduction. -/
+theorem central_translates_closure_eq (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] :
+    ∃ R : Set S, R.Countable ∧
+      closure (⋃ r : R, (fun c => r.val*c) '' Centralizer S) = univ := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  exact ⟨R,hR,Set.eq_univ_of_univ_subset hd⟩
+
+/-- Transfer from the actual centralizer subtype. -/
+theorem CCC_of_centralSpace (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hC : RelCCC (univ : Set (CentralSpace S))) : RelCCC (univ : Set S) := by
+  apply CCC_of_centralizer_secondCountable D hc hcomm
+  intro I U ho hn hd
+  apply hC I (fun i => Subtype.val ⁻¹' U i)
+    (fun i => (ho i).preimage continuous_subtype_val)
+  · intro i
+    obtain ⟨x,hx,hC⟩ := hn i
+    exact ⟨⟨x,hC⟩,hx,mem_univ _⟩
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    exact Set.disjoint_left.mp (hd i j hij) ⟨hx.1,x.property⟩ ⟨hy.1,x.property⟩
+
+#print axioms centralData
+#print axioms centralIdem_bijective
+#print axioms central_all_commute
+#print axioms centralData_Clifford
+#print axioms centralData_continuous
+#print axioms centralIdem_embedding
+#print axioms centralIdem_secondCountable
+#print axioms central_translates_closure_eq
+#print axioms CCC_of_centralSpace
+end InverseFiber
