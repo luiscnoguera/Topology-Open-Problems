@@ -3607,3 +3607,235 @@ theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<�
 #print axioms cutCell_countable
 #print axioms small_cell_partition
 end BranchCategory
+
+
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+def GoodCell (A B : Set ℝ) : Prop :=
+  (B∩A).Nonempty ∧ OrdConnected B ∧ (IsOpen B ∨ ∃ x∈A, B={x})
+
+def Partition (A : Set ℝ) (P : Set (Set ℝ)) : Prop :=
+  P.Countable ∧ P.Pairwise Disjoint ∧
+  (∀ x∈A, ∃ B∈P, x∈B) ∧ ∀ B∈P, GoodCell A B
+
+def SmallIn (A W B : Set ℝ) (ε : ℝ) : Prop :=
+  IsCompact (closure B) ∧ (closure B⊆W ∨ ∃ x∈A, B={x}) ∧
+  ∀ x∈closure B, ∀ y∈closure B, dist x y≤ε
+
+/-- One level of countable-exception repair: retain compact cells
+inside the open test; make each exceptional point a singleton. -/
+theorem local_children (A B W : Set ℝ) (hB : GoodCell A B)
+    (hW : IsOpen W) (hExc : (A \ W).Countable) (ε : ℝ) (hε : 0<ε) :
+    ∃ Q : Set (Set ℝ), Q.Countable ∧ Q.Pairwise Disjoint ∧
+      (∀ x∈A∩B, ∃ C∈Q, x∈C) ∧
+      ∀ C∈Q, GoodCell A C ∧ closure C⊆B ∧ SmallIn A W C ε := by
+  classical
+  rcases hB.2.2 with hOpen | ⟨x,hx,he⟩
+  · obtain ⟨P,hPc,hPd,hCov,hP⟩ := small_cell_partition (B∩W)
+      (hOpen.inter hW) ε hε
+    let Q₁ : Set (Set ℝ) := {C∈P | (C∩A).Nonempty}
+    let E := (A∩B) \ W
+    let Q₂ : Set (Set ℝ) := (fun x : ℝ => ({x} : Set ℝ)) '' E
+    have hEc : E.Countable := hExc.mono (fun _ h => ⟨h.1.1,h.2⟩)
+    have hQW (C : Set ℝ) (hC : C∈Q₁) : closure C⊆W :=
+      fun _ h => ((hP C hC.1).2.2.2.2.1 h).2
+    have hQB (C : Set ℝ) (hC : C∈Q₁) : closure C⊆B :=
+      fun _ h => ((hP C hC.1).2.2.2.2.1 h).1
+    refine ⟨Q₁∪Q₂,(hPc.mono inter_subset_left).union (hEc.image _),?_,?_,?_⟩
+    · intro C hC K hK hn
+      rcases hC with hC | hC <;> rcases hK with hK | hK
+      · exact hPd hC.1 hK.1 hn
+      · obtain ⟨x,hx,rfl⟩ := hK
+        apply Set.disjoint_left.mpr
+        intro y hy hyx
+        have he' : y=x := hyx
+        exact hx.2 (hQW C hC (subset_closure (he' ▸ hy)))
+      · obtain ⟨x,hx,rfl⟩ := hC
+        apply Set.disjoint_left.mpr
+        intro y hyx hy
+        have he' : y=x := hyx
+        exact hx.2 (hQW K hK (subset_closure (he' ▸ hy)))
+      · obtain ⟨x,_,rfl⟩ := hC
+        obtain ⟨y,_,rfl⟩ := hK
+        apply Set.disjoint_left.mpr
+        intro z hz hz'
+        exact hn (congrArg (fun t : ℝ => ({t} : Set ℝ))
+          ((show z=x from hz).symm.trans (show z=y from hz')))
+    · intro x hx
+      by_cases h : x∈W
+      · obtain ⟨C,hC,hxC⟩ := hCov x ⟨hx.2,h⟩
+        exact ⟨C,Or.inl ⟨hC,x,hxC,hx.1⟩,hxC⟩
+      · exact ⟨{x},Or.inr ⟨x,⟨hx,h⟩,rfl⟩,rfl⟩
+    · intro C hC
+      rcases hC with hC | ⟨x,hx,rfl⟩
+      · obtain ⟨_,hconv,hop,hcomp,_,hd⟩ := hP C hC.1
+        refine ⟨⟨hC.2,hconv,?_⟩,hQB C hC,⟨hcomp,Or.inl (hQW C hC),hd⟩⟩
+        rcases hop with hop | ⟨x,he'⟩
+        · exact Or.inl hop
+        · obtain ⟨y,hy,hyA⟩ := hC.2
+          rw [he'] at hy
+          exact Or.inr ⟨x,(show y=x from hy) ▸ hyA,he'⟩
+      · refine ⟨⟨⟨x,rfl,hx.1.1⟩,ordConnected_singleton,Or.inr ⟨x,hx.1.1,rfl⟩⟩,?_,?_⟩
+        · rw [closure_singleton]
+          exact singleton_subset_iff.mpr hx.1.2
+        · rw [SmallIn,closure_singleton]
+          refine ⟨isCompact_singleton,Or.inr ⟨x,hx.1.1,rfl⟩,?_⟩
+          intro a ha b hb
+          have ha' : a=x := ha
+          have hb' : b=x := hb
+          simpa [ha',hb'] using hε.le
+  · subst B
+    refine ⟨{{x}},Set.countable_singleton _,?_,?_,?_⟩
+    · intro C hC K hK hn
+      exact False.elim (hn ((show C=({x} : Set ℝ) from hC).trans
+        (show K=({x} : Set ℝ) from hK).symm))
+    · intro y hy
+      exact ⟨{x},rfl,hy.2⟩
+    · intro C hC
+      have he' : C=({x} : Set ℝ) := hC
+      subst C
+      refine ⟨hB,by rw [closure_singleton],?_⟩
+      rw [SmallIn,closure_singleton]
+      refine ⟨isCompact_singleton,Or.inr ⟨x,hx,rfl⟩,?_⟩
+      intro a ha b hb
+      have ha' : a=x := ha
+      have hb' : b=x := hb
+      simpa [ha',hb'] using hε.le
+
+theorem refine_partition (A W : Set ℝ) (P : Set (Set ℝ)) (hP : Partition A P)
+    (hW : IsOpen W) (hExc : (A \ W).Countable) (ε : ℝ) (hε : 0<ε) :
+    ∃ Q : Set (Set ℝ), Partition A Q ∧
+      ∀ B∈Q, (∃ C∈P, closure B⊆C) ∧ SmallIn A W B ε := by
+  classical
+  have hw (B : P) := local_children A B.val W (hP.2.2.2 B.val B.property)
+    hW hExc ε hε
+  choose Q hc hd hcov hcell using hw
+  letI : Countable P := hP.1.to_subtype
+  refine ⟨⋃ B : P, Q B,⟨Set.countable_iUnion hc,?_,?_,?_⟩,?_⟩
+  · intro C hC K hK hn
+    obtain ⟨B,hCB⟩ := mem_iUnion.mp hC
+    obtain ⟨E,hKE⟩ := mem_iUnion.mp hK
+    by_cases he : B=E
+    · subst E
+      exact hd B hCB hKE hn
+    · exact (hP.2.1 B.property E.property (fun h => he (Subtype.ext h))).mono
+        (subset_closure.trans (hcell B C hCB).2.1)
+        (subset_closure.trans (hcell E K hKE).2.1)
+  · intro x hx
+    obtain ⟨B,hB,hxB⟩ := hP.2.2.1 x hx
+    obtain ⟨C,hC,hxC⟩ := hcov ⟨B,hB⟩ x ⟨hx,hxB⟩
+    exact ⟨C,mem_iUnion.mpr ⟨⟨B,hB⟩,hC⟩,hxC⟩
+  · intro C hC
+    obtain ⟨B,hB⟩ := mem_iUnion.mp hC
+    exact (hcell B C hB).1
+  · intro C hC
+    obtain ⟨B,hB⟩ := mem_iUnion.mp hC
+    exact ⟨⟨B.val,B.property,(hcell B C hB).2.1⟩,(hcell B C hB).2.2⟩
+
+/-- Countable convex partition model with a unique realization of
+every nested choice of cells. This is a rooted height-omega tree
+after adding a root and using inclusion between successive levels. -/
+structure Scheme (A : Set ℝ) (P : ℕ → Set (Set ℝ)) : Prop where
+  partition : ∀ n, Partition A (P n)
+  parent : ∀ n B, B∈P (n+1) → ∃ C∈P n, closure B⊆C
+  complete : ∀ f : ℕ → Set ℝ, (∀ n, f n∈P n) →
+    (∀ n, f (n+1)⊆f n) → ∃! x, x∈A ∧ ∀ n, x∈f n
+
+theorem countable_repair_scheme {A D : Set ℝ} (hne : A.Nonempty)
+    (hDc : D.Countable) (hG : IsGδ (A \ D)) :
+    ∃ P : ℕ → Set (Set ℝ), Scheme A P := by
+  classical
+  obtain ⟨W,hW,he⟩ := CategoryWitness.gdelta_sequence _ hG
+  let ε (n : ℕ) : ℝ := 1/((n : ℝ)+1)
+  have hε (n : ℕ) : 0<ε n := by
+    unfold ε
+    positivity
+  have hExc (n : ℕ) : (A \ W n).Countable := by
+    apply hDc.mono
+    rintro x ⟨hx,hn⟩
+    by_contra hxD
+    exact hn (mem_iInter.mp (he ▸ (show x∈A \ D from ⟨hx,hxD⟩)) n)
+  have hroot : Partition A ({univ} : Set (Set ℝ)) := by
+    refine ⟨Set.countable_singleton _,?_,?_,?_⟩
+    · intro B hB C hC hn
+      exact False.elim (hn ((show B=(univ : Set ℝ) from hB).trans
+        (show C=(univ : Set ℝ) from hC).symm))
+    · intro x _
+      exact ⟨univ,rfl,mem_univ _⟩
+    · intro B hB
+      have he' : B=(univ : Set ℝ) := hB
+      subst B
+      obtain ⟨x,hx⟩ := hne
+      exact ⟨⟨x,mem_univ _,hx⟩,ordConnected_univ,Or.inl isOpen_univ⟩
+  let Next (n : ℕ) (P : {P : Set (Set ℝ) // Partition A P}) :=
+    Classical.choose (refine_partition A (W n) P.val P.property (hW n) (hExc n) (ε n) (hε n))
+  have hNext (n : ℕ) (P : {P : Set (Set ℝ) // Partition A P}) :=
+    Classical.choose_spec (refine_partition A (W n) P.val P.property (hW n) (hExc n) (ε n) (hε n))
+  let Q : ℕ → {P : Set (Set ℝ) // Partition A P} :=
+    Nat.rec ⟨{univ},hroot⟩ (fun n P => ⟨Next n P,(hNext n P).1⟩)
+  let P (n : ℕ) : Set (Set ℝ) := (Q n).val
+  have hstep (n : ℕ) (B : Set ℝ) (hB : B∈P (n+1)) :
+      (∃ C∈P n, closure B⊆C) ∧ SmallIn A (W n) B (ε n) :=
+    (hNext n (Q n)).2 B hB
+  refine ⟨P,⟨fun n => (Q n).property,fun n B hB => (hstep n B hB).1,?_⟩⟩
+  intro f hf hm
+  have hmono : ∀ n m : ℕ, n ≤ m → f m⊆f n := by
+    intro n m hnm
+    induction m with
+    | zero =>
+      have h : n=0 := by omega
+      subst n
+      exact Subset.rfl
+    | succ m ih =>
+      by_cases he' : n=m+1
+      · rw [he']
+      · exact (hm m).trans (ih (by omega))
+  have hcl (n : ℕ) : closure (f (n+1))⊆f n := by
+    obtain ⟨B,hB,hsub⟩ := (hstep n _ (hf (n+1))).1
+    have he' : B=f n := by
+      by_contra hn
+      obtain ⟨x,hx,_⟩ := (Q (n+1)).property.2.2.2 _ (hf (n+1)) |>.1
+      exact Set.disjoint_left.mp ((Q n).property.2.1 hB (hf n) hn)
+        (hsub (subset_closure hx)) (hm n hx)
+    exact he' ▸ hsub
+  have hSmall (n : ℕ) := (hstep n _ (hf (n+1))).2
+  have hclosedMono (n m : ℕ) (hnm : n ≤ m) :
+      closure (f (m+1))⊆closure (f (n+1)) :=
+    closure_mono (hmono _ _ (by omega))
+  have hne' (n : ℕ) : (closure (f 1)∩closure (f (n+1))).Nonempty := by
+    obtain ⟨x,hx,_⟩ := (Q (n+1)).property.2.2.2 _ (hf (n+1)) |>.1
+    exact ⟨x,hclosedMono 0 n (Nat.zero_le n) (subset_closure hx),subset_closure hx⟩
+  obtain ⟨x,_,hx⟩ := ConstraintCompression.compact_compressed
+    (closure (f 1)) (hSmall 0).1 (fun n : ℕ => closure (f (n+1)))
+    (fun _ => isClosed_closure)
+    (ConstraintCompression.decreasing_finiteRealizable _ _ hclosedMono hne')
+  have hxf (n : ℕ) : x∈f n := hcl n (hx n)
+  have hxA : x∈A := by
+    by_cases h : ∃ n y, y∈A ∧ f (n+1)={y}
+    · obtain ⟨n,y,hy,he'⟩ := h
+      have hx' : x∈({y} : Set ℝ) := he' ▸ hxf (n+1)
+      exact (show x=y from hx').symm ▸ hy
+    · have hxW : ∀ n, x∈W n := by
+        intro n
+        rcases (hSmall n).2.1 with hsub | ⟨y,hy,he'⟩
+        · exact hsub (hx n)
+        · exact False.elim (h ⟨n,y,hy,he'⟩)
+      exact (show x∈A \ D from he.symm ▸ mem_iInter.mpr hxW).1
+  refine ⟨x,⟨hxA,hxf⟩,?_⟩
+  intro y hy
+  by_contra hn
+  have hp : 0<dist y x := dist_pos.mpr hn
+  obtain ⟨n,hn'⟩ := exists_nat_gt (1/dist y x)
+  have hbound := (hSmall n).2.2 y (subset_closure (hy.2 (n+1))) x (hx n)
+  have hpos : 0<(n : ℝ)+1 := by positivity
+  have h1 : 1 < (n : ℝ)*dist y x := (div_lt_iff₀ hp).mp hn'
+  have h2 : dist y x*((n : ℝ)+1)≤1 := (le_div_iff₀ hpos).mp hbound
+  nlinarith
+
+#print axioms local_children
+#print axioms refine_partition
+#print axioms countable_repair_scheme
+end BranchCategory
