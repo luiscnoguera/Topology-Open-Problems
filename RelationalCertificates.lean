@@ -3642,12 +3642,15 @@ theorem local_children (A B W : Set ℝ) (hB : GoodCell A B)
     let Q₁ : Set (Set ℝ) := {C∈P | (C∩A).Nonempty}
     let E := (A∩B) \ W
     let Q₂ : Set (Set ℝ) := (fun x : ℝ => ({x} : Set ℝ)) '' E
-    have hEc : E.Countable := hExc.mono (fun _ h => ⟨h.1.1,h.2⟩)
+    have hEc : E.Countable := by
+      apply hExc.mono
+      intro x hx
+      exact ⟨hx.1.1,hx.2⟩
     have hQW (C : Set ℝ) (hC : C∈Q₁) : closure C⊆W :=
       fun _ h => ((hP C hC.1).2.2.2.2.1 h).2
     have hQB (C : Set ℝ) (hC : C∈Q₁) : closure C⊆B :=
       fun _ h => ((hP C hC.1).2.2.2.2.1 h).1
-    refine ⟨Q₁∪Q₂,(hPc.mono inter_subset_left).union (hEc.image _),?_,?_,?_⟩
+    refine ⟨Q₁∪Q₂,(hPc.mono (show Q₁ ⊆ P from fun _ h => h.1)).union (hEc.image _),?_,?_,?_⟩
     · intro C hC K hK hn
       rcases hC with hC | hC <;> rcases hK with hK | hK
       · exact hPd hC.1 hK.1 hn
