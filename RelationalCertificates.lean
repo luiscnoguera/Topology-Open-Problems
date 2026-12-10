@@ -6956,3 +6956,47 @@ theorem P34_fiber_compactification [RegularSpace Z]
 #print axioms P34_fiber_compactification
 end
 end CoordinateCompression
+
+namespace CoordinateCompression.GatedCube
+open Set
+variable {I : Type*}
+
+/-- A distinguished coordinate switches an entire cube to zero. -/
+def gate (x : Option I → Bool) (i : I) : Bool := x none && x (some i)
+
+theorem gate_continuous : Continuous (gate : (Option I → Bool) → I → Bool) := by
+  apply continuous_pi
+  intro i
+  have h : Continuous (fun p : Bool × Bool => p.1 && p.2) := continuous_of_discreteTopology
+  exact h.comp ((continuous_apply none).prodMk (continuous_apply (some i)))
+
+theorem gate_surjective : Function.Surjective (gate : (Option I → Bool) → I → Bool) := by
+  intro y
+  exact ⟨fun j => j.elim true y, funext (fun _ => rfl)⟩
+
+def coSigma (I : Type*) : Set (I → Bool) := {x | {i | x i = false}.Countable}
+
+theorem target_fullTrace : FullTrace (coSigma I) := by
+  classical
+  intro J hJ a
+  refine ⟨fun i => if i ∈ J then a i else true, hJ.mono ?_, ?_⟩
+  · intro i hi
+    by_contra hn
+    simpa [hn] using hi
+  · intro i hi
+    simp [hi]
+
+theorem preimage_not_fullTrace (hI : ¬ (univ : Set I).Countable) :
+    ¬ FullTrace (gate ⁻¹' coSigma I) := by
+  intro h
+  obtain ⟨x,hx,he⟩ := h {none} (countable_singleton _) (fun _ => false)
+  have hn : x none = false := he none (mem_singleton _)
+  apply hI
+  change Set.Countable {i | gate x i = false} at hx
+  simpa [gate, hn] using hx
+
+#print axioms gate_continuous
+#print axioms gate_surjective
+#print axioms target_fullTrace
+#print axioms preimage_not_fullTrace
+end CoordinateCompression.GatedCube
