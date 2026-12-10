@@ -8341,11 +8341,11 @@ theorem add_embedding : IsOpenEmbedding (@add X) := by
 
 end GenericExtension
 
+universe detectorU
+
 /-- Universal target detection is exactly existence of a Sierpinski pair,
 provided one nonconsonant space is available (e.g. the classical Q example).
 The negative direction uses no separation assumption on the domain. -/
-universe detectorU
-
 theorem universal_detector_characterization {Z : Type*} [TopologicalSpace Z]
     {X : Type detectorU} [TopologicalSpace X] (hx : ¬ Consonant X) :
     (∀ (Y : Type detectorU) [TopologicalSpace Y],
