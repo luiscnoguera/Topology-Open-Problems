@@ -386,9 +386,9 @@ theorem feeble_of_openTailCluster (h : OpenTailCluster X) : Feeble X := by
 
 theorem openTailCluster_of_feeble (h : Feeble X) : OpenTailCluster X := by
   classical
-  intro V hV hne
+  intro V _hV hne
   by_contra hn
-  let T : ℕ → Set X := fun n => ⋃ i : ℕ, ⋃ (_ : n≤i), V i
+  let T : ℕ → Set X := fun n => ⋃ i : ℕ, ⋃ (_h : n ≤ i), V i
   let U : ℕ → Set X := fun n => (closure (T n))ᶜ
   have hcov : ∀ x : X, ∃ n, x∈U n := by
     intro x
