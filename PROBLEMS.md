@@ -362,3 +362,8 @@ Complete written family classifications: [P28](https://github.com/luiscnoguera/T
 ## P28 — scattered family
 
 Complete mathematical classification for nonempty scattered real orders, excluding 2, omega and omega-star (singleton uses the empty tree). [Proof and exact scope](solved/derived/RelationalCertificates/P28Scattered.md). The IntDecomp theorem uses the classical Hausdorff decomposition as a separate published input. General P28 still not classified.
+
+
+### P28 — countable nonscattered frontier
+
+Written complete negative result for all countable orders containing Q, including lexicographic Q×2 and Q×Z; proof via avoidance of each prescribed branch with a rich cone and maximal-chain realization. Combined with scattered classification gives exact mathematical answer for every nonempty countable order. [Proof, conventions and prior art](research/P28-countable-frontier.md). General uncountable real orders not decided by this result. The Q×2 obstruction also follows from Funk–Lutzer Remark 4.9; no priority claim. Formal verification details are in RESEARCH_HANDOFF.md.
