@@ -529,3 +529,310 @@ end FiniteFiber
 #print axioms ac_finite_perfect_iff
 #print axioms step_open_closed_fibers
 end CompactApprox
+
+
+/-! A test of the sharpness of AC versus WAC transport:
+the sequential fan times a convergent sequence. -/
+namespace FanObstruction
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+inductive Cone (I : Type u) where
+  | tip : Cone I
+  | pt (i : I) (n : ℕ) : Cone I
+
+instance (I : Type u) : TopologicalSpace (Cone I) where
+  IsOpen U := Cone.tip ∈ U → ∀ i : I, ∃ N : ℕ, ∀ n ≥ N, Cone.pt i n ∈ U
+  isOpen_univ := by
+    intro _ i
+    exact ⟨0,fun _ _ => mem_univ _⟩
+  isOpen_inter := by
+    intro U V hU hV htip i
+    obtain ⟨a,ha⟩ := hU htip.1 i
+    obtain ⟨b,hb⟩ := hV htip.2 i
+    exact ⟨max a b,fun n hn => ⟨ha n (le_max_left _ _ |>.trans hn),
+      hb n (le_max_right _ _ |>.trans hn)⟩⟩
+  isOpen_sUnion := by
+    intro S hS htip i
+    obtain ⟨U,hUS,hU⟩ := mem_sUnion.mp htip
+    obtain ⟨N,hN⟩ := hS U hUS hU i
+    exact ⟨N,fun n hn => mem_sUnion.mpr ⟨U,hUS,hN n hn⟩⟩
+
+variable {I : Type u}
+
+theorem open_no_tip (U : Set (Cone I)) (h : Cone.tip ∉ U) : IsOpen U := by
+  intro ht
+  exact False.elim (h ht)
+
+theorem point_open (i : I) (n : ℕ) : IsOpen ({Cone.pt i n} : Set (Cone I)) :=
+  open_no_tip _ (by simp)
+
+def tail (f : I → ℕ) : Set (Cone I) :=
+  {x | match x with
+    | Cone.tip => True
+    | Cone.pt i n => f i ≤ n}
+
+theorem tail_open (f : I → ℕ) : IsOpen (tail f) := by
+  intro _ i
+  exact ⟨f i,fun _ hn => hn⟩
+
+theorem tail_closed (f : I → ℕ) : IsClosed (tail f) :=
+  isOpen_compl_iff.mp (open_no_tip (tail f)ᶜ (by simp [tail]))
+
+theorem point_closed (i : I) (n : ℕ) : IsClosed ({Cone.pt i n} : Set (Cone I)) := by
+  apply isOpen_compl_iff.mp
+  intro _ j
+  refine ⟨n+1,?_⟩
+  intro k hk he
+  change Cone.pt j k = Cone.pt i n at he
+  have hn : k=n := congrArg (fun x : Cone I => match x with
+    | Cone.tip => 0
+    | Cone.pt _ m => m) he
+  omega
+
+instance (I : Type u) : T2Space (Cone I) where
+  t2 x y hne := by
+    cases x with
+    | tip =>
+      cases y with
+      | tip => exact False.elim (hne rfl)
+      | pt i n =>
+        refine ⟨{Cone.pt i n}ᶜ,{Cone.pt i n},(point_closed i n).isOpen_compl,
+          point_open i n,by simp,by simp,?_⟩
+        exact Set.disjoint_left.mpr (fun _ h1 h2 => h1 h2)
+    | pt i n =>
+      refine ⟨{Cone.pt i n},{Cone.pt i n}ᶜ,point_open i n,
+        (point_closed i n).isOpen_compl,by simp,?_,?_⟩
+      · simpa using Ne.symm hne
+      · exact Set.disjoint_left.mpr (fun _ h1 h2 => h2 h1)
+
+instance (I : Type u) : RegularSpace (Cone I) := by
+  apply RegularSpace.of_exists_mem_nhds_isClosed_subset
+  intro x U hU
+  obtain ⟨V,hVU,hV,hxV⟩ := mem_nhds_iff.mp hU
+  cases x with
+  | tip =>
+    classical
+    have htail : ∀ i : I, ∃ N : ℕ, ∀ n ≥ N, Cone.pt i n ∈ V := hV hxV
+    choose f hf using htail
+    refine ⟨tail f,(tail_open f).mem_nhds (by simp [tail]),tail_closed f,?_⟩
+    intro z hz
+    apply hVU
+    cases z with
+    | tip => exact hxV
+    | pt i n => exact hf i n hz
+  | pt i n =>
+    exact ⟨{Cone.pt i n},(point_open i n).mem_nhds (by simp),
+      point_closed i n,singleton_subset_iff.mpr (hVU hxV)⟩
+
+def spoke (i : I) : Set (Cone I) := insert Cone.tip (range (Cone.pt i))
+
+theorem spoke_compact (i : I) : IsCompact (spoke i) := by
+  classical
+  apply isCompact_iff_finite_subcover.mpr
+  intro J U hU hcov
+  have htip : Cone.tip ∈ spoke i := by simp [spoke]
+  obtain ⟨j,hj⟩ := mem_iUnion.mp (hcov htip)
+  obtain ⟨N,hN⟩ := hU j hj i
+  have hw (n : ℕ) : ∃ k : J, Cone.pt i n ∈ U k :=
+    mem_iUnion.mp (hcov (by simp [spoke] : Cone.pt i n ∈ spoke i))
+  choose k hk using hw
+  refine ⟨insert j ((Finset.range N).image k),?_⟩
+  intro x hx
+  rcases Set.mem_insert_iff.mp hx with he | hx
+  · subst x
+    exact mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨Finset.mem_insert_self _ _,hj⟩⟩
+  · obtain ⟨n,rfl⟩ := hx
+    by_cases hn : N≤n
+    · exact mem_iUnion.mpr ⟨j,mem_iUnion.mpr ⟨Finset.mem_insert_self _ _,hN n hn⟩⟩
+    · exact mem_iUnion.mpr ⟨k n,mem_iUnion.mpr
+        ⟨Finset.mem_insert_of_mem (Finset.mem_image.mpr
+          ⟨n,Finset.mem_range.mpr (by omega),rfl⟩),hk n⟩⟩
+
+/-- The fan is a strong compact-approximation space, even with
+arbitrarily many branches. -/
+theorem cone_AC : CompactApprox.AC (Cone I) := by
+  classical
+  intro A x hx
+  cases x with
+  | pt i n =>
+    have ha : Cone.pt i n ∈ A := by
+      obtain ⟨z,hz,hzA⟩ := mem_closure_iff.mp hx _ (point_open i n) (by simp)
+      have he : z=Cone.pt i n := hz
+      simpa [he] using hzA
+    exact (CompactApprox.subset_step A) ha
+  | tip =>
+    by_cases ht : Cone.tip ∈ A
+    · exact (CompactApprox.subset_step A) ht
+    · have hbranch : ∃ i : I, ∀ N : ℕ, ∃ n ≥ N, Cone.pt i n ∈ A := by
+        by_contra hn
+        have hw : ∀ i : I, ∃ N : ℕ, ∀ n ≥ N, Cone.pt i n ∉ A := by
+          intro i
+          by_contra hi
+          apply hn
+          refine ⟨i,?_⟩
+          intro N
+          by_contra hN
+          exact hi ⟨N,fun n hn' ha => hN ⟨n,hn',ha⟩⟩
+        choose f hf using hw
+        obtain ⟨z,hz,hzA⟩ := mem_closure_iff.mp hx (tail f) (tail_open f) (by simp [tail])
+        cases z with
+        | tip => exact ht hzA
+        | pt i n => exact hf i n hz hzA
+      obtain ⟨i,hi⟩ := hbranch
+      apply (CompactApprox.step_compact_tests A Cone.tip).mpr
+      refine ⟨spoke i,spoke_compact i,?_⟩
+      apply mem_closure_iff.mpr
+      intro U hU htU
+      obtain ⟨N,hN⟩ := hU htU i
+      obtain ⟨n,hn,ha⟩ := hi N
+      exact ⟨Cone.pt i n,hN n hn,ha,by simp [spoke]⟩
+
+/-- Compact subsets of the countable fan meet only finitely many
+spokes away from the tip. -/
+theorem compact_finitely_many_spokes (K : Set (Cone ℕ)) (hK : IsCompact K) :
+    ∃ J : Finset ℕ, ∀ n m, Cone.pt n m ∈ K → n∈J := by
+  classical
+  have hw (n : ℕ) : ∃ m : ℕ, (∃ j, Cone.pt n j ∈ K) → Cone.pt n m ∈ K := by
+    by_cases h : ∃ j, Cone.pt n j ∈ K
+    · obtain ⟨m,hm⟩ := h
+      exact ⟨m,fun _ => hm⟩
+    · exact ⟨0,fun hn => False.elim (h hn)⟩
+  choose m hm using hw
+  let U : Option ℕ → Set (Cone ℕ) := fun n =>
+    match n with
+    | none => tail (fun i => m i+1)
+    | some i => range (Cone.pt i)
+  have hU (n : Option ℕ) : IsOpen (U n) := by
+    cases n with
+    | none => exact tail_open _
+    | some i => exact open_no_tip _ (by rintro ⟨k,hk⟩; cases hk)
+  have hcov : K ⊆ ⋃ n, U n := by
+    intro x _
+    cases x with
+    | tip => exact mem_iUnion.mpr ⟨none,by simp [U,tail]⟩
+    | pt n k => exact mem_iUnion.mpr ⟨some n,⟨k,rfl⟩⟩
+  obtain ⟨t,ht⟩ := hK.elim_finite_subcover U hU hcov
+  refine ⟨t.image (fun o => o.getD 0),?_⟩
+  intro n k hk
+  obtain ⟨a,ha⟩ := mem_iUnion.mp (ht (hm n ⟨k,hk⟩))
+  obtain ⟨hat,hau⟩ := mem_iUnion.mp ha
+  cases a with
+  | none =>
+    change m n+1 ≤ m n at hau
+    omega
+  | some i =>
+    obtain ⟨j,hj⟩ := hau
+    have he : i=n := congrArg (fun x : Cone ℕ => match x with
+      | Cone.tip => 0
+      | Cone.pt a _ => a) hj
+    subst i
+    exact Finset.mem_image.mpr ⟨some n,hat,rfl⟩
+
+abbrev Fan := Cone ℕ
+abbrev Seq := Cone Unit
+
+instance : CompactSpace Seq where
+  isCompact_univ := by
+    have he : spoke () = (univ : Set Seq) := by
+      ext x
+      cases x with
+      | tip => simp [spoke]
+      | pt i n =>
+        cases i
+        simp [spoke]
+    rw [← he]
+    exact spoke_compact ()
+
+def Bad : Set (Fan × Seq) := {z | ∃ n m : ℕ, z=(Cone.pt n m,Cone.pt () n)}
+def limitPoint : Fan × Seq := (Cone.tip,Cone.tip)
+
+theorem limit_closure : limitPoint ∈ closure Bad := by
+  apply mem_closure_iff.mpr
+  intro W hW hw
+  obtain ⟨U,V,hU,hV,hu,hv,hsub⟩ := isOpen_prod_iff.mp hW Cone.tip Cone.tip hw
+  obtain ⟨n,hn⟩ := hV hv ()
+  obtain ⟨m,hm⟩ := hU hu n
+  exact ⟨(Cone.pt n m,Cone.pt () n),hsub ⟨hm m le_rfl,hn n le_rfl⟩,n,m,rfl⟩
+
+theorem limit_not_step : limitPoint ∉ CompactApprox.Step Bad := by
+  intro h
+  obtain ⟨K,hK,hcl⟩ := (CompactApprox.step_compact_tests Bad limitPoint).mp h
+  obtain ⟨J,hJ⟩ := compact_finitely_many_spokes (Prod.fst '' K) (hK.image continuous_fst)
+  let F : Set Seq := (fun n : ℕ => Cone.pt () n) '' (J : Set ℕ)
+  have hF : IsClosed F := (J.finite_toSet.image _).isClosed
+  have ht : (Cone.tip : Seq) ∉ F := by
+    rintro ⟨n,_,he⟩
+    cases he
+  let W : Set (Fan × Seq) := Prod.snd ⁻¹' Fᶜ
+  have hW : IsOpen W := hF.isOpen_compl.preimage continuous_snd
+  obtain ⟨z,hz,hzB,hzK⟩ := mem_closure_iff.mp hcl W hW ht
+  obtain ⟨n,m,rfl⟩ := hzB
+  exact hz ⟨n,hJ n m ⟨(Cone.pt n m,Cone.pt () n),hzK,rfl⟩,rfl⟩
+
+theorem product_not_AC : ¬ CompactApprox.AC (Fan × Seq) :=
+  fun h => limit_not_step (h Bad limit_closure)
+
+#print axioms spoke_compact
+#print axioms cone_AC
+#print axioms compact_finitely_many_spokes
+#print axioms limit_closure
+#print axioms limit_not_step
+#print axioms product_not_AC
+end FanObstruction
+
+
+namespace FanObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem fan_weakAC : CompactApprox.WeakAC Fan := by
+  intro A hA
+  by_contra hn
+  apply hA
+  apply isClosed_of_closure_subset
+  intro x hx
+  by_contra hnot
+  exact hn ⟨x,cone_AC A hx,hnot⟩
+
+theorem projection_compact_fibers (y : Fan) :
+    IsCompact ((Prod.fst : Fan × Seq → Fan) ⁻¹' {y}) := by
+  have he : (Prod.fst : Fan × Seq → Fan) ⁻¹' {y} =
+      (fun z : Seq => (y,z)) '' (univ : Set Seq) := by
+    ext x
+    constructor
+    · intro hx
+      have hx' : x.1=y := hx
+      exact ⟨x.2,mem_univ _,Prod.ext hx'.symm rfl⟩
+    · rintro ⟨z,_,rfl⟩
+      rfl
+  rw [he]
+  exact isCompact_univ.image (continuous_const.prodMk continuous_id)
+
+theorem product_weakAC : CompactApprox.WeakAC (Fan × Seq) :=
+  (CompactApprox.weakAC_perfect_iff (Prod.fst : Fan × Seq → Fan)
+    continuous_fst isClosedMap_fst_of_compactSpace
+    (fun y => ⟨(y,Cone.tip),rfl⟩) projection_compact_fibers).mpr fan_weakAC
+
+/-- An open perfect surjection can fail to lift AC. All spaces,
+topologies, compactness, and the obstruction are explicit. -/
+theorem open_perfect_AC_counterexample :
+    Continuous (Prod.fst : Fan × Seq → Fan) ∧
+    IsOpenMap (Prod.fst : Fan × Seq → Fan) ∧
+    IsClosedMap (Prod.fst : Fan × Seq → Fan) ∧
+    Function.Surjective (Prod.fst : Fan × Seq → Fan) ∧
+    (∀ y : Fan, IsCompact ((Prod.fst : Fan × Seq → Fan) ⁻¹' {y})) ∧
+    CompactApprox.AC Fan ∧ CompactApprox.WeakAC (Fan × Seq) ∧
+    ¬ CompactApprox.AC (Fan × Seq) :=
+  ⟨continuous_fst,isOpenMap_fst,isClosedMap_fst_of_compactSpace,
+    (fun y => ⟨(y,Cone.tip),rfl⟩),projection_compact_fibers,
+    cone_AC,product_weakAC,product_not_AC⟩
+
+#print axioms fan_weakAC
+#print axioms projection_compact_fibers
+#print axioms product_weakAC
+#print axioms open_perfect_AC_counterexample
+end FanObstruction
