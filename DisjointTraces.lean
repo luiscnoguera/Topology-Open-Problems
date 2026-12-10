@@ -1116,7 +1116,7 @@ theorem bounded_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤
       rw [he]
       exact isOpen_iUnion (fun k =>
         ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.1)).inter
-          ((isOpen_discrete : IsOpen ({k} : Set C)).preimage (continuous_apply p.2)))
+          ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.2)))
     · have he : U p=∅ := by
         ext c
         exact ⟨fun hc => False.elim (h ⟨hc.1,hc.2.1⟩),fun hc => False.elim hc⟩
@@ -1126,7 +1126,8 @@ theorem bounded_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤
   intro hn
   have hcov : (univ : Set (I → C)) ⊆ ⋃ p, U p := by
     intro c _
-    by_contra h
+    apply Classical.byContradiction
+    intro h
     apply hn
     refine ⟨c,?_⟩
     intro x y hxy hy hEq
@@ -1161,7 +1162,7 @@ theorem countable_free_color (F : I → Finset I) :
   have hmem : y∈G (F x).card x := by simp [G,hy]
   apply hc (F x).card x y hxy hmem
   apply Fin.ext
-  simpa only [← h1] using h2
+  exact h2.trans (congrArg (fun n => (c n y).val) h1.symm)
 
 #print axioms low_incoming
 #print axioms finite_color
