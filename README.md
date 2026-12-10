@@ -24,7 +24,7 @@ Ordenados por **importancia estratégica para este programa** (capacidad de gene
 
 ### Nuestras soluciones — contribuciones del proyecto
 
-Las pruebas de P1004, P1012, P19 y P18 se desarrollaron en este proyecto y pasaron Lean. P20 es una reconstrucción completa a partir de ingredientes publicados, con prioridad de la respuesta exacta pendiente. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
+Las pruebas de P1004, P1012, P19, P18 y P26 se desarrollaron en este proyecto y pasaron Lean. P20 es una reconstrucción completa a partir de ingredientes publicados, con prioridad de la respuesta exacta pendiente. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
@@ -33,6 +33,7 @@ Las pruebas de P1004, P1012, P19 y P18 se desarrollaron en este proyecto y pasar
 | 3 | [P19](solved/P19/README.md) — espacios de Souslin | Negativo, cortes numerables fuera de la diagonal | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678); prioridad pendiente |
 | 4 | [P18](solved/P18/README.md) — separabilidad fuera de la diagonal | Contraejemplo compacto lexicográfico | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712); prioridad pendiente |
 | 5 | [P20](solved/P20/README.md) — cubierta rectangular fuera de la diagonal | Afirmativo en ZFC; combinación de ingredientes publicados, prioridad no establecida | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| 6 | [P26](solved/P26/README.md) — herencia de la perfección débil en GO | Afirmativo en ZFC; incluso para subespacios GO de ambientes T1 débilmente perfectos | [Verificado, enunciado completo](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888); prioridad pendiente |
 
 **Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ=15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
 
@@ -53,6 +54,12 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 | 9 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 | 10 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 | 11 | [P32](solved/P32/README.md) — metrizabilidad wcU | Afirmativo, van Wouwe (1979) + Gruenhage–Zenor (2009) | [Caso separable verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279); formalización general pendiente |
+| 12 | [P10](solved/P10/README.md) — separabilidad de GO perfectos monótonamente Lindelöf | Equivalente a la hipótesis de Souslin | Reducciones verificadas; teorema publicado externo |
+| 13 | [P11](solved/P11/README.md) — separabilidad de GO hereditariamente monótonamente Lindelöf | Equivalente a la hipótesis de Souslin | Reducciones verificadas; teorema publicado externo |
+| 14 | [P12](solved/P12/README.md) — línea de Souslin compacta | Afirmativo condicional a la existencia de línea de Souslin | Reducciones verificadas |
+| 15 | [P13](solved/P13/README.md) — línea de Souslin no monótonamente Lindelöf | Negativo, Gruenhage (2008) | Reducciones verificadas |
+| 16 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) | [Reducción integrada](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48454413055), teorema externo |
+| 17 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) | Implicación elemental verificada; construcción publicada no formalizada |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
 
@@ -71,6 +78,8 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Conos y retracciones | [Extensiones Lipschitz](solved/derived/LipExtension/README.md) | P1010, comparación parcial con factor 4D/δ |
 | Observaciones de fibras | [Lindelöf y separabilidad](solved/derived/FiberObservation/README.md), [núcleos D](solved/derived/FiberKernel/README.md) | P20, P1011, D-espacios |
 | Reindexación gruesa | [Invariancia de trasdim](solved/derived/CoarseRank/README.md) | Puente entre P1004, P1006 y P1007 |
+| Reparación ordenada de testigos | [P26](solved/P26/README.md): selección convexa maximal y excepciones finitas por nivel | P21, P27, P29 |
+| Portadores de ramas y excepciones numerables | [P29: dos direcciones abstractas verificadas](solved/derived/RelationalCertificates/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369) | Caracterización de órdenes reales mediante árboles numerables; correspondencia árbol–modelo aún escrita, no completamente formalizada |
 
 La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
 
