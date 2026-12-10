@@ -1,7 +1,7 @@
 // Run: node experiments/ch49-module-persistence.js
 const {mesh}=require('./ch49-persistence-certificates.js');
 function clamp(a,h,x){return Math.min(h,Math.max(a,x))}
-function horizon(f,a){if(f.length<2)throw Error("at least two faces required");return Math.max(a,[...f].sort((x,y)=>y-x)[1])}
+function horizon(f,a){if(f.length<2)throw Error("at least two faces required");let first=-Infinity,second=-Infinity;for(const x of f){if(x>=first){second=first;first=x}else if(x>second)second=x}return Math.max(a,second)}
 function criterion(L,U,f,a){
   const h=horizon(f,a);
   return L.every((l,i)=>clamp(a,h,l)===clamp(a,h,U[i]))&&U.filter(u=>u>h).length<=1;
@@ -9,11 +9,12 @@ function criterion(L,U,f,a){
 function optimize(L,U,f,a,offered,cost,correlated=false){
   if(correlated)throw Error("interval-only model: correlated completions require a different oracle");
   const h=horizon(f,a),n=f.length,D=f.flatMap((_,i)=>clamp(a,h,L[i])!==clamp(a,h,U[i])?[i]:[]);
+  const Q=new Set(offered);
   let minimum=Infinity,reads=[];
   for(let p=0;p<n;p++){
     if(f.some((v,i)=>i!==p&&v>h))continue;
     const R=[...new Set([...D,...U.flatMap((v,i)=>i!==p&&v>h?[i]:[])])];
-    if(R.some(i=>!offered.includes(i)))continue;
+    if(R.some(i=>!Q.has(i)))continue;
     const c=R.reduce((s,i)=>s+cost[i],0);
     if(c<minimum){minimum=c;reads=R}
   }
@@ -21,9 +22,10 @@ function optimize(L,U,f,a,offered,cost,correlated=false){
 }
 function fastOpt(L,U,f,a,offered,cost){
   const h=horizon(f,a),D=f.flatMap((_,i)=>clamp(a,h,L[i])!==clamp(a,h,U[i])?[i]:[]);
-  if(D.some(i=>!offered.includes(i)))return Infinity;
-  const T=f.flatMap((v,i)=>v<=h&&U[i]>h&&!D.includes(i)?[i]:[]);
-  const late=f.filter(v=>v>h).length,unoffered=T.filter(i=>!offered.includes(i));
+  const Q=new Set(offered),mandatory=new Set(D);
+  if(D.some(i=>!Q.has(i)))return Infinity;
+  const T=f.flatMap((v,i)=>v<=h&&U[i]>h&&!mandatory.has(i)?[i]:[]);
+  const late=f.filter(v=>v>h).length,unoffered=T.filter(i=>!Q.has(i));
   if(unoffered.length>1||late&&unoffered.length)return Infinity;
   const omit=late?null:unoffered.length?unoffered[0]:T.reduce((p,i)=>p===null||cost[i]>cost[p]?i:p,null);
   return [...D,...T.filter(i=>i!==omit)].reduce((s,i)=>s+cost[i],0);
