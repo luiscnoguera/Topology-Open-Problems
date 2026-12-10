@@ -4690,7 +4690,7 @@ theorem SH_lots_to_go [hT1 : T1Space X] (hSH : SouslinLOTS.{u})
       · exact (hGO.1 a).1
       · exact (hGO.1 a).2
     | univ => exact @isOpen_univ X tGO
-    | inter U W hU hW ihU ihW => exact ihU.inter ihW
+    | inter U W hU hW ihU ihW => exact @IsOpen.inter X tGO U W ihU ihW
     | sUnion S hS ih => exact @isOpen_sUnion X tGO S ih
   have hccc : @ConePruning.CCC X t := by
     intro U hU hd
