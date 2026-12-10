@@ -5,9 +5,12 @@ function localOK(node,prev,p,b,first,last){
 }
 function stages(model,actual){
  if(model.correlated)throw Error("independent intervals only");
- const out=[];let j=0;
+ if(!model.columns.length||model.columns.some(c=>c.length!==model.columns[0].length))throw Error("uniform prism layers required");
+ if(actual.length!==model.columns.reduce((n,c)=>n+c.length,0))throw Error("wrong number of nodal values");
+ const out=[];let j=0,total=0;
  for(const col of model.columns){if(col.length<2)throw Error("at least two layers");let prev=null;
-  col.forEach((n,i)=>{const node={...n,actual:actual[j++]};if(!(node.lo<=node.actual&&node.actual<=node.hi)||!Number.isSafeInteger(node.cost)||node.cost<=0)throw Error("invalid node");
+  col.forEach((n,i)=>{const node={...n,actual:actual[j++]};if(![node.lo,node.hi,node.actual,node.cost].every(Number.isSafeInteger)||!(node.lo<=node.actual&&node.actual<=node.hi)||node.cost<=0)throw Error("invalid integer node");
+   total+=node.cost;if(!Number.isSafeInteger(total))throw Error("cost sum outside exact integer range");
    const first=i===0,last=i===col.length-1;
    const old=prev;out.push({cost:node.cost,allowed:(p,b)=>localOK(node,old,p,b,first,last)});prev=node;
   });
