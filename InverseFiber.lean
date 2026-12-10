@@ -4139,7 +4139,7 @@ variable {S : Type w} [Semigroup S]
 variable (D : InverseData S)
 theorem source_mul_clifford (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (x y : S) :
     source D (x*y)=source D x*source D y := by
-  have h := hcentral (D.inv y) (sourceIndex D x)
+  have h : D.inv y*source D x=source D x*D.inv y := hcentral (D.inv y) (sourceIndex D x)
   unfold source
   rw [D.rev]
   calc
@@ -4253,8 +4253,10 @@ theorem local_finite_cover (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x
     refine ⟨a.val*f.val,Finset.mem_image.mpr ⟨a,haT,rfl⟩,?_⟩
     change a.val*z∈U at haz
     have hfix : f.val*z=z := by
-      rw [← hz,← centralizer_Clifford D z (hcentral z)]
-      exact D.regular z
+      calc
+        f.val*z = source D z*z := congrArg (fun a : S => a*z) hz.symm
+        _ = target D z*z := congrArg (fun a : S => a*z) (centralizer_Clifford D z (hcentral z))
+        _ = z := D.regular z
     rwa [mul_assoc,hfix]
 
 end Topology
@@ -4299,7 +4301,7 @@ theorem compact_group_capacity {G : Type w} [TopologicalSpace G] [Group G]
       _ ≤ ∑' a : F, μ ((fun z : G => a.val*z) ⁻¹' U i) := measure_iUnion_le _
       _ = (F.card : ℝ≥0∞)*μ (U i) := by
         rw [tsum_fintype]
-        simp only [measure_preimage_mul,Finset.sum_const,Fintype.card_coe, nsmul_eq_mul]
+        simp only [measure_preimage_mul,Finset.sum_const,Finset.card_univ,Fintype.card_coe,nsmul_eq_mul]
       _ ≤ (n : ℝ≥0∞)*μ (U i) := mul_le_mul_right' (by exact_mod_cast hF) _
   have hsum : (∑ i : Fin (n+1), μ (U i)) ≤ 1 := by
     rw [← tsum_fintype,← measure_iUnion hd (fun i => (ho i).measurableSet),← hμ]
@@ -4369,7 +4371,8 @@ theorem Clifford_CCC_secondCountable (D : InverseData S) (hc : Continuous D.inv)
     have hh := hd (a i) (a j) (ha.ne hij)
     simpa only [Function.comp_apply,inter_univ] using hh
   · intro i
-    have hle := congrArg Subtype.val (inf_eq_right.mpr (hf i).2)
+    have hh : (sourceIndex D (x (a i)) ⊓ f : Idem S) = f := inf_eq_right.mpr (hf i).2
+    have hle := congrArg (fun e : Idem S => e.val) hh
     change source D (x (a i))*f.val=f.val at hle
     obtain ⟨F,hF,hsrc,hcov⟩ := hcover (a i) f (hf i).1 hle
     exact ⟨F,by simpa only [hn' i] using hF,hsrc,hcov⟩
