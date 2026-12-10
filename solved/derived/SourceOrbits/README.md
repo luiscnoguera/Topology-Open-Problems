@@ -40,3 +40,8 @@ CI [48445401606](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 ## Partial-permutation cube (P1011(d))
 
 See [P1011(d) audit](../../P1011/README.md#p1011d--successful-formal-audit-2026-12-10). Exact source now f2e13c4654927cb048d839bde9fa16cf2deb8bc0 at CI 48587755082; includes endpoint embedding, countable-coordinate compression and six-class written counterexample. External class bridges remain written.
+
+
+## General sigma-product compression — verified
+
+CI [48588698830](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48588698830), job 149302248124, commit fa834ed36ad615b9be2c4c62bcf0cae50a7444b7, exact blob ed8ec85ae60c5c7d539f887f346be3f10b5e0444. All three new audits standard axioms only: sigma_countable_factor, sigma_separable_fragments, sigma_separable_secondCountable. A continuous injective countably-supported real coordinate map on a separable space factors injectively through countably many coordinates; on compact X this gives second countability. Classical separable Corson compression, no novelty claim.

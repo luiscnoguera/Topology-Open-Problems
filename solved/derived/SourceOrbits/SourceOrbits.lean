@@ -2297,3 +2297,55 @@ theorem compact_inverse_witness (I : Type*) :
 
 #print axioms compact_inverse_witness
 end PartialPermutationCube
+
+
+namespace PartialPermutationCube
+open Set Topology
+
+/-- A countable dense witness compresses every continuous map into a real
+sigma-product to a countable set of coordinates. Injectivity survives. -/
+theorem sigma_countable_factor {X J : Type*} [TopologicalSpace X]
+    (D : Set X) (hd : Dense D) (hc : D.Countable)
+    (f : X → J → ℝ) (hf : Continuous f) (hi : Function.Injective f)
+    (hs : ∀ x, {j | f x j ≠ 0}.Countable) :
+    ∃ K : Set J, K.Countable ∧
+      Continuous (fun (x : X) (j : K) => f x j.val) ∧
+      Function.Injective (fun (x : X) (j : K) => f x j.val) ∧
+      ∀ x j, j ∉ K → f x j = 0 := by
+  obtain ⟨K,hK,hzero⟩ := countable_coordinates D hd hc f hf hs
+  refine ⟨K,hK,continuous_pi (fun j => (continuous_apply j.val).comp hf),?_,hzero⟩
+  intro x y he
+  apply hi
+  funext j
+  by_cases hj : j ∈ K
+  · exact congrFun he ⟨j,hj⟩
+  · rw [hzero x j hj,hzero y j hj]
+
+/-- No compactness is needed to obtain a separating fragmenting distance. -/
+theorem sigma_separable_fragments {X J : Type*} [TopologicalSpace X]
+    (D : Set X) (hd : Dense D) (hc : D.Countable)
+    (f : X → J → ℝ) (hf : Continuous f) (hi : Function.Injective f)
+    (hs : ∀ x, {j | f x j ≠ 0}.Countable) :
+    ∃ d : X → X → ℝ, (∀ x y, x ≠ y → 0 < d x y) ∧ Fragments d := by
+  obtain ⟨K,hK,hp,hinj,_⟩ := sigma_countable_factor D hd hc f hf hi hs
+  letI : Countable K := hK.to_subtype
+  letI := TopologicalSpace.metrizableSpaceMetric (K → ℝ)
+  let p (x : X) (j : K) := f x j.val
+  refine ⟨fun x y => dist (p x) (p y),?_,?_⟩
+  · intro x y h
+    exact dist_pos.mpr (hinj.ne h)
+  · exact fragments_pullback p hp dist metric_fragments
+
+/-- In the compact case the compression recovers the original topology. -/
+theorem sigma_separable_secondCountable {X J : Type*} [TopologicalSpace X]
+    [CompactSpace X] (D : Set X) (hd : Dense D) (hc : D.Countable)
+    (f : X → J → ℝ) (hf : Continuous f) (hi : Function.Injective f)
+    (hs : ∀ x, {j | f x j ≠ 0}.Countable) : SecondCountableTopology X := by
+  obtain ⟨K,hK,hp,hinj,_⟩ := sigma_countable_factor D hd hc f hf hi hs
+  letI : Countable K := hK.to_subtype
+  exact (hp.isClosedEmbedding hinj).isEmbedding.secondCountableTopology
+
+#print axioms sigma_countable_factor
+#print axioms sigma_separable_fragments
+#print axioms sigma_separable_secondCountable
+end PartialPermutationCube

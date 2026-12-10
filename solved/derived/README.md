@@ -112,3 +112,8 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 
 
 **P1011(d) — negative ZFC answers for all six classes:** [written proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1011/P1011d.md), [formal core CI 48587755082](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082). Fragmentability, RN and countable-support embedding obstructions are checked in Lean; Eberlein, Gul'ko and Rosenthal class bridges remain written. The full numbered question remains partially open (general (b), hereditary (c)); priority not established.
+
+
+## General sigma-product compression — verified
+
+CI [48588698830](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48588698830), job 149302248124, commit fa834ed36ad615b9be2c4c62bcf0cae50a7444b7, exact blob ed8ec85ae60c5c7d539f887f346be3f10b5e0444. All three new audits standard axioms only: sigma_countable_factor, sigma_separable_fragments, sigma_separable_secondCountable. A continuous injective countably-supported real coordinate map on a separable space factors injectively through countably many coordinates; on compact X this gives second countability. Classical separable Corson compression, no novelty claim.
