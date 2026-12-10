@@ -89,3 +89,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Ordered dense-trace repair (P26)](../P26/README.md): eight audited statements, [CI 48463471888](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888); full original P26 solved in the defining convex-basis formulation, superseding the earlier partial reductions.
 
 - [P29 convex maximal-chain and partition certificates](../P29/README.md): nine verified results, CI 48466298369; complete written characterization, exact formal bridge to ordered trees still in progress.
+
+- **P29 tree/order bridge:** seven further standard-axiom audits, [CI 48467364459](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48467364459); countable carrier iff, explicit maximal-branch realization and lexicographic order. Arbitrary-tree necessity bridge remains written.
+- **P52 layer assembly:** four verified lemmas, [CI 48469312657](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48469312657), in [DisjointTraces/DisjointTraces.lean](DisjointTraces/DisjointTraces.lean), namespace LayeredRepair; not a formal existence proof of the required space.
