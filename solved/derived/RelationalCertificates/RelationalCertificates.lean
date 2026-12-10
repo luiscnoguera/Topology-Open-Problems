@@ -184,3 +184,159 @@ end Topological
 #print axioms dense_countCompact_two_star
 #print axioms star_packing
 end RelationalCertificates
+
+
+namespace MinimalRectangles
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {A : Type u} {B : Type v} [PartialOrder A] [PartialOrder B]
+
+def Anti (M : Set (A × B)) : Prop :=
+  ∀ p∈M, ∀ q∈M, p.1 ≤ q.1 → p.2 ≤ q.2 → p=q
+
+def Compat (p q : A × B) : Prop :=
+  (p.1≤q.1 ∨ q.1≤p.1) ∧ (p.2≤q.2 ∨ q.2≤p.2)
+
+/-- For an antichain of pairs, each coordinate slice is an antichain
+in the remaining coordinate. -/
+theorem slice_countable (M : Set (A × B)) (hM : Anti M)
+    (hB : ∀ T : Set B, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (a : A) : {p ∈ M | p.1=a}.Countable := by
+  let T : Set B := {b | (a,b)∈M}
+  have ht : T.Countable := hB T (by
+    intro x hx y hy hxy
+    exact congrArg Prod.snd (hM (a,x) hx (a,y) hy le_rfl hxy))
+  have he : {p ∈ M | p.1=a} = (fun b => (a,b)) '' T := by
+    ext p
+    constructor
+    · rintro ⟨hp,he⟩
+      refine ⟨p.2,?_,Prod.ext he.symm rfl⟩
+      change (a,p.2)∈M
+      rw [← he]
+      exact hp
+    · rintro ⟨b,hb,rfl⟩
+      exact ⟨hb,rfl⟩
+  rw [he]
+  exact ht.image _
+
+theorem slice_countable_snd (M : Set (A × B)) (hM : Anti M)
+    (hA : ∀ T : Set A, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (b : B) : {p ∈ M | p.2=b}.Countable := by
+  let T : Set A := {a | (a,b)∈M}
+  have ht : T.Countable := hA T (by
+    intro x hx y hy hxy
+    exact congrArg Prod.fst (hM (x,b) hx (y,b) hy hxy le_rfl))
+  have he : {p ∈ M | p.2=b} = (fun a => (a,b)) '' T := by
+    ext p
+    constructor
+    · rintro ⟨hp,he⟩
+      refine ⟨p.1,?_,Prod.ext rfl he.symm⟩
+      change (p.1,b)∈M
+      rw [← he]
+      exact hp
+    · rintro ⟨a,ha,rfl⟩
+      exact ⟨ha,rfl⟩
+  rw [he]
+  exact ht.image _
+
+/-- Gruenhage's two-coordinate argument, expressed without trees:
+countable lower cones and countable antichains force every
+compatibility star of an antichain of pairs to be countable. -/
+theorem compatible_neighbors_countable (M : Set (A × B)) (hM : Anti M)
+    (hA : ∀ T : Set A, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (hB : ∀ T : Set B, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (hloA : ∀ a : A, (Iic a).Countable)
+    (hloB : ∀ b : B, (Iic b).Countable)
+    (p : A × B) (hp : p∈M) :
+    {q ∈ M | Compat p q}.Countable := by
+  letI : Countable (Iic p.1) := (hloA p.1).to_subtype
+  letI : Countable (Iic p.2) := (hloB p.2).to_subtype
+  let L : Set (A × B) := ⋃ a : Iic p.1, {q ∈ M | q.1=a.val}
+  let R : Set (A × B) := ⋃ b : Iic p.2, {q ∈ M | q.2=b.val}
+  have hL : L.Countable := Set.countable_iUnion (fun a => slice_countable M hM hB a.val)
+  have hR : R.Countable := Set.countable_iUnion (fun b => slice_countable_snd M hM hA b.val)
+  apply (hL.union hR).mono
+  rintro q ⟨hq,hc⟩
+  by_cases ha : q.1≤p.1
+  · exact Or.inl (mem_iUnion.mpr ⟨⟨q.1,ha⟩,hq,rfl⟩)
+  · have hb : q.2≤p.2 := by
+      rcases hc.2 with hb | hb
+      · have he := hM p hp q hq (hc.1.resolve_right ha) hb
+        exact False.elim (ha (he ▸ le_rfl))
+      · exact hb
+    exact Or.inr (mem_iUnion.mpr ⟨⟨q.2,hb⟩,hq,rfl⟩)
+
+def Minimal (P : A × B → Prop) : Set (A × B) :=
+  {p | P p ∧ ∀ q, P q → q.1≤p.1 → q.2≤p.2 → q=p}
+
+theorem minimal_anti (P : A × B → Prop) : Anti (Minimal P) := by
+  intro p hp q hq ha hb
+  exact hq.2 p hp.1 ha hb
+
+theorem minimal_below (P : A × B → Prop)
+    (hw : WellFounded (fun q p : A × B => q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p))
+    (p : A × B) (hp : P p) :
+    ∃ q∈Minimal P, q.1≤p.1 ∧ q.2≤p.2 := by
+  induction p using hw.induction with
+  | h p ih =>
+    by_cases h : p∈Minimal P
+    · exact ⟨p,h,le_rfl,le_rfl⟩
+    · have hn : ∃ q, P q ∧ q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p := by
+        by_contra hn
+        apply h
+        refine ⟨hp,?_⟩
+        intro q hq ha hb
+        by_contra hne
+        exact hn ⟨q,hq,ha,hb,hne⟩
+      obtain ⟨q,hq,ha,hb,hne⟩ := hn
+      obtain ⟨z,hz,hza,hzb⟩ := ih q ⟨ha,hb,hne⟩ hq
+      exact ⟨z,hz,hza.trans ha,hzb.trans hb⟩
+
+section Topology
+universe w z
+variable {X : Type w} {Y : Type z} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Minimal admissible rectangles cover an open region and their
+intersection stars are countable. The basis properties are explicit. -/
+theorem star_countable_rectangle_refinement
+    (U : A → Set X) (V : B → Set Y)
+    (hU : ∀ a, IsOpen (U a)) (hV : ∀ b, IsOpen (V b))
+    (hmU : ∀ a b, a≤b → U b⊆U a)
+    (hmV : ∀ a b, a≤b → V b⊆V a)
+    (hcU : ∀ a b, (U a∩U b).Nonempty → a≤b ∨ b≤a)
+    (hcV : ∀ a b, (V a∩V b).Nonempty → a≤b ∨ b≤a)
+    (hA : ∀ T : Set A, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (hB : ∀ T : Set B, (∀ x∈T, ∀ y∈T, x≤y → x=y) → T.Countable)
+    (hloA : ∀ a : A, (Iic a).Countable)
+    (hloB : ∀ b : B, (Iic b).Countable)
+    (hw : WellFounded (fun q p : A × B => q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p))
+    (W : Set (Set (X × Y)))
+    (hb : ∀ x ∈ ⋃₀ W, ∃ p : A × B, x∈U p.1 ×ˢ V p.2 ∧
+      ∃ O∈W, U p.1 ×ˢ V p.2 ⊆ O) :
+    ∃ M : Set (A × B),
+      (∀ p∈M, IsOpen (U p.1 ×ˢ V p.2) ∧ ∃ O∈W, U p.1 ×ˢ V p.2⊆O) ∧
+      (∀ x ∈ ⋃₀ W, ∃ p∈M, x∈U p.1 ×ˢ V p.2) ∧
+      ∀ p∈M, {q∈M | ((U p.1 ×ˢ V p.2) ∩ (U q.1 ×ˢ V q.2)).Nonempty}.Countable := by
+  let P (p : A × B) : Prop := ∃ O∈W, U p.1 ×ˢ V p.2⊆O
+  let M := Minimal P
+  refine ⟨M,?_,?_,?_⟩
+  · intro p hp
+    exact ⟨(hU p.1).prod (hV p.2),hp.1⟩
+  · intro x hx
+    obtain ⟨p,hxp,hp⟩ := hb x hx
+    obtain ⟨q,hq,ha,hb⟩ := minimal_below P hw p hp
+    exact ⟨q,hq,hmU _ _ ha hxp.1,hmV _ _ hb hxp.2⟩
+  · intro p hp
+    apply (compatible_neighbors_countable M (minimal_anti P) hA hB hloA hloB p hp).mono
+    rintro q ⟨hq,x,hx⟩
+    exact ⟨hq,hcU _ _ ⟨x.1,hx.1.1,hx.2.1⟩,hcV _ _ ⟨x.2,hx.1.2,hx.2.2⟩⟩
+
+end Topology
+#print axioms slice_countable
+#print axioms slice_countable_snd
+#print axioms compatible_neighbors_countable
+#print axioms minimal_below
+#print axioms star_countable_rectangle_refinement
+end MinimalRectangles
