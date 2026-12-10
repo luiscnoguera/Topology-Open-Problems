@@ -8640,13 +8640,11 @@ theorem omega_of_nat_embedding (A : Set ℝ) (ha : A.Nonempty)
     (ho : ∀ x y : A, x.val < y.val ↔ g x < g y) : Omega A := by
   classical
   letI : Nonempty A := ha.to_subtype
-  letI : Infinite A := by
-    by_contra h
-    letI : Finite A := not_infinite_iff_finite.mp h
-    obtain ⟨x,hx⟩ := (Set.finite_univ : (univ : Set A).Finite).exists_maximal
-      (show (univ : Set A).Nonempty from univ_nonempty)
-    obtain ⟨y,hy⟩ := hn x
-    exact (not_lt_of_ge (hx (mem_univ y) hy.le)) hy
+  let next (x : A) : A := Classical.choose (hn x)
+  have hnext (x : A) : x < next x := Classical.choose_spec (hn x)
+  let seq : ℕ → A := Nat.rec (Classical.choice inferInstance) (fun _ x => next x)
+  have hseq : StrictMono seq := strictMono_nat_of_lt_succ (fun n => hnext (seq n))
+  letI : Infinite A := Infinite.of_injective seq hseq.injective
   let k : A ≃ range g := Equiv.ofInjective g hg
   letI : Infinite (range g) := Infinite.of_injective k k.injective
   let j := Nat.Subtype.orderIsoOfNat (range g)
@@ -8661,6 +8659,11 @@ maximal chain is empty. For a nonempty tree this case is impossible. -/
 theorem singleton_rep (A : Set ℝ) (a : A) (ha : ∀ x : A, x = a) :
     Representable A := by
   classical
+  letI : PartialOrder Empty :=
+    { le := fun _ _ => False
+      le_refl := fun x => nomatch x
+      le_trans := fun x => nomatch x
+      le_antisymm := fun x => nomatch x }
   let L : Empty → Empty → Prop := fun _ _ => False
   have hT : OrderedTree Empty L := by
     refine ⟨⟨fun x => nomatch x⟩,?_,?_,?_,?_⟩
@@ -8739,7 +8742,7 @@ theorem wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
     · push_neg at hm
       have hn : ∀ x : A, ∃ y : A, x < y := fun x => by
         obtain ⟨y,hy⟩ := hm x
-        exact ⟨y,lt_of_not_ge hy⟩
+        exact ⟨y,hy⟩
       letI : Countable A := countable_no_max A hw hn
       letI : Nonempty A := ha.to_subtype
       obtain ⟨u,hu⟩ := exists_surjective_nat A
