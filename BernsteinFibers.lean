@@ -5,7 +5,7 @@ import Mathlib
 their 1997 paper, Lemma 3.5. The existence of a Bernstein set is
 NOT assumed as a Lean axiom: it is an explicit hypothesis. -/
 namespace BernsteinFibers
-open Set Topology Prod.Lex
+open Set Topology TopologicalSpace Prod.Lex
 set_option autoImplicit false
 set_option warningAsError true
 noncomputable section
@@ -43,8 +43,8 @@ theorem singleton_open (x : X B) (hx : pi x∈B) : IsOpen ({x}:Set (X B)) := by
     ext y
     constructor
     · intro hy
-      have h1 : pi x≤pi y := pi_le_of_lt hy.1
-      have h2 : pi y≤pi x := pi_le_of_lt hy.2
+      have h1 : pi x≤pi y := pi_le_of_lt (x:=l) hy.1
+      have h2 : pi y≤pi x := pi_le_of_lt (y:=r) hy.2
       have h := le_antisymm h2 h1
       have ha : tag x-1 < tag y := by
         rcases (lex_lt _ _).mp hy.1 with hf | hf
@@ -96,12 +96,12 @@ theorem pi_local_lift (a : ℝ) (ha : a∉B)
   have hla : pi l<a := by
     rcases (lex_lt _ _).mp hi.1 with h | h
     · exact h
-    · have hz : tag l=0 := l.property.resolve_left (fun hb => ha (h.1 ▸ hb))
+    · have hz : tag l=0 := l.property.resolve_left (fun hb => ha (show a∈B from (show pi l=a from h.1) ▸ hb))
       exact False.elim ((lt_irrefl (0:ℤ)) (by simpa only [hz] using h.2))
   have har : a<pi r := by
     rcases (lex_lt _ _).mp hi.2 with h | h
     · exact h
-    · have hz : tag r=0 := r.property.resolve_left (fun hb => ha (h.1.symm ▸ hb))
+    · have hz : tag r=0 := r.property.resolve_left (fun hb => ha (show a∈B from (show pi r=a from h.1.symm) ▸ hb))
       exact False.elim ((lt_irrefl (0:ℤ)) (by simpa only [hz] using h.2))
   refine ⟨Ioo (pi l) (pi r),isOpen_Ioo,⟨hla,har⟩,?_⟩
   intro y hy
@@ -113,7 +113,10 @@ theorem countable_preimage (F : Set ℝ) (hf : F.Countable) :
     intro x y h
     exact coords_inj (congrArg Prod.fst h) (congrArg Prod.snd h)
   have hc : (F ×ˢ (univ : Set ℤ)).Countable := hf.prod (Set.to_countable _)
-  exact (hc.preimage hi).mono (fun _ hx => ⟨hx,mem_univ _⟩)
+  apply (hc.preimage hi).mono
+  intro x hx
+  change (pi x,tag x) ∈ F ×ˢ (univ : Set ℤ)
+  exact ⟨hx,mem_univ _⟩
 
 /-- Lindelöfness from concentration in the base. -/
 theorem lindelof_from_small_closed
@@ -122,13 +125,13 @@ theorem lindelof_from_small_closed
   classical
   apply isLindelof_iff_countable_subcover.mpr
   intro I U ho hcov
-  have hw (a : Bᶜ) : ∃ i : I, ∃ V : Set ℝ, IsOpen V ∧ a.val∈V ∧ pi ⁻¹' V ⊆ U i := by
+  have hw (a : (Bᶜ : Set ℝ)) : ∃ i : I, ∃ V : Set ℝ, IsOpen V ∧ a.val∈V ∧ pi ⁻¹' V ⊆ U i := by
     obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov (mem_univ (base B a.val)))
     obtain ⟨V,hV,ha,hsub⟩ := pi_local_lift a.val a.property (U i) (ho i) hi
     exact ⟨i,V,hV,ha,hsub⟩
   choose i V hV ha hsub using hw
   obtain ⟨J,hJ,hEq⟩ := isOpen_iUnion_countable V hV
-  let F : Set ℝ := (⋃ a : Bᶜ, V a)ᶜ
+  let F : Set ℝ := (⋃ a : (Bᶜ : Set ℝ), V a)ᶜ
   have hF : F.Countable := by
     apply hB F (isOpen_iUnion hV).isClosed_compl
     intro a haF
@@ -144,7 +147,7 @@ theorem lindelof_from_small_closed
   · obtain ⟨k,hk⟩ := mem_iUnion.mp (hcover hx)
     obtain ⟨hkJ,hxU⟩ := mem_iUnion.mp hk
     exact mem_iUnion.mpr ⟨k,mem_iUnion.mpr ⟨Or.inr hkJ,hxU⟩⟩
-  · have hpi : pi x ∈ ⋃ a : Bᶜ, V a := by
+  · have hpi : pi x ∈ ⋃ a : (Bᶜ : Set ℝ), V a := by
       by_contra hn
       exact hx hn
     rw [← hEq] at hpi
@@ -168,7 +171,7 @@ theorem U_open (k : Index) : IsOpen (U (B:=B) k) := by
   · cases b
     · exact left_open _
     · exact right_open _
-  · unfold U
+  · change IsOpen (if i=j then ∅ else Lev (B:=B) i)
     split_ifs
     · exact isOpen_empty
     · exact level_open _
@@ -178,7 +181,7 @@ theorem V_open (k : Index) : IsOpen (V (B:=B) k) := by
   · cases b
     · exact right_open _
     · exact left_open _
-  · unfold V
+  · change IsOpen (if i=j then ∅ else Lev (B:=B) j)
     split_ifs
     · exact isOpen_empty
     · exact level_open _
@@ -233,7 +236,7 @@ theorem nonseparable (hB : ¬ B.Countable) :
 theorem P20_from_Bernstein (hB : ¬ B.Countable)
     (hs : ∀ F : Set ℝ, IsClosed F → F⊆B → F.Countable) :
     IsLindelof (univ : Set (X B)) ∧ ¬ TopologicalSpace.MetrizableSpace (X B) ∧
-    (∀ k : Index, IsOpen (U (B:=B) k) ∧ IsOpen (V k) ∧ Disjoint (U k) (V k)) ∧
+    (∀ k : Index, IsOpen (U (B:=B) k) ∧ IsOpen (V (B:=B) k) ∧ Disjoint (U (B:=B) k) (V (B:=B) k)) ∧
     ∀ x y : X B, x≠y → ∃ k : Index, x∈U k ∧ y∈V k := by
   have hL := lindelof_from_small_closed hs
   refine ⟨hL,?_,fun k => ⟨U_open k,V_open k,UV_disjoint k⟩,UV_covers⟩
