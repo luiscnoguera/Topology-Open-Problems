@@ -120,3 +120,5 @@ Two independent applications of a common witness carrier abstraction are verifie
 ## Maximality as witness compression
 
 CI 48459011983 verifies maximal independent domination for arbitrary covers, independent -> local closed discrete kernel for T1 open covers, and countable extent -> discrete star-Lindelof. This is the classical extent bound reconstructed as Zorn saturation of compatible witnesses; with feeble countable-star compression it excludes countable-extent counterexamples to P34/P35. It complements finite realization on compact fibers and countable multiplicity, and requires no new foundational axiom.
+
+Countable compactness weakening (CI 48459265519): the order of the test family matters. Countable cover compactness of a trace K is exactly finite-to-global realization for countably indexed closed constraints. G-delta carrier synchronization uses this weaker law on each active-index fiber. This is an exact classical compactness duality, not a new axiom; the proof reuses the previous finite-realizability framework.
