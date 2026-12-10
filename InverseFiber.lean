@@ -1411,12 +1411,12 @@ theorem index_uncountable : ¬ Countable Index := by
   change f n n = !(f n n) at he
   cases h' : f n n <;> simp [h'] at he
 
-def prefix (n : ℕ) (i : Index) : Fin n → Bool := fun k => i k.val
+def bitPrefix (n : ℕ) (i : Index) : Fin n → Bool := fun k => i k.val
 
 /-- Finite sets of binary sequences are distinguished by one finite
-prefix. Thus all finite coordinate assignments have countable witnesses. -/
+bitPrefix. Thus all finite coordinate assignments have countable witnesses. -/
 theorem finite_prefix (F : Finset Index) :
-    ∃ n : ℕ, ∀ i∈F, ∀ j∈F, prefix n i=prefix n j → i=j := by
+    ∃ n : ℕ, ∀ i∈F, ∀ j∈F, bitPrefix n i=bitPrefix n j → i=j := by
   classical
   have hw (p : Index×Index) : ∃ k : ℕ, p.1≠p.2 → p.1 k≠p.2 k := by
     by_cases h : p.1=p.2
@@ -1443,18 +1443,18 @@ theorem finite_prefix (F : Finset Index) :
   exact hk (i,j) hn (congrFun he ⟨k (i,j),hlt⟩)
 
 /-- A finite-coordinate pattern of a function into a finite alphabet
-extends to a function depending on one common finite prefix. -/
+extends to a function depending on one common finite bitPrefix. -/
 theorem prefix_realizes (a : Index → Dg) (F : Finset Index) :
     ∃ (n : ℕ) (g : (Fin n → Bool) → Dg),
-      ∀ i∈F, g (prefix n i)=a i := by
+      ∀ i∈F, g (bitPrefix n i)=a i := by
   classical
   obtain ⟨n,hn⟩ := finite_prefix F
   let g (p : Fin n → Bool) : Dg :=
-    if h : ∃ i∈F, prefix n i=p then a (Classical.choose h)
+    if h : ∃ i∈F, bitPrefix n i=p then a (Classical.choose h)
     else ⟨B.zero,rfl⟩
   refine ⟨n,g,?_⟩
   intro i hi
-  have h : ∃ j∈F, prefix n j=prefix n i := ⟨i,hi,rfl⟩
+  have h : ∃ j∈F, bitPrefix n j=bitPrefix n i := ⟨i,hi,rfl⟩
   have hj := Classical.choose_spec h
   have he := hn _ hj.1 i hi hj.2
   simp [g,h,he]
@@ -1462,20 +1462,20 @@ theorem prefix_realizes (a : Index → Dg) (F : Finset Index) :
 theorem diag_cube_separable : RelSep (univ : Set (Index → Dg)) := by
   classical
   let W : Set (Index → Dg) := ⋃ n : ℕ,
-    range (fun g : (Fin n → Bool) → Dg => fun i : Index => g (prefix n i))
+    range (fun g : (Fin n → Bool) → Dg => fun i : Index => g (bitPrefix n i))
   have hW : W.Countable := Set.countable_iUnion (fun n => Set.countable_range
-    (fun g : (Fin n → Bool) → Dg => fun i : Index => g (prefix n i)))
+    (fun g : (Fin n → Bool) → Dg => fun i : Index => g (bitPrefix n i)))
   refine ⟨W,subset_univ _,hW,?_⟩
   intro a _
   apply mem_closure_iff.mpr
   intro O hO ha
   obtain ⟨F,V,hV,hsub⟩ := isOpen_pi_iff.mp hO a ha
   obtain ⟨n,g,hg⟩ := prefix_realizes a F
-  let z : Index → Dg := fun i => g (prefix n i)
+  let z : Index → Dg := fun i => g (bitPrefix n i)
   refine ⟨z,hsub (show z ∈ (↑F : Set Index).pi V from ?_),
     mem_iUnion.mpr ⟨n,g,rfl⟩⟩
   intro i hi
-  change g (prefix n i)∈V i
+  change g (bitPrefix n i)∈V i
   rw [hg i hi]
   exact (hV i hi).2
 
@@ -1610,4 +1610,20 @@ theorem P1011_ac_counterexample :
 #print axioms idem_lawson
 #print axioms unique_inverse
 #print axioms P1011_ac_counterexample
+end MatrixUnitCube
+
+
+namespace MatrixUnitCube
+open Set Topology InverseFiber
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Explicit checks of the topology and algebra of the counterexample. -/
+theorem cube_compact : CompactSpace (Space Index) := inferInstance
+theorem cube_hausdorff : T2Space (Space Index) := inferInstance
+theorem cube_continuous_mul : Continuous (fun p : Space Index × Space Index => p.1*p.2) :=
+  continuous_mul
+#print axioms cube_compact
+#print axioms cube_hausdorff
+#print axioms cube_continuous_mul
 end MatrixUnitCube
