@@ -370,3 +370,8 @@ Complete negative result for all countable orders containing Q, including lexico
 
 
 **P28 current mathematical scope:** complete classification of all nonempty countable real orders (not the full numbered problem). Negative countable nonscattered theorem uses no external Hausdorff input; sufficiency for scattered orders uses the classical existence theorem. [Integrated classification](solved/derived/RelationalCertificates/P28CountableClassification.md). Verification details in RESEARCH_HANDOFF.md.
+
+
+### P28 — uncountable orders outside P29
+
+Every uncountable real suborder satisfying P29 is positive in P28. No Bernstein set satisfies P29, and none has a representation with all nodes countable (Funk–Lutzer Lemma 2.2). Every embedding-rigid uncountable real order is positive by a two-point convex quotient. ZFC simultaneous diagonalization yields embedding-rigid Bernstein sets, giving concrete positive examples outside P29. [Written construction, exact scope and prior art](research/P28-Bernstein-rigid.md). Arbitrary Bernstein sets and general P28 are not classified. Formal audit in RESEARCH_HANDOFF.md.
