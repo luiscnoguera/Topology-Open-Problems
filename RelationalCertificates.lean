@@ -6968,7 +6968,9 @@ theorem gate_continuous : Continuous (gate : (Option I → Bool) → I → Bool)
   apply continuous_pi
   intro i
   have h : Continuous (fun p : Bool × Bool => p.1 && p.2) := continuous_of_discreteTopology
-  exact h.comp ((continuous_apply none).prodMk (continuous_apply (some i)))
+  have h₁ : Continuous (fun x : Option I → Bool => x none) := continuous_apply _
+  have h₂ : Continuous (fun x : Option I → Bool => x (some i)) := continuous_apply _
+  exact h.comp (h₁.prodMk h₂)
 
 theorem gate_surjective : Function.Surjective (gate : (Option I → Bool) → I → Bool) := by
   intro y
@@ -6982,7 +6984,7 @@ theorem target_fullTrace : FullTrace (coSigma I) := by
   refine ⟨fun i => if i ∈ J then a i else true, hJ.mono ?_, ?_⟩
   · intro i hi
     by_contra hn
-    simpa [hn] using hi
+    simp [hn] at hi
   · intro i hi
     simp [hi]
 
@@ -7000,3 +7002,50 @@ theorem preimage_not_fullTrace (hI : ¬ (univ : Set I).Countable) :
 #print axioms target_fullTrace
 #print axioms preimage_not_fullTrace
 end CoordinateCompression.GatedCube
+
+namespace CoordinateCompression.BlockGates
+open Set
+variable {I : Type*}
+abbrev Input (I : Type*) := Sum ℕ (ℕ × I)
+def block : Input I → ℕ := Sum.elim id Prod.fst
+def gate (x : Input I → Bool) (i : ℕ × I) : Bool :=
+  x (.inl i.1) && x (.inr i)
+def punctured (I : Type*) : Set (ℕ × I → Bool) := {x | ∃ i, x i = true}
+
+theorem gate_continuous : Continuous (gate : (Input I → Bool) → ℕ × I → Bool) := by
+  apply continuous_pi
+  intro i
+  have h : Continuous (fun p : Bool × Bool => p.1 && p.2) := continuous_of_discreteTopology
+  have h₁ : Continuous (fun x : Input I → Bool => x (.inl i.1)) := continuous_apply _
+  have h₂ : Continuous (fun x : Input I → Bool => x (.inr i)) := continuous_apply _
+  exact h.comp (h₁.prodMk h₂)
+
+theorem gate_surjective : Function.Surjective (gate : (Input I → Bool) → ℕ × I → Bool) := by
+  intro y
+  exact ⟨Sum.elim (fun _ => true) y, funext (fun _ => rfl)⟩
+
+theorem finite_traces (i : I) (J : Finset (Input I)) (a : Input I → Bool) :
+    ∃ x ∈ gate ⁻¹' punctured I, ∀ j ∈ J, x j = a j := by
+  classical
+  let n := (J.image block).sup id + 1
+  have hlt (j : Input I) (hj : j ∈ J) : block j < n :=
+    Nat.lt_succ_of_le (Finset.le_sup (f := id) (Finset.mem_image.mpr ⟨j,hj,rfl⟩))
+  have h1 : Sum.inl n ∉ J := fun h => (Nat.lt_irrefl n) (hlt _ h)
+  have h2 : Sum.inr (n,i) ∉ J := fun h => (Nat.lt_irrefl n) (hlt _ h)
+  refine ⟨fun j => if j ∈ J then a j else true, ⟨(n,i),?_⟩, ?_⟩
+  · simp [gate, h1, h2]
+  · intro j hj
+    simp [hj]
+
+theorem missing_countable_trace : ¬ FullTrace (gate ⁻¹' punctured I) := by
+  intro h
+  obtain ⟨x,hx,he⟩ := h (range (Sum.inl : ℕ → Input I)) (countable_range _) (fun _ => false)
+  obtain ⟨i,hi⟩ := hx
+  have hz := he _ (mem_range_self i.1)
+  simp [gate,hz] at hi
+
+#print axioms gate_continuous
+#print axioms gate_surjective
+#print axioms finite_traces
+#print axioms missing_countable_trace
+end CoordinateCompression.BlockGates
