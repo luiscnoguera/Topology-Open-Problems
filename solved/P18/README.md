@@ -19,3 +19,8 @@ The construction gives a negative answer in ZFC, even among compact LOTS. It dem
 ## Formal verification
 
 [Lean source](LexTriple.lean) · [CI 48415253712](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712), commit 8bf39b22291c97bb561fe1bcc20dc3e6d3ac8f5d. Six audited theorems including P18_candidate, all depending only on propext, Classical.choice and Quot.sound, without sorryAx. The order topology makes L a LOTS and therefore a GO-space. The ambient closure statement with D contained off the diagonal implies relative density by the subspace closure formula. Scientific priority and independent review remain unverified.
+
+
+## Alternative proof through the common core
+
+[Common ordered witness theorem](../derived/UnifiedOrderedWitnesses/README.md) reconstructs this answer using the same invariant as the other ordered-space problem. [Verified CI 48434394972](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48434394972).

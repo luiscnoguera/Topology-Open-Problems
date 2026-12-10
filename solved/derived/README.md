@@ -34,3 +34,6 @@ D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTr
 | [P20 convex separation](ConvexSeparation/README.md) | CCC LOTS with countable rectangular cover is metrizable | [48435022248](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48435022248) |
 
 | [Ranked inference rules](RankedRules/README.md) | Common budget predicate reconstructs P1004 and P1012 mechanisms | [48435612030](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48435612030) |
+
+| [Common ordered witness core](UnifiedOrderedWitnesses/README.md) | Exact compact LOTS equivalence and reconstructed P18/P19 | [48434394972](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48434394972) |
+| [Bernstein fibers](BernsteinFibers/README.md) | P20 topological construction under explicit classical Bernstein hypothesis | [48436864529](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48436864529) |

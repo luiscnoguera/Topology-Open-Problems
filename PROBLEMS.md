@@ -71,3 +71,5 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 | P35 | Pseudocompact group failing 2-starcompactness | Same obstruction; general status unverified |
 
 P20: [CCC counterexamples excluded](solved/derived/ConvexSeparation/README.md), verified CI 48435022248. General existence not yet formally established.
+
+P20: affirmative written ZFC argument from published Bernstein fiber ingredients; [conditional topological realization verified](solved/derived/BernsteinFibers/README.md). Independent Lean existence proof still pending; no priority claim.

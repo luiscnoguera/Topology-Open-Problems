@@ -17,3 +17,8 @@ If X has CCC, the open singletons form a pairwise disjoint family of nonempty op
 [OrderedCuts.lean](OrderedCuts.lean) · [CI 48414336678](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678), source commit 364f30d281e15eb3dca98828fd7c7079cf31bd08. Four printed audits: countable_interval_witnesses, dense_offdiag_countable_plus_isolated, p18_countable_isolated, p19_no_dense_lindelof_of_CCC_nonseparable. Only propext, Classical.choice, Quot.sound; no sorryAx. Explicit open-ray and convex-open-basis hypotheses hold by the definition of GO-space. Relative density of a subspace of the off-diagonal implies the ambient-closure formulation in the theorem by the subspace closure formula. CCC is expressed as countability of disjoint nonempty open families indexed by a subset of X, which follows from ordinary CCC. No novelty claim; scientific priority and independent review unverified. The general P18 question is being investigated separately.
 
 This proof transfers cut certificates and countable witness selection (P1010/P1011) to the beginning of the book; no metric or group structure is required.
+
+
+## Alternative proof through the common core
+
+[Common ordered witness theorem](../derived/UnifiedOrderedWitnesses/README.md) reconstructs this answer using the same invariant as the other ordered-space problem. [Verified CI 48434394972](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48434394972).
