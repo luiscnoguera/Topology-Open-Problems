@@ -1085,3 +1085,323 @@ theorem compact_preimage_by_constraints [TopologicalSpace Y]
 #print axioms compact_fibers_iff_image_intersection
 #print axioms compact_preimage_by_constraints
 end ConstraintCompression
+
+
+namespace RelationalCertificates
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe w
+variable {X : Type w} [TopologicalSpace X]
+
+/-- The third incidence step eliminates the open packing obstruction:
+any two first stars meeting one cover member are linked in three steps. -/
+theorem feeble_three_star (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    FiniteDom (Comp (CoverRel U) (Comp (CoverRel U) (CoverRel U))) := by
+  classical
+  by_contra hn
+  obtain ⟨s,hs⟩ := infinite_obstruction _ hn
+  let V : ℕ → Set X := fun n => {x | CoverRel U x (s n)}
+  have hV : ∀ n, IsOpen (V n) := fun n => coverRel_open U hU (s n)
+  have hne (n : ℕ) : (V n).Nonempty := by
+    obtain ⟨O,hO,hnO⟩ := hU.2 (s n)
+    exact ⟨s n,O,hO,hnO,hnO⟩
+  obtain ⟨x,hx⟩ := (openTailCluster_of_feeble h) V hV hne
+  obtain ⟨O,hO,hxO⟩ := hU.2 x
+  obtain ⟨i,_,a,haO,hai⟩ := hx O (hU.1 O hO) hxO 0
+  obtain ⟨j,hij,b,hbO,hbj⟩ := hx O (hU.1 O hO) hxO (i+1)
+  obtain ⟨P,hP,hbP,hjP⟩ := hbj
+  exact hs i j (by omega) ⟨b,⟨P,hP,hjP,hbP⟩,a,⟨O,hO,hbO,haO⟩,hai⟩
+
+/-- Exact obstruction at depth two: there are disjoint first stars,
+but an open cover element intersects infinitely many of them.
+This is the remaining configuration in P34 and P35. -/
+theorem feeble_two_star_obstruction (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U)
+    (hn : ¬ FiniteDom (Comp (CoverRel U) (CoverRel U))) :
+    ∃ s : ℕ → X, ∃ O∈U,
+      (∀ i j, i < j → Disjoint {x | CoverRel U x (s i)} {x | CoverRel U x (s j)}) ∧
+      ∀ N : ℕ, ∃ n ≥ N, (O∩{x | CoverRel U x (s n)}).Nonempty := by
+  obtain ⟨s,hopen,hself,hdis⟩ := star_packing U hU hn
+  obtain ⟨x,hx⟩ := (openTailCluster_of_feeble h)
+    (fun n => {x | CoverRel U x (s n)}) hopen (fun n => ⟨s n,hself n⟩)
+  obtain ⟨O,hO,hxO⟩ := hU.2 x
+  exact ⟨s,O,hO,hdis,hx O (hU.1 O hO) hxO⟩
+
+/-- If each member of a cover intersects only finitely many stars of
+every disjoint-star sequence, feeble compactness suffices at depth two. -/
+theorem feeble_two_star_of_finite_crossings (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U)
+    (hc : ∀ s : ℕ → X,
+      (∀ i j, i < j → Disjoint {x | CoverRel U x (s i)} {x | CoverRel U x (s j)}) →
+      ∀ O∈U, ∃ N : ℕ, ∀ n ≥ N, Disjoint O {x | CoverRel U x (s n)}) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  by_contra hn
+  obtain ⟨s,O,hO,hd,ht⟩ := feeble_two_star_obstruction h U hU hn
+  obtain ⟨N,hN⟩ := hc s hd O hO
+  obtain ⟨n,hn, x,hxO,hxn⟩ := ht N
+  exact Set.disjoint_left.mp (hN n hn) hxO hxn
+
+#print axioms feeble_three_star
+#print axioms feeble_two_star_obstruction
+#print axioms feeble_two_star_of_finite_crossings
+end RelationalCertificates
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+def WeakPerfect (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ C : Set X, IsClosed C → ∃ D : Set X, IsGδ D ∧ closure D=C
+
+theorem gdelta_preimage (f : Y → X) (hf : Continuous f) {D : Set X}
+    (hD : IsGδ D) : IsGδ (f ⁻¹' D) := by
+  obtain ⟨T,hT,hcount,hEq⟩ := hD
+  refine ⟨(fun s : Set X => f ⁻¹' s) '' T,?_,hcount.image _,?_⟩
+  · rintro U ⟨V,hV,rfl⟩
+    exact (hT V hV).preimage hf
+  · rw [hEq]
+    ext y
+    constructor
+    · intro hy
+      apply mem_sInter.mpr
+      rintro U ⟨V,hV,rfl⟩
+      exact mem_sInter.mp hy V hV
+    · intro hy
+      change f y ∈ ⋂₀ T
+      apply mem_sInter.mpr
+      intro V hV
+      exact mem_sInter.mp hy (f ⁻¹' V) ⟨V,hV,rfl⟩
+
+/-- A dense G-delta witness can be pulled back if every nonempty
+relative-open trace of its ambient closure meets that witness in the
+subspace. No Baire axiom is needed in this exact trace formulation. -/
+theorem weakPerfect_embedding (f : Y → X) (hf : IsEmbedding f)
+    (hX : WeakPerfect X)
+    (hmeet : ∀ C D : Set X, IsClosed C → IsGδ D → closure D=C →
+      closure (C∩range f)=C → closure (D∩range f)=C) :
+    WeakPerfect Y := by
+  intro A hA
+  let C := closure (f '' A)
+  obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
+  have hpre : f ⁻¹' C=A := by
+    change f ⁻¹' closure (f '' A)=A
+    rw [← hf.isInducing.closure_eq_preimage_closure_image, hA.closure_eq]
+  have hCA : C∩range f=f '' A := by
+    ext x
+    constructor
+    · rintro ⟨hx,y,rfl⟩
+      exact ⟨y,by rw [← hpre]; exact hx,rfl⟩
+    · rintro ⟨y,hy,rfl⟩
+      exact ⟨subset_closure ⟨y,hy,rfl⟩,⟨y,rfl⟩⟩
+  have hcl' := hmeet C D isClosed_closure hD hcl (by rw [hCA])
+  refine ⟨f ⁻¹' D,gdelta_preimage f hf.continuous hD,?_⟩
+  rw [hf.isInducing.closure_eq_preimage_closure_image]
+  have he : f '' (f ⁻¹' D)=D∩range f := by
+    ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      exact ⟨hy,y,rfl⟩
+    · rintro ⟨hx,y,rfl⟩
+      exact ⟨y,hx,rfl⟩
+  rw [he,hcl',hpre]
+
+omit [TopologicalSpace Y] in
+/-- G-delta-density of a subspace in every closed trace is a sufficient
+condition: each nonempty relatively open part of a dense G-delta
+witness is again a nonempty ambient G-delta set. -/
+theorem trace_meeting_of_gdelta (f : Y → X)
+    (h : ∀ C D : Set X, IsClosed C → IsGδ D → D⊆C → D.Nonempty →
+      closure (C∩range f)=C → (D∩range f).Nonempty)
+    (C D : Set X) (hC : IsClosed C) (hD : IsGδ D)
+    (hcl : closure D=C) (htrace : closure (C∩range f)=C) :
+    closure (D∩range f)=C := by
+  apply Set.Subset.antisymm
+  · rw [← hcl]
+    exact closure_mono inter_subset_left
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨z,hzU,hzD⟩ := mem_closure_iff.mp (hcl.symm ▸ hx) U hU hxU
+    have hsub : D⊆C := hcl ▸ subset_closure
+    obtain ⟨y,hy,hyR⟩ := h C (U∩D) hC (hU.isGδ.inter hD)
+      (fun _ hy => hsub hy.2) ⟨z,hzU,hzD⟩ htrace
+    exact ⟨y,hy.1,hy.2,hyR⟩
+
+/-- The weakly perfect property is hereditary to open embeddings. -/
+theorem weakPerfect_openEmbedding (f : Y → X) (hf : IsOpenEmbedding f)
+    (hX : WeakPerfect X) : WeakPerfect Y := by
+  intro A hA
+  let C := closure (f '' A)
+  obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
+  refine ⟨f ⁻¹' D,gdelta_preimage f hf.continuous hD,?_⟩
+  apply Set.Subset.antisymm
+  · apply closure_minimal _ hA
+    intro y hy
+    have h : f y∈C := hcl ▸ subset_closure hy
+    have he : f ⁻¹' C=A := by
+      change f ⁻¹' closure (f '' A)=A
+      rw [← hf.isEmbedding.isInducing.closure_eq_preimage_closure_image,hA.closure_eq]
+    exact he ▸ h
+  · intro y hy
+    apply mem_closure_iff.mpr
+    intro U hU hyU
+    have hyC : f y∈closure D := hcl.symm ▸ subset_closure ⟨y,hy,rfl⟩
+    obtain ⟨z,hz,hzD⟩ := mem_closure_iff.mp hyC (f '' U) (hf.isOpenMap U hU) ⟨y,hyU,rfl⟩
+    obtain ⟨w,hw,rfl⟩ := hz
+    exact ⟨w,hw,hzD⟩
+
+#print axioms weakPerfect_embedding
+#print axioms trace_meeting_of_gdelta
+#print axioms weakPerfect_openEmbedding
+end CategoryWitness
+
+
+namespace ChainCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+
+def SigmaChains (X : Type u) [LinearOrder X] : Prop :=
+  ∃ A : ℕ → Set (X × X), (∀ n, ∀ p∈A n, ∀ q∈A n, p≤q ∨ q≤p) ∧
+    ∀ p : X × X, ∃ n, p∈A n
+
+def Fiber (A : Set (X × X)) (x : X) : Set X := {y | (x,y)∈A}
+
+omit [TopologicalSpace X] [OrderTopology X] in
+theorem uncountable_three (S : Set X) (hS : ¬ S.Countable) :
+    ∃ a∈S, ∃ b∈S, ∃ c∈S, a<b ∧ b<c := by
+  classical
+  by_contra hn
+  have hne : S.Nonempty := by
+    by_contra h
+    exact hS (Set.not_nonempty_iff_eq_empty.mp h ▸ Set.countable_empty)
+  obtain ⟨a,ha⟩ := hne
+  by_cases hb : ∃ b∈S, b≠a
+  · obtain ⟨b,hb,hba⟩ := hb
+    apply hS
+    apply ((Set.countable_singleton a).union (Set.countable_singleton b)).mono
+    intro c hc
+    by_contra h
+    have hca : c≠a := fun e => h (Or.inl e)
+    have hcb : c≠b := fun e => h (Or.inr e)
+    rcases lt_or_gt_of_ne hba with hab | hab
+    · rcases lt_or_gt_of_ne hca with hca | hac
+      · rcases lt_or_gt_of_ne hcb with hcb | hbc
+        · exact hn ⟨c,hc,b,hb,a,ha,hcb,hab⟩
+        · exact hn ⟨b,hb,c,hc,a,ha,hbc,hca⟩
+      · exact hn ⟨b,hb,a,ha,c,hc,hab,hac⟩
+    · rcases lt_or_gt_of_ne hca with hca | hac
+      · exact hn ⟨c,hc,a,ha,b,hb,hca,hab⟩
+      · rcases lt_or_gt_of_ne hcb with hcb | hbc
+        · exact hn ⟨a,ha,c,hc,b,hb,hac,hcb⟩
+        · exact hn ⟨a,ha,b,hb,c,hc,hab,hbc⟩
+  · apply hS
+    apply (Set.countable_singleton a).mono
+    intro b hb'
+    by_contra h
+    exact hb ⟨b,hb',h⟩
+
+/-- Large vertical sections of a product chain have disjoint
+nonempty intervals. CCC therefore makes their exceptional indices
+countable, without requiring order density. -/
+theorem chain_large_fibers_countable (A : Set (X × X))
+    (hA : ∀ p∈A, ∀ q∈A, p≤q ∨ q≤p)
+    (hccc : ConePruning.CCC X) :
+    {x | ¬ (Fiber A x).Countable}.Countable := by
+  classical
+  let B : Set X := {x | ¬ (Fiber A x).Countable}
+  have hw (x : B) : ∃ a∈Fiber A x.val, ∃ b∈Fiber A x.val, ∃ c∈Fiber A x.val, a<b ∧ b<c :=
+    uncountable_three _ x.property
+  choose a ha b hb c hc hab hbc using hw
+  let V (x : B) : Set X := Ioo (a x) (c x)
+  have hn (x : B) : (V x).Nonempty := ⟨b x,hab x,hbc x⟩
+  have hdis (x y : B) (hxy : x≠y) : Disjoint (V x) (V y) := by
+    have hval : x.val≠y.val := fun h => hxy (Subtype.ext h)
+    rcases lt_or_gt_of_ne hval with h | h
+    · have hle : c x≤a y := by
+        rcases hA (x.val,c x) (hc x) (y.val,a y) (ha y) with h' | h'
+        · exact h'.2
+        · exact False.elim ((not_le_of_gt h) h'.1)
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hle.trans hz'.1.le)) hz.2)
+    · have hle : c y≤a x := by
+        rcases hA (y.val,c y) (hc y) (x.val,a x) (ha x) with h' | h'
+        · exact h'.2
+        · exact False.elim ((not_le_of_gt h) h'.1)
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hle.trans hz.1.le)) hz'.2)
+  have hR : (range V).Countable := by
+    apply hccc
+    · rintro O ⟨x,rfl⟩
+      exact ⟨isOpen_Ioo,hn x⟩
+    · rintro O ⟨x,rfl⟩ P ⟨y,rfl⟩ hne
+      exact hdis x y (fun h => hne (congrArg V h))
+  letI : Countable (range V) := hR.to_subtype
+  let g (x : B) : range V := ⟨V x,⟨x,rfl⟩⟩
+  have hg : Function.Injective g := by
+    intro x y h
+    by_contra hne
+    have he : V x=V y := congrArg Subtype.val h
+    obtain ⟨z,hz⟩ := hn x
+    exact Set.disjoint_left.mp (hdis x y hne) hz (he ▸ hz)
+  letI : Countable B := hg.countable
+  exact Set.to_countable B
+
+/-- No uncountable CCC linear order has a countable chain cover of
+its square. This excludes every Souslin suborder of a Countryman line. -/
+theorem ccc_sigmaChains_countable (hc : ConePruning.CCC X)
+    (hs : SigmaChains X) : Countable X := by
+  classical
+  obtain ⟨A,hA,hcov⟩ := hs
+  let B : Set X := ⋃ n, {x | ¬ (Fiber (A n) x).Countable}
+  have hB : B.Countable := Set.countable_iUnion
+    (fun n => chain_large_fibers_countable (A n) (hA n) hc)
+  by_contra hn
+  have hex : ∃ x : X, x∉B := by
+    by_contra h
+    apply hn
+    have he : B=univ := Set.eq_univ_of_forall (fun x => by
+      by_contra hx
+      exact h ⟨x,hx⟩)
+    exact Set.countable_univ_iff.mp (he ▸ hB)
+  obtain ⟨x,hx⟩ := hex
+  have hF (n : ℕ) : (Fiber (A n) x).Countable := by
+    by_contra h
+    exact hx (mem_iUnion.mpr ⟨n,h⟩)
+  apply hn
+  apply Set.countable_univ_iff.mp
+  apply (Set.countable_iUnion hF).mono
+  intro y _
+  obtain ⟨n,hn⟩ := hcov (x,y)
+  exact mem_iUnion.mpr ⟨n,hn⟩
+
+omit [TopologicalSpace X] [OrderTopology X] in
+theorem sigmaChains_suborder {Y : Type v} [LinearOrder Y]
+    (f : Y ↪o X) (hs : SigmaChains X) : SigmaChains Y := by
+  obtain ⟨A,hA,hcov⟩ := hs
+  refine ⟨fun n => (fun p : Y × Y => (f p.1,f p.2)) ⁻¹' A n,?_,?_⟩
+  · intro n p hp q hq
+    rcases hA n _ hp _ hq with h | h
+    · exact Or.inl ⟨f.le_iff_le.mp h.1,f.le_iff_le.mp h.2⟩
+    · exact Or.inr ⟨f.le_iff_le.mp h.1,f.le_iff_le.mp h.2⟩
+  · intro p
+    exact hcov (f p.1,f p.2)
+
+omit [TopologicalSpace X] [OrderTopology X] in
+theorem no_uncountable_ccc_suborder {Y : Type v} [LinearOrder Y]
+    [TopologicalSpace Y] [OrderTopology Y] (f : Y ↪o X)
+    (hs : SigmaChains X) (hc : ConePruning.CCC Y) : Countable Y :=
+  ccc_sigmaChains_countable hc (sigmaChains_suborder f hs)
+
+#print axioms chain_large_fibers_countable
+#print axioms ccc_sigmaChains_countable
+#print axioms sigmaChains_suborder
+#print axioms no_uncountable_ccc_suborder
+end ChainCompression
