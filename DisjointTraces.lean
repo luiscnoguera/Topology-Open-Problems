@@ -562,3 +562,86 @@ theorem slice_inclusion_embedding (A : Set X) (t : Y) :
 #print axioms slice_inclusion_closed
 #print axioms slice_inclusion_embedding
 end FiberKernel
+
+
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+/-- An independent family of centers has at most one center in
+every element of the given cover. -/
+def Independent (U : Set (Set X)) (D : Set X) : Prop :=
+  ∀ O∈U, ∀ x∈D, ∀ y∈D, x∈O → y∈O → x=y
+
+/-- Maximal independent certificates are dominating. This is a
+Zorn compression principle independent of the topology of the cover. -/
+omit [TopologicalSpace X] in
+theorem independent_dominating (U : Set (Set X))
+    (hcover : ∀ x : X, ∃ O∈U, x∈O) :
+    ∃ D : Set X, Independent U D ∧ StarCovers U D := by
+  classical
+  let S : Set (Set X) := {D | Independent U D}
+  have hchain : ∀ C ⊆ S, IsChain (fun a b : Set X => a⊆b) C →
+      ∃ B∈S, ∀ A∈C, A⊆B := by
+    intro C hC hch
+    refine ⟨⋃₀ C,?_,fun A hA => subset_sUnion_of_mem hA⟩
+    intro O hO x hx y hy hxO hyO
+    obtain ⟨A,hA,hxA⟩ := mem_sUnion.mp hx
+    obtain ⟨B,hB,hyB⟩ := mem_sUnion.mp hy
+    by_cases he : A=B
+    · exact (hC hA) O hO x hxA y (he.symm ▸ hyB) hxO hyO
+    · rcases hch hA hB he with hab | hba
+      · exact (hC hB) O hO x (hab hxA) y hyB hxO hyO
+      · exact (hC hA) O hO x hxA y (hba hyB) hxO hyO
+  obtain ⟨D,hD⟩ := zorn_subset S hchain
+  refine ⟨D,hD.1,?_⟩
+  intro x
+  by_contra hn
+  have hxD : x∉D := by
+    intro hx
+    obtain ⟨O,hO,hxO⟩ := hcover x
+    exact hn ⟨O,hO,hxO,x,hxO,hx⟩
+  have hI : insert x D ∈ S := by
+    intro O hO a ha b hb haO hbO
+    rcases mem_insert_iff.mp ha with hea | ha
+    · rcases mem_insert_iff.mp hb with heb | hb
+      · exact hea.trans heb.symm
+      · exact False.elim (hn ⟨O,hO,hea ▸ haO,b,hbO,hb⟩)
+    · rcases mem_insert_iff.mp hb with heb | hb
+      · exact False.elim (hn ⟨O,hO,heb ▸ hbO,a,haO,ha⟩)
+      · exact hD.1 O hO a ha b hb haO hbO
+  have hback : insert x D ⊆ D := hD.2 hI (subset_insert _ _)
+  exact hxD (hback (mem_insert _ _))
+
+theorem independent_kernel [T1Space X] (U : Set (Set X)) (hU : OpenCover U)
+    (D : Set X) (hD : Independent U D) : LocalKernel D := by
+  intro x
+  obtain ⟨O,hO,hxO⟩ := hU.2 x
+  by_cases hxD : x∈D
+  · exact ⟨O,hU.1 O hO,hxO,fun y hy hyO => hD O hO y hy x hxD hyO hxO⟩
+  · by_cases h : (O∩D).Nonempty
+    · obtain ⟨d,hdO,hdD⟩ := h
+      refine ⟨O \ {d},(hU.1 O hO).sdiff isClosed_singleton,⟨hxO,?_⟩,?_⟩
+      · intro he
+        have he' : x=d := he
+        exact hxD (he'.symm ▸ hdD)
+      · intro y hy hyO
+        exact False.elim (hyO.2 (hD O hO y hy d hdD hyO.1 hdO))
+    · exact ⟨O,hU.1 O hO,hxO,fun y hy hyO => False.elim (h ⟨y,hyO,hy⟩)⟩
+
+/-- Countable extent alone already gives countable closed discrete
+star kernels. No property (a), separability or compactness is needed. -/
+theorem extent_discreteStar [T1Space X] (h : CountableExtent X) :
+    DiscreteStarCountable X := by
+  intro U hU
+  obtain ⟨D,hD,hcov⟩ := independent_dominating U hU.2
+  have hK := independent_kernel U hU D hD
+  exact ⟨D,h D hK,hK,hcov⟩
+
+#print axioms independent_dominating
+#print axioms independent_kernel
+#print axioms extent_discreteStar
+end FiberKernel
