@@ -9672,7 +9672,8 @@ theorem avoid_left {I : Type} [PartialOrder I] (L : I → I → Prop)
     · exact h
     · by_contra hn
       have hlt : d q<d p := lt_of_le_of_ne h (fun he => hn he.ge)
-      exact hT.wf.not_lt_min D (mem_range_self q) (hp ▸ hlt)
+      rw [hp] at hlt
+      exact hT.wf.not_lt_min D hD (mem_range_self q) hlt
   obtain ⟨u,hu⟩ := rat_interval_embedding (p-1) p (by linarith)
   have hsame (q : ℚ) : d (u q)=d p := hconst _ (hu q).2.le
   let v (q : ℚ) := a (u q)
