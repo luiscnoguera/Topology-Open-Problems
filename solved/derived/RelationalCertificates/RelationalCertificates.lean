@@ -340,3 +340,277 @@ end Topology
 #print axioms minimal_below
 #print axioms star_countable_rectangle_refinement
 end MinimalRectangles
+
+
+namespace RelationalCertificates
+open Set Topology
+section FeebleTransfer
+universe w
+variable {X : Type w} [TopologicalSpace X]
+
+def Feeble (X : Type w) [TopologicalSpace X] : Prop :=
+  ∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) →
+    (∀ x : X, ∃ n, x∈U n) →
+    ∃ F : Finset ℕ, Dense (⋃ n∈F, U n)
+
+def OpenTailCluster (X : Type w) [TopologicalSpace X] : Prop :=
+  ∀ V : ℕ → Set X, (∀ n, IsOpen (V n)) →
+    (∀ n, (V n).Nonempty) →
+    ∃ x : X, ∀ O : Set X, IsOpen O → x∈O →
+      ∀ N : ℕ, ∃ n ≥ N, (O∩V n).Nonempty
+
+theorem feeble_of_openTailCluster (h : OpenTailCluster X) : Feeble X := by
+  classical
+  intro U hU hcov
+  by_contra hn
+  have hW (n : ℕ) : ∃ V : Set X, IsOpen V ∧ V.Nonempty ∧
+      Disjoint V (⋃ i∈Finset.range (n+1), U i) := by
+    have hnd : ¬ Dense (⋃ i∈Finset.range (n+1), U i) :=
+      fun hd => hn ⟨Finset.range (n+1),hd⟩
+    have hex : ∃ x : X, x∉closure (⋃ i∈Finset.range (n+1), U i) := by
+      by_contra hh
+      apply hnd
+      intro x
+      by_contra hx
+      exact hh ⟨x,hx⟩
+    obtain ⟨x,hx⟩ := hex
+    refine ⟨(closure (⋃ i∈Finset.range (n+1), U i))ᶜ,
+      isClosed_closure.isOpen_compl,⟨x,hx⟩,?_⟩
+    exact Set.disjoint_left.mpr (fun _ hv hu => hv (subset_closure hu))
+  choose V hV hnV hdV using hW
+  obtain ⟨x,hx⟩ := h V hV hnV
+  obtain ⟨i,hi⟩ := hcov x
+  obtain ⟨n,hn,⟨z,hzu,hzv⟩⟩ := hx (U i) (hU i) hi i
+  exact Set.disjoint_left.mp (hdV n) hzv
+    (mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Finset.mem_range.mpr (by omega),hzu⟩⟩)
+
+theorem openTailCluster_of_feeble (h : Feeble X) : OpenTailCluster X := by
+  classical
+  intro V hV hne
+  by_contra hn
+  let T : ℕ → Set X := fun n => ⋃ i : ℕ, ⋃ (_h : n ≤ i), V i
+  let U : ℕ → Set X := fun n => (closure (T n))ᶜ
+  have hcov : ∀ x : X, ∃ n, x∈U n := by
+    intro x
+    by_contra hh
+    apply hn
+    refine ⟨x,?_⟩
+    intro O hO hx N
+    have hc : x∈closure (T N) := by
+      by_contra hnot
+      exact hh ⟨N,hnot⟩
+    obtain ⟨z,hzO,hzT⟩ := mem_closure_iff.mp hc O hO hx
+    obtain ⟨n,hnz⟩ := mem_iUnion.mp hzT
+    obtain ⟨hle,hzV⟩ := mem_iUnion.mp hnz
+    exact ⟨n,hle,z,hzO,hzV⟩
+  obtain ⟨F,hF⟩ := h U (fun _ => isClosed_closure.isOpen_compl) hcov
+  let N := F.sup id
+  obtain ⟨x,hx⟩ := hne N
+  obtain ⟨z,hzV,hzU⟩ := mem_closure_iff.mp (hF x) (V N) (hV N) hx
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hzU
+  obtain ⟨hiF,hzi⟩ := mem_iUnion.mp hi
+  have hle : i≤N := Finset.le_sup (f:=id) hiF
+  exact hzi (subset_closure (mem_iUnion.mpr ⟨N,mem_iUnion.mpr ⟨hle,hzV⟩⟩))
+
+theorem feeble_iff_openTailCluster : Feeble X ↔ OpenTailCluster X :=
+  ⟨openTailCluster_of_feeble,feeble_of_openTailCluster⟩
+
+theorem coverRel_open (U : Set (Set X)) (hU : OpenCover U) (y : X) :
+    IsOpen {x | CoverRel U x y} := by
+  have he : {x | CoverRel U x y} =
+      ⋃ V : {V : Set X // V∈U ∧ y∈V}, V.val := by
+    ext x
+    constructor
+    · rintro ⟨V,hV,hx,hy⟩
+      exact mem_iUnion.mpr ⟨⟨V,hV,hy⟩,hx⟩
+    · intro hx
+      obtain ⟨V,hxV⟩ := mem_iUnion.mp hx
+      exact ⟨V.val,V.property.1,hxV,V.property.2⟩
+  rw [he]
+  exact isOpen_iUnion (fun V => hU.1 V.val V.property.1)
+
+theorem feeble_countable_stars_two_star (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U) (d : ℕ → X)
+    (hd : ∀ x : X, ∃ n, CoverRel U x (d n)) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  classical
+  let V : ℕ → Set X := fun n => {x | CoverRel U x (d n)}
+  obtain ⟨F,hF⟩ := h V (fun n => coverRel_open U hU (d n)) hd
+  refine ⟨F.image d,?_⟩
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨z,hz,hzF⟩ := mem_closure_iff.mp (hF x) O (hU.1 O hO) hx
+  obtain ⟨n,hn⟩ := mem_iUnion.mp hzF
+  obtain ⟨hnF,hnz⟩ := mem_iUnion.mp hn
+  exact ⟨d n,Finset.mem_image.mpr ⟨n,hnF,rfl⟩,
+    z,⟨O,hO,hx,hz⟩,hnz⟩
+
+theorem feeble_dense_sequence_two_star (h : Feeble X)
+    (d : ℕ → X) (hd : DenseRange d)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  apply feeble_countable_stars_two_star h U hU d
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨z,hz,hzr⟩ := mem_closure_iff.mp (hd x) O (hU.1 O hO) hx
+  obtain ⟨n,rfl⟩ := hzr
+  exact ⟨n,O,hO,hx,hz⟩
+
+end FeebleTransfer
+#print axioms feeble_of_openTailCluster
+#print axioms openTailCluster_of_feeble
+#print axioms feeble_iff_openTailCluster
+#print axioms feeble_countable_stars_two_star
+#print axioms feeble_dense_sequence_two_star
+end RelationalCertificates
+
+
+namespace StarComponents
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {I : Type u} {X : Type v}
+
+def Ball (R : I → I → Prop) (i : I) : ℕ → Set I
+  | 0 => {i}
+  | n+1 => Ball R i n ∪ {j | ∃ k∈Ball R i n, R k j}
+
+def Component (R : I → I → Prop) (i : I) : Set I :=
+  ⋃ n, Ball R i n
+
+theorem ball_countable (R : I → I → Prop)
+    (h : ∀ i, ({j | R i j} : Set I).Countable) (i : I) (n : ℕ) :
+    (Ball R i n).Countable := by
+  induction n with
+  | zero => exact Set.countable_singleton i
+  | succ n ih =>
+    letI : Countable (Ball R i n) := ih.to_subtype
+    have he : {j | ∃ k∈Ball R i n, R k j} =
+        ⋃ k : Ball R i n, {j | R k.val j} := by
+      ext j
+      constructor
+      · rintro ⟨k,hk,hkj⟩
+        exact mem_iUnion.mpr ⟨⟨k,hk⟩,hkj⟩
+      · intro hj
+        obtain ⟨k,hkj⟩ := mem_iUnion.mp hj
+        exact ⟨k.val,k.property,hkj⟩
+    change (Ball R i n ∪ {j | ∃ k∈Ball R i n, R k j}).Countable
+    rw [he]
+    exact ih.union (Set.countable_iUnion (fun k => h k.val))
+
+theorem component_countable (R : I → I → Prop)
+    (h : ∀ i, ({j | R i j} : Set I).Countable) (i : I) :
+    (Component R i).Countable :=
+  Set.countable_iUnion (ball_countable R h i)
+
+theorem component_self (R : I → I → Prop) (i : I) :
+    i∈Component R i :=
+  mem_iUnion.mpr ⟨0,by simp [Ball]⟩
+
+theorem component_step (R : I → I → Prop) {i j k : I}
+    (hj : j∈Component R i) (hjk : R j k) : k∈Component R i := by
+  obtain ⟨n,hn⟩ := mem_iUnion.mp hj
+  exact mem_iUnion.mpr ⟨n+1,Or.inr ⟨j,hn,hjk⟩⟩
+
+theorem component_trans (R : I → I → Prop) {i j k : I}
+    (hj : j∈Component R i) (hk : k∈Component R j) :
+    k∈Component R i := by
+  obtain ⟨n,hn⟩ := mem_iUnion.mp hk
+  have h : ∀ m, Ball R j m ⊆ Component R i := by
+    intro m
+    induction m with
+    | zero =>
+      intro a ha
+      have he : a=j := ha
+      simpa [he] using hj
+    | succ m ih =>
+      intro a ha
+      rcases ha with ha | ⟨b,hb,hba⟩
+      · exact ih ha
+      · exact component_step R (ih hb) hba
+  exact h n hn
+
+theorem component_symm (R : I → I → Prop) (hs : Symmetric R)
+    {i j : I} (hj : j∈Component R i) : i∈Component R j := by
+  obtain ⟨n,hn⟩ := mem_iUnion.mp hj
+  have h : ∀ m, ∀ a∈Ball R i m, i∈Component R a := by
+    intro m
+    induction m with
+    | zero =>
+      intro a ha
+      have he : a=i := ha
+      rw [he]
+      exact component_self R i
+    | succ m ih =>
+      intro a ha
+      rcases ha with ha | ⟨b,hb,hba⟩
+      · exact ih a ha
+      · exact component_trans R (component_step R (component_self R a) (hs hba)) (ih b hb)
+  exact h n j hn
+
+section Topological
+variable [TopologicalSpace X]
+def MeetRel (U : I → Set X) (i j : I) : Prop := (U i ∩ U j).Nonempty
+def Block (U : I → Set X) (i : I) : Set X :=
+  ⋃ j : Component (MeetRel U) i, U j.val
+
+theorem block_open (U : I → Set X) (hU : ∀ i, IsOpen (U i)) (i : I) :
+    IsOpen (Block U i) :=
+  isOpen_iUnion (fun j => hU j.val)
+
+omit [TopologicalSpace X] in
+theorem block_contains (U : I → Set X) (i : I) :
+    U i ⊆ Block U i := by
+  intro x hx
+  exact mem_iUnion.mpr ⟨⟨i,component_self _ i⟩,hx⟩
+
+omit [TopologicalSpace X] in
+theorem block_eq_of_meet (U : I → Set X) {i j : I}
+    (h : (Block U i ∩ Block U j).Nonempty) :
+    Block U i = Block U j := by
+  obtain ⟨x,hxi,hxj⟩ := h
+  obtain ⟨a,ha⟩ := mem_iUnion.mp hxi
+  obtain ⟨b,hb⟩ := mem_iUnion.mp hxj
+  have hs : Symmetric (MeetRel U) := by
+    intro a b h
+    obtain ⟨x,hxa,hxb⟩ := h
+    exact ⟨x,hxb,hxa⟩
+  have hj : j∈Component (MeetRel U) i :=
+    component_trans _ (component_step _ a.property ⟨x,ha,hb⟩)
+      (component_symm _ hs b.property)
+  have hi := component_symm _ hs hj
+  apply Set.Subset.antisymm
+  · intro y hy
+    obtain ⟨k,hk⟩ := mem_iUnion.mp hy
+    exact mem_iUnion.mpr ⟨⟨k.val,component_trans _ hi k.property⟩,hk⟩
+  · intro y hy
+    obtain ⟨k,hk⟩ := mem_iUnion.mp hy
+    exact mem_iUnion.mpr ⟨⟨k.val,component_trans _ hj k.property⟩,hk⟩
+
+theorem block_closed (U : I → Set X) (hU : ∀ i, IsOpen (U i))
+    (hc : ∀ x : X, ∃ i, x∈U i) (i : I) :
+    IsClosed (Block U i) := by
+  apply isOpen_compl_iff.mp
+  rw [isOpen_iff_mem_nhds]
+  intro x hx
+  obtain ⟨j,hj⟩ := hc x
+  apply Filter.mem_of_superset ((hU j).mem_nhds hj)
+  intro y hy hyi
+  have h := block_eq_of_meet U ⟨y,hyi,block_contains U j hy⟩
+  exact hx (h ▸ block_contains U j hj)
+
+omit [TopologicalSpace X] in
+theorem block_countable_cover (U : I → Set X)
+    (h : ∀ i, ({j | (U i ∩ U j).Nonempty} : Set I).Countable) (i : I) :
+    (Component (MeetRel U) i).Countable :=
+  component_countable _ h i
+
+end Topological
+#print axioms component_countable
+#print axioms component_trans
+#print axioms component_symm
+#print axioms block_eq_of_meet
+#print axioms block_closed
+#print axioms block_countable_cover
+end StarComponents
