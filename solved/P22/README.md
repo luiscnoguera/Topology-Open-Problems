@@ -1,0 +1,17 @@
+# P22 — Souslin spaces hereditarily paracompact off the diagonal
+
+## Resolution in the literature
+
+Chapter 1, Question 13 (second question, marginal number 22), Bennett and Lutzer, *Open Problems in Topology II* (2007), printed p. 5: can a Souslin space be hereditarily paracompact off its diagonal? [Original preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf).
+
+**Equivalent to the existence of a Souslin tree (and hence to failure of the Souslin hypothesis).** Conditional on a Souslin tree, Proposition 4.3 of *Lines, Trees, and Branch Spaces* ([paper](https://www.math.wm.edu/~lutzer/drafts/TreesLinesBranchSpaces.pdf)) gives a Souslin space whose entire square is hereditarily paracompact. The proof is attributed there to Gary Gruenhage. Conversely, an example is a Souslin space, so the usual Souslin line/tree equivalence gives the necessary set-theoretic condition. This is not an unconditional affirmative theorem of ZFC; the existence is independent in the usual relative-consistency sense.
+
+## Reconstructed mechanism
+
+The published construction modifies a Souslin tree so that immediate successors are ordered like the integers, and uses its ordered branch space with clopen cylinder sets. For an open region in the square, consider admissible cylinder rectangles lying within members of its open cover. Minimal pairs in the coordinatewise tree order form an antichain. The rectangles of this antichain that meet one fixed rectangle have one coordinate below the corresponding coordinate of the fixed rectangle. Countable predecessor sets and countable tree antichains imply only countably many such pairs. This yields a star-countable open refinement. The published proof then obtains paracompactness.
+
+## Formal reconstruction status
+
+[Lean source](../derived/RelationalCertificates/RelationalCertificates.lean), namespace `MinimalRectangles`, five new audited theorems: slice_countable, slice_countable_snd, compatible_neighbors_countable, minimal_below, star_countable_rectangle_refinement. CI [48446470147](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48446470147) green; source blob e9ea9684bd0489ac01621f647024b2f9545e87f3; standard axioms only. The abstract minimal-rectangle mechanism is verified. The branch-space construction, Souslin tree equivalence and final paracompactness upgrade are literature results, not fully formalized here.
+
+Classification: **resolved by prior literature, conditional equivalence / independent**, partial formal reconstruction. No scientific priority claim.
