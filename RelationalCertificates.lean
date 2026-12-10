@@ -614,3 +614,124 @@ end Topological
 #print axioms block_closed
 #print axioms block_countable_cover
 end StarComponents
+
+
+/-! A relation-independent compactness principle: finite certificates
+for impossible collections of constraints, dual to finite covers. -/
+namespace ConstraintCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {X : Type u} {I : Type v} {J : Type w}
+
+def FiniteRealizable (K : Set X) (C : I → Set X) : Prop :=
+  ∀ F : Finset I, ∃ x ∈ K, ∀ i ∈ F, x ∈ C i
+
+def Realizable (K : Set X) (C : I → Set X) : Prop :=
+  ∃ x ∈ K, ∀ i, x ∈ C i
+
+def Compressed (K : Set X) (C : I → Set X) : Prop :=
+  FiniteRealizable K C → Realizable K C
+
+theorem compressed_iff_finite_obstruction (K : Set X) (C : I → Set X) :
+    Compressed K C ↔ (¬ Realizable K C → ¬ FiniteRealizable K C) := by
+  exact ⟨fun h hn hf => hn (h hf), fun h hf => by
+    by_contra hn
+    exact h hn hf⟩
+
+theorem finiteRealizable_reindex (K : Set X) (C : I → Set X)
+    (f : J → I) (h : FiniteRealizable K C) : FiniteRealizable K (C ∘ f) := by
+  classical
+  intro F
+  obtain ⟨x,hx,hC⟩ := h (F.image f)
+  exact ⟨x,hx,fun j hj => hC (f j) (Finset.mem_image.mpr ⟨j,hj,rfl⟩)⟩
+
+section Topological
+variable [TopologicalSpace X]
+
+theorem compact_compressed (K : Set X) (hK : IsCompact K)
+    (C : I → Set X) (hC : ∀ i, IsClosed (C i)) : Compressed K C := by
+  classical
+  intro hf
+  by_contra hn
+  have hcov : K ⊆ ⋃ i, (C i)ᶜ := by
+    intro x hx
+    by_contra h
+    apply hn
+    refine ⟨x,hx,?_⟩
+    intro i
+    by_contra hi
+    exact h (mem_iUnion.mpr ⟨i,hi⟩)
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun i => (C i)ᶜ)
+    (fun i => (hC i).isOpen_compl) hcov
+  obtain ⟨x,hx,hxC⟩ := hf F
+  obtain ⟨i,hi⟩ := mem_iUnion.mp (hF hx)
+  obtain ⟨hiF,hxi⟩ := mem_iUnion.mp hi
+  exact hxi (hxC i hiF)
+
+/-- Compactness is exactly the ability to realize every finitely
+realizable family of closed constraints. -/
+theorem compact_iff_compressed (K : Set X) :
+    IsCompact K ↔ ∀ C : Set (Set X), (∀ A∈C, IsClosed A) →
+      Compressed K (fun A : C => A.val) := by
+  constructor
+  · intro h C hC
+    exact compact_compressed K h _ (fun A => hC A.val A.property)
+  · intro h
+    classical
+    apply isCompact_iff_finite_subcover.mpr
+    intro L U hU hcov
+    by_contra hn
+    let C : Set (Set X) := range (fun i : L => (U i)ᶜ)
+    have hc : ∀ A∈C, IsClosed A := by
+      rintro A ⟨i,rfl⟩
+      exact (hU i).isClosed_compl
+    have hf : FiniteRealizable K (fun A : C => A.val) := by
+      intro F
+      have hw (A : C) : ∃ i : L, (U i)ᶜ=A.val := A.property
+      choose pick hp using hw
+      have hnot : ¬ K ⊆ ⋃ i∈F.image pick, U i := fun hsub => hn ⟨F.image pick,hsub⟩
+      by_contra hbad
+      apply hnot
+      intro x hx
+      by_contra hmiss
+      apply hbad
+      refine ⟨x,hx,?_⟩
+      intro A hAF
+      rw [← hp A]
+      intro hxU
+      exact hmiss (mem_iUnion.mpr ⟨pick A,mem_iUnion.mpr
+        ⟨Finset.mem_image.mpr ⟨A,hAF,rfl⟩,hxU⟩⟩)
+    obtain ⟨x,hx,hall⟩ := h C hc hf
+    obtain ⟨i,hi⟩ := mem_iUnion.mp (hcov hx)
+    exact hall ⟨(U i)ᶜ,⟨i,rfl⟩⟩ hi
+
+/-- Compactness of each fiber permits independent constraints on a
+fiber to be glued; the index family can be arbitrarily large. -/
+theorem compact_fiber_realize {Y : Type v} (p : X → Y)
+    (hf : ∀ y, IsCompact (p ⁻¹' {y})) (C : J → Set X)
+    (hC : ∀ j, IsClosed (C j)) (y : Y)
+    (h : FiniteRealizable (p ⁻¹' {y}) C) :
+    ∃ x, p x=y ∧ ∀ j, x∈C j :=
+  compact_compressed _ (hf y) C hC h
+
+/-- The compactness principle fails on a punctured decreasing
+closed family exactly when it has no common point. -/
+theorem decreasing_finiteRealizable (K : Set X) (C : ℕ → Set X)
+    (hmono : ∀ n m, n≤m → C m⊆C n)
+    (hne : ∀ n, (K∩C n).Nonempty) :
+    FiniteRealizable K C := by
+  intro F
+  obtain ⟨x,hx,hC⟩ := hne (F.sup id)
+  exact ⟨x,hx,fun i hi => hmono i _ (Finset.le_sup (f:=id) hi) hC⟩
+
+end Topological
+
+#print axioms compressed_iff_finite_obstruction
+#print axioms finiteRealizable_reindex
+#print axioms compact_compressed
+#print axioms compact_iff_compressed
+#print axioms compact_fiber_realize
+#print axioms decreasing_finiteRealizable
+end ConstraintCompression
