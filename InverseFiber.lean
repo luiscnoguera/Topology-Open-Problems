@@ -494,7 +494,7 @@ abbrev BinaryCube (I : Type u) := {f : I → ℝ // ∀ i, f i = 0 ∨ f i = 1}
 
 noncomputable def atom (i : I) : BinaryCube I := by
   classical
-  exact ⟨fun j => if j=i then 1 else 0,fun j => by split_ifs <;> simp⟩
+  exact ⟨fun j => if j=i then 1 else 0,fun j => by by_cases h : j=i <;> simp [h]⟩
 
 theorem atom_inj : Function.Injective (atom : I → BinaryCube I) := by
   classical
