@@ -1,6 +1,6 @@
 # P64 — finite targets: negative (published)
 
-Georgiou–Iliadis–Mynard, Function space topologies, in Open Problems in Topology II (2007), printed p.18, Problem 9, marginal 64–67: is Z-concordance trivial for every finite target Z? [Published edition, p.18](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=32).
+Georgiou–Iliadis–Mynard, Function space topologies, in Open Problems in Topology II (2007), printed p.18, Problem 9, marginal 64–67: is Z-concordance trivial for every finite target Z? [Published edition, p.18](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=31).
 
 F. Jordan, [Range universal spaces](https://doi.org/10.1016/j.topol.2011.12.010), Topology Appl. 159(5) (2012), 1304–1317, classifies the targets Z for which Isbell and finest splitting coincide on C(X,Z) for every X: precisely those whose Kolmogorov (T0) quotient is homeomorphic to a subspace of the two-point Sierpinski space. This is explicitly stated in the publisher abstract. Full article unavailable in this audit, so no theorem number or proof reproduction claimed. The answer concerns all domains, no separation axiom.
 

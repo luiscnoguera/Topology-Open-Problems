@@ -10390,3 +10390,425 @@ theorem P68_totallyDisconnected_obstruction (Z : Type) [TopologicalSpace Z]
 
 #print axioms P68_totallyDisconnected_obstruction
 end FunctionCertificates.ConcordanceExample
+
+namespace FunctionCertificates.Concordance
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem isbell_splitting : Splitting (isTopology X Y) := by
+  classical
+  intro P _ g hg
+  change @Continuous P C(X,Y) _ (generateFrom (isSubbase X Y)) g
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  apply isOpen_iff_mem_nhds.mpr
+  intro p hp
+  change (g p ⁻¹' W) ∈ H at hp
+  let D : Set (Set X) := {V | IsOpen V ∧ ∃ O : Set P,
+    IsOpen O ∧ p∈O ∧ O ×ˢ V ⊆ (fun z : P × X => g z.1 z.2) ⁻¹' W}
+  have he : ⋃₀ D = g p ⁻¹' W := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      obtain ⟨O,_,hpO,hsub⟩ := hV.2
+      exact hsub (show (p,x)∈O ×ˢ V from ⟨hpO,hxV⟩)
+    · intro x hx
+      obtain ⟨B,hB,C,hC,hsub⟩ := mem_nhds_prod_iff.mp
+        ((hW.preimage hg).mem_nhds (show (p,x) ∈ (fun z : P × X => g z.1 z.2) ⁻¹' W from hx))
+      obtain ⟨O,hOB,hOo,hpO⟩ := mem_nhds_iff.mp hB
+      obtain ⟨V,hVC,hVo,hxV⟩ := mem_nhds_iff.mp hC
+      exact mem_sUnion.mpr ⟨V,⟨hVo,O,hOo,hpO,fun z hz => hsub (show z∈B ×ˢ C from ⟨hOB hz.1,hVC hz.2⟩)⟩,hxV⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 D (fun V hV => hV.1) (he.symm ▸ hp)
+  choose O hOo hpO hsub using fun V : F => (hF V.val V.property).2
+  let N : Set P := ⋂ V : F, O V
+  have hN : IsOpen N := isOpen_iInter_of_finite hOo
+  have hpN : p∈N := mem_iInter.mpr hpO
+  apply Filter.mem_of_superset (hN.mem_nhds hpN)
+  intro p' hp'
+  apply hH.2.1 _ hFH _ (hW.preimage (g p').continuous)
+  intro x hx
+  obtain ⟨V,hVF,hxV⟩ := mem_sUnion.mp hx
+  exact hsub ⟨V,hVF⟩ (show (p',x) ∈ O ⟨V,hVF⟩ ×ˢ V from ⟨mem_iInter.mp hp' ⟨V,hVF⟩,hxV⟩)
+
+theorem lc_co_eval [LocallyCompactSpace X] :
+    @Continuous (C(X,Y) × X) Y (@instTopologicalSpaceProd _ _ (coTopology X Y) inferInstance)
+      inferInstance (fun z => z.1 z.2) := by
+  letI : TopologicalSpace C(X,Y) := coTopology X Y
+  apply continuous_def.mpr
+  intro W hW
+  apply isOpen_iff_mem_nhds.mpr
+  rintro ⟨f,x⟩ hx
+  obtain ⟨K,hK,hxK,hKW⟩ := exists_compact_subset (hW.preimage f.continuous) hx
+  have hO : IsOpen (coTest K W) :=
+    isOpen_generateFrom_of_mem ⟨K,W,hK,hW,rfl⟩
+  have hf : f∈coTest K W := hKW
+  apply Filter.mem_of_superset ((hO.prod isOpen_interior).mem_nhds (show (f,x) ∈ coTest K W ×ˢ interior K from ⟨hf,hxK⟩))
+  rintro ⟨g,y⟩ hy
+  exact hy.1 (interior_subset hy.2)
+
+theorem lc_all_three [LocallyCompactSpace X] :
+    coTopology X Y = isTopology X Y ∧ Concordant X Y := by
+  have h1 : splitTopology X Y ≤ isTopology X Y := split_finest _ isbell_splitting
+  have h2 : isTopology X Y ≤ coTopology X Y := is_finer_co
+  have h3 : coTopology X Y ≤ splitTopology X Y := split_le_conjoining _ lc_co_eval
+  exact ⟨le_antisymm (h3.trans h1) h2,le_antisymm (h2.trans h3) h1⟩
+
+end FunctionCertificates.Concordance
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance
+set_option autoImplicit false
+set_option warningAsError true
+variable (X : Type) [MetricSpace X]
+
+theorem P77_metric (hJordan : Concordant X ℝ → LocallyCompactSpace X) :
+    (Concordant X ℝ ↔ LocallyCompactSpace X) ∧
+    (LocallyCompactSpace X ↔ ∀ (Y : Type) [TopologicalSpace Y], Concordant X Y) := by
+  refine ⟨⟨hJordan,?_⟩,⟨?_,?_⟩⟩
+  · intro h
+    letI := h
+    exact (lc_all_three (X:=X) (Y:=ℝ)).2
+  · intro h Y _
+    letI := h
+    exact (lc_all_three (X:=X) (Y:=Y)).2
+  · intro h
+    exact hJordan (h ℝ)
+
+#print axioms Concordance.isbell_splitting
+#print axioms Concordance.lc_co_eval
+#print axioms Concordance.lc_all_three
+#print axioms P77_metric
+end FunctionCertificates.ConcordanceExample
+
+namespace FunctionCertificates.GenericPoint
+open Set Topology TopologicalSpace Concordance
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+inductive Lift (X : Type u) : Type u
+  | star
+  | base (x : X)
+
+variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+
+instance : TopologicalSpace (Lift X) where
+  IsOpen U := IsOpen (Lift.base ⁻¹' U) ∧ ∀ x∈U, Lift.star∈U
+  isOpen_univ := ⟨isOpen_univ,fun _ _ => mem_univ _⟩
+  isOpen_inter _ _ hU hV := ⟨hU.1.inter hV.1,fun x hx => ⟨hU.2 x hx.1,hV.2 x hx.2⟩⟩
+  isOpen_sUnion S hS := by
+    constructor
+    · rw [preimage_sUnion]
+      exact isOpen_iUnion (fun V => isOpen_iUnion (fun hV => (hS V hV).1))
+    · intro x hx
+      obtain ⟨U,hU,hxU⟩ := mem_sUnion.mp hx
+      exact mem_sUnion.mpr ⟨U,hU,(hS U hU).2 x hxU⟩
+
+def cap (U : Set X) : Set (Lift X) := {z | match z with
+  | .star => True
+  | .base x => x∈U}
+
+theorem cap_open {U : Set X} (hU : IsOpen U) : IsOpen (cap U) :=
+  ⟨hU,fun _ _ => trivial⟩
+
+theorem trace_open {U : Set (Lift X)} (hU : IsOpen U) :
+    IsOpen (Lift.base ⁻¹' U) := hU.1
+
+theorem star_open : IsOpen ({Lift.star} : Set (Lift X)) := by
+  constructor
+  · have he : Lift.base ⁻¹' ({Lift.star} : Set (Lift X)) = (∅ : Set X) := by
+      ext x
+      simp
+    rw [he]
+    exact isOpen_empty
+  · intro _ _
+    exact mem_singleton _
+
+theorem base_cont : Continuous (Lift.base : X → Lift X) :=
+  continuous_def.mpr (fun _ h => h.1)
+
+theorem all_maps_constant {Z : Type u} [TopologicalSpace Z] [T1Space Z]
+    (f : C(Lift X,Z)) (x : Lift X) : f x=f Lift.star := by
+  by_contra hn
+  have ho := (isClosed_singleton : IsClosed ({f Lift.star} : Set Z)).isOpen_compl
+  have h := (ho.preimage f.continuous).2 x (show f x∈({f Lift.star} : Set Z)ᶜ from hn)
+  exact h rfl
+
+theorem lift_T1_concordant (Z : Type u) [TopologicalSpace Z] [T1Space Z] :
+    Concordant (Lift X) Z :=
+  constant_maps_concordant Lift.star all_maps_constant
+
+def extendFn (f : C(X,Y)) : Lift X → Lift Y
+  | .star => .star
+  | .base x => .base (f x)
+
+def extend (f : C(X,Y)) : C(Lift X,Lift Y) :=
+  ⟨extendFn f,continuous_def.mpr (fun _W hW =>
+    ⟨hW.1.preimage f.continuous,fun x hx => hW.2 (extendFn f x) hx⟩)⟩
+
+theorem cap_trace (U : Set (Lift X)) (hU : IsOpen U) (hne : U.Nonempty) :
+    cap (Lift.base ⁻¹' U) = U := by
+  ext z
+  cases z with
+  | star =>
+    obtain ⟨x,hx⟩ := hne
+    exact ⟨fun _ => hU.2 x hx,fun _ => trivial⟩
+  | base x => rfl
+
+def pullFamily (H : Set (Set (Lift X))) : Set (Set X) :=
+  {U | IsOpen U ∧ cap U∈H}
+
+theorem pullFamily_compact (H : Set (Set (Lift X))) (hH : CompactFamily H) :
+    CompactFamily (pullFamily H) := by
+  classical
+  refine ⟨fun U hU => hU.1,?_,?_⟩
+  · intro U hU V hV hsub
+    refine ⟨hV,hH.2.1 _ hU.2 _ (cap_open hV) ?_⟩
+    intro z hz
+    cases z with
+    | star => trivial
+    | base x => exact hsub hz
+  · intro D hD hmem
+    by_cases hne : D.Nonempty
+    · let E := cap '' D
+      have he : ⋃₀ E = cap (⋃₀ D) := by
+        ext z
+        cases z with
+        | star =>
+          obtain ⟨U,hU⟩ := hne
+          exact ⟨fun _ => trivial,fun _ => mem_sUnion.mpr ⟨cap U,mem_image_of_mem cap hU,trivial⟩⟩
+        | base x =>
+          constructor
+          · intro hx
+            obtain ⟨V,⟨U,hU,rfl⟩,hxV⟩ := mem_sUnion.mp hx
+            exact mem_sUnion.mpr ⟨U,hU,hxV⟩
+          · intro hx
+            obtain ⟨U,hU,hxU⟩ := mem_sUnion.mp hx
+            exact mem_sUnion.mpr ⟨cap U,mem_image_of_mem cap hU,hxU⟩
+      obtain ⟨F,hF,hFH⟩ := hH.2.2 E (fun V ⟨U,hU,he'⟩ => he' ▸ cap_open (hD U hU)) (he.symm ▸ hmem.2)
+      let T := F.image (fun V => Lift.base ⁻¹' V)
+      have hT (U : Set X) (hU : U∈T) : U∈D := by
+        obtain ⟨V,hVF,rfl⟩ := Finset.mem_image.mp hU
+        obtain ⟨U',hU',rfl⟩ := hF V hVF
+        exact hU'
+      have ho : IsOpen (⋃₀ (↑T : Set (Set X))) :=
+        isOpen_sUnion (fun U hU => hD U (hT U hU))
+      refine ⟨T,hT,ho,hH.2.1 _ hFH _ (cap_open ho) ?_⟩
+      intro z hz
+      cases z with
+      | star => trivial
+      | base x =>
+        obtain ⟨V,hVF,hxV⟩ := mem_sUnion.mp hz
+        exact mem_sUnion.mpr ⟨Lift.base ⁻¹' V,Finset.mem_image_of_mem _ hVF,hxV⟩
+    · have he : D=∅ := Set.not_nonempty_iff_eq_empty.mp hne
+      subst D
+      exact ⟨∅,by simp,by simpa using hmem⟩
+
+/-- The extension of functions is continuous for Isbell, via pullback
+of compact families under the operation of adjoining the generic point. -/
+theorem extend_is_cont :
+    @Continuous C(X,Y) C(Lift X,Lift Y) (isTopology X Y)
+      (isTopology (Lift X) (Lift Y)) extend := by
+  classical
+  letI : TopologicalSpace C(X,Y) := isTopology X Y
+  change @Continuous C(X,Y) C(Lift X,Lift Y) _ (generateFrom (isSubbase (Lift X) (Lift Y))) extend
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  by_cases hne : W.Nonempty
+  · have he : extend ⁻¹' isTest H W =
+        isTest (pullFamily H) (Lift.base ⁻¹' W) := by
+      ext f
+      have hpre : extend f ⁻¹' W = cap (f ⁻¹' (Lift.base ⁻¹' W)) := by
+        ext z
+        cases z with
+        | star =>
+          obtain ⟨w,hw⟩ := hne
+          exact ⟨fun _ => trivial,fun _ => hW.2 w hw⟩
+        | base x => rfl
+      change (extend f ⁻¹' W ∈ H) ↔ IsOpen (f ⁻¹' (Lift.base ⁻¹' W)) ∧
+        cap (f ⁻¹' (Lift.base ⁻¹' W)) ∈ H
+      rw [hpre]
+      exact ⟨fun h => ⟨hW.1.preimage f.continuous,h⟩,fun h => h.2⟩
+    rw [he]
+    exact isOpen_generateFrom_of_mem ⟨pullFamily H,Lift.base ⁻¹' W,pullFamily_compact H hH,hW.1,rfl⟩
+  · have he : W=∅ := Set.not_nonempty_iff_eq_empty.mp hne
+    subst W
+    by_cases hm : (∅ : Set (Lift X))∈H
+    · have he : extend ⁻¹' isTest H (∅ : Set (Lift Y)) = univ := by
+        ext f
+        change (extend f ⁻¹' (∅ : Set (Lift Y)) ∈ H) ↔ f∈univ
+        simp [hm]
+      rw [he]
+      exact isOpen_univ
+    · have he : extend ⁻¹' isTest H (∅ : Set (Lift Y)) = ∅ := by
+        ext f
+        change (extend f ⁻¹' (∅ : Set (Lift Y)) ∈ H) ↔ f∈(∅ : Set C(X,Y))
+        simp [hm]
+      rw [he]
+      exact isOpen_empty
+
+def Slice (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    Set C(Lift X,Lift Y) :=
+  {g | ∀ x : X, ∃ y : Y, g (.base x)=.base y}
+
+theorem extend_slice (f : C(X,Y)) : extend f ∈ Slice X Y :=
+  fun x => ⟨f x,rfl⟩
+
+noncomputable def decodeFn (g : Slice X Y) (x : X) : Y :=
+  Classical.choose (g.property x)
+
+theorem decode_spec (g : Slice X Y) (x : X) :
+    g.val (.base x) = .base (decodeFn g x) :=
+  Classical.choose_spec (g.property x)
+
+noncomputable def decode (g : Slice X Y) : C(X,Y) :=
+  ⟨decodeFn g,by
+    apply continuous_def.mpr
+    intro U hU
+    have he : decodeFn g ⁻¹' U = (fun x : X => g.val (.base x)) ⁻¹' cap U := by
+      ext x
+      change decodeFn g x∈U ↔ g.val (.base x)∈cap U
+      rw [decode_spec]
+      rfl
+    rw [he]
+    exact (cap_open hU).preimage (g.val.continuous.comp base_cont)⟩
+
+theorem decode_extend (f : C(X,Y)) : decode ⟨extend f,extend_slice f⟩ = f := by
+  ext x
+  exact (Lift.base.inj (decode_spec ⟨extend f,extend_slice f⟩ x)).symm
+
+/-- The preimage of the slice under every jointly continuous test is
+closed, and decoding that test on the closed subspace is jointly continuous. -/
+theorem slice_test_closed {P : Type u} [TopologicalSpace P]
+    (g : P → C(Lift X,Lift Y)) (hg : Joint g) :
+    IsClosed (g ⁻¹' Slice X Y) := by
+  have he : g ⁻¹' Slice X Y = ⋂ x : X, (fun p => g p (.base x)) ⁻¹' ({Lift.star} : Set (Lift Y))ᶜ := by
+    ext p
+    change (∀ x : X, ∃ y : Y, g p (.base x)=.base y) ↔ _
+    rw [mem_iInter]
+    constructor
+    · intro h x
+      obtain ⟨y,hy⟩ := h x
+      change g p (.base x)≠Lift.star
+      rw [hy]
+      exact Lift.noConfusion
+    · intro h x
+      have hx : g p (.base x)≠Lift.star := h x
+      cases he' : g p (.base x) with
+      | star => exact False.elim (hx he')
+      | base y => exact ⟨y,rfl⟩
+  rw [he]
+  exact isClosed_iInter (fun x => star_open.isClosed_compl.preimage
+    (hg.comp (continuous_id.prodMk continuous_const)))
+
+noncomputable def sliceTest {P : Type u} [TopologicalSpace P]
+    (g : P → C(Lift X,Lift Y)) (p : g ⁻¹' Slice X Y) : C(X,Y) :=
+  decode ⟨g p.val,p.property⟩
+
+theorem sliceTest_joint {P : Type u} [TopologicalSpace P]
+    (g : P → C(Lift X,Lift Y)) (hg : Joint g) : Joint (sliceTest g) := by
+  apply continuous_def.mpr
+  intro U hU
+  have he : (fun z : (g ⁻¹' Slice X Y) × X => sliceTest g z.1 z.2) ⁻¹' U =
+      (fun z : (g ⁻¹' Slice X Y) × X => g z.1.val (.base z.2)) ⁻¹' cap U := by
+    ext z
+    change decodeFn ⟨g z.1.val,z.1.property⟩ z.2∈U ↔ g z.1.val (.base z.2)∈cap U
+    have hs := decode_spec (⟨g z.1.val,z.1.property⟩ : Slice X Y) z.2
+    change g z.1.val (.base z.2) = .base (decodeFn ⟨g z.1.val,z.1.property⟩ z.2) at hs
+    rw [hs]
+    rfl
+  rw [he]
+  exact (cap_open hU).preimage (hg.comp ((continuous_subtype_val.comp continuous_fst).prodMk (base_cont.comp continuous_snd)))
+
+/-- Extend a splitting-open test off the closed slice. This is not
+a claim that arbitrary subspaces preserve the finest splitting topology. -/
+theorem split_test_lift (U : Set C(X,Y)) (hU : @IsOpen _ (splitTopology X Y) U) :
+    ∃ V : Set C(Lift X,Lift Y), @IsOpen _ (splitTopology (Lift X) (Lift Y)) V ∧
+      extend ⁻¹' V = U := by
+  classical
+  let V : Set C(Lift X,Lift Y) := {g | ∀ h : g∈Slice X Y, decode ⟨g,h⟩∈U}
+  refine ⟨V,?_,?_⟩
+  · intro P _ g hg
+    let D := g ⁻¹' Slice X Y
+    have hD : IsClosed D := slice_test_closed g hg
+    have hO : IsOpen ((sliceTest g) ⁻¹' U) := hU D (sliceTest g) (sliceTest_joint g hg)
+    obtain ⟨O,hO',hEq⟩ := isOpen_induced_iff.mp hO
+    have he : g ⁻¹' V = Dᶜ ∪ O := by
+      ext p
+      change (∀ h : g p∈Slice X Y, decode ⟨g p,h⟩∈U) ↔ p∈Dᶜ ∪ O
+      by_cases hp : p∈D
+      · have hh : sliceTest g ⟨p,hp⟩∈U ↔ p∈O := by
+          change (⟨p,hp⟩ : D)∈(sliceTest g) ⁻¹' U ↔ (⟨p,hp⟩ : D)∈Subtype.val ⁻¹' O
+          rw [hEq]
+        exact ⟨fun h => Or.inr (hh.mp (h hp)),fun h _ => hh.mpr (h.resolve_left (by simpa using hp))⟩
+      · exact ⟨fun _ => Or.inl hp,fun _ h => False.elim (hp h)⟩
+    rw [he]
+    exact hD.isOpen_compl.union hO'
+  · ext f
+    change (∀ h : extend f∈Slice X Y, decode ⟨extend f,h⟩∈U) ↔ f∈U
+    exact ⟨fun h => by simpa only [decode_extend] using h (extend_slice f),
+      fun h _ => by simpa only [decode_extend] using h⟩
+
+theorem lift_nonconcordance (h : ¬ Concordant X Y) :
+    ¬ Concordant (Lift X) (Lift Y) := by
+  intro hc
+  apply h
+  apply le_antisymm
+  · intro U hU
+    obtain ⟨V,hV,he⟩ := split_test_lift U hU
+    rw [← he]
+    letI : TopologicalSpace C(X,Y) := isTopology X Y
+    letI : TopologicalSpace C(Lift X,Lift Y) := isTopology (Lift X) (Lift Y)
+    have hVo : @IsOpen _ (isTopology (Lift X) (Lift Y)) V := by
+      change isTopology (Lift X) (Lift Y) = splitTopology (Lift X) (Lift Y) at hc
+      rwa [hc]
+    exact extend_is_cont.isOpen_preimage V hVo
+  · exact split_finest _ isbell_splitting
+
+#print axioms lift_T1_concordant
+#print axioms pullFamily_compact
+#print axioms extend_is_cont
+#print axioms slice_test_closed
+#print axioms sliceTest_joint
+#print axioms split_test_lift
+#print axioms lift_nonconcordance
+
+end FunctionCertificates.GenericPoint
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance GenericPoint
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- No T1 target detects concordance on all domains.
+Published Escardo-Lawson-Simpson Example 5.12 is the only counterexample input. -/
+theorem P68_T1_obstruction (Z : Type) [TopologicalSpace Z] [T1Space Z]
+    (hpublished : ¬ Concordant (ℕ → ℕ) ℕ) :
+    Concordant (Lift (ℕ → ℕ)) Z ∧
+      ¬ Concordant (Lift (ℕ → ℕ)) (Lift ℕ) :=
+  ⟨lift_T1_concordant Z,lift_nonconcordance hpublished⟩
+
+#print axioms P68_T1_obstruction
+end FunctionCertificates.ConcordanceExample
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem P77_metric_retract (X Z : Type) [MetricSpace X] [TopologicalSpace Z]
+    (hJordan : Concordant X ℝ → LocallyCompactSpace X)
+    (i : C(ℝ,Z)) (r : C(Z,ℝ)) (h : Function.LeftInverse r i) :
+    Concordant X Z ↔ LocallyCompactSpace X := by
+  constructor
+  · intro hc
+    exact hJordan (concordance_retract i r h hc)
+  · intro hl
+    letI := hl
+    exact (lc_all_three (X:=X) (Y:=Z)).2
+
+#print axioms P77_metric_retract
+end FunctionCertificates.ConcordanceExample

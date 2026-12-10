@@ -63,8 +63,8 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 | [P76 — dominios con base clopen](solved/derived/RelationalCertificates/P76Clopen.md) | Los espacios objetivo no indiscretos son exactamente los que detectan la consonancia para toda esta familia de dominios. |
 | [P28 — sumas finitas de bloques ordinales y duales](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Clasificación: se excluyen exactamente 2, ω y ω*; el caso unitario admite el árbol vacío. |
 | [P76 — dominios completamente regulares y objetivos con camino distinguible](solved/derived/RelationalCertificates/P76ScalarMasks.md) | La Z-consonancia equivale a la consonancia si el objetivo admite un camino con extremos topológicamente distinguibles. |
-| [P77 — concordancia en dominios metrizables](research/P77-metric-concordance.md) | ℝ-concordancia, compacidad local y concordancia son equivalentes (Jordan, 2010, y corecompacidad). |
-| [P68 — exclusión de objetivos T₁](research/P68-generic-point.md) | Ningún objetivo T₁, incluida ℝ, detecta concordancia para todos los dominios topológicos. |
+| [P77 — concordancia en dominios metrizables](solved/derived/RelationalCertificates/P77MetricConcordance.md) | ℝ-concordancia, compacidad local y concordancia son equivalentes (Jordan, 2010, y corecompacidad). |
+| [P68 — exclusión de objetivos T₁](solved/derived/RelationalCertificates/P68GenericPoint.md) | Ningún objetivo T₁, incluida ℝ, detecta concordancia para todos los dominios topológicos. |
 | [P1010 — conjetura de igualdad](solved/derived/P1010Equality/README.md) | Contraejemplo exacto: λ = 1 y Λ = 15/14. La pregunta de comparación general no se decide con este ejemplo. |
 | [P365 — cociente común](research/ch16-common-quotient-and-P28-cofinal.md) | Si un producto de compactos Hausdorff es perfecto, todo cociente Hausdorff común de sus factores es metrizable. |
 

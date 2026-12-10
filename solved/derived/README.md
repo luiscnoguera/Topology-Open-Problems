@@ -189,3 +189,6 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Target retracts preserve concordance](../P65-P67/README.md): postcomposition is continuous for both Isbell and greatest splitting, with exact pullback for retracts. The counterexample transfers to all targets having a nonconcordant retract.
 
 - [P68: totally disconnected targets excluded](RelationalCertificates/P68-totally-disconnected.md): constant-function obstruction, partial result.
+
+- [P77: metric concordance](RelationalCertificates/P77MetricConcordance.md): complete metric-domain equivalence for real targets and targets retracting onto R, conditional on the published Jordan implication.
+- [P68: generic-point transfer](RelationalCertificates/P68GenericPoint.md): all T1 targets excluded as universal detectors on unrestricted domains; published nonconcordance witness explicit. General P68 unresolved.
