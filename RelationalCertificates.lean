@@ -12057,7 +12057,7 @@ theorem bad_iff_not_full {F I : Type} [Fintype I] [Nonempty I]
       apply h
       refine ⟨fun i => if i = some j then 1 else 0,⟨j,by simp⟩,?_⟩
       funext f
-      exact hF.false f
+      exact False.elim (hF.false f)
     | inr hF =>
       obtain ⟨f⟩ := hF
       have he : (augMatrix s *ᵥ v) f = v none := by
@@ -12123,8 +12123,10 @@ noncomputable def dim (G : State W) : ℕ := Module.finrank Bit G
 def step (G : State W) (i : Item W) : State W := G ⊓ LinearMap.ker i.2
 noncomputable def drop (G : State W) (i : Item W) : ℕ := dim G - dim (step G i)
 
+omit [FiniteDimensional Bit W] in
 theorem step_le (G : State W) (i : Item W) : step G i ≤ G := inf_le_left
 
+omit [FiniteDimensional Bit W] in
 theorem step_mono {G C : State W} (h : G ≤ C) (i : Item W) :
     step G i ≤ step C i := inf_le_inf_right _ h
 
@@ -12138,8 +12140,8 @@ theorem drop_spec (G : State W) (i : Item W) :
   rw [finrank_top] at hsup hR
   have hone : Module.finrank Bit Bit = 1 := by simp
   rw [hone] at hR
-  unfold dim drop step
-  change Module.finrank Bit (G ⊓ LinearMap.ker i.2) ≤ Module.finrank Bit G at hle
+  simp only [drop,dim,step]
+  change Module.finrank Bit ↥(G ⊓ LinearMap.ker i.2) ≤ Module.finrank Bit G at hle
   omega
 
 theorem drop_zero_step (G : State W) (i : Item W) (h : drop G i = 0) :
@@ -12160,7 +12162,7 @@ noncomputable def greedyCost (G : State W) : List (Item W) → ℕ
 
 def OrderedFrom (b : ℕ) : List (Item W) → Prop
   | [] => True
-  | i::xs => b≤i.1 ∧ OrderedFrom i.1 xs
+  | i::xs => b ≤ i.1 ∧ OrderedFrom i.1 xs
 
 /-- Each item is offered once at its actual cost. The relation enumerates
 exactly the binary choices to inspect or skip, and the resulting kernel. -/
@@ -12179,7 +12181,7 @@ theorem all_minimal {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ}
     (h : Picks C xs F c) : allKernel C xs ≤ F := by
   induction h with
   | nil => exact le_rfl
-  | @skip G i xs F c hs ih =>
+  | @skip G i xs F c _hs ih =>
       exact (all_mono xs (step_le G i)).trans ih
   | take _ ih => exact ih
 
@@ -12224,13 +12226,13 @@ theorem potential_step (x y x' y' dx dy g c w b t : ℕ)
 theorem greedy_compare {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ}
     (h : Picks C xs F c) :
     ∀ (G : State W) (b : ℕ), G ≤ C → OrderedFrom b xs →
-      allKernel G xs = F → greedyCost G xs+b*dim C≤c+b*dim G := by
+      allKernel G xs = F → greedyCost G xs+b*dim C ≤ c+b*dim G := by
   induction h with
   | nil C =>
     intro G b _ _ he
     change G=C at he
     simp [he,greedyCost]
-  | @skip C i xs F c hs ih =>
+  | @skip C i xs F c _hs ih =>
     intro G b hGC ho he
     have hh := ih (step G i) i.1 ((step_le G i).trans hGC) ho.2 he
     have hg := (drop_spec G i).1
@@ -12239,12 +12241,12 @@ theorem greedy_compare {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ
       (drop G i) 0 (greedyCost (step G i) xs) c i.1 b 0 hg (by omega)
       (Submodule.finrank_mono hGC) ho.1 (by omega) hh
     simpa using hp
-  | @take C i xs F c hs ih =>
+  | @take C i xs F c _hs ih =>
     intro G b hGC ho he
     have hh := ih (step G i) i.1 (step_mono hGC i) ho.2 he
     have hg := (drop_spec G i).1
     have hc := drop_spec C i
-    change i.1*drop G i+greedyCost (step G i) xs+b*dim C≤i.1+c+b*dim G
+    change i.1*drop G i+greedyCost (step G i) xs+b*dim C ≤ i.1+c+b*dim G
     have hp := potential_step (dim G) (dim C) (dim (step G i)) (dim (step C i))
       (drop G i) (drop C i) (greedyCost (step G i) xs) c i.1 b 1 hg hc.1
       (Submodule.finrank_mono hGC) ho.1 hc.2 hh
@@ -12266,7 +12268,7 @@ theorem greedy_optimal (G : State W) (xs : List (Item W)) (ho : OrderedFrom 0 xs
 
 end Greedy
 
-/-- Concrete computable test for the three face-boundary cycles in the
+/- Concrete computable test for the three face-boundary cycles in the
 tetrahedron: any successful selection must include all four rows.
 The earlier certified DP gives the minimum independently. -/
 namespace TetraThree
