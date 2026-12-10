@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "name": "jointly necessary reads",
+      "nodes": 4,
+      "offered": 2,
+      "completions": 36,
+      "comparisons": 144,
+      "validRealizations": 21,
+      "hist": {
+        "2": 6,
+        "7": 5,
+        "9": 10,
+        "null": 15
+      }
+    },
+    {
+      "name": "restricted offers",
+      "nodes": 4,
+      "offered": 1,
+      "completions": 36,
+      "comparisons": 72,
+      "validRealizations": 21,
+      "hist": {
+        "2": 6,
+        "null": 30
+      }
+    },
+    {
+      "name": "either read works",
+      "nodes": 4,
+      "offered": 2,
+      "completions": 20,
+      "comparisons": 80,
+      "validRealizations": 17,
+      "hist": {
+        "2": 12,
+        "6": 4,
+        "8": 1,
+        "null": 3
+      }
+    },
+    {
+      "name": "four columns tetrahedral base",
+      "nodes": 12,
+      "offered": 5,
+      "completions": 108,
+      "comparisons": 3456,
+      "validRealizations": 40,
+      "hist": {
+        "10": 24,
+        "12": 16,
+        "null": 68
+      }
+    },
+    {
+      "name": "three crossings despite endpoint signs",
+      "nodes": 4,
+      "offered": 0,
+      "completions": 1,
+      "comparisons": 1,
+      "validRealizations": 0,
+      "hist": {
+        "null": 1
+      }
+    },
+    {
+      "name": "unique zero but flat negative slab",
+      "nodes": 4,
+      "offered": 0,
+      "completions": 1,
+      "comparisons": 1,
+      "validRealizations": 0,
+      "hist": {
+        "null": 1
+      }
+    }
+  ],
+  "tests": {
+    "both": {
+      "cost": 9,
+      "reads": [
+        1,
+        2
+      ]
+    },
+    "restricted": {
+      "cost": null,
+      "reads": []
+    },
+    "either": {
+      "cost": 2,
+      "reads": [
+        2
+      ]
+    },
+    "crossings": {
+      "cost": null,
+      "reads": []
+    }
+  },
+  "totalComparisons": 3754,
+  "totalOptima": 202,
+  "correlated": {
+    "allowed": [
+      [
+        -2,
+        -1,
+        1
+      ],
+      [
+        -2,
+        1,
+        2
+      ]
+    ],
+    "boxCounterexample": [
+      -2,
+      1,
+      1
+    ],
+    "rejected": true
+  }
+}
