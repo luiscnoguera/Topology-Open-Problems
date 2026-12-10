@@ -198,3 +198,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — two independent persistent cycles](RelationalCertificates/Ch49JointPersistence.md): exact instance-specific minimum inspection cost by joint support and three nonzero combinations, at most six late filling obligations, arbitrary simplex readings. Partial model of Q5.3.
 
 - [Chapter 49 Q5.3 — arbitrary fixed persistent cycles](RelationalCertificates/Ch49RankPersistence.md): full augmented signature rank, optimal cost-ordered independent-row scan with guaranteed birth, homogeneous late simplex cofaces, and exact abstract H1 module criterion under guaranteed skeleton. Partial model, not full reconstruction.
+
+- [Chapter 49 Q5.3 — full abstract H1 persistence module](RelationalCertificates/Ch49ModulePersistence.md): exact penultimate-arrival criterion and minimum face-read cost with guaranteed skeleton, arbitrary simplex offers reduce to faces. All-degree extension and ambient obstruction in writing. Partial model of Q5.3.
