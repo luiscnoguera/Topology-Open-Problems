@@ -2884,8 +2884,7 @@ theorem disjoint_selection_subsets {I : Type v} (U : I → Set X)
       by_cases hb : d i∈B
       · have he' : x=d i := by simpa [A,hb] using hi
         exact he'.symm ▸ hb
-      · have hbad : x∈(∅ : Set X) := by simpa [A,hb] using hi
-        exact False.elim hbad
+      · simp [A,hb] at hi
     · intro hx'
       obtain ⟨i,rfl⟩ := hB hx'
       exact mem_iUnion.mpr ⟨i,by simp [A,hx']⟩
@@ -2940,8 +2939,8 @@ theorem convex_test_sample (hGO : ConvexLocal X)
       exact hb (hOV (hcO.out hzO (hdO j) ⟨hz.2.le,le_of_not_gt hn⟩))
     exact ⟨d j,⟨j,rfl⟩,hleft,hright⟩
 
-/-- Three distinct ordered points admit a sorted triple. -/
 omit [TopologicalSpace X] in
+/-- Three distinct ordered points admit a sorted triple. -/
 theorem sort_three (S : Set X) (x y z : X) (hx : x∈S) (hy : y∈S) (hz : z∈S)
     (hxy : x≠y) (hxz : x≠z) (hyz : y≠z) :
     ∃ a∈S, ∃ b∈S, ∃ c∈S, a<b ∧ b<c := by
@@ -2964,7 +2963,7 @@ theorem repair_dense_tests (hGO : ConvexLocal X)
     (hp : ∀ x : X, IsGδ ({x} : Set X))
     (C : Set X) (hC : IsClosed C)
     (V : ℕ → Set X) (hV : ∀ n, IsOpen (V n))
-    (hm : ∀ n m : ℕ, n≤m → V m⊆V n)
+    (hm : ∀ n m : ℕ, n ≤ m → V m ⊆ V n)
     (hDense : ∀ n (O : Set X), IsOpen O → (O∩C).Nonempty → ((O∩C)∩V n).Nonempty)
     (hE : (⋂ n, V n)⊆C) :
     ∃ R : Set X, IsGδ R ∧ closure R=C := by
