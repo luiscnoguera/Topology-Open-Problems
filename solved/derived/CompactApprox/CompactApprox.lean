@@ -836,3 +836,164 @@ theorem open_perfect_AC_counterexample :
 #print axioms product_weakAC
 #print axioms open_perfect_AC_counterexample
 end FanObstruction
+
+
+namespace FanObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {I : Type u}
+
+/-- The finite-support property of compact fan traces does not
+depend on countability of the set of branches. -/
+theorem compact_support (i0 : I) (K : Set (Cone I)) (hK : IsCompact K) :
+    ∃ J : Finset I, ∀ i n, Cone.pt i n ∈ K → i∈J := by
+  classical
+  have hw (i : I) : ∃ m : ℕ, (∃ j, Cone.pt i j ∈ K) → Cone.pt i m ∈ K := by
+    by_cases h : ∃ j, Cone.pt i j ∈ K
+    · obtain ⟨m,hm⟩ := h
+      exact ⟨m,fun _ => hm⟩
+    · exact ⟨0,fun hn => False.elim (h hn)⟩
+  choose m hm using hw
+  let U : Option I → Set (Cone I) := fun o =>
+    match o with
+    | none => tail (fun i => m i+1)
+    | some i => range (Cone.pt i)
+  have hU (o : Option I) : IsOpen (U o) := by
+    cases o with
+    | none => exact tail_open _
+    | some i => exact open_no_tip _ (by rintro ⟨k,hk⟩; cases hk)
+  have hcov : K ⊆ ⋃ o, U o := by
+    intro x _
+    cases x with
+    | tip => exact mem_iUnion.mpr ⟨none,by simp [U,tail]⟩
+    | pt i k => exact mem_iUnion.mpr ⟨some i,⟨k,rfl⟩⟩
+  obtain ⟨t,ht⟩ := hK.elim_finite_subcover U hU hcov
+  refine ⟨t.image (fun o => o.getD i0),?_⟩
+  intro i k hk
+  obtain ⟨a,ha⟩ := mem_iUnion.mp (ht (hm i ⟨k,hk⟩))
+  obtain ⟨hat,hau⟩ := mem_iUnion.mp ha
+  cases a with
+  | none =>
+    change m i+1 ≤ m i at hau
+    omega
+  | some j =>
+    obtain ⟨n,hn⟩ := hau
+    have he : j=i := congrArg (fun x : Cone I => match x with
+      | Cone.tip => i0
+      | Cone.pt a _ => a) hn
+    subst j
+    exact Finset.mem_image.mpr ⟨some i,hat,rfl⟩
+
+variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
+
+def BadAt (y : Y) : Set (Cone Y × Y) :=
+  {z | ∃ i : Y, ∃ n : ℕ, i≠y ∧ z=(Cone.pt i n,i)}
+
+omit [T2Space Y] in
+theorem badAt_closure (y : Y) (hy : y∈closure ({y}ᶜ : Set Y)) :
+    (Cone.tip,y) ∈ closure (BadAt y) := by
+  apply mem_closure_iff.mpr
+  intro W hW hw
+  obtain ⟨U,V,hU,hV,hu,hv,hsub⟩ := isOpen_prod_iff.mp hW Cone.tip y hw
+  obtain ⟨i,hi,hiy⟩ := mem_closure_iff.mp hy V hV hv
+  obtain ⟨n,hn⟩ := hU hu i
+  exact ⟨(Cone.pt i n,i),hsub ⟨hn n le_rfl,hi⟩,i,n,hiy,rfl⟩
+
+theorem badAt_not_step (y : Y) : (Cone.tip,y) ∉ CompactApprox.Step (BadAt y) := by
+  intro h
+  obtain ⟨K,hK,hcl⟩ := (CompactApprox.step_compact_tests (BadAt y) (Cone.tip,y)).mp h
+  obtain ⟨J,hJ⟩ := compact_support y (Prod.fst '' K) (hK.image continuous_fst)
+  let F : Set Y := (↑J : Set Y) \ {y}
+  have hF : IsClosed F := (J.finite_toSet.subset (fun _ h => h.1)).isClosed
+  have hyF : y∉F := fun h => h.2 rfl
+  let W : Set (Cone Y × Y) := Prod.snd ⁻¹' Fᶜ
+  obtain ⟨z,hz,hzB,hzK⟩ := mem_closure_iff.mp hcl W
+    (hF.isOpen_compl.preimage continuous_snd) hyF
+  obtain ⟨i,n,hi,rfl⟩ := hzB
+  exact hz ⟨hJ i n ⟨(Cone.pt i n,i),hzK,rfl⟩,hi⟩
+
+/-- Every non-isolated point of a Hausdorff factor obstructs strong
+compact approximation in a product with a suitable AC fan. -/
+theorem product_not_AC_at_nonisolated (y : Y)
+    (hy : y∈closure ({y}ᶜ : Set Y)) : ¬ CompactApprox.AC (Cone Y × Y) :=
+  fun h => badAt_not_step y (h (BadAt y) (badAt_closure y hy))
+
+omit [T2Space Y] in
+theorem compact_nondiscrete_point [CompactSpace Y] (hinf : ¬ Finite Y) :
+    ∃ y : Y, y∈closure ({y}ᶜ : Set Y) := by
+  classical
+  by_contra hn
+  have ho (y : Y) : IsOpen ({y} : Set Y) := by
+    have hy : y∉closure ({y}ᶜ : Set Y) := fun h => hn ⟨y,h⟩
+    have he : ({y} : Set Y) = (closure ({y}ᶜ : Set Y))ᶜ := by
+      ext z
+      constructor
+      · intro hz
+        have hz' : z=y := hz
+        exact hz'.symm ▸ hy
+      · intro hz
+        by_contra hnot
+        exact hz (subset_closure hnot)
+    rw [he]
+    exact isClosed_closure.isOpen_compl
+  have hcov : (univ : Set Y) ⊆ ⋃ y : Y, ({y} : Set Y) :=
+    fun y _ => mem_iUnion.mpr ⟨y,rfl⟩
+  obtain ⟨F,hF⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => ({y} : Set Y)) ho hcov
+  have he : (univ : Set Y) = ↑F := by
+    ext y
+    constructor
+    · intro _
+      obtain ⟨z,hz⟩ := mem_iUnion.mp (hF (mem_univ y))
+      obtain ⟨hzF,hyz⟩ := mem_iUnion.mp hz
+      have he' : y=z := hyz
+      exact he'.symm ▸ hzF
+    · intro _
+      exact mem_univ _
+  exact hinf (Set.finite_univ_iff.mp (he.symm ▸ F.finite_toSet))
+
+theorem finite_factor_AC [Finite Y] {X : Type u} [TopologicalSpace X]
+    [T2Space X] [RegularSpace X] (hX : CompactApprox.AC X) : CompactApprox.AC (X × Y) := by
+  cases isEmpty_or_nonempty Y with
+  | inl h =>
+    letI := h
+    intro A x _
+    exact isEmptyElim x.2
+  | inr h =>
+    letI := h
+    letI : CompactSpace Y := Finite.compactSpace
+    apply (CompactApprox.ac_finite_perfect_iff (Prod.fst : X × Y → X)
+      continuous_fst isClosedMap_fst_of_compactSpace
+      (fun x => ⟨(x,Classical.choice h),rfl⟩) ?_).mpr hX
+    intro x
+    let g : ((Prod.fst : X × Y → X) ⁻¹' {x}) → Y := fun z => z.val.2
+    letI : Finite ((Prod.fst : X × Y → X) ⁻¹' {x}) := Finite.of_injective g (by
+      intro a b h
+      apply Subtype.ext
+      exact Prod.ext (a.property.trans b.property.symm) h)
+    exact Set.toFinite _
+
+/-- Exact classification using just one universal test fan:
+a compact Hausdorff factor preserves AC on its own indexed fan
+if and only if the factor is finite. -/
+theorem compact_factor_finite_iff [CompactSpace Y] :
+    Finite Y ↔ CompactApprox.AC (Cone Y × Y) := by
+  classical
+  constructor
+  · intro h
+    letI := h
+    exact finite_factor_AC cone_AC
+  · intro h
+    by_contra hn
+    obtain ⟨y,hy⟩ := compact_nondiscrete_point hn
+    exact product_not_AC_at_nonisolated y hy h
+
+#print axioms compact_support
+#print axioms badAt_closure
+#print axioms badAt_not_step
+#print axioms product_not_AC_at_nonisolated
+#print axioms compact_nondiscrete_point
+#print axioms finite_factor_AC
+#print axioms compact_factor_finite_iff
+end FanObstruction
