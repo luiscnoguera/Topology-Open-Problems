@@ -10,7 +10,7 @@ set_option warningAsError true
 universe u
 variable {A : Type u} [DecidableEq A]
 
-/-- Each task offers arbitrarily late pairwise disjoint finite blocks,
+/- Each task offers arbitrarily late pairwise disjoint finite blocks,
 all avoiding a prescribed protected set. -/
 omit [DecidableEq A] in
 theorem fresh_block (F : ℕ → Finset A)
