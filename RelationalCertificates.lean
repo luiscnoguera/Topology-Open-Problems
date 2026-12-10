@@ -4426,3 +4426,303 @@ end Ordered
 #print axioms chain_base_monotone
 #print axioms separable_ordered_monotone
 end MonotoneRepair
+
+
+namespace SouslinRepair
+open Set Topology HereditaryCompression MonotoneCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X]
+
+/-- The P26 maximal-disjoint selection principle gives countable
+cofinal witnesses in *every* subset of a CCC ordered space,
+without any transfinite induction. -/
+theorem ccc_cofinal (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
+    (A : Set X) : ∃ D⊆A, D.Countable ∧ ∀ x∈A, ∃ d∈D, x≤d := by
+  classical
+  let S : Set (Set X) := {U | ∃ a∈A, ∃ b∈A, U=Ioo a b ∧ U.Nonempty}
+  obtain ⟨M,hM,hd,hm⟩ := OrderedCategory.maximal_disjoint S
+    (fun U hU => by obtain ⟨a,ha,b,hb,he,hn⟩ := hU; exact hn)
+  have hMc : M.Countable := hc M (fun U hU => by
+    obtain ⟨a,ha,b,hb,rfl,hn⟩ := hM hU
+    exact ⟨(hGO.1 a).1.inter (hGO.1 b).2,hn⟩) hd
+  have hw (U : M) : ∃ a∈A, ∃ b∈A, U.val=Ioo a b ∧ U.val.Nonempty :=
+    hM U.property
+  choose a ha b hb he hn using hw
+  letI : Countable M := hMc.to_subtype
+  let B := range b
+  have hBc : B.Countable := Set.countable_range _
+  have hBA : B⊆A := by rintro _ ⟨U,rfl⟩; exact hb U
+  by_cases hmax : ∃ m∈A, ∀ x∈A, x≤m
+  · obtain ⟨m,hmA,hm⟩ := hmax
+    exact ⟨{m},singleton_subset_iff.mpr hmA,Set.countable_singleton _,fun x hx => ⟨m,rfl,hm x hx⟩⟩
+  · refine ⟨B,hBA,hBc,?_⟩
+    intro x hx
+    by_contra hbad
+    have hmore (z : X) (hz : z∈A) : ∃ y∈A, z<y := by
+      by_contra h
+      apply hmax
+      exact ⟨z,hz,fun y hy => le_of_not_gt (fun hzy => h ⟨y,hy,hzy⟩)⟩
+    obtain ⟨y,hy,hxy⟩ := hmore x hx
+    obtain ⟨z,hz,hyz⟩ := hmore y hy
+    have hS : Ioo x z∈S := ⟨x,hx,z,hz,rfl,y,hxy,hyz⟩
+    obtain ⟨U,hU,hnd⟩ := hm _ hS
+    let t : M := ⟨U,hU⟩
+    have hbx : b t < x := lt_of_not_ge (fun h => hbad ⟨b t,⟨t,rfl⟩,h⟩)
+    apply hnd
+    rw [show U=Ioo (a t) (b t) from he t]
+    exact Set.disjoint_left.mpr (fun w hw hw' =>
+      (not_lt_of_ge (hbx.le.trans hw.1.le)) hw'.2)
+ 
+/-- Dual formulation, proved without changing the ambient topology. -/
+theorem ccc_coinitial (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
+    (A : Set X) : ∃ D⊆A, D.Countable ∧ ∀ x∈A, ∃ d∈D, d≤x := by
+  classical
+  let S : Set (Set X) := {U | ∃ a∈A, ∃ b∈A, U=Ioo a b ∧ U.Nonempty}
+  obtain ⟨M,hM,hd,hm⟩ := OrderedCategory.maximal_disjoint S
+    (fun U hU => by obtain ⟨a,ha,b,hb,he,hn⟩ := hU; exact hn)
+  have hMc : M.Countable := hc M (fun U hU => by
+    obtain ⟨a,ha,b,hb,rfl,hn⟩ := hM hU
+    exact ⟨(hGO.1 a).1.inter (hGO.1 b).2,hn⟩) hd
+  have hw (U : M) : ∃ a∈A, ∃ b∈A, U.val=Ioo a b ∧ U.val.Nonempty :=
+    hM U.property
+  choose a ha b hb he hn using hw
+  letI : Countable M := hMc.to_subtype
+  let B := range a
+  have hBc : B.Countable := Set.countable_range _
+  have hBA : B⊆A := by rintro _ ⟨U,rfl⟩; exact ha U
+  by_cases hmin : ∃ m∈A, ∀ x∈A, m≤x
+  · obtain ⟨m,hmA,hm⟩ := hmin
+    exact ⟨{m},singleton_subset_iff.mpr hmA,Set.countable_singleton _,fun x hx => ⟨m,rfl,hm x hx⟩⟩
+  · refine ⟨B,hBA,hBc,?_⟩
+    intro x hx
+    by_contra hbad
+    have hmore (z : X) (hz : z∈A) : ∃ y∈A, y<z := by
+      by_contra h
+      apply hmin
+      exact ⟨z,hz,fun y hy => le_of_not_gt (fun hyz => h ⟨y,hy,hyz⟩)⟩
+    obtain ⟨y,hy,hyx⟩ := hmore x hx
+    obtain ⟨z,hz,hzy⟩ := hmore y hy
+    have hS : Ioo z x∈S := ⟨z,hz,x,hx,rfl,y,hzy,hyx⟩
+    obtain ⟨U,hU,hnd⟩ := hm _ hS
+    let t : M := ⟨U,hU⟩
+    have hxa : x < a t := lt_of_not_ge (fun h => hbad ⟨a t,⟨t,rfl⟩,h⟩)
+    apply hnd
+    rw [show U=Ioo (a t) (b t) from he t]
+    exact Set.disjoint_left.mpr (fun w hw hw' =>
+      (not_lt_of_ge (hw.2.le.trans hxa.le)) hw'.1)
+
+/-- All convex covers of an open trace can be compressed by
+maximal disjoint carriers, and then by the two cofinal directions
+on the family crossing each chosen carrier. -/
+theorem ccc_convex_cover (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
+    (S : Set (Set X)) (hS : ∀ U∈S, IsOpen U ∧ OrdConnected U ∧ U.Nonempty) :
+    ∃ W⊆S, W.Countable ∧ ⋃₀ S⊆⋃₀ W := by
+  classical
+  obtain ⟨M,hM,hd,hm⟩ := OrderedCategory.maximal_disjoint S (fun U hU => (hS U hU).2.2)
+  have hMc : M.Countable := hc M (fun U hU => ⟨(hS U (hM hU)).1,(hS U (hM hU)).2.2⟩) hd
+  let T (U : M) := {V∈S | (V∩U.val).Nonempty}
+  let A (U : M) := ⋃₀ T U
+  have hleft (U : M) := ccc_coinitial hGO hc (A U)
+  have hright (U : M) := ccc_cofinal hGO hc (A U)
+  choose D hDA hDc hD using hleft
+  choose E hEA hEc hE using hright
+  letI : Countable M := hMc.to_subtype
+  have hw (U : M) (x : D U ∪ E U) : ∃ V∈T U, x.val∈V :=
+    mem_sUnion.mp (show x.val∈A U from by
+      rcases x.property with h | h
+      · exact hDA U h
+      · exact hEA U h)
+  choose V hVT hxV using hw
+  let W (U : M) := range (V U)
+  have hWc (U : M) : (W U).Countable := by
+    letI : Countable (D U∪E U) := ((hDc U).union (hEc U)).to_subtype
+    exact Set.countable_range _
+  let R := M ∪ ⋃ U : M, W U
+  refine ⟨R,?_,hMc.union (Set.countable_iUnion hWc),?_⟩
+  · intro P hP
+    rcases hP with h | h
+    · exact hM h
+    · obtain ⟨U,hU⟩ := mem_iUnion.mp h
+      obtain ⟨x,rfl⟩ := hU
+      exact (hVT U x).1
+  · intro x hx
+    obtain ⟨P,hP,hxP⟩ := mem_sUnion.mp hx
+    obtain ⟨B,hB,hnd⟩ := hm P hP
+    have hmeet : (P∩B).Nonempty := by
+      by_contra h
+      exact hnd (Set.disjoint_left.mpr (fun y hyP hyB => h ⟨y,hyP,hyB⟩))
+    let U : M := ⟨B,hB⟩
+    have hxA : x∈A U := mem_sUnion.mpr ⟨P,⟨hP,hmeet⟩,hxP⟩
+    by_cases hxB : x∈B
+    · exact mem_sUnion.mpr ⟨B,Or.inl hB,hxB⟩
+    · by_cases hl : ∀ z∈B, x≤z
+      · obtain ⟨d,hd,hdx⟩ := hD U x hxA
+        let t : D U ∪ E U := ⟨d,Or.inl hd⟩
+        obtain ⟨z,hzV,hzB⟩ := (hVT U t).2
+        have hxV' : x∈V U t :=
+          ((hS _ (hVT U t).1).2.1).out (hxV U t) hzV ⟨hdx,hl z hzB⟩
+        exact mem_sUnion.mpr ⟨V U t,Or.inr (mem_iUnion.mpr ⟨U,t,rfl⟩),hxV'⟩
+      · have hr : ∀ z∈B, z≤x := by
+          intro z hz
+          by_contra hz'
+          apply hxB
+          have hneg : ∃ y∈B, y<x := by
+            by_contra h
+            apply hl
+            exact fun y hy => le_of_not_gt (fun hyx => h ⟨y,hy,hyx⟩)
+          obtain ⟨y,hy,hyx⟩ := hneg
+          exact ((hS B (hM hB)).2.1).out hy hz ⟨hyx.le,(lt_of_not_ge hz').le⟩
+        obtain ⟨e,he,hxe⟩ := hE U x hxA
+        let t : D U ∪ E U := ⟨e,Or.inr he⟩
+        obtain ⟨z,hzV,hzB⟩ := (hVT U t).2
+        have hxV' : x∈V U t :=
+          ((hS _ (hVT U t).1).2.1).out hzV (hxV U t) ⟨hr z hzB,hxe⟩
+        exact mem_sUnion.mpr ⟨V U t,Or.inr (mem_iUnion.mpr ⟨U,t,rfl⟩),hxV'⟩
+
+theorem ccc_go_hereditary (hGO : ConvexLocal X) (hc : ConePruning.CCC X) :
+    ∀ A : Set X, LindelofTrace A := by
+  classical
+  intro A U hU hcov
+  let S : Set (Set X) := {V | IsOpen V ∧ OrdConnected V ∧ V.Nonempty ∧ ∃ O∈U, V⊆O}
+  have hA : A⊆⋃₀ S := by
+    intro x hx
+    obtain ⟨O,hO,hxO⟩ := hcov x hx
+    obtain ⟨V,hV,hxV,hsub,hconv⟩ := hGO.2 x O (hU O hO) hxO
+    exact mem_sUnion.mpr ⟨V,⟨hV,hconv,⟨x,hxV⟩,O,hO,hsub⟩,hxV⟩
+  obtain ⟨W,hW,hWc,hcovW⟩ := ccc_convex_cover hGO hc S (fun V hV => ⟨hV.1,hV.2.1,hV.2.2.1⟩)
+  have hw (V : W) : ∃ O∈U, V.val⊆O := (hW V.property).2.2.2
+  choose O hO hsub using hw
+  letI : Countable W := hWc.to_subtype
+  refine ⟨range O,?_,Set.countable_range _,?_⟩
+  · rintro _ ⟨V,rfl⟩
+    exact hO V
+  · intro x hx
+    obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp (hcovW (hA hx))
+    exact ⟨O ⟨V,hV⟩,⟨⟨V,hV⟩,rfl⟩,hsub ⟨V,hV⟩ hxV⟩
+
+def SeparableWitness (L : Type u) [TopologicalSpace L] : Prop :=
+  ∃ D : Set L, D.Countable ∧ Dense D
+
+def SouslinGO : Prop :=
+  ∀ (L : Type u) [LinearOrder L] [TopologicalSpace L],
+    ConvexLocal L → ConePruning.CCC L → SeparableWitness L
+
+/-- The order topology version of SH, with no consistency claim
+encoded as an axiom. -/
+def SouslinLOTS : Prop :=
+  ∀ (L : Type u) [LinearOrder L] [TopologicalSpace L] [OrderTopology L],
+    ConePruning.CCC L → SeparableWitness L
+
+omit [LinearOrder X] in
+theorem isolated_countable (hc : ConePruning.CCC X) :
+    {x : X | IsOpen ({x} : Set X)}.Countable := by
+  let A : Set (Set X) := (fun x : X => ({x} : Set X)) '' {x | IsOpen ({x} : Set X)}
+  have hA : A.Countable := hc A (by
+    rintro U ⟨x,hx,rfl⟩
+    exact ⟨hx,x,rfl⟩) (by
+    rintro U ⟨x,hx,rfl⟩ V ⟨y,hy,rfl⟩ hne
+    exact Set.disjoint_left.mpr (fun z hz hz' =>
+      hne (congrArg (fun x : X => ({x} : Set X)) ((show z=x from hz).symm.trans (show z=y from hz')))))
+  let g : {x : X | IsOpen ({x} : Set X)} → A :=
+    fun x => ⟨{x.val},⟨x.val,x.property,rfl⟩⟩
+  letI : Countable A := hA.to_subtype
+  have hg : Function.Injective g := by
+    intro x y he
+    apply Subtype.ext
+    have h : ({x.val} : Set X)={y.val} := congrArg Subtype.val he
+    exact (h ▸ mem_singleton x.val : x.val∈({y.val} : Set X))
+  letI : Countable {x : X | IsOpen ({x} : Set X)} := hg.countable
+  exact Set.to_countable _
+
+/-- A dense set for the coarser order topology, plus isolated
+points of the GO topology, is dense for the GO topology. -/
+theorem go_dense_repair [T1Space X] (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
+    (D : Set X) (hDc : D.Countable)
+    (hD : ∀ a b : X, (Ioo a b : Set X).Nonempty → (Ioo a b∩D).Nonempty) :
+    SeparableWitness X := by
+  classical
+  let E := {x : X | IsOpen ({x} : Set X)}
+  refine ⟨D∪E,hDc.union (isolated_countable hc),?_⟩
+  intro x
+  apply mem_closure_iff.mpr
+  intro U hU hx
+  obtain ⟨V,hV,hxV,hVU,hconv⟩ := hGO.2 x U hU hx
+  by_cases h : (V∩D).Nonempty
+  · obtain ⟨y,hyV,hyD⟩ := h
+    exact ⟨y,hVU hyV,Or.inl hyD⟩
+  · have hf : (V \ {x}).Subsingleton := by
+      intro y hy z hz
+      by_contra hn
+      obtain ⟨a,ha,b,hb,c,hc',hab,hbc⟩ := OrderedCategory.sort_three V x y z hxV hy.1 hz.1
+        (fun he => hy.2 he.symm) (fun he => hz.2 he.symm) hn
+      obtain ⟨w,hw,hwD⟩ := hD a c ⟨b,hab,hbc⟩
+      exact h ⟨w,hconv.out ha hc' ⟨hw.1.le,hw.2.le⟩,hwD⟩
+    have hclosed : IsClosed (V \ {x}) := hf.finite.isClosed
+    have he : V \ (V \ {x}) = {x} := by
+      ext y
+      constructor
+      · rintro ⟨hy,hbad⟩
+        by_contra hn
+        exact hbad ⟨hy,hn⟩
+      · intro hy
+        have hy' : y=x := hy
+        subst y
+        exact ⟨hxV,fun hn => hn.2 rfl⟩
+    exact ⟨x,hx,Or.inr (he ▸ hV.sdiff hclosed)⟩
+
+theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
+    (hGO : ConvexLocal X) (hc : ConePruning.CCC X) : SeparableWitness X := by
+  let t : TopologicalSpace X := Preorder.topology X
+  have ht : ‹TopologicalSpace X› ≤ t := by
+    apply TopologicalSpace.generateFrom_le
+    rintro U ⟨a,rfl | rfl⟩
+    · exact (hGO.1 a).1
+    · exact (hGO.1 a).2
+  have hccc : @ConePruning.CCC X t := by
+    intro U hU hd
+    exact hc U (fun V hV => ⟨ht V (hU V hV).1,(hU V hV).2⟩) hd
+  have hSep : @SeparableWitness X t := by
+    letI : TopologicalSpace X := t
+    letI : OrderTopology X := ⟨rfl⟩
+    exact hSH X hccc
+  obtain ⟨D,hDc,hD⟩ := hSep
+  apply go_dense_repair hGO hc D hDc
+  intro a b hne
+  letI : TopologicalSpace X := t
+  letI : OrderTopology X := ⟨rfl⟩
+  obtain ⟨x,hx⟩ := hne
+  exact mem_closure_iff.mp (hD x) (Ioo a b) isOpen_Ioo hx
+
+/-- The forward direction of P10, under the standard LOTS
+formulation of the Souslin hypothesis. -/
+theorem P10_under_SH [T1Space X] (hSH : SouslinLOTS.{u})
+    (hGO : ConvexLocal X) (hp : Perfect X) (hm : MonotoneLindelof X) :
+    SeparableWitness X :=
+  SH_lots_to_go hSH hGO (hereditary_trace_ccc
+    (perfect_hereditary_trace (monotone_lindelof_trace hm) hp))
+
+/-- Converse conditional on exactly the remaining Gruenhage
+implication. No claim of formalizing set-theoretic independence. -/
+theorem P10_converse_reduction
+    (hP10 : ∀ (L : Type u) [LinearOrder L] [TopologicalSpace L] [T1Space L],
+      ConvexLocal L → Perfect L → MonotoneLindelof L → SeparableWitness L)
+    (hG : ∀ (L : Type u) [LinearOrder L] [TopologicalSpace L],
+      ConvexLocal L → (∀ A : Set L, LindelofTrace A) → Perfect L → MonotoneLindelof L) :
+    ∀ (L : Type u) [LinearOrder L] [TopologicalSpace L] [T1Space L] [RegularSpace L],
+      ConvexLocal L → ConePruning.CCC L → SeparableWitness L := by
+  intro L _ _ _ _ hGO hc
+  have hHL := ccc_go_hereditary hGO hc
+  have hp := regular_hereditary_perfect hHL
+  exact hP10 L hGO hp (hG L hGO hHL hp)
+
+#print axioms ccc_cofinal
+#print axioms ccc_coinitial
+#print axioms ccc_convex_cover
+#print axioms ccc_go_hereditary
+#print axioms go_dense_repair
+#print axioms SH_lots_to_go
+#print axioms P10_under_SH
+#print axioms P10_converse_reduction
+end SouslinRepair
