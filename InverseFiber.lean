@@ -2925,11 +2925,13 @@ theorem cut_total (x y : Cut) : x ≤ y ∨ y ≤ x := by
     · have hy := y.property hab
       cases hxa : x.val a <;> cases hya : y.val a <;>
         cases hxb : x.val b <;> cases hyb : y.val b <;>
-        simp_all <;> exact (show ¬ true ≤ false by decide) hy
+        simp_all
+      exact (show ¬ true ≤ false by decide) hy
     · have hx := x.property hba
       cases hxa : x.val a <;> cases hya : y.val a <;>
         cases hxb : x.val b <;> cases hyb : y.val b <;>
-        simp_all <;> exact (show ¬ true ≤ false by decide) hx
+        simp_all
+      exact (show ¬ true ≤ false by decide) hx
 
 noncomputable instance : LinearOrder Cut :=
   { (inferInstance : PartialOrder Cut) with
