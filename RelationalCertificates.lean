@@ -12171,6 +12171,7 @@ inductive Picks : State W → List (Item W) → State W → ℕ → Prop
   | skip {G i xs F c} : Picks G xs F c → Picks G (i::xs) F c
   | take {G i xs F c} : Picks (step G i) xs F c → Picks G (i::xs) F (i.1+c)
 
+omit [FiniteDimensional Bit W] in
 theorem all_mono (xs : List (Item W)) {G C : State W} (h : G ≤ C) :
     allKernel G xs ≤ allKernel C xs := by
   induction xs generalizing G C with
