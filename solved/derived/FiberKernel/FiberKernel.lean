@@ -198,3 +198,108 @@ theorem D_of_perfect [T1Space X] (p : X → Y) (hc : Continuous p)
 #print axioms universal_observation_open
 #print axioms D_of_perfect
 end FiberKernel
+
+
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Every subset of a closed discrete kernel is itself a kernel. -/
+theorem kernel_mono {D E : Set X} (hD : LocalKernel D) (h : E⊆D) :
+    LocalKernel E := by
+  intro x
+  obtain ⟨U,hU,hxU,honly⟩ := hD x
+  exact ⟨U,hU,hxU,fun y hy hyU => honly y (h hy) hyU⟩
+
+/-- A closed map takes closed discrete kernels to closed discrete
+kernels, even without compact fibers or continuity. -/
+theorem kernel_closed_image (p : X → Y) (hp : IsClosedMap p)
+    {D : Set X} (hD : LocalKernel D) : LocalKernel (p '' D) := by
+  intro y
+  let E : Set X := D \ p ⁻¹' {y}
+  have hE : IsClosed E := kernel_closed (kernel_mono hD (fun _ h => h.1))
+  refine ⟨(p '' E)ᶜ,(hp _ hE).isOpen_compl,?_,?_⟩
+  · rintro ⟨x,hx,hxy⟩
+    exact hx.2 hxy
+  · rintro z ⟨x,hx,rfl⟩ hz
+    by_cases hxy : p x = y
+    · exact hxy
+    · exact False.elim (hz ⟨x,⟨hx,hxy⟩,rfl⟩)
+
+/-- D-spaces descend along continuous closed surjections. Compact
+fibers are not needed for this direction. -/
+theorem D_closed_image (p : X → Y) (hc : Continuous p)
+    (hp : IsClosedMap p) (hs : Function.Surjective p)
+    (hD : DProperty X) : DProperty Y := by
+  intro N hN hself
+  obtain ⟨D,hDK,hcov⟩ := hD (fun x => p ⁻¹' N (p x))
+    (fun x => (hN (p x)).preimage hc) (fun x => hself (p x))
+  refine ⟨p '' D,kernel_closed_image p hp hDK,?_⟩
+  intro y
+  obtain ⟨x,rfl⟩ := hs y
+  obtain ⟨d,hd,hxd⟩ := hcov x
+  exact ⟨p d,⟨d,hd,rfl⟩,hxd⟩
+
+/-- The earlier perfect-preimage theorem and closed-image descent
+combine to an exact equivalence. -/
+theorem D_perfect_iff [T1Space X] (p : X → Y) (hc : Continuous p)
+    (hp : IsClosedMap p) (hs : Function.Surjective p)
+    (hf : ∀ y, IsCompact (p ⁻¹' {y})) :
+    DProperty X ↔ DProperty Y :=
+  ⟨D_closed_image p hc hp hs,D_of_perfect p hc hp hf⟩
+
+/-- A closed subspace of a D-space is D. This formulation exposes
+the trace constraint instead of assuming a separate inheritance axiom. -/
+theorem D_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
+    (hD : DProperty X) : DProperty Y := by
+  classical
+  intro N hN hself
+  have hw (y : Y) : ∃ V : Set X, IsOpen V ∧ f ⁻¹' V=N y :=
+    hf.isEmbedding.isInducing.isOpen_iff.mp (hN y)
+  choose V hV he using hw
+  let A := range f
+  let M (x : X) : Set X := if hx : x∈A then V (Classical.choose hx) else Aᶜ
+  have hM (x : X) : IsOpen (M x) := by
+    unfold M
+    split_ifs with hx
+    · exact hV _
+    · exact hf.isClosed_range.isOpen_compl
+  have hMx (x : X) : x∈M x := by
+    unfold M
+    split_ifs with hx
+    · have hh := Classical.choose_spec hx
+      have hmem : Classical.choose hx ∈ f ⁻¹' V (Classical.choose hx) := by
+        rw [he]
+        exact hself _
+      change f (Classical.choose hx) ∈ V (Classical.choose hx) at hmem
+      exact Eq.mp (congrArg (fun t : X => t ∈ V (Classical.choose hx)) hh) hmem
+    · exact hx
+  obtain ⟨D,hDK,hcov⟩ := hD M hM hMx
+  refine ⟨f ⁻¹' D,?_,?_⟩
+  · intro y
+    obtain ⟨U,hU,hyU,honly⟩ := hDK (f y)
+    exact ⟨f ⁻¹' U,hU.preimage hf.continuous,hyU,
+      fun z hz hzU => hf.injective (honly (f z) hz hzU)⟩
+  · intro y
+    obtain ⟨d,hd,hy⟩ := hcov (f y)
+    by_cases hda : d∈A
+    · let z := Classical.choose hda
+      have hz : f z=d := Classical.choose_spec hda
+      refine ⟨z,?_,?_⟩
+      · change f z∈D
+        rw [hz]
+        exact hd
+      · rw [show N z=f ⁻¹' V z from (he z).symm]
+        simpa [M,hda,z] using hy
+    · have hy' : f y∈Aᶜ := by simpa [M,hda] using hy
+      exact False.elim (hy' ⟨y,rfl⟩)
+
+#print axioms kernel_mono
+#print axioms kernel_closed_image
+#print axioms D_closed_image
+#print axioms D_perfect_iff
+#print axioms D_closedEmbedding
+end FiberKernel
