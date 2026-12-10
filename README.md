@@ -57,11 +57,11 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 | 9 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 | 10 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 | 11 | [P32](solved/P32/README.md) — metrizabilidad wcU | Afirmativo, van Wouwe (1979) + Gruenhage–Zenor (2009) | [Caso separable verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279); formalización general pendiente |
-| 12 | [P10](solved/P10/README.md) — separabilidad de GO perfectos monótonamente Lindelöf | Equivalente a la hipótesis de Souslin | Reducciones verificadas; teorema publicado externo |
+| 12 | [P10](solved/P10/README.md) — separabilidad de GO perfectos monótonamente Lindelöf | Equivalente a la hipótesis de Souslin | [P10 bajo SH verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125); recíproca aún depende del teorema externo |
 | 13 | [P11](solved/P11/README.md) — separabilidad de GO hereditariamente monótonamente Lindelöf | Equivalente a la hipótesis de Souslin | Reducciones verificadas; teorema publicado externo |
 | 14 | [P12](solved/P12/README.md) — línea de Souslin compacta | Afirmativo condicional a la existencia de línea de Souslin | Reducciones verificadas |
 | 15 | [P13](solved/P13/README.md) — línea de Souslin no monótonamente Lindelöf | Negativo, Gruenhage (2008) | Reducciones verificadas |
-| 16 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) | [Reducción integrada](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48454413055), teorema externo |
+| 16 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) | [Herencia Fσ y bajo SH verificadas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125); caso general ZFC aún externo |
 | 17 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) | [Montaje abstracto por capas verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48469312657); contraejemplo concreto aún no formalizado |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
@@ -100,3 +100,5 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 Última auditoría: 2026-12-09. El proyecto conserva la distinción entre resultados verificados, reconstrucciones pendientes y resultados externos.
 
 [Nuevos problemas enumerados del capítulo 60 y mapa de conexiones](research/lviv-numbered-inventory.md).
+
+**P28 (avance parcial):** [CI 48470528125](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125) verifica que un orden real no numerable en la clase caracterizada por P29 admite un modelo numerable de portadores que no puede contener una copia inyectiva del orden original. La representación arbórea de P29 proporciona el caso correspondiente de P28; no se afirma una clasificación completa.
