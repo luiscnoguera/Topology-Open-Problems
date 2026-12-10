@@ -2145,3 +2145,124 @@ end Ordered
 #print axioms pair_intersections_pc
 #print axioms convex_pair_base
 end PointCountableCompression
+
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {I : Type v} [TopologicalSpace X]
+
+/-- Arbitrarily many countable constraint families glue to a single
+G-delta when their open carriers are disjoint. The carrier identifies
+the witness index, so no countability of I is needed. -/
+theorem disjoint_gdelta_glue (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i))
+    (hd : ∀ i j, i≠j → Disjoint (U i) (U j))
+    (D : I → Set X) (hsub : ∀ i, D i⊆U i)
+    (hD : ∀ i, ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ D i=⋂ n, V n) :
+    IsGδ (⋃ i, D i) := by
+  classical
+  choose V hV he using hD
+  let W (n : ℕ) : Set X := ⋃ i, U i ∩ V i n
+  have hW (n : ℕ) : IsOpen (W n) :=
+    isOpen_iUnion (fun i => (hU i).inter (hV i n))
+  have heq : (⋃ i, D i)=⋂ n, W n := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+      apply mem_iInter.mpr
+      intro n
+      exact mem_iUnion.mpr ⟨i,hsub i hi,mem_iInter.mp (he i ▸ hi) n⟩
+    · intro hx
+      obtain ⟨i,hi,hVi⟩ := mem_iUnion.mp (mem_iInter.mp hx 0)
+      have hmem : x∈D i := by
+        rw [he i]
+        apply mem_iInter.mpr
+        intro n
+        obtain ⟨j,hj,hVj⟩ := mem_iUnion.mp (mem_iInter.mp hx n)
+        have hij : i=j := by
+          by_contra hn
+          exact Set.disjoint_left.mp (hd i j hn) hi hj
+        exact hij.symm ▸ hVj
+      exact mem_iUnion.mpr ⟨i,hmem⟩
+  refine ⟨range W,?_,Set.countable_range _,?_⟩
+  · rintro O ⟨n,rfl⟩
+    exact hW n
+  · rw [heq]
+    ext x
+    constructor
+    · intro hx
+      apply mem_sInter.mpr
+      rintro O ⟨n,rfl⟩
+      exact mem_iInter.mp hx n
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_sInter.mp hx _ ⟨n,rfl⟩)
+
+/-- Disjoint carriers can be selected for relatively discrete
+families via the point-neighborhood form of monotone normality. -/
+theorem monotone_disjoint_carriers
+    (H : X → Set X → Set X)
+    (hopen : ∀ x O, IsOpen O → x∈O → IsOpen (H x O) ∧ x∈H x O ∧ H x O⊆O)
+    (hsep : ∀ x y O P, IsOpen O → IsOpen P → x∈O → y∈P →
+      x∉P → y∉O → Disjoint (H x O) (H y P))
+    (D : Set X)
+    (hdisc : ∀ x∈D, ∃ U : Set X, IsOpen U ∧ x∈U ∧
+      ∀ y∈D, y∈U → y=x) :
+    ∃ V : D → Set X, (∀ d, IsOpen (V d) ∧ d.val∈V d) ∧
+      ∀ d e : D, d≠e → Disjoint (V d) (V e) := by
+  classical
+  have hw (d : D) := hdisc d.val d.property
+  choose U hU hUx hUd using hw
+  refine ⟨fun d => H d.val (U d),fun d => ⟨(hopen _ _ (hU d) (hUx d)).1,
+    (hopen _ _ (hU d) (hUx d)).2.1⟩,?_⟩
+  intro d e hne
+  exact hsep _ _ _ _ (hU d) (hU e) (hUx d) (hUx e)
+    (fun h => hne (Subtype.ext (hUd e d.val d.property h)))
+    (fun h => hne (Subtype.ext (hUd d e.val e.property h).symm))
+
+/-- A relatively discrete set with disjoint open carriers and
+countable singleton tests is a G-delta. -/
+theorem discrete_gdelta_of_carriers (D : Set X)
+    (U : D → Set X) (hU : ∀ d, IsOpen (U d) ∧ d.val∈U d)
+    (hd : ∀ d e : D, d≠e → Disjoint (U d) (U e))
+    (hp : ∀ x∈D, ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ {x}=⋂ n, V n) :
+    IsGδ D := by
+  have h := disjoint_gdelta_glue U (fun d => (hU d).1) hd
+    (fun d : D => {d.val}) (fun d => singleton_subset_iff.mpr (hU d).2)
+    (fun d => hp d.val d.property)
+  have he : (⋃ d : D, ({d.val} : Set X))=D := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨d,hd⟩ := mem_iUnion.mp hx
+      have hx' : x=d.val := hd
+      exact hx'.symm ▸ d.property
+    · intro hx
+      exact mem_iUnion.mpr ⟨⟨x,hx⟩,rfl⟩
+  exact he ▸ h
+
+/-- If closed traces have dense relatively discrete witnesses,
+the monotone separation operator and countable point tests imply
+weak perfection. In particular this recovers the scattered case. -/
+theorem weakPerfect_of_discrete_traces
+    (H : X → Set X → Set X)
+    (hopen : ∀ x O, IsOpen O → x∈O → IsOpen (H x O) ∧ x∈H x O ∧ H x O⊆O)
+    (hsep : ∀ x y O P, IsOpen O → IsOpen P → x∈O → y∈P →
+      x∉P → y∉O → Disjoint (H x O) (H y P))
+    (hp : ∀ x : X, ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ {x}=⋂ n, V n)
+    (hdisc : ∀ C : Set X, IsClosed C → ∃ D : Set X, closure D=C ∧
+      ∀ x∈D, ∃ U : Set X, IsOpen U ∧ x∈U ∧ ∀ y∈D, y∈U → y=x) :
+    WeakPerfect X := by
+  intro C hC
+  obtain ⟨D,hcl,hD⟩ := hdisc C hC
+  obtain ⟨U,hU,hd⟩ := monotone_disjoint_carriers H hopen hsep D hD
+  exact ⟨D,discrete_gdelta_of_carriers D U hU hd (fun x _ => hp x),hcl⟩
+
+#print axioms disjoint_gdelta_glue
+#print axioms monotone_disjoint_carriers
+#print axioms discrete_gdelta_of_carriers
+#print axioms weakPerfect_of_discrete_traces
+end CategoryWitness
