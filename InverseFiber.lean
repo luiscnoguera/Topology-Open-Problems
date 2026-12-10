@@ -2909,6 +2909,8 @@ open Set Topology InverseFiber PartialPermutationCube
 
 abbrev Cut := {f : ℝ → Bool // Antitone f}
 
+theorem true_le_eq : ∀ b : Bool, true ≤ b → b=true := by decide
+
 theorem cut_total (x y : Cut) : x ≤ y ∨ y ≤ x := by
   classical
   by_cases h : x ≤ y
@@ -2923,11 +2925,11 @@ theorem cut_total (x y : Cut) : x ≤ y ∨ y ≤ x := by
     · have hy := y.property hab
       cases hxa : x.val a <;> cases hya : y.val a <;>
         cases hxb : x.val b <;> cases hyb : y.val b <;>
-        simp_all
+        simp_all <;> exact (show ¬ true ≤ false by decide) hy
     · have hx := x.property hba
       cases hxa : x.val a <;> cases hya : y.val a <;>
         cases hxb : x.val b <;> cases hyb : y.val b <;>
-        simp_all
+        simp_all <;> exact (show ¬ true ≤ false by decide) hx
 
 noncomputable instance : LinearOrder Cut :=
   { (inferInstance : PartialOrder Cut) with
@@ -2940,9 +2942,15 @@ theorem closed_cut : IsClosed {f : ℝ → Bool | Antitone f} := by
     ext f
     simp [Antitone]
   rw [he]
-  exact isClosed_iInter (fun a => isClosed_iInter (fun b => isClosed_iInter (fun _ =>
-    (isClosed_discrete ({p : Bool×Bool | p.2 ≤ p.1} : Set (Bool×Bool))).preimage
-      ((continuous_apply a).prodMk (continuous_apply b)))))
+  apply isClosed_iInter
+  intro a
+  apply isClosed_iInter
+  intro b
+  apply isClosed_iInter
+  intro _
+  have ha : Continuous (fun f : ℝ → Bool => f a) := continuous_apply a
+  have hb : Continuous (fun f : ℝ → Bool => f b) := continuous_apply b
+  exact (isClosed_discrete ({p : Bool×Bool | p.2 ≤ p.1} : Set (Bool×Bool))).preimage (ha.prodMk hb)
 
 instance : CompactSpace Cut := isCompact_iff_compactSpace.mp closed_cut.isCompact
 
@@ -2968,7 +2976,7 @@ theorem weak_le_iff (a : ℝ) (x : Cut) : weak a ≤ x ↔ x.val a=true := by
   · intro h
     have hh := h a
     change decide (a≤a) ≤ x.val a at hh
-    simpa using hh
+    exact true_le_eq _ (by simpa using hh)
   · intro h i
     change decide (i≤a) ≤ x.val i
     by_cases hi : i≤a
@@ -3010,6 +3018,7 @@ theorem min_cont : Continuous (fun q : Cut×Cut => min q.1 q.2) := by
     (continuous_apply i).comp continuous_subtype_val
   have he : (fun q : Cut×Cut => (min q.1 q.2).val i) =
       fun q => min (q.1.val i) (q.2.val i) := funext (fun q => min_eval q.1 q.2 i)
+  change Continuous (fun q : Cut×Cut => (min q.1 q.2).val i)
   rw [he]
   exact (show Continuous (fun q : Bool×Bool => min q.1 q.2) from continuous_of_discreteTopology).comp
     ((hc.comp continuous_fst).prodMk (hc.comp continuous_snd))
@@ -3093,7 +3102,7 @@ theorem cut_shape (x : Cut) :
         have hh := x.property hrs.le
         change x.val s=true at hs
         rw [hs] at hh
-        simpa using hh
+        exact true_le_eq _ hh
       have hfalse (r : ℝ) (hr : c<r) : x.val r=false := by
         cases h : x.val r
         · rfl
@@ -3116,7 +3125,8 @@ theorem cut_shape (x : Cut) :
       funext r
       change x.val r=true
       have hs : ∃ s∈A, r<s := by
-        by_contra hn
+        apply Classical.byContradiction
+        intro hn
         apply hb
         refine ⟨r,?_⟩
         intro s hs
@@ -3125,7 +3135,7 @@ theorem cut_shape (x : Cut) :
       have hh := x.property hrs.le
       change x.val s=true at hs
       rw [hs] at hh
-      simpa using hh
+      exact true_le_eq _ hh
   · left
     apply Subtype.ext
     funext r
@@ -3152,7 +3162,8 @@ theorem finite_HS {X : Type*} [TopologicalSpace X] (A : Set X) (hA : A.Countable
 theorem cut_HS : HerRelSep (univ : Set Cut) := by
   have h : HerRelSep (range weak ∪ range (fun a : ℝ => strict (-a)) ∪ {bottom,top}) :=
     her_union (her_union weak_HS strict_HS) (finite_HS _ ((Set.finite_singleton top).insert bottom).countable)
-  apply h
+  intro B hB
+  apply h B
   intro x _
   rcases cut_shape x with hx | hx | ⟨a,ha⟩ | ⟨a,ha⟩
   · exact Or.inr (Or.inl hx)
@@ -3171,4 +3182,31 @@ theorem cut_HS : HerRelSep (univ : Set Cut) := by
 #print axioms strict_HS
 #print axioms cut_shape
 #print axioms cut_HS
+end SplitCuts
+
+
+namespace SplitCuts
+open Set Topology InverseFiber
+
+/-- Concrete ZFC counterexample to hereditary separability transfer.
+The chain of idempotents satisfies the Lawson property because every
+subset of a chain is closed under binary minimum. -/
+theorem P1011c_hereditary :
+    CompactSpace (JumpGroups.Space weak) ∧ T2Space (JumpGroups.Space weak) ∧
+    Continuous (fun q : JumpGroups.Space weak × JumpGroups.Space weak => q.1*q.2) ∧
+    Continuous (JumpGroups.data weak).inv ∧
+    (∀ x : JumpGroups.Space weak, ∃! y, x*y*x=x ∧ y*x*y=y) ∧
+    (∀ V : Set (Idem (JumpGroups.Space weak)), ∀ a∈V, ∀ b∈V,
+      JumpGroups.idemProd weak a b ∈ V) ∧
+    HerRelSep (univ : Set (Idem (JumpGroups.Space weak))) ∧
+    (∀ a : JumpGroups.Space weak, HerRelSep
+      (Fiber (JumpGroups.data weak) (target (JumpGroups.data weak) a)
+        (target (JumpGroups.data weak) a))) ∧
+    ¬ RelSep (univ : Set (JumpGroups.Space weak)) := by
+  obtain ⟨hc,ht,hm,hi,hu,he,hg,hn⟩ :=
+    JumpGroups.hereditary_counterexample weak weak_injective
+      (not_countable : ¬ Countable ℝ) weak_clopen min_cont cut_HS
+  exact ⟨hc,ht,hm,hi,hu,JumpGroups.idem_local_meet weak,he,hg,hn⟩
+
+#print axioms P1011c_hereditary
 end SplitCuts
