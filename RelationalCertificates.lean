@@ -7518,6 +7518,7 @@ theorem two_point_obstruction (a b : A) (hab : a < b)
   obtain ⟨T,f,ho⟩ := hr
   obtain ⟨u,_,v,_,hs,hl⟩ := (ho a b).mp hab
   have hne := hs.1
+  have hne' := hne.symm
   have hba := ne_of_gt hab
   have hab' : a.val < b.val := hab
   have hn := T.asymm _ _ hl
@@ -7546,6 +7547,7 @@ variable {Y : Type*} [TopologicalSpace Y]
 def traceCover (S : Set Y) (U : Set (Set Y)) : Set (Set S) :=
   (fun V : Set Y => Subtype.val ⁻¹' V) '' U
 
+omit [TopologicalSpace Y] in
 theorem trace_relation (S : Set Y) (U : Set (Set Y)) (x z : S) :
     CoverRel (traceCover S U) x z ↔ CoverRel U x.val z.val := by
   constructor
@@ -7594,4 +7596,64 @@ theorem reflect_double_dom (S : Set Y) (hd : Dense S) (U : Set (Set Y))
 #print axioms trace_relation
 #print axioms trace_double
 #print axioms reflect_double_dom
+end RelationalCertificates.DenseExtension
+
+namespace BranchCategory.MixedCuts
+open Set
+variable {A : Set ℝ} {J : Type} [LinearOrder J]
+
+/-- One orientation of the order is well-founded. -/
+def OneSided (B : Type) [LinearOrder B] : Prop :=
+  WellFounded ((· < ·) : B → B → Prop) ∨ WellFounded ((· > ·) : B → B → Prop)
+
+theorem no_mixed_embedding (up down : ℕ → A) (hu : StrictMono up) (hd : StrictAnti down)
+    {B : Type} [LinearOrder B] (hw : OneSided B) (f : A → B) (hf : StrictMono f) :
+    False := by
+  rcases hw with hw | hw
+  · exact (WellFounded.wellFounded_iff_no_descending_seq.mp hw).elim
+      ⟨f ∘ down,fun n => hf (hd (Nat.lt_succ_self n))⟩
+  · exact (WellFounded.wellFounded_iff_no_descending_seq.mp hw).elim
+      ⟨f ∘ up,fun n => hf (hu (Nat.lt_succ_self n))⟩
+
+/-- Covers infinite mixed orders such as omega + omega-star: the
+quotient and individual convex blocks may use different orientations. -/
+theorem P28_mixed_cut (up down : ℕ → A) (hu : StrictMono up) (hd : StrictAnti down)
+    (q : A → J) (hs : Function.Surjective q) (hm : Monotone q)
+    (hJ : OneSided J) (hF : ∀ j, OneSided {x : A // q x = j}) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  apply ConvexQuotient.P28_convex_quotient q ⟨(up 0).val,(up 0).property⟩ hs hm
+  · rintro ⟨f,_,ho⟩
+    exact no_mixed_embedding up down hu hd hJ f (fun {x y} h => (ho x y).mp h)
+  · intro j
+    rintro ⟨f,_,hj,ho⟩
+    exact no_mixed_embedding up down hu hd (hF j) (fun x => ⟨f x,hj x⟩)
+      (fun {x y} h => (ho x y).mp h)
+
+#print axioms no_mixed_embedding
+#print axioms P28_mixed_cut
+end BranchCategory.MixedCuts
+
+namespace RelationalCertificates.DenseExtension
+open Set
+variable {Y : Type*} [TopologicalSpace Y]
+
+/-- The countable-center analogue of a P34 witness is impossible in a CCC space. -/
+theorem ccc_double_cover (hc : ConePruning.CCC Y) (U : Set (Set Y)) (hU : OpenCover U) :
+    ∃ D : Set Y, D.Countable ∧ ∀ x, ∃ d ∈ D, Comp (CoverRel U) (CoverRel U) x d := by
+  classical
+  let V := {O ∈ U | O.Nonempty}
+  obtain ⟨M,hM,hd,hmax⟩ := OrderedCategory.maximal_disjoint V (fun _ h => h.2)
+  have hm : M.Countable := hc M (fun O h => ⟨hU.1 _ (hM h).1,(hM h).2⟩) hd
+  letI : Countable M := hm.to_subtype
+  let pick (O : M) : Y := (hM O.property).2.choose
+  refine ⟨range pick,countable_range _,?_⟩
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨P,hP,hi⟩ := hmax O ⟨hO,x,hx⟩
+  obtain ⟨z,hz,hz'⟩ := Set.not_disjoint_iff.mp hi
+  let p : M := ⟨P,hP⟩
+  exact ⟨pick p,mem_range_self p,z,⟨O,hO,hx,hz⟩,P,(hM hP).1,hz',(hM hP).2.choose_spec⟩
+
+#print axioms ccc_double_cover
 end RelationalCertificates.DenseExtension
