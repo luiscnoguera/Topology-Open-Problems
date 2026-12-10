@@ -71,3 +71,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 
 - [Point-countable and disjoint category gluing](RelationalCertificates/README.md): seven verified statements for P21/P26, CI 48455734348 and 48456346834.
 - [D-kernel closed-map transport](FiberKernel/README.md): five new verified statements, D perfect-surjection equivalence for T1 domain and closed-image preservation without compact fibers, CI 48455994841.
+
+- [Star kernels and extent](FiberKernel/README.md): seven verified results, including countability obstruction for disjoint open expansions and closed-map transport, CI 48456719340. P52 literature answer, not full construction in Lean.
