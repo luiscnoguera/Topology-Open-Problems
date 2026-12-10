@@ -1022,7 +1022,8 @@ theorem discrete_factor_AC (hY : ∀ y : Y, IsOpen ({y} : Set Y))
     have he : w.2=z.2 := hw.2
     refine ⟨w.1,hw.1,?_⟩
     change (w.1,z.2)∈A
-    exact (Prod.ext rfl he).symm ▸ hwA
+    have he' : w=(w.1,z.2) := Prod.ext rfl he
+    exact he' ▸ hwA
   obtain ⟨K,hK,hcl⟩ := (CompactApprox.step_compact_tests B z.1).mp (hX B hx)
   have hf : Continuous f := continuous_id.prodMk continuous_const
   apply (CompactApprox.step_compact_tests A z).mpr
