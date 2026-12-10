@@ -985,3 +985,98 @@ theorem full_height_ccc_pruning (f : T → X) (r : T → L)
 #print axioms rich_antichains_countable
 #print axioms full_height_ccc_pruning
 end ConePruning
+
+
+namespace ConstraintCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {X : Type u} {Y : Type v} {I : Type w} [TopologicalSpace X]
+
+/-- Existential observation commutes with a total intersection
+of closed tests after finite compatibility is imposed inside a compact
+fiber. No topology on the base and no closed-map premise are needed. -/
+theorem compact_fibers_image_intersection (p : X → Y)
+    (hf : ∀ y, IsCompact (p ⁻¹' {y}))
+    (C : I → Set X) (hC : ∀ i, IsClosed (C i)) :
+    p '' (⋂ i, C i) = ⋂ F : Finset I, p '' (⋂ i∈F, C i) := by
+  ext y
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    apply mem_iInter.mpr
+    intro F
+    refine ⟨x,?_,rfl⟩
+    apply mem_iInter.mpr
+    intro i
+    exact mem_iInter.mpr (fun _ => mem_iInter.mp hx i)
+  · intro hy
+    have hfin : FiniteRealizable (p ⁻¹' {y}) C := by
+      intro F
+      obtain ⟨x,hx,hxy⟩ := mem_iInter.mp hy F
+      exact ⟨x,hxy,fun i hi => mem_iInter.mp (mem_iInter.mp hx i) hi⟩
+    obtain ⟨x,hxy,hx⟩ := compact_fiber_realize p hf C hC y hfin
+    exact ⟨x,mem_iInter.mpr hx,hxy⟩
+
+/-- Conversely, the existential observation law for all closed tests
+characterizes compact fibers. -/
+theorem compact_fibers_iff_image_intersection (p : X → Y) :
+    (∀ y, IsCompact (p ⁻¹' {y})) ↔
+    ∀ C : Set (Set X), (∀ A∈C, IsClosed A) →
+      p '' (⋂ A : C, A.val) = ⋂ F : Finset C, p '' (⋂ A∈F, A.val) := by
+  constructor
+  · intro hf C hC
+    exact compact_fibers_image_intersection p hf _ (fun A => hC A.val A.property)
+  · intro h y
+    apply (compact_iff_compressed (p ⁻¹' {y})).mpr
+    intro C hC hfin
+    have hy : y∈⋂ F : Finset C, p '' (⋂ A∈F, A.val) := by
+      apply mem_iInter.mpr
+      intro F
+      obtain ⟨x,hxy,hx⟩ := hfin F
+      exact ⟨x,mem_iInter.mpr (fun A => mem_iInter.mpr (hx A)),hxy⟩
+    rw [← h C hC] at hy
+    obtain ⟨x,hx,hxy⟩ := hy
+    exact ⟨x,hxy,mem_iInter.mp hx⟩
+
+/-- Projection onto a compact base, followed by fiber realization,
+gives compactness upstairs. This is the dual-constraint version of
+the finite-cover transport used for P1012 and D-spaces. -/
+theorem compact_preimage_by_constraints [TopologicalSpace Y]
+    (p : X → Y) (hc : IsClosedMap p)
+    (hf : ∀ y, IsCompact (p ⁻¹' {y}))
+    (B : Set Y) (hB : IsCompact B) : IsCompact (p ⁻¹' B) := by
+  classical
+  apply (compact_iff_compressed (p ⁻¹' B)).mpr
+  intro C hC hfin
+  let D : Finset C → Set Y := fun F => p '' (⋂ A∈F, A.val)
+  have hD (F : Finset C) : IsClosed (D F) := by
+    apply hc
+    have he : (⋂ A∈F, A.val) = ⋂ A : {a : C // a∈F}, A.val.val := by
+      ext x
+      constructor
+      · intro hx
+        exact mem_iInter.mpr (fun A => mem_iInter.mp (mem_iInter.mp hx A.val) A.property)
+      · intro hx
+        exact mem_iInter.mpr (fun A => mem_iInter.mpr (fun hA => mem_iInter.mp hx ⟨A,hA⟩))
+    rw [he]
+    exact isClosed_iInter (fun A => hC A.val.val A.val.property)
+  have hfinD : FiniteRealizable B D := by
+    intro G
+    obtain ⟨x,hx,hall⟩ := hfin (G.biUnion id)
+    refine ⟨p x,hx,?_⟩
+    intro F hF
+    refine ⟨x,?_,rfl⟩
+    exact mem_iInter.mpr (fun A => mem_iInter.mpr (fun hA =>
+      hall A (Finset.mem_biUnion.mpr ⟨F,hF,hA⟩)))
+  obtain ⟨y,hy,hyD⟩ := compact_compressed B hB D hD hfinD
+  have hyall : y∈p '' (⋂ A : C, A.val) := by
+    rw [compact_fibers_image_intersection p hf _ (fun A => hC A.val A.property)]
+    exact mem_iInter.mpr hyD
+  obtain ⟨x,hx,hxy⟩ := hyall
+  exact ⟨x,hxy.symm ▸ hy,mem_iInter.mp hx⟩
+
+#print axioms compact_fibers_image_intersection
+#print axioms compact_fibers_iff_image_intersection
+#print axioms compact_preimage_by_constraints
+end ConstraintCompression
