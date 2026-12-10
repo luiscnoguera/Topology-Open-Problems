@@ -9342,11 +9342,13 @@ theorem point_plateau [CompletelyRegularSpace X] (U : Set X) (hU : IsOpen U)
     exact ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩
   · intro y hy
     change r y < 1/4 at hy
+    change max (0:ℝ) (min 1 (2-4*r y)) = 1
     rw [min_eq_left (by linarith : (1:ℝ) ≤ 2-4*r y),max_eq_right (by norm_num : (0:ℝ)≤1)]
   · intro y hy
     change ¬ r y ≤ 1/2 at hy
     have hh : 2-4*r y ≤ 0 := by linarith [lt_of_not_ge hy]
-    rw [min_eq_right (hh.trans (by norm_num)),max_eq_left hh]
+    change max (0:ℝ) (min 1 (2-4*r y)) = 0
+    rw [min_eq_right (hh.trans (by norm_num : (0:ℝ) ≤ 1)),max_eq_left hh]
 
 theorem finite_plateau (U : Set X) (F : Finset (Set X))
     (hF : ∀ V∈F, Nonempty (Plateau U V)) :
