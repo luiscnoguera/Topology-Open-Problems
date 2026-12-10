@@ -9019,9 +9019,8 @@ theorem mixed_sequences (A : Set ℝ) (h : ¬ OneSided A) :
   have hlt : ¬ WellFounded ((· < ·) : A → A → Prop) := fun hw => h (Or.inl hw)
   have hgt : ¬ WellFounded ((· > ·) : A → A → Prop) := fun hw => h (Or.inr hw)
   rw [WellFounded.wellFounded_iff_no_descending_seq] at hlt hgt
-  push_neg at hlt hgt
-  obtain ⟨down,hd⟩ := hlt
-  obtain ⟨up,hu⟩ := hgt
+  obtain ⟨down,hd⟩ := Classical.not_not.mp hlt
+  obtain ⟨up,hu⟩ := Classical.not_not.mp hgt
   exact ⟨up,down,strictMono_nat_of_lt_succ hu,strictAnti_nat_of_succ_lt hd⟩
 
 theorem mixed_quotient_obstructions (A : Set ℝ) (h : ¬ OneSided A)
@@ -9193,14 +9192,14 @@ variable (X : Type u) [TopologicalSpace X]
 
 def Clopens := {U : Set X // IsOpen U ∧ IsClosed U}
 
-def code (x : X) (U : Clopens X) : Bool := indicator true false U.val x
+noncomputable def code (x : X) (U : Clopens X) : Bool := indicator true false U.val x
 
 theorem code_cont : Continuous (code X) :=
   continuous_pi (fun U => clopen_indicator_cont true false U.val U.property.1 U.property.2)
 
 def Image := range (code X)
 
-def projection (x : X) : Image X := ⟨code X x,mem_range_self x⟩
+noncomputable def projection (x : X) : Image X := ⟨code X x,mem_range_self x⟩
 
 theorem projection_cont : Continuous (projection X) :=
   (code_cont X).subtype_mk _
