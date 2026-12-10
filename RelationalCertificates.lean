@@ -9087,3 +9087,196 @@ theorem P28_two_opposite_blocks (A : Set ℝ) (q : A → Fin 2)
 #print axioms P28_finite_onesided_classification
 #print axioms P28_two_opposite_blocks
 end BranchCategory.FiniteMixedSums
+
+
+namespace BranchCategory.FiniteMixedSums
+open Set MixedCuts WellOrderClassification
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Every tree element lies in a maximal chain. The choice is made
+independently of any ordering of sibling nodes. -/
+theorem chain_through {I : Type} [PartialOrder I] (t : I) :
+    ∃ M : Set I, MaxChain M ∧ t ∈ M := by
+  classical
+  let T : Set (Set I) := {M | t∈M ∧ ∀ a∈M, ∀ b∈M, Compatible a b}
+  have hc : ∀ C ⊆ T, IsChain (fun a b : Set I => a ⊆ b) C →
+      ∃ B∈T, ∀ A∈C, A⊆B := by
+    intro C hC hchain
+    by_cases hne : C.Nonempty
+    · obtain ⟨M,hM⟩ := hne
+      refine ⟨⋃₀ C,⟨mem_sUnion.mpr ⟨M,hM,(hC hM).1⟩,?_⟩,
+        fun A hA => subset_sUnion_of_mem hA⟩
+      intro a ha b hb
+      obtain ⟨P,hP,haP⟩ := mem_sUnion.mp ha
+      obtain ⟨Q,hQ,hbQ⟩ := mem_sUnion.mp hb
+      by_cases he : P=Q
+      · exact (hC hP).2 a haP b (he.symm ▸ hbQ)
+      · rcases hchain hP hQ he with hp | hq
+        · exact (hC hQ).2 a (hp haP) b hbQ
+        · exact (hC hP).2 a haP b (hq hbQ)
+    · refine ⟨{t},⟨mem_singleton _,?_⟩,?_⟩
+      · intro a ha b hb
+        rw [mem_singleton_iff.mp ha,mem_singleton_iff.mp hb]
+        exact Or.inl le_rfl
+      · intro A hA
+        exact False.elim (hne ⟨A,hA⟩)
+  obtain ⟨M,hM⟩ := zorn_subset T hc
+  refine ⟨M,⟨hM.1.2,?_⟩,hM.1.1⟩
+  intro a
+  by_cases ha : a∈M
+  · exact Or.inl ha
+  · right
+    by_contra hn
+    push_neg at hn
+    have hI : insert a M ∈ T := by
+      refine ⟨mem_insert_of_mem _ hM.1.1,?_⟩
+      intro b hb c hc
+      rcases mem_insert_iff.mp hb with rfl | hb
+      · rcases mem_insert_iff.mp hc with rfl | hc
+        · exact Or.inl le_rfl
+        · exact hn c hc
+      · rcases mem_insert_iff.mp hc with rfl | hc
+        · exact (hn b hb).symm
+        · exact hM.1.2 b hb c hc
+    exact ha (hM.2 hI (subset_insert _ _) (mem_insert _ _))
+
+/-- A sibling copy of the mixed whole in any local representation
+would give a strictly monotone map into its branch order. -/
+theorem local_nodes_avoid_mixed (A : Set ℝ) (h : ¬ OneSided A)
+    {B : Type} [LinearOrder B] (hb : OneSided B)
+    {I : Type} [PartialOrder I] (L : I → I → Prop)
+    (f : B ≃ {M : Set I // MaxChain M})
+    (ho : ∀ x y : B, x<y ↔ BranchLex L (f x).val (f y).val) :
+    NoSiblingCopy A L := by
+  classical
+  rintro ⟨g,_,hs,hg⟩
+  choose M hM hmem using fun x : A => chain_through (g x)
+  let k (x : A) : B := f.symm ⟨M x,hM x⟩
+  have hk : StrictMono k := by
+    intro x y hxy
+    apply (ho _ _).mpr
+    have he (z : A) : f (k z) = ⟨M z,hM z⟩ := f.apply_symm_apply _
+    rw [he x,he y]
+    exact ⟨g x,hmem x,g y,hmem y,hs x y (ne_of_lt hxy),(hg x y).mp hxy⟩
+  obtain ⟨up,down,hu,hd⟩ := mixed_sequences A h
+  exact no_mixed_embedding up down hu hd hb k hk
+
+/-- Grafting is valid even if the local representation is degenerate
+relative to its own block (e.g. omega or a two-element block).
+The forbidden order is always the entire mixed order A. -/
+theorem P28_mixed_graft (A : Set ℝ) (ha : A.Nonempty) (h : ¬ OneSided A)
+    {J : Type} [LinearOrder J] (q : A → J) (hm : Monotone q)
+    (hJ : OneSided J) (hF : ∀ j, OneSided {x : A // q x = j})
+    {K : J → Type} [∀ j, PartialOrder (K j)]
+    (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j))
+    (f : ∀ j, Graft.Fiber q j ≃ {M : Set (K j) // MaxChain M})
+    (hord : ∀ j (x y : Graft.Fiber q j), x.val.val<y.val.val ↔
+      BranchLex (L j) (f j x).val (f j y).val) : Representable A := by
+  obtain ⟨hi,_⟩ := mixed_quotient_obstructions A h q hJ hF
+  apply Graft.P28_graft q ha hm L hT f hord hi
+  intro j
+  exact local_nodes_avoid_mixed A h (hF j) (L j) (f j) (hord j)
+
+#print axioms chain_through
+#print axioms local_nodes_avoid_mixed
+#print axioms P28_mixed_graft
+end BranchCategory.FiniteMixedSums
+
+namespace ClopenObservation
+open Set Topology TopologicalSpace FunctionCertificates
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable (X : Type u) [TopologicalSpace X]
+
+def Clopens := {U : Set X // IsOpen U ∧ IsClosed U}
+
+def code (x : X) (U : Clopens X) : Bool := indicator true false U.val x
+
+theorem code_cont : Continuous (code X) :=
+  continuous_pi (fun U => clopen_indicator_cont true false U.val U.property.1 U.property.2)
+
+def Image := range (code X)
+
+def projection (x : X) : Image X := ⟨code X x,mem_range_self x⟩
+
+theorem projection_cont : Continuous (projection X) :=
+  (code_cont X).subtype_mk _
+
+theorem projection_onto : Function.Surjective (projection X) := by
+  rintro ⟨y,x,rfl⟩
+  exact ⟨x,rfl⟩
+
+/-- A compact second-countable space has only countably many clopens.
+Each is a finite union of members of one countable basis. -/
+theorem clopens_countable [CompactSpace X] [SecondCountableTopology X] :
+    Countable (Clopens X) := by
+  classical
+  obtain ⟨B,hB,_,hb⟩ := exists_countable_basis X
+  letI : Countable B := hB.to_subtype
+  let F (T : Finset B) : Set X := ⋃ b∈T, (b : Set X)
+  have hcover (U : Clopens X) : U.val ∈ range F := by
+    let C := {b : B | b.val⊆U.val}
+    have hcov : U.val⊆⋃ b : C, b.val.val := by
+      intro x hx
+      obtain ⟨V,hVB,hxV,hVU⟩ := hb.exists_subset_of_mem_open hx U.property.1
+      exact mem_iUnion.mpr ⟨⟨⟨V,hVB⟩,hVU⟩,hxV⟩
+    obtain ⟨T,hT⟩ := U.property.2.isCompact.elim_finite_subcover
+      (fun b : C => b.val.val) (fun b => hb.isOpen b.val.property) hcov
+    refine ⟨T.image Subtype.val,?_⟩
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨b,hb'⟩ := mem_iUnion.mp hx
+      obtain ⟨hbT,hxb⟩ := mem_iUnion.mp hb'
+      obtain ⟨c,_,rfl⟩ := Finset.mem_image.mp hbT
+      exact c.property hxb
+    · intro x hx
+      obtain ⟨b,hb'⟩ := mem_iUnion.mp (hT hx)
+      obtain ⟨hbT,hxb⟩ := mem_iUnion.mp hb'
+      exact mem_iUnion.mpr ⟨b.val,mem_iUnion.mpr ⟨Finset.mem_image.mpr ⟨b,hbT,rfl⟩,hxb⟩⟩
+  letI : Countable (range F) := (Set.countable_range F).to_subtype
+  exact (show Function.Injective (fun U : Clopens X => (⟨U.val,hcover U⟩ : range F)) from
+    fun U V h => Subtype.ext (congrArg Subtype.val h)).countable
+
+/-- The binary observation image has precisely the original clopens
+as pullbacks of its coordinate clopens. -/
+theorem coordinate_clopen (U : Clopens X) :
+    ∃ V : Clopens (Image X), projection X ⁻¹' V.val=U.val := by
+  classical
+  let g : Image X → Bool := fun y => y.val U
+  have hg : Continuous g := (continuous_apply U).comp continuous_subtype_val
+  let V : Set (Image X) := g ⁻¹' {true}
+  refine ⟨⟨V,(isOpen_discrete _).preimage hg,(isClosed_discrete _).preimage hg⟩,?_⟩
+  ext x
+  change indicator true false U.val x ∈ ({true} : Set Bool) ↔ x∈U.val
+  by_cases hx : x∈U.val <;> simp [indicator,hx]
+
+/-- Exact P374 witness reformulation at the observation-image level.
+Second countability of the image is equivalent to countability of clopens. -/
+theorem clopens_iff_image_secondCountable [CompactSpace X] :
+    Countable (Clopens X) ↔ SecondCountableTopology (Image X) := by
+  classical
+  constructor
+  · intro h
+    letI : Countable (Clopens X) := h
+    infer_instance
+  · intro h
+    letI : SecondCountableTopology (Image X) := h
+    letI : CompactSpace (Image X) :=
+      isCompact_iff_compactSpace.mp (isCompact_range (code_cont X))
+    letI : Countable (Clopens (Image X)) := clopens_countable (Image X)
+    choose V hV using coordinate_clopen X
+    have hi : Function.Injective V := by
+      intro U W he
+      apply Subtype.ext
+      rw [← hV U,← hV W,he]
+    exact hi.countable
+
+#print axioms code_cont
+#print axioms projection_onto
+#print axioms clopens_countable
+#print axioms coordinate_clopen
+#print axioms clopens_iff_image_secondCountable
+end ClopenObservation
