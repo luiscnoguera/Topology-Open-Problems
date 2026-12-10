@@ -380,3 +380,106 @@ theorem lindelof_via_observation
 
 #print axioms lindelof_via_observation
 end BernsteinFibers
+
+
+namespace FiberObservation
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {S : Type u} {T : Type v} {Z : Type w}
+def Universal (p : S → T) (U : Set S) : Set T :=
+  {y | p ⁻¹' {y} ⊆ U}
+
+theorem universal_compl (p : S → T) (U : Set S) :
+    Universal p U = (p '' Uᶜ)ᶜ := by
+  ext y
+  constructor
+  · intro hy hbad
+    obtain ⟨x,hx,hxy⟩ := hbad
+    exact hx (hy (show x ∈ p ⁻¹' {y} from hxy))
+  · intro hy x hx
+    by_contra hn
+    exact hy ⟨x,hn,hx⟩
+
+theorem universal_comp (p : S → T) (q : T → Z) (U : Set S) :
+    Universal (q ∘ p) U = Universal q (Universal p U) := by
+  ext z
+  constructor
+  · intro hz y hy x hx
+    apply hz
+    change q (p x) = z
+    change p x = y at hx
+    rw [hx]
+    exact hy
+  · intro hz x hx
+    exact hz (show p x ∈ q ⁻¹' {z} from hx) (show x ∈ p ⁻¹' {p x} from rfl)
+
+theorem universal_inter (p : S → T) (U V : Set S) :
+    Universal p (U ∩ V) = Universal p U ∩ Universal p V := by
+  ext y
+  constructor
+  · intro h
+    exact ⟨fun x hx => (h hx).1,fun x hx => (h hx).2⟩
+  · intro h x hx
+    exact ⟨h.1 hx,h.2 hx⟩
+
+section Topology
+variable [TopologicalSpace S] [TopologicalSpace T]
+
+theorem closed_iff_universal_open (p : S → T) :
+    IsClosedMap p ↔ ∀ U : Set S, IsOpen U → IsOpen (Universal p U) := by
+  constructor
+  · intro h U hU
+    rw [universal_compl]
+    exact (h _ hU.isClosed_compl).isOpen_compl
+  · intro h F hF
+    have ho := h Fᶜ hF.isOpen_compl
+    rw [universal_compl,compl_compl] at ho
+    exact isOpen_compl_iff.mp ho
+
+def ImageInterior (p : S → T) : Prop :=
+  ∀ U : Set S, IsOpen U → U.Nonempty →
+    ∃ V : Set T, IsOpen V ∧ V.Nonempty ∧ V ⊆ p '' U
+
+/-- The exact converse requires all dense sets, not just one chosen set. -/
+theorem imageInterior_iff_dense_lift (p : S → T) :
+    ImageInterior p ↔ ∀ J : Set T, Dense J → Dense (p ⁻¹' J) := by
+  constructor
+  · intro h J hJ
+    exact dense_lift_of_image_interior p h J hJ
+  · intro h U hU hne
+    by_contra hn
+    have hd : Dense (p '' U)ᶜ := by
+      intro y
+      apply mem_closure_iff.mpr
+      intro V hV hy
+      by_contra hbad
+      apply hn
+      refine ⟨V,hV,⟨y,hy⟩,?_⟩
+      intro v hv
+      by_contra hnot
+      exact hbad ⟨v,hv,hnot⟩
+    obtain ⟨x,hx⟩ := hne
+    obtain ⟨z,hz,hzJ⟩ := mem_closure_iff.mp
+      (h _ hd x) U hU hx
+    exact hzJ ⟨z,hz,rfl⟩
+
+variable [TopologicalSpace Z]
+
+/-- Dense-lifting maps compose, by the exact image-interior equivalence. -/
+theorem imageInterior_comp (p : S → T) (q : T → Z)
+    (hp : ImageInterior p) (hq : ImageInterior q) :
+    ImageInterior (q ∘ p) := by
+  apply (imageInterior_iff_dense_lift (q ∘ p)).mpr
+  intro J hJ
+  exact (imageInterior_iff_dense_lift p).mp hp _ ((imageInterior_iff_dense_lift q).mp hq J hJ)
+
+end Topology
+#print axioms universal_compl
+#print axioms universal_comp
+#print axioms universal_inter
+#print axioms closed_iff_universal_open
+#print axioms imageInterior_iff_dense_lift
+#print axioms imageInterior_comp
+end FiberObservation
