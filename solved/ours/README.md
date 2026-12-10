@@ -22,3 +22,5 @@ La prioridad científica de P1004, P1012, P19 y P18 no está establecida. Los [r
 - [P20](../P20/README.md): respuesta afirmativa en ZFC mediante fibras de Bernstein, [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252). Prioridad de la respuesta exacta no establecida; no se afirma una construcción original.
 
 - [P31](../P31/README.md): affirmative implication by interior-cone pruning; complete written argument, [verified structural theorem](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48450199318), standard tree crosswalk written. Priority unverified.
+
+- [P26](../P26/README.md): complete affirmative proof of hereditary weak perfection in GO-spaces via ordered dense-trace repair; [Lean CI 48463471888](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888), full theorem `OrderedCategory.P26_hereditary`, standard axioms only. Stronger embedding theorem into arbitrary weakly perfect T1 spaces. Priority and external review pending.
