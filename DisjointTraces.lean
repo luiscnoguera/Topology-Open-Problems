@@ -275,7 +275,7 @@ theorem D_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
         rw [he]
         exact hself _
       change f (Classical.choose hx) ∈ V (Classical.choose hx) at hmem
-      exact hh ▸ hmem
+      exact Eq.mp (congrArg (fun t : X => t ∈ V (Classical.choose hx)) hh) hmem
     · exact hx
   obtain ⟨D,hDK,hcov⟩ := hD M hM hMx
   refine ⟨f ⁻¹' D,?_,?_⟩
