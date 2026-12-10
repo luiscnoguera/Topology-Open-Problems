@@ -142,3 +142,349 @@ theorem compact_count_tightness_of_weakAC [T1Space X]
 #print axioms weakAC_omegaBounded_countTight
 #print axioms compact_count_tightness_of_weakAC
 end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+universe v
+section MapTransfer
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+omit [TopologicalSpace X] [TopologicalSpace Y] in
+private theorem image_pre_sub (p : X → Y) (B : Set Y) : p '' (p ⁻¹' B) ⊆ B := by
+  rintro _ ⟨x,hx,rfl⟩
+  exact hx
+
+/-- A continuous map transports every compact approximation witness. -/
+theorem step_image_subset [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (A : Set X) : p '' Step A ⊆ Step (p '' A) := by
+  rintro _ ⟨x,⟨B,hBA,hB,hx⟩,rfl⟩
+  refine ⟨p '' B,image_mono hBA,?_,image_closure_subset_closure_image hp ⟨x,hx,rfl⟩⟩
+  exact (hB.image hp).of_isClosed_subset isClosed_closure
+    (closure_minimal (image_mono subset_closure) (hB.image hp).isClosed)
+
+/-- A surjective closed map sends the closure of a full inverse image
+onto the closure of the original set. -/
+theorem image_closure_preimage (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (B : Set Y) :
+    p '' closure (p ⁻¹' B) = closure B := by
+  apply Subset.antisymm
+  · exact (image_closure_subset_closure_image hp).trans
+      (closure_mono (image_pre_sub p B))
+  · apply closure_minimal _ (hc _ isClosed_closure)
+    intro y hy
+    obtain ⟨x,rfl⟩ := hs y
+    exact ⟨x,subset_closure hy,rfl⟩
+
+/-- Exact transport of the one-step compact approximation of saturated
+sets along a perfect surjection. Compact preimages are explicit. -/
+theorem step_perfect_exact [T2Space X] [T2Space Y] (p : X → Y)
+    (hp : Continuous p) (hc : IsClosedMap p) (hs : Function.Surjective p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (B : Set Y) : p '' Step (p ⁻¹' B) = Step B := by
+  apply Subset.antisymm
+  · exact (step_image_subset p hp _).trans
+      (step_mono (image_pre_sub p B))
+  · intro y hy
+    obtain ⟨K,hK,hyK⟩ := (step_compact_tests B y).mp hy
+    rw [← image_closure_preimage p hp hc hs (B∩K)] at hyK
+    obtain ⟨x,hx,rfl⟩ := hyK
+    refine ⟨x,(step_compact_tests (p ⁻¹' B) x).mpr ⟨p ⁻¹' K,hk K hK,?_⟩,rfl⟩
+    exact hx
+
+theorem weakAC_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (hX : WeakAC X) :
+    WeakAC Y := by
+  intro B hB
+  by_contra hn
+  have ht : Step B ⊆ B := by
+    intro y hy
+    by_contra hnot
+    exact hn ⟨y,hy,hnot⟩
+  have hpre : Step (p ⁻¹' B) ⊆ p ⁻¹' B := by
+    intro x hx
+    exact ht (step_mono (image_pre_sub p B)
+      (step_image_subset p hp _ ⟨x,hx,rfl⟩))
+  have hcl := hc _ (closed_of_step_subset hX _ hpre)
+  have he : p '' (p ⁻¹' B) = B := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact hx
+    · intro hy
+      obtain ⟨x,rfl⟩ := hs y
+      exact ⟨x,hy,rfl⟩
+  rw [he] at hcl
+  exact hB hcl
+
+theorem ac_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (hX : AC X) :
+    AC Y := by
+  intro B y hy
+  rw [← image_closure_preimage p hp hc hs B] at hy
+  obtain ⟨x,hx,rfl⟩ := hy
+  exact step_mono (image_pre_sub p B)
+    (step_image_subset p hp _ ⟨x,hX _ hx,rfl⟩)
+
+end MapTransfer
+#print axioms step_image_subset
+#print axioms image_closure_preimage
+#print axioms step_perfect_exact
+#print axioms weakAC_closed_image
+#print axioms ac_closed_image
+end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section PerfectLift
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+variable [T2Space X] [T2Space Y]
+
+/-- A compact-closed-test space lifts under a continuous closed map with
+compact preimages of compact sets, provided the domain has the indicated
+regular neighborhood shrinking property. -/
+theorem weakAC_perfect_preimage (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (hreg : ∀ x : X, ∀ F : Set X, IsClosed F → x∉F →
+      ∃ U : Set X, IsOpen U ∧ x∈U ∧ Disjoint (closure U) F)
+    (hY : WeakAC Y) : WeakAC X := by
+  apply (weakAC_iff_compact_closed_tests (X:=X)).mpr
+  intro A hA
+  rw [← isOpen_compl_iff]
+  apply isOpen_iff_mem_nhds.mpr
+  intro x hx
+  let K : Set X := p ⁻¹' {p x}
+  have hK : IsCompact K := hk _ isCompact_singleton
+  let F : Set X := closure (A∩K)
+  have hxF : x∉F := fun h => hx (hA K hK h)
+  obtain ⟨U,hU,hxU,hdis⟩ := hreg x F isClosed_closure hxF
+  let C : Set X := closure U
+  let B : Set Y := p '' (A∩C)
+  have hB : IsClosed B := by
+    apply (weakAC_iff_compact_closed_tests (X:=Y)).mp hY
+    intro L hL y hy
+    let D : Set X := (A∩C) ∩ p ⁻¹' L
+    have hEq : p '' D = B ∩ L := by
+      ext z
+      constructor
+      · rintro ⟨a,ha,rfl⟩
+        exact ⟨⟨a,ha.1,rfl⟩,ha.2⟩
+      · rintro ⟨⟨a,ha,rfl⟩,hz⟩
+        exact ⟨a,⟨ha,hz⟩,rfl⟩
+    have hsub : closure (B∩L) ⊆ p '' closure D := by
+      apply closure_minimal _ (hc _ isClosed_closure)
+      rw [← hEq]
+      exact image_mono subset_closure
+    obtain ⟨z,hz,rfl⟩ := hsub hy
+    have hzA : z∈A := hA _ (hk L hL)
+      (closure_mono (show D ⊆ A ∩ p ⁻¹' L from fun _ h => ⟨h.1.1,h.2⟩) hz)
+    have hzC : z∈C :=
+      closure_minimal (show D ⊆ C from fun _ h => h.1.2) isClosed_closure hz
+    exact ⟨z,⟨hzA,hzC⟩,rfl⟩
+  have hxB : p x ∉ B := by
+    rintro ⟨z,hz,hzx⟩
+    have hzK : z∈K := hzx
+    exact Set.disjoint_left.mp hdis hz.2 (subset_closure ⟨hz.1,hzK⟩)
+  have ho : IsOpen (U ∩ p ⁻¹' Bᶜ) :=
+    hU.inter (hB.isOpen_compl.preimage hp)
+  apply Filter.mem_of_superset (ho.mem_nhds ⟨hxU,hxB⟩)
+  intro z hz hzA
+  exact hz.2 ⟨z,⟨hzA,subset_closure hz.1⟩,rfl⟩
+
+end PerfectLift
+#print axioms weakAC_perfect_preimage
+end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section RefinedTransfer
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The weak property descends even without closedness of the map:
+the exact needed condition here is reflection of closed preimages. -/
+theorem weakAC_quotient_image [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (hq : ∀ B : Set Y, IsClosed (p ⁻¹' B) → IsClosed B)
+    (hX : WeakAC X) : WeakAC Y := by
+  intro B hB
+  by_contra hn
+  have hfix : Step B ⊆ B := by
+    intro y hy
+    by_contra hnot
+    exact hn ⟨y,hy,hnot⟩
+  apply hB
+  apply hq
+  apply closed_of_step_subset hX
+  intro x hx
+  exact hfix (step_mono (image_pre_sub p B)
+    (step_image_subset p hp _ ⟨x,hx,rfl⟩))
+
+/-- Openness and continuity are equivalent to the exact lifting law
+for closures of saturated sets (the forward direction used below). -/
+theorem closure_preimage_open (p : X → Y) (hp : Continuous p)
+    (ho : IsOpenMap p) (B : Set Y) :
+    closure (p ⁻¹' B) = p ⁻¹' closure B := by
+  apply Subset.antisymm
+  · exact closure_minimal (preimage_mono subset_closure)
+      (isClosed_closure.preimage hp)
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨y,hy,hyB⟩ := mem_closure_iff.mp hx (p '' U) (ho U hU) ⟨x,hxU,rfl⟩
+    obtain ⟨z,hz,rfl⟩ := hy
+    exact ⟨z,hz,hyB⟩
+
+/-- The closure identity itself forces openness, without continuity. -/
+theorem open_of_closure_preimage (p : X → Y)
+    (h : ∀ B : Set Y, p ⁻¹' closure B ⊆ closure (p ⁻¹' B)) :
+    IsOpenMap p := by
+  intro U hU
+  apply isClosed_compl_iff.mp
+  apply isClosed_of_closure_subset
+  intro y hy
+  by_contra hn
+  have hyU : y ∈ p '' U := by
+    by_contra hnot
+    exact hn hnot
+  obtain ⟨x,hx,rfl⟩ := hyU
+  have hcl : x ∈ closure (p ⁻¹' (p '' U)ᶜ) := h _ hy
+  obtain ⟨z,hz,hnz⟩ := mem_closure_iff.mp hcl U hU hx
+  exact hnz ⟨z,hz,rfl⟩
+
+/-- For open maps with compact inverse images of compact sets,
+the one-step operator commutes with inverse image, pointwise. -/
+theorem step_open_perfect_preimage [T2Space X] [T2Space Y] (p : X → Y)
+    (hp : Continuous p) (ho : IsOpenMap p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (B : Set Y) : Step (p ⁻¹' B) = p ⁻¹' Step B := by
+  apply Subset.antisymm
+  · intro x hx
+    exact step_mono (image_pre_sub p B)
+      (step_image_subset p hp _ ⟨x,hx,rfl⟩)
+  · intro x hx
+    obtain ⟨K,hK,hxK⟩ := (step_compact_tests B (p x)).mp hx
+    apply (step_compact_tests (p ⁻¹' B) x).mpr
+    refine ⟨p ⁻¹' K,hk K hK,?_⟩
+    have he := closure_preimage_open p hp ho (B∩K)
+    change x ∈ closure (p ⁻¹' (B∩K))
+    rw [he]
+    exact hxK
+
+/-- Strong AC lifts whenever points have closed neighborhoods
+meeting their own fiber only at that point. In regular spaces this
+holds for discrete fibers, in particular finite fibers. -/
+theorem ac_perfect_discrete_fiber [T2Space X] [T2Space Y]
+    (p : X → Y) (hp : Continuous p) (hc : IsClosedMap p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (hiso : ∀ x : X, ∃ U : Set X, IsOpen U ∧ x∈U ∧
+      ∀ z ∈ closure U, p z = p x → z = x)
+    (hY : AC Y) : AC X := by
+  intro A x hx
+  obtain ⟨U,hU,hxU,hisoU⟩ := hiso x
+  let B : Set Y := p '' (A ∩ closure U)
+  have hxA : x ∈ closure (A ∩ closure U) := by
+    apply mem_closure_iff.mpr
+    intro V hV hxV
+    obtain ⟨z,hz,hzA⟩ := mem_closure_iff.mp hx (V∩U) (hV.inter hU) ⟨hxV,hxU⟩
+    exact ⟨z,hz.1,hzA,subset_closure hz.2⟩
+  have hxB : p x ∈ closure B :=
+    image_closure_subset_closure_image hp ⟨x,hxA,rfl⟩
+  obtain ⟨K,hK,hcl⟩ := (step_compact_tests B (p x)).mp (hY B hxB)
+  let D : Set X := (A ∩ closure U) ∩ p ⁻¹' K
+  have hEq : p '' D = B ∩ K := by
+    ext y
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      exact ⟨⟨z,hz.1,rfl⟩,hz.2⟩
+    · rintro ⟨⟨z,hz,rfl⟩,hzK⟩
+      exact ⟨z,⟨hz,hzK⟩,rfl⟩
+  have hs : closure (B∩K) ⊆ p '' closure D := by
+    apply closure_minimal _ (hc _ isClosed_closure)
+    rw [← hEq]
+    exact image_mono subset_closure
+  obtain ⟨z,hz,hzx⟩ := hs hcl
+  have hzU : z∈closure U :=
+    closure_minimal (show D ⊆ closure U from fun _ h => h.1.2) isClosed_closure hz
+  have he : z=x := hisoU z hzU hzx
+  subst z
+  apply (step_compact_tests A x).mpr
+  exact ⟨p ⁻¹' K,hk K hK,closure_mono (show D ⊆ A ∩ p ⁻¹' K from fun _ h => ⟨h.1.1,h.2⟩) hz⟩
+
+end RefinedTransfer
+#print axioms weakAC_quotient_image
+#print axioms closure_preimage_open
+#print axioms open_of_closure_preimage
+#print axioms step_open_perfect_preimage
+#print axioms ac_perfect_discrete_fiber
+end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section FiberBridge
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A finite cover of each compact fiber induces an open observation
+of the base. Compactness of the base then gives a finite total cover. -/
+theorem compact_preimage_of_closed_fibers (p : X → Y) (hc : IsClosedMap p)
+    (hf : ∀ y : Y, IsCompact (p ⁻¹' {y}))
+    (K : Set Y) (hK : IsCompact K) : IsCompact (p ⁻¹' K) := by
+  classical
+  apply isCompact_iff_finite_subcover.mpr
+  intro I U hU hcover
+  have hw (y : K) : ∃ t : Finset I, p ⁻¹' {y.val} ⊆ ⋃ i∈t, U i := by
+    apply (hf y.val).elim_finite_subcover U hU
+    intro x hx
+    have he : p x = y.val := hx
+    exact hcover (show p x ∈ K from he ▸ y.property)
+  choose t ht using hw
+  let V : K → Set Y := fun y => (p '' (⋃ i∈t y, U i)ᶜ)ᶜ
+  have hV : ∀ y, IsOpen (V y) := by
+    intro y
+    exact (hc _ (isOpen_iUnion (fun i => isOpen_iUnion (fun _ => hU i))).isClosed_compl).isOpen_compl
+  have hyV : ∀ y : K, y.val∈V y := by
+    intro y
+    rintro ⟨x,hx,hxy⟩
+    exact hx (ht y (show x∈p ⁻¹' {y.val} from hxy))
+  have hcov : K ⊆ ⋃ y : K, V y := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,hyV ⟨y,hy⟩⟩
+  obtain ⟨s,hs⟩ := hK.elim_finite_subcover V hV hcov
+  refine ⟨s.biUnion t,?_⟩
+  intro x hx
+  obtain ⟨y,hy⟩ := mem_iUnion.mp (hs hx)
+  obtain ⟨hys,hxV⟩ := mem_iUnion.mp hy
+  have hxu : x∈⋃ i∈t y, U i := by
+    by_contra hn
+    exact hxV ⟨x,hn,rfl⟩
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hxu
+  obtain ⟨hit,hxi⟩ := mem_iUnion.mp hi
+  exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Finset.mem_biUnion.mpr ⟨y,hys,hit⟩,hxi⟩⟩
+
+/-- Standard regularity discharges the explicit local separation premise. -/
+theorem regular_shrink [RegularSpace X] (x : X) (F : Set X)
+    (hF : IsClosed F) (hx : x∉F) :
+    ∃ U : Set X, IsOpen U ∧ x∈U ∧ Disjoint (closure U) F := by
+  obtain ⟨U,hU,hsub⟩ := (hasBasis_opens_closure x).mem_iff.mp
+    (hF.isOpen_compl.mem_nhds hx)
+  exact ⟨U,hU.2,hU.1,Set.disjoint_left.mpr (fun _ ha hb => hsub ha hb)⟩
+
+/-- For regular Hausdorff spaces, WAC is invariant under perfect
+surjections. No compact-preimage or local shrinking assumptions remain. -/
+theorem weakAC_perfect_iff [T2Space X] [RegularSpace X] [T2Space Y]
+    (p : X → Y) (hp : Continuous p) (hc : IsClosedMap p)
+    (hs : Function.Surjective p) (hf : ∀ y : Y, IsCompact (p ⁻¹' {y})) :
+    WeakAC X ↔ WeakAC Y := by
+  constructor
+  · exact weakAC_closed_image p hp hc hs
+  · exact weakAC_perfect_preimage p hp hc (compact_preimage_of_closed_fibers p hc hf)
+      regular_shrink
+
+end FiberBridge
+#print axioms compact_preimage_of_closed_fibers
+#print axioms regular_shrink
+#print axioms weakAC_perfect_iff
+end CompactApprox
