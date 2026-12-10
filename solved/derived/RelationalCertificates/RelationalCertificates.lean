@@ -12535,6 +12535,7 @@ theorem envelope_loss {l u f : P → V} (hf : Admissible l u f)
     have fl := loss_mono (fun q => (sandwich ht).1 (face q)) t
     have fu := loss_mono (fun q => (sandwich ht).2 (face q)) t
     have he := H t hat
+    simp only [Function.comp_apply] at he ⊢
     omega
 
 theorem envelope_criterion {l u f : P → V} (hf : Admissible l u f)
@@ -12636,6 +12637,7 @@ def minPlans (v : F → Option ℕ) : List F → Option ℕ
   | [] => none
   | p::ps => Joint.best (v p) (minPlans v ps)
 
+omit [Fintype F] [DecidableEq F] in
 theorem minPlans_iff (v : F → Option ℕ) (ps : List F) (budget : ℕ) :
     Joint.Within (minPlans v ps) budget ↔
       ∃ p ∈ ps, Joint.Within (v p) budget := by
@@ -12655,8 +12657,13 @@ theorem plan_iff (L f U : F → V) (a h : V) (offered : Finset F)
     exact forall_congr' (fun q => by
       rw [not_and,not_lt])
   unfold plan
-  rw [he]
-  split <;> simp_all [Joint.Within]
+  split
+  · rename_i hp
+    simp only [Joint.Within,he.mp hp.1,hp.2,true_and]
+  · rename_i hn
+    simp only [Joint.Within,false_iff]
+    intro hh
+    exact hn ⟨he.mpr hh.1,hh.2.1⟩
 
 /-- Exact budget iff over all finite read sets, not just candidates.
 The algorithm evaluates one plan per possible omitted face. -/
