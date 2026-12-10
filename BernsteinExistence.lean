@@ -11,7 +11,7 @@ abbrev BigClosed := {F : Set ℝ // IsClosed F ∧ ¬ F.Countable}
 abbrev I := (Cardinal.continuum.{0}).ord.toType
 
 theorem I_card : #I = 𝔠 := by
-  rw [show I = (Cardinal.continuum.{0}).ord.toType from rfl, Ordinal.mk_toType, Cardinal.card_ord]
+  rw [show I = (Cardinal.continuum.{0}).ord.toType from rfl, Cardinal.mk_toType, Cardinal.card_ord]
 
 theorem closed_big_card (F : BigClosed) : #F.val = 𝔠 := by
   apply le_antisymm
@@ -52,7 +52,7 @@ instance : Nonempty BigClosed := ⟨⟨univ,isClosed_univ,Cardinal.not_countable
 theorem enumeration : ∃ F : I → BigClosed, Function.Surjective F := by
   have h : #BigClosed ≤ #I := I_card ▸ family_card
   obtain ⟨e⟩ := (Cardinal.le_def BigClosed I).mp h
-  exact ⟨Function.surjInv e.injective,Function.surjective_surjInv e.injective⟩
+  exact ⟨Function.invFun e, (Function.leftInverse_invFun e.injective).surjective⟩
 
 def used (i : I) (p : ∀ j : I, (j < i) → ℝ × ℝ) : Set ℝ :=
   range (fun j : {j : I // j < i} => (p j.val j.property).1) ∪
@@ -78,11 +78,11 @@ theorem fresh_pair (F : I → BigClosed) (i : I) (p : ∀ j : I, (j < i) → ℝ
     ∃ t : ℝ×ℝ, t.1∈(F i).val ∧ t.2∈(F i).val ∧ t.1≠t.2 ∧
       t.1∉used i p ∧ t.2∉used i p := by
   obtain ⟨x,hx,hxu⟩ := fresh (F i) (used i p) (used_small i p)
-  have hs : #(used i p ∪ {x}) < 𝔠 :=
+  have hs : #(used i p ∪ {x} : Set ℝ) < 𝔠 :=
     (Cardinal.mk_union_le _ _).trans_lt
       (Cardinal.add_lt_of_lt Cardinal.aleph0_le_continuum (used_small i p)
         (by rw [Cardinal.mk_singleton]; exact Cardinal.nat_lt_continuum 1))
-  obtain ⟨y,hy,hyu⟩ := fresh (F i) _ hs
+  obtain ⟨y,hy,hyu⟩ := fresh (F i) (used i p ∪ {x}) hs
   exact ⟨(x,y),hx,hy,fun h => hyu (Or.inr h.symm),hxu,fun h => hyu (Or.inl h)⟩
 
 def pick (F : I → BigClosed) : I → ℝ×ℝ :=
