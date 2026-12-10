@@ -3167,3 +3167,237 @@ end Subspace
 #print axioms convexLocal_of_basis
 #print axioms P26_hereditary
 end OrderedCategory
+
+
+/-! P29: countable ordered carriers and removal of boundary exceptions. -/
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+def Between (S : Set ℝ) : Set ℝ :=
+  {x | ∃ a∈S, ∃ b∈S, a<x ∧ x<b}
+
+def ConvexTrace (A S : Set ℝ) : Prop :=
+  S⊆A ∧ ∀ a∈S, ∀ b∈S, ∀ x∈A, a≤x → x≤b → x∈S
+
+def Low (S : Set ℝ) : Set ℝ := {x∈S | ∀ y∈S, x≤y}
+def High (S : Set ℝ) : Set ℝ := {x∈S | ∀ y∈S, y≤x}
+
+theorem low_countable (S : Set ℝ) : (Low S).Countable :=
+  Set.Subsingleton.countable (fun x hx y hy => le_antisymm (hx.2 y hy.1) (hy.2 x hx.1))
+
+theorem high_countable (S : Set ℝ) : (High S).Countable :=
+  Set.Subsingleton.countable (fun x hx y hy => le_antisymm (hy.2 x hx.1) (hx.2 y hy.1))
+
+theorem between_open (S : Set ℝ) : IsOpen (Between S) := by
+  have he : Between S=⋃ a : S, ⋃ b : S, Ioo a.val b.val := by
+    ext x
+    constructor
+    · rintro ⟨a,ha,b,hb,hax,hxb⟩
+      exact mem_iUnion.mpr ⟨⟨a,ha⟩,mem_iUnion.mpr ⟨⟨b,hb⟩,hax,hxb⟩⟩
+    · intro hx
+      obtain ⟨a,ha⟩ := mem_iUnion.mp hx
+      obtain ⟨b,hb⟩ := mem_iUnion.mp ha
+      exact ⟨a.val,a.property,b.val,b.property,hb.1,hb.2⟩
+  rw [he]
+  exact isOpen_iUnion (fun a => isOpen_iUnion (fun b => isOpen_Ioo))
+
+theorem between_mem {A S : Set ℝ} (h : ConvexTrace A S)
+    {x : ℝ} (hx : x∈A) (hb : x∈Between S) : x∈S := by
+  obtain ⟨a,ha,b,hb,hax,hxb⟩ := hb
+  exact h.2 a ha b hb x hx hax.le hxb.le
+
+theorem between_or_edge {S : Set ℝ} {x : ℝ} (hx : x∈S) :
+    x∈Between S ∨ x∈Low S ∨ x∈High S := by
+  classical
+  by_cases hl : ∃ a∈S, a<x
+  · by_cases hr : ∃ b∈S, x<b
+    · obtain ⟨a,ha,hax⟩ := hl
+      obtain ⟨b,hb,hxb⟩ := hr
+      exact Or.inl ⟨a,ha,b,hb,hax,hxb⟩
+    · exact Or.inr (Or.inr ⟨hx,fun y hy => le_of_not_gt (fun h => hr ⟨y,hy,h⟩)⟩)
+  · exact Or.inr (Or.inl ⟨hx,fun y hy => le_of_not_gt (fun h => hl ⟨y,hy,h⟩)⟩)
+
+theorem between_disjoint {A S T : Set ℝ} (hS : ConvexTrace A S)
+    (hT : ConvexTrace A T) (hd : Disjoint S T) : Disjoint (Between S) (Between T) := by
+  apply Set.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨a,ha,b,hb,hax,hxb⟩ := hx
+  obtain ⟨c,hc,d,hd',hcx,hxd⟩ := hy
+  rcases le_total a c with hac | hca
+  · exact Set.disjoint_left.mp hd (hS.2 a ha b hb c (hT.1 hc) hac (hcx.trans hxb).le) hc
+  · exact Set.disjoint_left.mp hd ha (hT.2 c hc d hd' a (hS.1 ha) hca (hax.trans hxd).le)
+
+def LeftTest (A : Set ℝ) (q : ℚ) : Set ℝ :=
+  Iic (q : ℝ) ∪ ⋃ a : {a ∈ A | (q : ℝ)<a}, Ioi a.val
+
+def RightTest (A : Set ℝ) (q : ℚ) : Set ℝ :=
+  Ici (q : ℝ) ∪ ⋃ a : {a ∈ A | a<(q : ℝ)}, Iio a.val
+
+def TwoSided (A : Set ℝ) : Set ℝ :=
+  ⋂ q : ℚ, LeftTest A q ∩ RightTest A q
+
+theorem leftTest_gdelta (A : Set ℝ) (q : ℚ) : IsGδ (LeftTest A q) :=
+  isClosed_Iic.isGδ.union (isOpen_iUnion (fun _ => isOpen_Ioi)).isGδ
+
+theorem rightTest_gdelta (A : Set ℝ) (q : ℚ) : IsGδ (RightTest A q) :=
+  isClosed_Ici.isGδ.union (isOpen_iUnion (fun _ => isOpen_Iio)).isGδ
+
+theorem twoSided_gdelta (A : Set ℝ) : IsGδ (TwoSided A) :=
+  IsGδ.iInter (fun q => (leftTest_gdelta A q).inter (rightTest_gdelta A q))
+
+theorem left_exception (A : Set ℝ) (q : ℚ) : (A \ LeftTest A q).Countable := by
+  apply Set.Subsingleton.countable
+  intro x hx y hy
+  have hxq : (q : ℝ)<x := lt_of_not_ge (fun h => hx.2 (Or.inl h))
+  have hyq : (q : ℝ)<y := lt_of_not_ge (fun h => hy.2 (Or.inl h))
+  rcases lt_trichotomy x y with h | h | h
+  · exact False.elim (hy.2 (Or.inr (mem_iUnion.mpr ⟨⟨x,hx.1,hxq⟩,h⟩)))
+  · exact h
+  · exact False.elim (hx.2 (Or.inr (mem_iUnion.mpr ⟨⟨y,hy.1,hyq⟩,h⟩)))
+
+theorem right_exception (A : Set ℝ) (q : ℚ) : (A \ RightTest A q).Countable := by
+  apply Set.Subsingleton.countable
+  intro x hx y hy
+  have hxq : x<(q : ℝ) := lt_of_not_ge (fun h => hx.2 (Or.inl h))
+  have hyq : y<(q : ℝ) := lt_of_not_ge (fun h => hy.2 (Or.inl h))
+  rcases lt_trichotomy x y with h | h | h
+  · exact False.elim (hx.2 (Or.inr (mem_iUnion.mpr ⟨⟨y,hy.1,hyq⟩,h⟩)))
+  · exact h
+  · exact False.elim (hy.2 (Or.inr (mem_iUnion.mpr ⟨⟨x,hx.1,hxq⟩,h⟩)))
+
+theorem twoSided_exceptions_countable (A : Set ℝ) : (A \ TwoSided A).Countable := by
+  classical
+  apply (Set.countable_iUnion (fun q : ℚ =>
+    (left_exception A q).union (right_exception A q))).mono
+  rintro x ⟨hx,hn⟩
+  by_contra h
+  apply hn
+  apply mem_iInter.mpr
+  intro q
+  constructor
+  · by_contra hl
+    exact h (mem_iUnion.mpr ⟨q,Or.inl ⟨hx,hl⟩⟩)
+  · by_contra hr
+    exact h (mem_iUnion.mpr ⟨q,Or.inr ⟨hx,hr⟩⟩)
+
+theorem twoSided_left {A : Set ℝ} {x y : ℝ} (hx : x∈TwoSided A)
+    (hy : y<x) : ∃ z∈A, y<z ∧ z<x := by
+  obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn hy
+  rcases (mem_iInter.mp hx q).1 with h | h
+  · exact False.elim (not_le_of_gt hq2 h)
+  · obtain ⟨a,ha⟩ := mem_iUnion.mp h
+    exact ⟨a.val,a.property.1,hq1.trans a.property.2,ha⟩
+
+theorem twoSided_right {A : Set ℝ} {x y : ℝ} (hx : x∈TwoSided A)
+    (hy : x<y) : ∃ z∈A, x<z ∧ z<y := by
+  obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn hy
+  rcases (mem_iInter.mp hx q).2 with h | h
+  · exact False.elim (not_le_of_gt hq1 h)
+  · obtain ⟨a,ha⟩ := mem_iUnion.mp h
+    exact ⟨a.val,a.property.1,ha,a.property.2.trans hq2⟩
+
+section Certificates
+variable {I : Type u} [PartialOrder I]
+def Compatible (i j : I) : Prop := i≤j ∨ j≤i
+
+def MaxChain (M : Set I) : Prop :=
+  (∀ i∈M, ∀ j∈M, Compatible i j) ∧
+    ∀ i, i∈M ∨ ∃ j∈M, ¬ Compatible i j
+
+/-- Exact realization of maximal chains of countably many ordered
+convex carriers. These are precisely the incidence properties
+of node cylinders in a branch-space representation. -/
+structure CarrierModel (A : Set ℝ) (C : I → Set ℝ) : Prop where
+  convex : ∀ i, ConvexTrace A (C i)
+  disjoint : ∀ i j, ¬ Compatible i j → Disjoint (C i) (C j)
+  maximal : ∀ x∈A, MaxChain {i | x∈C i}
+  realize : ∀ M : Set I, MaxChain M → ∃ x∈A, ∀ i, x∈C i ↔ i∈M
+  separate : ∀ x∈A, ∀ y∈A, x≠y → ∃ i, x∈C i ∧ y∉C i
+
+def EdgeSet (C : I → Set ℝ) : Set ℝ := ⋃ i, Low (C i) ∪ High (C i)
+
+theorem edgeSet_countable [Countable I] (C : I → Set ℝ) : (EdgeSet C).Countable :=
+  Set.countable_iUnion (fun i => (low_countable (C i)).union (high_countable (C i)))
+
+def ChainTests (C : I → Set ℝ) : Set ℝ :=
+  ⋂ i, Between (C i) ∪ ⋃ j : {j : I | ¬ Compatible i j}, Between (C j.val)
+
+theorem chainTests_gdelta [Countable I] (C : I → Set ℝ) : IsGδ (ChainTests C) :=
+  IsGδ.iInter (fun i => ((between_open (C i)).union
+    (isOpen_iUnion (fun j => between_open (C j.val)))).isGδ)
+
+theorem chainTests_realize {A : Set ℝ} {C : I → Set ℝ}
+    (h : CarrierModel A C) {x : ℝ}
+    (hx : x∈TwoSided A) (ht : x∈ChainTests C) : x∈A := by
+  classical
+  let M : Set I := {i | x∈Between (C i)}
+  have hm : MaxChain M := by
+    constructor
+    · intro i hi j hj
+      by_contra hn
+      exact Set.disjoint_left.mp (between_disjoint (h.convex i) (h.convex j)
+        (h.disjoint i j hn)) hi hj
+    · intro i
+      rcases mem_iInter.mp ht i with hi | hi
+      · exact Or.inl hi
+      · obtain ⟨j,hj⟩ := mem_iUnion.mp hi
+        exact Or.inr ⟨j.val,hj,j.property⟩
+  obtain ⟨y,hy,he⟩ := h.realize M hm
+  rcases lt_trichotomy x y with hxy | hxy | hyx
+  · obtain ⟨z,hz,hxz,hzy⟩ := twoSided_right hx hxy
+    obtain ⟨i,hiy,hiz⟩ := h.separate y hy z hz (ne_of_gt hzy)
+    obtain ⟨a,ha,b,_,hax,_⟩ := (he i).mp hiy
+    exact False.elim (hiz ((h.convex i).2 a ha y hiy z hz (hax.trans hxz).le hzy.le))
+  · exact hxy ▸ hy
+  · obtain ⟨z,hz,hyz,hzx⟩ := twoSided_left hx hyx
+    obtain ⟨i,hiy,hiz⟩ := h.separate y hy z hz (ne_of_lt hyz)
+    obtain ⟨a,_,b,hb,_,hxb⟩ := (he i).mp hiy
+    exact False.elim (hiz ((h.convex i).2 y hiy b hb z hz hyz.le (hzx.trans hxb).le))
+
+/-- The necessary half of the proposed P29 characterization:
+after deleting countably many boundary points, a countable convex
+maximal-chain carrier model is an actual G-delta of the real line. -/
+theorem carrierModel_countable_repair [Countable I] {A : Set ℝ} {C : I → Set ℝ}
+    (h : CarrierModel A C) : ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  classical
+  let D := (A \ TwoSided A) ∪ (A∩EdgeSet C)
+  have hDc : D.Countable := (twoSided_exceptions_countable A).union
+    ((edgeSet_countable C).mono inter_subset_right)
+  have hDA : D⊆A := union_subset (fun _ hx => hx.1) inter_subset_left
+  have he : A \ D = (TwoSided A ∩ ChainTests C) ∩ (EdgeSet C)ᶜ := by
+    ext x
+    constructor
+    · rintro ⟨hx,hD⟩
+      have hxT : x∈TwoSided A := by
+        by_contra hn
+        exact hD (Or.inl ⟨hx,hn⟩)
+      have hxE : x∉EdgeSet C := fun hE => hD (Or.inr ⟨hx,hE⟩)
+      have hb (i : I) (hi : x∈C i) : x∈Between (C i) := by
+        rcases between_or_edge hi with h' | h' | h'
+        · exact h'
+        · exact False.elim (hxE (mem_iUnion.mpr ⟨i,Or.inl h'⟩))
+        · exact False.elim (hxE (mem_iUnion.mpr ⟨i,Or.inr h'⟩))
+      refine ⟨⟨hxT,mem_iInter.mpr (fun i => ?_)⟩,hxE⟩
+      rcases (h.maximal x hx).2 i with hi | ⟨j,hj,hn⟩
+      · exact Or.inl (hb i hi)
+      · exact Or.inr (mem_iUnion.mpr ⟨⟨j,hn⟩,hb j hj⟩)
+    · rintro ⟨⟨hxT,hxC⟩,hxE⟩
+      have hx := chainTests_realize h hxT hxC
+      refine ⟨hx,?_⟩
+      rintro (hn | hn)
+      · exact hn.2 hxT
+      · exact hxE hn.2
+  refine ⟨D,hDA,hDc,?_⟩
+  rw [he]
+  exact ((twoSided_gdelta A).inter (chainTests_gdelta C)).inter
+    (edgeSet_countable C).isGδ_compl
+end Certificates
+
+#print axioms between_disjoint
+#print axioms twoSided_exceptions_countable
+#print axioms chainTests_realize
+#print axioms carrierModel_countable_repair
+end BranchCategory
