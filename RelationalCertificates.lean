@@ -699,6 +699,7 @@ theorem compact_iff_compressed (K : Set X) :
       apply hbad
       refine ⟨x,hx,?_⟩
       intro A hAF
+      change x ∈ A.val
       rw [← hp A]
       intro hxU
       exact hmiss (mem_iUnion.mpr ⟨pick A,mem_iUnion.mpr
@@ -716,10 +717,11 @@ theorem compact_fiber_realize {Y : Type v} (p : X → Y)
     ∃ x, p x=y ∧ ∀ j, x∈C j :=
   compact_compressed _ (hf y) C hC h
 
+omit [TopologicalSpace X] in
 /-- The compactness principle fails on a punctured decreasing
 closed family exactly when it has no common point. -/
 theorem decreasing_finiteRealizable (K : Set X) (C : ℕ → Set X)
-    (hmono : ∀ n m, n≤m → C m⊆C n)
+    (hmono : ∀ n m : ℕ, n ≤ m → C m ⊆ C n)
     (hne : ∀ n, (K∩C n).Nonempty) :
     FiniteRealizable K C := by
   intro F
@@ -744,8 +746,8 @@ set_option warningAsError true
 universe u v
 variable {I : Type u} {X : Type v} [TopologicalSpace X]
 
-/-- Equal nonempty blocks have their indices in one graph component. -/
 omit [TopologicalSpace X] in
+/-- Equal nonempty blocks have their indices in one graph component. -/
 theorem index_of_equal_block (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
     {i j : I} (he : Block U j = Block U i) :
     j ∈ Component (MeetRel U) i := by
@@ -754,8 +756,8 @@ theorem index_of_equal_block (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
   obtain ⟨k,hk⟩ := mem_iUnion.mp hxi
   exact component_step _ k.property ⟨x,hk,hx⟩
 
-/-- A common integer code is injective on each clopen block. -/
 omit [TopologicalSpace X] in
+/-- A common integer code is injective on each clopen block. -/
 theorem block_codes (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
     (hcount : ∀ i, ({j | (U i ∩ U j).Nonempty} : Set I).Countable) :
     ∃ c : I → ℕ, ∀ i j, Block U i = Block U j → c i = c j → i=j := by
@@ -766,25 +768,26 @@ theorem block_codes (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
     apply (component_countable (MeetRel U) hcount i).mono
     intro j hj
     exact index_of_equal_block U hne (hj.trans hi.symm)
-  let code (b : B) : {i // Block U i=b.val} → ℕ := by
+  have hw (b : B) : ∃ g : I → ℕ, ∀ i j : I,
+      Block U i=b.val → Block U j=b.val → g i=g j → i=j := by
     letI : Countable {i // Block U i=b.val} := (hc b).to_subtype
     letI : Encodable {i // Block U i=b.val} := Encodable.ofCountable _
-    exact Encodable.encode
-  have hinj (b : B) : Function.Injective (code b) := by
-    letI : Countable {i // Block U i=b.val} := (hc b).to_subtype
-    letI : Encodable {i // Block U i=b.val} := Encodable.ofCountable _
-    exact Encodable.encode_injective
+    let g (i : I) := if h : Block U i=b.val then Encodable.encode (⟨i,h⟩ : {i // Block U i=b.val}) else 0
+    refine ⟨g,?_⟩
+    intro i j hi hj he
+    have henc : Encodable.encode (⟨i,hi⟩ : {i // Block U i=b.val}) =
+        Encodable.encode (⟨j,hj⟩ : {i // Block U i=b.val}) := by
+      simpa [g,hi,hj] using he
+    exact congrArg Subtype.val (Encodable.encode_injective henc)
+  choose g hg using hw
   let f (i : I) : B := ⟨Block U i,⟨i,rfl⟩⟩
-  let c (i : I) := code (f i) ⟨i,rfl⟩
+  let c (i : I) := g (f i) i
   refine ⟨c,?_⟩
   intro i j he hc'
   have hB : f i = f j := Subtype.ext he
-  have eqj : c j = code (f i) ⟨j,he.symm⟩ := by
-    unfold c
-    cases hB
-    rfl
-  have h := (hinj (f i)) (hc'.trans eqj)
-  exact congrArg Subtype.val h
+  change g (f i) i = g (f j) j at hc'
+  rw [← hB] at hc'
+  exact hg (f i) i j rfl he.symm hc'
 
 /-- Shrunk star-countable covers admit a locally finite open
 refinement, by first removing the earlier closed witnesses in each
