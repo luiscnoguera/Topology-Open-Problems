@@ -6114,7 +6114,7 @@ theorem countable_cut_probes (hGO : ConvexLocal X)
   let g : M → P := fun V => ⟨(a V,b V),⟨V,rfl⟩⟩
   have hg : Function.Injective g := by
     intro V W h
-    have h' := congrArg Subtype.val h
+    have h' : (a V,b V) = (a W,b W) := congrArg Subtype.val h
     apply Subtype.ext
     rw [he V,he W,congrArg Prod.fst h',congrArg Prod.snd h']
   letI : Countable M := hg.countable
@@ -6128,10 +6128,13 @@ theorem countable_cut_probes (hGO : ConvexLocal X)
       exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmax y hy⟩⟩
     · refine ⟨D,hDA,Set.countable_range _,?_⟩
       intro x hx
-      by_contra h
-      obtain ⟨y,hy,hxy⟩ : ∃ y∈A, x<y := by
-        by_contra hn
+      apply Classical.byContradiction
+      intro h
+      have hex : ∃ y∈A, x<y := by
+        apply Classical.byContradiction
+        intro hn
         exact hmax ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨y,hy,hxy⟩ := hex
       obtain ⟨V,hV,hnd⟩ := hm (Icc x y) ⟨x,hx,y,hy,hxy,rfl⟩
       let t : M := ⟨V,hV⟩
       have ht : b t<x := lt_of_not_ge (fun h' => h ⟨b t,⟨t,rfl⟩,h'⟩)
@@ -6145,10 +6148,13 @@ theorem countable_cut_probes (hGO : ConvexLocal X)
       exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmin y hy⟩⟩
     · refine ⟨E,hEA,Set.countable_range _,?_⟩
       intro x hx
-      by_contra h
-      obtain ⟨y,hy,hyx⟩ : ∃ y∈A, y<x := by
-        by_contra hn
+      apply Classical.byContradiction
+      intro h
+      have hex : ∃ y∈A, y<x := by
+        apply Classical.byContradiction
+        intro hn
         exact hmin ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨y,hy,hyx⟩ := hex
       obtain ⟨V,hV,hnd⟩ := hm (Icc y x) ⟨y,hy,x,hx,hyx,rfl⟩
       let t : M := ⟨V,hV⟩
       have ht : x<a t := lt_of_not_ge (fun h' => h ⟨a t,⟨t,rfl⟩,h'⟩)
@@ -6263,7 +6269,10 @@ theorem ray_crossing_smallDiag (hR : ∀ x : X, IsOpen (Ioi x) ∧ IsOpen (Iio x
     obtain ⟨W,hWo,hWd,hsep⟩ := hW a b hab
     refine ⟨W,hWo,hWd,?_⟩
     intro hp
-    exact hc (hp.mono (fun p h => ⟨h.1.1,hsep p (Or.inl h.2)⟩))
+    apply hc
+    apply hp.mono
+    intro p hmem
+    exact ⟨hmem.1.1,hsep p (Or.inl hmem.2)⟩
 
 omit [TopologicalSpace X] in
 /-- P27 bridge: small diagonal descends to the coarser order
