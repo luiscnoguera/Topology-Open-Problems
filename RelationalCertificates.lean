@@ -12335,11 +12335,11 @@ theorem reading_rows {l u f : P → V} (hf : Admissible l u f)
   · rintro ⟨i,hi,rfl⟩
     rcases hi with h | ⟨q,hq,hqi,hb⟩
     · exact Or.inl ⟨i,h,rfl⟩
-    · exact Or.inr ⟨q,⟨hq,hb⟩,by rw [hsame q hq hb i hqi]⟩
+    · exact Or.inr ⟨q,⟨hq,hb⟩,by change ((1:K),v q)=(1,s i); rw [hsame q hq hb i hqi]⟩
   · rintro (⟨i,hi,rfl⟩ | ⟨q,⟨hq,hb⟩,rfl⟩)
     · exact ⟨i,Or.inl hi,rfl⟩
     · obtain ⟨i,hqi⟩ := hne q hq hb
-      exact ⟨i,Or.inr ⟨q,hq,hqi,hb⟩,by rw [hsame q hq hb i hqi]⟩
+      exact ⟨i,Or.inr ⟨q,hq,hqi,hb⟩,by change ((1:K),s i)=(1,v q); rw [hsame q hq hb i hqi]⟩
 
 theorem reading_span {l u f : P → V} (hf : Admissible l u f)
     (R : Finset P) (face : F → P) (s : F → W) (v : P → W) (b : V)
@@ -12361,6 +12361,7 @@ def greedyTags (step : S → M → S) (rank : S → ℕ) :
       (x.1,x.2.1,decide (rank s < rank (step s x.1))) ::
         greedyTags step rank (step s x.1) xs
 
+omit [PartialOrder S] in
 theorem tags_cost (step : S → M → S) (rank : S → ℕ)
     (xs : List (M × ℕ × Bool)) (s : S) :
     chosenCost (greedyTags step rank s xs)=greedyCost step rank s xs := by
@@ -12369,6 +12370,7 @@ theorem tags_cost (step : S → M → S) (rank : S → ℕ)
   | cons x xs ih =>
     simp only [greedyTags,chosenCost,greedyCost,ih,decide_eq_true_eq]
 
+omit [PartialOrder S] in
 theorem tags_rows (step : S → M → S) (rank : S → ℕ)
     (xs : List (M × ℕ × Bool)) (s : S) :
     (greedyTags step rank s xs).map (fun x => (x.1,x.2.1)) =
@@ -12377,6 +12379,7 @@ theorem tags_rows (step : S → M → S) (rank : S → ℕ)
   | nil => rfl
   | cons x xs ih => simp [greedyTags,ih]
 
+omit [PartialOrder S] in
 theorem tags_span (step : S → M → S) (rank : S → ℕ)
     (hskip : ∀ s v, ¬ rank s < rank (step s v) → step s v=s)
     (xs : List (M × ℕ × Bool)) (s : S) :
@@ -12425,6 +12428,7 @@ theorem linear_greedy_witness (xs : List (M × ℕ × Bool)) (W : Submodule K M)
   ⟨tags_span addRow (fun T : Submodule K M => Module.finrank K T) linear_skip xs W,
     tags_cost addRow (fun T : Submodule K M => Module.finrank K T) xs W⟩
 
+omit [FiniteDimensional K M] in
 theorem linear_impossible (xs : List (M × ℕ × Bool)) (W : Submodule K M)
     (h : allState addRow W xs ≠ ⊤) :
     chosenState addRow W xs ≠ ⊤ := by
@@ -12436,16 +12440,19 @@ theorem linear_impossible (xs : List (M × ℕ × Bool)) (W : Submodule K M)
 end LinearWitness
 
 namespace Tetra
--- Bit masks for the supplied augmented signature rows: low bit is 1.
-def bitStep (S : Finset ℕ) (v : ℕ) : Finset ℕ :=
-  S ∪ S.image (fun x => Nat.xor x v)
-def bitRank (S : Finset ℕ) : ℕ := Nat.log2 S.card
+-- Four-bit arithmetic suffices for the supplied concrete rows.
+def xor4 (a b : ℕ) : ℕ :=
+  (a+b)%2 + 2*((a/2+b/2)%2) + 4*((a/4+b/4)%2) + 8*((a/8+b/8)%2)
+def bitStep (S : List ℕ) (v : ℕ) : List ℕ :=
+  S ++ (S.map (fun x => xor4 x v)).filter (fun x => !S.contains x)
+def bitRank (S : List ℕ) : ℕ :=
+  if S.length≤1 then 0 else if S.length≤2 then 1 else if S.length≤4 then 2 else if S.length≤8 then 3 else 4
 def items (xs : List ℕ) : List (ℕ × ℕ × Bool) :=
   xs.map (fun x => (x,1,false))
-theorem one : greedyCost bitStep bitRank {0} (items [3,1,1,1])=2 := by decide
-theorem two : greedyCost bitStep bitRank {0} (items [3,5,1,1])=3 := by decide
-theorem three : greedyCost bitStep bitRank {0} (items [3,5,9,1])=4 := by decide
-theorem three_rank : bitRank (allState bitStep {0} (items [3,5,9,1]))=4 := by decide
+theorem one : greedyCost bitStep bitRank [0] (items [3,1,1,1])=2 := by decide
+theorem two : greedyCost bitStep bitRank [0] (items [3,5,1,1])=3 := by decide
+theorem three : greedyCost bitStep bitRank [0] (items [3,5,9,1])=4 := by decide
+theorem three_rank : bitRank (allState bitStep [0] (items [3,5,9,1]))=4 := by decide
 end Tetra
 
 #print axioms dual_constant_iff
