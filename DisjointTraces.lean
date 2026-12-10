@@ -274,6 +274,7 @@ theorem D_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
       have hmem : Classical.choose hx ∈ f ⁻¹' V (Classical.choose hx) := by
         rw [he]
         exact hself _
+      change f (Classical.choose hx) ∈ V (Classical.choose hx) at hmem
       exact hh ▸ hmem
     · exact hx
   obtain ⟨D,hDK,hcov⟩ := hD M hM hMx
