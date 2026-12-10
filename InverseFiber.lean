@@ -2542,7 +2542,8 @@ variable {E I : Type*} [LinearOrder E]
 theorem idem_base (p : I → E) (x : Space p) (hx : x*x=x) :
     x=base p x.val.1 := by
   apply Subtype.ext
-  apply Prod.ext rfl
+  apply Prod.ext
+  · rfl
   funext i
   apply nonswap_base
   intro hi
@@ -2567,14 +2568,15 @@ theorem fiber_two (p : I → E) (hp : Function.Injective p) (e : E) :
   classical
   by_cases h : ∃ i, p i=e
   · obtain ⟨i,hi⟩ := h
-    refine ⟨{base p e,mark p i},by simp,?_⟩
-    intro x hx
-    rcases shape p hp x with hh | ⟨j,hj⟩
-    · left; simpa [hx] using hh
-    · have he : x.val.1=p j := congrArg (fun z : Space p => z.val.1) hj
-      have hj' : j=i := hp (he.symm.trans (hx.trans hi.symm))
-      right
-      simpa [hj'] using hj
+    refine ⟨{base p e,mark p i},?_,?_⟩
+    · exact (Finset.card_insert_le _ _).trans (by simp)
+
+    · intro x hx
+      rcases shape p hp x with hh | ⟨j,hj⟩
+      · exact Finset.mem_insert.mpr (Or.inl (by simpa [hx] using hh))
+      · have he : x.val.1=p j := congrArg (fun z : Space p => z.val.1) hj
+        have hj' : j=i := hp (he.symm.trans (hx.trans hi.symm))
+        exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (by simpa [hj'] using hj)))
   · refine ⟨{base p e},by simp,?_⟩
     intro x hx
     rcases shape p hp x with hh | ⟨j,hj⟩
@@ -2639,7 +2641,10 @@ theorem not_relSep (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable 
     obtain ⟨x,hx,hxD⟩ := mem_closure_iff.mp (hcl (mem_univ _)) {mark p i}
       (mark_open p hp i) (mem_singleton _)
     simpa only [mem_singleton_iff.mp hx] using hxD
-  exact hI ((hd.mono hsub).countable_of_injective (marks_injective p hp))
+  letI : Countable (range (mark p)) := (hd.mono hsub).to_subtype
+  let f : I → range (mark p) := fun i => ⟨mark p i,mem_range_self i⟩
+  have hf : Function.Injective f := fun i j h => marks_injective p hp (congrArg Subtype.val h)
+  exact hI hf.countable
 
 end Topology
 #print axioms idem_base
