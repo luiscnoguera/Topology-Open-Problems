@@ -1,0 +1,103 @@
+{
+  "surface": [
+    {
+      "name": "tetrahedron: 3 values, one uncertain edge",
+      "faces": 4,
+      "edges": 6,
+      "admissible": 126,
+      "inspectionSubsets": 32,
+      "observationClasses": 720,
+      "comparisons": 4032,
+      "positive": 102,
+      "actualPersistent": 19,
+      "optimalCostHistogram": {
+        "7": 9,
+        "8": 3,
+        "9": 3,
+        "10": 2,
+        "11": 2,
+        "impossible": 107
+      },
+      "weights": [
+        4,
+        1,
+        3,
+        5,
+        2
+      ],
+      "fills": [
+        1,
+        14
+      ]
+    },
+    {
+      "name": "octahedron: 2 face values, fixed skeleton",
+      "faces": 8,
+      "edges": 12,
+      "admissible": 256,
+      "inspectionSubsets": 256,
+      "observationClasses": 6561,
+      "comparisons": 65536,
+      "positive": 14197,
+      "actualPersistent": 127,
+      "optimalCostHistogram": {
+        "5": 96,
+        "6": 16,
+        "7": 12,
+        "8": 2,
+        "9": 1,
+        "impossible": 129
+      },
+      "weights": [
+        4,
+        1,
+        3,
+        5,
+        2,
+        4,
+        1,
+        3
+      ],
+      "fills": [
+        1,
+        254
+      ]
+    }
+  ],
+  "torus": {
+    "faces": 18,
+    "edges": 27,
+    "fillCount": 0,
+    "dualParityObstruction": true
+  },
+  "correlated": {
+    "allowed": [
+      [
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        2
+      ]
+    ],
+    "coordinateMin": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "allPersistent": true,
+    "possibleUnionBounds": true
+  }
+}
