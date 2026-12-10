@@ -3845,3 +3845,311 @@ theorem countable_repair_scheme {A D : Set ℝ} (hne : A.Nonempty)
 #print axioms refine_partition
 #print axioms countable_repair_scheme
 end BranchCategory
+
+
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- A node is a tagged cell; tags distinguish persistent singleton
+cells at different heights. -/
+def TreeNode (P : ℕ → Set (Set ℝ)) := {p : ℕ × Set ℝ // p.2 ∈ P p.1}
+
+namespace TreeNode
+variable {P : ℕ → Set (Set ℝ)}
+
+def level (t : TreeNode P) : ℕ := t.val.1
+def cell (t : TreeNode P) : Set ℝ := t.val.2
+
+theorem cell_mem (t : TreeNode P) : t.cell ∈ P t.level := t.property
+
+theorem ext_node {t u : TreeNode P} (hl : t.level=u.level) (hc : t.cell=u.cell) :
+    t=u := Subtype.ext (Prod.ext hl hc)
+
+instance : PartialOrder (TreeNode P) where
+  le t u := t.level ≤ u.level ∧ u.cell ⊆ t.cell
+  le_refl _ := ⟨le_rfl,Subset.rfl⟩
+  le_trans _ _ _ h k := ⟨h.1.trans k.1,k.2.trans h.2⟩
+  le_antisymm t u h k := ext_node (le_antisymm h.1 k.1) (Subset.antisymm k.2 h.2)
+
+theorem countable_nodes (A : Set ℝ) (h : Scheme A P) : Countable (TreeNode P) := by
+  letI (n : ℕ) : Countable (P n) := (h.partition n).1.to_subtype
+  let g : TreeNode P → Σ n : ℕ, P n := fun t => ⟨t.level,⟨t.cell,t.cell_mem⟩⟩
+  apply Function.Injective.countable (f := g)
+  intro t u he
+  apply Subtype.ext
+  exact congrArg (fun z : Σ n : ℕ, P n => (z.1,z.2.val)) he
+
+theorem same_level (A : Set ℝ) (h : Scheme A P) {t u : TreeNode P}
+    (hl : t.level=u.level) {x : ℝ} (ht : x∈t.cell) (hu : x∈u.cell) : t=u := by
+  apply ext_node hl
+  by_contra hn
+  have huP : u.cell∈P t.level := hl.symm ▸ u.cell_mem
+  exact Set.disjoint_left.mp ((h.partition t.level).2.1 t.cell_mem huP hn) ht hu
+
+theorem cell_nonempty (A : Set ℝ) (h : Scheme A P) (t : TreeNode P) :
+    (t.cell∩A).Nonempty := ((h.partition t.level).2.2.2 _ t.cell_mem).1
+
+noncomputable def atPoint (A : Set ℝ) (h : Scheme A P) (x : A) (n : ℕ) : TreeNode P :=
+  ⟨(n,Classical.choose ((h.partition n).2.2.1 x.val x.property)),
+    (Classical.choose_spec ((h.partition n).2.2.1 x.val x.property)).1⟩
+
+theorem atPoint_level (A : Set ℝ) (h : Scheme A P) (x : A) (n : ℕ) :
+    (atPoint A h x n).level=n := rfl
+
+theorem atPoint_mem (A : Set ℝ) (h : Scheme A P) (x : A) (n : ℕ) :
+    x.val∈(atPoint A h x n).cell :=
+  (Classical.choose_spec ((h.partition n).2.2.1 x.val x.property)).2
+
+theorem atPoint_eq (A : Set ℝ) (h : Scheme A P) (x : A) (t : TreeNode P)
+    (hx : x.val∈t.cell) : atPoint A h x t.level=t :=
+  same_level A h rfl (atPoint_mem A h x _) hx
+
+theorem atPoint_step (A : Set ℝ) (h : Scheme A P) (x : A) (n : ℕ) :
+    atPoint A h x n ≤ atPoint A h x (n+1) := by
+  let t := atPoint A h x (n+1)
+  obtain ⟨B,hB,hsub⟩ := h.parent n t.cell t.cell_mem
+  let u : TreeNode P := ⟨(n,B),hB⟩
+  have hu : x.val∈u.cell := hsub (subset_closure (atPoint_mem A h x (n+1)))
+  have he : atPoint A h x n=u := same_level A h rfl (atPoint_mem A h x n) hu
+  rw [he]
+  exact ⟨Nat.le_succ _,subset_closure.trans hsub⟩
+
+theorem atPoint_mono (A : Set ℝ) (h : Scheme A P) (x : A) :
+    Monotone (atPoint A h x) := monotone_nat_of_le_succ (atPoint_step A h x)
+
+theorem common_point_compatible (A : Set ℝ) (h : Scheme A P) (x : A)
+    {t u : TreeNode P} (ht : x.val∈t.cell) (hu : x.val∈u.cell) :
+    Compatible t u := by
+  rw [← atPoint_eq A h x t ht,← atPoint_eq A h x u hu]
+  rcases le_total t.level u.level with hl | hl
+  · exact Or.inl (atPoint_mono A h x hl)
+  · exact Or.inr (atPoint_mono A h x hl)
+
+theorem ancestor_unique (A : Set ℝ) (h : Scheme A P) (t : TreeNode P)
+    (n : ℕ) (hn : n≤t.level) :
+    ∃! u : TreeNode P, u.level=n ∧ u≤t := by
+  obtain ⟨x,hxt,hxA⟩ := cell_nonempty A h t
+  let z : A := ⟨x,hxA⟩
+  refine ⟨atPoint A h z n,⟨rfl,?_⟩,?_⟩
+  · rw [← atPoint_eq A h z t hxt]
+    exact atPoint_mono A h z hn
+  · intro u hu
+    exact same_level A h hu.1 (hu.2.2 hxt) (atPoint_mem A h z n)
+
+theorem point_maximal (A : Set ℝ) (h : Scheme A P) (x : A) :
+    MaxChain {t : TreeNode P | x.val∈t.cell} := by
+  constructor
+  · intro t ht u hu
+    exact common_point_compatible A h x ht hu
+  · intro t
+    by_cases ht : x.val∈t.cell
+    · exact Or.inl ht
+    · refine Or.inr ⟨atPoint A h x t.level,atPoint_mem A h x _,?_⟩
+      intro hc
+      apply ht
+      rcases hc with hc | hc
+      · exact hc.2 (atPoint_mem A h x _)
+      · have he : t=atPoint A h x t.level := by
+          obtain ⟨y,hy,_⟩ := cell_nonempty A h t
+          exact same_level A h rfl hy (hc.2 hy)
+        rw [he]
+        exact atPoint_mem A h x _
+
+/-- Maximal chains visit every natural-number level. A bounded
+chain extends by choosing any point of its highest cell. -/
+theorem maximal_visits (A : Set ℝ) (hA : A.Nonempty) (h : Scheme A P)
+    (M : Set (TreeNode P)) (hM : MaxChain M) (n : ℕ) :
+    ∃ t∈M, t.level=n := by
+  classical
+  have addable (s : TreeNode P) (hs : ∀ u∈M, Compatible s u) : s∈M := by
+    rcases hM.2 s with hm | ⟨u,hu,hn⟩
+    · exact hm
+    · exact False.elim (hn (hs u hu))
+  have high (k : ℕ) (t : TreeNode P) (ht : t∈M) (hk : k≤t.level) :
+      ∃ s∈M, s.level=k := by
+    obtain ⟨x,hxt,hxA⟩ := cell_nonempty A h t
+    let z : A := ⟨x,hxA⟩
+    let s := atPoint A h z k
+    have hst : s≤t := by
+      rw [← atPoint_eq A h z t hxt]
+      exact atPoint_mono A h z hk
+    refine ⟨s,addable s (fun u hu => ?_),rfl⟩
+    rcases hM.1 t ht u hu with htu | hut
+    · exact Or.inl (hst.trans htu)
+    · exact common_point_compatible A h z (atPoint_mem A h z k) (hut.2 hxt)
+  induction n with
+  | zero =>
+    by_cases hne : M.Nonempty
+    · obtain ⟨t,ht⟩ := hne
+      exact high 0 t ht (Nat.zero_le _)
+    · obtain ⟨x,hx⟩ := hA
+      refine ⟨atPoint A h ⟨x,hx⟩ 0,addable _ (fun u hu => False.elim (hne ⟨u,hu⟩)),rfl⟩
+  | succ n ih =>
+    by_cases hhigh : ∃ t∈M, n+1≤t.level
+    · obtain ⟨t,ht,hn⟩ := hhigh
+      exact high (n+1) t ht hn
+    · obtain ⟨t,ht,hn⟩ := ih
+      obtain ⟨x,hxt,hxA⟩ := cell_nonempty A h t
+      let z : A := ⟨x,hxA⟩
+      refine ⟨atPoint A h z (n+1),addable _ (fun u hu => ?_),rfl⟩
+      have hul : u.level≤n := by
+        by_contra hbad
+        exact hhigh ⟨u,hu,by omega⟩
+      have hut : u≤t := by
+        rcases hM.1 u hu t ht with hut | htu
+        · exact hut
+        · have htl := htu.1
+          have he : u.level=t.level := by omega
+          have heu : u=t := by
+            obtain ⟨y,hy,_⟩ := cell_nonempty A h u
+            exact same_level A h he hy (htu.2 hy)
+          exact heu.le
+      exact common_point_compatible A h z (atPoint_mem A h z _) (hut.2 hxt)
+
+theorem maximal_realized (A : Set ℝ) (hA : A.Nonempty) (h : Scheme A P)
+    (M : Set (TreeNode P)) (hM : MaxChain M) :
+    ∃ x∈A, ∀ t : TreeNode P, x∈t.cell ↔ t∈M := by
+  classical
+  choose f hf hlev using maximal_visits A hA h M hM
+  have hstep (n : ℕ) : f n≤f (n+1) := by
+    rcases hM.1 (f n) (hf n) (f (n+1)) (hf _) with hs | hs
+    · exact hs
+    · have hl := hs.1
+      rw [hlev,hlev] at hl
+      omega
+  have hmem (n : ℕ) : (f n).cell∈P n := by
+    have hh := (f n).cell_mem
+    rw [hlev n] at hh
+    exact hh
+  obtain ⟨x,hx,_⟩ := h.complete (fun n => (f n).cell) hmem (fun n => (hstep n).2)
+  refine ⟨x,hx.1,fun t => ⟨?_,?_⟩⟩
+  · intro ht
+    have he : t=f t.level := same_level A h (hlev _).symm ht (hx.2 _)
+    exact he.symm ▸ hf _
+  · intro ht
+    have he : t=f t.level := by
+      rcases hM.1 t ht (f t.level) (hf _) with hle | hle
+      · obtain ⟨y,hy,_⟩ := cell_nonempty A h (f t.level)
+        exact same_level A h (hlev _).symm (hle.2 hy) hy
+      · obtain ⟨y,hy,_⟩ := cell_nonempty A h t
+        exact same_level A h (hlev _).symm hy (hle.2 hy)
+    exact he.symm ▸ hx.2 _
+
+theorem point_separated (A : Set ℝ) (h : Scheme A P) (x y : A) (hne : x.val≠y.val) :
+    ∃ t : TreeNode P, x.val∈t.cell ∧ y.val∉t.cell := by
+  classical
+  by_contra hn
+  let f (n : ℕ) := (atPoint A h x n).cell
+  obtain ⟨z,_,hu⟩ := h.complete f (fun n => (atPoint A h x n).cell_mem)
+    (fun n => (atPoint_step A h x n).2)
+  have hx : x.val=z := hu x.val ⟨x.property,atPoint_mem A h x⟩
+  have hy : y.val=z := hu y.val ⟨y.property,fun n => by
+    by_contra hbad
+    exact hn ⟨atPoint A h x n,atPoint_mem A h x n,hbad⟩⟩
+  exact hne (hx.trans hy.symm)
+
+theorem scheme_carrier (A : Set ℝ) (hA : A.Nonempty) (h : Scheme A P) :
+    CarrierModel A (fun t : TreeNode P => A∩t.cell) := by
+  constructor
+  · intro t
+    refine ⟨inter_subset_left,?_⟩
+    intro a ha b hb x hx hax hxb
+    exact ⟨hx,((h.partition t.level).2.2.2 _ t.cell_mem).2.1.out ha.2 hb.2 ⟨hax,hxb⟩⟩
+  · intro t u hn
+    apply Set.disjoint_left.mpr
+    intro x ht hu
+    exact hn (common_point_compatible A h ⟨x,ht.1⟩ ht.2 hu.2)
+  · intro x hx
+    have he : {t : TreeNode P | x∈A∩t.cell}={t : TreeNode P | x∈t.cell} := by
+      ext t
+      exact ⟨fun ht => ht.2,fun ht => ⟨hx,ht⟩⟩
+    rw [he]
+    exact point_maximal A h ⟨x,hx⟩
+  · intro M hM
+    obtain ⟨x,hx,he⟩ := maximal_realized A hA h M hM
+    exact ⟨x,hx,fun t => ⟨fun ht => (he t).mp ht.2,fun ht => ⟨hx,(he t).mpr ht⟩⟩⟩
+  · intro x hx y hy hne
+    obtain ⟨t,ht,hu⟩ := point_separated A h ⟨x,hx⟩ ⟨y,hy⟩ hne
+    exact ⟨t,⟨hx,ht⟩,fun h => hu h.2⟩
+
+end TreeNode
+
+/-- Exact countable maximal-chain carrier characterization, with
+a constructive countable leveled tree in the reverse direction. -/
+theorem countable_carrier_iff (A : Set ℝ) (hA : A.Nonempty) :
+    (∃ (I : Type) (_ : PartialOrder I) (_ : Countable I) (C : I → Set ℝ),
+      CarrierModel A C) ↔ ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  constructor
+  · rintro ⟨I,hI,hIc,C,hC⟩
+    letI := hI
+    letI := hIc
+    exact carrierModel_countable_repair hC
+  · rintro ⟨D,_,hDc,hG⟩
+    obtain ⟨P,hP⟩ := countable_repair_scheme hA hDc hG
+    exact ⟨TreeNode P,inferInstance,TreeNode.countable_nodes A hP,
+      fun t => A∩t.cell,TreeNode.scheme_carrier A hA hP⟩
+
+#print axioms TreeNode.ancestor_unique
+#print axioms TreeNode.maximal_visits
+#print axioms TreeNode.maximal_realized
+#print axioms TreeNode.scheme_carrier
+#print axioms countable_carrier_iff
+end BranchCategory
+
+
+namespace BranchCategory.TreeNode
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+variable {P : ℕ → Set (Set ℝ)}
+
+/-- The sibling ordering is the actual left-to-right ordering
+of disjoint convex real cells, not an arbitrary linear extension. -/
+theorem convex_cells_left {B C : Set ℝ} (hB : OrdConnected B)
+    (hC : OrdConnected C) (hd : Disjoint B C)
+    {x y : ℝ} (hx : x∈B) (hy : y∈C) (hxy : x<y) :
+    ∀ b∈B, ∀ c∈C, b<c := by
+  intro b hb c hc
+  have hxc : x<c := lt_of_not_ge (fun h =>
+    Set.disjoint_left.mp hd hx (hC.out hc hy ⟨h,hxy.le⟩))
+  exact lt_of_not_ge (fun h => Set.disjoint_left.mp hd
+    (hB.out hx hb ⟨hxc.le,h⟩) hc)
+
+def LexBefore (f g : ℕ → TreeNode P) : Prop :=
+  ∃ n : ℕ, (∀ k<n, f k=g k) ∧
+    ∀ b∈(f n).cell, ∀ c∈(g n).cell, b<c
+
+/-- The order of realized points is exactly the lexicographic
+order of their distinct branches. -/
+theorem point_order_iff (A : Set ℝ) (h : Scheme A P) (x y : A) :
+    x.val<y.val ↔ LexBefore (atPoint A h x) (atPoint A h y) := by
+  classical
+  constructor
+  · intro hxy
+    obtain ⟨t,ht,hu⟩ := point_separated A h x y hxy.ne
+    have hex : ∃ n, atPoint A h x n≠atPoint A h y n := by
+      refine ⟨t.level,?_⟩
+      intro he
+      have hxt := atPoint_eq A h x t ht
+      exact hu (hxt ▸ (he.symm ▸ atPoint_mem A h y t.level))
+    let n := Nat.find hex
+    have hne := Nat.find_spec hex
+    have hcne : (atPoint A h x n).cell≠(atPoint A h y n).cell :=
+      fun he => hne (ext_node rfl he)
+    have hd := (h.partition n).2.1 (atPoint A h x n).cell_mem
+      (atPoint A h y n).cell_mem hcne
+    exact ⟨n,fun k hk => by
+      by_contra hbad
+      exact Nat.find_min hex hk hbad,
+      convex_cells_left
+        ((h.partition n).2.2.2 _ (atPoint A h x n).cell_mem).2.1
+        ((h.partition n).2.2.2 _ (atPoint A h y n).cell_mem).2.1
+        hd (atPoint_mem A h x n) (atPoint_mem A h y n) hxy⟩
+  · rintro ⟨n,_,hord⟩
+    exact hord x.val (atPoint_mem A h x n) y.val (atPoint_mem A h y n)
+
+#print axioms convex_cells_left
+#print axioms point_order_iff
+end BranchCategory.TreeNode
