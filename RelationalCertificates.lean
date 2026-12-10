@@ -12068,7 +12068,9 @@ theorem span_iff (s : F → W) (A : Set F)
       refine ⟨φ,hφ,-L (1,0),fun i hi => ?_⟩
       have hh := hzero i hi
       rw [hdec,one_mul] at hh
-      exact eq_neg_of_add_eq_zero_right hh
+      calc
+        φ (s i) = (L (1,0) + φ (s i)) - L (1,0) := by ring
+        _ = -L (1,0) := by rw [hh]; simp
     · obtain ⟨ψ,hψ⟩ := hpos
       exact h ⟨ψ,hψ,0,fun i hi => False.elim (he ⟨i,hi⟩)⟩
 
@@ -12245,7 +12247,7 @@ theorem linear_greedy_optimal (xs : List (M × ℕ × Bool))
     greedyCost addRow (Module.finrank K) W xs ≤ chosenCost xs := by
   apply greedy_optimal_cost addRow (Module.finrank K)
     (fun h => Submodule.finrank_mono h) (fun _ _ => le_sup_left)
-    (fun h _ => sup_le_sup_right h _) row_gain xs hsort W
+    (fun h _ => sup_le_sup h le_rfl) row_gain xs hsort W
   rw [hfinal]
 end LinearScan
 
@@ -12258,4 +12260,193 @@ end LinearScan
 #print axioms greedy_optimal_cost
 #print axioms row_gain
 #print axioms linear_greedy_optimal
+end PersistenceCertificates.RankCycles
+
+
+namespace PersistenceCertificates.RankCycles
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+section Dual
+variable {F P : Type}
+theorem dual_constant_iff (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Joint.Solves adj z x)
+    (face : F → P) (A : Set P) :
+    Joint.DualFills adj z face A ↔ ∃ c : Bool, ∀ i, face i ∉ A → x i=c := by
+  classical
+  constructor
+  · rintro ⟨y,hy,hs⟩
+    rcases two_fillings adj conn o z x y hx hy with he | he
+    · subst y
+      refine ⟨false,fun i hi => ?_⟩
+      cases h : x i
+      · rfl
+      · exact False.elim (hi (hs i h))
+    · refine ⟨true,fun i hi => ?_⟩
+      cases h : x i
+      · exact False.elim (hi (hs i (by simp [he,h])))
+      · rfl
+  · rintro ⟨c,hc⟩
+    cases c
+    · refine ⟨x,hx,fun i hi => ?_⟩
+      by_contra hn
+      have h := hc i hn
+      rw [hi] at h
+      contradiction
+    · refine ⟨fun i => !(x i),Joint.complement_solves hx,fun i hi => ?_⟩
+      by_contra hn
+      have h := hc i hn
+      simp [h] at hi
+end Dual
+
+section ReadingSpan
+variable {P V F W : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+  [DecidableEq P] [AddCommGroup W] [Module K W]
+
+/-- A late read can be represented by one row whenever its face cofaces
+are nonempty and have a common signature. For face reads this holds
+because the only face coface is itself; for surface edges/vertices
+the geometric proof uses the guaranteed birth hypothesis. -/
+theorem reading_rows {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (face : F → P) (s : F → W) (v : P → W) (b : V)
+    (hne : ∀ q∈R, b<f q → ∃ i, q≤face i)
+    (hsame : ∀ q∈R, b<f q → ∀ i, q≤face i → s i=v q) :
+    rows s {i | b < lo (Joint.tight l f R) (face i)} =
+      rows s {i | b < lo l (face i)} ∪
+      rows v {q | q∈R ∧ b<f q} := by
+  rw [excluded_read hf R face b]
+  ext x
+  constructor
+  · rintro ⟨i,hi,rfl⟩
+    rcases hi with h | ⟨q,hq,hqi,hb⟩
+    · exact Or.inl ⟨i,h,rfl⟩
+    · exact Or.inr ⟨q,⟨hq,hb⟩,by rw [hsame q hq hb i hqi]⟩
+  · rintro (⟨i,hi,rfl⟩ | ⟨q,⟨hq,hb⟩,rfl⟩)
+    · exact ⟨i,Or.inl hi,rfl⟩
+    · obtain ⟨i,hqi⟩ := hne q hq hb
+      exact ⟨i,Or.inr ⟨q,hq,hqi,hb⟩,by rw [hsame q hq hb i hqi]⟩
+
+theorem reading_span {l u f : P → V} (hf : Admissible l u f)
+    (R : Finset P) (face : F → P) (s : F → W) (v : P → W) (b : V)
+    (hne : ∀ q∈R, b<f q → ∃ i, q≤face i)
+    (hsame : ∀ q∈R, b<f q → ∀ i, q≤face i → s i=v q) :
+    Submodule.span K (rows s {i | b < lo (Joint.tight l f R) (face i)}) =
+      Submodule.span K (rows s {i | b < lo l (face i)}) ⊔
+      Submodule.span K (rows v {q | q∈R ∧ b<f q}) := by
+  rw [reading_rows hf R face s v b hne hsame,Submodule.span_union]
+end ReadingSpan
+
+section Witness
+variable {M S : Type} [PartialOrder S]
+
+def greedyTags (step : S → M → S) (rank : S → ℕ) :
+    S → List (M × ℕ × Bool) → List (M × ℕ × Bool)
+  | _, [] => []
+  | s, x::xs =>
+      (x.1,x.2.1,decide (rank s < rank (step s x.1))) ::
+        greedyTags step rank (step s x.1) xs
+
+theorem tags_cost (step : S → M → S) (rank : S → ℕ)
+    (xs : List (M × ℕ × Bool)) (s : S) :
+    chosenCost (greedyTags step rank s xs)=greedyCost step rank s xs := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [greedyTags,chosenCost,greedyCost,ih,decide_eq_true_eq]
+
+theorem tags_rows (step : S → M → S) (rank : S → ℕ)
+    (xs : List (M × ℕ × Bool)) (s : S) :
+    (greedyTags step rank s xs).map (fun x => (x.1,x.2.1)) =
+      xs.map (fun x => (x.1,x.2.1)) := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih => simp [greedyTags,ih]
+
+theorem tags_span (step : S → M → S) (rank : S → ℕ)
+    (hskip : ∀ s v, ¬ rank s < rank (step s v) → step s v=s)
+    (xs : List (M × ℕ × Bool)) (s : S) :
+    chosenState step s (greedyTags step rank s xs)=allState step s xs := by
+  induction xs generalizing s with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [greedyTags,chosenState,allState,decide_eq_true_eq]
+    split
+    · exact ih _
+    · rename_i hn
+      rw [hskip _ _ hn]
+      exact ih _
+
+theorem chosen_le_all (step : S → M → S)
+    (hstep : ∀ s v, s≤step s v)
+    (hmono : ∀ {s t}, s≤t → ∀ v, step s v≤step t v)
+    (xs : List (M × ℕ × Bool)) (s t : S) (hst : s≤t) :
+    chosenState step s xs≤allState step t xs := by
+  induction xs generalizing s t with
+  | nil => exact hst
+  | cons x xs ih =>
+    simp only [chosenState,allState]
+    apply ih
+    split
+    · exact hmono hst _
+    · exact hst.trans (hstep _ _)
+
+end Witness
+
+section LinearWitness
+variable {M : Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
+
+theorem linear_skip (W : Submodule K M) (v : M)
+    (h : ¬ Module.finrank K W < Module.finrank K (addRow W v)) :
+    addRow W v=W := by
+  by_contra hn
+  have hlt : W < addRow W v := lt_of_le_of_ne le_sup_left (Ne.symm hn)
+  exact h (Submodule.finrank_lt_finrank_of_lt hlt)
+
+theorem linear_greedy_witness (xs : List (M × ℕ × Bool)) (W : Submodule K M) :
+    chosenState addRow W (greedyTags addRow (Module.finrank K) W xs) =
+      allState addRow W xs ∧
+    chosenCost (greedyTags addRow (Module.finrank K) W xs) =
+      greedyCost addRow (Module.finrank K) W xs :=
+  ⟨tags_span addRow (Module.finrank K) linear_skip xs W,
+    tags_cost addRow (Module.finrank K) xs W⟩
+
+theorem linear_impossible (xs : List (M × ℕ × Bool)) (W : Submodule K M)
+    (h : allState addRow W xs ≠ ⊤) :
+    chosenState addRow W xs ≠ ⊤ := by
+  intro hc
+  have hl := chosen_le_all addRow (fun _ _ => le_sup_left)
+    (fun h _ => sup_le_sup h le_rfl) xs W W le_rfl
+  rw [hc] at hl
+  exact h (top_le_iff.mp hl)
+end LinearWitness
+
+namespace Tetra
+-- Bit masks for the supplied augmented signature rows: low bit is 1.
+def bitStep (S : Finset ℕ) (v : ℕ) : Finset ℕ :=
+  S ∪ S.image (fun x => Nat.xor x v)
+def bitRank (S : Finset ℕ) : ℕ := Nat.log2 S.card
+def items (xs : List ℕ) : List (ℕ × ℕ × Bool) :=
+  xs.map (fun x => (x,1,false))
+theorem one : greedyCost bitStep bitRank {0} (items [3,1,1,1])=2 := by decide
+theorem two : greedyCost bitStep bitRank {0} (items [3,5,1,1])=3 := by decide
+theorem three : greedyCost bitStep bitRank {0} (items [3,5,9,1])=4 := by decide
+theorem three_rank : bitRank (allState bitStep {0} (items [3,5,9,1]))=4 := by decide
+end Tetra
+
+#print axioms dual_constant_iff
+#print axioms reading_rows
+#print axioms reading_span
+#print axioms tags_cost
+#print axioms tags_rows
+#print axioms tags_span
+#print axioms chosen_le_all
+#print axioms linear_skip
+#print axioms linear_greedy_witness
+#print axioms linear_impossible
+#print axioms Tetra.one
+#print axioms Tetra.two
+#print axioms Tetra.three
+#print axioms Tetra.three_rank
 end PersistenceCertificates.RankCycles
