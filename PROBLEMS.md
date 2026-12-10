@@ -107,3 +107,5 @@ P10–P14: [shared literature-based proof and eleven verified structural reducti
 **P34/P35:** any proposed Tychonoff pseudocompact non-2-starcompact example must have uncountable extent, by countable extent -> discretely star-Lindelof (CI 48459011983) and earlier feeble countable-star compression (CI 48448053441). Neither (a) nor separability is needed for the countable extent implication. General problems remain unresolved. P36–41 consistent normal examples do not give a ZFC construction.
 
 **P26 further weakening:** countably compact active-index fibers with closed decreasing tests suffice for G-delta gluing; exact countable-cover/finite-consistency equivalence verified CI 48459265519. General heredity remains unresolved.
+
+**P1012 follow-on:** exact product classification: Hausdorff Y preserves AC in all Hausdorff AC products iff Y is discrete, tested by Cone Y × Y; compact Y iff finite. CI 48460724096, archived CompactApprox. Original P1012 unchanged. **P26:** weak perfection preserved by continuous open finite-to-one surjections, no closedness premise, CI 48460465048; general hereditary problem unresolved.
