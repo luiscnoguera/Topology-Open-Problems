@@ -2492,3 +2492,128 @@ theorem compactCarrier_gdelta_glue (U : I → Set X)
 
 #print axioms compactCarrier_gdelta_glue
 end CategoryWitness
+
+
+namespace ConstraintCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+/-- Countably compact trace, in countable open-cover formulation.
+This concerns the trace topology and does not assume ambient
+compactness. -/
+def CountableCoverCompact (K : Set X) : Prop :=
+  ∀ U : ℕ → Set X, (∀ n, IsOpen (U n)) → K⊆⋃ n, U n →
+    ∃ F : Finset ℕ, K⊆⋃ n∈F, U n
+
+theorem countableCover_of_compact (K : Set X) (hK : IsCompact K) :
+    CountableCoverCompact K := by
+  intro U hU hcov
+  exact hK.elim_finite_subcover U hU hcov
+
+theorem countableCover_iff_compressed (K : Set X) :
+    CountableCoverCompact K ↔
+      ∀ C : ℕ → Set X, (∀ n, IsClosed (C n)) → Compressed K C := by
+  classical
+  constructor
+  · intro h C hC hfin
+    by_contra hn
+    have hcov : K⊆⋃ n, (C n)ᶜ := by
+      intro x hx
+      by_contra hmiss
+      apply hn
+      refine ⟨x,hx,?_⟩
+      intro n
+      by_contra hbad
+      exact hmiss (mem_iUnion.mpr ⟨n,hbad⟩)
+    obtain ⟨F,hF⟩ := h _ (fun n => (hC n).isOpen_compl) hcov
+    obtain ⟨x,hx,hall⟩ := hfin F
+    obtain ⟨n,hn⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨hnF,hxC⟩ := mem_iUnion.mp hn
+    exact hxC (hall n hnF)
+  · intro h U hU hcov
+    by_contra hn
+    let C : ℕ → Set X := fun n => (U n)ᶜ
+    have hfin : FiniteRealizable K C := by
+      intro F
+      by_contra hbad
+      apply hn
+      refine ⟨F,?_⟩
+      intro x hx
+      by_contra hmiss
+      apply hbad
+      refine ⟨x,hx,?_⟩
+      intro n hnF hxU
+      exact hmiss (mem_iUnion.mpr ⟨n,mem_iUnion.mpr ⟨hnF,hxU⟩⟩)
+    obtain ⟨x,hx,hall⟩ := h C (fun n => (hU n).isClosed_compl) hfin
+    obtain ⟨n,hn⟩ := mem_iUnion.mp (hcov hx)
+    exact hall n hn
+
+theorem countableCover_nested_realize (K : Set X) (hK : CountableCoverCompact K)
+    (C : ℕ → Set X) (hC : ∀ n, IsClosed (C n))
+    (hmono : ∀ n m : ℕ, n ≤ m → C m ⊆ C n)
+    (hne : ∀ n, (K∩C n).Nonempty) : Realizable K C :=
+  (countableCover_iff_compressed K).mp hK C hC
+    (decreasing_finiteRealizable K C hmono hne)
+
+#print axioms countableCover_of_compact
+#print axioms countableCover_iff_compressed
+#print axioms countableCover_nested_realize
+end ConstraintCompression
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {I : Type v} [TopologicalSpace X] [TopologicalSpace I]
+
+/-- For a countable family of tests, countably compact witness fibers
+are enough; ambient compactness and finite multiplicity can both be
+dropped. -/
+theorem countableCompactCarrier_gdelta_glue (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i))
+    (hK : ∀ x : X, ConstraintCompression.CountableCoverCompact {i : I | x∈U i})
+    (D : I → Set X) (hsub : ∀ i, D i⊆U i)
+    (V : I → ℕ → Set X) (hV : ∀ i n, IsOpen (V i n))
+    (hclosed : ∀ (x : X) (n : ℕ), IsClosed {i : I | x∈V i n})
+    (hmono : ∀ (i : I) (n m : ℕ), n ≤ m → V i m ⊆ V i n)
+    (he : ∀ i, D i=⋂ n, V i n) :
+    IsGδ (⋃ i, D i) := by
+  let W (n : ℕ) : Set X := ⋃ i, U i ∩ V i n
+  have hW (n : ℕ) : IsOpen (W n) :=
+    isOpen_iUnion (fun i => (hU i).inter (hV i n))
+  have heq : (⋃ i, D i)=⋂ n, W n := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+      exact mem_iInter.mpr (fun n =>
+        mem_iUnion.mpr ⟨i,hsub i hi,mem_iInter.mp (he i ▸ hi) n⟩)
+    · intro hx
+      let K : Set I := {i | x∈U i}
+      let C (n : ℕ) : Set I := {i | x∈V i n}
+      have hn (n : ℕ) : (K∩C n).Nonempty := by
+        obtain ⟨i,hi,hV⟩ := mem_iUnion.mp (mem_iInter.mp hx n)
+        exact ⟨i,hi,hV⟩
+      obtain ⟨i,_,hi⟩ := ConstraintCompression.countableCover_nested_realize
+        K (hK x) C (hclosed x)
+        (fun n m hnm i hi => hmono i n m hnm hi) hn
+      exact mem_iUnion.mpr ⟨i,(he i).symm ▸ mem_iInter.mpr hi⟩
+  refine ⟨range W,?_,Set.countable_range _,?_⟩
+  · rintro O ⟨n,rfl⟩
+    exact hW n
+  · rw [heq]
+    ext x
+    constructor
+    · intro hx
+      apply mem_sInter.mpr
+      rintro O ⟨n,rfl⟩
+      exact mem_iInter.mp hx n
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_sInter.mp hx _ ⟨n,rfl⟩)
+
+#print axioms countableCompactCarrier_gdelta_glue
+end CategoryWitness
