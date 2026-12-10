@@ -2617,3 +2617,184 @@ theorem countableCompactCarrier_gdelta_glue (U : I → Set X)
 
 #print axioms countableCompactCarrier_gdelta_glue
 end CategoryWitness
+
+
+namespace ConstraintCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {X : Type u} {Y : Type v} {I : Type w}
+
+/-- Finite fibers realize all finitely compatible tests, without
+requiring any topology or closedness of the individual tests. -/
+theorem finite_fiber_realize (p : X → Y) (y : Y)
+    (hf : (p ⁻¹' {y}).Finite) (C : I → Set X)
+    (h : FiniteRealizable (p ⁻¹' {y}) C) : Realizable (p ⁻¹' {y}) C := by
+  classical
+  by_contra hn
+  have hw (x : p ⁻¹' {y}) : ∃ i, x.val∉C i := by
+    by_contra hbad
+    apply hn
+    refine ⟨x.val,x.property,?_⟩
+    intro i
+    by_contra hi
+    exact hbad ⟨i,hi⟩
+  choose k hk using hw
+  letI : Fintype (p ⁻¹' {y}) := hf.fintype
+  obtain ⟨x,hx,hall⟩ := h (Finset.univ.image k)
+  exact hk ⟨x,hx⟩ (hall _ (Finset.mem_image.mpr ⟨⟨x,hx⟩,Finset.mem_univ _,rfl⟩))
+
+/-- Unlike compact fibers, finite fibers commute with finite-test
+reconstruction even for nonclosed constraints. -/
+theorem finite_fibers_image_intersection (p : X → Y)
+    (hf : ∀ y, (p ⁻¹' {y}).Finite) (C : I → Set X) :
+    p '' (⋂ i, C i) = ⋂ F : Finset I, p '' (⋂ i∈F, C i) := by
+  ext y
+  constructor
+  · rintro ⟨x,hx,rfl⟩
+    exact mem_iInter.mpr (fun F => ⟨x,mem_iInter.mpr
+      (fun i => mem_iInter.mpr (fun _ => mem_iInter.mp hx i)),rfl⟩)
+  · intro hy
+    have hfin : FiniteRealizable (p ⁻¹' {y}) C := by
+      intro F
+      obtain ⟨x,hx,hxy⟩ := mem_iInter.mp hy F
+      exact ⟨x,hxy,fun i hi => mem_iInter.mp (mem_iInter.mp hx i) hi⟩
+    obtain ⟨x,hxy,hx⟩ := finite_fiber_realize p y (hf y) C hfin
+    exact ⟨x,mem_iInter.mpr hx,hxy⟩
+
+/-- The arbitrary-test identity itself detects finite fibers. A
+family of punctured constraints removes one possible witness at a
+time, and every finite collection is consistent in an infinite fiber. -/
+theorem finite_fibers_iff_all_tests (p : X → Y) :
+    (∀ y, (p ⁻¹' {y}).Finite) ↔
+      ∀ C : X → Set X, p '' (⋂ i, C i) = ⋂ F : Finset X, p '' (⋂ i∈F, C i) := by
+  constructor
+  · intro hf C
+    exact finite_fibers_image_intersection p hf C
+  · intro h y
+    classical
+    by_contra hn
+    let C (i : X) : Set X := {i}ᶜ
+    have hy : y∈⋂ F : Finset X, p '' (⋂ i∈F, C i) := by
+      apply mem_iInter.mpr
+      intro F
+      have hex : ∃ x∈p ⁻¹' {y}, x∉F := by
+        by_contra hbad
+        apply hn
+        apply F.finite_toSet.subset
+        intro x hx
+        by_contra hxF
+        exact hbad ⟨x,hx,hxF⟩
+      obtain ⟨x,hxy,hx⟩ := hex
+      refine ⟨x,mem_iInter.mpr (fun i => mem_iInter.mpr (fun hi => ?_)),hxy⟩
+      intro he
+      have he' : x=i := he
+      exact hx (he'.symm ▸ hi)
+    rw [← h C] at hy
+    obtain ⟨x,hx,_⟩ := hy
+    exact (mem_iInter.mp hx x) rfl
+
+#print axioms finite_fiber_realize
+#print axioms finite_fibers_image_intersection
+#print axioms finite_fibers_iff_all_tests
+end ConstraintCompression
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Finite fibers and open maps preserve countable decreasing
+open-test presentations, with no closed-map premise. -/
+theorem gdelta_image_finite_open (p : X → Y)
+    (ho : IsOpenMap p) (hf : ∀ y, (p ⁻¹' {y}).Finite)
+    (D : Set X) (V : ℕ → Set X) (hV : ∀ n, IsOpen (V n))
+    (he : D=⋂ n, V n) : IsGδ (p '' D) := by
+  obtain ⟨W,hW,hm,hEq⟩ := decreasing_tests V hV
+  have hDW : D=⋂ n, W n := he.trans hEq.symm
+  have heq : p '' D=⋂ n, p '' W n := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact mem_iInter.mpr (fun n => ⟨x,mem_iInter.mp (hDW ▸ hx) n,rfl⟩)
+    · intro hy
+      have hn (n : ℕ) : ((p ⁻¹' {y})∩W n).Nonempty := by
+        obtain ⟨x,hx,hxy⟩ := mem_iInter.mp hy n
+        exact ⟨x,hxy,hx⟩
+      obtain ⟨x,hxy,hx⟩ := ConstraintCompression.finite_fiber_realize p y
+        (hf y) W (ConstraintCompression.decreasing_finiteRealizable _ W hm hn)
+      exact ⟨x,hDW.symm ▸ mem_iInter.mpr hx,hxy⟩
+  refine ⟨range (fun n => p '' W n),?_,Set.countable_range _,?_⟩
+  · rintro O ⟨n,rfl⟩
+    exact ho _ (hW n)
+  · rw [heq]
+    ext y
+    constructor
+    · intro hy
+      apply mem_sInter.mpr
+      rintro O ⟨n,rfl⟩
+      exact mem_iInter.mp hy n
+    · intro hy
+      exact mem_iInter.mpr (fun n => mem_sInter.mp hy _ ⟨n,rfl⟩)
+
+/-- Use a countable family of open sets as an index space, with an
+extra universal test to allow finite and empty families. -/
+theorem gdelta_sequence (D : Set X) (hD : IsGδ D) :
+    ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ D=⋂ n, V n := by
+  classical
+  obtain ⟨T,hT,hTc,he⟩ := hD
+  let J := insert (univ : Set X) T
+  letI : Countable J := (hTc.insert _).to_subtype
+  letI : Nonempty J := ⟨⟨univ,mem_insert _ _⟩⟩
+  obtain ⟨s,hs⟩ := exists_surjective_nat J
+  refine ⟨fun n => (s n).val,?_,?_⟩
+  · intro n
+    change IsOpen (s n).val
+    rcases mem_insert_iff.mp (s n).property with h | h
+    · rw [h]
+      exact isOpen_univ
+    · exact hT _ h
+  · rw [he]
+    ext x
+    constructor
+    · intro hx
+      apply mem_iInter.mpr
+      intro n
+      change x ∈ (s n).val
+      rcases mem_insert_iff.mp (s n).property with h | h
+      · rw [h]
+        exact mem_univ _
+      · exact mem_sInter.mp hx _ h
+    · intro hx
+      apply mem_sInter.mpr
+      intro O hO
+      obtain ⟨n,hn⟩ := hs ⟨O,mem_insert_of_mem _ hO⟩
+      have hm := mem_iInter.mp hx n
+      rw [hn] at hm
+      exact hm
+
+theorem weakPerfect_finite_open_image (p : X → Y) (hc : Continuous p)
+    (ho : IsOpenMap p) (hs : Function.Surjective p)
+    (hf : ∀ y, (p ⁻¹' {y}).Finite) (hX : WeakPerfect X) :
+    WeakPerfect Y := by
+  intro B hB
+  obtain ⟨D,hD,hcl⟩ := hX (p ⁻¹' B) (hB.preimage hc)
+  obtain ⟨V,hV,he⟩ := gdelta_sequence D hD
+  refine ⟨p '' D,gdelta_image_finite_open p ho hf D V hV he,?_⟩
+  apply Subset.antisymm
+  · apply closure_minimal _ hB
+    rintro y ⟨x,hx,rfl⟩
+    change x ∈ p ⁻¹' B
+    exact hcl ▸ subset_closure hx
+  · intro y hy
+    obtain ⟨x,rfl⟩ := hs y
+    have hx : x∈closure D := hcl.symm ▸ hy
+    exact image_closure_subset_closure_image hc ⟨x,hx,rfl⟩
+
+#print axioms gdelta_image_finite_open
+#print axioms gdelta_sequence
+#print axioms weakPerfect_finite_open_image
+end CategoryWitness
