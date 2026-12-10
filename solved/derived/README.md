@@ -98,3 +98,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - P29 integrated ordered tree characterization: [CI 48476586732](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732). [Canonical proof](../P29/README.md). P28 uncountable case now gives an actual OrderedRepresentation, not only an abstract carrier. FiniteConflict four color lemmas [CI 48471058230](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48471058230) archived as general combinatorial tools; P52 is a prior published solution and deprioritized.
 
 - **P28 convex quotient criterion:** [six audited results](RelationalCertificates/README.md), CI 48477458303. Exact height-two nondegeneracy iff plus uncountable P29 transfer; not full classification.
+
+- **P28 graft and P27 diagonal transfer:** fourteen new standard-axiom audits, [CI 48480162033](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033), [details](RelationalCertificates/README.md). P27 [written affirmative argument](../P27/README.md) with two external classical results. P28 general unresolved.
