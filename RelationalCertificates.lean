@@ -8258,11 +8258,14 @@ theorem generic_domain_compresses {X Z : Type*} [TopologicalSpace X] [Topologica
     have hs : ∀ V : Set Z, IsOpen V → f b∈V → f x∈V := by
       intro V hV hv
       have he := hb (f ⁻¹' V) (hV.preimage hf) hv
-      exact he ▸ (mem_univ x)
+      change x∈f ⁻¹' V
+      rw [he]
+      exact mem_univ x
     constructor
     · intro hx
-      by_contra hn
-      exact hZ ⟨f x,f b,hs,W,hW,hx,hn⟩
+      by_cases hn : f b∈W
+      · exact hn
+      · exact False.elim (hZ ⟨f x,f b,hs,W,hW,hx,hn⟩)
     · exact hs W hW
   intro H hH W hW f hf hmem
   by_cases h : f b∈W
@@ -8278,9 +8281,12 @@ theorem generic_domain_compresses {X Z : Type*} [TopologicalSpace X] [Topologica
       rw [he g hg hgb,← he f hf h]
       exact hmem
   · have he : f ⁻¹' W = ∅ := by
-      apply eq_empty_iff_forall_notMem.mpr
-      intro x hx
-      exact h ((hconstant f hf W hW x).1 hx)
+      ext x
+      constructor
+      · intro hx
+        exact False.elim (h ((hconstant f hf W hW x).1 hx))
+      · intro hx
+        exact False.elim hx
     refine ⟨∅,by simp,?_⟩
     intro g hg _
     apply hH.2.1 ∅ (he ▸ hmem) _ (hW.preimage hg) (empty_subset _)
@@ -8293,6 +8299,7 @@ def point {X : Type*} : Space X := none
 
 variable {X : Type*} [TopologicalSpace X]
 
+omit [TopologicalSpace X] in
 theorem add_inj : Function.Injective (@add X) := by
   intro x y h
   exact Option.some.inj h
@@ -8337,9 +8344,11 @@ end GenericExtension
 /-- Universal target detection is exactly existence of a Sierpinski pair,
 provided one nonconsonant space is available (e.g. the classical Q example).
 The negative direction uses no separation assumption on the domain. -/
+universe detectorU
+
 theorem universal_detector_characterization {Z : Type*} [TopologicalSpace Z]
-    {X : Type*} [TopologicalSpace X] (hx : ¬ Consonant X) :
-    (∀ (Y : Type _) [TopologicalSpace Y],
+    {X : Type detectorU} [TopologicalSpace X] (hx : ¬ Consonant X) :
+    (∀ (Y : Type detectorU) [TopologicalSpace Y],
       coTopology Y Z = isTopology Y Z → Consonant Y) ↔ SierpinskiPair Z := by
   classical
   constructor
