@@ -4848,20 +4848,24 @@ theorem branch_cylinder_convex (hT : TreeLike I)
           ((hs'.2 t).mpr (lt_of_le_of_ne h he)).le))
   have had : a=d := by
     rcases hT t a d hat hdt with h | h
-    · by_contra he
+    · apply Classical.byContradiction
+      intro he
       have haN := maximal_downward hT hN hc ((hs'.2 a).mpr (lt_of_le_of_ne h he)).le
       exact sibling_incompatible hs (hN.1 a haN b hb)
-    · by_contra he
-      have hdN := maximal_downward hT hN hb ((hs.2 d).mp (lt_of_le_of_ne h he.symm)).le
+    · apply Classical.byContradiction
+      intro he
+      have hdN := maximal_downward hT hN hb ((hs.2 d).mp (lt_of_le_of_ne h (Ne.symm he))).le
       exact sibling_incompatible hs' (hN.1 c hc d hdN)
   subst d
   have hbc : b=c := by
     rcases hN.1 b hb c hc with h | h
-    · by_contra he
+    · apply Classical.byContradiction
+      intro he
       have hba : b<a := (hs'.2 b).mp (lt_of_le_of_ne h he)
       exact sibling_incompatible hs (Or.inr hba.le)
-    · by_contra he
-      have hca : c<a := (hs.2 c).mpr (lt_of_le_of_ne h he.symm)
+    · apply Classical.byContradiction
+      intro he
+      have hca : c<a := (hs.2 c).mpr (lt_of_le_of_ne h (Ne.symm he))
       exact sibling_incompatible hs' (Or.inl hca.le)
   subst c
   exact hL a b hab hcd
@@ -4891,7 +4895,7 @@ theorem ordered_tree_carrier (A : Set ℝ) (hT : TreeLike I)
         exact ⟨hbA,hbi⟩
       · exact ⟨hx,branch_cylinder_convex hT L hL (f ⟨a,haA⟩).property
           (f ⟨x,hx⟩).property (f ⟨b,hbA⟩).property
-          (horder ⟨a,haA⟩ ⟨x,hx⟩ (lt_of_le_of_ne hax he.symm))
+          (horder ⟨a,haA⟩ ⟨x,hx⟩ (lt_of_le_of_ne hax (Ne.symm he)))
           (horder ⟨x,hx⟩ ⟨b,hbA⟩ (lt_of_le_of_ne hxb he')) hai hbi⟩
   · intro i j hn
     apply Set.disjoint_left.mpr
@@ -4919,12 +4923,13 @@ theorem ordered_tree_carrier (A : Set ℝ) (hT : TreeLike I)
       rw [he]
       exact hi
   · intro x hx y hy hne
-    by_contra hn
-    push_neg at hn
+    apply Classical.byContradiction
+    intro hn
     have hsub : (f ⟨x,hx⟩).val⊆(f ⟨y,hy⟩).val := by
       intro i hi
-      obtain ⟨_,hj⟩ := hn i ⟨hx,hi⟩
-      exact hj
+      apply Classical.byContradiction
+      intro hbad
+      exact hn ⟨i,⟨hx,hi⟩,fun hj => hbad (show i∈(f ⟨y,hy⟩).val from hj.choose_spec)⟩
     have he : (f ⟨x,hx⟩).val=(f ⟨y,hy⟩).val := by
       apply Subset.antisymm hsub
       intro i hi
