@@ -9526,7 +9526,7 @@ If a quotient or fiber contains the whole, do not assert rank decrease
 from proper inclusion: transfer the embedding to a strictly smaller
 decomposition certificate instead. -/
 theorem decomp_suborder_positive {B : Set ℝ} (h : IntDecomp B) :
-    ∀ (A : Set ℝ) (ha : A.Nonempty) (f : A → B), StrictMono f →
+    ∀ (A : Set ℝ) (_ha : A.Nonempty) (f : A → B), StrictMono f →
       ¬ Two A → ¬ Omega A → ¬ OmegaStar A → Representable A := by
   classical
   induction h with
