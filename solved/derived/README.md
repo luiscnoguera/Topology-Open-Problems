@@ -60,3 +60,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Minimal rectangles](RelationalCertificates/README.md): five verified results for P22 (published Gruenhage mechanism); CI 48446470147.
 
 - [Feeble compactness and countable clopen components](RelationalCertificates/README.md): five + six new audited theorems for P22, P34, P35; CI 48448053441.
+
+- [Constraint compression and local finite refinement](RelationalCertificates/README.md): exact finite-intersection compactness equivalence, fiber realization, and P22 locally finite refinement, eight new audits, CI 48449352359.
