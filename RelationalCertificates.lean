@@ -12340,7 +12340,7 @@ theorem bad_constant_iff {F I : Type} [Fintype I] (s : F → I → Bit) :
     rw [aug_apply]
     change -c + combination s v f = 0
     rw [hc]
-    simp
+    exact neg_add_cancel c
 
 theorem empty_index_no_bad {F I : Type} [Fintype I] [IsEmpty I]
     (s : F → I → Bit) : ¬ Bad (augMatrix s) := by
