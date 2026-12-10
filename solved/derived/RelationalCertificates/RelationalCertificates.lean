@@ -2798,3 +2798,372 @@ theorem weakPerfect_finite_open_image (p : X → Y) (hc : Continuous p)
 #print axioms gdelta_sequence
 #print axioms weakPerfect_finite_open_image
 end CategoryWitness
+
+
+/-! P26: complete hereditary weak-perfection attack.
+The central operation selects one point from each maximal disjoint
+convex carrier, then synchronizes countably many levels. -/
+namespace OrderedCategory
+open Set Topology CategoryWitness HereditaryCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u}
+
+theorem maximal_disjoint (S : Set (Set X)) (hne : ∀ O∈S, O.Nonempty) :
+    ∃ M ⊆ S, M.Pairwise Disjoint ∧ ∀ W∈S, ∃ O∈M, ¬ Disjoint W O := by
+  classical
+  let T : Set (Set (Set X)) := {M | M ⊆ S ∧ M.Pairwise Disjoint}
+  have hc : ∀ C ⊆ T, IsChain (fun a b : Set (Set X) => a ⊆ b) C →
+      ∃ B∈T, ∀ A∈C, A⊆B := by
+    intro C hC hchain
+    refine ⟨⋃₀ C,⟨?_,?_⟩,fun A hA => subset_sUnion_of_mem hA⟩
+    · intro O hO
+      obtain ⟨A,hA,hOA⟩ := mem_sUnion.mp hO
+      exact (hC hA).1 hOA
+    · intro O hO P hP hne'
+      obtain ⟨A,hA,hOA⟩ := mem_sUnion.mp hO
+      obtain ⟨B,hB,hPB⟩ := mem_sUnion.mp hP
+      by_cases he : A=B
+      · exact (hC hA).2 hOA (he.symm ▸ hPB) hne'
+      · rcases hchain hA hB he with hab | hba
+        · exact (hC hB).2 (hab hOA) hPB hne'
+        · exact (hC hA).2 hOA (hba hPB) hne'
+  obtain ⟨M,hM⟩ := zorn_subset T hc
+  refine ⟨M,hM.1.1,hM.1.2,?_⟩
+  intro W hW
+  by_contra hn
+  have hd (O : Set X) (hO : O∈M) : Disjoint W O := by
+    by_contra h
+    exact hn ⟨O,hO,h⟩
+  have hI : insert W M ∈ T := by
+    refine ⟨?_,?_⟩
+    · intro O hO
+      rcases mem_insert_iff.mp hO with he | hm
+      · exact he.symm ▸ hW
+      · exact hM.1.1 hm
+    · intro O hO P hP hne'
+      rcases mem_insert_iff.mp hO with he | hm
+      · rcases mem_insert_iff.mp hP with he' | hp
+        · exact False.elim (hne' (he.trans he'.symm))
+        · rw [he]
+          exact hd P hp
+      · rcases mem_insert_iff.mp hP with he | hp
+        · rw [he]
+          exact (hd O hm).symm
+        · exact hM.1.2 hm hp hne'
+  have hback : insert W M ⊆ M := hM.2 hI (subset_insert _ _)
+  obtain ⟨x,hx⟩ := hne W hW
+  exact Set.disjoint_left.mp (hd W (hback (mem_insert _ _))) hx hx
+
+section Topological
+variable [TopologicalSpace X]
+
+theorem disjoint_selection_subsets {I : Type v} (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i)) (hd : ∀ i j, i≠j → Disjoint (U i) (U j))
+    (d : I → X) (hx : ∀ i, d i∈U i) (hp : ∀ x : X, IsGδ ({x} : Set X))
+    (B : Set X) (hB : B⊆range d) : IsGδ B := by
+  classical
+  let A (i : I) : Set X := if d i∈B then {d i} else ∅
+  have hsub (i : I) : A i⊆U i := by
+    unfold A
+    split_ifs
+    · exact singleton_subset_iff.mpr (hx i)
+    · exact empty_subset _
+  have hG (i : I) : IsGδ (A i) := by
+    unfold A
+    split_ifs
+    · exact hp _
+    · exact isOpen_empty.isGδ
+  have h := disjoint_gdelta_glue U hU hd A hsub (fun i => gdelta_sequence _ (hG i))
+  have he : (⋃ i, A i)=B := by
+    ext x
+    constructor
+    · intro hx'
+      obtain ⟨i,hi⟩ := mem_iUnion.mp hx'
+      by_cases hb : d i∈B
+      · have he' : x=d i := by simpa [A,hb] using hi
+        exact he'.symm ▸ hb
+      · simp [A,hb] at hi
+    · intro hx'
+      obtain ⟨i,rfl⟩ := hB hx'
+      exact mem_iUnion.mpr ⟨i,by simp [A,hx']⟩
+  exact he ▸ h
+
+section Ordered
+variable [LinearOrder X]
+
+/-- A single open test can be sampled in disjoint convex carriers.
+Any interval bracketed by two excluded points is hit by the sample
+if its relative trace is nonempty and the test is relatively dense. -/
+theorem convex_test_sample (hGO : ConvexLocal X)
+    (hp : ∀ x : X, IsGδ ({x} : Set X))
+    (C V : Set X) (hV : IsOpen V)
+    (hDense : ∀ O : Set X, IsOpen O → (O∩C).Nonempty → ((O∩C)∩V).Nonempty) :
+    ∃ D : Set X, D⊆C∩V ∧ (∀ B⊆D, IsGδ B) ∧
+      ∀ a b : X, a∉V → b∉V → (Ioo a b∩C).Nonempty → (D∩Ioo a b).Nonempty := by
+  classical
+  let S : Set (Set X) := {O | IsOpen O ∧ OrdConnected O ∧ O⊆V ∧ (O∩C).Nonempty}
+  obtain ⟨M,hM,hd,hm⟩ := maximal_disjoint S (fun O hO =>
+    (hO.2.2.2).mono inter_subset_left)
+  have hw (O : M) : ∃ d : X, d∈O.val ∧ d∈C := (hM O.property).2.2.2
+  choose d hdO hdC using hw
+  let D : Set X := range d
+  refine ⟨D,?_,?_,?_⟩
+  · rintro x ⟨O,rfl⟩
+    exact ⟨hdC O,(hM O.property).2.2.1 (hdO O)⟩
+  · intro B hB
+    exact disjoint_selection_subsets (fun O : M => O.val)
+      (fun O => (hM O.property).1)
+      (fun O P hne => hd O.property P.property (fun he => hne (Subtype.ext he)))
+      d hdO hp B hB
+  · intro a b ha hb hne
+    have hI : IsOpen (Ioo a b) := (hGO.1 a).1.inter (hGO.1 b).2
+    obtain ⟨x,⟨hxI,hxC⟩,hxV⟩ := hDense _ hI hne
+    obtain ⟨W,hW,hxW,hWI,hWc⟩ := hGO.2 x (Ioo a b∩V) (hI.inter hV) ⟨hxI,hxV⟩
+    have hWS : W∈S := ⟨hW,hWc,fun _ h => (hWI h).2,⟨x,hxW,hxC⟩⟩
+    obtain ⟨O,hOM,hnd⟩ := hm W hWS
+    have hmeet : (W∩O).Nonempty := by
+      by_contra h
+      exact hnd (Set.disjoint_left.mpr (fun z hzW hzO => h ⟨z,hzW,hzO⟩))
+    obtain ⟨z,hzW,hzO⟩ := hmeet
+    let j : M := ⟨O,hOM⟩
+    have hz := (hWI hzW).1
+    have hcO := (hM hOM).2.1
+    have hOV := (hM hOM).2.2.1
+    have hleft : a<d j := by
+      by_contra hn
+      exact ha (hOV (hcO.out (hdO j) hzO ⟨le_of_not_gt hn,hz.1.le⟩))
+    have hright : d j<b := by
+      by_contra hn
+      exact hb (hOV (hcO.out hzO (hdO j) ⟨hz.2.le,le_of_not_gt hn⟩))
+    exact ⟨d j,⟨j,rfl⟩,hleft,hright⟩
+
+omit [TopologicalSpace X] in
+/-- Three distinct ordered points admit a sorted triple. -/
+theorem sort_three (S : Set X) (x y z : X) (hx : x∈S) (hy : y∈S) (hz : z∈S)
+    (hxy : x≠y) (hxz : x≠z) (hyz : y≠z) :
+    ∃ a∈S, ∃ b∈S, ∃ c∈S, a<b ∧ b<c := by
+  rcases lt_or_gt_of_ne hxy with hxy' | hyx
+  · rcases lt_or_gt_of_ne hxz with hxz' | hzx
+    · rcases lt_or_gt_of_ne hyz with hyz' | hzy
+      · exact ⟨x,hx,y,hy,z,hz,hxy',hyz'⟩
+      · exact ⟨x,hx,z,hz,y,hy,hxz',hzy⟩
+    · exact ⟨z,hz,x,hx,y,hy,hzx,hxy'⟩
+  · rcases lt_or_gt_of_ne hyz with hyz' | hzy
+    · rcases lt_or_gt_of_ne hxz with hxz' | hzx
+      · exact ⟨y,hy,x,hx,z,hz,hyx,hxz'⟩
+      · exact ⟨y,hy,z,hz,x,hx,hyz',hzx⟩
+    · exact ⟨z,hz,y,hy,x,hx,hzy,hyx⟩
+
+/-- The dense-trace repair principle. It requires neither a
+countable pi-base nor Baire assumptions. The exceptional part of
+each test only sees finitely many sample levels. -/
+theorem repair_dense_tests (hGO : ConvexLocal X)
+    (hp : ∀ x : X, IsGδ ({x} : Set X))
+    (C : Set X) (hC : IsClosed C)
+    (V : ℕ → Set X) (hV : ∀ n, IsOpen (V n))
+    (hm : ∀ n m : ℕ, n ≤ m → V m ⊆ V n)
+    (hDense : ∀ n (O : Set X), IsOpen O → (O∩C).Nonempty → ((O∩C)∩V n).Nonempty)
+    (hE : (⋂ n, V n)⊆C) :
+    ∃ R : Set X, IsGδ R ∧ closure R=C := by
+  classical
+  have hw (n : ℕ) := convex_test_sample hGO hp C (V n) (hV n) (hDense n)
+  choose D hD hG hhit using hw
+  let E : Set X := ⋂ n, V n
+  let B : Set X := ⋃ n, D n
+  let R := E∪B
+  have hfinite (n : ℕ) : IsGδ (B∩(V n)ᶜ) := by
+    have he : B∩(V n)ᶜ = ⋃ k : Fin n, D k.val∩(V n)ᶜ := by
+      ext x
+      constructor
+      · rintro ⟨hx,hxV⟩
+        obtain ⟨k,hxD⟩ := mem_iUnion.mp hx
+        have hk : k<n := by
+          by_contra hn
+          exact hxV (hm n k (le_of_not_gt hn) (hD k hxD).2)
+        exact mem_iUnion.mpr ⟨⟨k,hk⟩,hxD,hxV⟩
+      · intro hx
+        obtain ⟨k,hk,hxV⟩ := mem_iUnion.mp hx
+        exact ⟨mem_iUnion.mpr ⟨k.val,hk⟩,hxV⟩
+    rw [he]
+    exact IsGδ.iUnion (fun k : Fin n => hG k.val _ inter_subset_left)
+  have hR : IsGδ R := by
+    have he : R=⋂ n, (B∩(V n)ᶜ)∪V n := by
+      ext x
+      constructor
+      · rintro (hx | hx)
+        · exact mem_iInter.mpr (fun n => Or.inr (mem_iInter.mp hx n))
+        · exact mem_iInter.mpr (fun n => by
+            by_cases h : x∈V n
+            · exact Or.inr h
+            · exact Or.inl ⟨hx,h⟩)
+      · intro hx
+        by_cases hb : x∈B
+        · exact Or.inr hb
+        · exact Or.inl (mem_iInter.mpr (fun n => by
+            rcases mem_iInter.mp hx n with h | h
+            · exact False.elim (hb h.1)
+            · exact h))
+    rw [he]
+    exact IsGδ.iInter (fun n => (hfinite n).union (hV n).isGδ)
+  refine ⟨R,hR,Subset.antisymm (closure_minimal ?_ hC) ?_⟩
+  · rintro x (hx | hx)
+    · exact hE hx
+    · obtain ⟨n,hn⟩ := mem_iUnion.mp hx
+      exact (hD n hn).1
+  · intro x hxC
+    apply mem_closure_iff.mpr
+    intro O hO hxO
+    by_cases hgood : (O∩E).Nonempty
+    · obtain ⟨y,hyO,hyE⟩ := hgood
+      exact ⟨y,hyO,Or.inl hyE⟩
+    · obtain ⟨U,hU,hxU,hUO,hUc⟩ := hGO.2 x O hO hxO
+      have hexcl (y : X) (hy : y∈U) : ∃ n, y∉V n := by
+        by_contra hn
+        exact hgood ⟨y,hUO hy,mem_iInter.mpr (fun n => by
+          by_contra h
+          exact hn ⟨n,h⟩)⟩
+      obtain ⟨n,hn⟩ := hexcl x hxU
+      obtain ⟨y,⟨hyU,hyC⟩,hyV⟩ := hDense n U hU ⟨x,hxU,hxC⟩
+      have hxy : x≠y := fun he => hn (he.symm ▸ hyV)
+      obtain ⟨m,hm'⟩ := hexcl y hyU
+      let k := max n m
+      obtain ⟨z,⟨hzU,hzC⟩,hzV⟩ := hDense k U hU ⟨x,hxU,hxC⟩
+      have hxz : x≠z := fun he => hn (he.symm ▸ hm n k (le_max_left _ _) hzV)
+      have hyz : y≠z := fun he => hm' (he.symm ▸ hm m k (le_max_right _ _) hzV)
+      obtain ⟨a,ha,b,hb,c,hc,hab,hbc⟩ := sort_three (U∩C) x y z
+        ⟨hxU,hxC⟩ ⟨hyU,hyC⟩ ⟨hzU,hzC⟩ hxy hxz hyz
+      obtain ⟨i,hi⟩ := hexcl a ha.1
+      obtain ⟨j,hj⟩ := hexcl c hc.1
+      let t := max i j
+      have haV : a∉V t := fun h => hi (hm i t (le_max_left _ _) h)
+      have hcV : c∉V t := fun h => hj (hm j t (le_max_right _ _) h)
+      obtain ⟨w,hwD,hwI⟩ := hhit t a c haV hcV ⟨b,⟨hab,hbc⟩,hb.2⟩
+      exact ⟨w,hUO (hUc.out ha.1 hc.1 ⟨hwI.1.le,hwI.2.le⟩),
+        Or.inr (mem_iUnion.mpr ⟨t,hwD⟩)⟩
+
+end Ordered
+end Topological
+
+section Transfer
+variable {Y : Type v} [TopologicalSpace X] [T1Space X]
+    [TopologicalSpace Y] [LinearOrder Y]
+
+/-- No additional trace, category, or cardinality hypothesis:
+a GO subspace of a weakly perfect T1 space is weakly perfect. -/
+theorem weakPerfect_ordered_embedding (f : Y → X) (hf : IsEmbedding f)
+    (hX : WeakPerfect X) (hGO : ConvexLocal Y) : WeakPerfect Y := by
+  intro C hC
+  obtain ⟨D,hD,hcl⟩ := hX (closure (f '' C)) isClosed_closure
+  obtain ⟨V,hV,he⟩ := gdelta_sequence D hD
+  obtain ⟨W,hW,hm,hEq⟩ := decreasing_tests V hV
+  have hDW : D=⋂ n, W n := he.trans hEq.symm
+  let U (n : ℕ) : Set Y := f ⁻¹' W n
+  have hCeq : f ⁻¹' closure (f '' C)=C := by
+    rw [← hf.isInducing.closure_eq_preimage_closure_image,hC.closure_eq]
+  have hp (y : Y) : IsGδ ({y} : Set Y) := by
+    have h := gdelta_preimage f hf.continuous (weakPerfect_gdelta_point hX (f y))
+    have he' : f ⁻¹' ({f y} : Set X) = {y} := by
+      ext z
+      constructor
+      · intro hz
+        exact hf.injective hz
+      · intro hz
+        have hz' : z=y := hz
+        exact congrArg f hz'
+    exact he' ▸ h
+  have hDense (n : ℕ) (O : Set Y) (hO : IsOpen O) (hne : (O∩C).Nonempty) :
+      ((O∩C)∩U n).Nonempty := by
+    obtain ⟨P,hP,hPO⟩ := hf.isInducing.isOpen_iff.mp hO
+    obtain ⟨x,hxO,hxC⟩ := hne
+    have hxP : f x∈P := by
+      change x∈f ⁻¹' P
+      rw [hPO]
+      exact hxO
+    have hxcl : f x∈closure D := hcl.symm ▸ subset_closure ⟨x,hxC,rfl⟩
+    obtain ⟨d,hdP,hdD⟩ := mem_closure_iff.mp hxcl P hP hxP
+    have hdW : d∈W n := mem_iInter.mp (hDW ▸ hdD) n
+    have hdcl : d∈closure (f '' C) := hcl ▸ subset_closure hdD
+    obtain ⟨z,hzPW,hzC⟩ := mem_closure_iff.mp hdcl (P∩W n)
+      (hP.inter (hW n)) ⟨hdP,hdW⟩
+    obtain ⟨y,hyC,rfl⟩ := hzC
+    refine ⟨y,⟨?_,hyC⟩,hzPW.2⟩
+    rw [← hPO]
+    exact hzPW.1
+  have hE : (⋂ n, U n)⊆C := by
+    intro y hy
+    have hyD : f y∈D := hDW.symm ▸ mem_iInter.mpr (fun n => mem_iInter.mp hy n)
+    have h : y∈f ⁻¹' closure (f '' C) := hcl ▸ subset_closure hyD
+    exact hCeq ▸ h
+  exact repair_dense_tests hGO hp C hC U
+    (fun n => (hW n).preimage hf.continuous)
+    (fun n m hnm y hy => hm n m hnm hy) hDense hE
+
+end Transfer
+
+section Subspace
+variable [TopologicalSpace X] [LinearOrder X]
+
+theorem convexLocal_subtype (hGO : ConvexLocal X) (S : Set X) : ConvexLocal S := by
+  constructor
+  · intro x
+    exact ⟨(hGO.1 x.val).1.preimage continuous_subtype_val,
+      (hGO.1 x.val).2.preimage continuous_subtype_val⟩
+  · intro x U hU hx
+    obtain ⟨P,hP,hPU⟩ := isOpen_induced_iff.mp hU
+    have hxP : x.val∈P := by
+      change x∈Subtype.val ⁻¹' P
+      rw [hPU]
+      exact hx
+    obtain ⟨V,hV,hxV,hVP,hVc⟩ := hGO.2 x.val P hP hxP
+    refine ⟨Subtype.val ⁻¹' V,hV.preimage continuous_subtype_val,hxV,?_,?_⟩
+    · intro y hy
+      rw [← hPU]
+      exact hVP hy
+    · constructor
+      intro a ha b hb c hc
+      exact hVc.out ha hb hc
+
+theorem convexLocal_of_basis [T1Space X]
+    (h : ∀ x : X, ∀ U : Set X, IsOpen U → x∈U →
+      ∃ V : Set X, IsOpen V ∧ x∈V ∧ V⊆U ∧ OrdConnected V) : ConvexLocal X := by
+  refine ⟨?_,h⟩
+  intro a
+  constructor
+  · apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    obtain ⟨V,hV,hxV,hsub,hc⟩ := h x ({a}ᶜ) isClosed_singleton.isOpen_compl
+      (show x∈({a}ᶜ : Set X) from ne_of_gt hx)
+    apply Filter.mem_of_superset (hV.mem_nhds hxV)
+    intro y hy
+    by_contra hn
+    exact (hsub (hc.out hy hxV ⟨le_of_not_gt hn,hx.le⟩)) rfl
+  · apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    obtain ⟨V,hV,hxV,hsub,hc⟩ := h x ({a}ᶜ) isClosed_singleton.isOpen_compl
+      (show x∈({a}ᶜ : Set X) from ne_of_lt hx)
+    apply Filter.mem_of_superset (hV.mem_nhds hxV)
+    intro y hy
+    by_contra hn
+    exact (hsub (hc.out hxV hy ⟨hx.le,le_of_not_gt hn⟩)) rfl
+
+/-- P26, in the defining convex-basis formulation of a GO-space. -/
+theorem P26_hereditary [T1Space X]
+    (hGO : ∀ x : X, ∀ U : Set X, IsOpen U → x∈U →
+      ∃ V : Set X, IsOpen V ∧ x∈V ∧ V⊆U ∧ OrdConnected V)
+    (hX : WeakPerfect X) (S : Set X) : WeakPerfect S :=
+  weakPerfect_ordered_embedding (Subtype.val : S → X) IsEmbedding.subtypeVal
+    hX (convexLocal_subtype (convexLocal_of_basis hGO) S)
+
+end Subspace
+
+#print axioms maximal_disjoint
+#print axioms disjoint_selection_subsets
+#print axioms convex_test_sample
+#print axioms repair_dense_tests
+#print axioms weakPerfect_ordered_embedding
+#print axioms convexLocal_subtype
+#print axioms convexLocal_of_basis
+#print axioms P26_hereditary
+end OrderedCategory
