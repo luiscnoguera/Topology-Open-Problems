@@ -23,3 +23,7 @@ The result relates the problem to the obstruction-closure machinery used for P10
 - AC lifts if every point has a closed local neighborhood isolating it within its own fiber (ac_perfect_discrete_fiber). A regular Hausdorff domain and finite fibers supply this condition; the final finite-fiber wrapper is a follow-up. No claim that AC lifts through arbitrary perfect surjections, or that the saturated identity alone applies to arbitrary subsets.
 
 These are derived theorems, not new numbered problem resolutions or claims of scientific priority.
+
+## Finite-fiber AC equivalence (verified)
+
+[CI 48444563689](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444563689) at commit 908dd9bbef4742ad7581cce02747db4a8d1b0411, blob d63a8e9fe94dac389f26a932072067d92d97487c. Two new theorems, clean audits: ac_finite_perfect_iff establishes AC(X) iff AC(Y) for continuous closed finite-to-one surjections from regular Hausdorff X to Hausdorff Y; regularity separates each point from its finite punctured fiber, and finite fibers are compact. step_open_closed_fibers discharges compact-preimage premise in the pointwise saturated Step identity for continuous open closed maps with compact fibers. Arbitrary perfect-map AC lifting is a different question; fan-product counterexample under investigation.
