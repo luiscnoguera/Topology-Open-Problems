@@ -13,6 +13,8 @@ Las pruebas de P1004, P1012, P19 y P18 se desarrollaron en este proyecto y pasar
 | 3 | [P19](P19/README.md) — espacios de Souslin | Negativo, cortes numerables fuera de la diagonal | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678); prioridad pendiente |
 | 4 | [P18](P18/README.md) — separabilidad fuera de la diagonal | Contraejemplo compacto lexicográfico | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712); prioridad pendiente |
 | 5 | [P20](P20/README.md) — cubierta rectangular fuera de la diagonal | Afirmativo en ZFC; combinación de ingredientes publicados, prioridad no establecida | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| 6 | [P26](P26/README.md) — herencia de perfección débil | Afirmativo en ZFC | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
+| 7 | [P29](P29/README.md) — árboles numerables | Caracterización Gδ más excepciones numerables | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732), no vacío; prioridad pendiente |
 
 ### Soluciones anteriores — resultados de la literatura
 
