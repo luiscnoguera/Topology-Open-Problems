@@ -2407,7 +2407,7 @@ theorem meager_piBase_dense_gdelta (P : ℕ → Set X)
   have hG (n : ℕ) : IsGδ ((F n∩D) ∪ (F n)ᶜ) := by
     have hfinite (S : Finset X) : IsGδ (↑S : Set X) := by
       induction S using Finset.induction_on with
-      | empty => simpa using (isOpen_empty : IsOpen (∅ : Set X)).isGδ
+      | empty => simp
       | insert a s ha ih =>
         rw [Finset.coe_insert, ← singleton_union]
         exact (hp a).union ih
@@ -2433,4 +2433,62 @@ theorem meager_piBase_dense_gdelta (P : ℕ → Set X)
 #print axioms decreasing_tests
 #print axioms pointFinite_gdelta_glue_general
 #print axioms meager_piBase_dense_gdelta
+end CategoryWitness
+
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {I : Type v} [TopologicalSpace X] [TopologicalSpace I]
+
+/-- Compactness of the active witness fiber replaces finite
+multiplicity. The previously verified finite-realizability theorem
+is applied on the index space, not on the original space. -/
+theorem compactCarrier_gdelta_glue (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i))
+    (hK : ∀ x : X, IsCompact {i : I | x∈U i})
+    (D : I → Set X) (hsub : ∀ i, D i⊆U i)
+    (V : I → ℕ → Set X) (hV : ∀ i n, IsOpen (V i n))
+    (hclosed : ∀ (x : X) (n : ℕ), IsClosed {i : I | x∈V i n})
+    (hmono : ∀ (i : I) (n m : ℕ), n ≤ m → V i m ⊆ V i n)
+    (he : ∀ i, D i=⋂ n, V i n) :
+    IsGδ (⋃ i, D i) := by
+  let W (n : ℕ) : Set X := ⋃ i, U i ∩ V i n
+  have hW (n : ℕ) : IsOpen (W n) :=
+    isOpen_iUnion (fun i => (hU i).inter (hV i n))
+  have heq : (⋃ i, D i)=⋂ n, W n := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+      exact mem_iInter.mpr (fun n =>
+        mem_iUnion.mpr ⟨i,hsub i hi,mem_iInter.mp (he i ▸ hi) n⟩)
+    · intro hx
+      let K : Set I := {i | x∈U i}
+      let C (n : ℕ) : Set I := {i | x∈V i n}
+      have hn (n : ℕ) : (K∩C n).Nonempty := by
+        obtain ⟨i,hi,hV⟩ := mem_iUnion.mp (mem_iInter.mp hx n)
+        exact ⟨i,hi,hV⟩
+      have hf : ConstraintCompression.FiniteRealizable K C :=
+        ConstraintCompression.decreasing_finiteRealizable K C
+          (fun n m hnm i hi => hmono i n m hnm hi) hn
+      obtain ⟨i,_,hi⟩ :=
+        ConstraintCompression.compact_compressed K (hK x) C (hclosed x) hf
+      exact mem_iUnion.mpr ⟨i,(he i).symm ▸ mem_iInter.mpr hi⟩
+  refine ⟨range W,?_,Set.countable_range _,?_⟩
+  · rintro O ⟨n,rfl⟩
+    exact hW n
+  · rw [heq]
+    ext x
+    constructor
+    · intro hx
+      apply mem_sInter.mpr
+      rintro O ⟨n,rfl⟩
+      exact mem_iInter.mp hx n
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_sInter.mp hx _ ⟨n,rfl⟩)
+
+#print axioms compactCarrier_gdelta_glue
 end CategoryWitness
