@@ -5156,7 +5156,7 @@ variable {A : Set ℝ} {J : Type} [LinearOrder J]
 /-- A tree of height two: the roots are quotient classes, leaves
 are the points of A. Keeping the quotient map in the type
 makes the tree order canonical. -/
-def Node (q : A → J) := Sum J A
+def Node (_q : A → J) := Sum J A
 
 def root (q : A → J) (j : J) : Node q := Sum.inl j
 def leaf (q : A → J) (x : A) : Node q := Sum.inr x
@@ -5180,11 +5180,13 @@ def rank {q : A → J} : Node q → ℕ
   | Sum.inl _ => 0
   | Sum.inr _ => 1
 
+omit [LinearOrder J] in
 theorem strict_rank {q : A → J} {a b : Node q} (h : a<b) : rank a<rank b := by
   have hle := h.le
   have hn := h.ne
   cases a <;> cases b <;> simp_all [rank,LE.le,Below]
 
+omit [LinearOrder J] in
 theorem treeLike (q : A → J) : TreeLike (Node q) := by
   intro t a b ha hb
   cases t <;> cases a <;> cases b <;>
@@ -5293,6 +5295,7 @@ theorem root_leaf_not_sibling (q : A → J) (j : J) (x : A) :
   have ht : root q (q x) < leaf q x := lt_of_le_of_ne rfl (by simp [root,leaf])
   exact Nat.not_lt_zero _ (strict_rank ((h.2 _).mpr ht))
 
+omit [LinearOrder J] in
 theorem sibling_leaf_fiber (q : A → J) {x y : A} (h : Sibling (leaf q x) (leaf q y)) :
     q x=q y := by
   have ht : root q (q x) < leaf q x := lt_of_le_of_ne rfl (by simp [root,leaf])
@@ -5303,7 +5306,8 @@ noncomputable def equivBranches (q : A → J) (hne : A.Nonempty) (hs : Function.
   Equiv.ofBijective (fun x => ⟨PairBranch q x,pair_maximal q x⟩) (by
     constructor
     · intro x y he
-      have hm : leaf q x∈PairBranch q y := congrArg Subtype.val he ▸ Or.inr rfl
+      have he' : PairBranch q x=PairBranch q y := congrArg Subtype.val he
+      have hm : leaf q x∈PairBranch q y := he' ▸ (show leaf q x∈PairBranch q x from Or.inr rfl)
       rcases hm with h | h
       · exact False.elim (Sum.inr_ne_inl h)
       · exact Sum.inr.inj h
@@ -5334,7 +5338,7 @@ theorem ordered_representation (q : A → J) (hne : A.Nonempty)
   refine ⟨⟨?_,treeLike q,?_,?_,?_⟩,equivBranches q hne hs,order_iff q hm⟩
   · exact (InvImage.wf rank Nat.lt_wfRel.wf).mono (fun _ _ h => strict_rank h)
   · intro a b h
-    cases a <;> cases b <;> simp_all [Left]
+    cases a <;> cases b <;> simp_all [Left] <;> exact le_of_lt h
   · intro a b h
     cases a with
     | inl i =>
@@ -5372,7 +5376,7 @@ theorem no_copy (q : A → J) (hne : A.Nonempty)
       · have h := hs x x₀ hx
         rw [he] at h
         cases hx' : f x with
-        | inl k => exact ⟨k,hx'⟩
+        | inl k => exact ⟨k,rfl⟩
         | inr y =>
           rw [hx'] at h
           exact False.elim (root_leaf_not_sibling q j y ⟨h.1.symm,fun t => (h.2 t).symm⟩)
@@ -5393,7 +5397,7 @@ theorem no_copy (q : A → J) (hne : A.Nonempty)
           exact False.elim (root_leaf_not_sibling q j z h)
         | inr y =>
           rw [hx'] at h
-          exact ⟨y,hx',sibling_leaf_fiber q h⟩
+          exact ⟨y,rfl,sibling_leaf_fiber q h⟩
     choose g hg hq using hw
     apply hF (q z)
     refine ⟨g,fun x y h => hf ((hg x).trans ((congrArg (leaf q) h).trans (hg y).symm)),hq,?_⟩
