@@ -1946,3 +1946,77 @@ theorem lindelof_image_trace_lift {Y : Type*} [TopologicalSpace Y]
 #print axioms regular_hereditary_perfect
 #print axioms lindelof_image_trace_lift
 end HereditaryCompression
+
+
+namespace HereditaryCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem perfect_embedding (f : Y → X) (hf : IsEmbedding f)
+    (hp : Perfect X) : Perfect Y := by
+  intro A hA
+  have he : f ⁻¹' closure (f '' A)=A := by
+    rw [← hf.isInducing.closure_eq_preimage_closure_image,hA.closure_eq]
+  rw [← he]
+  exact CategoryWitness.gdelta_preimage f hf.continuous (hp _ isClosed_closure)
+
+/-- Weak perfection already implies countable pseudocharacter at
+every point; in ordered spaces this suffices for first countability. -/
+omit [TopologicalSpace Y] in
+theorem weakPerfect_gdelta_point [T1Space X] (h : CategoryWitness.WeakPerfect X)
+    (x : X) : IsGδ ({x} : Set X) := by
+  obtain ⟨D,hD,hcl⟩ := h {x} isClosed_singleton
+  have hsub : D⊆{x} := hcl ▸ subset_closure
+  have hx : x∈D := by
+    by_contra hn
+    have he : D=∅ := by
+      apply eq_empty_iff_forall_notMem.mpr
+      intro y hy
+      have he : y=x := hsub hy
+      exact hn (he ▸ hy)
+    rw [he,closure_empty] at hcl
+    exact (show x∉(∅ : Set X) by simp) (hcl.symm ▸ mem_singleton x)
+  have he : D={x} := Subset.antisymm hsub (singleton_subset_iff.mpr hx)
+  exact he ▸ hD
+
+theorem weakPerfect_go_countable_base {L : Type u} [LinearOrder L] [TopologicalSpace L]
+    [T1Space L] (hGO : ConvexLocal L) (hp : CategoryWitness.WeakPerfect L)
+    (x : L) :
+    ∃ B : Set (Set L), B.Countable ∧ (∀ V∈B, IsOpen V ∧ x∈V) ∧
+      ∀ U : Set L, IsOpen U → x∈U → ∃ V∈B, V⊆U :=
+  gdelta_point_countable_base hGO x (weakPerfect_gdelta_point hp x)
+
+end HereditaryCompression
+
+namespace MonotoneCompression
+open Set Topology HereditaryCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- P14 reduction: the only imported assertion is Gruenhage's
+first-countable Lindelof GO theorem, expressed for the subspace Y. -/
+theorem P14_of_firstCountable_lindelof [LinearOrder Y] [T1Space Y]
+    (f : Y → X) (hf : IsEmbedding f)
+    (hopen : ∀ U : Set Y, IsOpen U → ∃ V : Set X, IsOpen V ∧ f ⁻¹' V=U)
+    (hX : MonotoneLindelof X) (hp : Perfect X)
+    (hGO : ConvexLocal Y)
+    (hGruenhage : LindelofTrace (univ : Set Y) →
+      (∀ x : Y, ∃ B : Set (Set Y), B.Countable ∧
+        (∀ V∈B, IsOpen V ∧ x∈V) ∧
+        ∀ U : Set Y, IsOpen U → x∈U → ∃ V∈B, V⊆U) →
+      MonotoneLindelof Y) : MonotoneLindelof Y := by
+  apply hGruenhage
+  · exact lindelof_image_trace_lift f
+      (perfect_hereditary_trace (monotone_lindelof_trace hX) hp (range f)) hopen
+  · exact perfect_go_countable_base hGO (perfect_embedding f hf hp)
+
+#print axioms HereditaryCompression.perfect_embedding
+#print axioms HereditaryCompression.weakPerfect_gdelta_point
+#print axioms HereditaryCompression.weakPerfect_go_countable_base
+#print axioms P14_of_firstCountable_lindelof
+end MonotoneCompression
