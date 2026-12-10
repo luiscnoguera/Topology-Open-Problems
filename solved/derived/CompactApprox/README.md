@@ -11,3 +11,15 @@ Let Q(A) be the set of points witnessed by countable subsets of A. Q is idempote
 The result relates the problem to the obstruction-closure machinery used for P1004 and to compact witnesses used for Efimov and D-spaces. It is a reduction and exclusion criterion, not a new solution or priority claim.
 
 [Lean](CompactApprox.lean) · [CI 48406667631](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48406667631), commit 70b0631d9bb477898b12f511a6ed97723a980e60. Five audited results, only propext, Classical.choice, Quot.sound; no sorryAx. Exact statements: ac_iff_idempotent, weakAC_iff_compact_closed_tests, countStep_idempotent, weakAC_omegaBounded_countTight, compact_count_tightness_of_weakAC.
+
+## Compact approximation under maps (verified)
+
+[CI 48444050145](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444050145), commit 4fda626ca8e2248949b0e9af2c93fe6c0e0da3aa, exact source blob 6f52863985a669c97e154779bc0bc13e5d53e451. Nineteen audit prints (five previous and fourteen new), standard axioms only. Earlier failed runs superseded.
+
+- Continuous maps to Hausdorff targets transport compact approximation witnesses. AC descends under continuous closed surjections; WAC descends under any continuous map reflecting closed preimages (in particular Hausdorff quotient maps).
+- For a continuous closed surjection with compact inverse images of compact sets, between Hausdorff spaces, the image of Step of the inverse image of B equals Step B. If the map is also open, the stronger pointwise inverse-image identity holds. The closure lifting inclusion for every set characterizes openness (continuity gives the other inclusion).
+- A closed map with compact fibers has compact inverse images of compact sets: finite fiber covers give universal observations open in the base, and compactness compresses these observations. This is the same finite witness mechanism as the D-kernel transfer and the P20 residual-cover proof.
+- **WAC is invariant under perfect surjections from regular Hausdorff spaces to Hausdorff spaces** (weakAC_perfect_iff). The lift uses local regular shrinking away from the compact fiber trace and the compact closed-test criterion. No separate shrinking or compact-preimage premises remain.
+- AC lifts if every point has a closed local neighborhood isolating it within its own fiber (ac_perfect_discrete_fiber). A regular Hausdorff domain and finite fibers supply this condition; the final finite-fiber wrapper is a follow-up. No claim that AC lifts through arbitrary perfect surjections, or that the saturated identity alone applies to arbitrary subsets.
+
+These are derived theorems, not new numbered problem resolutions or claims of scientific priority.
