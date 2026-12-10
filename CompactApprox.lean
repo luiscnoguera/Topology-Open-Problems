@@ -150,6 +150,10 @@ universe v
 section MapTransfer
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
+private theorem image_pre_sub (p : X → Y) (B : Set Y) : p '' (p ⁻¹' B) ⊆ B := by
+  rintro _ ⟨x,hx,rfl⟩
+  exact hx
+
 /-- A continuous map transports every compact approximation witness. -/
 theorem step_image_subset [T2Space Y] (p : X → Y) (hp : Continuous p)
     (A : Set X) : p '' Step A ⊆ Step (p '' A) := by
@@ -165,7 +169,7 @@ theorem image_closure_preimage (p : X → Y) (hp : Continuous p)
     p '' closure (p ⁻¹' B) = closure B := by
   apply Subset.antisymm
   · exact (image_closure_subset_closure_image hp).trans
-      (closure_mono (fun _ ⟨x,hx,rfl⟩ => hx))
+      (closure_mono (image_pre_sub p B))
   · apply closure_minimal _ (hc _ isClosed_closure)
     intro y hy
     obtain ⟨x,rfl⟩ := hs y
@@ -179,7 +183,7 @@ theorem step_perfect_exact [T2Space X] [T2Space Y] (p : X → Y)
     (B : Set Y) : p '' Step (p ⁻¹' B) = Step B := by
   apply Subset.antisymm
   · exact (step_image_subset p hp _).trans
-      (step_mono (fun _ ⟨x,hx,rfl⟩ => hx))
+      (step_mono (image_pre_sub p B))
   · intro y hy
     obtain ⟨K,hK,hyK⟩ := (step_compact_tests B y).mp hy
     rw [← image_closure_preimage p hp hc hs (B∩K)] at hyK
@@ -198,7 +202,7 @@ theorem weakAC_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
     exact hn ⟨y,hy,hnot⟩
   have hpre : Step (p ⁻¹' B) ⊆ p ⁻¹' B := by
     intro x hx
-    exact ht (step_mono (fun _ ⟨z,hz,rfl⟩ => hz)
+    exact ht (step_mono (image_pre_sub p B)
       (step_image_subset p hp _ ⟨x,hx,rfl⟩))
   have hcl := hc _ (closed_of_step_subset hX _ hpre)
   have he : p '' (p ⁻¹' B) = B := by
@@ -218,7 +222,7 @@ theorem ac_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
   intro B y hy
   rw [← image_closure_preimage p hp hc hs B] at hy
   obtain ⟨x,hx,rfl⟩ := hy
-  exact step_mono (fun _ ⟨z,hz,rfl⟩ => hz)
+  exact step_mono (image_pre_sub p B)
     (step_image_subset p hp _ ⟨x,hX _ hx,rfl⟩)
 
 end MapTransfer
