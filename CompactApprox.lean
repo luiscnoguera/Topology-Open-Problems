@@ -142,3 +142,89 @@ theorem compact_count_tightness_of_weakAC [T1Space X]
 #print axioms weakAC_omegaBounded_countTight
 #print axioms compact_count_tightness_of_weakAC
 end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+universe v
+section MapTransfer
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A continuous map transports every compact approximation witness. -/
+theorem step_image_subset [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (A : Set X) : p '' Step A ⊆ Step (p '' A) := by
+  rintro _ ⟨x,⟨B,hBA,hB,hx⟩,rfl⟩
+  refine ⟨p '' B,image_mono hBA,?_,image_closure_subset_closure_image hp ⟨x,hx,rfl⟩⟩
+  exact (hB.image hp).of_isClosed_subset isClosed_closure
+    (closure_minimal (image_mono subset_closure) (hB.image hp).isClosed)
+
+/-- A surjective closed map sends the closure of a full inverse image
+onto the closure of the original set. -/
+theorem image_closure_preimage (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (B : Set Y) :
+    p '' closure (p ⁻¹' B) = closure B := by
+  apply Subset.antisymm
+  · exact (image_closure_subset_closure_image hp).trans
+      (closure_mono (fun _ ⟨x,hx,rfl⟩ => hx))
+  · apply closure_minimal _ (hc _ isClosed_closure)
+    intro y hy
+    obtain ⟨x,rfl⟩ := hs y
+    exact ⟨x,subset_closure hy,rfl⟩
+
+/-- Exact transport of the one-step compact approximation of saturated
+sets along a perfect surjection. Compact preimages are explicit. -/
+theorem step_perfect_exact [T2Space X] [T2Space Y] (p : X → Y)
+    (hp : Continuous p) (hc : IsClosedMap p) (hs : Function.Surjective p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (B : Set Y) : p '' Step (p ⁻¹' B) = Step B := by
+  apply Subset.antisymm
+  · exact (step_image_subset p hp _).trans
+      (step_mono (fun _ ⟨x,hx,rfl⟩ => hx))
+  · intro y hy
+    obtain ⟨K,hK,hyK⟩ := (step_compact_tests B y).mp hy
+    rw [← image_closure_preimage p hp hc hs (B∩K)] at hyK
+    obtain ⟨x,hx,rfl⟩ := hyK
+    refine ⟨x,(step_compact_tests (p ⁻¹' B) x).mpr ⟨p ⁻¹' K,hk K hK,?_⟩,rfl⟩
+    exact hx
+
+theorem weakAC_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (hX : WeakAC X) :
+    WeakAC Y := by
+  intro B hB
+  by_contra hn
+  have ht : Step B ⊆ B := by
+    intro y hy
+    by_contra hnot
+    exact hn ⟨y,hy,hnot⟩
+  have hpre : Step (p ⁻¹' B) ⊆ p ⁻¹' B := by
+    intro x hx
+    exact ht (step_mono (fun _ ⟨z,hz,rfl⟩ => hz)
+      (step_image_subset p hp _ ⟨x,hx,rfl⟩))
+  have hcl := hc _ (closed_of_step_subset hX _ hpre)
+  have he : p '' (p ⁻¹' B) = B := by
+    ext y
+    constructor
+    · rintro ⟨x,hx,rfl⟩
+      exact hx
+    · intro hy
+      obtain ⟨x,rfl⟩ := hs y
+      exact ⟨x,hy,rfl⟩
+  rw [he] at hcl
+  exact hB hcl
+
+theorem ac_closed_image [T2Space Y] (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (hX : AC X) :
+    AC Y := by
+  intro B y hy
+  rw [← image_closure_preimage p hp hc hs B] at hy
+  obtain ⟨x,hx,rfl⟩ := hy
+  exact step_mono (fun _ ⟨z,hz,rfl⟩ => hz)
+    (step_image_subset p hp _ ⟨x,hX _ hx,rfl⟩)
+
+end MapTransfer
+#print axioms step_image_subset
+#print axioms image_closure_preimage
+#print axioms step_perfect_exact
+#print axioms weakAC_closed_image
+#print axioms ac_closed_image
+end CompactApprox
