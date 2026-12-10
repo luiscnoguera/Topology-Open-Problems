@@ -1536,7 +1536,8 @@ theorem closed_trace (h : LindelofTrace (univ : Set X))
   intro x hx
   obtain ⟨O,hO,hxO⟩ := hWcov x (mem_univ x)
   rcases mem_insert_iff.mp (hW hO) with he | hm
-  · exact False.elim (hxO (he ▸ hx))
+  · have hbad : x∈Aᶜ := he ▸ hxO
+    exact False.elim (hbad hx)
   · exact ⟨O,⟨hO,hm⟩,hxO⟩
 
 theorem countable_union_trace {I : Type*} [Countable I] (A : I → Set X)
