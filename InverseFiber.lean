@@ -462,3 +462,74 @@ end SourceOrbits
 #print axioms dense_source_from_lower
 #print axioms separable_of_lower_source
 end InverseFiber
+
+
+/-! Obstruction to the lower-witness route. A countable lower-dense
+family cannot meet uncountably many isolated-from-below atoms. -/
+namespace LowerWitnessObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {I : Type u} {E : Type v} [TopologicalSpace E] [Preorder E]
+
+theorem atom_obstruction (a : I → E) (ha : Function.Injective a)
+    (hiso : ∀ i : I, ∃ U : Set E, IsOpen U ∧ a i ∈ U ∧
+      ∀ x ∈ U, x ≤ a i → x = a i)
+    (J : Set E) (hJ : J.Countable)
+    (hLower : ∀ x : E, x ∈ closure {y | y ∈ J ∧ y ≤ x}) :
+    Countable I := by
+  have hj (i : I) : a i ∈ J := by
+    obtain ⟨U,hU,haU,hu⟩ := hiso i
+    obtain ⟨x,hx,hxJ⟩ := mem_closure_iff.mp (hLower (a i)) U hU haU
+    exact (hu x hx hxJ.2) ▸ hxJ.1
+  let f : I → J := fun i => ⟨a i,hj i⟩
+  letI : Countable J := hJ.to_subtype
+  exact (show Function.Injective f from fun i j h => ha (congrArg Subtype.val h)).countable
+
+/-- Unit coordinate vectors in the product of real lines are isolated
+from below inside their principal lower cones only after restricting to
+binary values. Model that restriction explicitly. -/
+abbrev BinaryCube (I : Type u) := {f : I → ℝ // ∀ i, f i = 0 ∨ f i = 1}
+
+noncomputable def atom (i : I) : BinaryCube I := by
+  classical
+  exact ⟨fun j => if j=i then 1 else 0,fun j => by split_ifs <;> simp⟩
+
+theorem atom_inj : Function.Injective (atom : I → BinaryCube I) := by
+  classical
+  intro i j h
+  by_contra hn
+  have he := congrArg (fun f : BinaryCube I => f.val i) h
+  simp [atom,hn] at he
+
+theorem binary_cube_no_lower_countable (hI : ¬ Countable I)
+    (J : Set (BinaryCube I)) (hJ : J.Countable) :
+    ¬ ∀ x : BinaryCube I, x ∈ closure {y | y ∈ J ∧ y ≤ x} := by
+  classical
+  intro h
+  apply hI
+  apply atom_obstruction atom atom_inj _ J hJ h
+  intro i
+  let U : Set (BinaryCube I) := {f | (0:ℝ) < f.val i}
+  refine ⟨U,isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtype_val),?_,?_⟩
+  · simp [U,atom]
+  · intro x hx hle
+    apply Subtype.ext
+    funext j
+    by_cases hj : j=i
+    · subst j
+      have hxpos : 0 < x.val i := hx
+      rcases x.property i with he | he
+      · linarith
+      · simpa [atom] using he
+    · have hzero : x.val j ≤ 0 := by
+        have hh : x.val j ≤ (atom i).val j := hle j
+        simpa [atom,hj] using hh
+      rcases x.property j with he | he
+      · simpa [atom,hj] using he
+      · linarith
+
+#print axioms atom_obstruction
+#print axioms binary_cube_no_lower_countable
+end LowerWitnessObstruction
