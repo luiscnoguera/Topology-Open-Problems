@@ -4185,7 +4185,8 @@ theorem liftOpen_trace {Y : Type v} [TopologicalSpace Y] (f : Y → X)
     exact hW.2 hyW
   · intro hy
     obtain ⟨W,hW,he⟩ := hf.isOpen_iff.mp hU
-    exact mem_sUnion.mpr ⟨W,⟨hW,he ▸ Subset.rfl⟩,he.symm ▸ hy⟩
+    have hyW : y∈f ⁻¹' W := by rw [he]; exact hy
+    exact mem_sUnion.mpr ⟨W,⟨hW,he ▸ Subset.rfl⟩,hyW⟩
 
 /-- F-sigma embeddings preserve mL, with an operator monotone
 on all covers and no order or perfection premise. -/
