@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## Qué publicar en el README principal
+
+El README de `main` es un índice de resultados matemáticos terminados. Pon las soluciones completas del proyecto en «Nuestras soluciones» y los resultados de alcance parcial en su propia sección, con una frase de alcance y un enlace a la prueba. Mantén aquí el seguimiento de certificados, estados de Lean, corridas, reparaciones y tareas pendientes; no dupliques ese seguimiento en el README. Conserva las citas y los límites de cada resultado.
+
 ## Current certified status — 2026-12-10
 
 P1011 has mathematical answers to all four lettered subquestions; this is ONE numbered problem, not four. Formal completeness differs by part. No claim of independent review.
