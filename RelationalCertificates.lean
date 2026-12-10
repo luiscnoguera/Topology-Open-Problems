@@ -12178,6 +12178,7 @@ theorem all_mono (xs : List (Item W)) {G C : State W} (h : G ≤ C) :
   | nil => exact h
   | cons i xs ih => exact ih (step_mono h i)
 
+omit [FiniteDimensional Bit W] in
 theorem all_minimal {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ}
     (h : Picks C xs F c) : allKernel C xs ≤ F := by
   induction h with
