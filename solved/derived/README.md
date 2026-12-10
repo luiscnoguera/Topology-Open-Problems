@@ -87,3 +87,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [P38 exact relative star criterion](FiberKernel/README.md): seven audited results, CI 48461133601. Compact slice construction is star-Lindelof iff its ambient trace satisfies relative star compression; full existence characterization in terms of compact carriers by standard compactification crosswalk, not general P38 classification.
 
 - [Ordered dense-trace repair (P26)](../P26/README.md): eight audited statements, [CI 48463471888](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888); full original P26 solved in the defining convex-basis formulation, superseding the earlier partial reductions.
+
+- [P29 convex maximal-chain and partition certificates](../P29/README.md): nine verified results, CI 48466298369; complete written characterization, exact formal bridge to ordered trees still in progress.
