@@ -228,3 +228,67 @@ end MapTransfer
 #print axioms weakAC_closed_image
 #print axioms ac_closed_image
 end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section PerfectLift
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+variable [T2Space X] [T2Space Y]
+
+/-- A compact-closed-test space lifts under a continuous closed map with
+compact preimages of compact sets, provided the domain has the indicated
+regular neighborhood shrinking property. -/
+theorem weakAC_perfect_preimage (p : X → Y) (hp : Continuous p)
+    (hc : IsClosedMap p)
+    (hk : ∀ K : Set Y, IsCompact K → IsCompact (p ⁻¹' K))
+    (hreg : ∀ x : X, ∀ F : Set X, IsClosed F → x∉F →
+      ∃ U : Set X, IsOpen U ∧ x∈U ∧ Disjoint (closure U) F)
+    (hY : WeakAC Y) : WeakAC X := by
+  apply (weakAC_iff_compact_closed_tests (X:=X)).mpr
+  intro A hA
+  rw [← isOpen_compl_iff]
+  apply isOpen_iff_mem_nhds.mpr
+  intro x hx
+  let K : Set X := p ⁻¹' {p x}
+  have hK : IsCompact K := hk _ isCompact_singleton
+  let F : Set X := closure (A∩K)
+  have hxF : x∉F := fun h => hx (hA K hK h)
+  obtain ⟨U,hU,hxU,hdis⟩ := hreg x F isClosed_closure hxF
+  let C : Set X := closure U
+  let B : Set Y := p '' (A∩C)
+  have hB : IsClosed B := by
+    apply (weakAC_iff_compact_closed_tests (X:=Y)).mp hY
+    intro L hL y hy
+    let D : Set X := (A∩C) ∩ p ⁻¹' L
+    have hEq : p '' D = B ∩ L := by
+      ext z
+      constructor
+      · rintro ⟨a,ha,rfl⟩
+        exact ⟨⟨a,ha.1,rfl⟩,ha.2⟩
+      · rintro ⟨⟨a,ha,rfl⟩,hz⟩
+        exact ⟨a,⟨ha,hz⟩,rfl⟩
+    have hsub : closure (B∩L) ⊆ p '' closure D := by
+      apply closure_minimal _ (hc _ isClosed_closure)
+      rw [← hEq]
+      exact image_mono subset_closure
+    obtain ⟨z,hz,rfl⟩ := hsub hy
+    have hzA : z∈A := hA _ (hk L hL)
+      (closure_mono (show D ⊆ A ∩ p ⁻¹' L from fun _ h => ⟨h.1.1,h.2⟩) hz)
+    have hzC : z∈C :=
+      closure_minimal (show D ⊆ C from fun _ h => h.1.2) isClosed_closure hz
+    exact ⟨z,⟨hzA,hzC⟩,rfl⟩
+  have hxB : p x ∉ B := by
+    rintro ⟨z,hz,hzx⟩
+    have hzK : z∈K := hzx
+    exact Set.disjoint_left.mp hdis hz.2 (subset_closure ⟨hz.1,hzK⟩)
+  have ho : IsOpen (U ∩ p ⁻¹' Bᶜ) :=
+    hU.inter (hB.isOpen_compl.preimage hp)
+  apply Filter.mem_of_superset (ho.mem_nhds ⟨hxU,hxB⟩)
+  intro z hz hzA
+  exact hz.2 ⟨z,⟨hzA,subset_closure hz.1⟩,rfl⟩
+
+end PerfectLift
+#print axioms weakAC_perfect_preimage
+end CompactApprox
