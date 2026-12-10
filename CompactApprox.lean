@@ -488,3 +488,44 @@ end FiberBridge
 #print axioms regular_shrink
 #print axioms weakAC_perfect_iff
 end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section FiniteFiber
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Finite fibers are compact and their punctured traces are closed
+in T1 spaces, so regular shrinking isolates each point in its fiber. -/
+theorem ac_finite_perfect_iff [T2Space X] [RegularSpace X] [T2Space Y]
+    (p : X → Y) (hp : Continuous p) (hc : IsClosedMap p)
+    (hs : Function.Surjective p)
+    (hf : ∀ y : Y, (p ⁻¹' {y}).Finite) :
+    AC X ↔ AC Y := by
+  constructor
+  · exact ac_closed_image p hp hc hs
+  · apply ac_perfect_discrete_fiber p hp hc
+      (compact_preimage_of_closed_fibers p hc (fun y => (hf y).isCompact))
+    intro x
+    let F : Set X := (p ⁻¹' {p x}) \ {x}
+    have hF : IsClosed F := ((hf (p x)).subset Set.diff_subset).isClosed
+    have hxF : x∉F := fun h => h.2 rfl
+    obtain ⟨U,hU,hxU,hdis⟩ := regular_shrink x F hF hxF
+    refine ⟨U,hU,hxU,?_⟩
+    intro z hz he
+    by_contra hne
+    exact Set.disjoint_left.mp hdis hz ⟨he,hne⟩
+
+/-- The exact pointwise law for saturated sets needs only compact
+fibers, not an independently assumed compact-preimage condition. -/
+theorem step_open_closed_fibers [T2Space X] [T2Space Y]
+    (p : X → Y) (hp : Continuous p) (ho : IsOpenMap p)
+    (hc : IsClosedMap p) (hf : ∀ y : Y, IsCompact (p ⁻¹' {y}))
+    (B : Set Y) : Step (p ⁻¹' B) = p ⁻¹' Step B :=
+  step_open_perfect_preimage p hp ho (compact_preimage_of_closed_fibers p hc hf) B
+
+end FiniteFiber
+#print axioms ac_finite_perfect_iff
+#print axioms step_open_closed_fibers
+end CompactApprox
