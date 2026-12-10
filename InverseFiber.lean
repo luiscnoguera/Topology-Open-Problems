@@ -4177,7 +4177,7 @@ section Topology
 variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
 
 def fiberTopologicalGroup (hc : Continuous D.inv) (e : Idem S) :
-    @IsTopologicalGroup (GroupFiber D e) (fiberGroup D hcentral e) inferInstance := by
+    @IsTopologicalGroup (GroupFiber D e) inferInstance (fiberGroup D hcentral e) := by
   letI := fiberGroup D hcentral e
   exact {
     continuous_mul := ((continuous_subtype_val.comp continuous_fst).mul
@@ -4260,3 +4260,137 @@ end Topology
 #print axioms fiberCompact
 #print axioms local_finite_cover
 end CliffordCapacity
+
+
+namespace CliffordCapacity
+open Set Topology InverseFiber MeasureTheory
+open scoped BigOperators ENNReal
+universe w
+
+/-- Haar probability rules out n+1 disjoint opens that each cover a compact
+group using at most n left translations. No second countability of G. -/
+theorem compact_group_capacity {G : Type w} [TopologicalSpace G] [Group G]
+    [IsTopologicalGroup G] [CompactSpace G] [T2Space G]
+    (n : ℕ) (U : Fin (n+1) → Set G) (ho : ∀ i, IsOpen (U i))
+    (hd : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hcov : ∀ i, ∃ F : Finset G, F.card≤n ∧
+      ∀ z : G, ∃ a∈F, a*z∈U i) : False := by
+  classical
+  letI : MeasurableSpace G := borel G
+  letI : BorelSpace G := ⟨rfl⟩
+  let μ : Measure G := Measure.haarMeasure (⊤ : PositiveCompacts G)
+  haveI : μ.IsMulLeftInvariant := Measure.isMulLeftInvariant_haarMeasure _
+  have hμ : μ univ=1 := by
+    simpa [μ] using (Measure.haarMeasure_self (K₀ := (⊤ : PositiveCompacts G)))
+  have hmass (i : Fin (n+1)) : (1 : ℝ≥0∞) ≤ (n : ℝ≥0∞)*μ (U i) := by
+    obtain ⟨F,hF,hcover⟩ := hcov i
+    have hsub : (univ : Set G) ⊆ ⋃ a : F, (fun z : G => a.val*z) ⁻¹' U i := by
+      intro z _
+      obtain ⟨a,ha,haz⟩ := hcover z
+      exact mem_iUnion.mpr ⟨⟨a,ha⟩,haz⟩
+    calc
+      1 = μ univ := hμ.symm
+      _ ≤ μ (⋃ a : F, (fun z : G => a.val*z) ⁻¹' U i) := measure_mono hsub
+      _ ≤ ∑' a : F, μ ((fun z : G => a.val*z) ⁻¹' U i) := measure_iUnion_le _
+      _ = (F.card : ℝ≥0∞)*μ (U i) := by
+        rw [tsum_fintype]
+        simp only [measure_preimage_mul,Finset.sum_const,Fintype.card_coe, nsmul_eq_mul]
+      _ ≤ (n : ℝ≥0∞)*μ (U i) := mul_le_mul_right' (by exact_mod_cast hF) _
+  have hsum : (∑ i : Fin (n+1), μ (U i)) ≤ 1 := by
+    rw [← tsum_fintype,← measure_iUnion hd (fun i => (ho i).measurableSet),← hμ]
+    exact measure_mono (subset_univ _)
+  have hbad : ((n+1 : ℕ) : ℝ≥0∞) ≤ (n : ℝ≥0∞) := by
+    calc
+      _ = ∑ _i : Fin (n+1), (1 : ℝ≥0∞) := by simp
+      _ ≤ ∑ i : Fin (n+1), (n : ℝ≥0∞)*μ (U i) :=
+        Finset.sum_le_sum (fun i _ => hmass i)
+      _ = (n : ℝ≥0∞)*(∑ i : Fin (n+1), μ (U i)) := (Finset.mul_sum _ _ _).symm
+      _ ≤ (n : ℝ≥0∞)*1 := mul_le_mul_left' hsum _
+      _ = _ := mul_one _
+  have hnat : n+1≤n := by exact_mod_cast hbad
+  omega
+
+section Semigroup
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+variable (D : InverseData S) (hc : Continuous D.inv)
+variable (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
+
+theorem fiber_cover_capacity (f : Idem S) (n : ℕ) (U : Fin (n+1) → Set S)
+    (ho : ∀ i, IsOpen (U i))
+    (hd : Pairwise (fun i j => Disjoint (U i) (U j)))
+    (hcov : ∀ i, ∃ F : Finset S, F.card≤n ∧
+      (∀ a∈F, source D a=f.val) ∧
+      ∀ z : S, source D z=f.val → ∃ a∈F, a*z∈U i) : False := by
+  classical
+  let G := GroupFiber D f
+  letI : Group G := fiberGroup D hcentral f
+  letI : IsTopologicalGroup G := fiberTopologicalGroup D hcentral hc f
+  letI : CompactSpace G := fiberCompact D hc f
+  let W (i : Fin (n+1)) : Set G := Subtype.val ⁻¹' U i
+  apply compact_group_capacity n W (fun i => (ho i).preimage continuous_subtype_val)
+  · intro i j hij
+    exact Set.disjoint_left.mpr (fun z hz hw => Set.disjoint_left.mp (hd hij) hz hw)
+  · intro i
+    obtain ⟨F,hF,hsrc,hc⟩ := hcov i
+    let a (z : F) : G := ⟨z.val,hsrc z.val z.property⟩
+    let T : Finset G := F.attach.image a
+    refine ⟨T,(Finset.card_image_le).trans (by simpa using hF),?_⟩
+    intro z
+    obtain ⟨b,hb,hbz⟩ := hc z.val z.property
+    refine ⟨a ⟨b,hb⟩,Finset.mem_image.mpr ⟨⟨b,hb⟩,Finset.mem_attach _ _,rfl⟩,?_⟩
+    exact hbz
+
+/-- Direct Clifford CCC theorem. Compact group Haar and finitely many
+controlled meets replace Lawson and metrizability of all groups. -/
+theorem Clifford_CCC_secondCountable [SecondCountableTopology (Idem S)] :
+    RelCCC (univ : Set S) := by
+  classical
+  let hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val := fun e f => hcentral e.val f
+  letI : SemilatticeInf (Idem S) := idemSemilattice hcomm
+  have hm : Continuous (fun p : Idem S×Idem S => p.1 ⊓ p.2) := by
+    change Continuous (fun p : Idem S×Idem S => idemMul hcomm p.1 p.2)
+    exact ((idem_val_continuous.comp continuous_fst).mul
+      (idem_val_continuous.comp continuous_snd)).subtype_mk _
+  intro I U ho hn hd
+  choose x hx using hn
+  choose n V hV he hcover using
+    fun i => local_finite_cover D hcentral hc (U i) (ho i) (x i) (hx i).1
+  apply FiniteMeetCapacity.countable_of_finite_capacity hm
+    (fun i => sourceIndex D (x i)) V n hV he
+  intro k a ha hn' f hf
+  apply fiber_cover_capacity D hc hcentral f k (U ∘ a) (fun i => ho (a i))
+  · intro i j hij
+    have hh := hd (a i) (a j) (ha.ne hij)
+    simpa only [Function.comp_apply,inter_univ] using hh
+  · intro i
+    have hle := congrArg Subtype.val (inf_eq_right.mpr (hf i).2)
+    change source D (x (a i))*f.val=f.val at hle
+    obtain ⟨F,hF,hsrc,hcov⟩ := hcover (a i) f (hf i).1 hle
+    exact ⟨F,by simpa only [hn' i] using hF,hsrc,hcov⟩
+
+end Semigroup
+
+#print axioms compact_group_capacity
+#print axioms fiber_cover_capacity
+#print axioms Clifford_CCC_secondCountable
+end CliffordCapacity
+
+namespace InverseFiber
+open Set Topology
+universe w
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+
+/-- The original P1011(b): only compact topological inverse semigroup
+and second-countable idempotents. No Lawson or group-size assumption. -/
+theorem P1011b_general (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] : RelCCC (univ : Set S) := by
+  letI : SecondCountableTopology (Idem (CentralSpace S)) := centralIdem_secondCountable hcomm
+  exact CCC_of_centralSpace D hc hcomm
+    (CliffordCapacity.Clifford_CCC_secondCountable (centralData D hcomm)
+      (centralData_continuous D hc hcomm) central_all_commute)
+
+#print axioms P1011b_general
+end InverseFiber
