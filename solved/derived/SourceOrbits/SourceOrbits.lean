@@ -1627,3 +1627,673 @@ theorem cube_continuous_mul : Continuous (fun p : Space Index × Space Index => 
 #print axioms cube_hausdorff
 #print axioms cube_continuous_mul
 end MatrixUnitCube
+
+namespace InverseFiber
+open Set Topology
+variable {S : Type*} [Semigroup S]
+
+def endpoints (D : InverseData S) (x : S) : Idem S × Idem S :=
+  (targetIndex D x,sourceIndex D x)
+
+theorem endpoints_injective_iff (D : InverseData S) :
+    Function.Injective (endpoints D) ↔ ∀ e : S, (Fiber D e e).Subsingleton := by
+  constructor
+  · intro h e x hx y hy
+    apply h
+    exact Prod.ext (Subtype.ext (hx.1.trans hy.1.symm)) (Subtype.ext (hx.2.trans hy.2.symm))
+  · intro h x y hxy
+    have ht : target D x = target D y := congrArg (fun p : Idem S × Idem S => p.1.val) hxy
+    have hs : source D x = source D y := congrArg (fun p : Idem S × Idem S => p.2.val) hxy
+    obtain ⟨g,hg,hgx⟩ := same_fiber_transporter D x x rfl rfl
+    obtain ⟨k,hk,hky⟩ := same_fiber_transporter D x y hs ht
+    rw [← hgx, ← hky, (h _ hg hk)]
+
+variable [TopologicalSpace S] [ContinuousMul S] [CompactSpace S] [T2Space S]
+
+theorem endpoints_embedding (D : InverseData S) (hc : Continuous D.inv)
+    (hg : ∀ e : S, (Fiber D e e).Subsingleton) : IsEmbedding (endpoints D) := by
+  have ht : Continuous (targetIndex D) := (continuous_id.mul hc).subtype_mk _
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  have he : Continuous (endpoints D) := ht.prodMk hs
+  exact (he.isClosedEmbedding ((endpoints_injective_iff D).mpr hg)).isEmbedding
+
+theorem P1011b_trivial_groups_second_countable (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)] (hg : ∀ e : S, (Fiber D e e).Subsingleton) :
+    SecondCountableTopology S :=
+  (endpoints_embedding D hc hg).secondCountableTopology
+
+#print axioms endpoints_injective_iff
+#print axioms endpoints_embedding
+#print axioms P1011b_trivial_groups_second_countable
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber
+set_option maxHeartbeats 1200000
+
+inductive M where
+  | zero | left | right | forward | backward | one | swap
+  deriving DecidableEq, Fintype
+
+/-- Composition of the seven partial bijections of a two-point set. -/
+def compose : M → M → M
+  | .zero => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .zero
+    | .forward => .zero
+    | .backward => .zero
+    | .one => .zero
+    | .swap => .zero
+  | .left => fun
+    | .zero => .zero
+    | .left => .left
+    | .right => .zero
+    | .forward => .forward
+    | .backward => .zero
+    | .one => .left
+    | .swap => .forward
+  | .right => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .right
+    | .forward => .zero
+    | .backward => .backward
+    | .one => .right
+    | .swap => .backward
+  | .forward => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .forward
+    | .forward => .zero
+    | .backward => .left
+    | .one => .forward
+    | .swap => .left
+  | .backward => fun
+    | .zero => .zero
+    | .left => .backward
+    | .right => .zero
+    | .forward => .right
+    | .backward => .zero
+    | .one => .backward
+    | .swap => .right
+  | .one => fun
+    | .zero => .zero
+    | .left => .left
+    | .right => .right
+    | .forward => .forward
+    | .backward => .backward
+    | .one => .one
+    | .swap => .swap
+  | .swap => fun
+    | .zero => .zero
+    | .left => .backward
+    | .right => .forward
+    | .forward => .right
+    | .backward => .left
+    | .one => .swap
+    | .swap => .one
+
+instance : Semigroup M where
+  mul := compose
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+
+def rev : M → M
+  | .forward => .backward
+  | .backward => .forward
+  | x => x
+
+abbrev UnitVal (m : M) : Prop := m = .one ∨ m = .swap
+abbrev Diag (m : M) : Prop := m*m=m
+theorem unit_mul : ∀ a b : M, UnitVal a → UnitVal b → UnitVal (a*b) := by decide
+theorem low_mul_left : ∀ a b : M, ¬ UnitVal a → ¬ UnitVal (a*b) := by decide
+theorem low_mul_right : ∀ a b : M, ¬ UnitVal b → ¬ UnitVal (a*b) := by decide
+theorem zero_left : ∀ a : M, M.zero*a=M.zero := by decide
+theorem zero_right : ∀ a : M, a*M.zero=M.zero := by decide
+theorem unit_rev : ∀ a : M, UnitVal (rev a) ↔ UnitVal a := by decide
+theorem diag_comm : ∀ a b : M, Diag a → Diag b → a*b=b*a := by decide
+theorem detect : ∀ a : M, a*M.left=M.left*a → Diag a := by decide
+theorem unique_rev : ∀ a b : M, a*b*a=a → b*a*b=b → b=rev a := by decide
+
+instance : TopologicalSpace M := ⊥
+instance : DiscreteTopology M := ⟨rfl⟩
+instance : CompactSpace M := Finite.compactSpace
+variable {I : Type*}
+
+def Sparse (x : I → M) : Prop :=
+  (∀ i, ¬ UnitVal (x i)) ∧ ∀ i j, i≠j → x i=.zero ∨ x j=.zero
+
+def Good (x : I → M) : Prop := (∀ i, UnitVal (x i)) ∨ Sparse x
+abbrev Space (I : Type*) := {x : I → M // Good x}
+
+theorem mul_good (x y : Space I) : Good (fun i => x.val i*y.val i) := by
+  by_cases h : Sparse x.val
+  · refine Or.inr ⟨fun i => low_mul_left _ _ (h.1 i),?_⟩
+    intro i j hn
+    rcases h.2 i j hn with hi | hj
+    · exact Or.inl (show x.val i * y.val i = M.zero by rw [hi,zero_left])
+    · exact Or.inr (show x.val j * y.val j = M.zero by rw [hj,zero_left])
+  · have hx := x.property.resolve_right h
+    rcases y.property with hy | hy
+    · exact Or.inl (fun i => unit_mul _ _ (hx i) (hy i))
+    · refine Or.inr ⟨fun i => low_mul_right _ _ (hy.1 i),?_⟩
+      intro i j hn
+      rcases hy.2 i j hn with hi | hj
+      · exact Or.inl (show x.val i * y.val i = M.zero by rw [hi,zero_right])
+      · exact Or.inr (show x.val j * y.val j = M.zero by rw [hj,zero_right])
+
+instance : Semigroup (Space I) where
+  mul x y := ⟨_,mul_good x y⟩
+  mul_assoc x y z := Subtype.ext (funext (fun i => mul_assoc (x.val i) (y.val i) (z.val i)))
+
+def inverse (x : Space I) : Space I := by
+  refine ⟨fun i => rev (x.val i),?_⟩
+  rcases x.property with h | h
+  · exact Or.inl (fun i => (unit_rev _).mpr (h i))
+  · refine Or.inr ⟨fun i hi => h.1 i ((unit_rev _).mp hi),?_⟩
+    intro i j hn
+    rcases h.2 i j hn with hi | hj
+    · exact Or.inl (congrArg rev hi)
+    · exact Or.inr (congrArg rev hj)
+
+def data (I : Type*) : InverseData (Space I) where
+  inv := inverse
+  invol x := Subtype.ext (funext (fun i => (show ∀ a : M, rev (rev a)=a by decide) (x.val i)))
+  rev x y := Subtype.ext (funext (fun i =>
+    (show ∀ a b : M, rev (a*b)=rev b*rev a by decide) (x.val i) (y.val i)))
+  regular x := Subtype.ext (funext (fun i =>
+    (show ∀ a : M, a*rev a*a=a by decide) (x.val i)))
+
+theorem inverse_unique (x y : Space I) (hx : x*y*x=x) (hy : y*x*y=y) : y=inverse x :=
+  Subtype.ext (funext (fun i => unique_rev _ _ (congrFun (congrArg Subtype.val hx) i)
+    (congrFun (congrArg Subtype.val hy) i)))
+
+theorem closed_good : IsClosed {x : I → M | Good x} := by
+  let U (i : I) := (fun x : I → M => x i) ⁻¹' {m | UnitVal m}
+  let Z (i : I) := (fun x : I → M => x i) ⁻¹' {M.zero}
+  have hU (i : I) : IsClosed (U i) := (isClosed_discrete _).preimage (continuous_apply i)
+  have hL (i : I) : IsClosed (U i)ᶜ := by
+    have ho : IsOpen (U i) := (isOpen_discrete _).preimage (continuous_apply i)
+    exact ho.isClosed_compl
+  have hZ (i : I) : IsClosed (Z i) := (isClosed_discrete _).preimage (continuous_apply i)
+  have he : {x : I → M | Good x} =
+      (⋂ i, U i) ∪ ((⋂ i, (U i)ᶜ) ∩ ⋂ i, ⋂ j, ⋂ (_ : i≠j), Z i ∪ Z j) := by
+    ext x
+    simp only [Good,Sparse,U,Z,mem_setOf_eq,mem_union,mem_iInter,mem_inter_iff,
+      mem_compl_iff,mem_preimage,mem_singleton_iff]
+  rw [he]
+  exact (isClosed_iInter hU).union ((isClosed_iInter hL).inter (isClosed_iInter (fun i =>
+    isClosed_iInter (fun j => isClosed_iInter (fun _ => (hZ i).union (hZ j))))))
+
+instance : CompactSpace (Space I) := isCompact_iff_compactSpace.mp closed_good.isCompact
+
+theorem eval_cont (i : I) : Continuous (fun x : Space I => x.val i) :=
+  (continuous_apply i).comp continuous_subtype_val
+
+instance : ContinuousMul (Space I) where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    apply continuous_pi
+    intro i
+    exact (show Continuous (fun p : M × M => p.1*p.2) from continuous_of_discreteTopology).comp
+      (((eval_cont i).comp continuous_fst).prodMk ((eval_cont i).comp continuous_snd))
+
+theorem inverse_continuous : Continuous (inverse : Space I → Space I) := by
+  apply Continuous.subtype_mk
+  exact continuous_pi (fun i => (show Continuous rev from continuous_of_discreteTopology).comp (eval_cont i))
+
+noncomputable def test (i : I) : Idem (Space I) := by
+  classical
+  let x (j : I) : M := if j=i then .left else .zero
+  have h : Sparse x := by
+    refine ⟨fun j => ?_,?_⟩
+    · by_cases hj : j=i <;> simp [x,hj,UnitVal]
+    · intro j k hjk
+      by_cases hj : j=i
+      · exact Or.inr (if_neg (fun hk => hjk (hj.trans hk.symm)))
+      · exact Or.inl (if_neg hj)
+  refine ⟨⟨x,Or.inr h⟩,Subtype.ext (funext (fun j => ?_))⟩
+  change x j*x j=x j
+  by_cases hj : j=i <;> simp only [x,if_pos,if_neg,hj] <;> rfl
+
+theorem central_iff (x : Space I) :
+    (∀ e : Idem (Space I), x*e.val=e.val*x) ↔ x*x=x := by
+  classical
+  constructor
+  · intro h
+    apply Subtype.ext
+    funext i
+    apply detect
+    have he := congrFun (congrArg Subtype.val (h (test i))) i
+    change x.val i*(if i=i then M.left else M.zero)=(if i=i then M.left else M.zero)*x.val i at he
+    simpa only [if_pos rfl] using he
+  · intro h e
+    exact Subtype.ext (funext (fun i => diag_comm _ _
+      (congrFun (congrArg Subtype.val h) i) (congrFun (congrArg Subtype.val e.property) i)))
+
+def unitOf : Bool → M | false => .one | true => .swap
+def units (x : I → Bool) : Space I :=
+  ⟨fun i => unitOf (x i),Or.inl (fun i => (show ∀ b, UnitVal (unitOf b) by decide) _)⟩
+
+theorem units_closedEmbedding : IsClosedEmbedding (units : (I → Bool) → Space I) := by
+  apply Continuous.isClosedEmbedding
+  · apply Continuous.subtype_mk
+    exact continuous_pi (fun i => (show Continuous unitOf from continuous_of_discreteTopology).comp
+      (continuous_apply i))
+  · intro x y h
+    funext i
+    have he := congrFun (congrArg Subtype.val h) i
+    exact (show ∀ a b, unitOf a=unitOf b → a=b by decide) _ _ he
+
+theorem central_shape (x : Space I) (h : ∀ e : Idem (Space I), x*e.val=e.val*x) :
+    (∀ i, x.val i=.one) ∨
+      ((∀ i, x.val i=.zero ∨ x.val i=.left ∨ x.val i=.right) ∧
+        ∀ i j, i≠j → x.val i=.zero ∨ x.val j=.zero) := by
+  have hd (i : I) : Diag (x.val i) := congrFun (congrArg Subtype.val ((central_iff x).mp h)) i
+  rcases x.property with hu | hs
+  · exact Or.inl (fun i => (show ∀ m : M, UnitVal m → Diag m → m=.one by decide) _ (hu i) (hd i))
+  · exact Or.inr ⟨fun i => (show ∀ m : M, ¬ UnitVal m → Diag m →
+        m=.zero ∨ m=.left ∨ m=.right by decide) _ (hs.1 i) (hd i),hs.2⟩
+
+#print axioms data
+#print axioms inverse_unique
+#print axioms closed_good
+#print axioms inverse_continuous
+#print axioms central_iff
+#print axioms units_closedEmbedding
+#print axioms central_shape
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology
+variable {I : Type*}
+
+/-- Fragmentation is tested on arbitrary nonempty subsets, with the metric
+independent of the given compact topology. -/
+def Fragments {X : Type*} [TopologicalSpace X] (d : X → X → ℝ) : Prop :=
+  ∀ A : Set X, A.Nonempty → ∀ ε : ℝ, 0 < ε →
+    ∃ U : Set X, IsOpen U ∧ (A ∩ U).Nonempty ∧
+      ∀ x ∈ A ∩ U, ∀ y ∈ A ∩ U, d x y < ε
+
+theorem fragments_pullback {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (f : X → Y) (hf : Continuous f) (d : Y → Y → ℝ) (hd : Fragments d) :
+    Fragments (fun x y => d (f x) (f y)) := by
+  intro A hA ε hε
+  obtain ⟨U,hU,⟨_,⟨x,hx,rfl⟩,hxu⟩,hs⟩ := hd (f '' A) (hA.image f) ε hε
+  exact ⟨f ⁻¹' U,hU.preimage hf,⟨x,hx,hxu⟩,fun a ha b hb =>
+    hs _ ⟨⟨a,ha.1,rfl⟩,ha.2⟩ _ ⟨⟨b,hb.1,rfl⟩,hb.2⟩⟩
+
+abbrev Pattern (I : Type*) := Finset I × (I → Bool)
+def cyl (p : Pattern I) : Set (I → Bool) :=
+  (p.1 : Set I).pi (fun i => {p.2 i})
+
+theorem cyl_open (p : Pattern I) : IsOpen (cyl p) :=
+  isOpen_set_pi p.1.finite_toSet (fun _ _ => isOpen_discrete _)
+
+theorem cyl_closed (p : Pattern I) : IsClosed (cyl p) :=
+  isClosed_set_pi (fun _ _ => isClosed_singleton)
+
+theorem cyl_base (U : Set (I → Bool)) (hU : IsOpen U) (x : I → Bool) (hx : x ∈ U) :
+    ∃ F : Finset I, cyl (F,x) ⊆ U := by
+  obtain ⟨F,V,hV,hsub⟩ := isOpen_pi_iff.mp hU x hx
+  exact ⟨F,fun y hy => hsub (fun i hi => (hy i hi : y i=x i).symm ▸ (hV i hi).2)⟩
+
+theorem cube_not_fragmented (hI : ¬ (univ : Set I).Countable)
+    (d : (I → Bool) → (I → Bool) → ℝ) (hpos : ∀ x y, x≠y → 0 < d x y) :
+    ¬ Fragments d := by
+  classical
+  intro hf
+  have step (n : ℕ) (p : Pattern I) : ∃ q : Pattern I, cyl q ⊆ cyl p ∧
+      ∀ x ∈ cyl q, ∀ y ∈ cyl q, d x y < 1 / ((n:ℝ)+1) := by
+    obtain ⟨U,hU,⟨a,ha⟩,hs⟩ := hf (cyl p) ⟨p.2,fun _ _ => rfl⟩ _ (by positivity : 0 < 1 / ((n:ℝ)+1))
+    obtain ⟨F,hF⟩ := cyl_base _ ((cyl_open p).inter hU) a ha
+    exact ⟨(F,a),fun _ hx => (hF hx).1,fun x hx y hy => hs x (hF hx) y (hF hy)⟩
+  choose nextP hsub hsmall using step
+  let p : ℕ → Pattern I := Nat.rec (∅,fun _ => false) nextP
+  obtain ⟨x,hx⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
+    (fun n => cyl (p n)) (fun n => hsub n (p n))
+    (fun n => ⟨(p n).2,fun _ _ => rfl⟩) (cyl_closed _).isCompact (fun n => cyl_closed _)
+  let J : Set I := ⋃ n : ℕ, ((p n).1 : Set I)
+  have hc : J.Countable := countable_iUnion (fun n => (p n).1.countable_toSet)
+  obtain ⟨i,hi⟩ : ∃ i, i ∉ J := by
+    by_contra! h
+    exact hI (hc.mono (fun j _ => h j))
+  let y (j : I) := if j=i then !(x j) else x j
+  have hne : x ≠ y := by
+    intro he
+    have hh := congrFun he i
+    cases hxi : x i <;> simp [y,hxi] at hh
+  have hy (n : ℕ) : y ∈ cyl (p n) := by
+    intro j hj
+    have hji : j≠i := fun he => hi (he ▸ (mem_iUnion.mpr ⟨n,hj⟩ : j ∈ J))
+    simpa only [y,if_neg hji] using (mem_iInter.mp hx n j hj : x j=(p n).2 j)
+  obtain ⟨n,hn⟩ := exists_nat_one_div_lt (hpos x y hne)
+  exact (not_lt_of_ge (le_of_lt hn)) (hsmall n (p n) x (mem_iInter.mp hx (n+1)) y (hy (n+1)))
+
+abbrev Central (I : Type*) := {x : Space I // ∀ e : InverseFiber.Idem (Space I), x*e.val=e.val*x}
+
+theorem central_detect_point (x y : Central I) (i : I) (hn : x.val.val i ≠ .zero)
+    (he : x.val.val i = y.val.val i) : x=y := by
+  apply Subtype.ext
+  apply Subtype.ext
+  funext j
+  rcases central_shape x.val x.property with hx | hx <;>
+    rcases central_shape y.val y.property with hy | hy
+  · exact (hx j).trans (hy j).symm
+  · have hi := hy.1 i
+    rw [← he,hx i] at hi
+    rcases hi with h|h|h <;> cases h
+  · have hi := hx.1 i
+    rw [he,hy i] at hi
+    rcases hi with h|h|h <;> cases h
+  · by_cases hj : i=j
+    · simpa only [← hj] using he
+    · exact ((hx.2 i j hj).resolve_left hn).trans
+        ((hy.2 i j hj).resolve_left (fun h => hn (he.trans h))).symm
+
+noncomputable def discreteDistance {X : Type*} (x y : X) : ℝ := by
+  classical
+  exact if x=y then 0 else 1
+
+theorem central_fragmented : Fragments (discreteDistance : Central I → Central I → ℝ) := by
+  classical
+  intro A hA ε hε
+  by_cases h : ∃ x ∈ A, ∃ i, x.val.val i ≠ .zero
+  · obtain ⟨x,hx,i,hi⟩ := h
+    let U : Set (Central I) := {y | y.val.val i = x.val.val i}
+    have hu : IsOpen U := (isOpen_discrete ({x.val.val i} : Set M)).preimage
+      ((eval_cont i).comp (continuous_subtype_val : Continuous (fun z : Central I => z.val)))
+    refine ⟨U,hu,⟨x,hx,rfl⟩,?_⟩
+    intro a ha b hb
+    have he := (central_detect_point x a i hi ha.2.symm).symm.trans
+      (central_detect_point x b i hi hb.2.symm)
+    simpa [discreteDistance,he] using hε
+  · push_neg at h
+    refine ⟨univ,isOpen_univ,?_,?_⟩
+    · simpa using hA
+    · intro a ha b hb
+      have he : a=b := Subtype.ext (Subtype.ext (funext (fun i =>
+        (h a ha.1 i).trans (h b hb.1 i).symm)))
+      simpa [discreteDistance,he] using hε
+
+theorem P1011d_fragmentation (hI : ¬ (univ : Set I).Countable) :
+    Fragments (discreteDistance : Central I → Central I → ℝ) ∧
+      ∀ d : Space I → Space I → ℝ, (∀ x y, x≠y → 0 < d x y) → ¬ Fragments d := by
+  refine ⟨central_fragmented,?_⟩
+  intro d hp hf
+  exact cube_not_fragmented hI _ (fun x y h => hp _ _ (units_closedEmbedding.injective.ne h))
+    (fragments_pullback units units_closedEmbedding.continuous d hf)
+
+#print axioms fragments_pullback
+#print axioms cube_not_fragmented
+#print axioms central_fragmented
+#print axioms P1011d_fragmentation
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology
+
+theorem discreteDistance_lsc {X : Type*} [TopologicalSpace X] [T2Space X] :
+    LowerSemicontinuous (fun p : X × X => discreteDistance p.1 p.2) := by
+  classical
+  apply lowerSemicontinuous_iff_isOpen_preimage.mpr
+  intro r
+  by_cases h0 : r < 0
+  · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r = univ := by
+      ext p
+      simp only [mem_preimage,mem_Ioi,mem_univ,iff_true,discreteDistance]
+      split <;> linarith
+    rw [he]
+    exact isOpen_univ
+  · by_cases h1 : r < 1
+    · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r =
+          {p : X × X | p.1=p.2}ᶜ := by
+        ext p
+        by_cases h : p.1=p.2 <;> simp [discreteDistance,h,h0,h1]
+      rw [he]
+      exact (isClosed_eq continuous_fst continuous_snd).isOpen_compl
+    · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r = ∅ := by
+        ext p
+        by_cases h : p.1=p.2 <;> simp [discreteDistance,h,h0,h1]
+      rw [he]
+      exact isOpen_empty
+
+theorem discreteDistance_metric {X : Type*} (x y z : X) :
+    (discreteDistance x y = 0 ↔ x=y) ∧ 0 ≤ discreteDistance x y ∧
+    discreteDistance x y = discreteDistance y x ∧
+    discreteDistance x z ≤ discreteDistance x y + discreteDistance y z := by
+  classical
+  by_cases h : x=y <;> by_cases k : y=z <;> by_cases t : x=z <;>
+    simp_all [discreteDistance,eq_comm]
+
+/-- The usual lower-semicontinuous fragmenting metric criterion for RN
+compacta, witnessed on the actual continuum-indexed counterexample. -/
+theorem P1011d_RN_witness :
+    LowerSemicontinuous (fun p : Central MatrixUnitCube.Index × Central MatrixUnitCube.Index =>
+      discreteDistance p.1 p.2) ∧
+    Fragments (discreteDistance : Central MatrixUnitCube.Index → Central MatrixUnitCube.Index → ℝ) ∧
+    ∀ d : Space MatrixUnitCube.Index → Space MatrixUnitCube.Index → ℝ,
+      (∀ x y, x≠y → 0 < d x y) → ¬ Fragments d := by
+  refine ⟨discreteDistance_lsc,P1011d_fragmentation ?_⟩
+  exact fun h => MatrixUnitCube.index_uncountable (Set.countable_univ_iff.mp h)
+
+#print axioms discreteDistance_lsc
+#print axioms discreteDistance_metric
+#print axioms P1011d_RN_witness
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+
+/-- No coding of the ambient semigroup by reals (binary sequences) is
+injective. This is the cardinal obstruction in the Rosenthal argument. -/
+theorem no_real_code : ¬ ∃ f : Space MatrixUnitCube.Index → MatrixUnitCube.Index,
+    Function.Injective f := by
+  classical
+  rintro ⟨f,hf⟩
+  let code : (MatrixUnitCube.Index → Bool) → MatrixUnitCube.Index := f ∘ units
+  have hinj : Function.Injective code := hf.comp units_closedEmbedding.injective
+  let decode := Function.invFun code
+  have hleft : Function.LeftInverse decode code := Function.leftInverse_invFun hinj
+  let diagonal (i : MatrixUnitCube.Index) := !(decode i i)
+  have he := congrFun (hleft diagonal) (code diagonal)
+  change decode (code diagonal) (code diagonal) = !(decode (code diagonal) (code diagonal)) at he
+  cases h : decode (code diagonal) (code diagonal) <;> simp [h] at he
+
+#print axioms no_real_code
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology
+variable {I : Type*}
+
+/-- Indicator coordinates isolate the two sparse idempotents per site.
+The extra coordinate records the isolated total identity. -/
+def label (i₀ : I) (x : Central I) : Option (I × Bool) → Bool
+  | none => decide (x.val.val i₀ = M.one)
+  | some (i,b) => decide (x.val.val i = if b then M.right else M.left)
+
+theorem label_closedEmbedding (i₀ : I) : IsClosedEmbedding (label i₀) := by
+  classical
+  have closedC : IsClosed {x : Space I | ∀ e : InverseFiber.Idem (Space I), x*e.val=e.val*x} := by
+    have he : {x : Space I | ∀ e : InverseFiber.Idem (Space I), x*e.val=e.val*x} =
+        {x | x*x=x} := Set.ext (fun x => central_iff x)
+    rw [he]
+    exact isClosed_eq (continuous_id.mul continuous_id) continuous_id
+  letI : CompactSpace (Central I) := isCompact_iff_compactSpace.mp closedC.isCompact
+  apply Continuous.isClosedEmbedding
+  · apply continuous_pi
+    intro j
+    have hc (i : I) (m : M) : Continuous (fun x : Central I => decide (x.val.val i=m)) :=
+      (show Continuous (fun z : M => decide (z=m)) from continuous_of_discreteTopology).comp
+        ((eval_cont i).comp continuous_subtype_val)
+    cases j with
+    | none => exact hc i₀ M.one
+    | some p => exact hc p.1 _
+  · intro x y h
+    have ht := congrFun h none
+    change decide (x.val.val i₀=M.one) = decide (y.val.val i₀=M.one) at ht
+    have bits (i : I) (b : Bool) := congrFun h (some (i,b))
+    rcases central_shape x.val x.property with hx | hx
+    · have hy : y.val.val i₀=M.one := by simpa [hx i₀] using ht.symm
+      exact central_detect_point x y i₀ (by rw [hx i₀]; decide) ((hx i₀).trans hy.symm)
+    · rcases central_shape y.val y.property with hy | hy
+      · have he : x.val.val i₀=M.one := by simpa [hy i₀] using ht
+        rcases hx.1 i₀ with hh|hh|hh <;> rw [he] at hh <;> cases hh
+      · apply Subtype.ext
+        apply Subtype.ext
+        funext i
+        have hl := bits i false
+        have hr := bits i true
+        rcases hx.1 i with hx|hx|hx <;> rcases hy.1 i with hy|hy|hy <;>
+          simp_all [label]
+
+theorem label_support (i₀ : I) (x : Central I) :
+    {j | label i₀ x j = true}.Subsingleton := by
+  intro j hj k hk
+  rcases central_shape x.val x.property with h | h
+  · have ho (b : Bool) : M.one ≠ (if b then M.right else M.left) := by cases b <;> decide
+    have onlyNone (l : Option (I × Bool)) (hl : label i₀ x l = true) : l=none := by
+      cases l with
+      | none => rfl
+      | some p =>
+        have bad : M.one = (if p.2 then M.right else M.left) := by simpa [label,h] using hl
+        exact False.elim (ho p.2 bad)
+    exact (onlyNone j hj).trans (onlyNone k hk).symm
+  · have hnot (j : I) : x.val.val j ≠ M.one := by
+      rcases h.1 j with he|he|he <;> rw [he] <;> decide
+    cases j with
+    | none => simp [label,hnot] at hj
+    | some j =>
+      cases k with
+      | none => simp [label,hnot] at hk
+      | some k =>
+        obtain ⟨i,b⟩ := j
+        obtain ⟨l,c⟩ := k
+        by_cases he : i=l
+        · subst l
+          cases b <;> cases c <;> simp_all [label]
+        · rcases h.2 i l he with h0 | h0
+          · cases b <;> simp [label,h0] at hj
+          · cases c <;> simp [label,h0] at hk
+
+#print axioms label_closedEmbedding
+#print axioms label_support
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology MatrixUnitCube
+
+/-- A separable family of points of a Sigma-product uses only countably
+many coordinates. Equality on that set separates the whole family. -/
+theorem countable_coordinates {X J : Type*} [TopologicalSpace X]
+    (D : Set X) (hd : Dense D) (hc : D.Countable) (f : X → J → ℝ)
+    (hf : Continuous f) (hs : ∀ x, {j | f x j ≠ 0}.Countable) :
+    ∃ K : Set J, K.Countable ∧ ∀ x j, j ∉ K → f x j=0 := by
+  let K := ⋃ x : D, {j | f x.val j ≠ 0}
+  letI : Countable D := hc.to_subtype
+  refine ⟨K,countable_iUnion (fun x => hs x.val),?_⟩
+  intro x j hj
+  have hclosed : IsClosed {x | f x j = 0} :=
+    isClosed_eq ((continuous_apply j).comp hf) continuous_const
+  apply closure_minimal (s := D) (t := {x | f x j = 0}) _ hclosed (hd x)
+  intro y hy
+  by_contra hn
+  exact hj (mem_iUnion.mpr ⟨⟨y,hy⟩,hn⟩)
+
+theorem bits_dense : ∃ D : Set (Index → Bool), D.Countable ∧ Dense D := by
+  classical
+  let bit (a : Dg) := decide (a.val = B.left)
+  let encode (b : Bool) : Dg := if b then ⟨B.left,rfl⟩ else ⟨B.zero,rfl⟩
+  have decode (b : Bool) : bit (encode b)=b := by cases b <;> decide
+  let F (a : Index → Dg) : Index → Bool := fun i => bit (a i)
+  have hF : Continuous F := continuous_pi (fun i =>
+    (show Continuous bit from continuous_of_discreteTopology).comp (continuous_apply i))
+  obtain ⟨D,_,hc,hd⟩ := diag_cube_separable
+  refine ⟨F '' D,hc.image _,?_⟩
+  intro b
+  have he : F (fun i => encode (b i)) = b := funext (fun i => decode (b i))
+  exact image_closure_subset_closure_image hF ⟨_,hd (mem_univ _),he⟩
+
+theorem metric_fragments {X : Type*} [MetricSpace X] : Fragments (dist : X → X → ℝ) := by
+  intro A hA ε hε
+  obtain ⟨a,ha⟩ := hA
+  refine ⟨Metric.ball a (ε/2),Metric.isOpen_ball,⟨a,ha,Metric.mem_ball_self (by positivity)⟩,?_⟩
+  intro x hx y hy
+  have h1 := Metric.mem_ball.mp hx.2
+  have h2 := Metric.mem_ball.mp hy.2
+  rw [dist_comm y a] at h2
+  linarith [dist_triangle x a y]
+
+theorem no_sigma_embedding {J : Type*} (f : PartialPermutationCube.Space Index → J → ℝ)
+    (hf : Continuous f) (hi : Function.Injective f)
+    (hs : ∀ x, {j | f x j ≠ 0}.Countable) : False := by
+  classical
+  obtain ⟨D,hc,hd⟩ := bits_dense
+  let g : (Index → Bool) → J → ℝ := f ∘ units
+  have hg : Continuous g := hf.comp units_closedEmbedding.continuous
+  obtain ⟨K,hK,hzero⟩ := countable_coordinates D hd hc g hg (fun x => hs (units x))
+  letI : Countable K := hK.to_subtype
+  letI := TopologicalSpace.metrizableSpaceMetric (K → ℝ)
+  let p (x : Index → Bool) (j : K) := g x j.val
+  have hp : Continuous p := continuous_pi (fun j => (continuous_apply j.val).comp hg)
+  have hinj : Function.Injective p := by
+    intro x y he
+    apply hi.comp units_closedEmbedding.injective
+    change g x = g y
+    funext j
+    by_cases hj : j∈K
+    · exact congrFun he ⟨j,hj⟩
+    · rw [hzero x j hj,hzero y j hj]
+  exact cube_not_fragmented (fun h => index_uncountable (countable_univ_iff.mp h)) _
+    (fun x y h => dist_pos.mpr (hinj.ne h)) (fragments_pullback p hp dist metric_fragments)
+
+theorem central_sigma_embedding (i₀ : Index) :
+    ∃ f : PartialPermutationCube.Central Index → Option (Index × Bool) → ℝ,
+      IsClosedEmbedding f ∧ ∀ x, {j | f x j ≠ 0}.Subsingleton := by
+  classical
+  let v : Bool → ℝ := fun b => if b then 1 else 0
+  let f (x : PartialPermutationCube.Central Index) (j : Option (Index × Bool)) := v (label i₀ x j)
+  have hC : IsClosed {x : PartialPermutationCube.Space Index | ∀ e : InverseFiber.Idem (PartialPermutationCube.Space Index), x*e.val=e.val*x} := by
+    have he : {x : PartialPermutationCube.Space Index | ∀ e : InverseFiber.Idem (PartialPermutationCube.Space Index), x*e.val=e.val*x} =
+        {x | x*x=x} := Set.ext (fun x => central_iff x)
+    rw [he]
+    exact isClosed_eq (continuous_id.mul continuous_id) continuous_id
+  letI : CompactSpace (PartialPermutationCube.Central Index) := isCompact_iff_compactSpace.mp hC.isCompact
+  refine ⟨f,Continuous.isClosedEmbedding ?_ ?_,?_⟩
+  · exact continuous_pi (fun j => (show Continuous v from continuous_of_discreteTopology).comp
+      ((continuous_apply j).comp (label_closedEmbedding i₀).continuous))
+  · intro x y he
+    apply (label_closedEmbedding i₀).injective
+    funext j
+    have hh := congrFun he j
+    change v (label i₀ x j) = v (label i₀ y j) at hh
+    cases hx : label i₀ x j <;> cases hy : label i₀ y j <;> simp_all [v]
+  · intro x a ha b hb
+    apply label_support i₀ x
+    · cases h : label i₀ x a <;> simp_all [f,v]
+    · cases h : label i₀ x b <;> simp_all [f,v]
+
+#print axioms countable_coordinates
+#print axioms bits_dense
+#print axioms no_sigma_embedding
+#print axioms central_sigma_embedding
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set
+
+theorem compact_inverse_witness (I : Type*) :
+    CompactSpace (Space I) ∧ T2Space (Space I) ∧
+      Continuous (fun p : Space I × Space I => p.1*p.2) ∧ Continuous (inverse : Space I → Space I) ∧
+      ∀ x : Space I, ∃! y : Space I, x*y*x=x ∧ y*x*y=y := by
+  refine ⟨inferInstance,inferInstance,continuous_mul,inverse_continuous,?_⟩
+  intro x
+  refine ⟨inverse x,⟨(data I).regular x,?_⟩,fun y hy => inverse_unique x y hy.1 hy.2⟩
+  have h := (data I).regular (inverse x)
+  change inverse x * inverse (inverse x) * inverse x = inverse x at h
+  have hi : inverse (inverse x) = x := (data I).invol x
+  simpa only [hi] using h
+
+#print axioms compact_inverse_witness
+end PartialPermutationCube
