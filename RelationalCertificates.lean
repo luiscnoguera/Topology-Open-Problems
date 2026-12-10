@@ -10038,7 +10038,7 @@ theorem induced_post_splitting (k : C(Y,Z)) :
   apply continuous_def.mpr
   intro U hU
   obtain ⟨V,hV,rfl⟩ := hU
-  exact (split_is_splitting P (post k ∘ g) (joint_post k g hg)).isOpen_preimage V hV
+  exact hV P (post k ∘ g) (joint_post k g hg)
 
 theorem post_split_cont (k : C(Y,Z)) :
     @Continuous C(X,Y) C(X,Z) (splitTopology X Y) (splitTopology X Z) (post k) := by
@@ -10048,23 +10048,29 @@ theorem post_split_cont (k : C(Y,Z)) :
 
 theorem post_is_cont (k : C(Y,Z)) :
     @Continuous C(X,Y) C(X,Z) (isTopology X Y) (isTopology X Z) (post k) := by
-  apply continuous_def.mpr
+  letI : TopologicalSpace C(X,Y) := isTopology X Y
+  change @Continuous C(X,Y) C(X,Z) _ (generateFrom (isSubbase X Z)) (post k)
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  have he : (post (X:=X) k) ⁻¹' isTest H W = isTest H (k ⁻¹' W) := by
+    ext f
+    rfl
+  rw [he]
+  exact isOpen_generateFrom_of_mem ⟨H,k ⁻¹' W,hH,hW.preimage k.continuous,rfl⟩
+
+/-- This also tests every topology on the function set for which
+evaluation is jointly continuous. With Proposition 5.13 of
+Escardo-Lawson-Simpson, it identifies the same-universe definition
+with the unrestricted greatest splitting topology. -/
+theorem split_le_conjoining (t : TopologicalSpace C(X,Y))
+    (he : @Continuous (C(X,Y) × X) Y (@instTopologicalSpaceProd _ _ t inferInstance)
+      inferInstance (fun p => p.1 p.2)) :
+    t ≤ splitTopology X Y := by
   intro U hU
-  change GenerateOpen (isSubbase X Z) U at hU
-  induction hU with
-  | basic U h =>
-    obtain ⟨H,W,hH,hW,rfl⟩ := h
-    have he : (post (X:=X) k) ⁻¹' isTest H W = isTest H (k ⁻¹' W) := by
-      ext f
-      rfl
-    rw [he]
-    exact isOpen_generateFrom_of_mem ⟨H,k ⁻¹' W,hH,hW.preimage k.continuous,rfl⟩
-  | univ => rw [preimage_univ]; exact @isOpen_univ _ (isTopology X Y)
-  | inter U V _ _ ihU ihV => exact ihU.inter ihV
-  | sUnion B _ ih =>
-    rw [preimage_sUnion]
-    exact @isOpen_iUnion _ (isTopology X Y) _ _ (fun U =>
-      @isOpen_iUnion _ (isTopology X Y) _ _ (fun hU => ih U hU))
+  letI : TopologicalSpace C(X,Y) := t
+  exact hU C(X,Y) id he
+
+#print axioms split_le_conjoining
 
 /-- For a continuous section and retraction, the initial topology
 on the section is exactly the original topology. -/
@@ -10166,7 +10172,7 @@ def retractFn : Target → ℕ
   | .p => 0
   | .q => 0
 
-def retractNat : C(Target,ℕ) := ⟨retractFn,continuous_def.mpr (fun U _ h => h)⟩
+def retractNat : C(Target,ℕ) := ⟨retractFn,continuous_def.mpr (fun _U _ h => h)⟩
 
 theorem retract_nat_id : Function.LeftInverse retractNat includeNat := fun _ => rfl
 
