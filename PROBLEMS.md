@@ -109,3 +109,5 @@ P10–P14: [shared literature-based proof and eleven verified structural reducti
 **P26 further weakening:** countably compact active-index fibers with closed decreasing tests suffice for G-delta gluing; exact countable-cover/finite-consistency equivalence verified CI 48459265519. General heredity remains unresolved.
 
 **P1012 follow-on:** exact product classification: Hausdorff Y preserves AC in all Hausdorff AC products iff Y is discrete, tested by Cone Y × Y; compact Y iff finite. CI 48460724096, archived CompactApprox. Original P1012 unchanged. **P26:** weak perfection preserved by continuous open finite-to-one surjections, no closedness premise, CI 48460465048; general hereditary problem unresolved.
+
+**P38 exact reformulation:** existence of a closed Tychonoff star-Lindelof extension is equivalent to existence of an embedding in a compact Hausdorff carrier with RelativeStar of its image. Seven structural theorems verified CI 48461133601; compactification and convergent sequence choice are written crosswalk. General existence/classification and P39 normality unresolved.
