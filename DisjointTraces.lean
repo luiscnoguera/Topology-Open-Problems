@@ -12,6 +12,7 @@ variable {A : Type u} [DecidableEq A]
 
 /-- Each task offers arbitrarily late pairwise disjoint finite blocks,
 all avoiding a prescribed protected set. -/
+omit [DecidableEq A] in
 theorem fresh_block (F : ℕ → Finset A)
     (hd : ∀ i j : ℕ, i ≠ j → Disjoint (F i) (F j))
     (K : Finset A) : ∃ n, Disjoint (F n) K := by
