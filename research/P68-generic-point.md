@@ -34,3 +34,6 @@ On the function space take the slice D of maps g such that g(a)∈E(Y)\{b} and g
 
 
 The two-anchor argument is independent of the closed-slice implementation and is a written alternative, not an additional problem closure.
+
+
+An independent [two-anchor open-slice proof](P68-T1-generic-point.md) gives the same obstruction; the one-point construction above is the formal target. The Jordan 2011 example is also verified bibliographically in the zbMATH review (Zbl review at https://portal.mardi4nfdi.de/wiki/Item:Q554433): countable, completely regular, one nonisolated point, Isbell=natural strictly finer than compact-open. No other-target failure established for that particular regular space.
