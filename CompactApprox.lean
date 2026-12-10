@@ -842,7 +842,7 @@ namespace FanObstruction
 open Set Topology
 set_option autoImplicit false
 set_option warningAsError true
-universe v
+universe u v
 variable {I : Type u}
 
 /-- The finite-support property of compact fan traces does not
@@ -891,6 +891,7 @@ variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
 def BadAt (y : Y) : Set (Cone Y × Y) :=
   {z | ∃ i : Y, ∃ n : ℕ, i≠y ∧ z=(Cone.pt i n,i)}
 
+omit [T2Space Y] in
 theorem badAt_closure (y : Y) (hy : y∈closure ({y}ᶜ : Set Y)) :
     (Cone.tip,y) ∈ closure (BadAt y) := by
   apply mem_closure_iff.mpr
@@ -919,6 +920,7 @@ theorem product_not_AC_at_nonisolated (y : Y)
     (hy : y∈closure ({y}ᶜ : Set Y)) : ¬ CompactApprox.AC (Cone Y × Y) :=
   fun h => badAt_not_step y (h (BadAt y) (badAt_closure y hy))
 
+omit [T2Space Y] in
 theorem compact_nondiscrete_point [CompactSpace Y] (hinf : ¬ Finite Y) :
     ∃ y : Y, y∈closure ({y}ᶜ : Set Y) := by
   classical
@@ -965,16 +967,19 @@ theorem finite_factor_AC [Finite Y] {X : Type u} [TopologicalSpace X]
       continuous_fst isClosedMap_fst_of_compactSpace
       (fun x => ⟨(x,Classical.choice h),rfl⟩) ?_).mpr hX
     intro x
-    apply Set.Finite.of_finite_image (f := Prod.snd)
-    · exact Set.toFinite _
-    · intro a ha b hb he
-      exact Prod.ext (ha.trans hb.symm) he
+    let g : ((Prod.fst : X × Y → X) ⁻¹' {x}) → Y := fun z => z.val.2
+    letI : Finite ((Prod.fst : X × Y → X) ⁻¹' {x}) := Finite.of_injective g (by
+      intro a b h
+      apply Subtype.ext
+      exact Prod.ext (a.property.trans b.property.symm) h)
+    exact Set.toFinite _
 
 /-- Exact classification using just one universal test fan:
 a compact Hausdorff factor preserves AC on its own indexed fan
 if and only if the factor is finite. -/
 theorem compact_factor_finite_iff [CompactSpace Y] :
     Finite Y ↔ CompactApprox.AC (Cone Y × Y) := by
+  classical
   constructor
   · intro h
     letI := h
