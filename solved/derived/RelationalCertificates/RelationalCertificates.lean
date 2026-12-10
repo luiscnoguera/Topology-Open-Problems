@@ -8431,3 +8431,154 @@ theorem P28_wellorder_max (A : Set ℝ) (hw : WellFounded ((· < ·) : A → A �
 #print axioms monotone_self_ge
 #print axioms P28_wellorder_max
 end BranchCategory.ConvexQuotient
+
+
+namespace BranchCategory.ConvexQuotient
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Every bounded block of a well-order without a last point avoids
+an order copy of the whole. Strict monotonicity, not proper inclusion,
+is what supplies the obstruction. -/
+theorem no_bounded_self_copy {A : Set ℝ}
+    (hw : WellFounded ((· < ·) : A → A → Prop))
+    (b x : A) (hx : b < x) :
+    ¬ ∃ g : A → A, StrictMono g ∧ ∀ a, g a ≤ b := by
+  rintro ⟨g,hg,hb⟩
+  exact (not_lt_of_ge ((monotone_self_ge hw g hg x).trans (hb x))) hx
+
+/-- A strict cofinal omega sequence gives an onto convex quotient.
+If omega itself cannot contain A, the two-level certificate realizes A.
+No tree-rank argument or assumption of termination is used. -/
+theorem P28_cofinal_wellorder (A : Set ℝ)
+    (hw : WellFounded ((· < ·) : A → A → Prop))
+    (e : ℕ → A) (he : StrictMono e)
+    (hco : ∀ x : A, ∃ n, x ≤ e n)
+    (hNat : ¬ ∃ g : A → ℕ, Function.Injective g ∧
+      ∀ x y, x.val < y.val ↔ g x < g y) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  classical
+  let q : A → ℕ := fun x => Nat.find (hco x)
+  have hq (x : A) : x ≤ e (q x) := Nat.find_spec (hco x)
+  have hleast (x : A) (n : ℕ) (hn : x ≤ e n) : q x ≤ n :=
+    Nat.find_min' (hco x) hn
+  have hsurj : Function.Surjective q := by
+    intro n
+    refine ⟨e n,le_antisymm (hleast (e n) n le_rfl) ?_⟩
+    by_contra hn
+    exact (not_lt_of_ge (hq (e n))) (he (lt_of_not_ge hn))
+  have hmono : Monotone q := by
+    intro x y hxy
+    exact hleast x (q y) (hxy.trans (hq y))
+  apply P28_convex_quotient q ⟨(e 0).val,(e 0).property⟩ hsurj hmono hNat
+  intro n
+  rintro ⟨g,_,hg,ho⟩
+  apply no_bounded_self_copy hw (e n) (e (n+1)) (he (Nat.lt_succ_self n))
+  refine ⟨g,fun x y h => (ho x y).mp h,?_⟩
+  intro x
+  simpa only [hg x] using hq (g x)
+
+/-- Countable orders without a maximum admit a strict cofinal sequence;
+the enumeration is not assumed monotone. -/
+theorem cofinal_sequence_of_enumeration {A : Set ℝ}
+    (u : ℕ → A) (hu : Function.Surjective u)
+    (hn : ∀ x : A, ∃ y : A, x < y) :
+    ∃ e : ℕ → A, StrictMono e ∧ ∀ x : A, ∃ n, x ≤ e n := by
+  classical
+  let next (n : ℕ) (x : A) := Classical.choose (hn (max x (u n)))
+  have hnext (n : ℕ) (x : A) : max x (u n) < next n x :=
+    Classical.choose_spec (hn (max x (u n)))
+  let e : ℕ → A := Nat.rec (u 0) (fun n x => next n x)
+  refine ⟨e,strictMono_nat_of_lt_succ (fun n => ?_),?_⟩
+  · change e n < next n (e n)
+    exact lt_of_le_of_lt (le_max_left _ _) (hnext n (e n))
+  · intro x
+    obtain ⟨n,rfl⟩ := hu x
+    refine ⟨n+1,?_⟩
+    change u n ≤ next n (e n)
+    exact le_of_lt (lt_of_le_of_lt (le_max_right _ _) (hnext n (e n)))
+
+theorem P28_enumerated_wellorder_no_max (A : Set ℝ)
+    (hw : WellFounded ((· < ·) : A → A → Prop))
+    (u : ℕ → A) (hu : Function.Surjective u)
+    (hn : ∀ x : A, ∃ y : A, x < y)
+    (hNat : ¬ ∃ g : A → ℕ, Function.Injective g ∧
+      ∀ x y, x.val < y.val ↔ g x < g y) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  obtain ⟨e,he,hco⟩ := cofinal_sequence_of_enumeration u hu hn
+  exact P28_cofinal_wellorder A hw e he hco hNat
+
+#print axioms no_bounded_self_copy
+#print axioms P28_cofinal_wellorder
+#print axioms cofinal_sequence_of_enumeration
+#print axioms P28_enumerated_wellorder_no_max
+end BranchCategory.ConvexQuotient
+
+namespace CommonQuotient
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {X : Type u} {Y : Type v} {K : Type w}
+    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace K]
+
+/-- Exact descent of saturated Gdelta observations by closed surjections.
+Universally quantified fiber tests, not existential images of opens. -/
+theorem closed_surjective_gdelta_iff (p : X → K) (hp : Continuous p)
+    (hc : IsClosedMap p) (hs : Function.Surjective p) (D : Set K) :
+    IsGδ (p ⁻¹' D) ↔ IsGδ D := by
+  constructor
+  · intro h
+    obtain ⟨U,hU,hEq⟩ := CategoryWitness.gdelta_sequence (p ⁻¹' D) h
+    let V (n : ℕ) : Set K := (p '' (U n)ᶜ)ᶜ
+    have hV (n : ℕ) : IsOpen (V n) := (hc _ (hU n).isClosed_compl).isOpen_compl
+    have hDV : D = ⋂ n, V n := by
+      ext y
+      constructor
+      · intro hy
+        apply mem_iInter.mpr
+        intro n
+        rintro ⟨x,hx,hxy⟩
+        have hxD : x ∈ p ⁻¹' D := by simpa only [mem_preimage,hxy] using hy
+        have hxU : x ∈ U n := mem_iInter.mp (hEq ▸ hxD) n
+        exact hx hxU
+      · intro hy
+        obtain ⟨x,rfl⟩ := hs y
+        have hx : x ∈ ⋂ n, U n := by
+          apply mem_iInter.mpr
+          intro n
+          by_contra hnot
+          exact (mem_iInter.mp hy n) ⟨x,hnot,rfl⟩
+        change x ∈ p ⁻¹' D
+        rw [hEq]
+        exact hx
+    rw [hDV]
+    exact IsGδ.iInter (fun n => (hV n).isGδ)
+  · exact CategoryWitness.gdelta_preimage p hp
+
+/-- If two compact factors have a common Hausdorff quotient K, perfection
+of their product forces a Gdelta diagonal on K. -/
+theorem common_quotient_diagonal [CompactSpace X] [CompactSpace Y] [T2Space K]
+    (f : X → K) (g : Y → K) (hf : Continuous f) (hg : Continuous g)
+    (hsf : Function.Surjective f) (hsg : Function.Surjective g)
+    (h : HereditaryCompression.Perfect (X × Y)) :
+    IsGδ {z : K × K | z.1 = z.2} := by
+  let p : X × Y → K × K := fun z => (f z.1,g z.2)
+  have hp : Continuous p := (hf.comp continuous_fst).prodMk (hg.comp continuous_snd)
+  have hc : IsClosedMap p := fun C hC => (hC.isCompact.image hp).isClosed
+  have hs : Function.Surjective p := by
+    intro z
+    obtain ⟨x,hx⟩ := hsf z.1
+    obtain ⟨y,hy⟩ := hsg z.2
+    exact ⟨(x,y),Prod.ext hx hy⟩
+  let D : Set (K × K) := {z | z.1=z.2}
+  have hD : IsClosed (p ⁻¹' D) :=
+    isClosed_eq (hf.comp continuous_fst) (hg.comp continuous_snd)
+  exact (closed_surjective_gdelta_iff p hp hc hs D).mp (h _ hD)
+
+#print axioms closed_surjective_gdelta_iff
+#print axioms common_quotient_diagonal
+end CommonQuotient

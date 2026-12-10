@@ -187,3 +187,12 @@ The same finite-coordinate mechanism has opposite applications. For P35/P34, cou
 ## Saturated countable tests under closed quotients (P365, written candidate)
 
 The universal fiber operation V=Y\p(X\U) preserves openness for closed p. For a continuous closed surjection and D⊆Y, Gdelta status of p^-1 D iff Gdelta status of D. This uses gdelta_sequence and gdelta_preimage, not an arbitrary image theorem. Applied to equality of two compact factors' observations, it excludes a nonmetrizable common Hausdorff quotient when the product is perfect (Sneider external). The same cycle uses monotone_self_ge to rule out bounded self-copies in wellorders, not proper-subset rank descent. See [proofs and limitations](ch16-common-quotient-and-P28-cofinal.md); Lean CI 48612187589 pending. No general P365 or P28 claim.
+
+
+### Verified extension — current status
+
+CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48613010048), job 149390188522, exact source commit `a9841c13eef3f4677cec54c701564d201791c0fc`, blob `7a639aa0c36546bec5733c38d8990c5a4afc7ac9`. Full file passed; all six new axiom audits are `propext`, `Classical.choice`, `Quot.sound` only. Initial run 48612187589 failed on membership cast in CommonQuotient and is superseded.
+
+- P28: `no_bounded_self_copy`, `P28_cofinal_wellorder`, `cofinal_sequence_of_enumeration`, `P28_enumerated_wellorder_no_max`. Actual ordered-tree conclusion under the stated hypotheses; supplying the enumeration by rational successor gaps and identifying the no-embedding alternative with non-omega remain written bridges. General scattered and arbitrary real orders remain open.
+- P365: `CommonQuotient.closed_surjective_gdelta_iff` and `CommonQuotient.common_quotient_diagonal`. The compact quotient metrization conclusion uses the classical Sneider theorem externally. The full Woodin (*) question remains open in this audit. Neither result increases the count of solved numbered problems.
+- Exact source archived in `solved/derived/RelationalCertificates/RelationalCertificates.lean`. Proof, hypothesis-removal counterexamples and candidate selection: [cycle note](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/research/ch16-common-quotient-and-P28-cofinal.md).

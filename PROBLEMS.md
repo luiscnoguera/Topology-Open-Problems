@@ -302,20 +302,29 @@ Historical checkpoint (superseded for P1011(b)/(c) by current status above): **P
 ## Current authoritative close-cycle status (supersedes older historical pending notes)
 
 - **P1011(b) — SOLVED, internally verified unrestricted affirmative:** [proof](solved/P1011/P1011b.md), [CI 48607032133](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), exact commit f0c7d4954ae971abf0470d85768a95355d7dd907, blob e419afd5e48b1dd1ad84ae6a593641479c6f6752, archive 7b253e62b4b7c3c45194bde930a469543fa63172. No Lawson, no group metrizability; literature priority unresolved. Rechecked original Q1011(b) in accessible chapter, printed page not independently recovered. (d) bridges separate; no overall claim about all subparts being completely formalized.
-- **P62–P63 — complete written iff classification:** [proof and exact printed scope](research/P62-P63-universal-detectors.md). Generated-topology bridge and converse generic-point obstruction all printed standard axioms in 48608137065 but a misplaced doc comment caused nonzero exit. Corrected commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, integral CI pending at checkpoint. The only external mathematical witness is classical nonconsonance of Q; do not call this an internally formalized concrete Q counterexample. P76 partial; P28 general classification still open.
+- **P62–P63 — complete written iff classification:** [proof and exact printed scope](research/P62-P63-universal-detectors.md). Generated-topology bridge and converse generic-point obstruction all printed standard axioms in 48608137065 but a misplaced doc comment caused nonzero exit. Corrected commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, integral CI 48608685669 passed (historical checkpoint superseded). The only external mathematical witness is classical nonconsonance of Q; do not call this an internally formalized concrete Q counterexample. P76 partial; P28 general classification still open.
 
 
 ## P62–P63 — universal consonance detector classification verified (literature-assisted)
 
 [CI 48608685669](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669), job 149374701196, exact source commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, archived in main 076b7f1b7a3eeae31e74fd88fe33a3957bb6e678. Ten new standard-axiom audits, full file green. Topology equality iff finite certificate compression; open embedding preserves consonance in restriction direction; generic point makes all tests trivial or singleton for targets with symmetric specialization. Integrated universal_detector_characterization iff SierpinskiPair for every domain in witness universe, assuming hx : ¬ Consonant X (external known Q witness from printed book p.19; not internally formalized). Printed Q8 p.18 imposes no separation restrictions; p.17 explicitly defines compactness without separation; written pair/subspace and partition topology crosswalk. P62 general iff and P63 exact Alexandroff case mathematically closed; not claim self-contained Lean proof of Q dissonance. [Proof](solved/P62-P63/README.md). P76 partial only; R case for completely regular domains is published (Dolecki–Mynard Prop.2.4). Priority unestablished.
 
-P28 successor well-orders candidate 9e7e53c629fc1532cd647d7910e25a6861c38ad4, CI 48608938815; pending audit. General P28 open.
+P28 successor well-orders verified: commit 750d27165a73b82f8d33bcab4c657d96a41c6856, CI 48609638459; archived in main 7322138944e141cf968734878aae4853a8c4bb2a. General P28 open.
 
 
 ## Chapter 16 — first statement-level entry
 
 | ID | Printed page | Local question | Original target | State |
 |---|---:|---|---|---|
-| P365 | 152 | 3 (*) | Under Woodin (*), must a perfect compact product have a metrizable factor? | EXAMINED, partial written ZFC obstruction: any common Hausdorff quotient is metrizable; general (*) case unverified, Lean candidate 48612187589 |
+| P365 | 152 | 3 (*) | Under Woodin (*), must a perfect compact product have a metrizable factor? | EXAMINED, partial written ZFC obstruction: any common Hausdorff quotient is metrizable; general (*) case unresolved; diagonal obstruction verified in CI 48613010048 |
 
-[Printed crosswalk, hypotheses and proof](research/ch16-common-quotient-and-P28-cofinal.md). Printed text and author manuscript checked; printed screenshot unavailable. Chapter16 other questions still not individually audited. P28 cofinal wellorder candidate also documented there; only successor case green, not general classification.
+[Printed crosswalk, hypotheses and proof](research/ch16-common-quotient-and-P28-cofinal.md). Printed text and author manuscript checked; printed screenshot unavailable. Chapter16 other questions still not individually audited. P28 cofinal wellorder candidate also documented there; successor and enumerated cofinal cases green, with written bridges as documented; not general classification.
+
+
+### Verified extension — current status
+
+CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48613010048), job 149390188522, exact source commit `a9841c13eef3f4677cec54c701564d201791c0fc`, blob `7a639aa0c36546bec5733c38d8990c5a4afc7ac9`. Full file passed; all six new axiom audits are `propext`, `Classical.choice`, `Quot.sound` only. Initial run 48612187589 failed on membership cast in CommonQuotient and is superseded.
+
+- P28: `no_bounded_self_copy`, `P28_cofinal_wellorder`, `cofinal_sequence_of_enumeration`, `P28_enumerated_wellorder_no_max`. Actual ordered-tree conclusion under the stated hypotheses; supplying the enumeration by rational successor gaps and identifying the no-embedding alternative with non-omega remain written bridges. General scattered and arbitrary real orders remain open.
+- P365: `CommonQuotient.closed_surjective_gdelta_iff` and `CommonQuotient.common_quotient_diagonal`. The compact quotient metrization conclusion uses the classical Sneider theorem externally. The full Woodin (*) question remains open in this audit. Neither result increases the count of solved numbered problems.
+- Exact source archived in `solved/derived/RelationalCertificates/RelationalCertificates.lean`. Proof, hypothesis-removal counterexamples and candidate selection: [cycle note](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/research/ch16-common-quotient-and-P28-cofinal.md).

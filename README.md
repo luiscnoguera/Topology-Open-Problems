@@ -138,3 +138,12 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 
 
 **Nuevo capítulo examinado:** [P365, capítulo 16](research/ch16-common-quotient-and-P28-cofinal.md), obstrucción por cociente común, demostración escrita y Lean pendiente. Cobertura conservadora: 70 capítulos localizados, 9 con examen de algún enunciado, ninguno auditado íntegramente. P28 cofinal sin máximo: nuevo candidato parcial; no confundir con caso sucesor ya verificado.
+
+
+### Verified extension — current status
+
+CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48613010048), job 149390188522, exact source commit `a9841c13eef3f4677cec54c701564d201791c0fc`, blob `7a639aa0c36546bec5733c38d8990c5a4afc7ac9`. Full file passed; all six new axiom audits are `propext`, `Classical.choice`, `Quot.sound` only. Initial run 48612187589 failed on membership cast in CommonQuotient and is superseded.
+
+- P28: `no_bounded_self_copy`, `P28_cofinal_wellorder`, `cofinal_sequence_of_enumeration`, `P28_enumerated_wellorder_no_max`. Actual ordered-tree conclusion under the stated hypotheses; supplying the enumeration by rational successor gaps and identifying the no-embedding alternative with non-omega remain written bridges. General scattered and arbitrary real orders remain open.
+- P365: `CommonQuotient.closed_surjective_gdelta_iff` and `CommonQuotient.common_quotient_diagonal`. The compact quotient metrization conclusion uses the classical Sneider theorem externally. The full Woodin (*) question remains open in this audit. Neither result increases the count of solved numbered problems.
+- Exact source archived in `solved/derived/RelationalCertificates/RelationalCertificates.lean`. Proof, hypothesis-removal counterexamples and candidate selection: [cycle note](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/research/ch16-common-quotient-and-P28-cofinal.md).
