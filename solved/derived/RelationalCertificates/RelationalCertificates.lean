@@ -7049,3 +7049,426 @@ theorem missing_countable_trace : ¬ FullTrace (gate ⁻¹' punctured I) := by
 #print axioms finite_traces
 #print axioms missing_countable_trace
 end CoordinateCompression.BlockGates
+
+
+namespace CoordinateCompression.CompactLifting
+open Set Topology RelationalCertificates
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+
+section General
+variable {K : Type u} {L : Type v} [TopologicalSpace K] [TopologicalSpace L]
+
+/-- Common countable closed-set certificate for compact presentations.
+The target condition is weaker than countable compactness when
+only the specified sequence of closed sets must intersect G. -/
+def ClosedSequenceMeet (G : Set L) : Prop :=
+  ∀ F : ℕ → Set L, Antitone F → (∀ n, IsClosed (F n)) →
+    (∀ n, (F n ∩ G).Nonempty) → ((⋂ n, F n) ∩ G).Nonempty
+
+theorem feeble_interior_sequence (G : Set L) (hG : Dense G) (hp : Feeble G)
+    (F : ℕ → Set L) (hm : Antitone F) (hc : ∀ n, IsClosed (F n))
+    (hn : ∀ n, (interior (F n)).Nonempty) :
+    ((⋂ n, F n) ∩ G).Nonempty := by
+  let V (n : ℕ) : Set G := Subtype.val ⁻¹' interior (F n)
+  have ho (n : ℕ) : IsOpen (V n) := isOpen_interior.preimage continuous_subtype_val
+  have hv (n : ℕ) : (V n).Nonempty := by
+    obtain ⟨a,ha⟩ := hn n
+    obtain ⟨z,hz,hzG⟩ := mem_closure_iff.mp (hG a) _ isOpen_interior ha
+    exact ⟨⟨z,hzG⟩,hz⟩
+  obtain ⟨x,hx⟩ := openTailCluster_of_feeble hp V ho hv
+  refine ⟨x.val,mem_iInter.mpr (fun k => ?_),x.property⟩
+  by_contra hbad
+  let U : Set G := Subtype.val ⁻¹' (F k)ᶜ
+  obtain ⟨n,hle,y,hy,hyn⟩ := hx U ((hc k).isOpen_compl.preimage continuous_subtype_val) hbad k
+  exact hy (hm hle (interior_subset hyn))
+
+variable [CompactSpace K] [RegularSpace K] [T2Space L]
+
+omit [CompactSpace K] in
+/-- A nonempty Gδ set contains the intersection of a nested
+sequence of nonempty closed neighborhoods of a chosen point. -/
+theorem gdelta_shrink (C : Set K) (hC : IsGδ C) (hn : C.Nonempty) :
+    ∃ U : ℕ → Set K, (∀ n, IsOpen (U n)) ∧ (∀ n, (U n).Nonempty) ∧
+      Antitone U ∧ (⋂ n, closure (U n)) ⊆ C := by
+  classical
+  obtain ⟨a,ha⟩ := hn
+  obtain ⟨T,hT,hTc,hEq⟩ := hC
+  have haT : a ∈ ⋂₀ T := hEq ▸ ha
+  let A : Set (Set K) := insert univ T
+  letI : Countable A := (hTc.insert univ).to_subtype
+  letI : Nonempty A := ⟨⟨univ,Or.inl rfl⟩⟩
+  obtain ⟨s,hs⟩ := exists_surjective_nat A
+  have hw (n : ℕ) : ∃ W : Set K, IsOpen W ∧ a∈W ∧ closure W ⊆ (s n).val := by
+    have hO : IsOpen (s n).val := by
+      rcases (s n).property with h | h
+      · rw [h]
+        exact isOpen_univ
+      · exact hT _ h
+    have haO : a∈(s n).val := by
+      rcases (s n).property with h | h
+      · rw [h]
+        exact mem_univ _
+      · exact mem_sInter.mp haT _ h
+    obtain ⟨W,hW,hsub⟩ := (hasBasis_opens_closure a).mem_iff.mp (hO.mem_nhds haO)
+    exact ⟨W,hW.2,hW.1,hsub⟩
+  choose W hW haW hsub using hw
+  let U (n : ℕ) : Set K := ⋂ i : Fin (n+1), W i.val
+  have hmono : Antitone U := by
+    intro m n hmn x hx
+    apply mem_iInter.mpr
+    intro i
+    exact mem_iInter.mp hx ⟨i.val,by have := i.isLt; omega⟩
+  refine ⟨U,fun n => isOpen_iInter_of_finite (fun i : Fin (n+1) => hW i.val),
+    fun n => ⟨a,mem_iInter.mpr (fun i => haW i.val)⟩,hmono,?_⟩
+  intro x hx
+  rw [hEq]
+  apply mem_sInter.mpr
+  intro O hO
+  obtain ⟨k,hk⟩ := hs ⟨O,Or.inr hO⟩
+  have hUW : U k ⊆ W k := fun z hz => mem_iInter.mp hz ⟨k,Nat.lt_succ_self k⟩
+  have hmem := hsub k (closure_mono hUW (mem_iInter.mp hx k))
+  rw [hk] at hmem
+  exact hmem
+
+omit [RegularSpace K] in
+/-- A compact fiber realizes the limit of a nested sequence of
+closed-image witnesses. -/
+theorem image_inter_sequence (f : K → L) (hf : Continuous f)
+    (U : ℕ → Set K) (hm : Antitone U) (hc : ∀ n, IsClosed (U n))
+    {z : L} (hz : ∀ n, z ∈ f '' U n) :
+    ∃ x ∈ ⋂ n, U n, f x=z := by
+  let T (n : ℕ) : Set K := U n ∩ f ⁻¹' {z}
+  have hT (n : ℕ) : IsClosed (T n) := (hc n).inter (isClosed_singleton.preimage hf)
+  have hne (n : ℕ) : (T n).Nonempty := by
+    obtain ⟨x,hx,he⟩ := hz n
+    exact ⟨x,hx,he⟩
+  obtain ⟨x,hx⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed T
+    (fun n _ h => ⟨hm (Nat.le_succ n) h.1,h.2⟩) hne (hT 0).isCompact hT
+  exact ⟨x,mem_iInter.mpr (fun n => (mem_iInter.mp hx n).1),(mem_iInter.mp hx 0).2⟩
+
+/-- The countable-compactness direction of the universal
+presentation characterization, in decreasing closed-set form. -/
+theorem dense_preimage_of_closedSequenceMeet (f : K → L) (hf : Continuous f)
+    (G : Set L) (hG : ClosedSequenceMeet G) (hd : Dense (f ⁻¹' G)) :
+    GdeltaDense (f ⁻¹' G) := by
+  intro C hC hn
+  obtain ⟨U,ho,hne,hm,hsub⟩ := gdelta_shrink C hC hn
+  let F (n : ℕ) := f '' closure (U n)
+  have hc (n : ℕ) : IsClosed (F n) := (isClosed_closure.isCompact.image hf).isClosed
+  have hF : Antitone F := fun _ _ h => image_mono (closure_mono (hm h))
+  have hN (n : ℕ) : (F n ∩ G).Nonempty := by
+    obtain ⟨a,ha⟩ := hne n
+    obtain ⟨x,hx,hxG⟩ := mem_closure_iff.mp (hd a) _ (ho n) ha
+    exact ⟨f x,⟨x,subset_closure hx,rfl⟩,hxG⟩
+  obtain ⟨z,hz,hzG⟩ := hG F hF hc hN
+  obtain ⟨x,hx,he⟩ := image_inter_sequence f hf (fun n => closure (U n))
+    (fun _ _ h => closure_mono (hm h)) (fun _ => isClosed_closure) (fun n => mem_iInter.mp hz n)
+  refine ⟨x,hsub hx,?_⟩
+  change f x∈G
+  rw [he]
+  exact hzG
+
+/-- Skeletal maps preserve the needed countable trace certificates
+over dense feebly compact targets. No CCC or openness assumption. -/
+theorem skeletal_gdelta_lift (f : K → L) (hf : Continuous f)
+    (hsk : ∀ U : Set K, IsOpen U → U.Nonempty → (interior (closure (f '' U))).Nonempty)
+    (G : Set L) (hG : Dense G) (hp : Feeble G) :
+    GdeltaDense (f ⁻¹' G) := by
+  intro C hC hn
+  obtain ⟨U,ho,hne,hm,hsub⟩ := gdelta_shrink C hC hn
+  let F (n : ℕ) := f '' closure (U n)
+  have hc (n : ℕ) : IsClosed (F n) := (isClosed_closure.isCompact.image hf).isClosed
+  have hF : Antitone F := fun _ _ h => image_mono (closure_mono (hm h))
+  have hN (n : ℕ) : (interior (F n)).Nonempty := by
+    apply (hsk (U n) (ho n) (hne n)).mono
+    apply interior_mono
+    exact closure_minimal (image_mono subset_closure) (hc n)
+  obtain ⟨z,hz,hzG⟩ := feeble_interior_sequence G hG hp F hF hc hN
+  obtain ⟨x,hx,he⟩ := image_inter_sequence f hf (fun n => closure (U n))
+    (fun _ _ h => closure_mono (hm h)) (fun _ => isClosed_closure) (fun n => mem_iInter.mp hz n)
+  refine ⟨x,hsub hx,?_⟩
+  change f x∈G
+  rw [he]
+  exact hzG
+end General
+
+section Product
+variable {I : Type u} {Y : I → Type v} {L : Type w}
+variable [∀ i, TopologicalSpace (Y i)] [TopologicalSpace L] [T2Space L]
+variable [CompactSpace (∀ i, Y i)] [RegularSpace (∀ i, Y i)]
+
+theorem P34_skeletal_compactification
+    (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    (hbase : ∀ x : (∀ i, Y i), ∀ O : Set (∀ i, Y i), IsOpen O → x ∈ O →
+      ∃ p : Pattern I, x ∈ Cyl B p ∧ Cyl B p ⊆ O)
+    (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
+    (f : (∀ i, Y i) → L) (hf : Continuous f) (hs : Function.Surjective f)
+    (hsk : ∀ U : Set (∀ i, Y i), IsOpen U → U.Nonempty →
+      (interior (closure (f '' U))).Nonempty)
+    (G : Set L) (hG : Dense G) (hp : Feeble G) : TwoStar G := by
+  have hgd := skeletal_gdelta_lift f hf hsk G hG hp
+  have ht : FullTrace (f ⁻¹' G) := by
+    intro J hJ a
+    obtain ⟨x,hx,hxG⟩ := hgd (coordinateFiber J a) (fiber_gdelta hpoint J hJ a)
+      ⟨a,fun _ _ => rfl⟩
+    exact ⟨x,hxG,hx⟩
+  let g : (f ⁻¹' G : Set (∀ i, Y i)) → G := fun x => ⟨f x.val,x.property⟩
+  have hg : Continuous g := (hf.comp continuous_subtype_val).subtype_mk _
+  have hgs : Function.Surjective g := by
+    intro z
+    obtain ⟨x,hx⟩ := hs z.val
+    have hxG : x ∈ f ⁻¹' G := by
+      change f x ∈ G
+      rw [hx]
+      exact z.property
+    exact ⟨⟨x,hxG⟩,Subtype.ext hx⟩
+  exact twoStar_continuous_image g hg hgs (twoStar_of_trace B hB ht hbase)
+end Product
+
+#print axioms feeble_interior_sequence
+#print axioms gdelta_shrink
+#print axioms image_inter_sequence
+#print axioms dense_preimage_of_closedSequenceMeet
+#print axioms skeletal_gdelta_lift
+#print axioms P34_skeletal_compactification
+end CoordinateCompression.CompactLifting
+
+
+namespace CoordinateCompression.CompactLifting
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe v
+variable {L : Type v} [TopologicalSpace L]
+
+/-- A compact tower encoded by independent switches, rather than by
+the ordinal omega+1. All switches on gives a continuous section. -/
+def Tower (F : ℕ → Set L) : Set ((ℕ → Bool) × L) :=
+  {p | ∀ n, p.1 n=false → p.2∈F n}
+
+abbrev TowerSpace (F : ℕ → Set L) := ↥(Tower F)
+
+theorem tower_closed (F : ℕ → Set L) (hc : ∀ n, IsClosed (F n)) :
+    IsClosed (Tower F) := by
+  have he : Tower F = ⋂ n : ℕ,
+      (((fun p : (ℕ → Bool) × L => p.1 n) ⁻¹' {true}) ∪ Prod.snd ⁻¹' F n) := by
+    ext p
+    constructor
+    · intro hp
+      apply mem_iInter.mpr
+      intro n
+      cases h : p.1 n
+      · exact Or.inr (hp n h)
+      · exact Or.inl h
+    · intro hp n hn
+      rcases mem_iInter.mp hp n with h | h
+      · have he' : p.1 n=true := h
+        simp [hn] at he'
+      · exact h
+  rw [he]
+  exact isClosed_iInter (fun n =>
+    ((isClosed_discrete ({true} : Set Bool)).preimage
+      ((continuous_apply n).comp continuous_fst)).union ((hc n).preimage continuous_snd))
+
+def towerMap (F : ℕ → Set L) (p : TowerSpace F) : L := p.val.2
+
+def towerSection (F : ℕ → Set L) (y : L) : TowerSpace F :=
+  ⟨(fun _ => true,y),fun n h => by cases h⟩
+
+theorem towerMap_continuous (F : ℕ → Set L) : Continuous (towerMap F) :=
+  continuous_snd.comp continuous_subtype_val
+
+theorem towerSection_continuous (F : ℕ → Set L) : Continuous (towerSection F) := by
+  apply Continuous.subtype_mk
+  exact continuous_const.prodMk continuous_id
+
+omit [TopologicalSpace L] in
+theorem tower_split (F : ℕ → Set L) :
+    Function.RightInverse (towerSection F) (towerMap F) := fun _ => rfl
+
+/-- Finite restrictions only force finitely many closed constraints.
+The maximal active constraint is enough to extend the pattern
+to a point over G. -/
+theorem tower_dense (G : Set L) (hG : Dense G) (F : ℕ → Set L)
+    (hm : Antitone F) (hd : ∀ n, F n ⊆ closure (F n ∩ G)) :
+    Dense (towerMap F ⁻¹' G) := by
+  classical
+  intro p
+  apply mem_closure_iff.mpr
+  intro O hO hp
+  obtain ⟨W,hW,hEq⟩ := isOpen_induced_iff.mp hO
+  have hpW : p.val∈W := by
+    change p∈Subtype.val ⁻¹' W
+    rw [hEq]
+    exact hp
+  obtain ⟨V,hV,Q,hQ,hsub⟩ := mem_nhds_prod_iff.mp (hW.mem_nhds hpW)
+  obtain ⟨V',hV'V,hVo,hpV⟩ := mem_nhds_iff.mp hV
+  obtain ⟨Q',hQ'Q,hQo,hpQ⟩ := mem_nhds_iff.mp hQ
+  obtain ⟨J,A,hA,hJV⟩ := isOpen_pi_iff.mp hVo p.val.1 hpV
+  let D := J.filter (fun n => p.val.1 n=false)
+  have hz : ∃ z∈Q', z∈G ∧ ∀ n∈D, z∈F n := by
+    by_cases hD : D.Nonempty
+    · let k := D.max' hD
+      have hk : k∈D := Finset.max'_mem D hD
+      have hpF : p.val.2∈F k := p.property k (Finset.mem_filter.mp hk).2
+      obtain ⟨z,hzQ,hzF,hzG⟩ := mem_closure_iff.mp (hd k hpF) Q' hQo hpQ
+      exact ⟨z,hzQ,hzG,fun n hn => hm (Finset.le_max' D n hn) hzF⟩
+    · obtain ⟨z,hzQ,hzG⟩ := mem_closure_iff.mp (hG p.val.2) Q' hQo hpQ
+      exact ⟨z,hzQ,hzG,fun n hn => False.elim (hD ⟨n,hn⟩)⟩
+  obtain ⟨z,hzQ,hzG,hzF⟩ := hz
+  let t : ℕ → Bool := fun n => if n∈J then p.val.1 n else true
+  have ht : (t,z)∈Tower F := by
+    intro n hn
+    by_cases hj : n∈J
+    · have h0 : p.val.1 n=false := by simpa [t,hj] using hn
+      exact hzF n (Finset.mem_filter.mpr ⟨hj,h0⟩)
+    · simp [t,hj] at hn
+  let q : TowerSpace F := ⟨(t,z),ht⟩
+  refine ⟨q,?_,hzG⟩
+  rw [← hEq]
+  apply hsub
+  refine ⟨hV'V (hJV ?_),hQ'Q hzQ⟩
+  intro n hn
+  change t n ∈ A n
+  have hj : n∈J := hn
+  simpa [t,hj] using (hA n hj).2
+
+def towerZero (F : ℕ → Set L) : Set (TowerSpace F) :=
+  {p | ∀ n, p.val.1 n=false}
+
+theorem towerZero_closed (F : ℕ → Set L) : IsClosed (towerZero F) := by
+  have he : towerZero F = ⋂ n : ℕ, (fun p : TowerSpace F => p.val.1 n) ⁻¹' {false} := by
+    ext p
+    exact ⟨fun h => mem_iInter.mpr h,fun h n => mem_iInter.mp h n⟩
+  rw [he]
+  exact isClosed_iInter (fun n =>
+    (isClosed_discrete ({false} : Set Bool)).preimage
+      ((continuous_apply n).comp (continuous_fst.comp continuous_subtype_val)))
+
+theorem towerZero_gdelta (F : ℕ → Set L) : IsGδ (towerZero F) := by
+  have he : towerZero F = ⋂ n : ℕ, (fun p : TowerSpace F => p.val.1 n) ⁻¹' {false} := by
+    ext p
+    exact ⟨fun h => mem_iInter.mpr h,fun h n => mem_iInter.mp h n⟩
+  rw [he]
+  exact IsGδ.iInter (fun n =>
+    ((isOpen_discrete ({false} : Set Bool)).preimage
+      ((continuous_apply n).comp (continuous_fst.comp continuous_subtype_val))).isGδ)
+
+theorem towerZero_nonempty [CompactSpace L] (F : ℕ → Set L)
+    (hm : Antitone F) (hc : ∀ n, IsClosed (F n)) (hn : ∀ n, (F n).Nonempty) :
+    (towerZero F).Nonempty := by
+  obtain ⟨z,hz⟩ := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed F
+    (fun n => hm (Nat.le_succ n)) hn (hc 0).isCompact hc
+  exact ⟨⟨(fun _ => false,z),fun n _ => mem_iInter.mp hz n⟩,fun _ => rfl⟩
+
+/-- The universal lifting property for split maps has an exact
+closed-sequence characterization. It suffices to test maps from
+compact Hausdorff spaces in the same universe as L. -/
+theorem universal_split_iff_closedSequenceMeet [CompactSpace L] [T2Space L]
+    (G : Set L) (hG : Dense G) :
+    ClosedSequenceMeet G ↔
+      ∀ (K : Type v) [TopologicalSpace K] [CompactSpace K] [T2Space K],
+        ∀ (f : K → L), Continuous f →
+          (∃ s : L → K, Continuous s ∧ Function.RightInverse s f) →
+          Dense (f ⁻¹' G) → ∀ C : Set K, IsClosed C → IsGδ C →
+            C.Nonempty → (C ∩ f ⁻¹' G).Nonempty := by
+  constructor
+  · intro hm K _ _ _ f hf _ hd C _ hC hn
+    exact dense_preimage_of_closedSequenceMeet f hf G hm hd C hC hn
+  · intro h A hm hc hn
+    let F (n : ℕ) := closure (A n ∩ G)
+    have hF : Antitone F := fun _ _ hle => closure_mono (inter_subset_inter (hm hle) Subset.rfl)
+    have hFc (n : ℕ) : IsClosed (F n) := isClosed_closure
+    have hFn (n : ℕ) : (F n).Nonempty := (hn n).mono subset_closure
+    have hFA (n : ℕ) : F n ⊆ A n := closure_minimal inter_subset_left (hc n)
+    have hD (n : ℕ) : F n ⊆ closure (F n ∩ G) :=
+      closure_mono (fun _ hx => ⟨subset_closure hx,hx.2⟩)
+    letI : CompactSpace (TowerSpace F) := isCompact_iff_compactSpace.mp (tower_closed F hFc).isCompact
+    obtain ⟨p,hp,hpG⟩ := h (TowerSpace F) (towerMap F) (towerMap_continuous F)
+      ⟨towerSection F,towerSection_continuous F,tower_split F⟩
+      (tower_dense G hG F hF hD) (towerZero F) (towerZero_closed F)
+      (towerZero_gdelta F) (towerZero_nonempty F hF hFc hFn)
+    exact ⟨p.val.2,mem_iInter.mpr (fun n => hFA n (p.property n (hp n))),hpG⟩
+
+#print axioms tower_closed
+#print axioms tower_dense
+#print axioms towerZero_nonempty
+#print axioms universal_split_iff_closedSequenceMeet
+end CoordinateCompression.CompactLifting
+
+
+namespace CoordinateCompression.CompactLifting
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe v
+variable {L : Type v} [TopologicalSpace L]
+
+/-- Standard countable open cover definition for a relative subspace.
+The pinned Mathlib release does not yet define IsCountablyCompact. -/
+def CountablyCompactTrace (G : Set L) : Prop :=
+  ∀ U : ℕ → Set L, (∀ n, IsOpen (U n)) → G ⊆ ⋃ n, U n →
+    ∃ F : Finset ℕ, G ⊆ ⋃ n∈F, U n
+
+/-- The closed sequence criterion is exactly countable compactness. -/
+theorem closedSequenceMeet_iff_countablyCompact (G : Set L) :
+    ClosedSequenceMeet G ↔ CountablyCompactTrace G := by
+  classical
+  constructor
+  · intro h U ho hcov
+    apply Classical.byContradiction
+    intro hn
+    let F (n : ℕ) : Set L := ⋂ i : Fin (n+1), (U i.val)ᶜ
+    have hm : Antitone F := by
+      intro m n hmn x hx
+      apply mem_iInter.mpr
+      intro i
+      exact mem_iInter.mp hx ⟨i.val,by have := i.isLt; omega⟩
+    have hc (n : ℕ) : IsClosed (F n) :=
+      isClosed_iInter (fun i : Fin (n+1) => (ho i.val).isClosed_compl)
+    have hne (n : ℕ) : (F n ∩ G).Nonempty := by
+      apply Classical.byContradiction
+      intro hbad
+      apply hn
+      refine ⟨Finset.range (n+1),?_⟩
+      intro x hx
+      apply Classical.byContradiction
+      intro hnot
+      have hxF : x∈F n := mem_iInter.mpr (fun i hxi =>
+        hnot (mem_iUnion.mpr ⟨i.val,mem_iUnion.mpr ⟨Finset.mem_range.mpr i.isLt,hxi⟩⟩))
+      exact hbad ⟨x,hxF,hx⟩
+    obtain ⟨x,hx,hxG⟩ := h F hm hc hne
+    obtain ⟨k,hk⟩ := mem_iUnion.mp (hcov hxG)
+    exact (mem_iInter.mp (mem_iInter.mp hx k) ⟨k,Nat.lt_succ_self k⟩) hk
+  · intro h F hm hc hne
+    apply Classical.byContradiction
+    intro hn
+    have hcov : G ⊆ ⋃ n : ℕ, (F n)ᶜ := by
+      intro x hx
+      apply Classical.byContradiction
+      intro hnot
+      apply hn
+      exact ⟨x,mem_iInter.mpr (fun n => Classical.byContradiction (fun hbad =>
+        hnot (mem_iUnion.mpr ⟨n,hbad⟩))),hx⟩
+    obtain ⟨J,hJ⟩ := h (fun n => (F n)ᶜ) (fun n => (hc n).isOpen_compl) hcov
+    obtain ⟨x,hx,hxG⟩ := hne (J.sup id)
+    obtain ⟨k,hk⟩ := mem_iUnion.mp (hJ hxG)
+    obtain ⟨hkJ,hkx⟩ := mem_iUnion.mp hk
+    exact hkx (hm (Finset.le_sup (f:=id) hkJ) hx)
+
+theorem countablyCompact_iff_split_lifting [CompactSpace L] [T2Space L]
+    (G : Set L) (hG : Dense G) :
+    CountablyCompactTrace G ↔
+      ∀ (K : Type v) [TopologicalSpace K] [CompactSpace K] [T2Space K],
+        ∀ (f : K → L), Continuous f →
+          (∃ s : L → K, Continuous s ∧ Function.RightInverse s f) →
+          Dense (f ⁻¹' G) → ∀ C : Set K, IsClosed C → IsGδ C →
+            C.Nonempty → (C ∩ f ⁻¹' G).Nonempty :=
+  (closedSequenceMeet_iff_countablyCompact G).symm.trans
+    (universal_split_iff_closedSequenceMeet G hG)
+
+#print axioms closedSequenceMeet_iff_countablyCompact
+#print axioms countablyCompact_iff_split_lifting
+end CoordinateCompression.CompactLifting
