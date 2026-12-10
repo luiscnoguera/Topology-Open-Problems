@@ -3485,6 +3485,7 @@ universe w
 section Endpoints
 variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
 
+omit [TopologicalSpace S] [ContinuousMul S] in
 theorem endpoint_fiber_eq (D : InverseData S) (p : Idem S × Idem S) :
     (univ : Set S) ∩ endpoints D ⁻¹' {p} = Fiber D p.1.val p.2.val := by
   ext x
@@ -3679,7 +3680,6 @@ theorem central_transporter (D : InverseData S)
   have hg : g ∈ Fiber D (source D x) (source D x) := by
     simpa only [g,D.invol,target_inv,hs] using to_diagonal D (D.inv y) (D.inv x) hi
   have hgt : target D g=source D x := hg.1
-  have hgs : source D g=source D x := hg.2
   refine ⟨g,?_,?_⟩
   · intro e
     have hce : e.val*source D x=source D x*e.val := hcomm e (sourceIndex D x)
