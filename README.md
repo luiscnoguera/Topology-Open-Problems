@@ -24,7 +24,7 @@ Ordenados por **importancia estratégica para este programa** (capacidad de gene
 
 ### Nuestras soluciones — contribuciones del proyecto
 
-Las pruebas de P1004, P1012, P19, P18 y P26 se desarrollaron en este proyecto y pasaron Lean. P20 es una reconstrucción completa a partir de ingredientes publicados, con prioridad de la respuesta exacta pendiente. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
+Las pruebas de P1004, P1012, P19, P18, P26 y P29 se desarrollaron en este proyecto y pasaron Lean. P20 es una reconstrucción completa a partir de ingredientes publicados, con prioridad de la respuesta exacta pendiente. La prioridad científica y la existencia de posibles soluciones previas siguen pendientes de revisión independiente.
 
 | Prioridad | Problema | Resultado | Estado Lean |
 |---:|---|---|---|
@@ -34,9 +34,7 @@ Las pruebas de P1004, P1012, P19, P18 y P26 se desarrollaron en este proyecto y 
 | 4 | [P18](solved/P18/README.md) — separabilidad fuera de la diagonal | Contraejemplo compacto lexicográfico | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712); prioridad pendiente |
 | 5 | [P20](solved/P20/README.md) — cubierta rectangular fuera de la diagonal | Afirmativo en ZFC; combinación de ingredientes publicados, prioridad no establecida | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | 6 | [P26](solved/P26/README.md) — herencia de la perfección débil en GO | Afirmativo en ZFC; incluso para subespacios GO de ambientes T1 débilmente perfectos | [Verificado, enunciado completo](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888); prioridad pendiente |
-
-
-**P29 — caracterización completa escrita, con núcleo formal verificado:** [demostración](solved/P29/README.md). Un subconjunto no vacío de R es representable como espacio de ramas de un árbol numerable exactamente cuando, al retirar un subconjunto numerable, queda un Gδ de R. [Dieciséis declaraciones verificadas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48467364459); árbol construido, realización de ramas maximales y orden lexicográfico comprobados. Falta formalizar la traducción desde un árbol arbitrario al modelo de portadores en la necesidad. Prioridad no establecida. No se contabiliza todavía como enunciado original íntegramente formalizado.
+| 7 | [P29](solved/P29/README.md) — representación mediante árbol numerable | Caracterización en ZFC: al eliminar un subconjunto numerable queda un Gδ de R | [Enunciado integrado verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732); A no vacío; prioridad pendiente |
 
 **Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ=15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
 
@@ -82,7 +80,7 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Observaciones de fibras | [Lindelöf y separabilidad](solved/derived/FiberObservation/README.md), [núcleos D](solved/derived/FiberKernel/README.md) | P20, P1011, D-espacios |
 | Reindexación gruesa | [Invariancia de trasdim](solved/derived/CoarseRank/README.md) | Puente entre P1004, P1006 y P1007 |
 | Reparación ordenada de testigos | [P26](solved/P26/README.md): selección convexa maximal y excepciones finitas por nivel | P21, P27, P29 |
-| Portadores de ramas y excepciones numerables | [P29: caracterización y prueba escrita completa](solved/P29/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369) | Caracterización de órdenes reales mediante árboles numerables; equivalencia formal de portadores y construcción arbórea verificada; puente de necesidad para árboles arbitrarios escrito |
+| Portadores de ramas y excepciones numerables | [P29: caracterización completa verificada](solved/P29/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369) | Caracterización de órdenes reales mediante árboles numerables; equivalencia integrada para árboles ordenados verificada |
 
 La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
 
@@ -101,4 +99,4 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 
 [Nuevos problemas enumerados del capítulo 60 y mapa de conexiones](research/lviv-numbered-inventory.md).
 
-**P28 (avance parcial):** [CI 48470528125](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125) verifica que un orden real no numerable en la clase caracterizada por P29 admite un modelo numerable de portadores que no puede contener una copia inyectiva del orden original. La representación arbórea de P29 proporciona el caso correspondiente de P28; no se afirma una clasificación completa.
+**P28 (avance parcial):** [CI 48470528125](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125) verifica que un orden real no numerable en la clase caracterizada por P29 admite un modelo numerable de portadores que no puede contener una copia inyectiva del orden original. La representación arbórea de P29 proporciona el caso correspondiente de P28, ahora comprobado directamente por `P28_uncountable_case` en [CI 48476586732](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732); no se afirma una clasificación completa.
