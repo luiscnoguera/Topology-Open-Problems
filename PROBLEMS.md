@@ -95,3 +95,5 @@ P20: integrated ZFC proof verified and archived; both separate obligations disch
 **P30:** affirmative using Todorčević (1995), Theorems 6 and 8. Chain-cover obstruction and gamma-to-Lindelöf verified [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510); published construction not formalized. **P26:** open/closed inheritance and dense trace criterion verified. **P34/P35:** feebly compact spaces are 3-starcompact; finite crossings suffice for 2-starcompactness. General questions remain unresolved.
 
 P10–P14: [shared literature-based proof and eleven verified structural reductions](solved/derived/RelationalCertificates/MonotoneCovering.md), Gruenhage (2008), Thm 5.1. Formal import boundary explicit. P21: the Lindelöf LOTS special case follows from Bennett–Lutzer, *Off-Diagonal Metrization Theorems*, Proposition 2.6, even without hereditary paracompactness; general P21 unresolved here.
+
+**P14 integrated reduction:** CI 48454413055 green, with explicit literature input. **P26 necessary condition:** every weakly perfect GO-space is first-countable; same CI. General P26 unresolved.
