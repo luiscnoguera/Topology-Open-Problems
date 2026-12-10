@@ -12826,6 +12826,7 @@ theorem normalized_valid {l u f : P → V} (hf : Admissible l u f)
   rw [he]
   exact criterion L (f ∘ face) U a h hah hL hU before after
 
+omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 theorem faceReads_image (face : F → P) (hinj : Function.Injective face)
     (S : Finset F) : faceReads face (S.image face) = S := by
   ext i
@@ -12900,12 +12901,15 @@ theorem penultimate_counts {F V : Type} [Fintype F] [DecidableEq F]
     have hs : ({p,q} : Finset F) ⊆ absent f t := by
       intro i hi
       simp only [Finset.mem_insert,Finset.mem_singleton] at hi
-      rcases hi with rfl | rfl
-      · exact (mem_absent f t p).mpr (hq.trans_le hmax)
-      · exact (mem_absent f t q).mpr hq
+      rcases hi with hip | hiq
+      · rw [hip]
+        exact (mem_absent f t p).mpr (hq.trans_le hmax)
+      · rw [hiq]
+        exact (mem_absent f t q).mpr hq
     have hc := Finset.card_le_card hs
     simpa [hpq] using hc
-  · apply Finset.card_le_one_iff_subset_singleton.mpr
+  · letI : Nonempty F := ⟨p⟩
+    apply Finset.card_le_one_iff_subset_singleton.mpr
     refine ⟨p,?_⟩
     intro i hi
     apply Finset.mem_singleton.mpr
