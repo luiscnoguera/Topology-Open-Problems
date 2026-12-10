@@ -151,7 +151,7 @@ section MapTransfer
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
-private theorem image_pre_sub (p : X → Y) (B : Set Y) : p '' (p ⁻¹' B) ⊆ B := by
+theorem image_pre_sub (p : X → Y) (B : Set Y) : p '' (p ⁻¹' B) ⊆ B := by
   rintro _ ⟨x,hx,rfl⟩
   exact hx
 
