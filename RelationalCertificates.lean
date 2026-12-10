@@ -6400,7 +6400,7 @@ theorem countable_patterns (J : Set I) (hJ : J.Countable) :
   · rintro ⟨z,⟨w,_,rfl⟩,rfl⟩
     exact w.property
   · intro ht
-    exact ⟨g ⟨t,ht⟩,⟨⟨t,ht⟩,Finset.mem_attach _,rfl⟩,rfl⟩
+    exact ⟨g ⟨t,ht⟩,⟨⟨t,ht⟩,Finset.mem_attach p ⟨t,ht⟩,rfl⟩,rfl⟩
 
 def Blocker (U : Set (Pattern I)) (r : Pattern I) (H : Finset I) : Prop :=
   ∀ p ∈ U, Extends r p → ¬ Disjoint (petal r p) H
