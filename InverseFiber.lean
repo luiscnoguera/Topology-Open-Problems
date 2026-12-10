@@ -844,3 +844,98 @@ theorem separable_of_lawson_model (D : InverseData S) (hc : Continuous D.inv)
 end LawsonIntegration
 #print axioms separable_of_lawson_model
 end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+section ConcreteIdempotents
+universe u
+variable {S : Type u} [Semigroup S]
+
+def idemMul (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (e f : Idem S) : Idem S :=
+  ⟨e.val*f.val,by
+    calc
+      (e.val*f.val)*(e.val*f.val) = e.val*(f.val*e.val)*f.val := by simp only [mul_assoc]
+      _ = e.val*(e.val*f.val)*f.val := by rw [hcomm f e]
+      _ = (e.val*e.val)*(f.val*f.val) := by simp only [mul_assoc]
+      _ = e.val*f.val := by rw [e.property,f.property]⟩
+
+def idemSemilattice (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) :
+    SemilatticeInf (Idem S) := by
+  letI : Min (Idem S) := ⟨idemMul hcomm⟩
+  apply SemilatticeInf.mk'
+  · intro e f
+    apply Subtype.ext
+    exact hcomm e f
+  · intro e f g
+    apply Subtype.ext
+    exact mul_assoc e.val f.val g.val
+  · intro e
+    apply Subtype.ext
+    exact e.property
+
+theorem inv_idem_fixed (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (e : Idem S) :
+    D.inv e.val=e.val := by
+  have hInv : D.inv e.val*D.inv e.val=D.inv e.val := by
+    rw [← D.rev,e.property]
+  let f : Idem S := ⟨D.inv e.val,hInv⟩
+  have hef : e.val*D.inv e.val=D.inv e.val*e.val := hcomm e f
+  have h1 : e.val*D.inv e.val=e.val := by
+    calc
+      _ = e.val*(e.val*D.inv e.val) := by rw [← mul_assoc,e.property]
+      _ = e.val*(D.inv e.val*e.val) := by rw [hef]
+      _ = e.val := regular_right D e.val
+  have h2 : e.val*D.inv e.val=D.inv e.val := by
+    calc
+      _ = D.inv e.val*e.val := hef
+      _ = D.inv e.val*(D.inv e.val*e.val) := by rw [← mul_assoc,hInv]
+      _ = D.inv e.val*(e.val*D.inv e.val) := by rw [← hef]
+      _ = D.inv e.val := by simpa only [D.invol] using regular_right D (D.inv e.val)
+  exact h2.symm.trans h1
+
+variable [TopologicalSpace S]
+
+instance idemTopology : TopologicalSpace (Idem S) :=
+  inferInstanceAs (TopologicalSpace {e : S // e*e=e})
+
+theorem idem_val_continuous : Continuous (fun e : Idem S => e.val) :=
+  continuous_subtype_val
+
+variable [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+/-- The actual idempotent space is compact as a closed subtype. -/
+theorem idem_compact : CompactSpace (Idem S) := by
+  have hclosed : IsClosed {e : S | e*e=e} :=
+    isClosed_eq (continuous_id.mul continuous_id) continuous_id
+  exact isCompact_iff_compactSpace.mp hclosed.isCompact
+
+/-- The concrete metrizable-idempotent Lawson case of P1011(c).
+Commuting idempotents are the standard inverse-semigroup law. -/
+theorem separable_of_lawson_idem (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hlaw : ∀ e : Idem S, ∀ U : Set (Idem S), IsOpen U → e∈U →
+      ∃ V : Set (Idem S), IsOpen V ∧ e∈V ∧ V⊆U ∧
+        ∀ a∈V, ∀ b∈V, idemMul hcomm a b ∈ V)
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) := by
+  letI : SemilatticeInf (Idem S) := idemSemilattice hcomm
+  letI : CompactSpace (Idem S) := idem_compact
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  have hm : Continuous (fun p : Idem S × Idem S => p.1 ⊓ p.2) := by
+    change Continuous (fun p : Idem S × Idem S => idemMul hcomm p.1 p.2)
+    exact ((idem_val_continuous.comp continuous_fst).mul
+      (idem_val_continuous.comp continuous_snd)).subtype_mk _
+  exact separable_of_lawson_model D hc (fun e : Idem S => e.val)
+    idem_val_continuous (inv_idem_fixed D hcomm) (fun _ _ => rfl)
+    (fun x => ⟨sourceIndex D x,rfl⟩) hm hlaw hGroup
+
+end ConcreteIdempotents
+#print axioms inv_idem_fixed
+#print axioms idem_compact
+#print axioms separable_of_lawson_idem
+end InverseFiber
