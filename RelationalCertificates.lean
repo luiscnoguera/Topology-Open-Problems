@@ -8131,6 +8131,7 @@ theorem compresses_iff_topologies :
     apply le_generateFrom_iff_subset_isOpen.mpr
     rintro A ⟨H,W,hH,hW,rfl⟩
     letI : TopologicalSpace C(X,Z) := coTopology X Z
+    change IsOpen (isTest H W)
     apply isOpen_iff_mem_nhds.mpr
     intro f hf
     obtain ⟨F,hF,hsub⟩ := h H hH W hW f f.continuous hf
