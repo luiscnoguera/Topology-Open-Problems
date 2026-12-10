@@ -10,3 +10,7 @@ The same fresh-witness mechanism as in P20's Bernstein recursion, now with finit
 
 ## Certificate
 Lean 4.19.0 / mathlib v4.19.0. [Successful audit 48438908171](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438908171), source commit `102a1bdad43c6493820e82bd6cb1f50ca64d7977`, exact blob `e528f549e5bf121bfd60e2260c3ffee40b694ed2`. Theorems `fresh_block`, `allocate`, `realize_traces`: only propext, Classical.choice, Quot.sound. No sorryAx.
+
+## Finite conflict coloring
+
+CI 48471058230 SUCCESS, job 148895079222, exact blob cce48a6b2e21885a83d617de8cb456fcfe34c53e archived main ca02c443fb24235e363b19d8594805d36011278d. FiniteConflict.low_incoming, finite_color, bounded_color, countable_free_color: finite directed conflicts of outdegree d admit 2d+1 colors, via finite counting and compactness of assignments; arbitrary finite-valued conflicts admit countably many free classes. Standard axioms only. General auxiliary tool, not full P52 reconstruction.
