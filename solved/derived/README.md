@@ -187,3 +187,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 
 - [Target retracts preserve concordance](../P65-P67/README.md): postcomposition is continuous for both Isbell and greatest splitting, with exact pullback for retracts. The counterexample transfers to all targets having a nonconcordant retract.
+
+- [P68: totally disconnected targets excluded](RelationalCertificates/P68-totally-disconnected.md): constant-function obstruction, partial result.

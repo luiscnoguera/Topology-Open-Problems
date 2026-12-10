@@ -10273,3 +10273,120 @@ theorem P65_P66_P67 (hpublished : ¬ Concordant (ℕ → ℕ) ℕ) :
 #print axioms P65_P66_P67
 
 end FunctionCertificates.ConcordanceExample
+
+
+namespace FunctionCertificates.Concordance
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+
+def evalAt (x : X) (f : C(X,Y)) : Y := f x
+
+def constFamily (y : Y) : C(X,Y) := ContinuousMap.const X y
+
+theorem eval_is_cont (x : X) :
+    @Continuous C(X,Y) Y (isTopology X Y) inferInstance (evalAt x) := by
+  letI : TopologicalSpace C(X,Y) := isTopology X Y
+  apply continuous_def.mpr
+  intro W hW
+  have he : evalAt x ⁻¹' W = isTest (compactGenerator {x}) W := by
+    ext f
+    change f x∈W ↔ IsOpen (f ⁻¹' W) ∧ ({x} : Set X)⊆f ⁻¹' W
+    exact ⟨fun h => ⟨hW.preimage f.continuous,singleton_subset_iff.mpr h⟩,
+      fun h => h.2 (mem_singleton _)⟩
+  rw [he]
+  exact isOpen_generateFrom_of_mem ⟨compactGenerator {x},W,
+    generator_compact {x} isCompact_singleton,hW,rfl⟩
+
+theorem eval_split_cont (x : X) :
+    @Continuous C(X,Y) Y (splitTopology X Y) inferInstance (evalAt x) := by
+  apply continuous_def.mpr
+  intro W hW P _ g hg
+  exact hW.preimage (hg.comp (continuous_id.prodMk continuous_const))
+
+theorem const_split_cont :
+    @Continuous Y C(X,Y) inferInstance (splitTopology X Y) constFamily :=
+  split_is_splitting Y constFamily (show Joint (constFamily (X:=X)) from continuous_fst)
+
+theorem const_is_cont :
+    @Continuous Y C(X,Y) inferInstance (isTopology X Y) constFamily := by
+  classical
+  change @Continuous Y C(X,Y) _ (generateFrom (isSubbase X Y)) constFamily
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  have hconst (y : Y) : (constFamily (X:=X) y) ⁻¹' W =
+      if y∈W then univ else ∅ := by
+    ext x
+    by_cases hy : y∈W <;> simp [constFamily,hy]
+  by_cases he : (∅ : Set X)∈H
+  · have hu : (univ : Set X)∈H :=
+      hH.2.1 ∅ he univ isOpen_univ (empty_subset _)
+    have hEq : (constFamily (X:=X)) ⁻¹' isTest H W = univ := by
+      ext y
+      change ((constFamily (X:=X) y) ⁻¹' W ∈ H) ↔ y∈univ
+      rw [hconst]
+      by_cases hy : y∈W <;> simp [hy,he,hu]
+    rw [hEq]
+    exact isOpen_univ
+  · by_cases hu : (univ : Set X)∈H
+    · have hEq : (constFamily (X:=X)) ⁻¹' isTest H W = W := by
+        ext y
+        change ((constFamily (X:=X) y) ⁻¹' W ∈ H) ↔ y∈W
+        rw [hconst]
+        by_cases hy : y∈W <;> simp [hy,he,hu]
+      rwa [hEq]
+    · have hEq : (constFamily (X:=X)) ⁻¹' isTest H W = ∅ := by
+        ext y
+        change ((constFamily (X:=X) y) ⁻¹' W ∈ H) ↔ y∈(∅ : Set Y)
+        rw [hconst]
+        by_cases hy : y∈W <;> simp [hy,he,hu]
+      rw [hEq]
+      exact isOpen_empty
+
+/-- Both function-space topologies are transported exactly to Y
+by evaluation if every continuous function is constant. -/
+theorem constant_maps_concordant (x : X)
+    (h : ∀ (f : C(X,Y)) (z : X), f z=f x) : Concordant X Y := by
+  have hl : Function.LeftInverse (constFamily (X:=X)) (evalAt (Y:=Y) x) := by
+    intro f
+    ext z
+    exact (h f z).symm
+  have hIs := retract_induced_eq (isTopology X Y) (inferInstance : TopologicalSpace Y)
+    (evalAt x) constFamily (eval_is_cont x) const_is_cont hl
+  have hSpl := retract_induced_eq (splitTopology X Y) (inferInstance : TopologicalSpace Y)
+    (evalAt x) constFamily (eval_split_cont x) const_split_cont hl
+  exact hIs.trans hSpl.symm
+
+theorem connected_totallyDisconnected_concordant [ConnectedSpace X]
+    [TotallyDisconnectedSpace Y] : Concordant X Y := by
+  let x : X := Classical.choice inferInstance
+  exact constant_maps_concordant x
+    (fun f z => TotallyDisconnectedSpace.eq_of_continuous f f.continuous z x)
+
+#print axioms eval_is_cont
+#print axioms eval_split_cont
+#print axioms const_split_cont
+#print axioms const_is_cont
+#print axioms constant_maps_concordant
+#print axioms connected_totallyDisconnected_concordant
+
+end FunctionCertificates.Concordance
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Partial P68 obstruction: a totally disconnected target cannot
+detect concordance, using the published non-R-concordance of R^omega. -/
+theorem P68_totallyDisconnected_obstruction (Z : Type) [TopologicalSpace Z]
+    [TotallyDisconnectedSpace Z]
+    (hpublished : ¬ Concordant (ℕ → ℝ) ℝ) :
+    Concordant (ℕ → ℝ) Z ∧
+      ¬ (∀ (Y : Type) [TopologicalSpace Y], Concordant (ℕ → ℝ) Y) := by
+  exact ⟨connected_totallyDisconnected_concordant,fun h => hpublished (h ℝ)⟩
+
+#print axioms P68_totallyDisconnected_obstruction
+end FunctionCertificates.ConcordanceExample
