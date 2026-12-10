@@ -2349,3 +2349,308 @@ theorem sigma_separable_secondCountable {X J : Type*} [TopologicalSpace X]
 #print axioms sigma_separable_fragments
 #print axioms sigma_separable_secondCountable
 end PartialPermutationCube
+
+
+namespace JumpGroups
+open Set Topology PartialPermutationCube
+variable {E I : Type*} [LinearOrder E]
+
+/-- At coordinate i, the group Z/2 appears at the principal cut p i;
+its nonidentity element is allowed only at the cut itself. -/
+def Allowed (a e : E) (m : M) : Prop :=
+  (m = .zero ∧ ¬ a ≤ e) ∨ (m = .one ∧ a ≤ e) ∨ (m = .swap ∧ e = a)
+
+theorem allowed_mul (a e f : E) (m n : M)
+    (hm : Allowed a e m) (hn : Allowed a f n) :
+    Allowed a (min e f) (m*n) := by
+  rcases hm with ⟨rfl,he⟩ | ⟨rfl,he⟩ | ⟨rfl,rfl⟩
+  · exact Or.inl ⟨zero_left _,fun h => he (le_trans h (min_le_left _ _))⟩
+  · rcases hn with ⟨rfl,hf⟩ | ⟨rfl,hf⟩ | ⟨rfl,rfl⟩
+    · exact Or.inl ⟨rfl,fun h => hf (le_trans h (min_le_right _ _))⟩
+    · exact Or.inr (Or.inl ⟨rfl,le_min he hf⟩)
+    · exact Or.inr (Or.inr ⟨rfl,min_eq_right he⟩)
+  · rcases hn with ⟨rfl,hf⟩ | ⟨rfl,hf⟩ | ⟨rfl,rfl⟩
+    · exact Or.inl ⟨rfl,fun h => hf (le_trans h (min_le_right _ _))⟩
+    · exact Or.inr (Or.inr ⟨rfl,min_eq_left hf⟩)
+    · exact Or.inr (Or.inl ⟨rfl,le_min le_rfl le_rfl⟩)
+
+def Space (p : I → E) := {x : E × (I → M) // ∀ i, Allowed (p i) x.1 (x.2 i)}
+
+instance (p : I → E) : Semigroup (Space p) where
+  mul x y := ⟨(min x.val.1 y.val.1,fun i => x.val.2 i * y.val.2 i),
+    fun i => allowed_mul _ _ _ _ _ (x.property i) (y.property i)⟩
+  mul_assoc x y z := by
+    apply Subtype.ext
+    exact Prod.ext (min_assoc _ _ _) (funext (fun i => mul_assoc _ _ _))
+
+noncomputable def base (p : I → E) (e : E) : Space p := by
+  classical
+  refine ⟨(e,fun i => if p i ≤ e then .one else .zero),?_⟩
+  intro i
+  by_cases h : p i ≤ e
+  · exact Or.inr (Or.inl ⟨if_pos h,h⟩)
+  · exact Or.inl ⟨if_neg h,h⟩
+
+noncomputable def mark (p : I → E) (i : I) : Space p := by
+  classical
+  refine ⟨(p i,fun j => if j=i then .swap else (base p (p i)).val.2 j),?_⟩
+  intro j
+  by_cases h : j=i
+  · subst j
+    exact Or.inr (Or.inr ⟨if_pos rfl,rfl⟩)
+  · simpa only [if_neg h] using (base p (p i)).property j
+
+theorem allowed_reg {a e : E} {m : M} (h : Allowed a e m) : m*m*m=m := by
+  rcases h with ⟨rfl,_⟩ | ⟨rfl,_⟩ | ⟨rfl,_⟩ <;> rfl
+
+theorem allowed_comm {a e f : E} {m n : M} (h : Allowed a e m) (k : Allowed a f n) :
+    m*n=n*m := by
+  rcases h with ⟨rfl,_⟩ | ⟨rfl,_⟩ | ⟨rfl,_⟩ <;>
+    rcases k with ⟨rfl,_⟩ | ⟨rfl,_⟩ | ⟨rfl,_⟩ <;> rfl
+
+theorem comm (p : I → E) (x y : Space p) : x*y=y*x := by
+  apply Subtype.ext
+  exact Prod.ext (min_comm _ _) (funext (fun i => allowed_comm (x.property i) (y.property i)))
+
+def data (p : I → E) : InverseFiber.InverseData (Space p) where
+  inv := id
+  invol _ := rfl
+  rev x y := comm p x y
+  regular x := by
+    apply Subtype.ext
+    exact Prod.ext (by change min (min x.val.1 x.val.1) x.val.1 = x.val.1; simp) (funext (fun i => allowed_reg (x.property i)))
+
+theorem inverse_unique (p : I → E) (x y : Space p) (h : x*y*x=x) (k : y*x*y=y) :
+    y=x := by
+  apply Subtype.ext
+  apply Prod.ext
+  · have h₁ := congrArg (fun z : Space p => z.val.1) h
+    have h₂ := congrArg (fun z : Space p => z.val.1) k
+    change min (min x.val.1 y.val.1) x.val.1=x.val.1 at h₁
+    change min (min y.val.1 x.val.1) y.val.1=y.val.1 at h₂
+    exact le_antisymm (h₂ ▸ le_trans (min_le_left _ _) (min_le_right _ _))
+      (h₁ ▸ le_trans (min_le_left _ _) (min_le_right _ _))
+  · funext i
+    have h₁ := congrArg (fun z : Space p => z.val.2 i) h
+    have h₂ := congrArg (fun z : Space p => z.val.2 i) k
+    change x.val.2 i*y.val.2 i*x.val.2 i=x.val.2 i at h₁
+    change y.val.2 i*x.val.2 i*y.val.2 i=y.val.2 i at h₂
+    have he := unique_rev _ _ h₁ h₂
+    rcases x.property i with ⟨hh,_⟩ | ⟨hh,_⟩ | ⟨hh,_⟩ <;> simpa [hh,rev] using he
+
+theorem nonswap_base (p : I → E) (x : Space p) (i : I) (h : x.val.2 i ≠ .swap) :
+    x.val.2 i = (base p x.val.1).val.2 i := by
+  classical
+  rcases x.property i with ⟨hm,he⟩ | ⟨hm,he⟩ | ⟨hm,_⟩
+  · simpa [base,he] using hm
+  · simpa [base,he] using hm
+  · exact False.elim (h hm)
+
+theorem shape (p : I → E) (hp : Function.Injective p) (x : Space p) :
+    x=base p x.val.1 ∨ ∃ i, x=mark p i := by
+  classical
+  by_cases h : ∃ i, x.val.2 i=.swap
+  · obtain ⟨i,hi⟩ := h
+    have he : x.val.1=p i := by
+      rcases x.property i with ⟨hm,_⟩ | ⟨hm,_⟩ | ⟨_,he⟩
+      · rw [hi] at hm; cases hm
+      · rw [hi] at hm; cases hm
+      · exact he
+    refine Or.inr ⟨i,Subtype.ext (Prod.ext he (funext (fun j => ?_)))⟩
+    by_cases hj : j=i
+    · subst j; simpa [mark] using hi
+    · have hn : x.val.2 j ≠ .swap := by
+        intro hs
+        rcases x.property j with ⟨hm,_⟩ | ⟨hm,_⟩ | ⟨_,he'⟩
+        · rw [hs] at hm; cases hm
+        · rw [hs] at hm; cases hm
+        · exact hj (hp (he'.symm.trans he))
+      simpa [mark,hj,he] using nonswap_base p x j hn
+  · push_neg at h
+    exact Or.inl (Subtype.ext (Prod.ext rfl (funext (fun i => nonswap_base p x i (h i)))))
+
+section Topology
+variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
+
+instance (p : I → E) : TopologicalSpace (Space p) := inferInstanceAs
+  (TopologicalSpace {x : E × (I → M) // ∀ i, Allowed (p i) x.1 (x.2 i)})
+
+omit [CompactSpace E] in
+theorem closed_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
+    IsClosed {x : E × (I → M) | ∀ i, Allowed (p i) x.1 (x.2 i)} := by
+  have he : {x : E × (I → M) | ∀ i, Allowed (p i) x.1 (x.2 i)} =
+      ⋂ i, (({x : E × (I → M) | x.2 i=M.zero} ∩ {x | p i ≤ x.1}ᶜ) ∪
+      ({x | x.2 i=M.one} ∩ {x | p i ≤ x.1}) ∪ ({x | x.2 i=M.swap} ∩ {x | x.1=p i})) := by
+    ext x
+    simp only [mem_setOf_eq,mem_iInter,mem_union,mem_inter_iff,mem_compl_iff,Allowed]
+    exact forall_congr' (fun _ => or_assoc.symm)
+  rw [he]
+  apply isClosed_iInter
+  intro i
+  have hv (m : M) : IsClosed {x : E × (I → M) | x.2 i=m} :=
+    isClosed_eq ((continuous_apply i).comp continuous_snd) continuous_const
+  have hcut : IsClosed {x : E × (I → M) | p i ≤ x.1} := (hc i).1.preimage continuous_fst
+  have hcut' : IsClosed {x : E × (I → M) | p i ≤ x.1}ᶜ :=
+    ((hc i).2.preimage continuous_fst).isClosed_compl
+  exact ((hv _).inter hcut').union ((hv _).inter hcut) |>.union
+    ((hv _).inter (isClosed_eq continuous_fst continuous_const))
+
+theorem compact_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
+    CompactSpace (Space p) := isCompact_iff_compactSpace.mp (closed_space p hc).isCompact
+
+omit [T2Space E] [CompactSpace E] in
+theorem mark_open (p : I → E) (hp : Function.Injective p) (i : I) :
+    IsOpen ({mark p i} : Set (Space p)) := by
+  classical
+  have he : {mark p i} = {x : Space p | x.val.2 i=M.swap} := by
+    ext x
+    constructor
+    · intro hx; have hx' : x=mark p i := hx
+      simp [hx',mark]
+    · intro hx
+      change x.val.2 i=M.swap at hx
+      rcases shape p hp x with h | ⟨j,h⟩
+      · have bad : (base p x.val.1).val.2 i=M.swap := h ▸ hx
+        by_cases he : p i ≤ x.val.1 <;> simp [base,he] at bad
+      · have hij : i=j := by
+          by_contra hn
+          rw [h] at hx
+          by_cases he : p i ≤ p j <;> simp [mark,hn,base,he] at hx
+        subst j
+        exact h
+  rw [he]
+  have hs : Continuous (fun x : Space p => x.val.2) := continuous_snd.comp
+    (continuous_subtype_val : Continuous (fun x : Space p => x.val))
+  have hv : Continuous (fun x : Space p => x.val.2 i) := (continuous_apply i).comp hs
+  exact (isOpen_discrete ({M.swap} : Set M)).preimage hv
+
+end Topology
+#print axioms allowed_mul
+#print axioms data
+#print axioms inverse_unique
+#print axioms shape
+#print axioms closed_space
+#print axioms compact_space
+#print axioms mark_open
+end JumpGroups
+
+
+namespace JumpGroups
+open Set Topology PartialPermutationCube
+variable {E I : Type*} [LinearOrder E]
+
+theorem idem_base (p : I → E) (x : Space p) (hx : x*x=x) :
+    x=base p x.val.1 := by
+  apply Subtype.ext
+  apply Prod.ext
+  · rfl
+  funext i
+  apply nonswap_base
+  intro hi
+  have h := congrArg (fun z : Space p => z.val.2 i) hx
+  change x.val.2 i*x.val.2 i=x.val.2 i at h
+  rw [hi] at h
+  cases h
+
+theorem base_idem (p : I → E) (e : E) : base p e * base p e = base p e := by
+  classical
+  apply Subtype.ext
+  apply Prod.ext
+  · change min e e=e
+    simp
+  · funext i
+    change (if p i ≤ e then M.one else M.zero) * (if p i ≤ e then M.one else M.zero) =
+      (if p i ≤ e then M.one else M.zero)
+    split <;> rfl
+
+theorem fiber_two (p : I → E) (hp : Function.Injective p) (e : E) :
+    ∃ F : Finset (Space p), F.card ≤ 2 ∧ ∀ x : Space p, x.val.1=e → x∈F := by
+  classical
+  by_cases h : ∃ i, p i=e
+  · obtain ⟨i,hi⟩ := h
+    refine ⟨{base p e,mark p i},?_,?_⟩
+    · exact (Finset.card_insert_le _ _).trans (by simp)
+
+    · intro x hx
+      rcases shape p hp x with hh | ⟨j,hj⟩
+      · exact Finset.mem_insert.mpr (Or.inl (by simpa [hx] using hh))
+      · have he : x.val.1=p j := congrArg (fun z : Space p => z.val.1) hj
+        have hj' : j=i := hp (he.symm.trans (hx.trans hi.symm))
+        exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (by simpa [hj'] using hj)))
+  · refine ⟨{base p e},by simp,?_⟩
+    intro x hx
+    rcases shape p hp x with hh | ⟨j,hj⟩
+    · simpa [hx] using hh
+    · exact False.elim (h ⟨j,(congrArg (fun z : Space p => z.val.1) hj).symm.trans hx⟩)
+
+section Topology
+variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
+
+omit [T2Space E] [CompactSpace E] in
+theorem base_cont (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
+    Continuous (base p) := by
+  classical
+  apply Continuous.subtype_mk
+  apply continuous_id.prodMk
+  apply continuous_pi
+  intro i
+  apply continuous_def.mpr
+  intro U _
+  change IsOpen {e : E | (if p i ≤ e then M.one else M.zero) ∈ U}
+  by_cases h1 : M.one ∈ U <;> by_cases h0 : M.zero ∈ U
+  · have he : {e : E | (if p i ≤ e then M.one else M.zero) ∈ U} = univ := by
+      ext e; by_cases h : p i ≤ e <;> simp [h,h1,h0]
+    rw [he]; exact isOpen_univ
+  · have he : {e : E | (if p i ≤ e then M.one else M.zero) ∈ U} = {e | p i ≤ e} := by
+      ext e; by_cases h : p i ≤ e <;> simp [h,h1,h0]
+    rw [he]; exact (hc i).2
+  · have he : {e : E | (if p i ≤ e then M.one else M.zero) ∈ U} = {e | p i ≤ e}ᶜ := by
+      ext e; by_cases h : p i ≤ e <;> simp [h,h1,h0]
+    rw [he]; exact (hc i).1.isOpen_compl
+  · have he : {e : E | (if p i ≤ e then M.one else M.zero) ∈ U} = ∅ := by
+      ext e; by_cases h : p i ≤ e <;> simp [h,h1,h0]
+    rw [he]; exact isOpen_empty
+
+omit [T2Space E] [CompactSpace E] in
+theorem base_mul_cont (p : I → E)
+    (hm : Continuous (fun q : E × E => min q.1 q.2)) :
+    Continuous (fun q : Space p × Space p => q.1*q.2) := by
+  apply Continuous.subtype_mk
+  have hb : Continuous (fun x : Space p => x.val.1) :=
+    continuous_fst.comp (continuous_subtype_val : Continuous (fun x : Space p => x.val))
+  have hv : Continuous (fun x : Space p => x.val.2) :=
+    continuous_snd.comp (continuous_subtype_val : Continuous (fun x : Space p => x.val))
+  have hx : Continuous (fun q : Space p × Space p => min q.1.val.1 q.2.val.1) :=
+    hm.comp ((hb.comp continuous_fst).prodMk (hb.comp continuous_snd))
+  refine hx.prodMk (continuous_pi (fun i => ?_))
+  have hvi : Continuous (fun x : Space p => x.val.2 i) := (continuous_apply i).comp hv
+  exact (show Continuous (fun q : M × M => q.1*q.2) from continuous_of_discreteTopology).comp
+    ((hvi.comp continuous_fst).prodMk (hvi.comp continuous_snd))
+
+omit [TopologicalSpace E] [T2Space E] [CompactSpace E] in
+theorem marks_injective (p : I → E) (hp : Function.Injective p) :
+    Function.Injective (mark p) := fun _ _ h => hp (congrArg (fun z : Space p => z.val.1) h)
+
+omit [T2Space E] [CompactSpace E] in
+/-- Isolated jump markers obstruct separability, despite two-point level fibers. -/
+theorem not_relSep (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable I) :
+    ¬ InverseFiber.RelSep (univ : Set (Space p)) := by
+  rintro ⟨D,_,hd,hcl⟩
+  have hsub : range (mark p) ⊆ D := by
+    rintro _ ⟨i,rfl⟩
+    obtain ⟨x,hx,hxD⟩ := mem_closure_iff.mp (hcl (mem_univ _)) {mark p i}
+      (mark_open p hp i) (mem_singleton _)
+    simpa only [mem_singleton_iff.mp hx] using hxD
+  letI : Countable (range (mark p)) := (hd.mono hsub).to_subtype
+  let f : I → range (mark p) := fun i => ⟨mark p i,mem_range_self i⟩
+  have hf : Function.Injective f := fun i j h => marks_injective p hp (congrArg Subtype.val h)
+  exact hI hf.countable
+
+end Topology
+#print axioms idem_base
+#print axioms base_idem
+#print axioms fiber_two
+#print axioms base_cont
+#print axioms base_mul_cont
+#print axioms not_relSep
+end JumpGroups

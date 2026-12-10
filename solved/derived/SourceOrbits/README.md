@@ -45,3 +45,8 @@ See [P1011(d) audit](../../P1011/README.md#p1011d--successful-formal-audit-2026-
 ## General sigma-product compression — verified
 
 CI [48588698830](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48588698830), job 149302248124, commit fa834ed36ad615b9be2c4c62bcf0cae50a7444b7, exact blob ed8ec85ae60c5c7d539f887f346be3f10b5e0444. All three new audits standard axioms only: sigma_countable_factor, sigma_separable_fragments, sigma_separable_secondCountable. A continuous injective countably-supported real coordinate map on a separable space factors injectively through countably many coordinates; on compact X this gives second countability. Classical separable Corson compression, no novelty claim.
+
+
+## Jump-group construction: generic core verified
+
+CI [48591897646](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48591897646), job 149313793065, commit 4ff156837f881dbf852992e5744046afa166e1cc, exact blob c4e1b7815ddb150de61251e3d30b36106053cef7. All thirteen JumpGroups axiom prints standard, no sorryAx. Verified: allowed_mul, data, inverse_unique, shape, closed_space, compact_space, mark_open, idem_base, base_idem, fiber_two, base_cont, base_mul_cont, not_relSep. The actual split interval instantiation and integrated hereditary hypotheses are not yet certified. Original book Q1011 and Banakh–Bokalo 2003 Problem 10(c) have been checked; the latter says positive for Clifford semigroups, citing Banakh 2003 DOI 10.1016/S0166-8641(02)00083-4. Full text of that cited article not retrieved; abstract alone cannot reconcile the apparent conflict. The 2007 chapter does not repeat the Clifford-positive assertion. See research/P1011c-jump-groups.md. No new priority or full numbered closure asserted.
