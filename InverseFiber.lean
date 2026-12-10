@@ -271,3 +271,194 @@ end DenseFibers
 #print axioms relSep_iff_countableDenseFibers
 #print axioms openMap_denseFibers
 end InverseFiber
+
+
+namespace InverseFiber
+section SourceOrbits
+open Set
+variable {S : Type u} [Semigroup S]
+
+theorem target_inv (D : InverseData S) (x : S) :
+    target D (D.inv x) = source D x := by
+  simp only [target,source,D.invol]
+
+theorem source_inv (D : InverseData S) (x : S) :
+    source D (D.inv x) = target D x := by
+  simp only [target,source,D.invol]
+
+theorem right_group_transport (D : InverseData S) (z g : S)
+    (hg : g ∈ Fiber D (source D z) (source D z)) :
+    z*g ∈ Fiber D (target D z) (source D z) := by
+  have h1 : g * D.inv g = D.inv z * z := hg.1
+  have h2 : D.inv g * g = D.inv z * z := hg.2
+  refine ⟨?_,?_⟩
+  · change (z*g)*D.inv (z*g)=z*D.inv z
+    rw [D.rev]
+    calc
+      _ = z*(g*D.inv g)*D.inv z := by simp only [mul_assoc]
+      _ = z*D.inv z := by rw [h1,regular_right D z]
+  · change D.inv (z*g)*(z*g)=D.inv z*z
+    rw [D.rev]
+    calc
+      _ = D.inv g*(D.inv z*z)*g := by simp only [mul_assoc]
+      _ = D.inv g*(g*D.inv g)*g := by rw [h1]
+      _ = D.inv g*g := by rw [mul_assoc,D.regular]
+      _ = D.inv z*z := h2
+
+theorem same_fiber_transporter (D : InverseData S) (x y : S)
+    (hs : source D x=source D y) (ht : target D x=target D y) :
+    ∃ g : S, g ∈ Fiber D (source D x) (source D x) ∧ x*g=y := by
+  have hi : D.inv x ∈ Fiber D (target D (D.inv y)) (source D (D.inv y)) := by
+    change target D (D.inv x)=target D (D.inv y) ∧
+      source D (D.inv x)=source D (D.inv y)
+    simpa only [target_inv,source_inv] using And.intro hs ht
+  have hg := to_diagonal D (D.inv y) (D.inv x) hi
+  have hg' : D.inv x*y ∈ Fiber D (source D x) (source D x) := by
+    simpa only [D.invol,target_inv,hs] using hg
+  refine ⟨D.inv x*y,hg',?_⟩
+  calc
+    x*(D.inv x*y) = target D x*y := (mul_assoc _ _ _).symm
+    _ = target D y*y := by rw [ht]
+    _ = y := D.regular y
+
+section Topology
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+/-- Relative openness of the target map on a fixed source fiber.
+Right multiplication by a group element transports all members of a fiber.
+Compactness makes the target quotient closed. -/
+theorem source_orbit_relative_open (D : InverseData S) (hc : Continuous D.inv)
+    (e : S) (U : Set S) (hU : IsOpen U) :
+    ∃ V : Set S, IsOpen V ∧
+      V ∩ (target D '' {x | source D x=e}) =
+        target D '' (U ∩ {x | source D x=e}) := by
+  let A : Set S := {x | source D x=e}
+  let W : Set S := {x | target D x ∈ target D '' (U∩A)}
+  have hs : Continuous (source D) := hc.mul continuous_id
+  have ht : Continuous (target D) := continuous_id.mul hc
+  have hA : IsClosed A := isClosed_eq hs continuous_const
+  have hloc : ∀ x ∈ A, x∈W → ∃ V : Set S, IsOpen V ∧ x∈V ∧ V∩A ⊆ W := by
+    intro x hx hxW
+    obtain ⟨y,hy,hyx⟩ := hxW
+    have hxs : source D x=e := hx
+    have hys : source D y=e := hy.2
+    obtain ⟨g,hg,hxy⟩ := same_fiber_transporter D x y (hxs.trans hys.symm) hyx.symm
+    let V : Set S := (fun z => z*g) ⁻¹' U
+    refine ⟨V,hU.preimage (continuous_id.mul continuous_const),?_,?_⟩
+    · change x*g ∈ U
+      rw [hxy]
+      exact hy.1
+    · intro z hz
+      have hzs : source D z=e := hz.2
+      have hg' : g ∈ Fiber D (source D z) (source D z) := by
+        rw [hxs] at hg
+        rwa [hzs]
+      have hzg := right_group_transport D z g hg'
+      have hzgT : target D (z*g)=target D z := hzg.1
+      have hzgS : source D (z*g)=source D z := hzg.2
+      exact ⟨z*g,⟨hz.1,hzgS.trans hzs⟩,hzgT⟩
+  have hbad : IsClosed (A \ W) := by
+    rw [← isOpen_compl_iff]
+    apply isOpen_iff_mem_nhds.mpr
+    intro x hx
+    by_cases ha : x∈A
+    · have hw : x∈W := by
+        by_contra h
+        exact hx ⟨ha,h⟩
+      obtain ⟨V,hV,hxV,hsub⟩ := hloc x ha hw
+      apply Filter.mem_of_superset (hV.mem_nhds hxV)
+      intro z hz hbad
+      exact hbad.2 (hsub ⟨hz,hbad.1⟩)
+    · apply Filter.mem_of_superset (hA.isOpen_compl.mem_nhds ha)
+      intro z hz hbad
+      exact hz hbad.1
+  let V : Set S := (target D '' (A \ W))ᶜ
+  refine ⟨V,(hbad.isCompact.image ht).isClosed.isOpen_compl,?_⟩
+  change V ∩ target D '' A = target D '' (U∩A)
+  ext t
+  constructor
+  · rintro ⟨htV,x,hx,rfl⟩
+    by_contra h
+    exact htV ⟨x,⟨hx,h⟩,rfl⟩
+  · rintro ⟨x,hx,rfl⟩
+    refine ⟨?_,⟨x,hx.2,rfl⟩⟩
+    rintro ⟨z,hz,he⟩
+    exact hz.2 ⟨x,hx,he.symm⟩
+
+/-- Fixed source fibers are separable when the target orbit and
+maximal groups are separable. No openness of the full pair map is assumed. -/
+theorem source_orbit_separable (D : InverseData S) (hc : Continuous D.inv)
+    (e : S) (hOrbit : RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep {x | source D x=e} := by
+  obtain ⟨J,hJsub,hJcount,hJcl⟩ := hOrbit
+  letI : Countable J := hJcount.to_subtype
+  let F : J → Set S := fun t => Fiber D t.val e
+  obtain ⟨K,hKsub,hKcount,hKcl⟩ :=
+    relSep_iUnion F (fun t => fiber_relSep D t.val e hGroup)
+  refine ⟨K,?_,hKcount,?_⟩
+  · intro x hx
+    obtain ⟨t,ht⟩ := mem_iUnion.mp (hKsub hx)
+    exact ht.2
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨V,hV,hEq⟩ := source_orbit_relative_open D hc e U hU
+    have hxIm : target D x ∈ target D '' (U∩{z | source D z=e}) :=
+      ⟨x,⟨hxU,hx⟩,rfl⟩
+    rw [← hEq] at hxIm
+    obtain ⟨t,htV,htJ⟩ := mem_closure_iff.mp
+      (hJcl hxIm.2) V hV hxIm.1
+    have htIm : t ∈ target D '' (U∩{z | source D z=e}) := by
+      rw [← hEq]
+      exact ⟨htV,hJsub htJ⟩
+    obtain ⟨z,hz,hzt⟩ := htIm
+    have hzcl : z∈closure K :=
+      hKcl (mem_iUnion.mpr ⟨⟨t,htJ⟩,hzt,hz.2⟩)
+    exact mem_closure_iff.mp hzcl U hU hz.1
+
+/-- Lower witnesses in a countable set of idempotents yield dense
+source fibers, via multiplication on the right. -/
+omit [T2Space S] [CompactSpace S] in
+theorem dense_source_from_lower (D : InverseData S) (J : Set S)
+    (h : ∀ x : S, source D x ∈ closure
+      {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e}) :
+    Dense (source D ⁻¹' J) := by
+  intro x
+  let A : Set S := {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e}
+  have hx : x∈closure ((fun e => x*e) '' A) :=
+    image_closure_subset_closure_image (continuous_const.mul continuous_id)
+      ⟨source D x,h x,regular_right D x⟩
+  apply closure_mono _ hx
+  rintro z ⟨e,he,rfl⟩
+  change source D (x*e)∈J
+  have heq : source D (x*e)=e := by
+    change D.inv (x*e)*(x*e)=e
+    rw [D.rev,he.2.1]
+    calc
+      _ = e*(source D x*e) := by simp only [source,mul_assoc]
+      _ = e := by rw [he.2.2.2,he.2.2.1]
+  rw [heq]
+  exact he.1
+
+theorem separable_of_lower_source (D : InverseData S) (hc : Continuous D.inv)
+    (J : Set S) (hJ : J.Countable)
+    (h : ∀ x : S, source D x ∈ closure
+      {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e})
+    (hOrbit : ∀ e : S, RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) := by
+  apply (relSep_iff_countableDenseFibers (source D) _).mpr
+  · exact ⟨J,hJ,dense_source_from_lower D J h⟩
+  · intro e
+    exact source_orbit_separable D hc e (hOrbit e) hGroup
+
+end Topology
+end SourceOrbits
+#print axioms right_group_transport
+#print axioms same_fiber_transporter
+#print axioms source_orbit_relative_open
+#print axioms source_orbit_separable
+#print axioms dense_source_from_lower
+#print axioms separable_of_lower_source
+end InverseFiber
