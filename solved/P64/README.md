@@ -1,0 +1,7 @@
+# P64 — finite targets need not give trivial concordance (published solution)
+
+Printed chapter 3, Georgiou–Iliadis–Mynard, p.18, Problem 9, marginal 64. Concordance relative to Z means equality of Isbell and greatest splitting topologies on C(X,Z). P64 asks whether this equality holds for every domain whenever Z is finite.
+
+**Negative, in the literature.** Francis Jordan, *Range universal spaces*, Topology and its Applications 159(5) (2012), 1304–1317, [DOI 10.1016/j.topol.2011.12.010](https://doi.org/10.1016/j.topol.2011.12.010). The publisher's abstract explicitly characterizes the universally concordant targets: after identifying topologically indistinguishable points (Kolmogorov quotient), they are homeomorphic to subspaces of the two-point Sierpinski space. Apply this classification to the discrete two-point space D. Its T0 quotient is D itself. It is not homeomorphic to a subspace of Sierpinski, since the only two-point subspace is not discrete. Thus some X is not D-concordant. This negates P64.
+
+The abstract suffices for this application; full paper/theorem number and explicit domain witness were not obtained. No reproof of Jordan's classification or independent Lean certification is claimed. The three already recorded answers P65–P67 are literature reconstructions, not new discoveries; the general classification is also published. See [their separate reconstruction](../P65-P67/README.md).

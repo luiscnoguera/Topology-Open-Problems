@@ -45,3 +45,5 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 
 
 - [P65–P67 — trivial concordance](P65-P67/README.md): three negative answers, published prior art Escardó–Lawson–Simpson (2004) and Jordan (2012), with the exact target-retract reconstruction. See handoff for formal boundary.
+
+- [P64](P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.

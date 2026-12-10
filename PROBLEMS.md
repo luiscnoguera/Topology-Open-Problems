@@ -111,11 +111,11 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P61 | 17 | 7 Tychonoff | Isbell Tychonoff | PUBLISHED AFFIRMATIVE — Dolecki–Mynard Thm 2.10; formalization not done |
 | P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | CLOSED, literature-assisted formal classification — targets containing Sierpinski exactly; green Lean iff, Q dissonance external. [Proof](solved/P62-P63/README.md) |
 | P63 | 18 | 8 Alexandroff | Consonance detection | CLOSED, literature-assisted classification — precisely non-partition Alexandroff targets; see P62 |
-| P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | EXAMINED — unknown |
+| P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | SOLVED NEGATIVE IN LITERATURE — discrete two-point target violates Jordan (2012) classification; [proof](solved/P64/README.md) |
 | P65 | 19 | 9 locally finite | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
 | P66 | 19 | 9 Alexandroff | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
 | P67 | 19 | 9 containing S | Universal target concordance | SOLVED NEGATIVE — common N+S target by exact retract transfer, prior general classification Jordan 2012 [P65–P67](solved/P65-P67/README.md) |
-| P68 | 19 | 10 | Single target detecting concordance | PARTIAL — all totally disconnected targets excluded; [proof](solved/derived/RelationalCertificates/P68-totally-disconnected.md); general case undecided |
+| P68 | 19 | 10 | Single target detecting concordance | PARTIAL — all T1 targets including R excluded by generic-point transfer (written proof); [proof](research/P68-T1-generic-point.md); general non-T1 targets undecided |
 | P69 | 19 | 11 | Noncomplete metrizable consonant example in ZFC | EXAMINED — Bouziad 1999 analytic independence; 2024 game lead, full status unknown |
 | P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | EXAMINED — known local compact and corecompact cases; Jordan leads |
 | P71 | 20 | 13 non-locally compact | Real-harmonic example, completely regular | PUBLISHED EXAMPLE LEAD — Jordan 2010; erratum must check |
@@ -124,7 +124,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P74 | 20 | 14 | Z-harmonic implies consonant | PARTIAL — real target with completely regular domain, Prop 2.4 |
 | P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
 | P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — complete clopen-basis-domain family, targets precisely nonindiscrete for universal detection (Q witness external); Sierpinski targets work for unrestricted domains, R for completely regular domains (published); [proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/P76Clopen.md), CI 48615372454 |
-| P77 | 20 | 16(2) | Z-concordant implies concordant | EXAMINED — unknown |
+| P77 | 20 | 16(2) | Z-concordant implies concordant | PARTIAL — for metrizable domains and Z=R, equivalence with local compactness and concordance (Jordan 2010 + corecompactness); [proof](research/P77-metric-concordance.md) |
 | P78 | 20 | 16(3) | Z-harmonic implies harmonic | EXAMINED — unknown |
 | P79 | 20 | 17 harmonic | Map characterization from regular locally compact source | EXAMINED — unknown |
 | P80 | 20 | 17 consonant | Map characterization from regular locally compact source | PARTIAL — real-consonant iff consonant on completely regular spaces; Q-covering bridge |
@@ -379,4 +379,9 @@ Every uncountable real suborder satisfying P29 is positive in P28. No Bernstein 
 
 ## Chapter 3 — P65–P67 mathematical closure (literature-based reconstruction)
 
-All three questions have negative answers in ZFC, by one target N discrete disjoint union Sierpinski and domain N^N. The general continuous target-retract transfer is proved for both Isbell and greatest splitting, with equality of both induced topologies. Published counterexample Escardo–Lawson–Simpson (2004), Example 5.12 pp.122–123, book reference [18]. The general range-universal classification of Jordan (2012) is identified in the publisher abstract, full article unavailable; no novelty claim. P64 not decided by this example, remains separate for literature audit. Three numbered answers, not an additional solution for the unnumbered general clause. [Proof](solved/P65-P67/README.md). P68 partial: all totally disconnected targets excluded by the [constant-function argument](solved/derived/RelationalCertificates/P68-totally-disconnected.md), not a decision of general P68.
+All three questions have negative answers in ZFC, by one target N discrete disjoint union Sierpinski and domain N^N. The general continuous target-retract transfer is proved for both Isbell and greatest splitting, with equality of both induced topologies. Published counterexample Escardo–Lawson–Simpson (2004), Example 5.12 pp.122–123, book reference [18]. The general range-universal classification of Jordan (2012) is identified in the publisher abstract, full article unavailable; no novelty claim. P64 not decided by this example; separately closed negatively by Jordan (2012), see [P64](solved/P64/README.md). Three numbered answers, not an additional solution for the unnumbered general clause. [Proof](solved/P65-P67/README.md). P68 partial: all totally disconnected targets excluded by the [constant-function argument](solved/derived/RelationalCertificates/P68-totally-disconnected.md), not a decision of general P68.
+
+
+### P64, P77 and P68
+
+P64 negative in the literature; P65–P67 remain prior-result reconstructions. P77 complete metric real-target family, not general numbered closure. P68 all T1 targets excluded on arbitrary domains, via L(N^N) and L(N); not a full solution or a claim about completely regular domains. [P64](solved/P64/README.md), [P77](research/P77-metric-concordance.md), [P68](research/P68-T1-generic-point.md). Formal evidence in RESEARCH_HANDOFF.md.
