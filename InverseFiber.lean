@@ -1149,3 +1149,243 @@ end Concrete
 #print axioms relCCC_of_lawson_model
 #print axioms P1011b_lawson
 end InverseFiber
+
+
+/-! A compact inverse semigroup with a separable Lawson semilattice
+and trivial maximal groups, but uncountably many isolated points.
+Only one-coordinate off-diagonal matrix units are admitted. -/
+namespace MatrixUnitCube
+open Set Topology InverseFiber
+set_option autoImplicit false
+set_option warningAsError true
+
+inductive B where
+  | zero | left | right | forward | backward
+  deriving DecidableEq, Fintype
+
+def bmul : B → B → B
+  | .left, .left => .left
+  | .left, .forward => .forward
+  | .right, .right => .right
+  | .right, .backward => .backward
+  | .forward, .right => .forward
+  | .forward, .backward => .left
+  | .backward, .left => .backward
+  | .backward, .forward => .right
+  | _, _ => .zero
+
+instance : Semigroup B where
+  mul := bmul
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+
+def binv : B → B
+  | .forward => .backward
+  | .backward => .forward
+  | x => x
+
+abbrev Diag (b : B) : Prop := b*b=b
+
+theorem b_inv_invol (a : B) : binv (binv a)=a := by cases a <;> rfl
+theorem b_inv_rev (a b : B) : binv (a*b)=binv b*binv a := by
+  cases a <;> cases b <;> rfl
+theorem b_regular (a : B) : a*binv a*a=a := by cases a <;> rfl
+@[simp] theorem b_zero_mul (a : B) : B.zero*a=B.zero := by cases a <;> rfl
+@[simp] theorem b_mul_zero (a : B) : a*B.zero=B.zero := by cases a <;> rfl
+theorem b_diag_mul : ∀ a b : B, Diag a → Diag b → Diag (a*b) := by decide
+theorem b_diag_comm : ∀ a b : B, Diag a → Diag b → a*b=b*a := by decide
+theorem b_diag_inv : ∀ a : B, Diag (binv a) ↔ Diag a := by decide
+theorem b_group_trivial : ∀ a : B, a*binv a=binv a*a → Diag a := by decide
+theorem b_central_trivial : ∀ a : B, a*(a*binv a)=(a*binv a)*a → Diag a := by decide
+theorem b_target_diag : ∀ a : B, Diag (a*binv a) := by decide
+theorem b_diag_target : ∀ a : B, Diag a → a*binv a=a := by decide
+theorem b_diag_source : ∀ a : B, Diag a → binv a*a=a := by decide
+theorem forward_not_diag : ¬ Diag B.forward := by decide
+
+instance : TopologicalSpace B := ⊥
+instance : DiscreteTopology B := ⟨rfl⟩
+instance : CompactSpace B := Finite.compactSpace
+
+universe u
+variable {I : Type u}
+
+def Good (x : I → B) : Prop :=
+  ∀ i j : I, i≠j → ¬ Diag (x i) → x j=B.zero
+
+abbrev Space (I : Type u) := {x : I → B // Good x}
+
+theorem good_mul (x y : Space I) : Good (fun i => x.val i*y.val i) := by
+  intro i j hij h
+  by_cases hx : Diag (x.val i)
+  · have hy : ¬ Diag (y.val i) := fun hy => h (b_diag_mul _ _ hx hy)
+    rw [y.property i j hij hy,b_mul_zero]
+  · rw [x.property i j hij hx,b_zero_mul]
+
+instance : Semigroup (Space I) where
+  mul x y := ⟨fun i => x.val i*y.val i,good_mul x y⟩
+  mul_assoc x y z := by
+    apply Subtype.ext
+    funext i
+    exact mul_assoc (x.val i) (y.val i) (z.val i)
+
+def inverse (x : Space I) : Space I :=
+  ⟨fun i => binv (x.val i),fun i j hij h => by
+    have hx : ¬ Diag (x.val i) := fun hx => h ((b_diag_inv _).mpr hx)
+    rw [x.property i j hij hx]
+    rfl⟩
+
+def data (I : Type u) : InverseData (Space I) where
+  inv := inverse
+  invol x := by apply Subtype.ext; funext i; exact b_inv_invol (x.val i)
+  rev x y := by apply Subtype.ext; funext i; exact b_inv_rev (x.val i) (y.val i)
+  regular x := by apply Subtype.ext; funext i; exact b_regular (x.val i)
+
+theorem good_closed : IsClosed {x : I → B | Good x} := by
+  classical
+  have he : {x : I → B | Good x} =
+      ⋂ i : I, ⋂ j : I, ⋂ (_h : i≠j),
+        (((fun x : I → B => x i) ⁻¹' {a : B | Diag a}) ∪
+          ((fun x : I → B => x j) ⁻¹' {B.zero})) := by
+    ext x
+    simp only [mem_setOf_eq,Good,mem_iInter,mem_union,mem_preimage,mem_singleton_iff]
+    constructor
+    · intro h i j hij
+      by_cases hd : Diag (x i)
+      · exact Or.inl hd
+      · exact Or.inr (h i j hij hd)
+    · intro h i j hij hd
+      exact (h i j hij).resolve_left hd
+  rw [he]
+  exact isClosed_iInter (fun i => isClosed_iInter (fun j => isClosed_iInter (fun _ =>
+    ((isClosed_discrete {a : B | Diag a}).preimage (continuous_apply i)).union
+      ((isClosed_discrete ({B.zero} : Set B)).preimage (continuous_apply j)))))
+
+instance : CompactSpace (Space I) :=
+  isCompact_iff_compactSpace.mp good_closed.isCompact
+
+theorem eval_continuous (i : I) : Continuous (fun x : Space I => x.val i) :=
+  (continuous_apply i).comp continuous_subtype_val
+
+instance : ContinuousMul (Space I) where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    apply continuous_pi
+    intro i
+    have h : Continuous (fun z : B×B => z.1*z.2) := continuous_of_discreteTopology
+    exact h.comp (((eval_continuous i).comp continuous_fst).prodMk
+      ((eval_continuous i).comp continuous_snd))
+
+theorem inverse_continuous : Continuous (inverse : Space I → Space I) := by
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro i
+  exact (show Continuous binv from continuous_of_discreteTopology).comp (eval_continuous i)
+
+theorem idem_iff (x : Space I) : x*x=x ↔ ∀ i, Diag (x.val i) := by
+  constructor
+  · intro h i
+    exact congrFun (congrArg Subtype.val h) i
+  · intro h
+    exact Subtype.ext (funext h)
+
+theorem idem_comm (e f : Idem (Space I)) : e.val*f.val=f.val*e.val := by
+  apply Subtype.ext
+  funext i
+  exact b_diag_comm _ _ ((idem_iff e.val).mp e.property i) ((idem_iff f.val).mp f.property i)
+
+theorem group_trivial (x : Space I) (h : target (data I) x=source (data I) x) :
+    x*x=x := by
+  apply (idem_iff x).mpr
+  intro i
+  exact b_group_trivial _ (congrFun (congrArg Subtype.val h) i)
+
+theorem group_fiber_singleton (a : Space I) :
+    Fiber (data I) (target (data I) a) (target (data I) a) =
+      {target (data I) a} := by
+  ext x
+  constructor
+  · intro hx
+    have hd := (idem_iff x).mp (group_trivial x (hx.1.trans hx.2.symm))
+    have he : target (data I) x=x := Subtype.ext (funext (fun i => b_diag_target _ (hd i)))
+    exact he.symm.trans hx.1
+  · intro hx
+    have he : x=target (data I) a := hx
+    subst x
+    exact ⟨Subtype.ext (funext (fun i => b_diag_target _ (b_target_diag _))),
+      Subtype.ext (funext (fun i => b_diag_source _ (b_target_diag _)))⟩
+
+def Central (I : Type u) : Set (Space I) :=
+  {x | ∀ e : Idem (Space I), x*e.val=e.val*x}
+
+theorem central_eq_idem :
+    Central I = {x : Space I | x*x=x} := by
+  ext x
+  constructor
+  · intro hx
+    let e : Idem (Space I) := ⟨target (data I) x,
+      (idem_iff _).mpr (fun i => b_target_diag (x.val i))⟩
+    apply (idem_iff x).mpr
+    intro i
+    exact b_central_trivial _ (congrFun (congrArg Subtype.val (hx e)) i)
+  · intro hx e
+    exact idem_comm ⟨x,hx⟩ e
+
+noncomputable def point (i : I) : Space I := by
+  classical
+  refine ⟨fun j => if j=i then B.forward else B.zero,?_⟩
+  intro k j hkj hd
+  have hk : k=i := by
+    by_contra hn
+    exact hd (by simp [hn]; rfl)
+  subst k
+  simp [Ne.symm hkj]
+
+def U (i : I) : Set (Space I) := {x | x.val i=B.forward}
+
+theorem U_open (i : I) : IsOpen (U i) :=
+  (isOpen_discrete ({B.forward} : Set B)).preimage (eval_continuous i)
+
+theorem U_nonempty (i : I) : (U i).Nonempty := by
+  classical
+  exact ⟨point i,by simp [U,point]⟩
+
+theorem U_disjoint {i j : I} (h : i≠j) : Disjoint (U i) (U j) := by
+  apply Set.disjoint_left.mpr
+  intro x hi hj
+  have hd : ¬ Diag (x.val i) := fun hh => forward_not_diag ((show x.val i=B.forward from hi) ▸ hh)
+  have he := x.property i j h hd
+  have he' : B.forward=B.zero := (show x.val j=B.forward from hj).symm.trans he
+  cases he'
+
+theorem not_ccc (hn : ¬ Countable I) : ¬ RelCCC (univ : Set (Space I)) := by
+  intro h
+  apply hn
+  apply h I U U_open
+  · intro i
+    obtain ⟨x,hx⟩ := U_nonempty i
+    exact ⟨x,hx,mem_univ x⟩
+  · intro i j hij
+    exact Set.disjoint_left.mpr (fun x hx hy => Set.disjoint_left.mp (U_disjoint hij) hx.1 hy.1)
+
+theorem not_separable (hn : ¬ Countable I) : ¬ RelSep (univ : Set (Space I)) := by
+  classical
+  rintro ⟨D,_,hDc,hD⟩
+  have hw (i : I) : ∃ x : D, x.val∈U i := by
+    obtain ⟨x,hx⟩ := U_nonempty i
+    obtain ⟨y,hy,hyD⟩ := mem_closure_iff.mp (hD (mem_univ x)) _ (U_open i) hx
+    exact ⟨⟨y,hyD⟩,hy⟩
+  choose g hg using hw
+  letI : Countable D := hDc.to_subtype
+  apply hn
+  apply Function.Injective.countable (f := g)
+  intro i j he
+  by_contra hne
+  exact Set.disjoint_left.mp (U_disjoint hne) (hg i) (he.symm ▸ hg j)
+
+#print axioms data
+#print axioms good_closed
+#print axioms inverse_continuous
+#print axioms group_fiber_singleton
+#print axioms central_eq_idem
+#print axioms not_ccc
+#print axioms not_separable
+end MatrixUnitCube
