@@ -148,10 +148,49 @@
         0,
         15
       ]
+    },
+    {
+      "name": "octa late vertex propagates to four faces",
+      "cycles": [
+        0,
+        1
+      ],
+      "faces": 8,
+      "variables": 9,
+      "weights": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        1
+      ],
+      "admissible": 48,
+      "subsets": 512,
+      "comparisons": 24576,
+      "classes": 6464,
+      "certified": 21277,
+      "actualIndependent": 47,
+      "hist": {
+        "1": 1,
+        "5": 46,
+        "impossible": 1
+      },
+      "fillMasks": [
+        1,
+        254,
+        2,
+        253,
+        3,
+        252
+      ]
     }
   ],
-  "totalComparisons": 73504,
-  "totalCostComparisons": 502,
+  "totalComparisons": 98080,
+  "totalCostComparisons": 550,
   "correlated": {
     "allowedFaceVectors": [
       [
@@ -175,6 +214,7 @@
     ],
     "trueCost": 0,
     "intervalHullCost": 1,
+    "intervalAlgorithmRejectsCorrelatedFamily": true,
     "pointwiseMinimumAdmissibleInCorrelatedFamily": false
   }
 }
