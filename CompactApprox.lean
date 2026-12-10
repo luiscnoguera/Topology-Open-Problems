@@ -343,7 +343,7 @@ theorem open_of_closure_preimage (p : X → Y)
     (h : ∀ B : Set Y, p ⁻¹' closure B ⊆ closure (p ⁻¹' B)) :
     IsOpenMap p := by
   intro U hU
-  rw [← isOpen_compl_iff]
+  apply isClosed_compl_iff.mp
   apply isClosed_of_closure_subset
   intro y hy
   by_contra hn
@@ -420,4 +420,71 @@ end RefinedTransfer
 #print axioms open_of_closure_preimage
 #print axioms step_open_perfect_preimage
 #print axioms ac_perfect_discrete_fiber
+end CompactApprox
+
+
+namespace CompactApprox
+open Set Topology
+section FiberBridge
+universe w
+variable {X : Type u} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A finite cover of each compact fiber induces an open observation
+of the base. Compactness of the base then gives a finite total cover. -/
+theorem compact_preimage_of_closed_fibers (p : X → Y) (hc : IsClosedMap p)
+    (hf : ∀ y : Y, IsCompact (p ⁻¹' {y}))
+    (K : Set Y) (hK : IsCompact K) : IsCompact (p ⁻¹' K) := by
+  classical
+  apply isCompact_iff_finite_subcover.mpr
+  intro I U hU hcover
+  have hw (y : K) : ∃ t : Finset I, p ⁻¹' {y.val} ⊆ ⋃ i∈t, U i := by
+    apply (hf y.val).elim_finite_subcover U hU
+    intro x hx
+    have he : p x = y.val := hx
+    exact hcover (show p x ∈ K from he ▸ y.property)
+  choose t ht using hw
+  let V : K → Set Y := fun y => (p '' (⋃ i∈t y, U i)ᶜ)ᶜ
+  have hV : ∀ y, IsOpen (V y) := by
+    intro y
+    exact (hc _ (isOpen_iUnion (fun i => isOpen_iUnion (fun _ => hU i))).isClosed_compl).isOpen_compl
+  have hyV : ∀ y : K, y.val∈V y := by
+    intro y
+    rintro ⟨x,hx,hxy⟩
+    exact hx (ht y (show x∈p ⁻¹' {y.val} from hxy))
+  have hcov : K ⊆ ⋃ y : K, V y := fun y hy => mem_iUnion.mpr ⟨⟨y,hy⟩,hyV ⟨y,hy⟩⟩
+  obtain ⟨s,hs⟩ := hK.elim_finite_subcover V hV hcov
+  refine ⟨s.biUnion t,?_⟩
+  intro x hx
+  obtain ⟨y,hy⟩ := mem_iUnion.mp (hs hx)
+  obtain ⟨hys,hxV⟩ := mem_iUnion.mp hy
+  have hxu : x∈⋃ i∈t y, U i := by
+    by_contra hn
+    exact hxV ⟨x,hn,rfl⟩
+  obtain ⟨i,hi⟩ := mem_iUnion.mp hxu
+  obtain ⟨hit,hxi⟩ := mem_iUnion.mp hi
+  exact mem_iUnion.mpr ⟨i,mem_iUnion.mpr ⟨Finset.mem_biUnion.mpr ⟨y,hys,hit⟩,hxi⟩⟩
+
+/-- Standard regularity discharges the explicit local separation premise. -/
+theorem regular_shrink [RegularSpace X] (x : X) (F : Set X)
+    (hF : IsClosed F) (hx : x∉F) :
+    ∃ U : Set X, IsOpen U ∧ x∈U ∧ Disjoint (closure U) F := by
+  obtain ⟨U,hU,hsub⟩ := (hasBasis_opens_closure x).mem_iff.mp
+    (hF.isOpen_compl.mem_nhds hx)
+  exact ⟨U,hU.2,hU.1,Set.disjoint_left.mpr (fun _ ha hb => hsub ha hb)⟩
+
+/-- For regular Hausdorff spaces, WAC is invariant under perfect
+surjections. No compact-preimage or local shrinking assumptions remain. -/
+theorem weakAC_perfect_iff [T2Space X] [RegularSpace X] [T2Space Y]
+    (p : X → Y) (hp : Continuous p) (hc : IsClosedMap p)
+    (hs : Function.Surjective p) (hf : ∀ y : Y, IsCompact (p ⁻¹' {y})) :
+    WeakAC X ↔ WeakAC Y := by
+  constructor
+  · exact weakAC_closed_image p hp hc hs
+  · exact weakAC_perfect_preimage p hp hc (compact_preimage_of_closed_fibers p hc hf)
+      regular_shrink
+
+end FiberBridge
+#print axioms compact_preimage_of_closed_fibers
+#print axioms regular_shrink
+#print axioms weakAC_perfect_iff
 end CompactApprox
