@@ -7284,6 +7284,7 @@ theorem towerSection_continuous (F : ℕ → Set L) : Continuous (towerSection F
   apply Continuous.subtype_mk
   exact continuous_const.prodMk continuous_id
 
+omit [TopologicalSpace L] in
 theorem tower_split (F : ℕ → Set L) :
     Function.RightInverse (towerSection F) (towerMap F) := fun _ => rfl
 
