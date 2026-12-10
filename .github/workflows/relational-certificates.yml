@@ -26,6 +26,7 @@ jobs:
           set -o pipefail
           node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
           node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
+          node experiments/ch49-rank-persistence.js | diff -u experiments/ch49-rank-persistence-results.json -
       - name: Verify Finite ambient
         run: |
           set -o pipefail
