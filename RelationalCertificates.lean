@@ -5418,3 +5418,79 @@ theorem P28_convex_quotient (q : A → J) (hne : A.Nonempty)
 #print axioms P28_convex_quotient
 end ConvexQuotient
 end BranchCategory
+
+
+namespace BranchCategory
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- The countable-tree case of P28 meets the actual node restriction,
+not merely a carrier-cardinality surrogate. -/
+theorem P28_of_P29 (A : Set ℝ) (hA : ¬ A.Countable)
+    (hG : ∃ D⊆A, D.Countable ∧ IsGδ (A \ D)) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  obtain ⟨I,hI,L,hrep,hn⟩ := P28_uncountable_case A hA hG
+  letI := hI
+  exact ⟨I,hI,L,hrep,fun ⟨f,hf,_,_⟩ => hn ⟨f,hf⟩⟩
+
+namespace ConvexQuotient
+variable {A : Set ℝ} {J : Type} [LinearOrder J]
+
+def EmbedsIndex (A : Set ℝ) (J : Type) [LinearOrder J] : Prop :=
+  ∃ f : A → J, Function.Injective f ∧ ∀ x y, x.val<y.val ↔ f x<f y
+
+def EmbedsFiber (q : A → J) (j : J) : Prop :=
+  ∃ f : A → A, Function.Injective f ∧
+    (∀ x, q (f x)=j) ∧ ∀ x y, x.val<y.val ↔ (f x).val<(f y).val
+
+/-- Exact criterion for the two-level convex quotient representation:
+its node restriction is equivalent to failure of copies in the
+quotient and every fiber. -/
+theorem no_copy_iff (q : A → J) (hne : A.Nonempty) :
+    NoSiblingCopy A (Left q) ↔ ¬ EmbedsIndex A J ∧ ∀ j, ¬ EmbedsFiber q j := by
+  constructor
+  · intro h
+    refine ⟨?_,?_⟩
+    · rintro ⟨f,hf,ho⟩
+      apply h
+      refine ⟨fun x => root q (f x),?_,?_,?_⟩
+      · intro x y he
+        exact hf (Sum.inl.inj he)
+      · intro x y hn
+        exact root_sibling q (fun he => hn (hf he))
+      · exact ho
+    · intro j
+      rintro ⟨f,hf,hq,ho⟩
+      apply h
+      refine ⟨fun x => leaf q (f x),?_,?_,?_⟩
+      · intro x y he
+        exact hf (Sum.inr.inj he)
+      · intro x y hn
+        exact leaf_sibling q (fun he => hn (hf he)) ((hq x).trans (hq y).symm)
+      · exact ho
+  · rintro ⟨hJ,hF⟩
+    exact no_copy q hne hJ hF
+
+/-- Cardinal version: a partition into fewer points than A in
+the quotient and in every fiber is sufficient for P28. The
+order-copy version is strictly more flexible. -/
+theorem P28_quotient_injection_obstruction (q : A → J) (hne : A.Nonempty)
+    (hs : Function.Surjective q) (hm : Monotone q)
+    (hJ : ¬ ∃ f : A → J, Function.Injective f)
+    (hF : ∀ j : J, ¬ ∃ f : A → {x : A // q x=j}, Function.Injective f) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  apply P28_convex_quotient q hne hs hm
+  · rintro ⟨f,hf,_⟩
+    exact hJ ⟨f,hf⟩
+  · intro j
+    rintro ⟨f,hf,hq,_⟩
+    exact hF j ⟨fun x => ⟨f x,hq x⟩,fun x y he => hf (congrArg Subtype.val he)⟩
+
+end ConvexQuotient
+#print axioms P28_of_P29
+#print axioms ConvexQuotient.no_copy_iff
+#print axioms ConvexQuotient.P28_quotient_injection_obstruction
+end BranchCategory
