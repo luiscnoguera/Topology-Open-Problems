@@ -417,9 +417,9 @@ theorem source_orbit_separable (D : InverseData S) (hc : Continuous D.inv)
       hKcl (mem_iUnion.mpr ⟨⟨t,htJ⟩,hzt,hz.2⟩)
     exact mem_closure_iff.mp hzcl U hU hz.1
 
+omit [T2Space S] [CompactSpace S] in
 /-- Lower witnesses in a countable set of idempotents yield dense
 source fibers, via multiplication on the right. -/
-omit [T2Space S] [CompactSpace S] in
 theorem dense_source_from_lower (D : InverseData S) (J : Set S)
     (h : ∀ x : S, source D x ∈ closure
       {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e}) :
