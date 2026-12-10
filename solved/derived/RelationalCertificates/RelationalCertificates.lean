@@ -6818,3 +6818,141 @@ theorem twoStar_of_gdelta_image {Z : Type w} [TopologicalSpace Z]
 #print axioms twoStar_of_gdelta_image
 end
 end CoordinateCompression
+
+
+namespace CoordinateCompression
+open Set Topology RelationalCertificates
+noncomputable section
+universe u v w
+variable {Z : Type w} [TopologicalSpace Z]
+
+/-- Dense feebly compact traces meet every nonempty G-delta of
+a regular ambient space. The proof uses only the tail-cluster
+certificate already established for feeble compactness. -/
+theorem gdeltaDense_of_feeble [RegularSpace Z] (G : Set Z)
+    (hG : Dense G) (hf : Feeble G) : GdeltaDense G := by
+  classical
+  intro C hC hn
+  obtain ⟨a,ha⟩ := hn
+  obtain ⟨T,hT,hTc,hEq⟩ := hC
+  have haT : a ∈ ⋂₀ T := hEq ▸ ha
+  let A : Set (Set Z) := insert univ T
+  have hAc : A.Countable := hTc.insert _
+  letI : Countable A := hAc.to_subtype
+  letI : Nonempty A := ⟨⟨univ,Or.inl rfl⟩⟩
+  obtain ⟨s,hs⟩ := exists_surjective_nat A
+  have hw (n : ℕ) : ∃ W : Set Z, IsOpen W ∧ a∈W ∧ closure W ⊆ (s n).val := by
+    have hO : IsOpen (s n).val := by
+      rcases (s n).property with h | h
+      · rw [h]
+        exact isOpen_univ
+      · exact hT _ h
+    have haO : a∈(s n).val := by
+      rcases (s n).property with h | h
+      · rw [h]
+        exact mem_univ _
+      · exact mem_sInter.mp haT _ h
+    obtain ⟨W,hW,hsub⟩ := (hasBasis_opens_closure a).mem_iff.mp (hO.mem_nhds haO)
+    exact ⟨W,hW.2,hW.1,hsub⟩
+  choose W hW haW hsub using hw
+  let V (n : ℕ) : Set G := Subtype.val ⁻¹' (⋂ i : Fin (n+1), W i.val)
+  have hVo (n : ℕ) : IsOpen (V n) :=
+    (isOpen_iInter_of_finite (fun i : Fin (n+1) => hW i.val)).preimage continuous_subtype_val
+  have hVn (n : ℕ) : (V n).Nonempty := by
+    have hO : IsOpen (⋂ i : Fin (n+1), W i.val) :=
+      isOpen_iInter_of_finite (fun i => hW i.val)
+    obtain ⟨y,hy,hyG⟩ := mem_closure_iff.mp (hG a) _ hO (mem_iInter.mpr (fun i => haW i.val))
+    exact ⟨⟨y,hyG⟩,hy⟩
+  obtain ⟨x,hx⟩ := openTailCluster_of_feeble hf V hVo hVn
+  refine ⟨x.val,?_,x.property⟩
+  rw [hEq]
+  apply mem_sInter.mpr
+  intro O hO
+  obtain ⟨k,hk⟩ := hs ⟨O,Or.inr hO⟩
+  have hxcl : x.val∈closure (W k) := by
+    by_contra hbad
+    let U : Set G := Subtype.val ⁻¹' (closure (W k))ᶜ
+    obtain ⟨n,hn,⟨y,hy,hyn⟩⟩ := hx U
+      (isClosed_closure.isOpen_compl.preimage continuous_subtype_val) hbad k
+    have hmem : y.val∈W k :=
+      mem_iInter.mp (show y.val∈⋂ i : Fin (n+1), W i.val from hyn) ⟨k,by omega⟩
+    exact hy (subset_closure hmem)
+  have hm := hsub k hxcl
+  rw [hk] at hm
+  exact hm
+
+variable {I : Type u} {Y : I → Type v} [∀ i, TopologicalSpace (Y i)]
+
+/-- The precise fiber condition for universal lifting of G-delta
+dense sets. It is weaker than requiring the entire fiber image
+to be G-delta, and it is both necessary and sufficient. -/
+def FiberInterior (f : (∀ i, Y i) → Z) : Prop :=
+  ∀ J : Set I, J.Countable → ∀ a : (∀ i, Y i),
+    ∃ C : Set Z, IsGδ C ∧ C.Nonempty ∧ C ⊆ f '' coordinateFiber J a
+
+omit [∀ i, TopologicalSpace (Y i)] in
+theorem fullTrace_iff_fiberInterior (f : (∀ i, Y i) → Z) :
+    (∀ G : Set Z, GdeltaDense G → FullTrace (f ⁻¹' G)) ↔ FiberInterior f := by
+  constructor
+  · intro h J hJ a
+    classical
+    apply Classical.byContradiction
+    intro hn
+    let B := (f '' coordinateFiber J a)ᶜ
+    have hB : GdeltaDense B := by
+      intro C hC hne
+      apply Classical.byContradiction
+      intro hbad
+      apply hn
+      refine ⟨C,hC,hne,?_⟩
+      intro x hx
+      apply Classical.byContradiction
+      intro hnot
+      exact hbad ⟨x,hx,hnot⟩
+    obtain ⟨x,hx,hagree⟩ := h B hB J hJ a
+    exact hx ⟨x,hagree,rfl⟩
+  · intro h G hG J hJ a
+    obtain ⟨C,hC,hne,hsub⟩ := h J hJ a
+    obtain ⟨z,hz,hzG⟩ := hG C hC hne
+    obtain ⟨x,hx,rfl⟩ := hsub hz
+    exact ⟨x,hzG,hx⟩
+
+theorem twoStar_of_fiberInterior
+    [CompactSpace (∀ i, Y i)]
+    (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    (hbase : ∀ x : (∀ i, Y i), ∀ O : Set (∀ i, Y i), IsOpen O → x ∈ O →
+      ∃ p : Pattern I, x ∈ Cyl B p ∧ Cyl B p ⊆ O)
+    (f : (∀ i, Y i) → Z) (hf : Continuous f) (hs : Function.Surjective f)
+    (hF : FiberInterior f) (G : Set Z) (hG : GdeltaDense G) : TwoStar G := by
+  let g : (f ⁻¹' G : Set (∀ i, Y i)) → G := fun x => ⟨f x.val,x.property⟩
+  have hg : Continuous g := (hf.comp continuous_subtype_val).subtype_mk _
+  have hgs : Function.Surjective g := by
+    intro z
+    obtain ⟨x,hx⟩ := hs z.val
+    have hxG : x ∈ f ⁻¹' G := by
+      change f x ∈ G
+      rw [hx]
+      exact z.property
+    exact ⟨⟨x,hxG⟩,Subtype.ext hx⟩
+  exact twoStar_continuous_image g hg hgs
+    (twoStar_of_trace B hB ((fullTrace_iff_fiberInterior f).mpr hF G hG) hbase)
+
+/-- P34 exclusion theorem: no cellularity assumption is necessary
+for dense feebly compact subspaces of a compactification with
+the indicated countable-coordinate fiber witnesses. -/
+theorem P34_fiber_compactification [RegularSpace Z]
+    [CompactSpace (∀ i, Y i)]
+    (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    (hbase : ∀ x : (∀ i, Y i), ∀ O : Set (∀ i, Y i), IsOpen O → x ∈ O →
+      ∃ p : Pattern I, x ∈ Cyl B p ∧ Cyl B p ⊆ O)
+    (f : (∀ i, Y i) → Z) (hf : Continuous f) (hs : Function.Surjective f)
+    (hF : FiberInterior f) (G : Set Z) (hG : Dense G) (hp : Feeble G) :
+    TwoStar G :=
+  twoStar_of_fiberInterior B hB hbase f hf hs hF G (gdeltaDense_of_feeble G hG hp)
+
+#print axioms gdeltaDense_of_feeble
+#print axioms fullTrace_iff_fiberInterior
+#print axioms twoStar_of_fiberInterior
+#print axioms P34_fiber_compactification
+end
+end CoordinateCompression
