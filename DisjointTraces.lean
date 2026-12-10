@@ -576,9 +576,9 @@ every element of the given cover. -/
 def Independent (U : Set (Set X)) (D : Set X) : Prop :=
   ∀ O∈U, ∀ x∈D, ∀ y∈D, x∈O → y∈O → x=y
 
+omit [TopologicalSpace X] in
 /-- Maximal independent certificates are dominating. This is a
 Zorn compression principle independent of the topology of the cover. -/
-omit [TopologicalSpace X] in
 theorem independent_dominating (U : Set (Set X))
     (hcover : ∀ x : X, ∃ O∈U, x∈O) :
     ∃ D : Set X, Independent U D ∧ StarCovers U D := by
