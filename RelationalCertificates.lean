@@ -10546,7 +10546,7 @@ def extendFn (f : C(X,Y)) : Lift X → Lift Y
   | .base x => .base (f x)
 
 def extend (f : C(X,Y)) : C(Lift X,Lift Y) :=
-  ⟨extendFn f,continuous_def.mpr (fun W hW =>
+  ⟨extendFn f,continuous_def.mpr (fun _W hW =>
     ⟨hW.1.preimage f.continuous,fun x hx => hW.2 (extendFn f x) hx⟩)⟩
 
 theorem cap_trace (U : Set (Lift X)) (hU : IsOpen U) (hne : U.Nonempty) :
@@ -10592,8 +10592,8 @@ theorem pullFamily_compact (H : Set (Set (Lift X))) (hH : CompactFamily H) :
       let T := F.image (fun V => Lift.base ⁻¹' V)
       have hT (U : Set X) (hU : U∈T) : U∈D := by
         obtain ⟨V,hVF,rfl⟩ := Finset.mem_image.mp hU
-        obtain ⟨U,hU,rfl⟩ := hF V hVF
-        exact hU
+        obtain ⟨U',hU',rfl⟩ := hF V hVF
+        exact hU'
       have ho : IsOpen (⋃₀ (↑T : Set (Set X))) :=
         isOpen_sUnion (fun U hU => hD U (hT U hU))
       refine ⟨T,hT,ho,hH.2.1 _ hFH _ (cap_open ho) ?_⟩
@@ -10716,7 +10716,9 @@ theorem sliceTest_joint {P : Type u} [TopologicalSpace P]
       (fun z : (g ⁻¹' Slice X Y) × X => g z.1.val (.base z.2)) ⁻¹' cap U := by
     ext z
     change decodeFn ⟨g z.1.val,z.1.property⟩ z.2∈U ↔ g z.1.val (.base z.2)∈cap U
-    rw [decode_spec]
+    have hs := decode_spec (⟨g z.1.val,z.1.property⟩ : Slice X Y) z.2
+    change g z.1.val (.base z.2) = .base (decodeFn ⟨g z.1.val,z.1.property⟩ z.2) at hs
+    rw [hs]
     rfl
   rw [he]
   exact (cap_open hU).preimage (hg.comp ((continuous_subtype_val.comp continuous_fst).prodMk (base_cont.comp continuous_snd)))
@@ -10758,7 +10760,12 @@ theorem lift_nonconcordance (h : ¬ Concordant X Y) :
   · intro U hU
     obtain ⟨V,hV,he⟩ := split_test_lift U hU
     rw [← he]
-    exact extend_is_cont.isOpen_preimage V (by rwa [hc])
+    letI : TopologicalSpace C(X,Y) := isTopology X Y
+    letI : TopologicalSpace C(Lift X,Lift Y) := isTopology (Lift X) (Lift Y)
+    have hVo : @IsOpen _ (isTopology (Lift X) (Lift Y)) V := by
+      change isTopology (Lift X) (Lift Y) = splitTopology (Lift X) (Lift Y) at hc
+      rwa [hc]
+    exact extend_is_cont.isOpen_preimage V hVo
   · exact split_finest _ isbell_splitting
 
 #print axioms lift_T1_concordant
@@ -10785,4 +10792,23 @@ theorem P68_T1_obstruction (Z : Type) [TopologicalSpace Z] [T1Space Z]
   ⟨lift_T1_concordant Z,lift_nonconcordance hpublished⟩
 
 #print axioms P68_T1_obstruction
+end FunctionCertificates.ConcordanceExample
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem P77_metric_retract (X Z : Type) [MetricSpace X] [TopologicalSpace Z]
+    (hJordan : Concordant X ℝ → LocallyCompactSpace X)
+    (i : C(ℝ,Z)) (r : C(Z,ℝ)) (h : Function.LeftInverse r i) :
+    Concordant X Z ↔ LocallyCompactSpace X := by
+  constructor
+  · intro hc
+    exact hJordan (concordance_retract i r h hc)
+  · intro hl
+    letI := hl
+    exact (lc_all_three (X:=X) (Y:=Z)).2
+
+#print axioms P77_metric_retract
 end FunctionCertificates.ConcordanceExample
