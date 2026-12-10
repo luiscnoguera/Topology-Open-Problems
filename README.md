@@ -36,7 +36,7 @@ Las pruebas de P1004, P1012, P19, P18 y P26 se desarrollaron en este proyecto y 
 | 6 | [P26](solved/P26/README.md) — herencia de la perfección débil en GO | Afirmativo en ZFC; incluso para subespacios GO de ambientes T1 débilmente perfectos | [Verificado, enunciado completo](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888); prioridad pendiente |
 
 
-**P29 — caracterización completa escrita, con núcleo formal verificado:** [demostración](solved/P29/README.md). Un subconjunto no vacío de R es representable como espacio de ramas de un árbol numerable exactamente cuando, al retirar un subconjunto numerable, queda un Gδ de R. [Nueve declaraciones verificadas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369); traducción al árbol y orden lexicográfico escrita, formalización integral pendiente. Prioridad no establecida. No se contabiliza todavía como enunciado original íntegramente formalizado.
+**P29 — caracterización completa escrita, con núcleo formal verificado:** [demostración](solved/P29/README.md). Un subconjunto no vacío de R es representable como espacio de ramas de un árbol numerable exactamente cuando, al retirar un subconjunto numerable, queda un Gδ de R. [Dieciséis declaraciones verificadas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48467364459); árbol construido, realización de ramas maximales y orden lexicográfico comprobados. Falta formalizar la traducción desde un árbol arbitrario al modelo de portadores en la necesidad. Prioridad no establecida. No se contabiliza todavía como enunciado original íntegramente formalizado.
 
 **Conjetura de igualdad vinculada a P1010 (Repovš–Zarichnyi, 2012):** [contraejemplo desarrollado en el proyecto y verificado en Lean](solved/derived/P1010Equality/README.md), con λ=1 y Λ=15/14. La comparación universal del problema original sigue pendiente; no se cuenta como otro problema numerado totalmente resuelto. Prioridad científica por confirmar.
 
@@ -62,7 +62,7 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 | 14 | [P12](solved/P12/README.md) — línea de Souslin compacta | Afirmativo condicional a la existencia de línea de Souslin | Reducciones verificadas |
 | 15 | [P13](solved/P13/README.md) — línea de Souslin no monótonamente Lindelöf | Negativo, Gruenhage (2008) | Reducciones verificadas |
 | 16 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) | [Reducción integrada](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48454413055), teorema externo |
-| 17 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) | Implicación elemental verificada; construcción publicada no formalizada |
+| 17 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) | [Montaje abstracto por capas verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48469312657); contraejemplo concreto aún no formalizado |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
 
@@ -82,7 +82,7 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Observaciones de fibras | [Lindelöf y separabilidad](solved/derived/FiberObservation/README.md), [núcleos D](solved/derived/FiberKernel/README.md) | P20, P1011, D-espacios |
 | Reindexación gruesa | [Invariancia de trasdim](solved/derived/CoarseRank/README.md) | Puente entre P1004, P1006 y P1007 |
 | Reparación ordenada de testigos | [P26](solved/P26/README.md): selección convexa maximal y excepciones finitas por nivel | P21, P27, P29 |
-| Portadores de ramas y excepciones numerables | [P29: caracterización y prueba escrita completa](solved/P29/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369) | Caracterización de órdenes reales mediante árboles numerables; correspondencia árbol–modelo aún escrita, no completamente formalizada |
+| Portadores de ramas y excepciones numerables | [P29: caracterización y prueba escrita completa](solved/P29/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48466298369) | Caracterización de órdenes reales mediante árboles numerables; equivalencia formal de portadores y construcción arbórea verificada; puente de necesidad para árboles arbitrarios escrito |
 
 La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
 
