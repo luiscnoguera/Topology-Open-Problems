@@ -2682,7 +2682,10 @@ theorem relSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
       · intro hx
         obtain ⟨t,ht⟩ := mem_iUnion.mp hx
         have heq : f x=t.val := ht.2
-        exact ⟨ht.1,heq.symm ▸ t.property⟩
+        refine ⟨ht.1,?_⟩
+        change f x ∈ J
+        rw [heq]
+        exact t.property
       · intro hx
         exact mem_iUnion.mpr ⟨⟨f x,hx.2⟩,hx.1,rfl⟩
     obtain ⟨D,hD,hDc,hcov⟩ := relSep_iUnion B (fun t => h t.val)
@@ -2706,7 +2709,7 @@ theorem relCCC_of_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
   obtain ⟨J,hJ,hcl⟩ := hw
   letI : Countable J := hJ.to_subtype
   let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
-  apply relCCC_dense_traces A B (fun _ => inter_subset_left) _ (fun t => h t.val)
+  apply relCCC_dense_traces A B (fun _ => inter_subset_left) _ (fun (t : J) => h t.val)
   apply hcl.trans
   apply closure_mono
   intro x hx
