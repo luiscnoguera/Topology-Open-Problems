@@ -10390,3 +10390,95 @@ theorem P68_totallyDisconnected_obstruction (Z : Type) [TopologicalSpace Z]
 
 #print axioms P68_totallyDisconnected_obstruction
 end FunctionCertificates.ConcordanceExample
+
+namespace FunctionCertificates.Concordance
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+
+theorem isbell_splitting : Splitting (isTopology X Y) := by
+  classical
+  intro P _ g hg
+  change @Continuous P C(X,Y) _ (generateFrom (isSubbase X Y)) g
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  apply isOpen_iff_mem_nhds.mpr
+  intro p hp
+  change (g p ⁻¹' W) ∈ H at hp
+  let D : Set (Set X) := {V | IsOpen V ∧ ∃ O : Set P,
+    IsOpen O ∧ p∈O ∧ O ×ˢ V ⊆ (fun z : P × X => g z.1 z.2) ⁻¹' W}
+  have he : ⋃₀ D = g p ⁻¹' W := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      obtain ⟨O,_,hpO,hsub⟩ := hV.2
+      exact hsub ⟨hpO,hxV⟩
+    · intro x hx
+      obtain ⟨B,hB,C,hC,hsub⟩ := mem_nhds_prod_iff.mp
+        ((hW.preimage hg).mem_nhds (show (p,x) ∈ (fun z : P × X => g z.1 z.2) ⁻¹' W from hx))
+      obtain ⟨O,hOB,hOo,hpO⟩ := mem_nhds_iff.mp hB
+      obtain ⟨V,hVC,hVo,hxV⟩ := mem_nhds_iff.mp hC
+      exact mem_sUnion.mpr ⟨V,⟨hVo,O,hOo,hpO,fun z hz => hsub ⟨hOB hz.1,hVC hz.2⟩⟩,hxV⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 D (fun V hV => hV.1) (he.symm ▸ hp)
+  choose O hOo hpO hsub using fun V : F => (hF V.val V.property).2
+  let N : Set P := ⋂ V : F, O V
+  have hN : IsOpen N := isOpen_iInter_of_finite hOo
+  have hpN : p∈N := mem_iInter.mpr hpO
+  apply Filter.mem_of_superset (hN.mem_nhds hpN)
+  intro p' hp'
+  apply hH.2.1 _ hFH _ (hW.preimage (g p').continuous)
+  intro x hx
+  obtain ⟨V,hVF,hxV⟩ := mem_sUnion.mp hx
+  exact hsub ⟨V,hVF⟩ (show (p',x) ∈ O ⟨V,hVF⟩ ×ˢ V from ⟨mem_iInter.mp hp' ⟨V,hVF⟩,hxV⟩)
+
+theorem lc_co_eval [LocallyCompactSpace X] :
+    @Continuous (C(X,Y) × X) Y (@instTopologicalSpaceProd _ _ (coTopology X Y) inferInstance)
+      inferInstance (fun z => z.1 z.2) := by
+  letI : TopologicalSpace C(X,Y) := coTopology X Y
+  apply continuous_def.mpr
+  intro W hW
+  apply isOpen_iff_mem_nhds.mpr
+  rintro ⟨f,x⟩ hx
+  obtain ⟨K,hK,hxK,hKW⟩ := exists_compact_subset (hW.preimage f.continuous) hx
+  have hO : IsOpen (coTest K W) :=
+    isOpen_generateFrom_of_mem ⟨K,W,hK,hW,rfl⟩
+  have hf : f∈coTest K W := hKW
+  apply Filter.mem_of_superset ((hO.prod isOpen_interior).mem_nhds (show (f,x) ∈ coTest K W ×ˢ interior K from ⟨hf,hxK⟩))
+  rintro ⟨g,y⟩ hy
+  exact hy.1 (interior_subset hy.2)
+
+theorem lc_all_three [LocallyCompactSpace X] :
+    coTopology X Y = isTopology X Y ∧ Concordant X Y := by
+  have h1 : splitTopology X Y ≤ isTopology X Y := split_finest _ isbell_splitting
+  have h2 : isTopology X Y ≤ coTopology X Y := is_finer_co
+  have h3 : coTopology X Y ≤ splitTopology X Y := split_le_conjoining _ lc_co_eval
+  exact ⟨le_antisymm (h3.trans h1) h2,le_antisymm (h2.trans h3) h1⟩
+
+end FunctionCertificates.Concordance
+
+namespace FunctionCertificates.ConcordanceExample
+open Concordance
+set_option autoImplicit false
+set_option warningAsError true
+variable (X : Type) [MetricSpace X]
+
+theorem P77_metric (hJordan : Concordant X ℝ → LocallyCompactSpace X) :
+    (Concordant X ℝ ↔ LocallyCompactSpace X) ∧
+    (LocallyCompactSpace X ↔ ∀ (Y : Type) [TopologicalSpace Y], Concordant X Y) := by
+  refine ⟨⟨hJordan,?_⟩,⟨?_,?_⟩⟩
+  · intro h
+    letI := h
+    exact (lc_all_three (X:=X) (Y:=ℝ)).2
+  · intro h Y _
+    letI := h
+    exact (lc_all_three (X:=X) (Y:=Y)).2
+  · intro h
+    exact hJordan (h ℝ)
+
+#print axioms Concordance.isbell_splitting
+#print axioms Concordance.lc_co_eval
+#print axioms Concordance.lc_all_three
+#print axioms P77_metric
+end FunctionCertificates.ConcordanceExample
