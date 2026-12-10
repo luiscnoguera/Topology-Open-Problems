@@ -850,3 +850,138 @@ theorem locally_finite_of_shrunk_star_countable
 #print axioms block_codes
 #print axioms locally_finite_of_shrunk_star_countable
 end StarComponents
+
+
+/-! P31: prune a tree to the nodes with a nonempty interior cone
+in its lexicographic linear order. The rank model makes the height
+and countability of levels and chains explicit. -/
+namespace ConePruning
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v w
+variable {T : Type u} {L : Type v} {X : Type w}
+variable [PartialOrder T] [LinearOrder L] [NoMaxOrder L]
+variable [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+
+def Cone (f : T → X) (t : T) : Set X := f '' Ici t
+
+def Rich (f : T → X) : Set T := {t | (interior (Cone f t)).Nonempty}
+
+theorem rich_downward (f : T → X) {a b : T} (hab : a ≤ b) (hb : b∈Rich f) :
+    a∈Rich f := by
+  exact hb.mono (interior_mono (image_mono (fun _ h => hab.trans h)))
+
+/-- Three distinct points in a convex cone give a nonempty open
+interval, independently of the density or completeness of the order. -/
+theorem rich_of_three (f : T → X) (hconv : ∀ t, Set.OrdConnected (Cone f t))
+    (t : T) (a b c : X) (ha : a∈Cone f t) (hb : b∈Cone f t) (hc : c∈Cone f t)
+    (hab : a < b) (hbc : b < c) : t∈Rich f := by
+  have hsub : Ioo a c ⊆ Cone f t := fun x hx =>
+    (hconv t).out ha hc ⟨hx.1.le,hx.2.le⟩
+  exact ⟨b,mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset
+    (isOpen_Ioo.mem_nhds ⟨hab,hbc⟩) hsub)⟩
+
+/-- Each level survives pruning: choose a node two levels higher,
+and its two predecessors. Order along a branch is preserved by f. -/
+theorem rich_every_rank (f : T → X) (r : T → L)
+    (hr : Function.Surjective r)
+    (hpred : ∀ t : T, ∀ a : L, a ≤ r t → ∃ s ≤ t, r s=a)
+    (hmono : ∀ a b : T, a ≤ b → f a ≤ f b)
+    (hinj : Function.Injective f)
+    (hconv : ∀ t, Set.OrdConnected (Cone f t))
+    (hchain : ∀ a b c : T, a ≤ c → b ≤ c → a ≤ b ∨ b ≤ a)
+    (hrmono : ∀ a b : T, a ≤ b → r a ≤ r b)
+    (l : L) : ∃ t∈Rich f, r t=l := by
+  obtain ⟨m,hlm⟩ := exists_gt l
+  obtain ⟨n,hmn⟩ := exists_gt m
+  obtain ⟨c,hc⟩ := hr n
+  obtain ⟨a,hac,ha⟩ := hpred c l (hc.symm ▸ (hlm.trans hmn).le)
+  obtain ⟨b,hbc,hb⟩ := hpred c m (hc.symm ▸ hmn.le)
+  have hab : a≤b := by
+    rcases hchain a b c hac hbc with h | h
+    · exact h
+    · have hle := hrmono b a h
+      rw [ha,hb] at hle
+      exact False.elim (hlm.not_ge hle)
+  have habne : a≠b := by
+    intro he
+    exact hlm.ne (ha.symm.trans (he ▸ hb))
+  have hbcne : b≠c := by
+    intro he
+    exact hmn.ne (hb.symm.trans (he ▸ hc))
+  have hfab : f a < f b := lt_of_le_of_ne (hmono a b hab) (fun h => habne (hinj h))
+  have hfbc : f b < f c := lt_of_le_of_ne (hmono b c hbc) (fun h => hbcne (hinj h))
+  exact ⟨a,rich_of_three f hconv a (f a) (f b) (f c)
+    ⟨a,le_rfl,rfl⟩ ⟨b,hab,rfl⟩ ⟨c,hac,rfl⟩ hfab hfbc,ha⟩
+
+def CCC (X : Type w) [TopologicalSpace X] : Prop :=
+  ∀ A : Set (Set X), (∀ U∈A, IsOpen U ∧ U.Nonempty) →
+    A.Pairwise Disjoint → A.Countable
+
+theorem rich_antichains_countable (f : T → X) (hinj : Function.Injective f)
+    (hchain : ∀ a b c : T, a ≤ c → b ≤ c → a ≤ b ∨ b ≤ a)
+    (hccc : CCC X)
+    (A : Set T) (hA : A ⊆ Rich f)
+    (hanti : ∀ a∈A, ∀ b∈A, a ≤ b → a=b) : A.Countable := by
+  let C : T → Set X := fun t => interior (Cone f t)
+  have hd : ∀ a∈A, ∀ b∈A, a≠b → Disjoint (C a) (C b) := by
+    intro a ha b hb hne
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨u,hau,hu⟩ := interior_subset hx
+    obtain ⟨v,hbv,hv⟩ := interior_subset hy
+    have he := hinj (hu.trans hv.symm)
+    subst v
+    rcases hchain a b u hau hbv with h | h
+    · exact hne (hanti a ha b hb h)
+    · exact hne (hanti b hb a ha h).symm
+  have hC : (C '' A).Countable := by
+    apply hccc
+    · rintro U ⟨a,ha,rfl⟩
+      exact ⟨isOpen_interior,hA ha⟩
+    · rintro U ⟨a,ha,rfl⟩ V ⟨b,hb,rfl⟩ hn
+      exact hd a ha b hb (fun h => hn (congrArg C h))
+  let g : A → (C '' A) := fun a => ⟨C a.val,⟨a.val,a.property,rfl⟩⟩
+  letI : Countable (C '' A) := hC.to_subtype
+  have hg : Function.Injective g := by
+    intro a b h
+    apply Subtype.ext
+    by_contra hne
+    have he : C a.val=C b.val := congrArg Subtype.val h
+    obtain ⟨x,hx⟩ := hA a.property
+    exact Set.disjoint_left.mp (hd a.val a.property b.val b.property hne) hx (he ▸ hx)
+  letI : Countable A := hg.countable
+  exact Set.to_countable A
+
+/-- Abstract exact P31 conclusion: a full-height downward closed
+subtree with countable levels, chains and antichains. -/
+theorem full_height_ccc_pruning (f : T → X) (r : T → L)
+    (hr : Function.Surjective r)
+    (hpred : ∀ t : T, ∀ a : L, a ≤ r t → ∃ s ≤ t, r s=a)
+    (hmono : ∀ a b : T, a ≤ b → f a ≤ f b)
+    (hinj : Function.Injective f)
+    (hconv : ∀ t, Set.OrdConnected (Cone f t))
+    (hchain : ∀ a b c : T, a ≤ c → b ≤ c → a ≤ b ∨ b ≤ a)
+    (hrmono : ∀ a b : T, a ≤ b → r a ≤ r b)
+    (hlevel : ∀ l : L, ({t | r t=l} : Set T).Countable)
+    (hbranches : ∀ A : Set T, (∀ a∈A, ∀ b∈A, a≤b ∨ b≤a) → A.Countable)
+    (hccc : CCC X) :
+    ∃ S : Set T,
+      (∀ a b, a≤b → b∈S → a∈S) ∧
+      (∀ l : L, ∃ t∈S, r t=l) ∧
+      (∀ l : L, {t∈S | r t=l}.Countable) ∧
+      (∀ A : Set T, A⊆S → (∀ a∈A, ∀ b∈A, a≤b ∨ b≤a) → A.Countable) ∧
+      (∀ A : Set T, A⊆S → (∀ a∈A, ∀ b∈A, a≤b → a=b) → A.Countable) := by
+  refine ⟨Rich f,fun a b h hb => rich_downward f h hb,?_ ,?_ ,?_ ,?_⟩
+  · exact rich_every_rank f r hr hpred hmono hinj hconv hchain hrmono
+  · intro l
+    exact (hlevel l).mono (fun _ h => h.2)
+  · intro A _ hA
+    exact hbranches A hA
+  · exact rich_antichains_countable f hinj hchain hccc
+
+#print axioms rich_every_rank
+#print axioms rich_antichains_countable
+#print axioms full_height_ccc_pruning
+end ConePruning
