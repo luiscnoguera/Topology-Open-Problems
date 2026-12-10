@@ -84,3 +84,7 @@ The [fan product counterexample](../solved/derived/CompactApprox/README.md#sharp
 ## Minimal certificates in two-coordinate orders
 
 P22's published conditional construction uses a different compression principle: countable lower cones + countable antichains + well-founded minimality force countable compatibility neighborhoods of minimal pairs. Verified in `MinimalRectangles`, CI 48446470147; [P22 crosswalk](../solved/P22/README.md). This extends the relational approach beyond finite domination; not a claim that the existence of Souslin trees follows from ZFC. The concrete idempotent-model crosswalk of P1011 also passed CI 48445401606.
+
+## Countable component compression and feeble compactness
+
+CI 48448053441 verified five feeble-cover transfer theorems and six graph-component theorems. Feeble compactness compresses countable open covers to finite dense unions; one additional incidence step converts density to total coverage. Countable relational neighborhoods yield countable reachability components; intersection relations of open covers give disjoint clopen blocks. P22's minimal rectangles feed this decomposition; P34/P35 use the finite dense-union compression. These are precise separate hypotheses, not a proof of general P34/P35. See [RelationalCertificates](../solved/derived/RelationalCertificates/README.md).
