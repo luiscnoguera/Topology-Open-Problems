@@ -4434,7 +4434,7 @@ open Set Topology HereditaryCompression MonotoneCompression
 set_option autoImplicit false
 set_option warningAsError true
 universe u
-variable {X : Type u} [LinearOrder X] [TopologicalSpace X]
+variable {X : Type u} [LinearOrder X] [tGO : TopologicalSpace X]
 
 /-- The P26 maximal-disjoint selection principle gives countable
 cofinal witnesses in *every* subset of a CCC ordered space,
@@ -4678,10 +4678,10 @@ theorem go_dense_repair [T1Space X] (hGO : ConvexLocal X) (hc : ConePruning.CCC 
       exact hV.sdiff hclosed
     exact ⟨x,hx,Or.inr hIso⟩
 
-theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
+theorem SH_lots_to_go [hT1 : T1Space X] (hSH : SouslinLOTS.{u})
     (hGO : ConvexLocal X) (hc : ConePruning.CCC X) : SeparableWitness X := by
   let t : TopologicalSpace X := Preorder.topology X
-  have ht : ∀ V : Set X, @IsOpen X t V → IsOpen V := by
+  have ht : ∀ V : Set X, @IsOpen X t V → @IsOpen X tGO V := by
     intro V hv
     change TopologicalSpace.GenerateOpen _ V at hv
     induction hv with
@@ -4689,9 +4689,9 @@ theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
       rcases hU with ⟨a,rfl | rfl⟩
       · exact (hGO.1 a).1
       · exact (hGO.1 a).2
-    | univ => exact isOpen_univ
+    | univ => exact @isOpen_univ X tGO
     | inter U W hU hW ihU ihW => exact ihU.inter ihW
-    | sUnion S hS ih => exact isOpen_sUnion ih
+    | sUnion S hS ih => exact @isOpen_sUnion X tGO S ih
   have hccc : @ConePruning.CCC X t := by
     intro U hU hd
     exact hc U (fun V hV => ⟨ht V (hU V hV).1,(hU V hV).2⟩) hd
@@ -4707,7 +4707,7 @@ theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
     letI : OrderTopology X := ⟨rfl⟩
     obtain ⟨x,hx⟩ := hne
     exact mem_closure_iff.mp (hD x) (Ioo a b) isOpen_Ioo hx
-  exact @go_dense_repair X ‹LinearOrder X› ‹TopologicalSpace X› ‹T1Space X› hGO hc D hDc hIntervals
+  exact @go_dense_repair X ‹LinearOrder X› tGO hT1 hGO hc D hDc hIntervals
 
 /-- The forward direction of P10, under the standard LOTS
 formulation of the Souslin hypothesis. -/
@@ -4758,7 +4758,7 @@ theorem P14_under_SH (hSH : SouslinLOTS.{u}) (hGO : ConvexLocal X)
   have hS_L := lindelof_image_trace_lift (Subtype.val : S → X)
     (hHL (range (Subtype.val : S → X)))
     (fun U hU => IsEmbedding.subtypeVal.isInducing.isOpen_iff.mp hU)
-  have hpS : Perfect S := perfect_embedding (Subtype.val : S → X) IsEmbedding.subtypeVal hp
+  have hpS : HereditaryCompression.Perfect S := perfect_embedding (Subtype.val : S → X) IsEmbedding.subtypeVal hp
   have hS_HL := perfect_hereditary_trace hS_L hpS
   have hS_GO := OrderedCategory.convexLocal_subtype hGO S
   obtain ⟨D,hDc,hD⟩ := SH_lots_to_go hSH hS_GO (hereditary_trace_ccc hS_HL)
