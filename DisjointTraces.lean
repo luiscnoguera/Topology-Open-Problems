@@ -95,3 +95,106 @@ theorem realize_traces (F : ℕ → ℕ → Finset A)
 #print axioms allocate
 #print axioms realize_traces
 end DisjointTraces
+
+
+/-! The universal fiber observation lifts finite covering kernels.
+This is the perfect-preimage theorem for D-spaces, not the general D problem. -/
+namespace FiberKernel
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+def LocalKernel {Z : Type*} [TopologicalSpace Z] (D : Set Z) : Prop :=
+  ∀ x : Z, ∃ U : Set Z, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ D, y ∈ U → y = x
+
+def DProperty (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∀ N : Z → Set Z, (∀ z, IsOpen (N z)) → (∀ z, z ∈ N z) →
+    ∃ D : Set Z, LocalKernel D ∧ ∀ z, ∃ d ∈ D, z ∈ N d
+
+theorem kernel_closed {Z : Type*} [TopologicalSpace Z] {D : Set Z}
+    (h : LocalKernel D) : IsClosed D := by
+  rw [← isOpen_compl_iff]
+  apply isOpen_iff_mem_nhds.mpr
+  intro x hx
+  obtain ⟨U,hU,hxU,hu⟩ := h x
+  apply Filter.mem_of_superset (hU.mem_nhds hxU)
+  intro y hy hyD
+  exact hx (hu y hyD hy ▸ hyD)
+
+/-- For a closed projection, the universal observation of an open set
+is open. No surjectivity or compactness is required here. -/
+theorem universal_observation_open (p : X → Y) (hp : IsClosedMap p)
+    (O : Set X) (hO : IsOpen O) :
+    IsOpen {y : Y | p ⁻¹' {y} ⊆ O} := by
+  have he : {y : Y | p ⁻¹' {y} ⊆ O} = (p '' Oᶜ)ᶜ := by
+    ext y
+    constructor
+    · intro hy hbad
+      obtain ⟨x,hx,hxy⟩ := hbad
+      exact hx (hy (show x ∈ p ⁻¹' {y} from hxy))
+    · intro hy x hx
+      by_contra hn
+      exact hy ⟨x,hn,hx⟩
+  rw [he]
+  exact (hp _ hO.isClosed_compl).isOpen_compl
+
+/-- Perfect preimages of D-spaces are D-spaces. The finite-batch
+construction is the same compact certificate used in sigma-compactness
+and the P20 residual-cover extraction. -/
+theorem D_of_perfect [T1Space X] (p : X → Y) (hc : Continuous p)
+    (hp : IsClosedMap p) (hf : ∀ y : Y, IsCompact (p ⁻¹' {y}))
+    (hD : DProperty Y) : DProperty X := by
+  classical
+  intro N hN hself
+  have hw (y : Y) : ∃ F : Finset X,
+      (∀ x ∈ F, p x = y) ∧ p ⁻¹' {y} ⊆ ⋃ x ∈ F, N x := by
+    let Z := {x : X // p x = y}
+    have hcov : p ⁻¹' {y} ⊆ ⋃ z : Z, N z.val := by
+      intro x hx
+      exact mem_iUnion.mpr ⟨⟨x,hx⟩,hself x⟩
+    obtain ⟨t,ht⟩ := (hf y).elim_finite_subcover
+      (fun z : Z => N z.val) (fun z => hN z.val) hcov
+    refine ⟨t.image Subtype.val,?_,?_⟩
+    · intro x hx
+      obtain ⟨z,_,rfl⟩ := Finset.mem_image.mp hx
+      exact z.property
+    · intro x hx
+      obtain ⟨z,hz⟩ := mem_iUnion.mp (ht hx)
+      obtain ⟨hzt,hxz⟩ := mem_iUnion.mp hz
+      exact mem_iUnion.mpr ⟨z.val,mem_iUnion.mpr
+        ⟨Finset.mem_image.mpr ⟨z,hzt,rfl⟩,hxz⟩⟩
+  choose F hF hcov using hw
+  let O : Y → Set X := fun y => ⋃ x ∈ F y, N x
+  let V : Y → Set Y := fun y => {z | p ⁻¹' {z} ⊆ O y}
+  have hV (y : Y) : IsOpen (V y) :=
+    universal_observation_open p hp (O y)
+      (isOpen_iUnion fun x => isOpen_iUnion fun _ => hN x)
+  obtain ⟨E,hE,hcover⟩ := hD V hV hcov
+  let D : Set X := {x | ∃ y ∈ E, x ∈ F y}
+  refine ⟨D,?_,?_⟩
+  · intro x
+    obtain ⟨W,hW,hxW,honly⟩ := hE (p x)
+    let A : Set X := (↑(F (p x)) : Set X) \ {x}
+    have hA : A.Finite := (F (p x)).finite_toSet.subset (fun _ h => h.1)
+    refine ⟨p ⁻¹' W \ A,(hW.preimage hc).sdiff hA.isClosed,⟨hxW,?_⟩,?_⟩
+    · intro hxA
+      exact hxA.2 rfl
+    · intro z hz hzU
+      obtain ⟨y,hyE,hzF⟩ := hz
+      have he : y = p x := honly y hyE (hF y z hzF ▸ hzU.1)
+      subst y
+      by_contra hn
+      exact hzU.2 ⟨hzF,hn⟩
+  · intro x
+    obtain ⟨y,hyE,hyV⟩ := hcover (p x)
+    have hxO : x ∈ O y := hyV (show x ∈ p ⁻¹' {p x} from rfl)
+    obtain ⟨z,hz⟩ := mem_iUnion.mp hxO
+    obtain ⟨hzF,hxz⟩ := mem_iUnion.mp hz
+    exact ⟨z,⟨y,hyE,hzF⟩,hxz⟩
+
+#print axioms kernel_closed
+#print axioms universal_observation_open
+#print axioms D_of_perfect
+end FiberKernel
