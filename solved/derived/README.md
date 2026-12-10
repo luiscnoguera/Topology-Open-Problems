@@ -39,3 +39,5 @@ D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTr
 | [Bernstein fibers](BernsteinFibers/README.md) | P20 topological construction under explicit classical Bernstein hypothesis | [48436864529](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48436864529) |
 
 P20 is now completely verified: [canonical problem archive](../P20/README.md). The conditional Bernstein-fiber module is preserved as infrastructure.
+
+- [Disjoint finite trace allocation](DisjointTraces/README.md): verified fresh-block and trace realization; auxiliary D-space/Efimov connection. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438908171).
