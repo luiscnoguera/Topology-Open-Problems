@@ -5136,3 +5136,281 @@ theorem P28_uncountable_case (A : Set ℝ) (hA : ¬ A.Countable)
 #print axioms P29_ordered_tree_iff
 #print axioms P28_uncountable_case
 end BranchCategory
+
+
+namespace BranchCategory
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Every sibling set fails to contain an ordered copy of A.
+This is precisely the non-degeneracy requirement of P28. -/
+def NoSiblingCopy (A : Set ℝ) {I : Type} [PartialOrder I] (L : I → I → Prop) : Prop :=
+  ¬ ∃ f : A → I, Function.Injective f ∧
+    (∀ x y, x≠y → Sibling (f x) (f y)) ∧
+    ∀ x y, x.val<y.val ↔ L (f x) (f y)
+
+namespace ConvexQuotient
+variable {A : Set ℝ} {J : Type} [LinearOrder J]
+
+/-- A tree of height two: the roots are quotient classes, leaves
+are the points of A. Keeping the quotient map in the type
+makes the tree order canonical. -/
+def Node (q : A → J) := Sum J A
+
+def root (q : A → J) (j : J) : Node q := Sum.inl j
+def leaf (q : A → J) (x : A) : Node q := Sum.inr x
+
+def Below (q : A → J) : Node q → Node q → Prop
+  | Sum.inl i, Sum.inl j => i=j
+  | Sum.inl i, Sum.inr x => i=q x
+  | Sum.inr _, Sum.inl _ => False
+  | Sum.inr x, Sum.inr y => x=y
+
+instance (q : A → J) : PartialOrder (Node q) where
+  le := Below q
+  le_refl a := by cases a <;> rfl
+  le_trans a b c hab hbc := by
+    cases a <;> cases b <;> cases c <;>
+      simp_all [Below]
+  le_antisymm a b hab hba := by
+    cases a <;> cases b <;> simp_all [Below]
+
+def rank {q : A → J} : Node q → ℕ
+  | Sum.inl _ => 0
+  | Sum.inr _ => 1
+
+theorem strict_rank {q : A → J} {a b : Node q} (h : a<b) : rank a<rank b := by
+  have hle := h.le
+  have hn := h.ne
+  cases a <;> cases b <;> simp_all [rank,LE.le,Below]
+
+theorem treeLike (q : A → J) : TreeLike (Node q) := by
+  intro t a b ha hb
+  cases t <;> cases a <;> cases b <;>
+    simp_all [Compatible,LE.le,Below]
+
+def PairBranch (q : A → J) (x : A) : Set (Node q) :=
+  {root q (q x),leaf q x}
+
+theorem pair_maximal (q : A → J) (x : A) : MaxChain (PairBranch q x) := by
+  constructor
+  · intro a ha b hb
+    rcases ha with ha | ha <;> rcases hb with hb | hb <;>
+      subst a <;> subst b <;> simp [Compatible,root,leaf,LE.le,Below]
+  · intro t
+    cases t with
+    | inl j =>
+      by_cases he : j=q x
+      · exact Or.inl (Or.inl (congrArg (root q) he))
+      · exact Or.inr ⟨leaf q x,Or.inr rfl,by
+          simp [Compatible,root,leaf,LE.le,Below,he]⟩
+    | inr y =>
+      by_cases he : y=x
+      · exact Or.inl (Or.inr (congrArg (leaf q) he))
+      · exact Or.inr ⟨leaf q x,Or.inr rfl,by
+          simp [Compatible,root,leaf,LE.le,Below,he,Ne.symm he]⟩
+
+theorem realized (q : A → J) (hne : A.Nonempty) (hs : Function.Surjective q)
+    (M : Set (Node q)) (hM : MaxChain M) : ∃ x : A, PairBranch q x=M := by
+  classical
+  have add (t : Node q) (h : ∀ u∈M, Compatible t u) : t∈M := by
+    rcases hM.2 t with ht | ⟨u,hu,hn⟩
+    · exact ht
+    · exact False.elim (hn (h u hu))
+  have hleaf : ∃ x : A, leaf q x∈M := by
+    by_cases he : M.Nonempty
+    · obtain ⟨t,ht⟩ := he
+      cases t with
+      | inr x => exact ⟨x,ht⟩
+      | inl j =>
+        obtain ⟨x,hx⟩ := hs j
+        by_cases h : ∃ y : A, leaf q y∈M
+        · exact h
+        · refine ⟨x,add _ (fun u hu => ?_)⟩
+          cases u with
+          | inr y => exact False.elim (h ⟨y,hu⟩)
+          | inl k =>
+            have hc := hM.1 (root q j) ht (root q k) hu
+            have hjk : j=k := by
+              rcases hc with h1 | h1
+              · exact h1
+              · exact h1.symm
+            exact Or.inr (hjk.symm.trans hx.symm)
+    · obtain ⟨x,hx⟩ := hne
+      exact ⟨⟨x,hx⟩,add _ (fun u hu => False.elim (he ⟨u,hu⟩))⟩
+  obtain ⟨x,hx⟩ := hleaf
+  refine ⟨x,Set.Subset.antisymm ?_ ?_⟩
+  · intro t ht
+    rcases ht with he | he
+    · rw [he]
+      exact maximal_downward (treeLike q) hM hx (show root q (q x) ≤ leaf q x from rfl)
+    · exact he.symm ▸ hx
+  · intro t ht
+    have hc := hM.1 t ht (leaf q x) hx
+    cases t with
+    | inl j =>
+      rcases hc with hc | hc
+      · exact Or.inl (congrArg (root q) (show j=q x from hc))
+      · exact False.elim hc
+    | inr y =>
+      rcases hc with hc | hc
+      · exact Or.inr (congrArg (leaf q) (show y=x from hc))
+      · exact Or.inr (congrArg (leaf q) (show x=y from hc).symm)
+
+def Left (q : A → J) : Node q → Node q → Prop
+  | Sum.inl i, Sum.inl j => i<j
+  | Sum.inr x, Sum.inr y => x.val<y.val
+  | _, _ => False
+
+theorem root_sibling (q : A → J) {i j : J} (hne : i≠j) :
+    Sibling (root q i) (root q j) := by
+  refine ⟨fun h => hne (Sum.inl.inj h),fun t => ?_⟩
+  constructor <;> intro ht
+  · have hr := strict_rank ht
+    exact False.elim (Nat.not_lt_zero _ hr)
+  · have hr := strict_rank ht
+    exact False.elim (Nat.not_lt_zero _ hr)
+
+theorem leaf_sibling (q : A → J) {x y : A} (hne : x≠y) (he : q x=q y) :
+    Sibling (leaf q x) (leaf q y) := by
+  refine ⟨fun h => hne (Sum.inr.inj h),fun t => ?_⟩
+  cases t with
+  | inl j =>
+    constructor <;> intro ht
+    · exact lt_of_le_of_ne ((show j=q x from ht.le).trans he) (by simp [root,leaf])
+    · exact lt_of_le_of_ne ((show j=q y from ht.le).trans he.symm) (by simp [root,leaf])
+  | inr z =>
+    constructor <;> intro ht
+    · have hr := strict_rank ht
+      exact False.elim (Nat.lt_irrefl _ hr)
+    · have hr := strict_rank ht
+      exact False.elim (Nat.lt_irrefl _ hr)
+
+theorem root_leaf_not_sibling (q : A → J) (j : J) (x : A) :
+    ¬ Sibling (root q j) (leaf q x) := by
+  intro h
+  have ht : root q (q x) < leaf q x := lt_of_le_of_ne rfl (by simp [root,leaf])
+  exact Nat.not_lt_zero _ (strict_rank ((h.2 _).mpr ht))
+
+theorem sibling_leaf_fiber (q : A → J) {x y : A} (h : Sibling (leaf q x) (leaf q y)) :
+    q x=q y := by
+  have ht : root q (q x) < leaf q x := lt_of_le_of_ne rfl (by simp [root,leaf])
+  exact ((h.2 _).mp ht).le
+
+noncomputable def equivBranches (q : A → J) (hne : A.Nonempty) (hs : Function.Surjective q) :
+    A ≃ {M : Set (Node q) // MaxChain M} :=
+  Equiv.ofBijective (fun x => ⟨PairBranch q x,pair_maximal q x⟩) (by
+    constructor
+    · intro x y he
+      have hm : leaf q x∈PairBranch q y := congrArg Subtype.val he ▸ Or.inr rfl
+      rcases hm with h | h
+      · exact False.elim (Sum.inr_ne_inl h)
+      · exact Sum.inr.inj h
+    · intro M
+      obtain ⟨x,hx⟩ := realized q hne hs M.val M.property
+      exact ⟨x,Subtype.ext hx⟩)
+
+theorem order_iff (q : A → J) (hm : Monotone q) (x y : A) :
+    x.val<y.val ↔ BranchLex (Left q) (PairBranch q x) (PairBranch q y) := by
+  constructor
+  · intro hxy
+    have hq := hm hxy.le
+    rcases lt_or_eq_of_le hq with hlt | he
+    · exact ⟨root q (q x),Or.inl rfl,root q (q y),Or.inl rfl,
+        root_sibling q hlt.ne,hlt⟩
+    · exact ⟨leaf q x,Or.inr rfl,leaf q y,Or.inr rfl,
+        leaf_sibling q (fun h => hxy.ne (congrArg Subtype.val h)) he,hxy⟩
+  · rintro ⟨s,hs,t,ht,_,hl⟩
+    rcases hs with he | he <;> rcases ht with he' | he' <;> subst s <;> subst t
+    · exact lt_of_not_ge (fun hn => (not_lt_of_ge (hm hn)) hl)
+    · exact False.elim hl
+    · exact False.elim hl
+    · exact hl
+
+theorem ordered_representation (q : A → J) (hne : A.Nonempty)
+    (hs : Function.Surjective q) (hm : Monotone q) :
+    OrderedRepresentation A (Node q) (Left q) := by
+  refine ⟨⟨?_,treeLike q,?_,?_,?_⟩,equivBranches q hne hs,order_iff q hm⟩
+  · exact (InvImage.wf rank Nat.lt_wfRel.wf).mono (fun _ _ h => strict_rank h)
+  · intro a b h
+    cases a <;> cases b <;> simp_all [Left]
+  · intro a b h
+    cases a with
+    | inl i =>
+      cases b with
+      | inl j =>
+        have hn : i≠j := fun he => h.1 (congrArg (root q) he)
+        exact lt_or_gt_of_ne hn
+      | inr y => exact False.elim (root_leaf_not_sibling q i y h)
+    | inr x =>
+      cases b with
+      | inl j =>
+        exact False.elim (root_leaf_not_sibling q j x ⟨h.1.symm,fun t => (h.2 t).symm⟩)
+      | inr y =>
+        exact lt_or_gt_of_ne (fun he => h.1 (congrArg (leaf q) (Subtype.ext he)))
+  · intro a b c h1 h2
+    cases a <;> cases b <;> cases c <;> simp_all [Left] <;> exact lt_trans h1 h2
+
+/-- A quotient whose index order and every individual fiber
+are too small in order type to contain A solves P28, even when
+the index or the fibers are uncountable. -/
+theorem no_copy (q : A → J) (hne : A.Nonempty)
+    (hJ : ¬ ∃ f : A → J, Function.Injective f ∧ ∀ x y, x.val<y.val ↔ f x<f y)
+    (hF : ∀ j : J, ¬ ∃ f : A → A, Function.Injective f ∧
+      (∀ x, q (f x)=j) ∧ ∀ x y, x.val<y.val ↔ (f x).val<(f y).val) :
+    NoSiblingCopy A (Left q) := by
+  classical
+  rintro ⟨f,hf,hs,ho⟩
+  obtain ⟨a,ha⟩ := hne
+  let x₀ : A := ⟨a,ha⟩
+  cases he : f x₀ with
+  | inl j =>
+    have hw (x : A) : ∃ k : J, f x=root q k := by
+      by_cases hx : x=x₀
+      · exact ⟨j,hx ▸ he⟩
+      · have h := hs x x₀ hx
+        rw [he] at h
+        cases hx' : f x with
+        | inl k => exact ⟨k,hx'⟩
+        | inr y =>
+          rw [hx'] at h
+          exact False.elim (root_leaf_not_sibling q j y ⟨h.1.symm,fun t => (h.2 t).symm⟩)
+    choose g hg using hw
+    apply hJ
+    refine ⟨g,fun x y h => hf ((hg x).trans ((congrArg (root q) h).trans (hg y).symm)),?_⟩
+    intro x y
+    simpa only [hg x,hg y,Left,root] using ho x y
+  | inr z =>
+    have hw (x : A) : ∃ y : A, f x=leaf q y ∧ q y=q z := by
+      by_cases hx : x=x₀
+      · exact ⟨z,hx ▸ he,rfl⟩
+      · have h := hs x x₀ hx
+        rw [he] at h
+        cases hx' : f x with
+        | inl j =>
+          rw [hx'] at h
+          exact False.elim (root_leaf_not_sibling q j z h)
+        | inr y =>
+          rw [hx'] at h
+          exact ⟨y,hx',sibling_leaf_fiber q h⟩
+    choose g hg hq using hw
+    apply hF (q z)
+    refine ⟨g,fun x y h => hf ((hg x).trans ((congrArg (leaf q) h).trans (hg y).symm)),hq,?_⟩
+    intro x y
+    simpa only [hg x,hg y,Left,leaf] using ho x y
+
+theorem P28_convex_quotient (q : A → J) (hne : A.Nonempty)
+    (hs : Function.Surjective q) (hm : Monotone q)
+    (hJ : ¬ ∃ f : A → J, Function.Injective f ∧ ∀ x y, x.val<y.val ↔ f x<f y)
+    (hF : ∀ j : J, ¬ ∃ f : A → A, Function.Injective f ∧
+      (∀ x, q (f x)=j) ∧ ∀ x y, x.val<y.val ↔ (f x).val<(f y).val) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L :=
+  ⟨Node q,inferInstance,Left q,ordered_representation q hne hs hm,no_copy q hne hJ hF⟩
+
+#print axioms ordered_representation
+#print axioms no_copy
+#print axioms P28_convex_quotient
+end ConvexQuotient
+end BranchCategory
