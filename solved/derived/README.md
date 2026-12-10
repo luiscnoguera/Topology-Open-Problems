@@ -92,3 +92,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 
 - **P29 tree/order bridge:** seven further standard-axiom audits, [CI 48467364459](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48467364459); countable carrier iff, explicit maximal-branch realization and lexicographic order. Arbitrary-tree necessity bridge remains written.
 - **P52 layer assembly:** four verified lemmas, [CI 48469312657](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48469312657), in [DisjointTraces/DisjointTraces.lean](DisjointTraces/DisjointTraces.lean), namespace LayeredRepair; not a formal existence proof of the required space.
+
+- **Monotone and Souslin repair, P28:** sixteen standard-axiom audits [CI 48470528125](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125), including CCC GO hereditary Lindelofness, exact coarser-order SH transfer, F-sigma monotone inheritance, P10 and P14 under SH, and P28 countable-carrier obstruction for uncountable orders. General P10 converse and P14 still require the nonseparable Gruenhage construction.
