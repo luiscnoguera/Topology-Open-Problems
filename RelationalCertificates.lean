@@ -6315,3 +6315,285 @@ theorem P27_order_topology [tGO : TopologicalSpace X]
 #print axioms ray_crossing_smallDiag
 #print axioms P27_order_topology
 end DiagonalRepair
+
+
+namespace CoordinateCompression
+
+open Set
+noncomputable section
+universe u v
+variable {I : Type u}
+
+abbrev Pattern (I : Type u) := Finset (I × ℕ)
+
+def Supported (J : Set I) (p : Pattern I) : Prop :=
+  ∀ t ∈ p, t.1 ∈ J
+
+def support (p : Pattern I) : Finset I := by
+  classical
+  exact p.image Prod.fst
+
+theorem mem_support {p : Pattern I} {i : I} :
+    i ∈ support p ↔ ∃ k : ℕ, (i,k) ∈ p := by
+  classical
+  simp only [support,Finset.mem_image]
+  constructor
+  · rintro ⟨⟨j,k⟩,h,rfl⟩
+    exact ⟨k,h⟩
+  · rintro ⟨k,h⟩
+    exact ⟨(i,k),h,rfl⟩
+
+def restrict (J : Set I) (p : Pattern I) : Pattern I := by
+  classical
+  exact p.filter (fun t => t.1 ∈ J)
+
+theorem mem_restrict {J : Set I} {p : Pattern I} {t : I × ℕ} :
+    t ∈ restrict J p ↔ t ∈ p ∧ t.1 ∈ J := by
+  classical
+  simp [restrict]
+
+def petal (r p : Pattern I) : Finset I := by
+  classical
+  exact support p \ support r
+
+theorem mem_petal {r p : Pattern I} {i : I} :
+    i ∈ petal r p ↔ i ∈ support p ∧ i ∉ support r := by
+  classical
+  simp [petal]
+
+def Extends (r p : Pattern I) : Prop :=
+  restrict (↑(support r) : Set I) p = r
+
+theorem restrict_extends (J : Set I) (p : Pattern I) :
+    Extends (restrict J p) p := by
+  classical
+  ext t
+  rw [mem_restrict,mem_restrict]
+  constructor
+  · rintro ⟨ht,hs⟩
+    obtain ⟨k,hk⟩ := mem_support.mp hs
+    exact ⟨ht,(mem_restrict.mp hk).2⟩
+  · rintro ⟨ht,hj⟩
+    exact ⟨ht,mem_support.mpr ⟨t.2,mem_restrict.mpr ⟨ht,hj⟩⟩⟩
+
+theorem root_subset {r p : Pattern I} (h : Extends r p) : r ⊆ p := by
+  intro t ht
+  have ht' : t ∈ restrict (↑(support r) : Set I) p := h.symm ▸ ht
+  exact (mem_restrict.mp ht').1
+
+theorem root_member {r p : Pattern I} (h : Extends r p) {t : I × ℕ}
+    (ht : t ∈ p) (hi : t.1 ∈ support r) : t ∈ r :=
+  h ▸ mem_restrict.mpr ⟨ht,hi⟩
+
+theorem countable_patterns (J : Set I) (hJ : J.Countable) :
+    {p : Pattern I | Supported J p}.Countable := by
+  classical
+  letI : Countable J := hJ.to_subtype
+  let f : J × ℕ → I × ℕ := fun t => (t.1.val,t.2)
+  apply (Set.countable_range (fun p : Finset (J × ℕ) => p.image f)).mono
+  intro p hp
+  let g : p → J × ℕ := fun t => (⟨t.val.1,hp t.val t.property⟩,t.val.2)
+  refine ⟨p.attach.image g,?_⟩
+  ext t
+  simp only [Finset.mem_image]
+  constructor
+  · rintro ⟨z,⟨w,_,rfl⟩,rfl⟩
+    exact w.property
+  · intro ht
+    exact ⟨g ⟨t,ht⟩,⟨⟨t,ht⟩,Finset.mem_attach _,rfl⟩,rfl⟩
+
+def Blocker (U : Set (Pattern I)) (r : Pattern I) (H : Finset I) : Prop :=
+  ∀ p ∈ U, Extends r p → ¬ Disjoint (petal r p) H
+
+def stages (H : Pattern I → Finset I) : ℕ → Set I
+  | 0 => ∅
+  | n+1 => stages H n ∪ ⋃ r : {p : Pattern I // Supported (stages H n) p},
+      (↑(H r.val) : Set I)
+
+theorem stages_mono (H : Pattern I → Finset I) : Monotone (stages H) :=
+  monotone_nat_of_le_succ (fun _ => subset_union_left)
+
+theorem stages_countable (H : Pattern I → Finset I) (n : ℕ) :
+    (stages H n).Countable := by
+  induction n with
+  | zero => exact Set.countable_empty
+  | succ n ih =>
+    letI : Countable {p : Pattern I // Supported (stages H n) p} :=
+      (countable_patterns _ ih).to_subtype
+    exact ih.union (Set.countable_iUnion (fun r => (H r.val).finite_toSet.countable))
+
+theorem finite_stage (H : Pattern I → Finset I) (p : Pattern I)
+    (hp : Supported (⋃ n, stages H n) p) :
+    ∃ n, Supported (stages H n) p := by
+  classical
+  induction p using Finset.induction_on with
+  | empty => exact ⟨0,by simp [Supported]⟩
+  | insert t p _ ih =>
+    obtain ⟨n,hn⟩ := mem_iUnion.mp (hp t (Finset.mem_insert_self _ _))
+    obtain ⟨m,hm⟩ := ih (fun z hz => hp z (Finset.mem_insert_of_mem hz))
+    refine ⟨max n m,?_⟩
+    intro z hz
+    rcases Finset.mem_insert.mp hz with rfl | hz
+    · exact stages_mono H (le_max_left _ _) hn
+    · exact stages_mono H (le_max_right _ _) (hm z hz)
+
+theorem countable_roots (U : Set (Pattern I)) :
+    ∃ J : Set I, J.Countable ∧
+      ∀ p ∈ U, ∀ F : Finset I, ∃ q ∈ U,
+        Extends (restrict J p) q ∧ Disjoint (petal (restrict J p) q) F := by
+  classical
+  let H : Pattern I → Finset I := fun r =>
+    if h : ∃ F, Blocker U r F then Classical.choose h else ∅
+  let J := ⋃ n, stages H n
+  refine ⟨J,Set.countable_iUnion (stages_countable H),?_⟩
+  intro p hp F
+  let r := restrict J p
+  have hr : Supported J r := fun t ht => (mem_restrict.mp ht).2
+  obtain ⟨n,hn⟩ := finite_stage H r hr
+  have hH : (↑(H r) : Set I) ⊆ J := by
+    intro i hi
+    exact mem_iUnion.mpr ⟨n+1,Or.inr (mem_iUnion.mpr ⟨⟨r,hn⟩,hi⟩)⟩
+  have hd : Disjoint (petal r p) (H r) := by
+    apply Finset.disjoint_left.mpr
+    intro i hi hih
+    obtain ⟨k,hk⟩ := mem_support.mp (mem_petal.mp hi).1
+    exact (mem_petal.mp hi).2 (mem_support.mpr ⟨k,mem_restrict.mpr ⟨hk,hH hih⟩⟩)
+  by_contra hn'
+  have hB : ∃ F, Blocker U r F := ⟨F,fun q hq he hd' => hn' ⟨q,hq,he,hd'⟩⟩
+  have hHr : Blocker U r (H r) := by
+    dsimp [H]
+    rw [dif_pos hB]
+    exact Classical.choose_spec hB
+  exact hHr p hp (restrict_extends J p) hd
+
+def avoidStages (r : Pattern I) (pick : Finset I → Pattern I) : ℕ → Finset I
+  | 0 => ∅
+  | n+1 => by
+      classical
+      exact avoidStages r pick n ∪ petal r (pick (avoidStages r pick n))
+
+theorem disjoint_sequence (U : Set (Pattern I)) (r : Pattern I)
+    (h : ∀ F : Finset I, ∃ q ∈ U, Extends r q ∧ Disjoint (petal r q) F) :
+    ∃ p : ℕ → Pattern I, (∀ n, p n ∈ U ∧ Extends r (p n)) ∧
+      Pairwise (fun n m => Disjoint (petal r (p n)) (petal r (p m))) := by
+  classical
+  choose pick hp he hd using h
+  let F := avoidStages r pick
+  let p := fun n => pick (F n)
+  have hm : Monotone F := monotone_nat_of_le_succ (fun _ => Finset.subset_union_left)
+  refine ⟨p,fun n => ⟨hp (F n),he (F n)⟩,?_⟩
+  have hlt (n m : ℕ) (hnm : n < m) :
+      Disjoint (petal r (p n)) (petal r (p m)) := by
+    apply Finset.disjoint_left.mpr
+    intro i hi hj
+    have hi' : i ∈ F (n+1) := Finset.mem_union_right _ hi
+    exact Finset.disjoint_left.mp (hd (F m)) hj (hm hnm hi')
+  intro n m hnm
+  rcases lt_or_gt_of_ne hnm with h' | h'
+  · exact hlt n m h'
+  · exact (hlt m n h').symm
+
+theorem avoid_finite (S : ℕ → Finset I) (hS : Pairwise (fun n m => Disjoint (S n) (S m)))
+    (F : Finset I) : ∃ n, Disjoint (S n) F := by
+  classical
+  let k : I → ℕ := fun i => if h : ∃ n, i ∈ S n then Classical.choose h else 0
+  refine ⟨F.sup k + 1,Finset.disjoint_left.mpr ?_⟩
+  intro i hi hF
+  have he : ∃ n, i ∈ S n := ⟨_,hi⟩
+  have hk : i ∈ S (k i) := by
+    dsimp [k]
+    rw [dif_pos he]
+    exact Classical.choose_spec he
+  have hEq : k i = F.sup k + 1 := by
+    by_contra hne
+    exact Finset.disjoint_left.mp (hS hne) hk hi
+  have hle : k i ≤ F.sup k := Finset.le_sup hF
+  omega
+
+variable {Y : I → Type v}
+
+def Cyl (B : ∀ i, ℕ → Set (Y i)) (p : Pattern I) : Set (∀ i, Y i) :=
+  {x | ∀ t ∈ p, x t.1 ∈ B t.1 t.2}
+
+def FullTrace (X : Set (∀ i, Y i)) : Prop :=
+  ∀ J : Set I, J.Countable → ∀ a : (∀ i, Y i),
+    ∃ x ∈ X, ∀ i ∈ J, x i = a i
+
+theorem cyl_mono (B : ∀ i, ℕ → Set (Y i)) {p q : Pattern I} (h : p ⊆ q) :
+    Cyl B q ⊆ Cyl B p := fun _ hx t ht => hx t (h ht)
+
+theorem trace_cyl (B : ∀ i, ℕ → Set (Y i)) {X : Set (∀ i, Y i)}
+    (hX : FullTrace X) {p : Pattern I} {a : ∀ i, Y i} (ha : a ∈ Cyl B p) :
+    ∃ x ∈ X, x ∈ Cyl B p := by
+  obtain ⟨x,hx,he⟩ := hX (↑(support p) : Set I) (support p).finite_toSet.countable a
+  exact ⟨x,hx,fun t ht => (he t.1 (mem_support.mpr ⟨t.2,ht⟩)) ▸ ha t ht⟩
+
+theorem realize_petals (B : ∀ i, ℕ → Set (Y i)) {X : Set (∀ i, Y i)}
+    (hX : FullTrace X) (r : Pattern I) (p : ℕ → Pattern I)
+    (he : ∀ n, Extends r (p n)) (hne : ∀ n, (Cyl B (p n)).Nonempty)
+    (hd : Pairwise (fun n m => Disjoint (petal r (p n)) (petal r (p m)))) :
+    ∃ x ∈ X, ∀ n, x ∈ Cyl B (p n) := by
+  classical
+  choose w hw using hne
+  let k : I → ℕ := fun i => if h : ∃ n, i ∈ petal r (p n) then Classical.choose h else 0
+  let a : ∀ i, Y i := fun i => w (k i) i
+  have ha (n : ℕ) : a ∈ Cyl B (p n) := by
+    intro t ht
+    have hs : t.1 ∈ support (p n) := mem_support.mpr ⟨t.2,ht⟩
+    by_cases hr : t.1 ∈ support r
+    · have ht' := root_member (he n) ht hr
+      exact hw (k t.1) t (root_subset (he _) ht')
+    · have hp := mem_petal.mpr ⟨hs,hr⟩
+      have hex : ∃ m, t.1 ∈ petal r (p m) := ⟨n,hp⟩
+      have hk : t.1 ∈ petal r (p (k t.1)) := by
+        dsimp [k]
+        rw [dif_pos hex]
+        exact Classical.choose_spec hex
+      have hEq : k t.1 = n := by
+        by_contra hne'
+        exact Finset.disjoint_left.mp (hd hne') hk hp
+      change w (k t.1) t.1 ∈ B t.1 t.2
+      rw [hEq]
+      exact hw n t ht
+  let J : Set I := ⋃ n, (↑(support (p n)) : Set I)
+  obtain ⟨x,hx,hagree⟩ := hX J (Set.countable_iUnion (fun n => (support (p n)).finite_toSet.countable)) a
+  refine ⟨x,hx,fun n t ht => ?_⟩
+  rw [hagree t.1 (mem_iUnion.mpr ⟨n,mem_support.mpr ⟨t.2,ht⟩⟩)]
+  exact ha n t ht
+
+theorem compatible_petals (B : ∀ i, ℕ → Set (Y i)) {X : Set (∀ i, Y i)}
+    (hX : FullTrace X) (r p q : Pattern I) (he : Extends r p)
+    (hd : Disjoint (petal r p) (support q))
+    {a w : ∀ i, Y i} (ha : a ∈ Cyl B r) (hq : a ∈ Cyl B q) (hw : w ∈ Cyl B p) :
+    ∃ z ∈ X, z ∈ Cyl B p ∧ z ∈ Cyl B q := by
+  classical
+  let b : ∀ i, Y i := fun i => if i ∈ petal r p then w i else a i
+  have hp' : b ∈ Cyl B p := by
+    intro t ht
+    by_cases hr : t.1 ∈ support r
+    · have hh : t.1 ∉ petal r p := fun h => (mem_petal.mp h).2 hr
+      simpa [b,hh] using ha t (root_member he ht hr)
+    · have hh : t.1 ∈ petal r p := mem_petal.mpr ⟨mem_support.mpr ⟨t.2,ht⟩,hr⟩
+      simpa [b,hh] using hw t ht
+  have hq' : b ∈ Cyl B q := by
+    intro t ht
+    have hh : t.1 ∉ petal r p := fun h => Finset.disjoint_left.mp hd h (mem_support.mpr ⟨t.2,ht⟩)
+    simpa [b,hh] using hq t ht
+  let J : Set I := ↑(support p ∪ support q)
+  obtain ⟨z,hz,hagree⟩ := hX J (support p ∪ support q).finite_toSet.countable b
+  refine ⟨z,hz,?_,?_⟩
+  · intro t ht
+    rw [hagree t.1 (Finset.mem_union_left _ (mem_support.mpr ⟨t.2,ht⟩))]
+    exact hp' t ht
+  · intro t ht
+    rw [hagree t.1 (Finset.mem_union_right _ (mem_support.mpr ⟨t.2,ht⟩))]
+    exact hq' t ht
+
+#print axioms countable_roots
+#print axioms disjoint_sequence
+#print axioms avoid_finite
+#print axioms realize_petals
+#print axioms compatible_petals
+
+end
+end CoordinateCompression
