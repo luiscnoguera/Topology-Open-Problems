@@ -67,6 +67,7 @@ function jointAudit(){
   }
   function check(name,m,zs,weights){
     const D=data(m,zs), A=m.completions, good=A.map(v=>oracleGood(m,D,v));
+    const certs=A.map(v=>obligations(m,D,v,weights));
     const opt=A.map(()=>Infinity);let comparisons=0,classes=0,certified=0;
     for(let s=0;s<(1<<m.vars.length);s++){
       const key=v=>m.vars.filter((_,i)=>bit(s,i)).map(i=>v[i]).join(",");
@@ -76,13 +77,13 @@ function jointAudit(){
       A.forEach((v,i)=>{
         const expected=groups.get(key(v)),actual=extreme(m,D,v,s);
         if(expected!==actual)throw Error("envelope mismatch "+name+" "+s);
-        const {all,cov}=obligations(m,D,v,weights);
+        const {all,cov}=certs[i];
         const c=all.every((_,j)=>m.vars.some((_,i)=>bit(s,i)&&cov[i][j]));
         if(c!==expected)throw Error("cover mismatch "+name);
         comparisons++;if(expected){certified++;opt[i]=Math.min(opt[i],cost)}
       })
     }
-    let hist={};A.forEach((v,i)=>{if(obligations(m,D,v,weights).minimum!==opt[i])throw Error("optimizer mismatch "+name);
+    let hist={};A.forEach((v,i)=>{if(certs[i].minimum!==opt[i])throw Error("optimizer mismatch "+name);
       const k=Number.isFinite(opt[i])?String(opt[i]):"impossible";hist[k]=(hist[k]??0)+1});
     return {name,cycles:zs,faces:m.M.faces.length,variables:m.vars.length,weights,admissible:A.length,subsets:1<<m.vars.length,comparisons,classes,certified,actualIndependent:good.filter(Boolean).length,hist,fillMasks:D.allF}
   }
@@ -91,7 +92,6 @@ function jointAudit(){
   const w=[1,1,1,1], D=data(mt,[0,1]), d1=data(mt,[0]),d2=data(mt,[1]);
   const mins=[d1,d2,D].map(d=>obligations(mt,d,v,w).minimum);
   if(mins.join(",")!=="2,2,3"||!extreme(mt,d1,v,3)||!extreme(mt,d2,v,3)||extreme(mt,D,v,3)||!extreme(mt,D,v,7))throw Error("mandatory test");
-  const mixed=model(tetra,[{kind:"edge",i:0,lo:0,hi:2},{kind:"vertex",i:0,lo:0,hi:2},...mt.M.edges.flatMap((s,i)=>s.split(",").includes("0")&&i!==0?[{kind:"edge",i,lo:0,hi:2}]:[])]);
   // Smaller exact mixed model: vary vertex 0 and its three incident edges and faces,
   // with some faces fixed late. This keeps the exhaustive product small.
   const m2=model(tetra,[{kind:"face",i:2,lo:2,hi:2},{kind:"face",i:3,lo:2,hi:2},{kind:"edge",i:0,lo:0,hi:2},{kind:"vertex",i:0,lo:0,hi:2},...mt.M.edges.flatMap((s,i)=>s.split(",").includes("0")&&i!==0?[{kind:"edge",i,lo:0,hi:2}]:[])]);
