@@ -17,3 +17,5 @@ The published construction modifies a Souslin tree so that immediate successors 
 Classification: **resolved by prior literature, conditional equivalence / independent**, partial formal reconstruction. No scientific priority claim.
 
 The follow-on `StarComponents` reconstruction is also verified (CI 48448053441): countable compatibility neighborhoods yield countable graph components and clopen blocks. This reduces local finiteness upgrade to countable-cover refinements on regular clopen pieces; full branch-model reconstruction remains pending.
+
+The countable clopen-component refinement upgrade is verified in `StarComponents.locally_finite_of_shrunk_star_countable`, CI 48449352359. For a regular space, shrink each neighborhood inside a given cover, take a star-countable refinement of the shrunk cover and assign original cover members containing the closures; the new theorem yields a locally finite open refinement. Together with the minimal-rectangle construction this checks the core refinement proof, while the Souslin branch-space construction and application of its tree basis are imported from the published paper.
