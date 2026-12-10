@@ -735,3 +735,115 @@ end Topological
 #print axioms compact_fiber_realize
 #print axioms decreasing_finiteRealizable
 end ConstraintCompression
+
+
+namespace StarComponents
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {I : Type u} {X : Type v} [TopologicalSpace X]
+
+/-- Equal nonempty blocks have their indices in one graph component. -/
+omit [TopologicalSpace X] in
+theorem index_of_equal_block (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
+    {i j : I} (he : Block U j = Block U i) :
+    j ∈ Component (MeetRel U) i := by
+  obtain ⟨x,hx⟩ := hne j
+  have hxi : x∈Block U i := he ▸ block_contains U j hx
+  obtain ⟨k,hk⟩ := mem_iUnion.mp hxi
+  exact component_step _ k.property ⟨x,hk,hx⟩
+
+/-- A common integer code is injective on each clopen block. -/
+omit [TopologicalSpace X] in
+theorem block_codes (U : I → Set X) (hne : ∀ i, (U i).Nonempty)
+    (hcount : ∀ i, ({j | (U i ∩ U j).Nonempty} : Set I).Countable) :
+    ∃ c : I → ℕ, ∀ i j, Block U i = Block U j → c i = c j → i=j := by
+  classical
+  let B : Set (Set X) := range (Block U)
+  have hc (b : B) : ({i | Block U i=b.val} : Set I).Countable := by
+    obtain ⟨i,hi⟩ := b.property
+    apply (component_countable (MeetRel U) hcount i).mono
+    intro j hj
+    exact index_of_equal_block U hne (hj.trans hi.symm)
+  let code (b : B) : {i // Block U i=b.val} → ℕ := by
+    letI : Countable {i // Block U i=b.val} := (hc b).to_subtype
+    letI : Encodable {i // Block U i=b.val} := Encodable.ofCountable _
+    exact Encodable.encode
+  have hinj (b : B) : Function.Injective (code b) := by
+    letI : Countable {i // Block U i=b.val} := (hc b).to_subtype
+    letI : Encodable {i // Block U i=b.val} := Encodable.ofCountable _
+    exact Encodable.encode_injective
+  let f (i : I) : B := ⟨Block U i,⟨i,rfl⟩⟩
+  let c (i : I) := code (f i) ⟨i,rfl⟩
+  refine ⟨c,?_⟩
+  intro i j he hc'
+  have hB : f i = f j := Subtype.ext he
+  have eqj : c j = code (f i) ⟨j,he.symm⟩ := by
+    unfold c
+    cases hB
+    rfl
+  have h := (hinj (f i)) (hc'.trans eqj)
+  exact congrArg Subtype.val h
+
+/-- Shrunk star-countable covers admit a locally finite open
+refinement, by first removing the earlier closed witnesses in each
+clopen component. The integer coding is only local to each block. -/
+theorem locally_finite_of_shrunk_star_countable
+    (V U : I → Set X) (hV : ∀ i, IsOpen (V i))
+    (hU : ∀ i, IsOpen (U i))
+    (hne : ∀ i, (V i).Nonempty)
+    (hcover : ∀ x : X, ∃ i, x∈V i)
+    (hshrink : ∀ i, closure (V i) ⊆ U i)
+    (hcount : ∀ i, ({j | (V i ∩ V j).Nonempty} : Set I).Countable) :
+    ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ W i⊆U i) ∧
+      (∀ x : X, ∃ i, x∈W i) ∧ LocallyFinite W := by
+  classical
+  obtain ⟨c,hc⟩ := block_codes V hne hcount
+  let E (i : I) : Set I := {j | Block V j=Block V i ∧ c j<c i}
+  have hE (i : I) : Finite (E i) := by
+    apply Finite.of_injective (fun j : E i => (⟨c j.val,j.property.2⟩ : Fin (c i)))
+    intro j k h
+    apply Subtype.ext
+    exact hc _ _ (j.property.1.trans k.property.1.symm) (congrArg Fin.val h)
+  let F (i : I) : Set X := ⋃ j : E i, closure (V j.val)
+  have hF (i : I) : IsClosed (F i) := by
+    letI : Finite (E i) := hE i
+    exact isClosed_iUnion_of_finite (fun _ => isClosed_closure)
+  let W (i : I) := (Block V i ∩ U i) \ F i
+  refine ⟨W,?_,?_,?_⟩
+  · intro i
+    exact ⟨((block_open V hV i).inter (hU i)).sdiff (hF i),fun _ h => h.1.2⟩
+  · intro x
+    obtain ⟨j,hj⟩ := hcover x
+    let P (n : ℕ) : Prop := ∃ i : I, c i=n ∧
+      Block V i=Block V j ∧ x∈closure (V i)
+    have hP : ∃ n, P n := ⟨c j,j,rfl,rfl,subset_closure hj⟩
+    obtain ⟨i,hi,hij,hxi⟩ := Nat.find_spec hP
+    refine ⟨i,⟨?_,hshrink i hxi⟩,?_⟩
+    · rw [hij]
+      exact block_contains V j hj
+    · intro hxF
+      obtain ⟨k,hk⟩ := mem_iUnion.mp hxF
+      have hlt : c k.val < Nat.find hP := hi ▸ k.property.2
+      exact (Nat.not_lt_of_ge (Nat.find_min' hP
+        (show P (c k.val) from ⟨k.val,rfl,k.property.1.trans hij,hk⟩))) hlt
+  · intro x
+    obtain ⟨j,hj⟩ := hcover x
+    refine ⟨V j,(hV j).mem_nhds hj,?_⟩
+    let T : Set I := {i | (W i ∩ V j).Nonempty}
+    have hT (i : T) : Block V i=Block V j ∧ c i.val≤c j := by
+      obtain ⟨y,hyW,hyV⟩ := i.property
+      have he := block_eq_of_meet V ⟨y,hyW.1.1,block_contains V j hyV⟩
+      refine ⟨he,?_⟩
+      by_contra hn
+      have hlt : c j<c i.val := by omega
+      exact hyW.2 (mem_iUnion.mpr ⟨⟨j,he.symm,hlt⟩,subset_closure hyV⟩)
+    letI : Finite T := Finite.of_injective
+      (fun i : T => (⟨c i.val,Nat.lt_succ_of_le (hT i).2⟩ : Fin (c j+1)))
+      (fun i k h => Subtype.ext (hc _ _ ((hT i).1.trans (hT k).1.symm) (congrArg Fin.val h)))
+    exact Set.toFinite T
+
+#print axioms block_codes
+#print axioms locally_finite_of_shrunk_star_countable
+end StarComponents
