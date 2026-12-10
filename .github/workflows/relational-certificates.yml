@@ -1,7 +1,7 @@
 name: Finite ambient compactness
 on:
   push:
-    branches: [chapter2-relational-certificates]
+    branches: [chapter2-relational-certificates, ch49-joint-certificates]
   workflow_dispatch:
 permissions:
   contents: read
