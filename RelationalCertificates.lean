@@ -11223,6 +11223,7 @@ def coverMin (hit : I → O → Prop) [DecidableRel hit]
   ((allowed.powerset.filter (fun R => R.card ≤ Oset.card ∧ Covers hit Oset R)).image
     (cost w)).min
 
+omit [DecidableEq O] in
 theorem coverMin_le (hit : I → O → Prop) [DecidableRel hit]
     (Oset : Finset O) (allowed : Finset I) (w : I → ℕ)
     (R : Finset I) (hr : R ⊆ allowed) (hc : Covers hit Oset R) :
@@ -11426,9 +11427,9 @@ theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
   rintro ⟨x,hx,_⟩
   exact hn ⟨x,hx⟩
 
+omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 /-- Existence of a list of at most six filling supports; the actual
 simplicial-boundary interpretation of the dual equations is external. -/
-omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 theorem dual_family [DecidableEq P] (adj : F → F → Prop)
     (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
     (o : F) (z : Fin 3 → F → F → Bool) (face : F → P) :
