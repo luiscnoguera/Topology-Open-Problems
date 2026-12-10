@@ -2266,3 +2266,164 @@ theorem weakPerfect_of_discrete_traces
 #print axioms discrete_gdelta_of_carriers
 #print axioms weakPerfect_of_discrete_traces
 end CategoryWitness
+
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {I : Type v} [TopologicalSpace X]
+
+/-- Finite multiplicity, rather than disjointness, suffices to
+synchronize decreasing countable constraints. -/
+theorem pointFinite_gdelta_glue (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i))
+    (hfin : ∀ x : X, ({i | x∈U i} : Set I).Finite)
+    (D : I → Set X) (hsub : ∀ i, D i⊆U i)
+    (V : I → ℕ → Set X) (hV : ∀ i n, IsOpen (V i n))
+    (hmono : ∀ i n m, n≤m → V i m⊆V i n)
+    (he : ∀ i, D i=⋂ n, V i n) :
+    IsGδ (⋃ i, D i) := by
+  classical
+  let W (n : ℕ) : Set X := ⋃ i, U i ∩ V i n
+  have hW (n : ℕ) : IsOpen (W n) :=
+    isOpen_iUnion (fun i => (hU i).inter (hV i n))
+  have heq : (⋃ i, D i)=⋂ n, W n := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+      exact mem_iInter.mpr (fun n =>
+        mem_iUnion.mpr ⟨i,hsub i hi,mem_iInter.mp (he i ▸ hi) n⟩)
+    · intro hx
+      by_contra hn
+      let F := (hfin x).toFinset
+      have hw (i : I) : ∃ n : ℕ, x∉V i n := by
+        by_contra h
+        apply hn
+        refine mem_iUnion.mpr ⟨i,?_⟩
+        rw [he i]
+        exact mem_iInter.mpr (fun n => by
+          by_contra hbad
+          exact h ⟨n,hbad⟩)
+      choose k hk using hw
+      obtain ⟨i,hi,hVi⟩ := mem_iUnion.mp (mem_iInter.mp hx (F.sup k))
+      have hiF : i∈F := (hfin x).mem_toFinset.mpr hi
+      exact hk i (hmono i (k i) (F.sup k) (Finset.le_sup hiF) hVi)
+  refine ⟨range W,?_,Set.countable_range _,?_⟩
+  · rintro O ⟨n,rfl⟩
+    exact hW n
+  · rw [heq]
+    ext x
+    constructor
+    · intro hx
+      apply mem_sInter.mpr
+      rintro O ⟨n,rfl⟩
+      exact mem_iInter.mp hx n
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_sInter.mp hx _ ⟨n,rfl⟩)
+
+/-- Every countable family of open constraints admits decreasing
+finite-intersection tests, without any separation assumption. -/
+theorem decreasing_tests (V : ℕ → Set X) (hV : ∀ n, IsOpen (V n)) :
+    ∃ W : ℕ → Set X, (∀ n, IsOpen (W n)) ∧
+      (∀ n m, n≤m → W m⊆W n) ∧ (⋂ n, W n) = ⋂ n, V n := by
+  let W (n : ℕ) := ⋂ i : Fin (n+1), V i.val
+  refine ⟨W,fun n => isOpen_iInter_of_finite (fun i => hV i.val),?_,?_⟩
+  · intro n m hnm x hx
+    apply mem_iInter.mpr
+    intro i
+    exact mem_iInter.mp hx ⟨i.val,by omega⟩
+  · ext x
+    constructor
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_iInter.mp (mem_iInter.mp hx n) ⟨n,by omega⟩)
+    · intro hx
+      exact mem_iInter.mpr (fun n => mem_iInter.mpr (fun i => mem_iInter.mp hx i.val))
+
+theorem pointFinite_gdelta_glue_general (U : I → Set X)
+    (hU : ∀ i, IsOpen (U i))
+    (hfin : ∀ x : X, ({i | x∈U i} : Set I).Finite)
+    (D : I → Set X) (hsub : ∀ i, D i⊆U i)
+    (hD : ∀ i, ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ D i=⋂ n, V n) :
+    IsGδ (⋃ i, D i) := by
+  classical
+  choose V hV he using hD
+  have hw (i : I) := decreasing_tests (V i) (hV i)
+  choose W hW hm hEq using hw
+  exact pointFinite_gdelta_glue U hU hfin D hsub W hW hm
+    (fun i => (he i).trans (hEq i).symm)
+
+/-- An exact trace obstruction for dense G-delta selection:
+meager-in-itself spaces with a countable pi-base and G-delta
+singletons have a countable dense G-delta witness. The proof
+diagonalizes against a countable closed nowhere-dense cover. -/
+theorem meager_piBase_dense_gdelta (P : ℕ → Set X)
+    (hP : ∀ n, IsOpen (P n) ∧ (P n).Nonempty)
+    (hbase : ∀ U : Set X, IsOpen U → U.Nonempty → ∃ n, P n⊆U)
+    (F : ℕ → Set X) (hF : ∀ n, IsClosed (F n))
+    (havoid : ∀ n, Dense (F n)ᶜ)
+    (hcover : ∀ x : X, ∃ n, x∈F n)
+    (hp : ∀ x : X, IsGδ ({x} : Set X)) :
+    ∃ D : Set X, D.Countable ∧ Dense D ∧ IsGδ D := by
+  classical
+  have hw (n : ℕ) : ∃ x∈P n, ∀ i≤n, x∉F i := by
+    let Q : ℕ → Set X := fun m => P n ∩ ⋂ i : Fin (m+1), (F i.val)ᶜ
+    have hQ (m : ℕ) : IsOpen (Q m) :=
+      (hP n).1.inter (isOpen_iInter_of_finite (fun i => (hF i.val).isOpen_compl))
+    have hne (m : ℕ) : (Q m).Nonempty := by
+      induction m with
+      | zero =>
+        obtain ⟨x,hx⟩ := (hP n).2
+        obtain ⟨z,hz,hzF⟩ := mem_closure_iff.mp (havoid 0 x) (P n) (hP n).1 hx
+        exact ⟨z,hz,mem_iInter.mpr (fun i => by
+          have hi : i.val=0 := by omega
+          simpa [hi] using hzF)⟩
+      | succ m ih =>
+        obtain ⟨x,hx⟩ := ih
+        obtain ⟨z,hz,hzF⟩ := mem_closure_iff.mp (havoid (m+1) x) (Q m) (hQ m) hx
+        refine ⟨z,hz.1,mem_iInter.mpr (fun i => ?_)⟩
+        by_cases hi : i.val=m+1
+        · simpa [hi] using hzF
+        · exact mem_iInter.mp hz.2 ⟨i.val,by omega⟩
+    obtain ⟨x,hx,hxF⟩ := hne n
+    exact ⟨x,hx,fun i hi => mem_iInter.mp hxF ⟨i,by omega⟩⟩
+  choose d hd hdF using hw
+  let D : Set X := range d
+  have hDense : Dense D := by
+    intro x
+    apply mem_closure_iff.mpr
+    intro U hU hx
+    obtain ⟨n,hn⟩ := hbase U hU ⟨x,hx⟩
+    exact ⟨d n,hn (hd n),⟨n,rfl⟩⟩
+  have htrace (n : ℕ) : (F n∩D).Finite := by
+    apply ((Finset.range n).finite_toSet.image d).subset
+    rintro x ⟨hx,k,rfl⟩
+    have hk : k<n := by
+      by_contra hn
+      exact hdF k n (le_of_not_gt hn) hx
+    exact ⟨k,Finset.mem_range.mpr hk,rfl⟩
+  have hG (n : ℕ) : IsGδ ((F n∩D) ∪ (F n)ᶜ) := by
+    have ht : IsGδ (F n∩D) := (htrace n).isGδ hp
+    exact ht.union (hF n).isOpen_compl.isGδ
+  have he : D=⋂ n, (F n∩D) ∪ (F n)ᶜ := by
+    ext x
+    constructor
+    · intro hx
+      exact mem_iInter.mpr (fun n => by
+        by_cases hf : x∈F n
+        · exact Or.inl ⟨hf,hx⟩
+        · exact Or.inr hf)
+    · intro hx
+      obtain ⟨n,hn⟩ := hcover x
+      exact ((mem_iInter.mp hx n).resolve_right (fun h => h hn)).2
+  refine ⟨D,Set.countable_range _,hDense,?_⟩
+  rw [he]
+  exact IsGδ.iInter hG
+
+#print axioms pointFinite_gdelta_glue
+#print axioms decreasing_tests
+#print axioms pointFinite_gdelta_glue_general
+#print axioms meager_piBase_dense_gdelta
+end CategoryWitness
