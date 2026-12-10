@@ -70,3 +70,7 @@ The extended observation module verifies continuity as local test lifting, compa
 ## Fiber observations (verified)
 
 Universal observation E_p(U) selects base points whose entire fiber is in U; existential observation M_p(U)=p(U) selects fibers that meet U. [Residual cover and dense-lift transfer](../solved/derived/FiberObservation/README.md) passed CI 48439793661; [D-kernel transfer](../solved/derived/FiberKernel/README.md) passed CI 48439952835. The two combine local lifting and compact/countable certificate compression. P32's separable case is checked (48440205279); the full question has an affirmative literature solution (van Wouwe + Gruenhage–Zenor), not yet fully formalized. [Handoff](../RESEARCH_HANDOFF.md).
+
+## Exact observation calculus and orbit quotient (verified)
+
+[Six laws](../solved/derived/FiberObservation/README.md), CI 48442043155: universal observations preserve intersections and compose; closed maps are exactly those preserving openness under universal observations; quasi-open maps are exactly those lifting all dense sets densely, and compose. [Source orbits](../solved/derived/SourceOrbits/README.md), CI 48441493142: fixed-source target quotient is relatively open, and lower-dense countable idempotent witnesses yield a separability transfer with separable target orbits and groups. Do not conflate this with openness of the global projection. New experiments test lower-witness obstructions and translation-image compression. See [handoff](../RESEARCH_HANDOFF.md).
