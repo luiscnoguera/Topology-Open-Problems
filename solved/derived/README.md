@@ -192,3 +192,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 - [P77: metric concordance](RelationalCertificates/P77MetricConcordance.md): complete metric-domain equivalence for real targets and targets retracting onto R, conditional on the published Jordan implication.
 - [P68: generic-point transfer](RelationalCertificates/P68GenericPoint.md): all T1 targets excluded as universal detectors on unrestricted domains; published nonconcordance witness explicit. General P68 unresolved.
+
+- [Chapter 49 Q5.3 — exact robust persistence certificates](RelationalCertificates/Ch49RobustPersistence.md): finite-order envelope realization and binary dual uniqueness verified; closed-surface minimum-cost formula proved in writing and exhaustively tested on small meshes. Partial model of Q5.3, not complete reconstruction.

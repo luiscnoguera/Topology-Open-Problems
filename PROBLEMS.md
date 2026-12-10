@@ -69,9 +69,9 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
 | 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
 | 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
-| 6 | 49 | 493 | Computational topology | UNEXAMINED — full printed chapter required |
+| 6 | 49 | 493 | Computational topology | PARTIAL — Q5.3 author p.513 / preprint p.512, robust fixed-cycle certificate; other statements not audited |
 | 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
-| 7 | 51 | 561 | ODEs | UNEXAMINED — full printed chapter required |
+| 7 | 51 | 561 | ODEs | PARTIAL — P1144/Q4 preprint p.562, compatible approximation; final question page and remaining statements not audited |
 | 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
 | 7 | 53 | 581 | t-equivalence | UNEXAMINED — full printed chapter required |
 | 7 | 54 | 585 | Nonlinear analysis | UNEXAMINED — full printed chapter required |
@@ -92,7 +92,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 9 | 69 | 737 | Madrid | UNEXAMINED — full printed chapter required |
 | 9 | 70 | 743 | Universal spaces | UNEXAMINED — full printed chapter required |
 
-Coverage counts: 70/70 chapter locators; 9 chapters with some statement-level work (1,2,3,10,13,16,18,23,60), 61 without confirmed statement-level work in this inventory. This conservative count does not deny other historical leads. 0/70 certified complete per-problem literature and certificate audit; denominator of all subquestions still unknown. P995 remains a literature lead without a verified chapter locator. Correct prior chapter 1 grouping: printed p.3 Q1 carries P1–P2; its equivalence clause is not separately numbered; Q2 carries P3. Do not treat prior P1–P3/Q1 row as authoritative.
+Coverage counts: 70/70 chapter locators; 11 chapters with some statement-level work (1,2,3,10,13,16,18,23,49,51,60), 59 without confirmed statement-level work in this inventory. This conservative count does not deny other historical leads. 0/70 certified complete per-problem literature and certificate audit; denominator of all subquestions still unknown. P995 remains a literature lead without a verified chapter locator. Correct prior chapter 1 grouping: printed p.3 Q1 carries P1–P2; its equivalence clause is not separately numbered; Q2 carries P3. Do not treat prior P1–P3/Q1 row as authoritative.
 
 ## Chapter 3 — exact marginal number / local question crosswalk
 
@@ -284,11 +284,11 @@ CI [48592686724](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 [CI 48595673240](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240) SUCCESS, job 149327494780, commit 60dc1e56f98487046d3fb245545c54076b086536, exact blob 84ad6cb70823d9c7f453a94de9aecd8bf0d1f0c7. All 37 printed JumpGroups/RelativeFiberWitness/OneSidedDensity/SplitCuts audits use propext, Classical.choice, Quot.sound only; 24 new since last green jump-group snapshot. No sorryAx dependency; CI grep command itself is not an axiom audit. Final explicit theorem SplitCuts.P1011c_hereditary has no extra hypotheses. It certifies a compact Hausdorff semigroup with continuous multiplication and inversion and unique inverse; every subset of its idempotent subtype is stable under multiplication, hence Lawson; that subtype and every diagonal group fiber are hereditarily separable; the entire semigroup is not separable. Written crosswalk: in a topological inverse semigroup the maximal group at e is exactly {x:xx⁻¹=x⁻¹x=e}; each idempotent occurs as target of itself, so the quantified diagonal fibers cover all maximal groups. This is a negative answer to the hereditary version as stated in the [2007 chapter Q1011(c)](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar), internally verified concrete construction, independent review unestablished. The older 2003 Clifford-positive assertion still needs reconciliation; full cited paper not obtained. P1011(b) was subsequently verified generally in CI 48607032133; (d) external bridges still written. See [P1011c-hereditary.md](solved/P1011/P1011c-hereditary.md) for proof and scope.
 
 
-### Acquisition ledger: Chapter 49 (Part VI), not examined
+### Acquisition ledger: Chapter 49 (Part VI), historical access checkpoint
 
 Blackmore–Peters, Computational topology, printed pp. 493–545, DOI [10.1016/B978-044452208-5/50049-1](https://doi.org/10.1016/B978-044452208-5/50049-1). [NJIT record](https://digitalcommons.njit.edu/fac_pubs/13158/) independently confirms pagination and authors; abstract only. [Author-hosted PDF](https://tpeters.engr.uconn.edu/ctop-prob.pdf) is indexed with matching printed pagination but direct retrieval failed in this cycle; snippets are not sufficient to enumerate hypotheses or subproblems. Obtain readable full text, verify page labels against published edition, enumerate all numbered statements and subincisos before counting any examined. Historical access checkpoint superseded: Q5.3 text now checked in author-hosted indexed p.513 and preprint p.512; the rest of Chapter 49 is not yet examined.
 
-Current coverage remains 70/70 editorial chapter locators, 8/70 with confirmed statement-level work, 0/70 fully audited; Chapter 3 statement inventory is complete but literature/formal audit is not.
+Historical checkpoint (superseded by current coverage table): 70/70 editorial chapter locators, 8/70 with confirmed statement-level work, 0/70 fully audited; Chapter 3 statement inventory is complete but literature/formal audit is not.
 
 
 **P1011 — assembly cycle (2026-12-10):** [written exact criteria and new transfer](research/P1011-assembly-transfer.md). Separate endpoint groups, base E, assembly; CellularHit iff CCC under CCC fibers; W iff separability under separable fibers; HS iff all subset witnesses under HS fibers. Compact observation/conjugation reduces general (b) to Clifford (b) without Lawson; unrestricted Clifford theorem still needs independent confirmation. New Lean candidate 43a095e2e5a9f7d44a75451bd26a06f5a947ce82, [CI 48601457238](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48601457238) queued at checkpoint. No new full solution claim. Earlier (a), ordinary and hereditary (c) counterexamples internally verified, (d) six-class answer written with partial formal core; Clifford-(c) bibliographic discrepancy independent.
@@ -393,7 +393,7 @@ P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpin
 
 | Problem | Source and page | Exact scope | Status |
 |---|---|---|---|
-| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact robust fixed-cycle persistence and minimum certificate cost for interval-constrained finite filtrations on closed surfaces; correlations counterexample, reproducible exhaustive tests. [Proof](research/ch49-Q5.3-persistence-certificates.md). No full topological classification. |
+| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact robust fixed-cycle persistence and minimum certificate cost for interval-constrained finite filtrations on closed surfaces; correlations counterexample, reproducible exhaustive tests. [Proof](solved/derived/RelationalCertificates/Ch49RobustPersistence.md). No full topological classification. |
 | P1144 | Filippov ch.51 Q4, preprint p.562; final printed question page not verified | Local closure of R_ceu(V) in R_c(V) implies global closure? | PARTIAL — compatible local approximants glue; compatible intersections of local compact convex velocity sets also suffice; global affirmative family for locally bounded USC nonempty compact convex-valued inclusions; scalar counterexample to naive interpolation, not to P1144. [Proof](research/P1144-compatible-approximation.md). General compatibility problem unresolved. |
 
 These are two examined statements, not complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.

@@ -10812,3 +10812,136 @@ theorem P77_metric_retract (X Z : Type) [MetricSpace X] [TopologicalSpace Z]
 
 #print axioms P77_metric_retract
 end FunctionCertificates.ConcordanceExample
+
+
+namespace PersistenceCertificates
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+variable {P V : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+
+def Admissible (l u f : P → V) : Prop :=
+  Monotone f ∧ ∀ p, l p ≤ f p ∧ f p ≤ u p
+
+noncomputable def lo (l : P → V) (p : P) : V := by
+  classical
+  exact (Finset.univ.filter (fun q : P => q≤p)).sup' ⟨p,by simp⟩ l
+
+noncomputable def hi (u : P → V) (p : P) : V := by
+  classical
+  exact (Finset.univ.filter (fun q : P => p≤q)).inf' ⟨p,by simp⟩ u
+
+theorem le_lo (l : P → V) {p q : P} (h : q≤p) : l q≤lo l p := by
+  classical
+  unfold lo
+  exact Finset.le_sup' l (show q ∈ Finset.univ.filter (fun r : P => r≤p) from Finset.mem_filter.mpr ⟨Finset.mem_univ q,h⟩)
+
+theorem hi_le (u : P → V) {p q : P} (h : p≤q) : hi u p≤u q := by
+  classical
+  unfold hi
+  exact Finset.inf'_le u (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+
+theorem lo_mono (l : P → V) : Monotone (lo l) := by
+  classical
+  intro p q hpq
+  unfold lo at *
+  apply Finset.sup'_le
+  intro r hr
+  exact le_lo l ((Finset.mem_filter.mp hr).2.trans hpq)
+
+theorem hi_mono (u : P → V) : Monotone (hi u) := by
+  classical
+  intro p q hpq
+  unfold hi
+  apply Finset.le_inf'
+  intro r hr
+  exact hi_le u (hpq.trans (Finset.mem_filter.mp hr).2)
+
+theorem sandwich {l u f : P → V} (hf : Admissible l u f) :
+    (∀ p, lo l p≤f p) ∧ ∀ p, f p≤hi u p := by
+  classical
+  constructor
+  · intro p
+    unfold lo
+    apply Finset.sup'_le
+    intro q hq
+    exact (hf.2 q).1.trans (hf.1 (Finset.mem_filter.mp hq).2)
+  · intro p
+    unfold hi
+    apply Finset.le_inf'
+    intro q hq
+    exact (hf.1 (Finset.mem_filter.mp hq).2).trans (hf.2 q).2
+
+theorem extremes {l u f : P → V} (hf : Admissible l u f) :
+    Admissible l u (lo l) ∧ Admissible l u (hi u) := by
+  have hs := sandwich hf
+  exact ⟨⟨lo_mono l,fun p => ⟨le_lo l le_rfl,(hs.1 p).trans (hf.2 p).2⟩⟩,
+    ⟨hi_mono u,fun p => ⟨(hf.2 p).1.trans (hs.2 p),hi_le u le_rfl⟩⟩⟩
+
+def sublevel (f : P → V) (a : V) : Set P := {p | f p≤a}
+
+theorem sublevel_sandwich {l u f : P → V} (hf : Admissible l u f) (a : V) :
+    sublevel (hi u) a ⊆ sublevel f a ∧ sublevel f a ⊆ sublevel (lo l) a :=
+  ⟨fun p hp => (sandwich hf).2 p |>.trans hp,
+    fun p hp => (sandwich hf).1 p |>.trans hp⟩
+
+/-- Exact universally robust certificate for a fixed support and any
+upward-closed filling predicate. The homology interpretation is external. -/
+theorem robust_iff {l u f : P → V} (hf : Admissible l u f) (S : Set P)
+    (Fills : Set P → Prop) (hm : ∀ A B : Set P, A⊆B → Fills A → Fills B)
+    (a b : V) :
+    (∀ g, Admissible l u g → S⊆sublevel g a ∧ ¬ Fills (sublevel g b)) ↔
+    S⊆sublevel (hi u) a ∧ ¬ Fills (sublevel (lo l) b) := by
+  constructor
+  · intro h
+    exact ⟨(h _ (extremes hf).2).1,(h _ (extremes hf).1).2⟩
+  · intro h g hg
+    exact ⟨h.1.trans (sublevel_sandwich hg a).1,
+      fun hfill => h.2 (hm _ _ (sublevel_sandwich hg b).2 hfill)⟩
+
+
+theorem bit_cancel (a b c d : Bool) :
+    xor a b=xor c d → xor a c=xor b d := by
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+theorem bit_zero (a b : Bool) : xor a b=false → b=a := by
+  cases a <;> cases b <;> decide
+
+theorem bit_one (a b : Bool) : xor a b=true → b=(!a) := by
+  cases a <;> cases b <;> decide
+
+/-- Every two solutions of binary face equations differ by a globally
+constant bit when the dual graph is connected. Connectivity expressed
+as propagation of every edge-invariant Boolean observable. -/
+theorem two_fillings {F : Type} (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ x y, adj x y → h x=h y) → ∀ x y, h x=h y)
+    (o : F) (z : F → F → Bool) (x y : F → Bool)
+    (hx : ∀ a b, adj a b → xor (x a) (x b)=z a b)
+    (hy : ∀ a b, adj a b → xor (y a) (y b)=z a b) :
+    y=x ∨ y=(fun a => !(x a)) := by
+  have hlocal : ∀ a b, adj a b → xor (x a) (y a)=xor (x b) (y b) := by
+    intro a b hab
+    exact bit_cancel _ _ _ _ ((hx a b hab).trans (hy a b hab).symm)
+  have hglobal := conn (fun a => xor (x a) (y a)) hlocal
+  cases ho : xor (x o) (y o)
+  · left
+    funext a
+    exact bit_zero _ _ ((hglobal a o).trans ho)
+  · right
+    funext a
+    exact bit_one _ _ ((hglobal a o).trans ho)
+
+#print axioms bit_cancel
+#print axioms bit_zero
+#print axioms bit_one
+#print axioms le_lo
+#print axioms hi_le
+#print axioms lo_mono
+#print axioms hi_mono
+#print axioms sandwich
+#print axioms extremes
+#print axioms sublevel_sandwich
+#print axioms robust_iff
+#print axioms two_fillings
+end PersistenceCertificates
