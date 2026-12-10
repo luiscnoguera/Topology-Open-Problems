@@ -7472,3 +7472,188 @@ theorem countablyCompact_iff_split_lifting [CompactSpace L] [T2Space L]
 #print axioms closedSequenceMeet_iff_countablyCompact
 #print axioms countablyCompact_iff_split_lifting
 end CoordinateCompression.CompactLifting
+
+namespace BranchCategory.FiniteCuts
+open Set
+variable {A : Set ℝ}
+
+/-- A finite order with at least three points admits a binary convex cut
+whose two levels both avoid a copy of the whole order. -/
+theorem three_point_cut [Finite A] (a b c : A) (hab : a < b) (hbc : b < c) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  classical
+  let q : A → Fin 2 := fun x => if x ≤ a then 0 else 1
+  have ha : q a = 0 := by simp [q]
+  have hb : q b = 1 := by simp [q, not_le.mpr hab]
+  apply ConvexQuotient.P28_convex_quotient q ⟨a.val,a.property⟩
+  · intro j
+    fin_cases j
+    · exact ⟨a,ha⟩
+    · exact ⟨b,hb⟩
+  · intro x y hxy
+    by_cases hy : y ≤ a
+    · simp [q,hy,hxy.trans hy]
+    · simp [q,hy]
+      split <;> decide
+  · rintro ⟨f,_,ho⟩
+    have h₁ := (ho a b).mp hab
+    have h₂ := (ho b c).mp hbc
+    omega
+  · intro j
+    rintro ⟨f,hf,hj,_⟩
+    have hs := (Finite.injective_iff_surjective).mp hf
+    obtain ⟨u,hu⟩ := hs a
+    obtain ⟨v,hv⟩ := hs b
+    have hh := (hj u).trans (hj v).symm
+    rw [hu,hv,ha,hb] at hh
+    contradiction
+
+/-- Two branches force two ordered sibling nodes, violating avoidance
+of the two-point order itself. -/
+theorem two_point_obstruction (a b : A) (hab : a < b)
+    (hall : ∀ x : A, x = a ∨ x = b) {I : Type} [PartialOrder I]
+    (L : I → I → Prop) (hr : OrderedRepresentation A I L) : ¬ NoSiblingCopy A L := by
+  classical
+  obtain ⟨T,f,ho⟩ := hr
+  obtain ⟨u,_,v,_,hs,hl⟩ := (ho a b).mp hab
+  have hne := hs.1
+  have hne' := hne.symm
+  have hba := ne_of_gt hab
+  have hab' : a.val < b.val := hab
+  have hn := T.asymm _ _ hl
+  have hu : ¬ L u u := fun h => T.asymm _ _ h h
+  have hv : ¬ L v v := fun h => T.asymm _ _ h h
+  have hrev : Sibling v u := ⟨hne.symm,fun t => (hs.2 t).symm⟩
+  let g : A → I := fun x => if x=a then u else v
+  intro h
+  apply h
+  refine ⟨g,?_,?_,?_⟩
+  · intro x y
+    rcases hall x with rfl | rfl <;> rcases hall y with rfl | rfl <;> simp_all [g]
+  · intro x y
+    rcases hall x with rfl | rfl <;> rcases hall y with rfl | rfl <;> simp_all [g]
+  · intro x y
+    rcases hall x with rfl | rfl <;> rcases hall y with rfl | rfl <;> simp_all [g,not_lt_of_gt hab']
+
+#print axioms three_point_cut
+#print axioms two_point_obstruction
+end BranchCategory.FiniteCuts
+
+namespace RelationalCertificates.DenseExtension
+open Set
+variable {Y : Type*} [TopologicalSpace Y]
+
+def traceCover (S : Set Y) (U : Set (Set Y)) : Set (Set S) :=
+  (fun V : Set Y => Subtype.val ⁻¹' V) '' U
+
+omit [TopologicalSpace Y] in
+theorem trace_relation (S : Set Y) (U : Set (Set Y)) (x z : S) :
+    CoverRel (traceCover S U) x z ↔ CoverRel U x.val z.val := by
+  constructor
+  · rintro ⟨_,⟨V,hV,rfl⟩,hx,hz⟩
+    exact ⟨V,hV,hx,hz⟩
+  · rintro ⟨V,hV,hx,hz⟩
+    exact ⟨_,⟨V,hV,rfl⟩,hx,hz⟩
+
+/-- Density recovers the intermediate point of a double star whenever
+the two endpoints already belong to the subspace. -/
+theorem trace_double (S : Set Y) (hd : Dense S) (U : Set (Set Y))
+    (hU : OpenCover U) (x z : S) :
+    Comp (CoverRel (traceCover S U)) (CoverRel (traceCover S U)) x z ↔
+      Comp (CoverRel U) (CoverRel U) x.val z.val := by
+  constructor
+  · rintro ⟨w,hx,hz⟩
+    exact ⟨w.val,(trace_relation _ _ _ _).mp hx,(trace_relation _ _ _ _).mp hz⟩
+  · rintro ⟨w,⟨V,hV,hx,hw⟩,W,hW,hw',hz⟩
+    obtain ⟨v,hv,hs⟩ := mem_closure_iff.mp (hd w) (V ∩ W)
+      ((hU.1 _ hV).inter (hU.1 _ hW)) ⟨hw,hw'⟩
+    let p : S := ⟨v,hs⟩
+    exact ⟨p,(trace_relation _ _ _ _).mpr ⟨V,hV,hx,hv.1⟩,
+      (trace_relation _ _ _ _).mpr ⟨W,hW,hv.2,hz⟩⟩
+
+/-- A finite transversal in the old space for all cover members at
+each new center lets one pull finite double-star domination back. -/
+theorem reflect_double_dom (S : Set Y) (hd : Dense S) (U : Set (Set Y))
+    (hU : OpenCover U)
+    (ht : ∀ y : Y, y ∉ S → ∃ F : Finset S, ∀ V ∈ U, y ∈ V → ∃ z ∈ F, z.val ∈ V)
+    (h : FiniteDom (Comp (CoverRel U) (CoverRel U))) :
+    FiniteDom (Comp (CoverRel (traceCover S U)) (CoverRel (traceCover S U))) := by
+  classical
+  have hall (y : Y) : ∃ F : Finset S, ∀ V ∈ U, y ∈ V → ∃ z ∈ F, z.val ∈ V := by
+    by_cases hy : y ∈ S
+    · exact ⟨{⟨y,hy⟩},fun V _ hV => ⟨⟨y,hy⟩,Finset.mem_singleton_self _,hV⟩⟩
+    · exact ht y hy
+  choose F hF using hall
+  obtain ⟨D,hD⟩ := h
+  refine ⟨D.biUnion F,?_⟩
+  intro x
+  obtain ⟨y,hy,w,hw,V,hV,hwy,hyy⟩ := hD x.val
+  obtain ⟨z,hz,hzV⟩ := hF y V hV hyy
+  exact ⟨z,Finset.mem_biUnion.mpr ⟨y,hy,hz⟩,
+    (trace_double S hd U hU x z).mpr ⟨w,hw,V,hV,hwy,hzV⟩⟩
+
+#print axioms trace_relation
+#print axioms trace_double
+#print axioms reflect_double_dom
+end RelationalCertificates.DenseExtension
+
+namespace BranchCategory.MixedCuts
+open Set
+variable {A : Set ℝ} {J : Type} [LinearOrder J]
+
+/-- One orientation of the order is well-founded. -/
+def OneSided (B : Type) [LinearOrder B] : Prop :=
+  WellFounded ((· < ·) : B → B → Prop) ∨ WellFounded ((· > ·) : B → B → Prop)
+
+theorem no_mixed_embedding (up down : ℕ → A) (hu : StrictMono up) (hd : StrictAnti down)
+    {B : Type} [LinearOrder B] (hw : OneSided B) (f : A → B) (hf : StrictMono f) :
+    False := by
+  rcases hw with hw | hw
+  · exact (WellFounded.wellFounded_iff_no_descending_seq.mp hw).elim
+      ⟨f ∘ down,fun n => hf (hd (Nat.lt_succ_self n))⟩
+  · exact (WellFounded.wellFounded_iff_no_descending_seq.mp hw).elim
+      ⟨f ∘ up,fun n => hf (hu (Nat.lt_succ_self n))⟩
+
+/-- Covers infinite mixed orders such as omega + omega-star: the
+quotient and individual convex blocks may use different orientations. -/
+theorem P28_mixed_cut (up down : ℕ → A) (hu : StrictMono up) (hd : StrictAnti down)
+    (q : A → J) (hs : Function.Surjective q) (hm : Monotone q)
+    (hJ : OneSided J) (hF : ∀ j, OneSided {x : A // q x = j}) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
+  apply ConvexQuotient.P28_convex_quotient q ⟨(up 0).val,(up 0).property⟩ hs hm
+  · rintro ⟨f,_,ho⟩
+    exact no_mixed_embedding up down hu hd hJ f (fun {x y} h => (ho x y).mp h)
+  · intro j
+    rintro ⟨f,_,hj,ho⟩
+    exact no_mixed_embedding up down hu hd (hF j) (fun x => ⟨f x,hj x⟩)
+      (fun {x y} h => (ho x y).mp h)
+
+#print axioms no_mixed_embedding
+#print axioms P28_mixed_cut
+end BranchCategory.MixedCuts
+
+namespace RelationalCertificates.DenseExtension
+open Set
+variable {Y : Type*} [TopologicalSpace Y]
+
+/-- The countable-center analogue of a P34 witness is impossible in a CCC space. -/
+theorem ccc_double_cover (hc : ConePruning.CCC Y) (U : Set (Set Y)) (hU : OpenCover U) :
+    ∃ D : Set Y, D.Countable ∧ ∀ x, ∃ d ∈ D, Comp (CoverRel U) (CoverRel U) x d := by
+  classical
+  let V := {O ∈ U | O.Nonempty}
+  obtain ⟨M,hM,hd,hmax⟩ := OrderedCategory.maximal_disjoint V (fun _ h => h.2)
+  have hm : M.Countable := hc M (fun O h => ⟨hU.1 _ (hM h).1,(hM h).2⟩) hd
+  letI : Countable M := hm.to_subtype
+  let pick (O : M) : Y := (hM O.property).2.choose
+  refine ⟨range pick,countable_range _,?_⟩
+  intro x
+  obtain ⟨O,hO,hx⟩ := hU.2 x
+  obtain ⟨P,hP,hi⟩ := hmax O ⟨hO,x,hx⟩
+  obtain ⟨z,hz,hz'⟩ := Set.not_disjoint_iff.mp hi
+  let p : M := ⟨P,hP⟩
+  exact ⟨pick p,mem_range_self p,z,⟨O,hO,hx,hz⟩,P,(hM hP).1,hz',(hM hP).2.choose_spec⟩
+
+#print axioms ccc_double_cover
+end RelationalCertificates.DenseExtension
