@@ -3599,7 +3599,8 @@ theorem dense_translates_of_compact_observation
   have hc : IsClosed (q '' closure R) := (isClosed_closure.isCompact.image hq).isClosed
   have hsub : J ⊆ q '' closure R := by
     intro j hj
-    exact ⟨r ⟨j,hj⟩,subset_closure (mem_range_self ⟨j,hj⟩),hr ⟨j,hj⟩⟩
+    let j' : J := ⟨j,hj⟩
+    exact ⟨r j',subset_closure (show r j' ∈ R from mem_range_self j'),hr j'⟩
   refine ⟨R,Set.countable_range _,?_⟩
   intro x _
   have hx : q x ∈ q '' closure R :=
@@ -3713,6 +3714,7 @@ def ConjugationCode (D : InverseData S)
     (x : S) : (Idem S × Idem S) × (J → Idem S) :=
   (endpoints D x,fun j => conjugateIndex D hcomm x j.val)
 
+omit [T2Space S] [CompactSpace S] in
 theorem code_continuous (D : InverseData S) (hc : Continuous D.inv)
     (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (J : Set (Idem S)) :
     Continuous (ConjugationCode D hcomm J) := by
@@ -3721,6 +3723,7 @@ theorem code_continuous (D : InverseData S) (hc : Continuous D.inv)
   exact (ht.prodMk hs).prodMk (continuous_pi fun j =>
     ((continuous_id.mul continuous_const).mul hc).subtype_mk _)
 
+omit [CompactSpace S] in
 theorem code_transport (D : InverseData S)
     (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
     (J : Set (Idem S)) (hJ : Dense J) (x y : S)
