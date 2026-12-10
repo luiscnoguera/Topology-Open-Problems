@@ -11196,7 +11196,7 @@ theorem joint_certificate {l u f : P → V} (hf : Admissible l u f)
   simpa only [bridge,not_exists] using obligations_iff hf (S ∪ T) Bs a b R
 
 section Optimizer
-variable {I O : Type} [DecidableEq I] [DecidableEq O]
+variable {I O : Type} [DecidableEq I]
 
 def cost (w : I → ℕ) (R : Finset I) : ℕ := ∑ q ∈ R, w q
 
@@ -11235,7 +11235,7 @@ theorem coverMin_le (hit : I → O → Prop) [DecidableRel hit]
     (WithTop.coe_le_coe.mpr hcost)
   exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (ht.trans hr),hcard,hcover⟩
 
-omit [DecidableEq I] [DecidableEq O] in
+omit [DecidableEq I] in
 theorem coverMin_attained (hit : I → O → Prop) [DecidableRel hit]
     (Oset : Finset O) (allowed : Finset I) (w : I → ℕ) (n : ℕ)
     (hn : coverMin hit Oset allowed w = (n : WithTop ℕ)) :
@@ -11298,6 +11298,12 @@ theorem tet_joint :
 #print axioms tet_individual_one
 #print axioms tet_individual_two
 #print axioms tet_joint
+
+theorem tet_read01_not_joint :
+    Covers tetHit {0,1} {0,1} ∧ Covers tetHit {2,3} {0,1} ∧
+    ¬ Covers tetHit Finset.univ {0,1} := by decide
+
+#print axioms tet_read01_not_joint
 
 /-- The verified minimizer applied to the actual three-predicate
 certificate, with a stated bridge to all filling supports. -/
@@ -11438,8 +11444,31 @@ theorem dual_family (adj : F → F → Prop)
       · exact ⟨0,D,hD,hK⟩
       · exact ⟨1,D,hD,hK⟩
       · exact ⟨2,D,hD,hK⟩
+/-- Integrated construction of at most six filling supports from the
+three dual systems. The only geometric bridge identifies the actual
+chain-boundary predicate with the binary dual equations. -/
+theorem joint_dual_certificate (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : Fin 3 → F → F → Bool) (face : F → P)
+    {l u f : P → V} (hf : Admissible l u f)
+    (S T : Finset P) (B : Fin 3 → Set P → Prop)
+    (geometric : ∀ i A, B i A ↔ FaceFills adj (z i) face A)
+    (a b : V) :
+    ∃ Bs : Finset (Finset P), Bs.card ≤ 6 ∧
+      (∀ A, Bad Bs A ↔ ∃ i, B i A) ∧
+      ∀ R : Finset P,
+        (∀ g, Admissible l u g → (∀ p ∈ R, g p = f p) →
+          (↑(S ∪ T) : Set P) ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)) ↔
+          Covers (hits f a b) (obligations l u (S ∪ T) Bs a b) R := by
+  obtain ⟨Bs,hcard,hB⟩ := dual_family adj conn o z face
+  have bridge (A : Set P) : Bad Bs A ↔ ∃ i, B i A := by
+    rw [← hB A]
+    simp only [geometric]
+  exact ⟨Bs,hcard,bridge,fun R => joint_certificate hf S T Bs B bridge a b R⟩
+
 end FiniteDual
 
+#print axioms joint_dual_certificate
 #print axioms pair_test
 #print axioms dual_family
 end PersistenceCertificates.JointCycles
