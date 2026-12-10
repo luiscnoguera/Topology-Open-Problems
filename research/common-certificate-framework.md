@@ -116,3 +116,7 @@ Final star-kernel CI 48456719340: seven audited results establish that disjoint 
 ## Compact active-index realization and extension carriers
 
 Two independent applications of a common witness carrier abstraction are verified. P38: intermediate subspace containing a countable dense product carrier is star-Lindelof; one closed slice preserves a prescribed trace, CI 48457937593. P26: compact active index sets K_x and closed decreasing constraint sets C_n(x) allow existential witness selection to commute with a countable intersection, CI 48458698678. This reuses the exact finite-realizability calculus rather than postulating a new axiom. Point-finite gluing is a discrete compact-index case; mere countability is insufficient. The previous disjoint witness theorem recovers Bennett–Hosobuchi–Lutzer Lemma 2.2; the meager countable pi-base diagonal selection recovers the related published category mechanism. P38 and P26 general questions remain unresolved.
+
+## Maximality as witness compression
+
+CI 48459011983 verifies maximal independent domination for arbitrary covers, independent -> local closed discrete kernel for T1 open covers, and countable extent -> discrete star-Lindelof. This is the classical extent bound reconstructed as Zorn saturation of compatible witnesses; with feeble countable-star compression it excludes countable-extent counterexamples to P34/P35. It complements finite realization on compact fibers and countable multiplicity, and requires no new foundational axiom.
