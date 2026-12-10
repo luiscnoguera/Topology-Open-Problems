@@ -35,3 +35,8 @@ First 19 new audited declarations all standard axioms in run 48599932346, commit
 ## Direct proof follow-up
 
 The previous missing Clifford condition now has a complete written proof via finite Haar capacity, independent of Banakh 2003 full text. See [P1011b-finite-haar-capacity.md](P1011b-finite-haar-capacity.md). This uses finite-arity meets and local uniform group translate covers, not a fixed countable dense union of source fibers. Formal certification still pending; see RESEARCH_HANDOFF.md.
+
+
+## P1011(b) — unrestricted affirmative solution, verified 2026-12-10
+
+[Complete proof and exact statement crosswalk](../solved/P1011/P1011b.md). [CI 48607032133](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), job 149368716349, commit f0c7d4954ae971abf0470d85768a95355d7dd907, blob e419afd5e48b1dd1ad84ae6a593641479c6f6752, archived verbatim on main in 7b253e62b4b7c3c45194bde930a469543fa63172. Integrated theorem InverseFiber.P1011b_general proves CCC from compact Hausdorff topological inverse semigroup and second-countable idempotents alone. Conjugation reduction and actual compact Clifford centralizer, same idempotent embedding, local finite translate covers, normalized Haar, finite-meet capacity and final theorem all audited without sorryAx. No Lawson or group metrizability. This supersedes the earlier partial/pending status of (b). Literature priority unresolved; Banakh 2003 full text unavailable; Clifford-(c) discrepancy is separate.
