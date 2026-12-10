@@ -746,7 +746,7 @@ theorem compact_trace_star (K : Set X) (hK : IsCompact K)
   let J := {O : U // O∈F ∧ O.val.Nonempty}
   letI : Finite J := Finite.of_injective
     (fun O : J => (⟨O.val,O.property.1⟩ : (↑F : Set U)))
-    (fun a b h => Subtype.ext (congrArg Subtype.val h))
+    (fun a b h => Subtype.ext (congrArg (fun z : (↑F : Set U) => z.val) h))
   refine ⟨range d,Set.finite_range _,?_⟩
   intro x hx
   obtain ⟨O,hO⟩ := mem_iUnion.mp (hF hx)
