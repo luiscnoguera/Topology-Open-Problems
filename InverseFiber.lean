@@ -3468,3 +3468,97 @@ theorem no_vertical_fragment (hI : ¬ (univ : Set I).Countable) :
 #print axioms units_same_endpoints
 #print axioms no_vertical_fragment
 end PartialPermutationCube
+
+
+namespace InverseFiber
+open Set Topology
+universe w
+section Endpoints
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+theorem endpoint_fiber_eq (D : InverseData S) (p : Idem S × Idem S) :
+    (univ : Set S) ∩ endpoints D ⁻¹' {p} = Fiber D p.1.val p.2.val := by
+  ext x
+  constructor
+  · intro h
+    have he : endpoints D x=p := h.2
+    exact ⟨congrArg (fun z : Idem S × Idem S => z.1.val) he,
+      congrArg (fun z : Idem S × Idem S => z.2.val) he⟩
+  · intro h
+    exact ⟨mem_univ _,Prod.ext (Subtype.ext h.1) (Subtype.ext h.2)⟩
+
+theorem endpoint_separable_iff (D : InverseData S)
+    (hg : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) ↔ RelativeFiberWitness (endpoints D) univ := by
+  apply relSep_iff_relativeFiberWitness
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_relSep D _ _ hg
+
+theorem endpoint_hereditary_iff (D : InverseData S)
+    (hg : ∀ a : S, HerRelSep (Fiber D (target D a) (target D a))) :
+    HerRelSep (univ : Set S) ↔ ∀ B ⊆ (univ : Set S), RelativeFiberWitness (endpoints D) B := by
+  apply herRelSep_iff_relativeFiberWitness
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_herRelSep D _ _ hg
+
+theorem endpoint_CCC_iff (D : InverseData S)
+    (hg : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) ↔ CellularHit (endpoints D) univ := by
+  apply relCCC_iff_cellularHit
+  intro p
+  rw [endpoint_fiber_eq]
+  exact fiber_relCCC D _ _ hg
+
+end Endpoints
+#print axioms endpoint_fiber_eq
+#print axioms endpoint_separable_iff
+#print axioms endpoint_hereditary_iff
+#print axioms endpoint_CCC_iff
+end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber MatrixUnitCube
+
+/-- No countably supported vertical coordinate map can separate the
+unit group in the P1011(d) example. Uses the previously checked
+separable sigma-product compression, not a new cardinal estimate. -/
+theorem no_vertical_sigma {J : Type*}
+    (v : Space Index → J → ℝ) (hv : Continuous v)
+    (hs : ∀ x, {j | v x j≠0}.Countable)
+    (hsep : ∀ x y, endpoints (data Index) x=endpoints (data Index) y →
+      v x=v y → x=y) : False := by
+  obtain ⟨D,hDc,hD⟩ := bits_dense
+  let g : (Index → Bool) → J → ℝ := v ∘ units
+  have hg : Continuous g := hv.comp units_closedEmbedding.continuous
+  have hi : Function.Injective g := by
+    intro x y h
+    exact units_closedEmbedding.injective (hsep _ _ (units_same_endpoints x y) h)
+  obtain ⟨d,hpos,hfrag⟩ := sigma_separable_fragments D hD hDc g hg hi (fun x => hs (units x))
+  exact cube_not_fragmented (fun h => index_uncountable (countable_univ_iff.mp h)) d hpos hfrag
+
+#print axioms no_vertical_sigma
+end PartialPermutationCube
+
+namespace JumpGroups
+open Set Topology InverseFiber
+universe w
+variable {E I : Type w} [LinearOrder E] [TopologicalSpace E]
+
+/-- Stronger conclusion than the original nonseparability audit:
+the jump assembly has an uncountable cellular family. -/
+theorem not_CCC (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable I) :
+    ¬ RelCCC (univ : Set (Space p)) := by
+  intro h
+  apply hI
+  apply h I (fun i => {mark p i}) (mark_open p hp)
+  · intro i
+    exact ⟨mark p i,mem_singleton _,mem_univ _⟩
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    exact hij (marks_injective p hp ((mem_singleton_iff.mp hx.1).symm.trans (mem_singleton_iff.mp hy.1)))
+
+#print axioms not_CCC
+end JumpGroups
