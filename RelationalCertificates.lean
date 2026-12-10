@@ -4455,7 +4455,7 @@ theorem ccc_cofinal (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
   let B := range b
   have hBc : B.Countable := Set.countable_range _
   have hBA : B⊆A := by rintro _ ⟨U,rfl⟩; exact hb U
-  by_cases hmax : ∃ m∈A, ∀ x∈A, x≤m
+  by_cases hmax : ∃ m∈A, ∀ x∈A, x ≤ m
   · obtain ⟨m,hmA,hm⟩ := hmax
     exact ⟨{m},singleton_subset_iff.mpr hmA,Set.countable_singleton _,fun x hx => ⟨m,rfl,hm x hx⟩⟩
   · refine ⟨B,hBA,hBc,?_⟩
@@ -4530,7 +4530,7 @@ theorem ccc_convex_cover (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
   choose D hDA hDc hD using hleft
   choose E hEA hEc hE using hright
   letI : Countable M := hMc.to_subtype
-  have hw (U : M) (x : D U ∪ E U) : ∃ V∈T U, x.val∈V :=
+  have hw (U : M) (x : ↥(D U ∪ E U)) : ∃ V∈T U, x.val∈V :=
     mem_sUnion.mp (show x.val∈A U from by
       rcases x.property with h | h
       · exact hDA U h
@@ -4538,7 +4538,7 @@ theorem ccc_convex_cover (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
   choose V hVT hxV using hw
   let W (U : M) := range (V U)
   have hWc (U : M) : (W U).Countable := by
-    letI : Countable (D U∪E U) := ((hDc U).union (hEc U)).to_subtype
+    letI : Countable ↥(D U∪E U) := ((hDc U).union (hEc U)).to_subtype
     exact Set.countable_range _
   let R := M ∪ ⋃ U : M, W U
   refine ⟨R,?_,hMc.union (Set.countable_iUnion hWc),?_⟩
@@ -4552,29 +4552,31 @@ theorem ccc_convex_cover (hGO : ConvexLocal X) (hc : ConePruning.CCC X)
     obtain ⟨P,hP,hxP⟩ := mem_sUnion.mp hx
     obtain ⟨B,hB,hnd⟩ := hm P hP
     have hmeet : (P∩B).Nonempty := by
-      by_contra h
-      exact hnd (Set.disjoint_left.mpr (fun y hyP hyB => h ⟨y,hyP,hyB⟩))
+      by_cases h : (P∩B).Nonempty
+      · exact h
+      · exact False.elim (hnd (Set.disjoint_left.mpr (fun y hyP hyB => h ⟨y,hyP,hyB⟩)))
     let U : M := ⟨B,hB⟩
     have hxA : x∈A U := mem_sUnion.mpr ⟨P,⟨hP,hmeet⟩,hxP⟩
     by_cases hxB : x∈B
     · exact mem_sUnion.mpr ⟨B,Or.inl hB,hxB⟩
     · by_cases hl : ∀ z∈B, x≤z
       · obtain ⟨d,hd,hdx⟩ := hD U x hxA
-        let t : D U ∪ E U := ⟨d,Or.inl hd⟩
+        let t : ↥(D U ∪ E U) := ⟨d,Or.inl hd⟩
         obtain ⟨z,hzV,hzB⟩ := (hVT U t).2
         have hxV' : x∈V U t :=
           ((hS _ (hVT U t).1).2.1).out (hxV U t) hzV ⟨hdx,hl z hzB⟩
         exact mem_sUnion.mpr ⟨V U t,Or.inr (mem_iUnion.mpr ⟨U,t,rfl⟩),hxV'⟩
       · have hr : ∀ z∈B, z≤x := by
           intro z hz
-          by_contra hz'
+          apply le_of_not_gt
+          intro hz'
           apply hxB
           have hneg : ∃ y∈B, y<x := by
             by_contra h
             apply hl
             exact fun y hy => le_of_not_gt (fun hyx => h ⟨y,hy,hyx⟩)
           obtain ⟨y,hy,hyx⟩ := hneg
-          exact ((hS B (hM hB)).2.1).out hy hz ⟨hyx.le,(lt_of_not_ge hz').le⟩
+          exact ((hS B (hM hB)).2.1).out hy hz ⟨hyx.le,hz'.le⟩
         obtain ⟨e,he,hxe⟩ := hE U x hxA
         let t : D U ∪ E U := ⟨e,Or.inr he⟩
         obtain ⟨z,hzV,hzB⟩ := (hVT U t).2
@@ -4671,13 +4673,16 @@ theorem go_dense_repair [T1Space X] (hGO : ConvexLocal X) (hc : ConePruning.CCC 
         have hy' : y=x := hy
         subst y
         exact ⟨hxV,fun hn => hn.2 rfl⟩
-    exact ⟨x,hx,Or.inr (he ▸ hV.sdiff hclosed)⟩
+    have hIso : IsOpen ({x} : Set X) := by
+      rw [← he]
+      exact hV.sdiff hclosed
+    exact ⟨x,hx,Or.inr hIso⟩
 
 theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
     (hGO : ConvexLocal X) (hc : ConePruning.CCC X) : SeparableWitness X := by
   let t : TopologicalSpace X := Preorder.topology X
   have ht : ‹TopologicalSpace X› ≤ t := by
-    apply TopologicalSpace.generateFrom_le
+    apply TopologicalSpace.le_generateFrom
     rintro U ⟨a,rfl | rfl⟩
     · exact (hGO.1 a).1
     · exact (hGO.1 a).2
@@ -4688,13 +4693,15 @@ theorem SH_lots_to_go [T1Space X] (hSH : SouslinLOTS.{u})
     letI : TopologicalSpace X := t
     letI : OrderTopology X := ⟨rfl⟩
     exact hSH X hccc
+  change ∃ D : Set X, D.Countable ∧ @Dense X t D at hSep
   obtain ⟨D,hDc,hD⟩ := hSep
-  apply go_dense_repair hGO hc D hDc
-  intro a b hne
-  letI : TopologicalSpace X := t
-  letI : OrderTopology X := ⟨rfl⟩
-  obtain ⟨x,hx⟩ := hne
-  exact mem_closure_iff.mp (hD x) (Ioo a b) isOpen_Ioo hx
+  have hIntervals : ∀ a b : X, (Ioo a b : Set X).Nonempty → (Ioo a b∩D).Nonempty := by
+    intro a b hne
+    letI : TopologicalSpace X := t
+    letI : OrderTopology X := ⟨rfl⟩
+    obtain ⟨x,hx⟩ := hne
+    exact mem_closure_iff.mp (hD x) (Ioo a b) isOpen_Ioo hx
+  exact go_dense_repair hGO hc D hDc hIntervals
 
 /-- The forward direction of P10, under the standard LOTS
 formulation of the Souslin hypothesis. -/
