@@ -868,6 +868,7 @@ def Cone (f : T → X) (t : T) : Set X := f '' Ici t
 
 def Rich (f : T → X) : Set T := {t | (interior (Cone f t)).Nonempty}
 
+omit [LinearOrder X] [OrderTopology X] in
 theorem rich_downward (f : T → X) {a b : T} (hab : a ≤ b) (hb : b∈Rich f) :
     a∈Rich f := by
   exact hb.mono (interior_mono (image_mono (fun _ h => hab.trans h)))
@@ -875,7 +876,7 @@ theorem rich_downward (f : T → X) {a b : T} (hab : a ≤ b) (hb : b∈Rich f) 
 /-- Three distinct points in a convex cone give a nonempty open
 interval, independently of the density or completeness of the order. -/
 theorem rich_of_three (f : T → X) (hconv : ∀ t, Set.OrdConnected (Cone f t))
-    (t : T) (a b c : X) (ha : a∈Cone f t) (hb : b∈Cone f t) (hc : c∈Cone f t)
+    (t : T) (a b c : X) (ha : a∈Cone f t) (_hb : b∈Cone f t) (hc : c∈Cone f t)
     (hab : a < b) (hbc : b < c) : t∈Rich f := by
   have hsub : Ioo a c ⊆ Cone f t := fun x hx =>
     (hconv t).out ha hc ⟨hx.1.le,hx.2.le⟩
@@ -903,7 +904,7 @@ theorem rich_every_rank (f : T → X) (r : T → L)
     · exact h
     · have hle := hrmono b a h
       rw [ha,hb] at hle
-      exact False.elim (hlm.not_ge hle)
+      exact False.elim ((not_le_of_gt hlm) hle)
   have habne : a≠b := by
     intro he
     exact hlm.ne (ha.symm.trans (he ▸ hb))
@@ -919,6 +920,7 @@ def CCC (X : Type w) [TopologicalSpace X] : Prop :=
   ∀ A : Set (Set X), (∀ U∈A, IsOpen U ∧ U.Nonempty) →
     A.Pairwise Disjoint → A.Countable
 
+omit [LinearOrder X] [OrderTopology X] in
 theorem rich_antichains_countable (f : T → X) (hinj : Function.Injective f)
     (hchain : ∀ a b c : T, a ≤ c → b ≤ c → a ≤ b ∨ b ≤ a)
     (hccc : CCC X)
