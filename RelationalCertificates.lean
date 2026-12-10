@@ -4790,3 +4790,158 @@ theorem P28_uncountable_carrier_case (A : Set ℝ) (hA : ¬ A.Countable)
 
 #print axioms P28_uncountable_carrier_case
 end BranchCategory
+
+
+namespace BranchCategory
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {I : Type u} [PartialOrder I]
+
+def TreeLike (I : Type u) [PartialOrder I] : Prop :=
+  ∀ t a b : I, a≤t → b≤t → Compatible a b
+
+def Sibling (a b : I) : Prop :=
+  a≠b ∧ ∀ t, t<a ↔ t<b
+
+theorem sibling_incompatible {a b : I} (h : Sibling a b) : ¬ Compatible a b := by
+  rintro (hab | hba)
+  · exact (lt_irrefl a) ((h.2 a).mpr (lt_of_le_of_ne hab h.1))
+  · exact (lt_irrefl b) ((h.2 b).mp (lt_of_le_of_ne hba h.1.symm))
+
+theorem maximal_downward (hT : TreeLike I) {M : Set I} (hM : MaxChain M)
+    {a t : I} (ht : t∈M) (ha : a≤t) : a∈M := by
+  rcases hM.2 a with hm | ⟨b,hb,hn⟩
+  · exact hm
+  · rcases hM.1 t ht b hb with htb | hbt
+    · exact False.elim (hn (Or.inl (ha.trans htb)))
+    · exact False.elim (hn (hT t a b ha hbt))
+
+/-- The standard lexicographic comparison of branches uses the
+strict order of two distinct nodes with the same predecessor set. -/
+def BranchLex (L : I → I → Prop) (M N : Set I) : Prop :=
+  ∃ a∈M, ∃ b∈N, Sibling a b ∧ L a b
+
+theorem branch_cylinder_convex (hT : TreeLike I)
+    (L : I → I → Prop) (hL : ∀ a b, L a b → ¬ L b a)
+    {M N P : Set I} (hM : MaxChain M) (hN : MaxChain N) (hP : MaxChain P)
+    (hMN : BranchLex L M N) (hNP : BranchLex L N P)
+    {t : I} (htM : t∈M) (htP : t∈P) : t∈N := by
+  classical
+  by_contra hn
+  obtain ⟨a,ha,b,hb,hs,hab⟩ := hMN
+  obtain ⟨c,hc,d,hd,hs',hcd⟩ := hNP
+  have hat : a≤t := by
+    rcases hM.1 a ha t htM with h | h
+    · exact h
+    · by_cases he : t=a
+      · exact he.ge
+      · exact False.elim (hn (maximal_downward hT hN hb
+          ((hs.2 t).mp (lt_of_le_of_ne h he)).le))
+  have hdt : d≤t := by
+    rcases hP.1 d hd t htP with h | h
+    · exact h
+    · by_cases he : t=d
+      · exact he.ge
+      · exact False.elim (hn (maximal_downward hT hN hc
+          ((hs'.2 t).mpr (lt_of_le_of_ne h he)).le))
+  have had : a=d := by
+    rcases hT t a d hat hdt with h | h
+    · by_contra he
+      have haN := maximal_downward hT hN hc ((hs'.2 a).mpr (lt_of_le_of_ne h he)).le
+      exact sibling_incompatible hs (hN.1 a haN b hb)
+    · by_contra he
+      have hdN := maximal_downward hT hN hb ((hs.2 d).mp (lt_of_le_of_ne h he.symm)).le
+      exact sibling_incompatible hs' (hN.1 c hc d hdN)
+  subst d
+  have hbc : b=c := by
+    rcases hN.1 b hb c hc with h | h
+    · by_contra he
+      have hba : b<a := (hs'.2 b).mp (lt_of_le_of_ne h he)
+      exact sibling_incompatible hs (Or.inr hba.le)
+    · by_contra he
+      have hca : c<a := (hs.2 c).mpr (lt_of_le_of_ne h he.symm)
+      exact sibling_incompatible hs' (Or.inl hca.le)
+  subst c
+  exact hL a b hab hcd
+
+/-- Necessity crosswalk from a genuine ordered tree representation:
+an order-preserving bijection with maximal chains yields exactly
+the convex carrier certificates used in P29. -/
+theorem ordered_tree_carrier (A : Set ℝ) (hT : TreeLike I)
+    (L : I → I → Prop) (hL : ∀ a b, L a b → ¬ L b a)
+    (f : A ≃ {M : Set I // MaxChain M})
+    (horder : ∀ x y : A, x.val<y.val → BranchLex L (f x).val (f y).val) :
+    ∃ C : I → Set ℝ, CarrierModel A C := by
+  classical
+  let C (i : I) : Set ℝ := {x | ∃ hx : x∈A, i∈(f ⟨x,hx⟩).val}
+  refine ⟨C,?_⟩
+  constructor
+  · intro i
+    refine ⟨fun x hx => hx.choose,?_⟩
+    intro a ha b hb x hx hax hxb
+    obtain ⟨haA,hai⟩ := ha
+    obtain ⟨hbA,hbi⟩ := hb
+    by_cases he : x=a
+    · subst x
+      exact ⟨haA,hai⟩
+    · by_cases he' : x=b
+      · subst x
+        exact ⟨hbA,hbi⟩
+      · exact ⟨hx,branch_cylinder_convex hT L hL (f ⟨a,haA⟩).property
+          (f ⟨x,hx⟩).property (f ⟨b,hbA⟩).property
+          (horder ⟨a,haA⟩ ⟨x,hx⟩ (lt_of_le_of_ne hax he.symm))
+          (horder ⟨x,hx⟩ ⟨b,hbA⟩ (lt_of_le_of_ne hxb he')) hai hbi⟩
+  · intro i j hn
+    apply Set.disjoint_left.mpr
+    rintro x ⟨hx,hi⟩ ⟨_,hj⟩
+    exact hn ((f ⟨x,hx⟩).property.1 i hi j hj)
+  · intro x hx
+    have he : {i | x∈C i}=(f ⟨x,hx⟩).val := by
+      ext i
+      exact ⟨fun ⟨_,hi⟩ => hi,fun hi => ⟨hx,hi⟩⟩
+    rw [he]
+    exact (f ⟨x,hx⟩).property
+  · intro M hM
+    let x := f.symm ⟨M,hM⟩
+    have he : f x=⟨M,hM⟩ := f.apply_symm_apply _
+    refine ⟨x.val,x.property,fun i => ?_⟩
+    change (∃ hx : x.val∈A, i∈(f ⟨x.val,hx⟩).val) ↔ i∈M
+    constructor
+    · rintro ⟨hx,hi⟩
+      change i∈(f x).val at hi
+      rw [he] at hi
+      exact hi
+    · intro hi
+      refine ⟨x.property,?_⟩
+      change i∈(f x).val
+      rw [he]
+      exact hi
+  · intro x hx y hy hne
+    by_contra hn
+    push_neg at hn
+    have hsub : (f ⟨x,hx⟩).val⊆(f ⟨y,hy⟩).val := by
+      intro i hi
+      obtain ⟨_,hj⟩ := hn i ⟨hx,hi⟩
+      exact hj
+    have he : (f ⟨x,hx⟩).val=(f ⟨y,hy⟩).val := by
+      apply Subset.antisymm hsub
+      intro i hi
+      rcases (f ⟨x,hx⟩).property.2 i with hm | ⟨j,hj,hbad⟩
+      · exact hm
+      · exact False.elim (hbad ((f ⟨y,hy⟩).property.1 i hi j (hsub hj)))
+    exact hne (congrArg Subtype.val (f.injective (Subtype.ext he)))
+
+theorem P29_ordered_tree_necessity [Countable I] (A : Set ℝ) (hT : TreeLike I)
+    (L : I → I → Prop) (hL : ∀ a b, L a b → ¬ L b a)
+    (f : A ≃ {M : Set I // MaxChain M})
+    (horder : ∀ x y : A, x.val<y.val → BranchLex L (f x).val (f y).val) :
+    ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  obtain ⟨C,hC⟩ := ordered_tree_carrier A hT L hL f horder
+  exact carrierModel_countable_repair hC
+
+#print axioms branch_cylinder_convex
+#print axioms ordered_tree_carrier
+#print axioms P29_ordered_tree_necessity
+end BranchCategory
