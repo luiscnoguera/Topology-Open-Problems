@@ -6736,3 +6736,79 @@ theorem twoStar_continuous_image {A : Type u} {Z : Type w}
 #print axioms twoStar_continuous_image
 end
 end CoordinateCompression
+
+
+namespace CoordinateCompression
+open Set
+noncomputable section
+universe u v w
+variable {I : Type u} {Y : I → Type v} [∀ i, TopologicalSpace (Y i)]
+variable [CompactSpace (∀ i, Y i)] [∀ i, T1Space (Y i)]
+
+def GdeltaDense {Z : Type w} [TopologicalSpace Z] (G : Set Z) : Prop :=
+  ∀ C : Set Z, IsGδ C → C.Nonempty → (C ∩ G).Nonempty
+
+def coordinateFiber (J : Set I) (a : ∀ i, Y i) : Set (∀ i, Y i) :=
+  {x | ∀ i ∈ J, x i = a i}
+
+theorem fiber_closed (J : Set I) (a : ∀ i, Y i) : IsClosed (coordinateFiber J a) := by
+  have he : coordinateFiber J a = ⋂ i : J, (fun x : ∀ i, Y i => x i.val) ⁻¹' {a i.val} := by
+    ext x
+    constructor
+    · intro hx
+      exact mem_iInter.mpr (fun i => hx i.val i.property)
+    · intro hx i hi
+      exact mem_iInter.mp hx ⟨i,hi⟩
+  rw [he]
+  exact isClosed_iInter (fun i => isClosed_singleton.preimage (continuous_apply i.val))
+
+theorem fiber_gdelta (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
+    (J : Set I) (hJ : J.Countable) (a : ∀ i, Y i) : IsGδ (coordinateFiber J a) := by
+  letI : Countable J := hJ.to_subtype
+  have he : coordinateFiber J a = ⋂ i : J, (fun x : ∀ i, Y i => x i.val) ⁻¹' {a i.val} := by
+    ext x
+    constructor
+    · intro hx
+      exact mem_iInter.mpr (fun i => hx i.val i.property)
+    · intro hx i hi
+      exact mem_iInter.mp hx ⟨i,hi⟩
+  rw [he]
+  exact IsGδ.iInter (fun i => (hpoint i.val (a i.val)).preimage (continuous_apply i.val))
+
+theorem trace_of_gdelta_image {Z : Type w} [TopologicalSpace Z] (f : (∀ i, Y i) → Z)
+    (G : Set Z) (hG : GdeltaDense G)
+    (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
+    (hmap : ∀ C : Set (∀ i, Y i), IsCompact C → IsGδ C → IsGδ (f '' C)) :
+    FullTrace (f ⁻¹' G) := by
+  intro J hJ a
+  let C := coordinateFiber J a
+  have ha : a ∈ C := fun _ _ => rfl
+  obtain ⟨b,hb,hbG⟩ := hG (f '' C)
+    (hmap C (fiber_closed J a).isCompact (fiber_gdelta hpoint J hJ a)) ⟨f a,a,ha,rfl⟩
+  obtain ⟨x,hx,rfl⟩ := hb
+  exact ⟨x,hbG,hx⟩
+
+theorem twoStar_of_gdelta_image {Z : Type w} [TopologicalSpace Z]
+    (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    (hbase : ∀ x : (∀ i, Y i), ∀ O : Set (∀ i, Y i), IsOpen O → x ∈ O →
+      ∃ p : Pattern I, x ∈ Cyl B p ∧ Cyl B p ⊆ O)
+    (f : (∀ i, Y i) → Z) (hf : Continuous f) (hs : Function.Surjective f)
+    (G : Set Z) (hG : GdeltaDense G)
+    (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
+    (hmap : ∀ C : Set (∀ i, Y i), IsCompact C → IsGδ C → IsGδ (f '' C)) :
+    TwoStar G := by
+  let g : (f ⁻¹' G : Set (∀ i, Y i)) → G := fun x => ⟨f x.val,x.property⟩
+  have hg : Continuous g := (hf.comp continuous_subtype_val).subtype_mk _
+  have hgs : Function.Surjective g := by
+    intro z
+    obtain ⟨x,hx⟩ := hs z.val
+    refine ⟨⟨x,hx.symm ▸ z.property⟩,Subtype.ext hx⟩
+  exact twoStar_continuous_image g hg hgs
+    (twoStar_of_trace B hB (trace_of_gdelta_image f G hG hpoint hmap) hbase)
+
+#print axioms fiber_closed
+#print axioms fiber_gdelta
+#print axioms trace_of_gdelta_image
+#print axioms twoStar_of_gdelta_image
+end
+end CoordinateCompression
