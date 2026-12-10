@@ -9279,3 +9279,168 @@ theorem clopens_iff_image_secondCountable [CompactSpace X] :
 #print axioms coordinate_clopen
 #print axioms clopens_iff_image_secondCountable
 end ClopenObservation
+
+
+namespace FunctionCertificates
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+/-- Closed support and a plateau equal to one, both subordinate to U. -/
+structure Plateau (U V : Set X) where
+  f : X → ℝ
+  C : Set X
+  cont : Continuous f
+  closedC : IsClosed C
+  sub : C ⊆ U
+  bounds : ∀ x, 0 ≤ f x ∧ f x ≤ 1
+  one : ∀ x∈V, f x = 1
+  zero : ∀ x∉C, f x = 0
+
+noncomputable def Plateau.empty (U : Set X) : Plateau U ∅ :=
+  ⟨fun _ => 0,∅,continuous_const,isClosed_empty,empty_subset _,by simp,by simp,by simp⟩
+
+noncomputable def Plateau.union {U V W : Set X}
+    (a : Plateau U V) (b : Plateau U W) : Plateau U (V∪W) where
+  f x := max (a.f x) (b.f x)
+  C := a.C ∪ b.C
+  cont := a.cont.max b.cont
+  closedC := a.closedC.union b.closedC
+  sub := union_subset a.sub b.sub
+  bounds x := ⟨le_trans (a.bounds x).1 (le_max_left _ _),max_le (a.bounds x).2 (b.bounds x).2⟩
+  one x hx := by
+    rcases hx with hx | hx
+    · rw [a.one x hx,max_eq_left (b.bounds x).2]
+    · rw [b.one x hx,max_eq_right (a.bounds x).2]
+  zero x hx := by
+    rw [a.zero x (fun h => hx (Or.inl h)),b.zero x (fun h => hx (Or.inr h)),max_self]
+
+theorem point_plateau [CompletelyRegularSpace X] (U : Set X) (hU : IsOpen U)
+    (x : X) (hx : x∈U) :
+    ∃ V : Set X, IsOpen V ∧ x∈V ∧ V⊆U ∧ Nonempty (Plateau U V) := by
+  obtain ⟨g,hg,hgx,hg1⟩ := CompletelyRegularSpace.completely_regular x Uᶜ
+    hU.isClosed_compl (by simpa using hx)
+  let r (y : X) : ℝ := (g y).val
+  have hr : Continuous r := continuous_subtype_val.comp hg
+  have hrx : r x=0 := congrArg Subtype.val hgx
+  have hr1 (y : X) (hy : y∉U) : r y=1 := congrArg Subtype.val (hg1 hy)
+  let V : Set X := {y | r y < 1/4}
+  let C : Set X := {y | r y ≤ 1/2}
+  have hC : C⊆U := by
+    intro y hy
+    by_contra hn
+    change r y ≤ 1/2 at hy
+    rw [hr1 y hn] at hy
+    norm_num at hy
+  refine ⟨V,isOpen_lt hr continuous_const,by change r x < 1/4; rw [hrx]; norm_num,
+    fun y hy => hC (le_trans (le_of_lt hy) (by norm_num)),?_⟩
+  refine ⟨⟨fun y => max 0 (min 1 (2-4*r y)),C,?_,isClosed_le hr continuous_const,hC,?_,?_,?_⟩⟩
+  · exact continuous_const.max (continuous_const.min
+      (continuous_const.sub (continuous_const.mul hr)))
+  · intro y
+    exact ⟨le_max_left _ _,max_le (by norm_num) (min_le_left _ _)⟩
+  · intro y hy
+    change r y < 1/4 at hy
+    rw [min_eq_left (by linarith : (1:ℝ) ≤ 2-4*r y),max_eq_right (by norm_num : (0:ℝ)≤1)]
+  · intro y hy
+    change ¬ r y ≤ 1/2 at hy
+    have hh : 2-4*r y ≤ 0 := by linarith [lt_of_not_ge hy]
+    rw [min_eq_right (hh.trans (by norm_num)),max_eq_left hh]
+
+theorem finite_plateau (U : Set X) (F : Finset (Set X))
+    (hF : ∀ V∈F, Nonempty (Plateau U V)) :
+    Nonempty (Plateau U (⋃₀ (↑F : Set (Set X)))) := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => simpa using (show Nonempty (Plateau U ∅) from ⟨Plateau.empty U⟩)
+  | @insert V F hVF ih =>
+    obtain ⟨a⟩ := hF V (Finset.mem_insert_self _ _)
+    obtain ⟨b⟩ := ih (fun W hW => hF W (Finset.mem_insert_of_mem hW))
+    rw [Finset.coe_insert,sUnion_insert]
+    exact ⟨a.union b⟩
+
+theorem family_plateau [CompletelyRegularSpace X] (H : Set (Set X))
+    (hH : CompactFamily H) (U : Set X) (hU : U∈H) :
+    ∃ V∈H, Nonempty (Plateau U V) := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ V⊆U ∧ Nonempty (Plateau U V)}
+  have he : ⋃₀ C = U := by
+    apply Subset.antisymm
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      exact hV.2.1 hxV
+    · intro x hx
+      obtain ⟨V,ho,hxV,hVU,hP⟩ := point_plateau U (hH.1 U hU) x hx
+      exact mem_sUnion.mpr ⟨V,⟨ho,hVU,hP⟩,hxV⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 C (fun V hV => hV.1) (he.symm ▸ hU)
+  exact ⟨_,hFH,finite_plateau U F (fun V hV => (hF V hV).2.2)⟩
+
+theorem compact_plateau [CompletelyRegularSpace X] (K U : Set X)
+    (hK : IsCompact K) (hU : IsOpen U) (hsub : K⊆U) :
+    ∃ f : X→ℝ, Continuous f ∧ (∀ x∈K, f x=1) ∧ (∀ x∉U, f x=0) := by
+  classical
+  let C : Set (Set X) := {V | IsOpen V ∧ V⊆U ∧ Nonempty (Plateau U V)}
+  have hc : K⊆⋃ v : C, v.val := by
+    intro x hx
+    obtain ⟨V,ho,hxV,hVU,hP⟩ := point_plateau U hU x (hsub hx)
+    exact mem_iUnion.mpr ⟨⟨V,ho,hVU,hP⟩,hxV⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun v : C => v.val)
+    (fun v => v.property.1) hc
+  let T := F.image Subtype.val
+  obtain ⟨P⟩ := finite_plateau U T (fun V hV => by
+    obtain ⟨v,_,rfl⟩ := Finset.mem_image.mp hV
+    exact v.property.2.2)
+  refine ⟨P.f,P.cont,?_,fun x hx => P.zero x (fun h => hx (P.sub h))⟩
+  intro x hx
+  obtain ⟨v,hv⟩ := mem_iUnion.mp (hF hx)
+  obtain ⟨hvF,hxv⟩ := mem_iUnion.mp hv
+  exact P.one x (mem_sUnion.mpr ⟨v.val,Finset.mem_image.mpr ⟨v,hvF,rfl⟩,hxv⟩)
+
+/-- Continuous scalar masks replace clopen indicators. The target path
+may be noninjective; only its two endpoint observations must differ. -/
+theorem path_domain_detector [CompletelyRegularSpace X]
+    (gamma : ℝ → Z) (hg : Continuous gamma)
+    (W : Set Z) (hW : IsOpen W) (h1 : gamma 1∈W) (h0 : gamma 0∉W) :
+    coTopology X Z = isTopology X Z ↔ Consonant X := by
+  classical
+  constructor
+  · intro h
+    have hcomp := compresses_iff_topologies.mpr h
+    intro H hH U hU
+    obtain ⟨V,hVH,⟨P⟩⟩ := family_plateau H hH U hU
+    have hmem : (gamma ∘ P.f) ⁻¹' W ∈ H :=
+      hH.2.1 V hVH _ (hW.preimage (hg.comp P.cont)) (fun x hx => by
+        change gamma (P.f x)∈W
+        rwa [P.one x hx])
+    obtain ⟨F,hF,hall⟩ := hcomp H hH W hW (gamma ∘ P.f) (hg.comp P.cont) hmem
+    obtain ⟨K,hK,hKC,hmerge⟩ := clopen_merge P.C P.closedC F (fun t ht => (hF t ht).1)
+    refine ⟨K,hK,hKC.trans P.sub,?_⟩
+    intro O hO hKO
+    obtain ⟨g,hg',hg1,hg0⟩ := compact_plateau K O hK hO hKO
+    let k : X→Z := gamma ∘ (fun x => P.f x*g x)
+    have hk : Continuous k := hg.comp (P.cont.mul hg')
+    have htest : ∀ t∈F, MapsTo k t.1 t.2 := by
+      intro t ht x hx
+      have he : k x = gamma (P.f x) := by
+        change gamma (P.f x*g x)=gamma (P.f x)
+        by_cases hc : x∈P.C
+        · rw [hg1 x (hmerge t ht ⟨hx,hc⟩),mul_one]
+        · rw [P.zero x hc,zero_mul]
+      rw [he]
+      exact (hF t ht).2.2 hx
+    have hKH := hall k hk htest
+    apply hH.2.1 _ hKH O hO
+    intro x hx
+    by_contra hn
+    change gamma (P.f x*g x)∈W at hx
+    rw [hg0 x hn,mul_zero] at hx
+    exact h0 hx
+  · exact consonance_all_targets
+
+#print axioms point_plateau
+#print axioms finite_plateau
+#print axioms family_plateau
+#print axioms compact_plateau
+#print axioms path_domain_detector
+end FunctionCertificates
