@@ -30,3 +30,5 @@ These are not additional solved numbered book problems. Each directory gives the
 
 D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTransfers.lean), avoiding duplicates. CI recursively verifies every archived Lean module. [Common framework](../../research/common-certificate-framework.md).
 
+
+| [P20 convex separation](ConvexSeparation/README.md) | CCC LOTS with countable rectangular cover is metrizable | [48435022248](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48435022248) |

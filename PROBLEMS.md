@@ -69,3 +69,5 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 |---|---|---|
 | P34 | CCC pseudocompact space failing 2-starcompactness | [Dense countably compact subspaces excluded in Lean](solved/derived/RelationalCertificates/README.md); general status unverified |
 | P35 | Pseudocompact group failing 2-starcompactness | Same obstruction; general status unverified |
+
+P20: [CCC counterexamples excluded](solved/derived/ConvexSeparation/README.md), verified CI 48435022248. General existence not yet formally established.
