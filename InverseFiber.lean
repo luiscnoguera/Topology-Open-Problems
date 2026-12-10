@@ -729,7 +729,7 @@ open Set Topology TopologicalSpace
 set_option autoImplicit false
 set_option warningAsError true
 section TransferFromModel
-universe w
+universe u w
 variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
 variable [T2Space S] [CompactSpace S]
 variable {E : Type w} [TopologicalSpace E] [SemilatticeInf E]
@@ -758,6 +758,7 @@ theorem separable_of_model_lower (D : InverseData S) (hc : Continuous D.inv)
   · rw [← hprod,inf_idem]
   · rw [← hprod,inf_eq_right.mpr hf.2]
 
+omit [Semigroup S] [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S] [SemilatticeInf E] in
 /-- Every subset of a second-countable space has a countable dense
 subset relative to itself, using basis traces. -/
 theorem model_relSep [SecondCountableTopology E] (A : Set E) : RelSep A := by
@@ -779,6 +780,7 @@ theorem model_relSep [SecondCountableTopology E] (A : Set E) : RelSep A := by
     let j : C := ⟨V,hVB,⟨x,hxV,hx⟩⟩
     exact ⟨d j,hVU (hdU j),⟨j,rfl⟩⟩
 
+omit [ContinuousMul S] [T2Space S] [CompactSpace S] [SemilatticeInf E] in
 /-- Target orbits need not be assumed separable if all source
 idempotents are continuously parametrized by a second-countable model. -/
 theorem orbit_relSep_of_model [SecondCountableTopology E]
@@ -803,4 +805,39 @@ end TransferFromModel
 #print axioms separable_of_model_lower
 #print axioms model_relSep
 #print axioms orbit_relSep_of_model
+end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+section LawsonIntegration
+universe u w
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+variable {E : Type w} [TopologicalSpace E] [SemilatticeInf E]
+variable [T2Space E] [CompactSpace E] [SecondCountableTopology E]
+
+/-- Compact second-countable Lawson idempotent model and separable
+maximal groups imply separability of the compact inverse semigroup. -/
+theorem separable_of_lawson_model (D : InverseData S) (hc : Continuous D.inv)
+    (i : E → S) (hi : Continuous i)
+    (hfix : ∀ e : E, D.inv (i e)=i e)
+    (hprod : ∀ e f : E, i (e ⊓ f)=i e*i f)
+    (hs : ∀ x : S, ∃ e : E, i e=source D x)
+    (hm : Continuous (fun p : E × E => p.1 ⊓ p.2))
+    (hlaw : ∀ x : E, ∀ U : Set E, IsOpen U → x∈U →
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ V⊆U ∧
+        ∀ a∈V, ∀ b∈V, a ⊓ b ∈ V)
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) := by
+  have hshrink (x : E) (U : Set E) (hU : IsOpen U) (hx : x∈U) :
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ closure V⊆U := by
+    obtain ⟨V,hV,hsub⟩ := (hasBasis_opens_closure x).mem_iff.mp (hU.mem_nhds hx)
+    exact ⟨V,hV.2,hV.1,hsub⟩
+  obtain ⟨J,hJ,hLower⟩ := LowerCertificate.countable_lower_of_lawson hm hlaw hshrink
+  exact separable_of_model_lower D hc i hi hfix hprod hs J hJ hLower
+    (orbit_relSep_of_model D i hi hs) hGroup
+
+end LawsonIntegration
+#print axioms separable_of_lawson_model
 end InverseFiber
