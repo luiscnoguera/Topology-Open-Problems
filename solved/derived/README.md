@@ -68,3 +68,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Chain compression, category traces and star depth](RelationalCertificates/README.md): twelve audited theorems, including P30 reconstruction, open/closed weak-perfection inheritance, and feeble compactness implying 3-starcompactness. [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510).
 
 - [Hereditary and monotone covering compression](RelationalCertificates/MonotoneCovering.md): eleven new audited structural statements for P10–P14, [CI 48453759493](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493).
+
+- [Point-countable and disjoint category gluing](RelationalCertificates/README.md): seven verified statements for P21/P26, CI 48455734348 and 48456346834.
+- [D-kernel closed-map transport](FiberKernel/README.md): five new verified statements, D perfect-surjection equivalence for T1 domain and closed-image preservation without compact fibers, CI 48455994841.
