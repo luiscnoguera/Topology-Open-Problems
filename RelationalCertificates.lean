@@ -10414,13 +10414,13 @@ theorem isbell_splitting : Splitting (isTopology X Y) := by
     · intro x hx
       obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
       obtain ⟨O,_,hpO,hsub⟩ := hV.2
-      exact hsub ⟨hpO,hxV⟩
+      exact hsub (show (p,x)∈O ×ˢ V from ⟨hpO,hxV⟩)
     · intro x hx
       obtain ⟨B,hB,C,hC,hsub⟩ := mem_nhds_prod_iff.mp
         ((hW.preimage hg).mem_nhds (show (p,x) ∈ (fun z : P × X => g z.1 z.2) ⁻¹' W from hx))
       obtain ⟨O,hOB,hOo,hpO⟩ := mem_nhds_iff.mp hB
       obtain ⟨V,hVC,hVo,hxV⟩ := mem_nhds_iff.mp hC
-      exact mem_sUnion.mpr ⟨V,⟨hVo,O,hOo,hpO,fun z hz => hsub ⟨hOB hz.1,hVC hz.2⟩⟩,hxV⟩
+      exact mem_sUnion.mpr ⟨V,⟨hVo,O,hOo,hpO,fun z hz => hsub (show z∈B ×ˢ C from ⟨hOB hz.1,hVC hz.2⟩)⟩,hxV⟩
   obtain ⟨F,hF,hFH⟩ := hH.2.2 D (fun V hV => hV.1) (he.symm ▸ hp)
   choose O hOo hpO hsub using fun V : F => (hF V.val V.property).2
   let N : Set P := ⋂ V : F, O V
