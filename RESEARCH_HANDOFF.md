@@ -15,7 +15,7 @@ Five project-developed/reconstructed complete proofs: P18, P19, P20, P1004, P101
 
 ## Active P1011(c) experiment — next model should check first
 
-Branch p1011-countable-fiber-transfer; InverseFiber.lean; commit 170a758b973f3ed56051ff41b3a8c1da3a79e7dd; blob aaaa5330d9077285e1a4ecb32969cbb0c7686da1; CI 48441190654 in progress. **Not verified or promoted at writing.**
+Branch p1011-countable-fiber-transfer; InverseFiber.lean; commit 170a758b973f3ed56051ff41b3a8c1da3a79e7dd; blob aaaa5330d9077285e1a4ecb32969cbb0c7686da1; CI 48441190654 failed solely on parser ordering of a doc comment before `omit`; all six candidate theorems printed standard axioms only (no sorryAx). Corrected command order in commit 33135138f18d61ea7d1ee36d3d4844c890b0c3d1, blob b05197f2fa7955e41632163549b62179dff69575. New push CI: 48441493142 (in_progress). **Await clean CI before promotion.**
 
 Fix a source idempotent e. Right multiplication by a member of H(e,e) preserves source and target; for x,y with same source and target, g=x^-1 y transports x to y. Thus the target projection on a fixed source slice is open onto its image: saturate an open set using the group translations and use compactness + Hausdorffness for the quotient. This bypasses the unproved openness of the full source-target projection. Candidate Lean theorems: right_group_transport, same_fiber_transporter, source_orbit_relative_open, source_orbit_separable, dense_source_from_lower, separable_of_lower_source.
 
