@@ -7777,14 +7777,15 @@ theorem omega_forces_rightmost (A : Set ℝ) (L : I → I → Prop)
   choose next hn using hstep
   let g : ℕ → C := Nat.rec ⟨a,fun _ => Iff.rfl⟩ (fun _ b => next b)
   have hsucc (n : ℕ) : L (g n).val (g (n+1)).val := hn (g n)
-  have hlt (n m : ℕ) (h : n<m) : L (g n).val (g m).val := by
-    induction m with
+  have hlt : ∀ n m : ℕ, n < m → L (g n).val (g m).val := by
+    intro n m hnm
+    induction m generalizing n with
     | zero => omega
     | succ m ih =>
-      by_cases heq : n=m
+      by_cases heq : n = m
       · subst n
         exact hsucc m
-      · exact hT.trans _ _ _ (ih (by omega)) (hsucc m)
+      · exact hT.trans _ _ _ (ih n (by omega)) (hsucc m)
   have hirr (x : I) : ¬ L x x := fun h => hT.asymm x x h h
   have hginj : Function.Injective (fun n => (g n).val) := by
     intro n m hnm
@@ -7799,7 +7800,7 @@ theorem omega_forces_rightmost (A : Set ℝ) (L : I → I → Prop)
     exact ⟨(hginj.comp e.injective).ne hxy,fun t =>
       ((g (e x)).property t).symm.trans ((g (e y)).property t)⟩
   · intro x y
-    rw [he]
+    rw [he x y]
     constructor
     · exact hlt _ _
     · intro hl
