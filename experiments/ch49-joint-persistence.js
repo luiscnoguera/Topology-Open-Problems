@@ -18,14 +18,20 @@ function jointAudit(){
     return {M,cells,le,vars,l,u,completions}
   }
   const bit=(s,i)=>!!(s&(1<<i)), card=s=>{let n=0;while(s){s&=s-1;n++}return n};
+  // Same include/exclude recurrence as PersistenceCertificates.Joint.dp,
+  // memoized by the suffix index and the remaining obligation mask.
   function coverMin(obligations,coverage,weights){
-    let best=Infinity;
-    for(let s=0;s<(1<<weights.length);s++){
-      if(card(s)>obligations.length)continue;
-      if(!obligations.every((o,k)=>weights.some((_,i)=>bit(s,i)&&coverage[i][k])))continue;
-      best=Math.min(best,weights.reduce((t,w,i)=>t+(bit(s,i)?w:0),0));
+    const masks=coverage.map(row=>row.reduce((m,x,i)=>x?m|(1n<<BigInt(i)):m,0n));
+    const memo=new Map();
+    function dp(i,R){
+      if(i===weights.length)return R===0n?0:Infinity;
+      if(R===0n)return 0;
+      const key=i+":"+R;
+      if(memo.has(key))return memo.get(key);
+      const val=Math.min(dp(i+1,R),weights[i]+dp(i+1,R&~masks[i]));
+      memo.set(key,val);return val;
     }
-    return best;
+    return dp(0,(1n<<BigInt(obligations.length))-1n);
   }
   function data(m,zs){
     const {M}=m, Z=zs.map(i=>M.masks[i]), comb=Z.length===2?[Z[0],Z[1],Z[0]^Z[1]]:Z;
@@ -58,6 +64,7 @@ function jointAudit(){
     return D.supp.every(p=>U[p]<=a)&&D.allF.every(F=>m.M.faces.some((_,p)=>bit(F,p)&&L[p]>b))
   }
   function obligations(m,D,v,weights){
+    if(m.correlated)throw Error('interval-only model: correlated completions require a different oracle');
     const {L,U}=envelope(m,v,0);
     const early=D.supp.filter(p=>U[p]>a).map(p=>({birth:p}));
     const late=D.allF.filter(F=>!m.M.faces.some((_,p)=>bit(F,p)&&L[p]>b)).map(F=>({fill:F}));
@@ -95,11 +102,24 @@ function jointAudit(){
   // Smaller exact mixed model: vary vertex 0 and its three incident edges and faces,
   // with some faces fixed late. This keeps the exhaustive product small.
   const m2=model(tetra,[{kind:"face",i:2,lo:2,hi:2},{kind:"face",i:3,lo:2,hi:2},{kind:"edge",i:0,lo:0,hi:2},{kind:"vertex",i:0,lo:0,hi:2},...mt.M.edges.flatMap((s,i)=>s.split(",").includes("0")&&i!==0?[{kind:"edge",i,lo:0,hi:2}]:[])]);
+  // Vertex 1 lies outside the supports of boundary(F0), boundary(F1).
+  // A late reading of it propagates to four cofaces, and can be optimal.
+  const mo=model(octa);
+  const mv=model(octa,[
+    {kind:"face",i:0,lo:2,hi:2},{kind:"face",i:1,lo:2,hi:2},
+    {kind:"face",i:2,lo:1,hi:1},{kind:"face",i:3,lo:1,hi:1},
+    {kind:"vertex",i:1,lo:1,hi:2},
+    ...mo.M.edges.flatMap((s,i)=>s.split(",").includes("1")?[{kind:"edge",i,lo:1,hi:2}]:[])
+  ],1,2);
+  const vw=mv.vars.map(q=>mv.cells[q].kind==="vertex"?1:5);
+  const vLate=mv.u.slice();
+  if(obligations(mv,data(mv,[0,1]),vLate,vw).minimum!==1)throw Error("late vertex");
   const cases=[
     check("tetra all intervals [0,2]",mt,[0,1],w),
     check("tetra unequal costs, edge and vertex readings",m2,[0,1],m2.vars.map((_,i)=>1+(i*7+3)%5)),
     check("octa face-only tied b, unequal costs",model(octa,[],1,2),[0,1],[4,1,3,5,2,4,1,3]),
-    check("tetra repeated cycle, impossible",mt,[0,0],[4,1,3,5])
+    check("tetra repeated cycle, impossible",mt,[0,0],[4,1,3,5]),
+    check("octa late vertex propagates to four faces",mv,[0,1],vw)
   ];
   const corr=[[2,2,2,1],[2,2,1,2]].map(f=>[...f,...mt.l.slice(4)]);
   if(!corr.every(v=>oracleGood(mt,D,v)))throw Error("correlated true");
@@ -108,6 +128,8 @@ function jointAudit(){
   const hull={...mt,l:cm,u:corr[0].map((_,i)=>Math.max(...corr.map(v=>v[i])))};
   const hv=obligations(hull,D,corr[0],w).minimum;
   if(hv!==1)throw Error("correlated hull cost");
-  return {required:{individual1:mins[0],individual2:mins[1],joint:mins[2],read01Individual:true,read01Joint:false,read012Joint:true},cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalCostComparisons:cases.reduce((s,c)=>s+c.admissible,0),correlated:{allowedFaceVectors:corr.map(v=>v.slice(0,4)),coordinateMin:cm.slice(0,4),trueCost:0,intervalHullCost:hv,pointwiseMinimumAdmissibleInCorrelatedFamily:false}};
+  let rejected=false;try{obligations({...hull,correlated:true},D,corr[0],w)}catch(e){rejected=String(e).includes('interval-only model')}
+  if(!rejected)throw Error('correlation guard failed');
+  return {required:{individual1:mins[0],individual2:mins[1],joint:mins[2],read01Individual:true,read01Joint:false,read012Joint:true},cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalCostComparisons:cases.reduce((s,c)=>s+c.admissible,0),correlated:{allowedFaceVectors:corr.map(v=>v.slice(0,4)),coordinateMin:cm.slice(0,4),trueCost:0,intervalHullCost:hv,intervalAlgorithmRejectsCorrelatedFamily:rejected,pointwiseMinimumAdmissibleInCorrelatedFamily:false}};
 }
 console.log(JSON.stringify(jointAudit(),null,2));
