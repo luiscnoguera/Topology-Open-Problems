@@ -1389,3 +1389,223 @@ theorem not_separable (hn : ¬ Countable I) : ¬ RelSep (univ : Set (Space I)) :
 #print axioms not_ccc
 #print axioms not_separable
 end MatrixUnitCube
+
+
+namespace MatrixUnitCube
+open Set Topology InverseFiber
+set_option autoImplicit false
+set_option warningAsError true
+
+abbrev Index := ℕ → Bool
+abbrev Dg := {a : B // Diag a}
+
+theorem index_uncountable : ¬ Countable Index := by
+  intro h
+  letI := h
+  obtain ⟨f,hf⟩ := exists_surjective_nat Index
+  let g : Index := fun n => !(f n n)
+  obtain ⟨n,hn⟩ := hf g
+  have he := congrFun hn n
+  change f n n = !(f n n) at he
+  cases h' : f n n <;> simp [h'] at he
+
+def prefix (n : ℕ) (i : Index) : Fin n → Bool := fun k => i k.val
+
+/-- Finite sets of binary sequences are distinguished by one finite
+prefix. Thus all finite coordinate assignments have countable witnesses. -/
+theorem finite_prefix (F : Finset Index) :
+    ∃ n : ℕ, ∀ i∈F, ∀ j∈F, prefix n i=prefix n j → i=j := by
+  classical
+  have hw (p : Index×Index) : ∃ k : ℕ, p.1≠p.2 → p.1 k≠p.2 k := by
+    by_cases h : p.1=p.2
+    · exact ⟨0,fun hn => False.elim (hn h)⟩
+    · have he : ∃ k, p.1 k≠p.2 k := by
+        apply Classical.byContradiction
+        intro hn
+        apply h
+        funext k
+        apply Classical.byContradiction
+        intro hk
+        exact hn ⟨k,hk⟩
+      obtain ⟨k,hk⟩ := he
+      exact ⟨k,fun _ => hk⟩
+  choose k hk using hw
+  let n := (F.product F).sup k+1
+  refine ⟨n,?_⟩
+  intro i hi j hj he
+  apply Classical.byContradiction
+  intro hn
+  have hle : k (i,j) ≤ (F.product F).sup k :=
+    Finset.le_sup (f:=k) (Finset.mem_product.mpr ⟨hi,hj⟩)
+  have hlt : k (i,j)<n := by dsimp [n]; omega
+  exact hk (i,j) hn (congrFun he ⟨k (i,j),hlt⟩)
+
+/-- A finite-coordinate pattern of a function into a finite alphabet
+extends to a function depending on one common finite prefix. -/
+theorem prefix_realizes (a : Index → Dg) (F : Finset Index) :
+    ∃ (n : ℕ) (g : (Fin n → Bool) → Dg),
+      ∀ i∈F, g (prefix n i)=a i := by
+  classical
+  obtain ⟨n,hn⟩ := finite_prefix F
+  let g (p : Fin n → Bool) : Dg :=
+    if h : ∃ i∈F, prefix n i=p then a (Classical.choose h)
+    else ⟨B.zero,rfl⟩
+  refine ⟨n,g,?_⟩
+  intro i hi
+  have h : ∃ j∈F, prefix n j=prefix n i := ⟨i,hi,rfl⟩
+  have hj := Classical.choose_spec h
+  have he := hn _ hj.1 i hi hj.2
+  simp [g,h,he]
+
+theorem diag_cube_separable : RelSep (univ : Set (Index → Dg)) := by
+  classical
+  let W : Set (Index → Dg) := ⋃ n : ℕ,
+    range (fun g : (Fin n → Bool) → Dg => fun i : Index => g (prefix n i))
+  have hW : W.Countable := Set.countable_iUnion (fun n => Set.countable_range
+    (fun g : (Fin n → Bool) → Dg => fun i : Index => g (prefix n i)))
+  refine ⟨W,subset_univ _,hW,?_⟩
+  intro a _
+  apply mem_closure_iff.mpr
+  intro O hO ha
+  obtain ⟨F,V,hV,hsub⟩ := isOpen_pi_iff.mp hO a ha
+  obtain ⟨n,g,hg⟩ := prefix_realizes a F
+  let z : Index → Dg := fun i => g (prefix n i)
+  refine ⟨z,hsub (show z ∈ (↑F : Set Index).pi V from ?_),
+    mem_iUnion.mpr ⟨n,g,rfl⟩⟩
+  intro i hi
+  change g (prefix n i)∈V i
+  rw [hg i hi]
+  exact (hV i hi).2
+
+universe u
+variable {I : Type u}
+
+def diagEmbed (a : I → Dg) : Space I :=
+  ⟨fun i => (a i).val,fun i _ _ h => False.elim (h (a i).property)⟩
+
+theorem diagEmbed_continuous : Continuous (diagEmbed : (I → Dg) → Space I) := by
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro i
+  exact continuous_subtype_val.comp (continuous_apply i)
+
+theorem diagEmbed_range :
+    range (diagEmbed : (I → Dg) → Space I) = {x : Space I | x*x=x} := by
+  ext x
+  constructor
+  · rintro ⟨a,rfl⟩
+    exact (idem_iff _).mpr (fun i => (a i).property)
+  · intro hx
+    let a : I → Dg := fun i => ⟨x.val i,(idem_iff x).mp hx i⟩
+    exact ⟨a,Subtype.ext rfl⟩
+
+theorem idem_separable : RelSep {x : Space Index | x*x=x} := by
+  rw [← diagEmbed_range]
+  have he : (diagEmbed : (Index → Dg) → Space Index) '' univ = range diagEmbed :=
+    Set.image_univ
+  rw [← he]
+  exact relSep_image _ diagEmbed_continuous _ diag_cube_separable
+
+theorem central_separable : RelSep (Central Index) := by
+  rw [central_eq_idem]
+  exact idem_separable
+
+/-- Finite cylinders fixing idempotent coordinates are open
+subsemilattices of the actual idempotent space. -/
+theorem idem_lawson (e : Idem (Space I)) (O : Set (Idem (Space I)))
+    (hO : IsOpen O) (he : e∈O) :
+    ∃ V : Set (Idem (Space I)), IsOpen V ∧ e∈V ∧ V⊆O ∧
+      ∀ a∈V, ∀ b∈V, idemMul idem_comm a b∈V := by
+  classical
+  obtain ⟨W,hW,hEq⟩ := isOpen_induced_iff.mp hO
+  obtain ⟨P,hP,hEq'⟩ := isOpen_induced_iff.mp hW
+  have heW : e.val∈W := by
+    change e∈Subtype.val ⁻¹' W
+    rw [hEq]
+    exact he
+  have heP : e.val.val∈P := by
+    change e.val∈Subtype.val ⁻¹' P
+    rw [hEq']
+    exact heW
+  obtain ⟨F,A,hA,hsub⟩ := isOpen_pi_iff.mp hP e.val.val heP
+  let V : Set (Idem (Space I)) := {x | ∀ i∈F, x.val.val i=e.val.val i}
+  have hVo : IsOpen V := by
+    have hEqV : V = ⋂ i : F, (fun x : Idem (Space I) => x.val.val i.val) ⁻¹'
+      {e.val.val i.val} := by
+      ext x
+      constructor
+      · intro hx
+        exact mem_iInter.mpr (fun i => hx i.val i.property)
+      · intro hx i hi
+        exact mem_iInter.mp hx ⟨i,hi⟩
+    rw [hEqV]
+    exact isOpen_iInter_of_finite (fun i =>
+      (isOpen_discrete ({e.val.val i.val} : Set B)).preimage
+        ((eval_continuous i.val).comp idem_val_continuous))
+  refine ⟨V,hVo,fun _ _ => rfl,?_,?_⟩
+  · intro x hx
+    rw [← hEq,← hEq']
+    apply hsub
+    intro i hi
+    rw [show x.val.val i=e.val.val i from hx i hi]
+    exact (hA i hi).2
+  · intro a ha b hb i hi
+    change a.val.val i*b.val.val i=e.val.val i
+    rw [ha i hi,hb i hi]
+    exact (idem_iff e.val).mp e.property i
+
+theorem b_unique_inverse : ∀ a b : B, a*b*a=a → b*a*b=b → b=binv a := by decide
+
+theorem unique_inverse (x y : Space I) (h1 : x*y*x=x) (h2 : y*x*y=y) :
+    y=inverse x := by
+  apply Subtype.ext
+  funext i
+  exact b_unique_inverse _ _ (congrFun (congrArg Subtype.val h1) i)
+    (congrFun (congrArg Subtype.val h2) i)
+
+theorem group_herseparable (a : Space I) :
+    HerRelSep (Fiber (data I) (target (data I) a) (target (data I) a)) := by
+  rw [group_fiber_singleton]
+  intro A hA
+  exact ⟨A,Subset.rfl,((Set.countable_singleton _).mono hA),subset_closure⟩
+
+theorem relSep_relCCC {X : Type u} [TopologicalSpace X] {A : Set X} (h : RelSep A) :
+    RelCCC A := by
+  classical
+  obtain ⟨D,hDA,hDc,hcl⟩ := h
+  intro J U ho hn hd
+  have hw (j : J) : ∃ d : D, d.val ∈ U j := by
+    obtain ⟨x,hx,hxA⟩ := hn j
+    obtain ⟨y,hy,hyD⟩ := mem_closure_iff.mp (hcl hxA) _ (ho j) hx
+    exact ⟨⟨y,hyD⟩,hy⟩
+  choose g hg using hw
+  letI : Countable D := hDc.to_subtype
+  apply Function.Injective.countable (f:=g)
+  intro i j he
+  by_contra hne
+  exact Set.disjoint_left.mp (hd i j hne)
+    ⟨hg i,hDA (g i).property⟩ ⟨he.symm ▸ hg j,hDA (g i).property⟩
+
+/-- P1011(a) and the ordinary separability assertion of P1011(c)
+fail for this concrete compact inverse semigroup. No claim about
+(b) or the hereditary premise of (c) is made. -/
+theorem P1011_ac_counterexample :
+    RelSep (Central Index) ∧ RelCCC (Central Index) ∧
+    RelSep {x : Space Index | x*x=x} ∧
+    (∀ e : Idem (Space Index), ∀ O : Set (Idem (Space Index)),
+      IsOpen O → e∈O → ∃ V : Set (Idem (Space Index)),
+        IsOpen V ∧ e∈V ∧ V⊆O ∧
+          ∀ a∈V, ∀ b∈V, idemMul idem_comm a b∈V) ∧
+    (∀ a : Space Index, HerRelSep (Fiber (data Index) (target (data Index) a) (target (data Index) a))) ∧
+    ¬ RelSep (univ : Set (Space Index)) ∧ ¬ RelCCC (univ : Set (Space Index)) :=
+  ⟨central_separable,relSep_relCCC central_separable,idem_separable,idem_lawson,
+    group_herseparable,not_separable index_uncountable,not_ccc index_uncountable⟩
+
+#print axioms index_uncountable
+#print axioms finite_prefix
+#print axioms diag_cube_separable
+#print axioms idem_separable
+#print axioms idem_lawson
+#print axioms unique_inverse
+#print axioms P1011_ac_counterexample
+end MatrixUnitCube
