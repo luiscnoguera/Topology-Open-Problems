@@ -11354,14 +11354,14 @@ theorem pair_test {G : Type} [AddZeroClass G] (x y : G) :
 
 
 section FiniteDual
-variable {F : Type} [Fintype F] [DecidableEq F]
+variable {F : Type} [Fintype F]
 def facesOf (x : F → Bool) : Finset F := Finset.univ.filter (fun i => x i=true)
 
 def FaceFills (adj : F → F → Prop) (z : F → F → Bool)
     (face : F → P) (K : Set P) : Prop :=
   ∃ x, Equations adj z x ∧ ∀ i, x i=true → face i∈K
 
-omit [Fintype F] [DecidableEq F] in
+omit [Fintype F] in
 theorem complement_solves {adj : F → F → Prop} {z : F → F → Bool}
     {x : F → Bool} (hx : Equations adj z x) : Equations adj z (fun i => !x i) := by
   intro i j hij
@@ -11400,14 +11400,14 @@ theorem dual_two (adj : F → F → Prop)
     · subst D
       exact ⟨_,complement_solves hx,(hs (fun i => !x i)).mp hK⟩
 
-omit [PartialOrder P] [Fintype P] [Fintype F] [DecidableEq F] in
+omit [PartialOrder P] [Fintype P] [DecidableEq P] [Fintype F] in
 theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
     (hn : ¬ ∃ x, Equations adj z x) (face : F → P) (K : Set P) :
     ¬ FaceFills adj z face K := by
   rintro ⟨x,hx,_⟩
   exact hn ⟨x,hx⟩
 
-/-- Existence of a list of at most six filling supports; the actual
+/- Existence of a list of at most six filling supports; the actual
 simplicial-boundary interpretation of the dual equations is external. -/
 omit [PartialOrder P] [Fintype P] in
 theorem dual_family (adj : F → F → Prop)
