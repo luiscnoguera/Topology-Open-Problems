@@ -5498,3 +5498,820 @@ end ConvexQuotient
 #print axioms ConvexQuotient.no_copy_iff
 #print axioms ConvexQuotient.P28_quotient_injection_obstruction
 end BranchCategory
+
+
+namespace BranchCategory.Graft
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+variable {J : Type} {K : J → Type} [∀ j, PartialOrder (K j)]
+
+/-- Attach an independent local tree below each new root. -/
+inductive Node (K : J → Type)
+  | root (j : J)
+  | inner (j : J) (t : K j)
+
+def Below : Node K → Node K → Prop
+  | .root j, .root k => j=k
+  | .root j, .inner k _ => j=k
+  | .inner _ _, .root _ => False
+  | .inner j t, .inner k u => ∃ e : j=k, (e ▸ t) ≤ u
+
+instance : PartialOrder (Node K) where
+  le := Below
+  le_refl a := by cases a with
+    | root j => rfl
+    | inner j t => exact ⟨rfl,le_rfl⟩
+  le_trans a b c hab hbc := by
+    cases a <;> cases b <;> cases c <;> try contradiction
+    all_goals first
+      | exact hab.trans hbc
+      | obtain ⟨rfl,_⟩ := hbc; exact hab
+      | obtain ⟨rfl,h⟩ := hab; obtain ⟨rfl,k⟩ := hbc; exact ⟨rfl,h.trans k⟩
+  le_antisymm a b hab hba := by
+    cases a <;> cases b <;> try contradiction
+    · exact congrArg Node.root hab
+    · obtain ⟨rfl,h⟩ := hab
+      obtain ⟨e,k⟩ := hba
+      have he : e=rfl := Subsingleton.elim _ _
+      rw [he] at k
+      exact congrArg (Node.inner _) (le_antisymm h k)
+
+theorem inner_le {j : J} {t u : K j} :
+    Node.inner j t ≤ Node.inner j u ↔ t≤u := by
+  constructor
+  · rintro ⟨e,h⟩
+    have he : e=rfl := Subsingleton.elim _ _
+    rw [he] at h
+    exact h
+  · intro h
+    exact ⟨rfl,h⟩
+
+theorem inner_lt {j : J} {t u : K j} :
+    Node.inner j t < Node.inner j u ↔ t<u := by
+  rw [lt_iff_le_not_le,lt_iff_le_not_le,inner_le,inner_le]
+
+theorem root_lt_inner (j : J) (t : K j) :
+    Node.root j < Node.inner j t :=
+  lt_of_le_of_ne rfl (by intro h; cases h)
+
+theorem no_below_root {a : Node K} {j : J} : ¬ a<Node.root j := by
+  intro h
+  cases a with
+  | root k => exact h.ne (congrArg Node.root h.le)
+  | inner k t => exact h.le
+
+theorem treeLike (hT : ∀ j, TreeLike (K j)) : TreeLike (Node K) := by
+  intro t a b ha hb
+  cases t with
+  | root j =>
+    cases a with
+    | root k =>
+      cases b with
+      | root m => exact Or.inl (show k=m from (show k=j from ha).trans (show m=j from hb).symm)
+      | inner m u => exact False.elim hb
+    | inner k s => exact False.elim ha
+  | inner j t =>
+    cases a with
+    | root k =>
+      cases b with
+      | root m => exact Or.inl (show k=m from (show k=j from ha).trans (show m=j from hb).symm)
+      | inner m u =>
+        obtain ⟨rfl,_⟩ := hb
+        exact Or.inl ha
+    | inner k s =>
+      obtain ⟨e,ha'⟩ := ha
+      subst k
+      cases b with
+      | root m => exact Or.inr hb
+      | inner m u =>
+        obtain ⟨e,hb'⟩ := hb
+        subst m
+        rcases hT j t s u ha' hb' with h | h
+        · exact Or.inl (inner_le.mpr h)
+        · exact Or.inr (inner_le.mpr h)
+
+theorem wellFounded (hw : ∀ j, WellFounded ((· < ·) : K j → K j → Prop)) :
+    WellFounded ((· < ·) : Node K → Node K → Prop) := by
+  have hroot (j : J) : Acc ((· < ·) : Node K → Node K → Prop) (Node.root j) :=
+    Acc.intro _ (fun _ h => False.elim (no_below_root h))
+  refine ⟨?_⟩
+  intro a
+  cases a with
+  | root j => exact hroot j
+  | inner j t =>
+    induction t using (hw j).induction with
+    | h t ih =>
+      refine Acc.intro _ (fun b hb => ?_)
+      cases b with
+      | root k => exact hroot k
+      | inner k u =>
+        obtain ⟨e,_⟩ := hb.le
+        subst k
+        exact ih u (inner_lt.mp hb)
+
+/-- Siblings at the new root level, or inside exactly one local tree. -/
+theorem root_sibling {j k : J} (hne : j≠k) :
+    Sibling (Node.root j : Node K) (Node.root k) :=
+  ⟨fun h => hne (Node.root.inj h),fun _ => ⟨fun h => False.elim (no_below_root h),
+    fun h => False.elim (no_below_root h)⟩⟩
+
+theorem root_inner_not_sibling (j k : J) (t : K k) :
+    ¬ Sibling (Node.root j) (Node.inner k t) := by
+  intro h
+  exact no_below_root ((h.2 (Node.root k)).mpr (root_lt_inner k t))
+
+theorem inner_sibling_same {j k : J} {t : K j} {u : K k}
+    (h : Sibling (Node.inner j t) (Node.inner k u)) : j=k :=
+  ((h.2 (Node.root j)).mp (root_lt_inner j t)).le
+
+theorem inner_sibling_iff {j : J} {t u : K j} :
+    Sibling (Node.inner j t) (Node.inner j u) ↔ Sibling t u := by
+  constructor
+  · intro h
+    exact ⟨fun he => h.1 (congrArg (Node.inner j) he),fun v =>
+      ⟨fun hv => inner_lt.mp ((h.2 _).mp (inner_lt.mpr hv)),
+       fun hv => inner_lt.mp ((h.2 _).mpr (inner_lt.mpr hv))⟩⟩
+  · intro h
+    refine ⟨fun he => h.1 (by cases he; rfl),fun v => ?_⟩
+    cases v with
+    | root k =>
+      constructor <;> intro hv
+      · exact lt_of_le_of_ne (show k=j from hv.le) (by intro he; cases he)
+      · exact lt_of_le_of_ne (show k=j from hv.le) (by intro he; cases he)
+    | inner k s =>
+      constructor <;> intro hv
+      · obtain ⟨e,_⟩ := hv.le
+        subst k
+        exact inner_lt.mpr ((h.2 s).mp (inner_lt.mp hv))
+      · obtain ⟨e,_⟩ := hv.le
+        subst k
+        exact inner_lt.mpr ((h.2 s).mpr (inner_lt.mp hv))
+
+def Lex [LinearOrder J] (L : ∀ j, K j → K j → Prop) :
+    Node K → Node K → Prop
+  | .root j, .root k => j<k
+  | .inner j t, .inner k u => ∃ e : j=k, L k (e ▸ t) u
+  | _,_ => False
+
+omit [∀ j, PartialOrder (K j)] in
+theorem inner_lex [LinearOrder J] (L : ∀ j, K j → K j → Prop)
+    {j : J} {t u : K j} : Lex L (Node.inner j t) (Node.inner j u) ↔ L j t u := by
+  constructor
+  · rintro ⟨e,h⟩
+    have he : e=rfl := Subsingleton.elim _ _
+    rw [he] at h
+    exact h
+  · intro h
+    exact ⟨rfl,h⟩
+
+theorem orderedTree [LinearOrder J] (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j)) : OrderedTree (Node K) (Lex L) := by
+  refine ⟨wellFounded (fun j => (hT j).wf),treeLike (fun j => (hT j).tree),?_,?_,?_⟩
+  · intro a b hab hba
+    cases a <;> cases b <;> try contradiction
+    · exact lt_asymm hab hba
+    · obtain ⟨rfl,h⟩ := hab
+      exact (hT _).asymm _ _ h (inner_lex L |>.mp hba)
+  · intro a b hs
+    cases a with
+    | root j =>
+      cases b with
+      | root k => exact lt_or_gt_of_ne (fun he => hs.1 (congrArg Node.root he))
+      | inner k t => exact False.elim (root_inner_not_sibling j k t hs)
+    | inner j t =>
+      cases b with
+      | root k =>
+        exact False.elim (root_inner_not_sibling k j t ⟨hs.1.symm,fun v => (hs.2 v).symm⟩)
+      | inner k u =>
+        have e := inner_sibling_same hs
+        subst k
+        rcases (hT j).sibling_total t u (inner_sibling_iff.mp hs) with h | h
+        · exact Or.inl (inner_lex L |>.mpr h)
+        · exact Or.inr (inner_lex L |>.mpr h)
+  · intro a b c hab hbc
+    cases a <;> cases b <;> cases c <;> try contradiction
+    · exact lt_trans hab hbc
+    · obtain ⟨rfl,h⟩ := hab
+      obtain ⟨rfl,k⟩ := hbc
+      exact ⟨rfl,(hT _).trans _ _ _ h k⟩
+
+def Join (j : J) (M : Set (K j)) : Set (Node K) :=
+  insert (Node.root j) (Node.inner j '' M)
+
+omit [∀ j, PartialOrder (K j)] in
+theorem inner_mem_join {j : J} {M : Set (K j)} {t : K j} :
+    Node.inner j t∈Join j M ↔ t∈M := by
+  constructor
+  · rintro (he | ⟨u,hu,he⟩)
+    · cases he
+    · have h : u=t := by cases he; rfl
+      exact h ▸ hu
+  · intro ht
+    exact Or.inr ⟨t,ht,rfl⟩
+
+theorem join_maximal (j : J) (M : Set (K j)) (hM : MaxChain M) :
+    MaxChain (Join j M) := by
+  constructor
+  · intro a ha b hb
+    rcases ha with rfl | ⟨s,hs,rfl⟩ <;> rcases hb with rfl | ⟨t,ht,rfl⟩
+    · exact Or.inl le_rfl
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · rcases hM.1 s hs t ht with h | h
+      · exact Or.inl (inner_le.mpr h)
+      · exact Or.inr (inner_le.mpr h)
+  · intro a
+    cases a with
+    | root k =>
+      by_cases he : k=j
+      · exact Or.inl (Or.inl (congrArg Node.root he))
+      · refine Or.inr ⟨Node.root j,Or.inl rfl,?_⟩
+        rintro (h | h)
+        · exact he h
+        · exact he h.symm
+    | inner k t =>
+      by_cases he : k=j
+      · subst k
+        rcases hM.2 t with h | ⟨u,hu,hn⟩
+        · exact Or.inl (inner_mem_join.mpr h)
+        · refine Or.inr ⟨Node.inner j u,inner_mem_join.mpr hu,?_⟩
+          rintro (h | h)
+          · exact hn (Or.inl (inner_le.mp h))
+          · exact hn (Or.inr (inner_le.mp h))
+      · refine Or.inr ⟨Node.root j,Or.inl rfl,?_⟩
+        rintro (h | h)
+        · exact h
+        · exact he h.symm
+
+theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
+    ∃ j : J, ∃ B : Set (K j), MaxChain B ∧ M=Join j B := by
+  classical
+  have add (a : Node K) (ha : ∀ b∈M, Compatible a b) : a∈M := by
+    rcases hM.2 a with h | ⟨b,hb,hn⟩
+    · exact h
+    · exact False.elim (hn (ha b hb))
+  have hroot : ∃ j : J, Node.root j∈M := by
+    by_cases h : M.Nonempty
+    · obtain ⟨a,ha⟩ := h
+      cases a with
+      | root j => exact ⟨j,ha⟩
+      | inner j t =>
+        refine ⟨j,add _ (fun b hb => ?_)⟩
+        rcases hM.1 (Node.inner j t) ha b hb with h | h
+        · exact Or.inl ((root_lt_inner j t).le.trans h)
+        · cases b with
+          | root k => exact Or.inl (show j=k from (show k=j from h).symm)
+          | inner k u =>
+            obtain ⟨rfl,_⟩ := h
+            exact Or.inl rfl
+    · exact ⟨Classical.choice ‹Nonempty J›,add _ (fun b hb => False.elim (h ⟨b,hb⟩))⟩
+  obtain ⟨j,hj⟩ := hroot
+  let B : Set (K j) := {t | Node.inner j t∈M}
+  have transport (k : J) (t : K k) (e : j=k) (ht : Node.inner k t∈M) :
+      Node.inner k t∈Join j B := by
+    cases e
+    exact inner_mem_join.mpr ht
+  have he : M=Join j B := by
+    ext a
+    constructor
+    · intro ha
+      have hc := hM.1 a ha (Node.root j) hj
+      cases a with
+      | root k =>
+        rcases hc with h | h
+        · exact Or.inl (congrArg Node.root (show k=j from h))
+        · exact Or.inl (congrArg Node.root (show j=k from h).symm)
+      | inner k t =>
+        rcases hc with h | h
+        · exact False.elim h
+        · exact transport k t h ha
+    · intro ha
+      rcases ha with he' | ⟨t,ht,he'⟩
+      · exact he'.symm ▸ hj
+      · exact he' ▸ (show Node.inner j t∈M from ht)
+  refine ⟨j,B,⟨?_,?_⟩,he⟩
+  · intro s hs t ht
+    rcases hM.1 (Node.inner j s) hs (Node.inner j t) ht with h | h
+    · exact Or.inl (inner_le.mp h)
+    · exact Or.inr (inner_le.mp h)
+  · intro t
+    rcases hM.2 (Node.inner j t) with h | ⟨a,ha,hn⟩
+    · exact Or.inl h
+    · rw [he] at ha
+      rcases ha with he' | ⟨s,hs,he'⟩
+      · rw [he'] at hn
+        exact False.elim (hn (Or.inr rfl))
+      · rw [← he'] at hn
+        refine Or.inr ⟨s,hs,?_⟩
+        rintro (h | h)
+        · exact hn (Or.inl (inner_le.mpr h))
+        · exact hn (Or.inr (inner_le.mpr h))
+
+#print axioms orderedTree
+#print axioms join_maximal
+#print axioms maximal_join
+end BranchCategory.Graft
+
+
+namespace BranchCategory.Graft
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+variable {J : Type} {K : J → Type} [∀ j, PartialOrder (K j)]
+
+omit [∀ j, PartialOrder (K j)] in
+theorem root_mem_join {j k : J} {M : Set (K k)} :
+    Node.root j∈Join k M ↔ j=k := by
+  constructor
+  · rintro (he | ⟨t,ht,he⟩)
+    · exact Node.root.inj he
+    · cases he
+  · intro he
+    exact Or.inl (congrArg Node.root he)
+
+noncomputable def joinEquiv [Nonempty J] :
+    (Σ j : J, {M : Set (K j) // MaxChain M}) ≃ {M : Set (Node K) // MaxChain M} :=
+  Equiv.ofBijective (fun p => ⟨Join p.1 p.2.val,join_maximal p.1 _ p.2.property⟩) (by
+    constructor
+    · intro p q he
+      rcases p with ⟨j,B⟩
+      rcases q with ⟨k,C⟩
+      have he' : Join j B.val=Join k C.val := congrArg Subtype.val he
+      have hjk : j=k := root_mem_join.mp (he' ▸ (show Node.root j∈Join j B.val from Or.inl rfl))
+      subst k
+      have hBC : B=C := Subtype.ext (by
+        ext t
+        rw [← inner_mem_join,he',inner_mem_join])
+      subst C
+      rfl
+    · intro M
+      obtain ⟨j,B,hB,he⟩ := maximal_join M.val M.property
+      exact ⟨⟨j,⟨B,hB⟩⟩,Subtype.ext he.symm⟩)
+
+section Ordered
+variable [LinearOrder J]
+
+theorem join_lex_distinct (L : ∀ j, K j → K j → Prop)
+    {j k : J} (hne : j≠k) (M : Set (K j)) (N : Set (K k)) :
+    BranchLex (Lex L) (Join j M) (Join k N) ↔ j<k := by
+  constructor
+  · rintro ⟨a,ha,b,hb,hs,hl⟩
+    rcases ha with rfl | ⟨t,ht,rfl⟩ <;> rcases hb with rfl | ⟨u,hu,rfl⟩
+    · exact hl
+    · exact False.elim hl
+    · exact False.elim hl
+    · exact False.elim (hne (inner_sibling_same hs))
+  · intro h
+    exact ⟨Node.root j,Or.inl rfl,Node.root k,Or.inl rfl,root_sibling hne,h⟩
+
+theorem join_lex_same (L : ∀ j, K j → K j → Prop)
+    (j : J) (M N : Set (K j)) :
+    BranchLex (Lex L) (Join j M) (Join j N) ↔ BranchLex (L j) M N := by
+  constructor
+  · rintro ⟨a,ha,b,hb,hs,hl⟩
+    rcases ha with rfl | ⟨t,ht,rfl⟩ <;> rcases hb with rfl | ⟨u,hu,rfl⟩
+    · exact False.elim (hs.1 rfl)
+    · exact False.elim hl
+    · exact False.elim hl
+    · exact ⟨t,ht,u,hu,inner_sibling_iff.mp hs,(inner_lex L).mp hl⟩
+  · rintro ⟨t,ht,u,hu,hs,hl⟩
+    exact ⟨Node.inner j t,inner_mem_join.mpr ht,Node.inner j u,inner_mem_join.mpr hu,
+      inner_sibling_iff.mpr hs,(inner_lex L).mpr hl⟩
+
+/-- Unlike the two-level quotient theorem, a fiber may contain
+the whole original order: only its internal sibling orders matter. -/
+theorem no_copy (A : Set ℝ) (hne : A.Nonempty) (L : ∀ j, K j → K j → Prop)
+    (hJ : ¬ ConvexQuotient.EmbedsIndex A J)
+    (hK : ∀ j, NoSiblingCopy A (L j)) : NoSiblingCopy A (Lex L) := by
+  classical
+  rintro ⟨f,hf,hs,ho⟩
+  obtain ⟨x,hx⟩ := hne
+  let a : A := ⟨x,hx⟩
+  cases he : f a with
+  | root j =>
+    have hw (y : A) : ∃ k, f y=Node.root k := by
+      by_cases hy : y=a
+      · exact ⟨j,hy ▸ he⟩
+      · have hh := hs y a hy
+        rw [he] at hh
+        cases hy' : f y with
+        | root k => exact ⟨k,rfl⟩
+        | inner k t =>
+          rw [hy'] at hh
+          exact False.elim (root_inner_not_sibling j k t ⟨hh.1.symm,fun v => (hh.2 v).symm⟩)
+    choose g hg using hw
+    apply hJ
+    refine ⟨g,fun y z h => hf ((hg y).trans ((congrArg Node.root h).trans (hg z).symm)),?_⟩
+    intro y z
+    rw [ho y z,hg y,hg z]
+    rfl
+  | inner j t =>
+    have hw (y : A) : ∃ u : K j, f y=Node.inner j u := by
+      by_cases hy : y=a
+      · exact ⟨t,hy ▸ he⟩
+      · have hh := hs y a hy
+        rw [he] at hh
+        cases hy' : f y with
+        | root k =>
+          rw [hy'] at hh
+          exact False.elim (root_inner_not_sibling k j t hh)
+        | inner k u =>
+          rw [hy'] at hh
+          have hkj := inner_sibling_same hh
+          subst k
+          exact ⟨u,rfl⟩
+    choose g hg using hw
+    apply hK j
+    refine ⟨g,fun y z h => hf ((hg y).trans ((congrArg (Node.inner j) h).trans (hg z).symm)),?_,?_⟩
+    · intro y z hn
+      have hh := hs y z hn
+      rw [hg y,hg z] at hh
+      exact inner_sibling_iff.mp hh
+    · intro y z
+      rw [ho y z,hg y,hg z,inner_lex]
+
+def Fiber {A : Set ℝ} (q : A → J) (j : J) := {x : A // q x=j}
+
+noncomputable def fiberEquiv {A : Set ℝ} (q : A → J)
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M}) :
+    A ≃ Σ j : J, {M : Set (K j) // MaxChain M} where
+  toFun x := ⟨q x,f (q x) ⟨x,rfl⟩⟩
+  invFun p := ((f p.1).symm p.2).val
+  left_inv x := by simp
+  right_inv p := by
+    obtain ⟨j,M⟩ := p
+    let x := (f j).symm M
+    have hj : q x.val=j := x.property
+    refine Sigma.ext hj ?_
+    have hx : HEq (f (q x.val) ⟨x.val,rfl⟩) (f j x) := by
+      obtain ⟨y,hy⟩ := x
+      dsimp at hj ⊢
+      subst j
+      rfl
+    exact hx.trans (heq_of_eq ((f j).apply_symm_apply M))
+
+/-- Grafting ordered branch representations across arbitrary convex
+quotients preserves the exact order and realizes every maximal branch. -/
+theorem representation {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
+    (hm : Monotone q) (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j))
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M})
+    (hord : ∀ j (x y : Fiber q j), x.val.val<y.val.val ↔
+      BranchLex (L j) (f j x).val (f j y).val) :
+    OrderedRepresentation A (Node K) (Lex L) := by
+  classical
+  obtain ⟨a,ha⟩ := hne
+  letI : Nonempty J := ⟨q ⟨a,ha⟩⟩
+  refine ⟨orderedTree L hT,(fiberEquiv q f).trans joinEquiv,?_⟩
+  intro x y
+  change x.val<y.val ↔ BranchLex (Lex L)
+    (Join (q x) (f (q x) ⟨x,rfl⟩).val) (Join (q y) (f (q y) ⟨y,rfl⟩).val)
+  by_cases he : q x=q y
+  · have h := hord (q x) ⟨x,rfl⟩ ⟨y,he.symm⟩
+    have hJoin : ∀ j k : J, ∀ hj : q y=j, ∀ hk : q y=k,
+        Join j (f j ⟨y,hj⟩).val = Join k (f k ⟨y,hk⟩).val := by
+      intro j k hj hk
+      cases hj
+      cases hk
+      rfl
+    rw [hJoin (q y) (q x) rfl he.symm,join_lex_same]
+    exact h
+  · rw [join_lex_distinct L he]
+    constructor
+    · intro hxy
+      exact lt_of_le_of_ne (hm hxy.le) he
+    · intro hxy
+      exact lt_of_not_ge (fun hn => (not_lt_of_ge (hm hn)) hxy)
+
+/-- General P28 composition theorem. Neither the number of fibers
+nor their cardinalities need be countable. -/
+theorem P28_graft {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
+    (hm : Monotone q) (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j))
+    (f : ∀ j, Fiber q j ≃ {M : Set (K j) // MaxChain M})
+    (hord : ∀ j (x y : Fiber q j), x.val.val<y.val.val ↔
+      BranchLex (L j) (f j x).val (f j y).val)
+    (hJ : ¬ ConvexQuotient.EmbedsIndex A J)
+    (hK : ∀ j, NoSiblingCopy A (L j)) :
+    ∃ (I : Type) (_ : PartialOrder I) (R : I → I → Prop),
+      OrderedRepresentation A I R ∧ NoSiblingCopy A R :=
+  ⟨Node K,inferInstance,Lex L,representation q hne hm L hT f hord,no_copy A hne L hJ hK⟩
+
+end Ordered
+#print axioms joinEquiv
+#print axioms no_copy
+#print axioms representation
+#print axioms P28_graft
+end BranchCategory.Graft
+
+
+namespace DiagonalRepair
+open Set Topology HereditaryCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X]
+
+/-- Usual small diagonal, expressed for arbitrary uncountable sets.
+This is equivalent to the omega-one formulation by taking a subset
+of cardinality aleph-one. -/
+def SmallDiag (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ P : Set (X×X), (∀ p∈P, p.1≠p.2) → ¬ P.Countable →
+    ∃ W : Set (X×X), IsOpen W ∧ (∀ x : X, (x,x)∈W) ∧ ¬ (P \ W).Countable
+
+def ConvexCover (U : Set (Set X)) : Prop :=
+  (∀ V∈U, IsOpen V ∧ OrdConnected V) ∧ ∀ x : X, ∃ V∈U, x∈V
+
+def Separated (U : Set (Set X)) (p : X×X) : Prop :=
+  ∀ V∈U, ¬ (p.1∈V ∧ p.2∈V)
+
+theorem countable_separation (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1≠p.2) (hn : ¬ P.Countable) :
+    ∃ U : Set (Set X), ConvexCover U ∧ U.Countable ∧
+      ¬ {p∈P | Separated U p}.Countable := by
+  classical
+  obtain ⟨W,hW,hdiag,hWc⟩ := hS P hP hn
+  let V : Set (Set X) := {O | IsOpen O ∧ OrdConnected O ∧ O ×ˢ O⊆W}
+  have hcov (x : X) : ∃ O∈V, x∈O := by
+    obtain ⟨B,hB,C,hC,hsub⟩ := mem_nhds_prod_iff.mp (hW.mem_nhds (hdiag x))
+    obtain ⟨D,hDB,hDo,hxD⟩ := mem_nhds_iff.mp hB
+    obtain ⟨E,hEC,hEo,hxE⟩ := mem_nhds_iff.mp hC
+    obtain ⟨O,hO,hxO,hsub',hconv⟩ := hGO.2 x (D∩E) (hDo.inter hEo) ⟨hxD,hxE⟩
+    refine ⟨O,⟨hO,hconv,?_⟩,hxO⟩
+    rintro ⟨a,b⟩ ⟨ha,hb⟩
+    exact hsub ⟨hDB (hsub' ha).1,hEC (hsub' hb).2⟩
+  obtain ⟨U,hUV,hUc,hU⟩ := hL V (fun O hO => hO.1) (fun x _ => hcov x)
+  refine ⟨U,⟨fun O hO => ⟨(hUV hO).1,(hUV hO).2.1⟩,fun x => hU x (mem_univ x)⟩,hUc,?_⟩
+  intro hc
+  apply hWc
+  apply hc.mono
+  rintro p ⟨hp,hpW⟩
+  exact ⟨hp,fun O hO h => hpW ((hUV hO).2.2 h)⟩
+
+/-- A family of genuinely disjoint ordered intervals cannot be
+uncountable: a convex cover member separates at most one of them
+in the same orientation. This also handles adjacent pairs. -/
+theorem separated_intervals_countable (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1<p.2)
+    (hd : ∀ p∈P, ∀ q∈P, p≠q → p.2≤q.1 ∨ q.2≤p.1) :
+    P.Countable := by
+  classical
+  by_contra hn
+  obtain ⟨U,hU,hUc,hbad⟩ := countable_separation hGO hL hS P
+    (fun p hp => (hP p hp).ne) hn
+  let B (V : Set X) := {p∈P | Separated U p ∧ p.1∈V}
+  have hB (V : U) : (B V.val).Countable := by
+    apply Set.Subsingleton.countable
+    intro p hp q hq
+    by_contra hne
+    rcases hd p hp.1 q hq.1 hne with h | h
+    · exact hp.2.1 V.val V.property ⟨hp.2.2,
+        (hU.1 V.val V.property).2.out hp.2.2 hq.2.2 ⟨(hP p hp.1).le,h⟩⟩
+    · exact hq.2.1 V.val V.property ⟨hq.2.2,
+        (hU.1 V.val V.property).2.out hq.2.2 hp.2.2 ⟨(hP q hq.1).le,h⟩⟩
+  letI : Countable U := hUc.to_subtype
+  apply hbad
+  apply (Set.countable_iUnion hB).mono
+  rintro p ⟨hp,hsep⟩
+  obtain ⟨V,hV,hpV⟩ := hU.2 p.1
+  exact mem_iUnion.mpr ⟨⟨V,hV⟩,hp,hsep,hpV⟩
+
+/-- Maximal disjoint *closed* interval carriers give cofinal and
+coinitial countable probes for every subset of the order. No
+separability, topology on the subset, or transfinite recursion. -/
+theorem countable_cut_probes (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (A : Set X) :
+    ∃ D E : Set X, D⊆A ∧ E⊆A ∧ D.Countable ∧ E.Countable ∧
+      (∀ x∈A, ∃ d∈D, x≤d) ∧ (∀ x∈A, ∃ e∈E, e≤x) := by
+  classical
+  let S : Set (Set X) := {U | ∃ a∈A, ∃ b∈A, a<b ∧ U=Icc a b}
+  obtain ⟨M,hM,hd,hm⟩ := OrderedCategory.maximal_disjoint S (fun U hU => by
+    obtain ⟨a,_,b,_,hab,rfl⟩ := hU
+    exact ⟨a,le_rfl,hab.le⟩)
+  have hw (V : M) : ∃ a∈A, ∃ b∈A, a<b ∧ V.val=Icc a b := hM V.property
+  choose a ha b hb hab he using hw
+  let P : Set (X×X) := range (fun V : M => (a V,b V))
+  have hPc : P.Countable := by
+    apply separated_intervals_countable hGO hL hS P
+    · rintro p ⟨V,rfl⟩
+      exact hab V
+    · rintro p ⟨V,rfl⟩ q ⟨W,rfl⟩ hn
+      have hne : V≠W := fun h => hn (congrArg (fun V : M => (a V,b V)) h)
+      have hdis := hd V.property W.property (fun h => hne (Subtype.ext h))
+      rw [he V,he W] at hdis
+      by_contra h
+      have hv : a V < b W := lt_of_not_ge (fun h' => h (Or.inr h'))
+      have hw' : a W < b V := lt_of_not_ge (fun h' => h (Or.inl h'))
+      rcases le_total (a V) (a W) with hl | hl
+      · exact Set.disjoint_left.mp hdis ⟨hl,hw'.le⟩ ⟨le_rfl,(hab W).le⟩
+      · exact Set.disjoint_left.mp hdis ⟨le_rfl,(hab V).le⟩ ⟨hl,hv.le⟩
+  letI : Countable P := hPc.to_subtype
+  let g : M → P := fun V => ⟨(a V,b V),⟨V,rfl⟩⟩
+  have hg : Function.Injective g := by
+    intro V W h
+    have h' : (a V,b V) = (a W,b W) := congrArg Subtype.val h
+    apply Subtype.ext
+    have ha' : a V = a W := congrArg Prod.fst h'
+    have hb' : b V = b W := congrArg Prod.snd h'
+    calc
+      V.val = Icc (a V) (b V) := he V
+      _ = Icc (a W) (b W) := congrArg₂ Icc ha' hb'
+      _ = W.val := (he W).symm
+  letI : Countable M := hg.countable
+  let D := range b
+  let E := range a
+  have hDA : D⊆A := by rintro x ⟨V,rfl⟩; exact hb V
+  have hEA : E⊆A := by rintro x ⟨V,rfl⟩; exact ha V
+  have hright : ∃ R⊆A, R.Countable ∧ ∀ x∈A, ∃ y∈R, x≤y := by
+    by_cases hmax : ∃ x∈A, ∀ y∈A, y≤x
+    · obtain ⟨x,hx,hmax⟩ := hmax
+      exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmax y hy⟩⟩
+    · refine ⟨D,hDA,Set.countable_range _,?_⟩
+      intro x hx
+      apply Classical.byContradiction
+      intro h
+      have hex : ∃ y∈A, x<y := by
+        apply Classical.byContradiction
+        intro hn
+        exact hmax ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨y,hy,hxy⟩ := hex
+      obtain ⟨V,hV,hnd⟩ := hm (Icc x y) ⟨x,hx,y,hy,hxy,rfl⟩
+      let t : M := ⟨V,hV⟩
+      have ht : b t<x := lt_of_not_ge (fun h' => h ⟨b t,⟨t,rfl⟩,h'⟩)
+      apply hnd
+      rw [show V=Icc (a t) (b t) from he t]
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hz.1.trans hz'.2)) ht)
+  have hleft : ∃ R⊆A, R.Countable ∧ ∀ x∈A, ∃ y∈R, y≤x := by
+    by_cases hmin : ∃ x∈A, ∀ y∈A, x≤y
+    · obtain ⟨x,hx,hmin⟩ := hmin
+      exact ⟨{x},singleton_subset_iff.mpr hx,Set.countable_singleton _,fun y hy => ⟨x,rfl,hmin y hy⟩⟩
+    · refine ⟨E,hEA,Set.countable_range _,?_⟩
+      intro x hx
+      apply Classical.byContradiction
+      intro h
+      have hex : ∃ y∈A, y<x := by
+        apply Classical.byContradiction
+        intro hn
+        exact hmin ⟨x,hx,fun z hz => le_of_not_gt (fun h' => hn ⟨z,hz,h'⟩)⟩
+      obtain ⟨y,hy,hyx⟩ := hex
+      obtain ⟨V,hV,hnd⟩ := hm (Icc y x) ⟨y,hy,x,hx,hyx,rfl⟩
+      let t : M := ⟨V,hV⟩
+      have ht : x<a t := lt_of_not_ge (fun h' => h ⟨a t,⟨t,rfl⟩,h'⟩)
+      apply hnd
+      rw [show V=Icc (a t) (b t) from he t]
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hz'.1.trans hz.2)) ht)
+  obtain ⟨R,hRA,hRc,hR⟩ := hright
+  obtain ⟨Q,hQA,hQc,hQ⟩ := hleft
+  exact ⟨R,Q,hRA,hQA,hRc,hQc,hR,hQ⟩
+
+def LowerHull (V : Set X) : Set X := {x | ∃ y∈V, x≤y}
+
+/-- Every pair separated by a countable convex cover admits a
+separating *ray* certificate from one fixed countable family. -/
+theorem countable_ray_certificates (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (U : Set (Set X)) (hU : ConvexCover U) (hUc : U.Countable) :
+    ∃ B : Set (X×X), B.Countable ∧ (∀ q∈B, q.1<q.2) ∧
+      ∀ p : X×X, p.1<p.2 → Separated U p →
+      ∃ q∈B, p.1≤q.1 ∧ q.2≤p.2 := by
+  classical
+  have hD (V : U) := countable_cut_probes hGO hL hS (LowerHull V.val)
+  have hE (V : U) := countable_cut_probes hGO hL hS (LowerHull V.val)ᶜ
+  choose D D' hDA hD'A hDc hD'c hDco hD'co using hD
+  choose E' E hE'A hEA hE'c hEc hE'co hEco using hE
+  let B := ⋃ V : U, (D V ×ˢ E V)
+  letI : Countable U := hUc.to_subtype
+  have hBc : B.Countable := Set.countable_iUnion (fun V => (hDc V).prod (hEc V))
+  refine ⟨B,hBc,?_,?_⟩
+  · intro q hq
+    obtain ⟨V,hq⟩ := mem_iUnion.mp hq
+    have h1 := hDA V hq.1
+    have h2 := hEA V hq.2
+    obtain ⟨z,hz,hqz⟩ := h1
+    exact lt_of_not_ge (fun h => h2 ⟨z,hz,h.trans hqz⟩)
+  · intro p hp hsep
+    obtain ⟨V,hV,hpV⟩ := hU.2 p.1
+    let v : U := ⟨V,hV⟩
+    have hx : p.1∈LowerHull V := ⟨p.1,hpV,le_rfl⟩
+    have hy : p.2∈(LowerHull V)ᶜ := by
+      rintro ⟨z,hz,hpz⟩
+      exact hsep V hV ⟨hpV,(hU.1 V hV).2.out hpV hz ⟨hp.le,hpz⟩⟩
+    obtain ⟨d,hd,hpd⟩ := hDco v p.1 hx
+    obtain ⟨e,he,hep⟩ := hEco v p.2 hy
+    exact ⟨(d,e),mem_iUnion.mpr ⟨v,hd,he⟩,hpd,hep⟩
+
+theorem uncountable_ray_crossing (hGO : ConvexLocal X)
+    (hL : LindelofTrace (univ : Set X)) (hS : SmallDiag X)
+    (P : Set (X×X)) (hP : ∀ p∈P, p.1<p.2) (hn : ¬ P.Countable) :
+    ∃ a b : X, a<b ∧ ¬ {p∈P | p.1≤a ∧ b≤p.2}.Countable := by
+  classical
+  obtain ⟨U,hU,hUc,hbad⟩ := countable_separation hGO hL hS P
+    (fun p hp => (hP p hp).ne) hn
+  obtain ⟨B,hBc,hB,hcert⟩ := countable_ray_certificates hGO hL hS U hU hUc
+  by_contra hn'
+  letI : Countable B := hBc.to_subtype
+  have hc (q : B) : {p∈P | p.1≤q.val.1 ∧ q.val.2≤p.2}.Countable := by
+    by_contra h
+    exact hn' ⟨q.val.1,q.val.2,hB _ q.property,h⟩
+  apply hbad
+  apply (Set.countable_iUnion hc).mono
+  rintro p ⟨hp,hsep⟩
+  obtain ⟨q,hq,hpq⟩ := hcert p (hP p hp) hsep
+  exact mem_iUnion.mpr ⟨⟨q,hq⟩,hp,hpq⟩
+
+/-- An order-only consequence of small diagonal plus Lindelof.
+It holds in any topology making the strict rays open. -/
+theorem ray_crossing_smallDiag (hR : ∀ x : X, IsOpen (Ioi x) ∧ IsOpen (Iio x))
+    (h : ∀ P : Set (X×X), (∀ p∈P, p.1<p.2) → ¬ P.Countable →
+      ∃ a b : X, a<b ∧ ¬ {p∈P | p.1≤a ∧ b≤p.2}.Countable) :
+    SmallDiag X := by
+  classical
+  intro P hP hn
+  let A := {p∈P | p.1<p.2}
+  let B := {p∈P | p.2<p.1}
+  have hcov : P⊆A∪B := fun p hp => (lt_or_gt_of_ne (hP p hp)).elim
+    (fun h => Or.inl ⟨hp,h⟩) (fun h => Or.inr ⟨hp,h⟩)
+  have hW (a b : X) (hab : a<b) :
+      ∃ W : Set (X×X), IsOpen W ∧ (∀ x : X, (x,x)∈W) ∧
+        ∀ p : X×X, (p.1≤a ∧ b≤p.2) ∨ (p.2≤a ∧ b≤p.1) → p∉W := by
+    let W := (Iio b ×ˢ Iio b) ∪ (Ioi a ×ˢ Ioi a)
+    refine ⟨W,((hR b).2.prod (hR b).2).union ((hR a).1.prod (hR a).1),?_,?_⟩
+    · intro x
+      rcases lt_or_ge x b with h | h
+      · exact Or.inl ⟨h,h⟩
+      · exact Or.inr ⟨hab.trans_le h,hab.trans_le h⟩
+    · intro p hp hw
+      rcases hp with hp | hp <;> rcases hw with hw | hw
+      · exact not_lt_of_ge hp.2 hw.2
+      · exact not_lt_of_ge hp.1 hw.1
+      · exact not_lt_of_ge hp.2 hw.1
+      · exact not_lt_of_ge hp.1 hw.2
+  by_cases hA : A.Countable
+  · have hB : ¬ B.Countable := fun hb => hn ((hA.union hb).mono hcov)
+    let C := Prod.swap '' B
+    have hC : ¬ C.Countable := by
+      intro hc
+      apply hB
+      apply (hc.image Prod.swap).mono
+      intro p hp
+      exact ⟨p.swap,⟨p,hp,rfl⟩,by cases p; rfl⟩
+    obtain ⟨a,b,hab,hc⟩ := h C (by rintro _ ⟨p,hp,rfl⟩; exact hp.2) hC
+    obtain ⟨W,hWo,hWd,hsep⟩ := hW a b hab
+    refine ⟨W,hWo,hWd,?_⟩
+    intro hp
+    apply hc
+    apply (hp.image Prod.swap).mono
+    rintro q ⟨⟨p,hp,rfl⟩,hq⟩
+    exact ⟨p,⟨hp.1,hsep p (Or.inr hq)⟩,rfl⟩
+  · obtain ⟨a,b,hab,hc⟩ := h A (fun p hp => hp.2) hA
+    obtain ⟨W,hWo,hWd,hsep⟩ := hW a b hab
+    refine ⟨W,hWo,hWd,?_⟩
+    intro hp
+    apply hc
+    apply hp.mono
+    intro p hmem
+    exact ⟨hmem.1.1,hsep p (Or.inl hmem.2)⟩
+
+omit [TopologicalSpace X] in
+/-- P27 bridge: small diagonal descends to the coarser order
+topology under Lindelof, without assuming CCC of the GO topology. -/
+theorem P27_order_topology [tGO : TopologicalSpace X]
+    (hGO : @ConvexLocal X _ tGO)
+    (hL : @LindelofTrace X tGO univ) (hS : @SmallDiag X tGO) :
+    @SmallDiag X (Preorder.topology X) ∧
+      @LindelofTrace X (Preorder.topology X) univ := by
+  have hcross := @uncountable_ray_crossing X _ tGO hGO hL hS
+  let t : TopologicalSpace X := Preorder.topology X
+  have ht : ∀ V : Set X, @IsOpen X t V → @IsOpen X tGO V := by
+    intro V hv
+    change TopologicalSpace.GenerateOpen _ V at hv
+    induction hv with
+    | basic U hU =>
+      rcases hU with ⟨a,rfl | rfl⟩
+      · exact (hGO.1 a).1
+      · exact (hGO.1 a).2
+    | univ => exact @isOpen_univ X tGO
+    | inter U W hU hW ihU ihW => exact @IsOpen.inter X tGO U W ihU ihW
+    | sUnion S hS ih => exact @isOpen_sUnion X tGO S ih
+  constructor
+  · letI : TopologicalSpace X := t
+    letI : OrderTopology X := ⟨rfl⟩
+    exact @ray_crossing_smallDiag X _ t (fun x => ⟨isOpen_Ioi,isOpen_Iio⟩) hcross
+  · intro U hU hcov
+    exact hL U (fun V hV => ht V (hU V hV)) hcov
+
+#print axioms countable_separation
+#print axioms separated_intervals_countable
+#print axioms countable_cut_probes
+#print axioms countable_ray_certificates
+#print axioms uncountable_ray_crossing
+#print axioms ray_crossing_smallDiag
+#print axioms P27_order_topology
+end DiagonalRepair
