@@ -1014,3 +1014,161 @@ theorem layer_propertyA [T1Space X]
 #print axioms layered_absolute_star
 #print axioms layer_propertyA
 end LayeredRepair
+
+
+namespace FiniteConflict
+open Set Topology
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {I : Type u}
+
+/-- Finite directed conflicts of bounded out-degree have a vertex
+with at most twice that many undirected conflicts. -/
+theorem low_incoming [DecidableEq I] (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ d)
+    (S : Finset I) (hne : S.Nonempty) :
+    ∃ x∈S, (S.filter (fun y => x∈F y)).card ≤ d := by
+  classical
+  by_contra hn
+  push_neg at hn
+  have hsum : (∑ x ∈ S, (S.filter (fun y => x∈F y)).card) ≤ S.card*d := by
+    calc
+      _ = ∑ y ∈ S, (S.filter (fun x => x∈F y)).card := by
+        simp only [Finset.card_filter]
+        rw [Finset.sum_comm]
+      _ ≤ ∑ _y ∈ S, d := Finset.sum_le_sum (fun y _ =>
+        le_trans (Finset.card_le_card (fun x hx => (Finset.mem_filter.mp hx).2)) (hb y))
+      _ = S.card*d := by simp
+  have hsum' : S.card*(d+1) ≤ ∑ x ∈ S, (S.filter (fun y => x∈F y)).card := by
+    calc
+      _ = ∑ _x ∈ S, (d+1) := by simp
+      _ ≤ _ := Finset.sum_le_sum (fun x hx => hn x hx)
+  have hpos := Finset.card_pos.mpr hne
+  rw [Nat.mul_succ] at hsum'
+  omega
+
+theorem finite_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ d)
+    (S : Finset I) :
+    ∃ c : I → Fin (2*d+1), ∀ x∈S, ∀ y∈S, x≠y → y∈F x → c x≠c y := by
+  classical
+  refine Finset.strongInductionOn S ?_
+  intro S ih
+  ·
+    by_cases hS : S.Nonempty
+    · obtain ⟨x,hx,hdeg⟩ := low_incoming F d hb S hS
+      obtain ⟨c,hc⟩ := ih (S.erase x) (Finset.erase_ssubset hx)
+      let N := F x ∪ S.filter (fun y => x∈F y)
+      have hN : N.card ≤ 2*d := by
+        calc
+          N.card ≤ (F x).card + (S.filter (fun y => x∈F y)).card :=
+            Finset.card_union_le _ _
+          _ ≤ 2*d := by have := hb x; omega
+      have hw : ∃ k : Fin (2*d+1), k∉N.image c := by
+        by_contra hn
+        push_neg at hn
+        have hle : (Finset.univ : Finset (Fin (2*d+1))).card ≤ (N.image c).card :=
+          Finset.card_le_card (fun k _ => hn k)
+        have hle' := Finset.card_image_le (s := N) (f := c)
+        simp at hle
+        omega
+      obtain ⟨k,hk⟩ := hw
+      refine ⟨Function.update c x k,?_⟩
+      intro a ha z hz hne hF
+      by_cases hax : a=x
+      · subst a
+        rw [Function.update_self,Function.update_of_ne hne.symm]
+        intro he
+        apply hk
+        exact Finset.mem_image.mpr ⟨z,Finset.mem_union_left _ hF,he.symm⟩
+      · by_cases hzx : z=x
+        · subst z
+          rw [Function.update_of_ne hax,Function.update_self]
+          intro he
+          apply hk
+          exact Finset.mem_image.mpr ⟨a,Finset.mem_union_right _
+            (Finset.mem_filter.mpr ⟨ha,hF⟩),he⟩
+        · rw [Function.update_of_ne hax,Function.update_of_ne hzx]
+          exact hc a (Finset.mem_erase.mpr ⟨hax,ha⟩) z (Finset.mem_erase.mpr ⟨hzx,hz⟩) hne hF
+    · exact ⟨fun _ => 0,fun x hx => False.elim (hS ⟨x,hx⟩)⟩
+
+/-- Compactness of finite-valued assignments transfers finite
+colorability to arbitrary cardinality. -/
+theorem bounded_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤ d) :
+    ∃ c : I → Fin (2*d+1), ∀ x y, x≠y → y∈F x → c x≠c y := by
+  classical
+  let C := Fin (2*d+1)
+  letI : TopologicalSpace C := ⊥
+  letI : DiscreteTopology C := ⟨rfl⟩
+  letI : CompactSpace C := Finite.compactSpace
+  let U (p : I×I) : Set (I → C) :=
+    {c | p.1≠p.2 ∧ p.2∈F p.1 ∧ c p.1=c p.2}
+  have hU (p : I×I) : IsOpen (U p) := by
+    by_cases h : p.1≠p.2 ∧ p.2∈F p.1
+    · have he : U p = ⋃ k : C, {c : I → C | c p.1=k} ∩ {c : I → C | c p.2=k} := by
+        ext c
+        constructor
+        · intro hc
+          exact mem_iUnion.mpr ⟨c p.2,hc.2.2,rfl⟩
+        · intro hc
+          obtain ⟨k,h1,h2⟩ := mem_iUnion.mp hc
+          exact ⟨h.1,h.2,h1.trans h2.symm⟩
+      rw [he]
+      apply isOpen_iUnion
+      intro k
+      change IsOpen (((fun c : I → C => c p.1) ⁻¹' ({k} : Set C)) ∩
+        ((fun c : I → C => c p.2) ⁻¹' ({k} : Set C)))
+      exact ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.1)).inter
+        ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.2))
+    · have he : U p=∅ := by
+        ext c
+        exact ⟨fun hc => False.elim (h ⟨hc.1,hc.2.1⟩),fun hc => False.elim hc⟩
+      rw [he]
+      exact isOpen_empty
+  apply Classical.byContradiction
+  intro hn
+  have hcov : (univ : Set (I → C)) ⊆ ⋃ p, U p := by
+    intro c _
+    apply Classical.byContradiction
+    intro h
+    apply hn
+    refine ⟨c,?_⟩
+    intro x y hxy hy hEq
+    exact h (mem_iUnion.mpr ⟨(x,y),hxy,hy,hEq⟩)
+  obtain ⟨G,hG⟩ := isCompact_univ.elim_finite_subcover U hU hcov
+  let S := G.image Prod.fst ∪ G.image Prod.snd
+  obtain ⟨c,hc⟩ := finite_color F d hb S
+  obtain ⟨p,hp⟩ := mem_iUnion.mp (hG (mem_univ c))
+  obtain ⟨hpG,hu⟩ := mem_iUnion.mp hp
+  exact hc p.1 (Finset.mem_union_left _ (Finset.mem_image.mpr ⟨p,hpG,rfl⟩))
+    p.2 (Finset.mem_union_right _ (Finset.mem_image.mpr ⟨p,hpG,rfl⟩))
+    hu.1 hu.2.1 hu.2.2
+
+/-- Countably many free classes for an arbitrary finite-valued
+set mapping. This is the combinatorial core of the layer model. -/
+theorem countable_free_color (F : I → Finset I) :
+    ∃ c : I → ℕ×ℕ, ∀ x y, x≠y → y∈F x → c x≠c y := by
+  classical
+  let G (d : ℕ) (x : I) := if (F x).card ≤ d then F x else ∅
+  have hG (d : ℕ) (x : I) : (G d x).card ≤ d := by
+    dsimp [G]
+    split_ifs with h
+    · exact h
+    · simp
+  choose c hc using fun d => bounded_color (G d) d (hG d)
+  refine ⟨fun x => ((F x).card,(c (F x).card x).val),?_⟩
+  intro x y hxy hy he
+  have h1 := congrArg Prod.fst he
+  have h2 := congrArg Prod.snd he
+  change (F x).card = (F y).card at h1
+  change (c (F x).card x).val = (c (F y).card y).val at h2
+  have hmem : y∈G (F x).card x := by simp [G,hy]
+  apply hc (F x).card x y hxy hmem
+  apply Fin.ext
+  exact h2.trans (congrArg (fun n => (c n y).val) h1.symm)
+
+#print axioms low_incoming
+#print axioms finite_color
+#print axioms bounded_color
+#print axioms countable_free_color
+end FiniteConflict
