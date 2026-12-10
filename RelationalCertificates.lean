@@ -11799,3 +11799,65 @@ end Tetra
 #print axioms hit_dp_optimal
 #print axioms joint_minimum
 end PersistenceCertificates.Joint
+
+
+namespace PersistenceCertificates.Joint
+open Set
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+variable {P V : Type} [PartialOrder P] [Fintype P] [DecidableEq P] [LinearOrder V]
+
+omit [Fintype P] in
+theorem tight_read_iff {l u f g : P → V} (hf : Admissible l u f)
+    (S : Finset P) :
+    Admissible (tight l f S) (tight u f S) g ↔
+    Admissible l u g ∧ ∀ p∈S, g p=f p := by
+  constructor
+  · intro h
+    have he : ∀ p∈S, g p=f p := by
+      intro p hp
+      have hh := h.2 p
+      simp only [tight,if_pos hp] at hh
+      exact le_antisymm hh.2 hh.1
+    refine ⟨⟨h.1,fun p => ?_⟩,he⟩
+    by_cases hp : p∈S
+    · rw [he p hp]
+      exact hf.2 p
+    · simpa [tight,hp] using h.2 p
+  · rintro ⟨h,he⟩
+    refine ⟨h.1,fun p => ?_⟩
+    by_cases hp : p∈S
+    · simp [tight,hp,he p hp]
+    · simpa [tight,hp] using h.2 p
+
+/-- The dual graph and its filling interpretation are explicit.
+No simplicial homology or boundary operator is postulated internally. -/
+theorem joint_dual_minimum {l u f : P → V} (hf : Admissible l u f)
+    {F : Type} [Fintype F] (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (z : Fin 3 → F → F → Bool) (face : F → P)
+    (Fills : Fin 3 → Set P → Prop)
+    (bridge : ∀ i K, Fills i K ↔ DualFills adj (z i) face K)
+    (a b : V) (E : Finset P) (cost : P → ℕ) (items : List P) :
+    ∃ B : Finset (Finset P), B.card≤6 ∧ ∀ k : ℕ,
+      Within (dp (fun q => (needs l u f a b E B).filter (fun D => q∈D))
+        cost items (needs l u f a b E B)) k ↔
+      ∃ S : Finset P, S⊆items.toFinset ∧
+        (∀ g, Admissible l u g → (∀ p∈S, g p=f p) →
+          (↑E : Set P)⊆sublevel g a ∧ ∀ i, ¬ Fills i (sublevel g b)) ∧
+        (∑ q∈S,cost q)≤k := by
+  classical
+  obtain ⟨B,hcard,hB⟩ := dual_family adj conn o z face
+  have hB' : ∀ K : Set P, (∃ i, Fills i K) ↔ ListedFills B K := by
+    intro K
+    simp only [bridge]
+    exact hB K
+  refine ⟨B,hcard,fun k => ?_⟩
+  simpa only [tight_read_iff hf,and_imp] using
+    joint_minimum hf a b E B Fills hB' cost items k
+
+#print axioms tight_read_iff
+#print axioms joint_dual_minimum
+end PersistenceCertificates.Joint
