@@ -1627,3 +1627,42 @@ theorem cube_continuous_mul : Continuous (fun p : Space Index × Space Index => 
 #print axioms cube_hausdorff
 #print axioms cube_continuous_mul
 end MatrixUnitCube
+
+namespace InverseFiber
+open Set Topology
+variable {S : Type*} [Semigroup S]
+
+def endpoints (D : InverseData S) (x : S) : Idem S × Idem S :=
+  (targetIndex D x,sourceIndex D x)
+
+theorem endpoints_injective_iff (D : InverseData S) :
+    Function.Injective (endpoints D) ↔ ∀ e : S, (Fiber D e e).Subsingleton := by
+  constructor
+  · intro h e x hx y hy
+    apply h
+    exact Prod.ext (Subtype.ext (hx.1.trans hy.1.symm)) (Subtype.ext (hx.2.trans hy.2.symm))
+  · intro h x y hxy
+    have ht : target D x = target D y := congrArg (fun p : Idem S × Idem S => p.1.val) hxy
+    have hs : source D x = source D y := congrArg (fun p : Idem S × Idem S => p.2.val) hxy
+    obtain ⟨g,hg,hgx⟩ := same_fiber_transporter D x x rfl rfl
+    obtain ⟨k,hk,hky⟩ := same_fiber_transporter D x y hs ht
+    rw [← hgx, ← hky, (h _ hg hk)]
+
+variable [TopologicalSpace S] [ContinuousMul S] [CompactSpace S] [T2Space S]
+
+theorem endpoints_embedding (D : InverseData S) (hc : Continuous D.inv)
+    (hg : ∀ e : S, (Fiber D e e).Subsingleton) : IsEmbedding (endpoints D) := by
+  have ht : Continuous (targetIndex D) := (continuous_id.mul hc).subtype_mk _
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  have he : Continuous (endpoints D) := ht.prodMk hs
+  exact (he.isClosedEmbedding ((endpoints_injective_iff D).mpr hg)).isEmbedding
+
+theorem P1011b_trivial_groups_second_countable (D : InverseData S) (hc : Continuous D.inv)
+    [SecondCountableTopology (Idem S)] (hg : ∀ e : S, (Fiber D e e).Subsingleton) :
+    SecondCountableTopology S :=
+  (endpoints_embedding D hc hg).secondCountableTopology
+
+#print axioms endpoints_injective_iff
+#print axioms endpoints_embedding
+#print axioms P1011b_trivial_groups_second_countable
+end InverseFiber
