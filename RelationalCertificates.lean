@@ -6890,6 +6890,7 @@ def FiberInterior (f : (∀ i, Y i) → Z) : Prop :=
   ∀ J : Set I, J.Countable → ∀ a : (∀ i, Y i),
     ∃ C : Set Z, IsGδ C ∧ C.Nonempty ∧ C ⊆ f '' coordinateFiber J a
 
+omit [∀ i, TopologicalSpace (Y i)] in
 theorem fullTrace_iff_fiberInterior (f : (∀ i, Y i) → Z) :
     (∀ G : Set Z, GdeltaDense G → FullTrace (f ⁻¹' G)) ↔ FiberInterior f := by
   constructor
