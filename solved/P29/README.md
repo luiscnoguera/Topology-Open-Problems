@@ -2,7 +2,7 @@
 
 ## Status and original scope
 
-Complete written characterization for nonempty subsets of the real line, with both main abstract directions verified in Lean. The explicit tree and lexicographic-order bridge is written below and is undergoing further formalization. Scientific priority and independent review are not established.
+Complete written characterization for nonempty subsets of the real line, with both main abstract directions verified in Lean. The constructed countable tree, maximal-chain realization and its lexicographic order are also verified. The arbitrary input tree-to-convex-carrier crosswalk on the necessity side is written, not formalized as a separate theorem. Scientific priority and independent review are not established.
 
 Chapter 1, Question 19, second part (marginal P29, printed p. 6), in *Open Problems in Topology II* (2007), asks which F-sigma-delta subsets of the real line are order-isomorphic to the branch space of a countable tree. [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf), page 18 zero-based. P28, which imposes restrictions on the node orders, is a distinct question and is not resolved here.
 
@@ -34,4 +34,4 @@ Order siblings by the order of their disjoint convex real cells. For two distinc
 - between_disjoint, twoSided_exceptions_countable, chainTests_realize, carrierModel_countable_repair;
 - cutCell_countable, small_cell_partition, local_children, refine_partition, countable_repair_scheme.
 
-The necessary direction is formalized for the convex maximal-chain CarrierModel, and the sufficient direction constructs Scheme, the countable nested partition model with unique realization. The elementary tree and order bridges above are written; the next Lean version attempts to formalize the tagged-tree/maximal-chain bridge. This is not a claim that the complete book statement has already been checked in a single Lean theorem.
+The necessary direction is formalized for the convex maximal-chain CarrierModel, and the sufficient direction constructs Scheme, the countable nested partition model with unique realization. The explicit converse tree bridge and exact carrier equivalence are verified in [CI 48467364459](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48467364459), job 148882690925, exact branch commit 4a2cd911624ddbc0c8b4ab8435339f2c8cfd339b, blob 6acc8f943a82c09054d5d8b77f81d45b33978bc2, archived main commit 2f86c8e943e1d67c64bf3ca50f6527b0392c0ac7. Seven further standard-axiom audits: TreeNode.ancestor_unique, TreeNode.maximal_visits, TreeNode.maximal_realized, TreeNode.scheme_carrier, countable_carrier_iff, TreeNode.convex_cells_left, TreeNode.point_order_iff. The remaining written bridge takes an arbitrary ordered tree's maximal branches to a convex CarrierModel. No claim of one integrated formal theorem for the full original question or established novelty.
