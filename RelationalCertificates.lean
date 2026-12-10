@@ -7790,9 +7790,15 @@ theorem omega_forces_rightmost (A : Set ℝ) (L : I → I → Prop)
   have hginj : Function.Injective (fun n => (g n).val) := by
     intro n m hnm
     rcases lt_trichotomy n m with h | h | h
-    · exact False.elim (hirr _ (hnm ▸ hlt n m h))
+    · have hh := hlt n m h
+      change (g n).val = (g m).val at hnm
+      rw [hnm] at hh
+      exact False.elim (hirr _ hh)
     · exact h
-    · exact False.elim (hirr _ (hnm ▸ hlt m n h))
+    · have hh := hlt m n h
+      change (g n).val = (g m).val at hnm
+      rw [hnm] at hh
+      exact False.elim (hirr _ hh)
   apply hNo
   let F (x : A) : I := (g (e x)).val
   refine ⟨F,hginj.comp e.injective,?_,?_⟩
@@ -7804,10 +7810,13 @@ theorem omega_forces_rightmost (A : Set ℝ) (L : I → I → Prop)
     constructor
     · exact hlt _ _
     · intro hl
-      by_contra hn'
-      rcases lt_or_eq_of_le (le_of_not_gt hn') with hr | hr
-      · exact hT.asymm _ _ hl (hlt _ _ hr)
-      · exact hirr _ (hr ▸ hl)
+      rcases lt_trichotomy (e x) (e y) with hr | hr | hr
+      · exact hr
+      · exfalso
+        change L (g (e x)).val (g (e y)).val at hl
+        rw [hr] at hl
+        exact hirr _ hl
+      · exact False.elim (hT.asymm _ _ hl (hlt _ _ hr))
 
 theorem P28_omega_obstruction (A : Set ℝ) (L : I → I → Prop)
     (h : OrderedRepresentation A I L) (hNo : NoSiblingCopy A L)
