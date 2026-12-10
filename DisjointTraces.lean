@@ -552,20 +552,9 @@ theorem slice_inclusion_embedding (A : Set X) (t : Y) :
     IsEmbedding (sliceInclusion A t) := by
   have hc : Continuous (sliceInclusion A t) := by
     exact (continuous_subtype_val.prodMk continuous_const).subtype_mk _
-  have hi : Function.Injective (sliceInclusion A t) := by
-    intro a b h
-    exact Subtype.ext (congrArg (fun z : SliceExtension A t => z.val.1) h)
-  refine ⟨?_,hi⟩
-  apply isInducing_iff_nhds.mpr
-  intro a
-  apply le_antisymm
-  · exact hc.continuousAt
-  · -- The first projection recovers the original subtype topology.
-    rw [nhds_subtype_eq_comap]
-    have hp : Continuous (fun z : SliceExtension A t => z.val.1) :=
-      continuous_fst.comp continuous_subtype_val
-    have hh := hp.continuousAt (x := sliceInclusion A t)
-    exact Filter.comap_mono hh
+  have hp : Continuous (fun z : SliceExtension A t => z.val.1) :=
+    continuous_fst.comp continuous_subtype_val
+  exact IsEmbedding.of_comp hc hp (show IsEmbedding (Subtype.val : A → X) from IsEmbedding.subtypeVal)
 
 #print axioms star_of_countable_dense
 #print axioms countable_dense_intermediate
