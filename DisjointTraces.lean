@@ -878,3 +878,139 @@ theorem slice_extension_relative_iff [CompactSpace X] [Countable Y] [T1Space Y]
 #print axioms relativeStar_slice_lift
 #print axioms slice_extension_relative_iff
 end FiberKernel
+
+
+namespace LayeredRepair
+open Set Topology FiberKernel
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+def Isolated (X : Type u) [TopologicalSpace X] : Set X :=
+  {x | IsOpen ({x} : Set X)}
+
+def StarOn (U : Set (Set X)) (E A : Set X) : Prop :=
+  ∀ x∈A, ∃ V∈U, x∈V ∧ (V∩E).Nonempty
+
+def FiniteLayerKernels (K : ℕ → Set X) (F : ℕ → Finset X) : Prop :=
+  ∀ n, (↑(F n) : Set X) ⊆ K n ∩ Isolated X
+
+theorem isolated_dense_contains (D : Set X) (hD : Dense D) :
+    Isolated X⊆D := by
+  intro x hx
+  obtain ⟨z,hz,hzD⟩ := mem_closure_iff.mp (hD x) {x} hx rfl
+  exact (show z=x from hz) ▸ hzD
+
+theorem compact_layer_star (K : Set X) (hK : IsCompact K)
+    (hDense : ∀ O : Set X, IsOpen O → (O∩K).Nonempty →
+      (O∩(K∩Isolated X)).Nonempty)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    ∃ F : Finset X, (↑F : Set X)⊆K∩Isolated X ∧ StarOn U F K := by
+  classical
+  let V := {O∈U | (O∩K).Nonempty}
+  have hcov : K⊆⋃ O : V, O.val := by
+    intro x hx
+    obtain ⟨O,hO,hxO⟩ := hU.2 x
+    exact mem_iUnion.mpr ⟨⟨O,hO,x,hxO,hx⟩,hxO⟩
+  obtain ⟨G,hG⟩ := hK.elim_finite_subcover (fun O : V => O.val)
+    (fun O => hU.1 _ O.property.1) hcov
+  have hw (O : V) : ∃ x∈O.val, x∈K∩Isolated X :=
+    hDense O.val (hU.1 _ O.property.1) O.property.2
+  choose d hdO hdK using hw
+  refine ⟨G.image d,?_,?_⟩
+  · intro x hx
+    obtain ⟨O,_,rfl⟩ := Finset.mem_image.mp hx
+    exact hdK O
+  · intro x hx
+    obtain ⟨O,hO⟩ := mem_iUnion.mp (hG hx)
+    obtain ⟨hOG,hxO⟩ := mem_iUnion.mp hO
+    exact ⟨O.val,O.property.1,hxO,d O,hdO O,Finset.mem_image.mpr ⟨O,hOG,rfl⟩⟩
+
+/-- Finite selections on disjoint open layers assemble to a
+closed-discrete countable kernel, provided the remainder can
+avoid the selected witnesses. No compactness needed here. -/
+theorem finite_layers_kernel [T1Space X] (K : ℕ → Set X)
+    (hK : ∀ n, IsOpen (K n))
+    (hd : ∀ n m, n≠m → Disjoint (K n) (K m))
+    (R : Set X) (hcover : ∀ x : X, x∈R ∨ ∃ n, x∈K n)
+    (F : ℕ → Finset X) (hF : FiniteLayerKernels K F)
+    (havoid : ∀ x∈R, ∃ U : Set X, IsOpen U ∧ x∈U ∧
+      Disjoint U (⋃ n, (↑(F n) : Set X))) :
+    LocalKernel (⋃ n, (↑(F n) : Set X)) := by
+  classical
+  intro x
+  rcases hcover x with hx | ⟨n,hx⟩
+  · obtain ⟨U,hU,hxU,hdis⟩ := havoid x hx
+    exact ⟨U,hU,hxU,fun y hy hyU => False.elim (Set.disjoint_left.mp hdis hyU hy)⟩
+  · let E : Set X := (↑(F n) : Set X) \ {x}
+    have hE : IsClosed E := ((F n).finite_toSet.subset (fun _ h => h.1)).isClosed
+    refine ⟨K n \ E,(hK n).sdiff hE,⟨hx,fun h => h.2 rfl⟩,?_⟩
+    intro y hy hyU
+    obtain ⟨m,hyF⟩ := mem_iUnion.mp hy
+    have he : n=m := by
+      by_contra hn
+      exact Set.disjoint_left.mp (hd n m hn) hyU.1 (hF m hyF).1
+    subst m
+    by_contra hn
+    exact hyU.2 ⟨hyF,hn⟩
+
+/-- Complete assembly lemma for P52: compact open layers supply
+finite isolated kernels, and a top-remainder selector is repaired
+by the same finite-per-level exception mechanism as P26. -/
+theorem layered_absolute_star [T1Space X] (K : ℕ → Set X)
+    (hKopen : ∀ n, IsOpen (K n)) (hKcompact : ∀ n, IsCompact (K n))
+    (hd : ∀ n m, n≠m → Disjoint (K n) (K m))
+    (R : Set X) (hcover : ∀ x : X, x∈R ∨ ∃ n, x∈K n)
+    (hDense : ∀ n (O : Set X), IsOpen O → (O∩K n).Nonempty →
+      (O∩(K n∩Isolated X)).Nonempty)
+    (havoid : ∀ F : ℕ → Finset X, FiniteLayerKernels K F →
+      ∀ x∈R, ∃ U : Set X, IsOpen U ∧ x∈U ∧
+        Disjoint U (⋃ n, (↑(F n) : Set X)))
+    (htop : ∀ U : Set (Set X), OpenCover U →
+      ∃ F : ℕ → Finset X, FiniteLayerKernels K F ∧
+        StarOn U (⋃ n, (↑(F n) : Set X)) R) :
+    ∀ U : Set (Set X), OpenCover U → ∀ D : Set X, Dense D →
+      ∃ E⊆D, E.Countable ∧ LocalKernel E ∧ StarCovers U E := by
+  classical
+  intro U hU D hD
+  obtain ⟨F,hF,hR⟩ := htop U hU
+  have hw (n : ℕ) := compact_layer_star (K n) (hKcompact n) (hDense n) U hU
+  choose G hG hGc using hw
+  let H (n : ℕ) := F n ∪ G n
+  have hH : FiniteLayerKernels K H := by
+    intro n x hx
+    rcases Finset.mem_union.mp hx with hx | hx
+    · exact hF n hx
+    · exact hG n hx
+  let E : Set X := ⋃ n, (↑(H n) : Set X)
+  refine ⟨E,?_,Set.countable_iUnion (fun n => (H n).finite_toSet.countable),
+    finite_layers_kernel K hKopen hd R hcover H hH (havoid H hH),?_⟩
+  · intro x hx
+    obtain ⟨n,hn⟩ := mem_iUnion.mp hx
+    exact isolated_dense_contains D hD (hH n hn).2
+  · intro x
+    rcases hcover x with hx | ⟨n,hx⟩
+    · obtain ⟨O,hO,hxO,y,hyO,hyF⟩ := hR x hx
+      obtain ⟨n,hn⟩ := mem_iUnion.mp hyF
+      exact ⟨O,hO,hxO,y,hyO,mem_iUnion.mpr ⟨n,Finset.mem_union_left _ hn⟩⟩
+    · obtain ⟨O,hO,hxO,y,hyO,hyG⟩ := hGc n x hx
+      exact ⟨O,hO,hxO,y,hyO,mem_iUnion.mpr ⟨n,Finset.mem_union_right _ hyG⟩⟩
+
+theorem layer_propertyA [T1Space X]
+    (h : ∀ U : Set (Set X), OpenCover U → ∀ D : Set X, Dense D →
+      ∃ E⊆D, E.Countable ∧ LocalKernel E ∧ StarCovers U E) :
+    PropertyA X ∧ DiscreteStarCountable X := by
+  constructor
+  · intro U hU D hD
+    obtain ⟨E,hED,_,hK,hcov⟩ := h U hU D hD
+    exact ⟨E,hED,hK,hcov⟩
+  · intro U hU
+    obtain ⟨E,_,hc,hK,hcov⟩ := h U hU univ dense_univ
+    exact ⟨E,hc,hK,hcov⟩
+
+#print axioms compact_layer_star
+#print axioms finite_layers_kernel
+#print axioms layered_absolute_star
+#print axioms layer_propertyA
+end LayeredRepair
