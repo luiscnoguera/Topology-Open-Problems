@@ -7903,3 +7903,128 @@ theorem P28_omegaStar_obstruction (A : Set ℝ) (L : I → I → Prop)
 #print axioms reverse_rep
 #print axioms P28_omegaStar_obstruction
 end BranchCategory.Extremal
+
+
+namespace FunctionCertificates
+open Set
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+/-- Compact-family witnesses are upward closed on opens and compact
+with respect to unions; consonance asks for a compact generator locally. -/
+def CompactFamily (H : Set (Set X)) : Prop :=
+  (∀ U ∈ H, IsOpen U) ∧
+  (∀ U ∈ H, ∀ V, IsOpen V → U ⊆ V → V ∈ H) ∧
+  ∀ C : Set (Set X), (∀ V ∈ C, IsOpen V) → ⋃₀ C ∈ H →
+    ∃ F : Finset (Set X), (∀ V ∈ F, V ∈ C) ∧ ⋃₀ (↑F : Set (Set X)) ∈ H
+
+def Consonant (X : Type*) [TopologicalSpace X] : Prop :=
+  ∀ H : Set (Set X), CompactFamily H → ∀ U ∈ H,
+    ∃ K : Set X, IsCompact K ∧ K ⊆ U ∧
+      ∀ V : Set X, IsOpen V → K ⊆ V → V ∈ H
+
+/-- Local finite compact-open compression of each Isbell subbasic test. -/
+def Compresses (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] : Prop :=
+  ∀ H : Set (Set X), CompactFamily H → ∀ W : Set Z, IsOpen W →
+    ∀ f : X → Z, Continuous f → f ⁻¹' W ∈ H →
+    ∃ F : Finset (Set X × Set Z),
+      (∀ t ∈ F, IsCompact t.1 ∧ IsOpen t.2 ∧ MapsTo f t.1 t.2) ∧
+      ∀ g : X → Z, Continuous g → (∀ t ∈ F, MapsTo g t.1 t.2) → g ⁻¹' W ∈ H
+
+theorem consonant_compresses (h : Consonant X) : Compresses X Z := by
+  classical
+  intro H hH W hW f hf hmem
+  obtain ⟨K,hK,hsub,hgen⟩ := h H hH _ hmem
+  refine ⟨{(K,W)},?_,?_⟩
+  · intro t ht
+    have he := Finset.mem_singleton.mp ht
+    subst t
+    exact ⟨hK,hW,hsub⟩
+  · intro g hg h
+    exact hgen _ (hW.preimage hg) (h (K,W) (Finset.mem_singleton_self _))
+
+noncomputable def indicator (p q : Z) (U : Set X) (x : X) : Z := by
+  classical
+  exact if x ∈ U then p else q
+
+theorem indicator_cont (p q : Z) (hs : ∀ W : Set Z, IsOpen W → q∈W → p∈W)
+    (U : Set X) (hU : IsOpen U) : Continuous (indicator p q U) := by
+  classical
+  apply continuous_def.mpr
+  intro W hW
+  by_cases hp : p∈W
+  · by_cases hq : q∈W
+    · have he : indicator p q U ⁻¹' W = univ := by
+        ext x; by_cases hx : x∈U <;> simp [indicator,hx,hp,hq]
+      rw [he]; exact isOpen_univ
+    · have he : indicator p q U ⁻¹' W = U := by
+        ext x; by_cases hx : x∈U <;> simp [indicator,hx,hp,hq]
+      rw [he]; exact hU
+  · have hq : q∉W := fun h => hp (hs W hW h)
+    have he : indicator p q U ⁻¹' W = ∅ := by
+      ext x; by_cases hx : x∈U <;> simp [indicator,hx,hp,hq]
+    rw [he]; exact isOpen_empty
+
+/-- Merge the compact witnesses of all tests that distinguish p from q.
+The remaining tests are either automatic or constrain the compact set to empty. -/
+theorem merge_indicator_tests (p q : Z) (hs : ∀ W : Set Z, IsOpen W → q∈W → p∈W)
+    (U : Set X) (F : Finset (Set X × Set Z))
+    (hF : ∀ t∈F, IsCompact t.1 ∧ IsOpen t.2 ∧ MapsTo (indicator p q U) t.1 t.2) :
+    ∃ K : Set X, IsCompact K ∧ K ⊆ U ∧
+      ∀ V : Set X, K ⊆ V → ∀ t∈F, MapsTo (indicator p q V) t.1 t.2 := by
+  classical
+  induction F using Finset.induction_on with
+  | empty => exact ⟨∅,isCompact_empty,empty_subset _,by simp⟩
+  | @insert t F ht ih =>
+    obtain ⟨K,hK,hKU,hKV⟩ := ih (fun s h => hF s (Finset.mem_insert_of_mem h))
+    obtain ⟨hc,ho,hm⟩ := hF t (Finset.mem_insert_self _ _)
+    by_cases hq : q∈t.2
+    · refine ⟨K,hK,hKU,?_⟩
+      intro V hV s hst
+      rcases Finset.mem_insert.mp hst with he | hst
+      · subst s
+        intro x _
+        by_cases hx : x∈V <;> simp [indicator,hx,hq,hs t.2 ho hq]
+      · exact hKV V hV s hst
+    · have htu : t.1 ⊆ U := by
+        intro x hx
+        apply Classical.byContradiction
+        intro hn
+        exact hq (by simpa [indicator,hn] using hm hx)
+      refine ⟨K∪t.1,hK.union hc,union_subset hKU htu,?_⟩
+      intro V hV s hst
+      rcases Finset.mem_insert.mp hst with he | hst
+      · subst s
+        intro x hx
+        have hxu := htu hx
+        have hxv := hV (Or.inr hx)
+        have hp : p∈t.2 := by simpa [indicator,hxu] using hm hx
+        simpa [indicator,hxv] using hp
+      · exact hKV V (fun x hx => hV (Or.inl hx)) s hst
+
+/-- A target containing a Sierpinski subspace detects consonance.
+This is an exact local-test equivalence, with no separation axioms on X. -/
+theorem consonance_detector (p q : Z)
+    (hs : ∀ W : Set Z, IsOpen W → q∈W → p∈W)
+    (W : Set Z) (hW : IsOpen W) (hp : p∈W) (hq : q∉W) :
+    Compresses X Z ↔ Consonant X := by
+  classical
+  have he (U : Set X) : indicator p q U ⁻¹' W = U := by
+    ext x
+    by_cases hx : x∈U <;> simp [indicator,hx,hp,hq]
+  constructor
+  · intro h H hH U hU
+    have ho := hH.1 U hU
+    obtain ⟨F,hF,hcomp⟩ := h H hH W hW (indicator p q U)
+      (indicator_cont p q hs U ho) (by rwa [he])
+    obtain ⟨K,hK,hKU,hall⟩ := merge_indicator_tests p q hs U F hF
+    refine ⟨K,hK,hKU,?_⟩
+    intro V hV hKV
+    have hh := hcomp (indicator p q V) (indicator_cont p q hs V hV) (hall V hKV)
+    rwa [he] at hh
+  · exact consonant_compresses
+
+#print axioms consonant_compresses
+#print axioms indicator_cont
+#print axioms merge_indicator_tests
+#print axioms consonance_detector
+end FunctionCertificates
