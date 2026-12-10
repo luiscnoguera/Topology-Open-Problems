@@ -138,3 +138,7 @@ The verified theorem `OrderedCategory.P26_hereditary` (CI 48463471888) combines 
 ## Countable boundary repair (P29)
 
 The P26 ordered repair mechanism extends to a complete written characterization of countable-tree branch orders in R: delete countably many boundary points to obtain an ambient G-delta. The necessary direction uses convex cylinder interiors, maximal chain realization and two-sided rational tests. The reverse direction isolates exceptional points as singleton cells, partitions open test carriers into compactly contained small convex cells, and applies the earlier compact consistency theorem to each nested branch. Nine audits passed CI 48466298369; [P29 proof and formal boundary](../solved/P29/README.md). This is a specific equivalence, not a general new axiom.
+
+### Countable tree realizations and layer assembly
+
+P29: exact countable convex-carrier characterization, explicit tagged tree, maximal-chain realization and lexicographic comparison (CI 48467364459). The necessity crosswalk from arbitrary ordered trees is written. P52: verified compact-layer star witnesses, finite-per-layer kernel assembly and absolute star transfer (CI 48469312657). These are two uses of local finite certificates plus global realization; P52 still needs a concrete large-extent space.
