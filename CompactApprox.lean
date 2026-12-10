@@ -997,3 +997,71 @@ theorem compact_factor_finite_iff [CompactSpace Y] :
 #print axioms finite_factor_AC
 #print axioms compact_factor_finite_iff
 end FanObstruction
+
+
+namespace FanObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [T2Space X]
+variable [TopologicalSpace Y] [T2Space Y]
+
+/-- Discrete factors, even infinite, preserve strong compact
+approximation. The compact witness can be kept in one open slice. -/
+theorem discrete_factor_AC (hY : ∀ y : Y, IsOpen ({y} : Set Y))
+    (hX : CompactApprox.AC X) : CompactApprox.AC (X × Y) := by
+  intro A z hz
+  let f : X → X × Y := fun x => (x,z.2)
+  let B : Set X := f ⁻¹' A
+  have hx : z.1∈closure B := by
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨w,hw,hwA⟩ := mem_closure_iff.mp hz (U ×ˢ {z.2})
+      (hU.prod (hY z.2)) ⟨hxU,rfl⟩
+    have he : w.2=z.2 := hw.2
+    refine ⟨w.1,hw.1,?_⟩
+    change (w.1,z.2)∈A
+    exact (Prod.ext rfl he).symm ▸ hwA
+  obtain ⟨K,hK,hcl⟩ := (CompactApprox.step_compact_tests B z.1).mp (hX B hx)
+  have hf : Continuous f := continuous_id.prodMk continuous_const
+  apply (CompactApprox.step_compact_tests A z).mpr
+  refine ⟨f '' K,hK.image hf,?_⟩
+  have hsub : f '' (B∩K) ⊆ A∩f '' K := by
+    rintro w ⟨x,hx,rfl⟩
+    exact ⟨hx.1,⟨x,hx.2,rfl⟩⟩
+  have hmem : f z.1∈closure (f '' (B∩K)) :=
+    image_closure_subset_closure_image hf ⟨z.1,hcl,rfl⟩
+  exact closure_mono hsub hmem
+
+omit [TopologicalSpace X] [T2Space X] [T2Space Y] in
+theorem singleton_open_of_no_cluster (y : Y)
+    (hy : y∉closure ({y}ᶜ : Set Y)) : IsOpen ({y} : Set Y) := by
+  have he : ({y} : Set Y)=(closure ({y}ᶜ : Set Y))ᶜ := by
+    ext z
+    constructor
+    · intro hz
+      have hz' : z=y := hz
+      exact hz'.symm ▸ hy
+    · intro hz
+      by_contra h
+      exact hz (subset_closure h)
+  rw [he]
+  exact isClosed_closure.isOpen_compl
+
+omit [TopologicalSpace X] [T2Space X] in
+/-- An exact product test for discreteness: no compactness premise
+on the second factor is needed. -/
+theorem discrete_iff_fan_product_AC :
+    (∀ y : Y, IsOpen ({y} : Set Y)) ↔ CompactApprox.AC (Cone Y × Y) := by
+  constructor
+  · intro h
+    exact discrete_factor_AC h cone_AC
+  · intro h y
+    apply singleton_open_of_no_cluster
+    intro hy
+    exact product_not_AC_at_nonisolated y hy h
+
+#print axioms discrete_factor_AC
+#print axioms discrete_iff_fan_product_AC
+end FanObstruction
