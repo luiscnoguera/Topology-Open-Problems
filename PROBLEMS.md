@@ -32,7 +32,11 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P1–P3 | Q1 | Perfect GO-spaces, local density and metrizability | Literature audit pending |
 | P4–P6 | Q3–Q5 | Cleavability and divisibility | Literature audit pending |
 | P7–P9 | Q6–Q7 | Compact spaces cleavable over ordered spaces | Literature audit pending |
-| P10–P14 | Q8–Q9 | Monotone refinements and separability | Literature audit pending |
+| P10 | Q8(1) | Perfect mL GO separable? | Equivalent to SH; [archive](solved/P10/README.md) |
+| P11 | Q8(2) | Hereditarily mL GO separable? | Equivalent to SH; [archive](solved/P11/README.md) |
+| P12 | Q8(3) | Compact hereditarily mL Souslin line if Souslin line exists? | Affirmative implication in ZFC; [archive](solved/P12/README.md) |
+| P13 | Q8(4) | Non-mL Souslin line? | SOLVED-ZFC (negative); [archive](solved/P13/README.md) |
+| P14 | Q9 | Subspace of perfect mL GO is mL? | SOLVED-ZFC (affirmative); [archive](solved/P14/README.md) |
 | P15 | Q10 | Monotone covering properties | SOLVED-ZFC (Negative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P15/README.md) |
 | P16 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P16/README.md) |
 | P17 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P17/README.md) |
@@ -89,3 +93,5 @@ P20: integrated ZFC proof verified and archived; both separate obligations disch
 **P31:** affirmative implication by full-height interior-cone pruning. [Complete written argument and verified structural theorem](solved/P31/README.md), CI 48450199318. Original tree/ordinal crosswalk written, not separately formalized; priority and independent review pending.
 
 **P30:** affirmative using Todorčević (1995), Theorems 6 and 8. Chain-cover obstruction and gamma-to-Lindelöf verified [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510); published construction not formalized. **P26:** open/closed inheritance and dense trace criterion verified. **P34/P35:** feebly compact spaces are 3-starcompact; finite crossings suffice for 2-starcompactness. General questions remain unresolved.
+
+P10–P14: [shared literature-based proof and eleven verified structural reductions](solved/derived/RelationalCertificates/MonotoneCovering.md), Gruenhage (2008), Thm 5.1. Formal import boundary explicit. P21: the Lindelöf LOTS special case follows from Bennett–Lutzer, *Off-Diagonal Metrization Theorems*, Proposition 2.6, even without hereditary paracompactness; general P21 unresolved here.
