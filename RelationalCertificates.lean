@@ -2752,6 +2752,7 @@ theorem gdelta_sequence (D : Set X) (hD : IsGδ D) :
   obtain ⟨s,hs⟩ := exists_surjective_nat J
   refine ⟨fun n => (s n).val,?_,?_⟩
   · intro n
+    change IsOpen (s n).val
     rcases mem_insert_iff.mp (s n).property with h | h
     · rw [h]
       exact isOpen_univ
@@ -2762,6 +2763,7 @@ theorem gdelta_sequence (D : Set X) (hD : IsGδ D) :
     · intro hx
       apply mem_iInter.mpr
       intro n
+      change x ∈ (s n).val
       rcases mem_insert_iff.mp (s n).property with h | h
       · rw [h]
         exact mem_univ _
@@ -2785,6 +2787,7 @@ theorem weakPerfect_finite_open_image (p : X → Y) (hc : Continuous p)
   apply Subset.antisymm
   · apply closure_minimal _ hB
     rintro y ⟨x,hx,rfl⟩
+    change x ∈ p ⁻¹' B
     exact hcl ▸ subset_closure hx
   · intro y hy
     obtain ⟨x,rfl⟩ := hs y
