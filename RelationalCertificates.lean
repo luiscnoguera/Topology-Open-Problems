@@ -8582,3 +8582,223 @@ theorem common_quotient_diagonal [CompactSpace X] [CompactSpace Y] [T2Space K]
 #print axioms closed_surjective_gdelta_iff
 #print axioms common_quotient_diagonal
 end CommonQuotient
+
+
+namespace BranchCategory.WellOrderClassification
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+def Representable (A : Set ℝ) : Prop :=
+  ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+    OrderedRepresentation A I L ∧ NoSiblingCopy A L
+
+def Two (A : Set ℝ) : Prop :=
+  ∃ a b : A, a < b ∧ ∀ x : A, x = a ∨ x = b
+
+def Omega (A : Set ℝ) : Prop :=
+  ∃ e : A ≃ ℕ, ∀ x y : A, x.val < y.val ↔ e x < e y
+
+def OmegaStar (A : Set ℝ) : Prop :=
+  ∃ e : A ≃ ℕ, ∀ x y : A, x.val < y.val ↔ e y < e x
+
+/-- Countability follows from disjoint rational successor gaps. -/
+theorem countable_no_max (A : Set ℝ)
+    (hw : WellFounded ((· < ·) : A → A → Prop))
+    (hn : ∀ x : A, ∃ y : A, x < y) : Countable A := by
+  classical
+  let S (x : A) : Set A := {y | x < y}
+  have hS (x : A) : (S x).Nonempty := hn x
+  let s (x : A) : A := hw.min (S x) (hS x)
+  have hlt (x : A) : x < s x := hw.min_mem (S x) (hS x)
+  have hle (x y : A) (h : x < y) : s x ≤ y :=
+    hw.min_le (show y ∈ S x from h)
+  have hgap (x : A) : ∃ r : ℚ, x.val < (r : ℝ) ∧ (r : ℝ) < (s x).val :=
+    exists_rat_btwn (show x.val < (s x).val from hlt x)
+  choose r hr hr' using hgap
+  have hinj : Function.Injective r := by
+    intro x y h
+    rcases lt_trichotomy x y with hxy | he | hyx
+    · exfalso
+      have hh : (s x).val ≤ y.val := hle x y hxy
+      have h' := hr' x
+      rw [h] at h'
+      exact (not_lt_of_ge (hh.trans (hr y).le)) h'
+    · exact he
+    · exfalso
+      have hh : (s y).val ≤ x.val := hle y x hyx
+      have h' := hr' y
+      rw [← h] at h'
+      exact (not_lt_of_ge (hh.trans (hr x).le)) h'
+  exact hinj.countable
+
+/-- Any nonempty linear order without maximum which embeds into N has
+order type omega; well-foundedness is not needed for this implication. -/
+theorem omega_of_nat_embedding (A : Set ℝ) (ha : A.Nonempty)
+    (hn : ∀ x : A, ∃ y : A, x < y)
+    (g : A → ℕ) (hg : Function.Injective g)
+    (ho : ∀ x y : A, x.val < y.val ↔ g x < g y) : Omega A := by
+  classical
+  letI : Nonempty A := ha.to_subtype
+  letI : Infinite A := by
+    by_contra h
+    letI : Finite A := not_infinite_iff_finite.mp h
+    obtain ⟨x,hx⟩ := (Set.finite_univ : (univ : Set A).Finite).exists_maximal
+      (show (univ : Set A).Nonempty from univ_nonempty)
+    obtain ⟨y,hy⟩ := hn x
+    exact (not_lt_of_ge (hx (mem_univ y) hy.le)) hy
+  let k : A ≃ range g := Equiv.ofInjective g hg
+  letI : Infinite (range g) := Infinite.of_injective k k.injective
+  let j := Nat.Subtype.orderIsoOfNat (range g)
+  let e : A ≃ ℕ := k.trans j.symm.toEquiv
+  refine ⟨e,fun x y => ?_⟩
+  change x.val < y.val ↔ j.symm (k x) < j.symm (k y)
+  rw [j.symm.lt_iff_lt]
+  exact ho x y
+
+/-- The one-point case is represented by the empty tree, whose only
+maximal chain is empty. For a nonempty tree this case is impossible. -/
+theorem singleton_rep (A : Set ℝ) (a : A) (ha : ∀ x : A, x = a) :
+    Representable A := by
+  classical
+  let L : Empty → Empty → Prop := fun _ _ => False
+  have hT : OrderedTree Empty L := by
+    refine ⟨⟨fun x => nomatch x⟩,?_,?_,?_,?_⟩
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+  have hm : MaxChain (∅ : Set Empty) := by
+    constructor
+    · intro t; exact nomatch t
+    · intro t; exact nomatch t
+  let m : {M : Set Empty // MaxChain M} := ⟨∅,hm⟩
+  have hall (b : {M : Set Empty // MaxChain M}) : b = m := by
+    apply Subtype.ext
+    ext t
+    exact nomatch t
+  let f : A ≃ {M : Set Empty // MaxChain M} :=
+    { toFun := fun _ => m, invFun := fun _ => a,
+      left_inv := fun x => (ha x).symm, right_inv := fun b => (hall b).symm }
+  refine ⟨Empty,inferInstance,L,⟨hT,f,?_⟩,?_⟩
+  · intro x y
+    constructor
+    · intro h
+      have hxy : x < y := h
+      rw [ha x,ha y] at hxy
+      exact (lt_irrefl a hxy).elim
+    · rintro ⟨t,_,_⟩
+      exact nomatch t
+  · rintro ⟨g,_,_,_⟩
+    exact nomatch g a
+
+theorem singleton_no_nonempty_tree (A : Set ℝ) (a : A)
+    (ha : ∀ x : A, x = a) {I : Type} [PartialOrder I] [Nonempty I]
+    (L : I → I → Prop) (hT : OrderedTree I L) : ¬ NoSiblingCopy A L := by
+  classical
+  let i : I := Classical.choice inferInstance
+  intro h
+  apply h
+  refine ⟨fun _ => i,fun x y _ => (ha x).trans (ha y).symm,?_,?_⟩
+  · intro x y hn
+    exact False.elim (hn ((ha x).trans (ha y).symm))
+  · intro x y
+    rw [ha x,ha y]
+    exact ⟨fun hh => False.elim ((lt_irrefl a.val) hh),
+      fun hh => False.elim (hT.asymm i i hh hh)⟩
+
+theorem wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
+    (hw : WellFounded ((· < ·) : A → A → Prop)) :
+    Representable A ↔ ¬ Two A ∧ ¬ Omega A := by
+  classical
+  constructor
+  · rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    refine ⟨?_,?_⟩
+    · rintro ⟨a,b,hab,hall⟩
+      exact FiniteCuts.two_point_obstruction a b hab hall L hR hN
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omega_obstruction A L hR hN e he
+  · rintro ⟨hTwo,hOm⟩
+    by_cases hm : ∃ m : A, ∀ x : A, x ≤ m
+    · obtain ⟨m,hm⟩ := hm
+      by_cases hsingle : ∀ x : A, x=m
+      · exact singleton_rep A m hsingle
+      · push_neg at hsingle
+        obtain ⟨a,ha'⟩ := hsingle
+        have ham : a < m := lt_of_le_of_ne (hm a) ha'
+        have hthird : ∃ c : A, c ≠ a ∧ c ≠ m := by
+          by_contra h
+          push_neg at h
+          exact hTwo ⟨a,m,ham,fun x => by
+            by_cases hx : x=a
+            · exact Or.inl hx
+            · exact Or.inr (h x hx)⟩
+        obtain ⟨c,hca,hcm⟩ := hthird
+        exact ConvexQuotient.P28_wellorder_max A hw m hm a m c ha' hca.symm hcm.symm
+    · push_neg at hm
+      have hn : ∀ x : A, ∃ y : A, x < y := fun x => by
+        obtain ⟨y,hy⟩ := hm x
+        exact ⟨y,lt_of_not_ge hy⟩
+      letI : Countable A := countable_no_max A hw hn
+      letI : Nonempty A := ha.to_subtype
+      obtain ⟨u,hu⟩ := exists_surjective_nat A
+      apply ConvexQuotient.P28_enumerated_wellorder_no_max A hw u hu hn
+      rintro ⟨g,hg,ho⟩
+      exact hOm (omega_of_nat_embedding A ha hn g hg ho)
+
+/-- Representation and the two-point obstruction transport both ways
+under order reversal. -/
+theorem reverse_classification (A B : Set ℝ) (k : A ≃ B)
+    (hk : ∀ x y : A, x.val < y.val ↔ (k y).val < (k x).val) :
+    (Representable A ↔ Representable B) ∧
+    (Two A ↔ Two B) ∧ (Omega A ↔ OmegaStar B) := by
+  have hi (x y : B) : x.val < y.val ↔ (k.symm y).val < (k.symm x).val := by
+    simpa using (hk (k.symm y) (k.symm x)).symm
+  have transfer (X Y : Set ℝ) (e : X ≃ Y)
+      (he : ∀ x y : X, x.val < y.val ↔ (e y).val < (e x).val) :
+      Representable X → Representable Y := by
+    rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    exact ⟨I,hI,Extremal.Reverse L,Extremal.reverse_rep X Y L e he hR hN⟩
+  have two_transfer (X Y : Set ℝ) (e : X ≃ Y)
+      (he : ∀ x y : X, x.val < y.val ↔ (e y).val < (e x).val) :
+      Two X → Two Y := by
+    rintro ⟨a,b,hab,hall⟩
+    refine ⟨e b,e a,(he a b).mp hab,fun y => ?_⟩
+    rcases hall (e.symm y) with h | h
+    · exact Or.inr (by simpa using congrArg e h)
+    · exact Or.inl (by simpa using congrArg e h)
+  refine ⟨⟨transfer A B k hk,transfer B A k.symm hi⟩,
+    ⟨two_transfer A B k hk,two_transfer B A k.symm hi⟩,?_⟩
+  constructor
+  · rintro ⟨e,he⟩
+    exact ⟨k.symm.trans e,fun x y => (hi x y).trans (he (k.symm y) (k.symm x))⟩
+  · rintro ⟨e,he⟩
+    exact ⟨k.trans e,fun x y => (hk x y).trans (he (k y) (k x))⟩
+
+theorem dual_wellorder_classification (A : Set ℝ) (ha : A.Nonempty)
+    (hw : WellFounded ((· > ·) : A → A → Prop)) :
+    Representable A ↔ ¬ Two A ∧ ¬ OmegaStar A := by
+  let B := (fun x : ℝ => -x) '' A
+  let k := Extremal.negEquiv A
+  have hk (x y : A) : x.val < y.val ↔ (k y).val < (k x).val := by
+    change x.val < y.val ↔ -y.val < -x.val
+    exact neg_lt_neg_iff.symm
+  have hi (x y : B) : x.val < y.val ↔ (k.symm y).val < (k.symm x).val := by
+    simpa using (hk (k.symm y) (k.symm x)).symm
+  have hb : B.Nonempty := ha.image _
+  have hwb : WellFounded ((· < ·) : B → B → Prop) :=
+    (InvImage.wf k.symm hw).mono (fun x y h => (hi x y).mp h)
+  obtain ⟨hR,hT,hO⟩ := reverse_classification B A k.symm hi
+  exact hR.symm.trans ((wellorder_classification B hb hwb).trans
+    (and_congr (not_congr hT) (not_congr hO)))
+
+#print axioms countable_no_max
+#print axioms omega_of_nat_embedding
+#print axioms singleton_rep
+#print axioms singleton_no_nonempty_tree
+#print axioms wellorder_classification
+#print axioms reverse_classification
+#print axioms dual_wellorder_classification
+end BranchCategory.WellOrderClassification
