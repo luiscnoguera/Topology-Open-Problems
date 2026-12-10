@@ -645,3 +645,236 @@ theorem extent_discreteStar [T1Space X] (h : CountableExtent X) :
 #print axioms independent_kernel
 #print axioms extent_discreteStar
 end FiberKernel
+
+
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The precise relative requirement for a star-Lindelof extension:
+the cover need only cover A, but centers may lie anywhere in X. -/
+def RelativeStar (A : Set X) : Prop :=
+  ∀ U : Set (Set X), (∀ O∈U, IsOpen O) →
+    (∀ x∈A, ∃ O∈U, x∈O) →
+    ∃ D : Set X, D.Countable ∧
+      ∀ x∈A, ∃ O∈U, x∈O ∧ (O∩D).Nonempty
+
+/-- Any embedding of A as a closed subspace of a star-Lindelof
+space gives the relative property in its ambient space. -/
+theorem relativeStar_closed (A : Set X) (hA : IsClosed A)
+    (hX : StarCountable X) : RelativeStar A := by
+  intro U hU hcov
+  let V := insert Aᶜ U
+  have hV : OpenCover V := by
+    constructor
+    · intro O hO
+      rcases mem_insert_iff.mp hO with he | h
+      · rw [he]
+        exact hA.isOpen_compl
+      · exact hU O h
+    · intro x
+      by_cases hx : x∈A
+      · obtain ⟨O,hO,hxO⟩ := hcov x hx
+        exact ⟨O,mem_insert_of_mem _ hO,hxO⟩
+      · exact ⟨Aᶜ,mem_insert _ _,hx⟩
+  obtain ⟨D,hDc,hD⟩ := hX V hV
+  refine ⟨D,hDc,?_⟩
+  intro x hx
+  obtain ⟨O,hO,hxO,hOD⟩ := hD x
+  rcases mem_insert_iff.mp hO with he | hm
+  · have hbad : x∈Aᶜ := he ▸ hxO
+    exact False.elim (hbad hx)
+  · exact ⟨O,hm,hxO,hOD⟩
+
+/-- Relative star witnesses are preserved under continuous maps,
+provided the target trace is the image of the original trace. -/
+theorem relativeStar_image (p : X → Y) (hp : Continuous p)
+    (A : Set X) (hA : RelativeStar A) : RelativeStar (p '' A) := by
+  intro U hU hcov
+  let V : Set (Set X) := (fun O : Set Y => p ⁻¹' O) '' U
+  have hV : ∀ O∈V, IsOpen O := by
+    rintro O ⟨P,hP,rfl⟩
+    exact (hU P hP).preimage hp
+  have hcover : ∀ x∈A, ∃ O∈V, x∈O := by
+    intro x hx
+    obtain ⟨O,hO,hxO⟩ := hcov (p x) ⟨x,hx,rfl⟩
+    exact ⟨p ⁻¹' O,⟨O,hO,rfl⟩,hxO⟩
+  obtain ⟨D,hDc,hD⟩ := hA V hV hcover
+  refine ⟨p '' D,hDc.image _,?_⟩
+  rintro y ⟨x,hx,rfl⟩
+  obtain ⟨O,⟨P,hP,rfl⟩,hxO,z,hz,hzD⟩ := hD x hx
+  exact ⟨P,hP,hxO,p z,hz,⟨z,hzD,rfl⟩⟩
+
+theorem relativeStar_slice_necessary [T1Space Y] (A : Set X) (t : Y)
+    (h : StarCountable (SliceExtension A t)) : RelativeStar A := by
+  have hR := relativeStar_closed (range (sliceInclusion A t))
+    (slice_inclusion_closed A t) h
+  have hI := relativeStar_image
+    (fun z : SliceExtension A t => z.val.1)
+    (continuous_fst.comp continuous_subtype_val) _ hR
+  have he : (fun z : SliceExtension A t => z.val.1) ''
+      range (sliceInclusion A t) = A := by
+    ext x
+    constructor
+    · rintro ⟨z,⟨a,rfl⟩,rfl⟩
+      exact a.property
+    · intro hx
+      exact ⟨sliceInclusion A t ⟨x,hx⟩,⟨⟨x,hx⟩,rfl⟩,rfl⟩
+  rw [he] at hI
+  exact hI
+
+/-- Any compact trace admits finite many point witnesses for any
+ambient open cover, even if the chosen centers need not be in the
+trace. -/
+theorem compact_trace_star (K : Set X) (hK : IsCompact K)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    ∃ D : Set X, D.Finite ∧
+      ∀ x∈K, ∃ O∈U, x∈O ∧ (O∩D).Nonempty := by
+  classical
+  have hcov : K ⊆ ⋃ O : U, O.val := by
+    intro x _
+    obtain ⟨O,hO,hxO⟩ := hU.2 x
+    exact mem_iUnion.mpr ⟨⟨O,hO⟩,hxO⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover
+    (fun O : U => O.val) (fun O => hU.1 _ O.property) hcov
+  have hw (O : {O : U // O∈F ∧ O.val.Nonempty}) : ∃ x, x∈O.val.val :=
+    O.property.2
+  choose d hd using hw
+  let J := {O : U // O∈F ∧ O.val.Nonempty}
+  letI : Finite J := Finite.of_injective
+    (fun O : J => (⟨O.val,O.property.1⟩ : (↑F : Set U)))
+    (fun a b h => Subtype.ext (congrArg (fun z : (↑F : Set U) => z.val) h))
+  refine ⟨range d,Set.finite_range _,?_⟩
+  intro x hx
+  obtain ⟨O,hO⟩ := mem_iUnion.mp (hF hx)
+  obtain ⟨hOF,hxO⟩ := mem_iUnion.mp hO
+  let j : J := ⟨O,hOF,⟨x,hxO⟩⟩
+  exact ⟨O.val,O.property,hxO,d j,hd j,⟨j,rfl⟩⟩
+
+/-- Relative star selection and countably many compact remaining
+traces suffice for a countable global star kernel. -/
+theorem relativeStar_sigmaCompact_remainder (A : Set X) (hA : RelativeStar A)
+    (K : ℕ → Set X) (hK : ∀ n, IsCompact (K n))
+    (hcover : ∀ x : X, x∈A ∨ ∃ n, x∈K n) : StarCountable X := by
+  classical
+  intro U hU
+  obtain ⟨D,hDc,hD⟩ := hA U hU.1 (fun x _ => hU.2 x)
+  have hw (n : ℕ) := compact_trace_star (K n) (hK n) U hU
+  choose E hE hEc using hw
+  let F := D ∪ ⋃ n, E n
+  refine ⟨F,hDc.union (Set.countable_iUnion (fun n => (hE n).countable)),?_⟩
+  intro x
+  rcases hcover x with hx | ⟨n,hx⟩
+  · obtain ⟨O,hO,hxO,z,hz,hzD⟩ := hD x hx
+    exact ⟨O,hO,hxO,z,hz,Or.inl hzD⟩
+  · obtain ⟨O,hO,hxO,z,hz,hzE⟩ := hEc n x hx
+    exact ⟨O,hO,hxO,z,hz,Or.inr (mem_iUnion.mpr ⟨n,hzE⟩)⟩
+
+#print axioms relativeStar_closed
+#print axioms relativeStar_image
+#print axioms relativeStar_slice_necessary
+#print axioms compact_trace_star
+#print axioms relativeStar_sigmaCompact_remainder
+end FiberKernel
+
+
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- Relative star witnesses in the ambient X can be lifted to
+a countable set in the off-slice layer, without assuming separability
+of X. The distinguished point need only be non-isolated. -/
+theorem relativeStar_slice_lift [Countable Y] (A : Set X) (t : Y)
+    (ht : t∈closure ({t}ᶜ : Set Y)) (hA : RelativeStar A) :
+    RelativeStar (range (sliceInclusion A t)) := by
+  classical
+  intro C hC hcov
+  have hw (a : A) : ∃ O∈C, sliceInclusion A t a∈O := hcov _ ⟨a,rfl⟩
+  choose O hOC hO using hw
+  have hv (a : A) : ∃ U : Set (X × Y), IsOpen U ∧
+      (Subtype.val : SliceExtension A t → X × Y) ⁻¹' U = O a :=
+    isOpen_induced_iff.mp (hC _ (hOC a))
+  choose W hW hEq using hv
+  have hr (a : A) : ∃ U : Set X, ∃ V : Set Y,
+      IsOpen U ∧ IsOpen V ∧ a.val∈U ∧ t∈V ∧ U ×ˢ V⊆W a := by
+    have h : (a.val,t)∈W a := by
+      change sliceInclusion A t a∈(Subtype.val : SliceExtension A t → X × Y) ⁻¹' W a
+      rw [hEq]
+      exact hO a
+    exact isOpen_prod_iff.mp (hW a) a.val t h
+  choose U V hU hV hxU htV hsub using hr
+  have hcovU : ∀ x∈A, ∃ P∈range U, x∈P := fun x hx =>
+    ⟨U ⟨x,hx⟩,⟨⟨x,hx⟩,rfl⟩,hxU ⟨x,hx⟩⟩
+  have hOpenU : ∀ P∈range U, IsOpen P := by
+    rintro P ⟨a,rfl⟩
+    exact hU a
+  obtain ⟨D,hDc,hD⟩ := hA (range U) hOpenU hcovU
+  let E : Set (SliceExtension A t) :=
+    (Subtype.val : SliceExtension A t → X × Y) ⁻¹' (D ×ˢ ({t}ᶜ : Set Y))
+  have hEc : E.Countable := by
+    have hP : (D ×ˢ ({t}ᶜ : Set Y)).Countable :=
+      hDc.prod (Set.to_countable _)
+    let g : E → (D ×ˢ ({t}ᶜ : Set Y)) := fun x => ⟨x.val.val,x.property⟩
+    letI : Countable (D ×ˢ ({t}ᶜ : Set Y)) := hP.to_subtype
+    have hi : Function.Injective g := by
+      intro a b he
+      have he' : a.val.val=b.val.val :=
+        congrArg (fun z : (D ×ˢ ({t}ᶜ : Set Y)) => z.val) he
+      exact Subtype.ext (Subtype.ext he')
+    letI : Countable E := hi.countable
+    exact Set.to_countable E
+  refine ⟨E,hEc,?_⟩
+  rintro x ⟨a,rfl⟩
+  obtain ⟨P,⟨b,rfl⟩,haU,d,hdU,hdD⟩ := hD a.val a.property
+  obtain ⟨s,hsV,hst⟩ := mem_closure_iff.mp ht (V b) (hV b) (htV b)
+  let z : SliceExtension A t := ⟨(d,s),Or.inl hst⟩
+  refine ⟨O b,hOC b,?_,z,?_,⟨hdD,hst⟩⟩
+  · rw [← hEq]
+    exact hsub b ⟨haU,htV b⟩
+  · rw [← hEq]
+    exact hsub b ⟨hdU,hsV⟩
+
+/-- The exact criterion for the punctured compact-layer extension.
+In particular the criterion no longer assumes a separable host. -/
+theorem slice_extension_relative_iff [CompactSpace X] [Countable Y] [T1Space Y]
+    (A : Set X) (t : Y) (ht : t∈closure ({t}ᶜ : Set Y)) :
+    StarCountable (SliceExtension A t) ↔ RelativeStar A := by
+  constructor
+  · exact relativeStar_slice_necessary A t
+  · intro hA
+    classical
+    letI : Nonempty Y := ⟨t⟩
+    obtain ⟨s,hs⟩ := exists_surjective_nat Y
+    let K (n : ℕ) : Set (SliceExtension A t) :=
+      if h : s n≠t then range (fun x : X => (⟨(x,s n),Or.inl h⟩ : SliceExtension A t)) else ∅
+    have hK (n : ℕ) : IsCompact (K n) := by
+      unfold K
+      split_ifs with h
+      · have hc : Continuous (fun x : X => (⟨(x,s n),Or.inl h⟩ : SliceExtension A t)) :=
+          (continuous_id.prodMk continuous_const).subtype_mk _
+        rw [← Set.image_univ]
+        exact isCompact_univ.image hc
+      · exact isCompact_empty
+    apply relativeStar_sigmaCompact_remainder _ (relativeStar_slice_lift A t ht hA) K hK
+    intro z
+    by_cases he : z.val.2=t
+    · left
+      have hz : z.val.1∈A := z.property.resolve_left (fun h => h he)
+      exact ⟨⟨z.val.1,hz⟩,Subtype.ext (Prod.ext rfl he.symm)⟩
+    · right
+      obtain ⟨n,hn⟩ := hs z.val.2
+      refine ⟨n,?_⟩
+      have h : s n≠t := hn.symm ▸ he
+      simp only [K,dif_pos h]
+      exact ⟨z.val.1,Subtype.ext (Prod.ext rfl hn)⟩
+
+#print axioms relativeStar_slice_lift
+#print axioms slice_extension_relative_iff
+end FiberKernel
