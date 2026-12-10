@@ -8894,6 +8894,7 @@ theorem clopen_indicator_cont (p q : Z) (V : Set X)
       ext x; by_cases hx : x∈V <;> simp [indicator,hx,hp,hq]
     rw [he]; exact isOpen_empty
 
+omit [TopologicalSpace Z] in
 /-- Merge only the parts inside a closed V; any intermediate set D
 between K and V agrees with V on every original compact test. -/
 theorem clopen_merge (V : Set X) (hc : IsClosed V)
