@@ -3316,7 +3316,7 @@ theorem source_lower_trace (D : InverseData S)
       ∀ e∈V, source D x*e.val=e.val → ∃ y∈U, sourceIndex D y=e := by
   let V : Set (Idem S) := (fun e => x*e.val) ⁻¹' U
   refine ⟨V,ho.preimage (continuous_const.mul idem_val_continuous),?_,?_⟩
-  · change x*source D x∈U
+  · change x*(D.inv x*x)∈U
     rw [regular_right D x]
     exact hx
   · intro e he hle
@@ -3448,8 +3448,17 @@ variable {I : Type*}
 
 theorem units_same_endpoints (x y : I → Bool) :
     endpoints (data I) (units x)=endpoints (data I) (units y) := by
-  apply Prod.ext <;> apply Subtype.ext <;> apply Subtype.ext <;> funext i <;>
-    change _ = _ <;> cases hx : x i <;> cases hy : y i <;> simp [endpoints,target,source,data,units,unitOf,inverse,hx,hy,rev] <;> rfl
+  apply Prod.ext
+  · apply Subtype.ext
+    apply Subtype.ext
+    funext i
+    change unitOf (x i)*rev (unitOf (x i)) = unitOf (y i)*rev (unitOf (y i))
+    cases hx : x i <;> cases hy : y i <;> rfl
+  · apply Subtype.ext
+    apply Subtype.ext
+    funext i
+    change rev (unitOf (x i))*unitOf (x i) = rev (unitOf (y i))*unitOf (y i)
+    cases hx : x i <;> cases hy : y i <;> rfl
 
 /-- The obstruction in (d) is vertical, not only a failure of assembly:
 the unit cube sits entirely inside one endpoint fiber. -/
