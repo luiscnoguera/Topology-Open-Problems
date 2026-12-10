@@ -12535,7 +12535,9 @@ theorem envelope_loss {l u f : P → V} (hf : Admissible l u f)
     have fl := loss_mono (fun q => (sandwich ht).1 (face q)) t
     have fu := loss_mono (fun q => (sandwich ht).2 (face q)) t
     have he := H t hat
-    simp only [Function.comp_apply] at he ⊢
+    change loss (fun q => lo (Joint.tight l f R) (face q)) t =
+      loss (fun q => hi (Joint.tight u f R) (face q)) t at he
+    change loss (fun q => g (face q)) t = loss (fun q => f (face q)) t
     omega
 
 theorem envelope_criterion {l u f : P → V} (hf : Admissible l u f)
@@ -12710,4 +12712,169 @@ end Tetra
 #print axioms valid_iff_required
 #print axioms plan_iff
 #print axioms minimum_spec
+end PersistenceCertificates.ModuleCost
+
+
+namespace PersistenceCertificates.ModuleCost
+set_option autoImplicit false
+set_option warningAsError true
+open scoped BigOperators
+
+section Normalize
+variable {P V F : Type} [PartialOrder P] [Fintype P] [DecidableEq P]
+    [LinearOrder V] [Fintype F] [DecidableEq F]
+
+def faceReads (face : F → P) (R : Finset P) : Finset F :=
+  Finset.univ.filter (fun i => face i ∈ R)
+
+theorem mem_faceReads (face : F → P) (R : Finset P) (i : F) :
+    i ∈ faceReads face R ↔ face i ∈ R := by simp [faceReads]
+
+/-- At every observed scale, proper-face reads are redundant for lower
+envelopes if their actual values are <= a. Maximality is needed for
+upper envelopes. These are the surface incidence hypotheses. -/
+theorem face_thresholds {l u f : P → V} (hf : Admissible l u f)
+    (face : F → P) (R : Finset P) (a t : V) (hat : a ≤ t)
+    (proper : ∀ i q, q ≤ face i → q ≠ face i → f q ≤ a)
+    (maximal : ∀ i q, face i ≤ q → q = face i) (i : F) :
+    (t < lo (Joint.tight l f R) (face i) ↔
+      t < Joint.tight (lo l ∘ face) (f ∘ face) (faceReads face R) i) ∧
+    (t < hi (Joint.tight u f R) (face i) ↔
+      t < Joint.tight (hi u ∘ face) (f ∘ face) (faceReads face R) i) := by
+  have hs := sandwich hf
+  by_cases hR : face i ∈ R
+  · have hiR := (mem_faceReads face R i).mpr hR
+    simp only [Joint.tight,if_pos hiR,Function.comp_apply]
+    constructor
+    · rw [Joint.late_read hf R (face i) t]
+      constructor
+      · rintro (h | ⟨q,hq,hqi,htq⟩)
+        · exact h.trans_le (hs.1 (face i))
+        · exact htq.trans_le (hf.1 hqi)
+      · intro h
+        exact Or.inr ⟨face i,hR,le_rfl,h⟩
+    · rw [← not_le,← not_le]
+      apply not_congr
+      rw [Joint.early_read hf R (face i) t]
+      constructor
+      · rintro (h | ⟨q,_,hiq,htq⟩)
+        · exact (hs.2 (face i)).trans h
+        · exact (hf.1 hiq).trans htq
+      · intro h
+        exact Or.inr ⟨face i,hR,le_rfl,h⟩
+  · have hiR : i ∉ faceReads face R := fun h => hR ((mem_faceReads face R i).mp h)
+    simp only [Joint.tight,if_neg hiR,Function.comp_apply]
+    constructor
+    · rw [Joint.late_read hf R (face i) t]
+      constructor
+      · rintro (h | ⟨q,hq,hqi,htq⟩)
+        · exact h
+        · by_cases he : q = face i
+          · exact False.elim (hR (he ▸ hq))
+          · exact False.elim ((not_lt_of_ge ((proper i q hqi he).trans hat)) htq)
+      · exact Or.inl
+    · rw [← not_le,← not_le]
+      apply not_congr
+      rw [Joint.early_read hf R (face i) t]
+      constructor
+      · rintro (h | ⟨q,hq,hiq,_⟩)
+        · exact h
+        · exact False.elim (hR ((maximal i q hiq) ▸ hq))
+      · exact Or.inl
+
+theorem normalized_valid {l u f : P → V} (hf : Admissible l u f)
+    (face : F → P) (R : Finset P) (a h : V) (hah : a ≤ h)
+    (proper : ∀ i q, q ≤ face i → q ≠ face i → f q ≤ a)
+    (maximal : ∀ i q, face i ≤ q → q = face i)
+    (before : ∀ t, a ≤ t → t < h → 2 ≤ (absent (f ∘ face) t).card)
+    (after : (absent (f ∘ face) h).card ≤ 1) :
+    (∀ g, Admissible l u g → (∀ p∈R, g p=f p) →
+      ∀ t, a ≤ t → loss (g ∘ face) t = loss (f ∘ face) t) ↔
+    Valid (lo l ∘ face) (f ∘ face) (hi u ∘ face) a h (faceReads face R) := by
+  rw [envelope_loss hf face a R]
+  let S := faceReads face R
+  let L := Joint.tight (lo l ∘ face) (f ∘ face) S
+  let U := Joint.tight (hi u ∘ face) (f ∘ face) S
+  have hL : ∀ i, L i ≤ (f ∘ face) i := by
+    intro i
+    by_cases hi' : i ∈ S
+    · simp [L,Joint.tight,hi']
+    · simpa [L,Joint.tight,hi',Function.comp_apply] using (sandwich hf).1 (face i)
+  have hU : ∀ i, (f ∘ face) i ≤ U i := by
+    intro i
+    by_cases hi' : i ∈ S
+    · simp [U,Joint.tight,hi']
+    · simpa [U,Joint.tight,hi',Function.comp_apply] using (sandwich hf).2 (face i)
+  have eqL (t : V) (hat : a ≤ t) :
+      absent (lo (Joint.tight l f R) ∘ face) t = absent L t := by
+    ext i
+    rw [mem_absent,mem_absent]
+    exact (face_thresholds hf face R a t hat proper maximal i).1
+  have eqU (t : V) (hat : a ≤ t) :
+      absent (hi (Joint.tight u f R) ∘ face) t = absent U t := by
+    ext i
+    rw [mem_absent,mem_absent]
+    exact (face_thresholds hf face R a t hat proper maximal i).2
+  have he : (∀ t, a ≤ t → loss (lo (Joint.tight l f R) ∘ face) t =
+      loss (hi (Joint.tight u f R) ∘ face) t) ↔
+      (∀ t, a ≤ t → loss L t = loss U t) := by
+    constructor <;> intro H t hat
+    · simpa only [loss,eqL t hat,eqU t hat] using H t hat
+    · simpa only [loss,eqL t hat,eqU t hat] using H t hat
+  rw [he]
+  exact criterion L (f ∘ face) U a h hah hL hU before after
+
+theorem faceReads_image (face : F → P) (hinj : Function.Injective face)
+    (S : Finset F) : faceReads face (S.image face) = S := by
+  ext i
+  rw [mem_faceReads,Finset.mem_image]
+  constructor
+  · rintro ⟨j,hj,he⟩
+    exact (hinj he) ▸ hj
+  · intro hi'
+    exact ⟨i,hi',rfl⟩
+
+/-- Integrated minimum for the original filtration model with offered face
+reads. The module interpretation is explicitly the bridge to loss. -/
+theorem module_minimum [Nonempty F] {l u f : P → V} (hf : Admissible l u f)
+    (face : F → P) (hinj : Function.Injective face)
+    (a h : V) (hah : a ≤ h)
+    (proper : ∀ i q, q ≤ face i → q ≠ face i → f q ≤ a)
+    (maximal : ∀ i q, face i ≤ q → q = face i)
+    (before : ∀ t, a ≤ t → t < h → 2 ≤ (absent (f ∘ face) t).card)
+    (after : (absent (f ∘ face) h).card ≤ 1)
+    (Iso : (P → V) → Prop)
+    (bridge : ∀ g, Admissible l u g →
+      (Iso g ↔ ∀ t, a ≤ t → loss (g ∘ face) t = loss (f ∘ face) t))
+    (offered : Finset F) (cost : F → ℕ) (ps : List F)
+    (hall : ∀ i : F, i ∈ ps) (budget : ℕ) :
+    Joint.Within (minPlans (plan (lo l ∘ face) (f ∘ face) (hi u ∘ face)
+      a h offered cost) ps) budget ↔
+    ∃ S : Finset F, S ⊆ offered ∧
+      (∀ g, Admissible l u g → (∀ p∈S.image face, g p=f p) → Iso g) ∧
+      (∑ i∈S,cost i) ≤ budget := by
+  rw [minimum_spec _ _ _ a h offered cost ps hall
+    (fun i => (sandwich hf).2 (face i)) budget]
+  have hs (S : Finset F) :
+      Valid (lo l ∘ face) (f ∘ face) (hi u ∘ face) a h S ↔
+        (∀ g, Admissible l u g → (∀ p∈S.image face, g p=f p) → Iso g) := by
+    have he := normalized_valid hf face (S.image face) a h hah proper maximal before after
+    rw [faceReads_image face hinj S] at he
+    constructor
+    · intro H g hg hr
+      exact (bridge g hg).mpr (he.mpr H g hg hr)
+    · intro H
+      apply he.mp
+      intro g hg hr
+      exact (bridge g hg).mp (H g hg hr)
+  constructor
+  · rintro ⟨S,ho,hv,hc⟩
+    exact ⟨S,ho,(hs S).mp hv,hc⟩
+  · rintro ⟨S,ho,hv,hc⟩
+    exact ⟨S,ho,(hs S).mpr hv,hc⟩
+
+#print axioms face_thresholds
+#print axioms normalized_valid
+#print axioms module_minimum
+end Normalize
 end PersistenceCertificates.ModuleCost
