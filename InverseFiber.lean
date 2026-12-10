@@ -2776,3 +2776,126 @@ theorem right_image_HS {X : Type*} [TopologicalSpace X] (f : ℝ → X)
 #print axioms rightGap_countable
 #print axioms right_image_HS
 end OneSidedDensity
+
+
+namespace JumpGroups
+open Set Topology InverseFiber PartialPermutationCube
+variable {E I : Type*} [LinearOrder E]
+
+theorem square_base (p : I → E) (x : Space p) :
+    x*x=base p x.val.1 := by
+  have h : x*x*x=x := (data p).regular x
+  have hi : (x*x)*(x*x)=x*x := by rw [← mul_assoc,h]
+  have he := idem_base p (x*x) hi
+  change x*x=base p (min x.val.1 x.val.1) at he
+  simpa using he
+
+theorem base_mul (p : I → E) (e f : E) :
+    base p e * base p f = base p (min e f) := by
+  classical
+  apply Subtype.ext
+  apply Prod.ext
+  · rfl
+  · funext i
+    change (if p i ≤ e then M.one else M.zero) * (if p i ≤ f then M.one else M.zero) =
+      (if p i ≤ min e f then M.one else M.zero)
+    by_cases he : p i ≤ e <;> by_cases hf : p i ≤ f <;> simp [he,hf,le_min_iff] <;> rfl
+
+theorem idempotents_product_select (p : I → E) (x y : Idem (Space p)) :
+    x.val*y.val=x.val ∨ x.val*y.val=y.val := by
+  have hx := idem_base p x.val x.property
+  have hy := idem_base p y.val y.property
+  rcases le_total x.val.val.1 y.val.val.1 with h|h
+  · left
+    calc
+      _ = base p x.val.val.1 * base p y.val.val.1 := congrArg₂ (·*·) hx hy
+      _ = base p x.val.val.1 := by rw [base_mul,min_eq_left h]
+      _ = x.val := hx.symm
+  · right
+    calc
+      _ = base p x.val.val.1 * base p y.val.val.1 := congrArg₂ (·*·) hx hy
+      _ = base p y.val.val.1 := by rw [base_mul,min_eq_right h]
+      _ = y.val := hy.symm
+
+section Topology
+variable [TopologicalSpace E]
+
+theorem group_HS (p : I → E) (hp : Function.Injective p) (a : Space p) :
+    HerRelSep (Fiber (data p) (target (data p) a) (target (data p) a)) := by
+  intro A hA
+  obtain ⟨F,_,hF⟩ := fiber_two p hp a.val.1
+  have hs : A ⊆ (F : Set (Space p)) := by
+    intro x hx
+    have he : x*x=a*a := (hA hx).1
+    have hh := congrArg (fun z : Space p => z.val.1) he
+    change min x.val.1 x.val.1 = min a.val.1 a.val.1 at hh
+    exact hF x (by simpa using hh)
+  exact ⟨A,Subset.rfl,F.finite_toSet.countable.mono hs,subset_closure⟩
+
+def baseIndex (p : I → E) (e : E) : Idem (Space p) :=
+  ⟨base p e,base_idem p e⟩
+
+theorem idem_HS (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
+    (hHS : HerRelSep (univ : Set E)) :
+    HerRelSep (univ : Set (Idem (Space p))) := by
+  have hcont : Continuous (baseIndex p) := (base_cont p hc).subtype_mk _
+  have he : baseIndex p '' (univ : Set E) = (univ : Set (Idem (Space p))) := by
+    apply Set.eq_univ_of_forall
+    intro x
+    exact ⟨x.val.val.1,mem_univ _,Subtype.ext (idem_base p x.val x.property).symm⟩
+  rw [← he]
+  exact herRelSep_image (baseIndex p) hcont _ hHS
+
+theorem idem_local_meet (p : I → E) (V : Set (Idem (Space p))) :
+    ∀ a∈V, ∀ b∈V,
+      (⟨a.val*b.val,by
+        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
+          exact Subtype.property _⟩ : Idem (Space p)) ∈ V := by
+  intro a ha b hb
+  rcases idempotents_product_select p a b with h|h
+  · have he : (⟨a.val*b.val,by
+        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
+          exact Subtype.property _⟩ : Idem (Space p)) = a := Subtype.ext h
+    rw [he]
+    exact ha
+  · have he : (⟨a.val*b.val,by
+        rcases idempotents_product_select p a b with h|h <;> rw [h] <;>
+          exact Subtype.property _⟩ : Idem (Space p)) = b := Subtype.ext h
+    rw [he]
+    exact hb
+
+end Topology
+
+section Integrated
+variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
+
+/-- Generic negative hereditary transfer theorem; the explicit split interval
+must still be supplied to obtain the unconditional numbered example. -/
+theorem hereditary_counterexample (p : I → E) (hp : Function.Injective p)
+    (hI : ¬ Countable I) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
+    (hm : Continuous (fun q : E × E => min q.1 q.2))
+    (hHS : HerRelSep (univ : Set E)) :
+    CompactSpace (Space p) ∧ T2Space (Space p) ∧
+    Continuous (fun q : Space p × Space p => q.1*q.2) ∧
+    Continuous (data p).inv ∧
+    (∀ x : Space p, ∃! y, x*y*x=x ∧ y*x*y=y) ∧
+    HerRelSep (univ : Set (Idem (Space p))) ∧
+    (∀ a : Space p, HerRelSep (Fiber (data p) (target (data p) a) (target (data p) a))) ∧
+    ¬ RelSep (univ : Set (Space p)) := by
+  letI : T2Space (Space p) := inferInstanceAs
+    (T2Space {x : E × (I → M) // ∀ i, Allowed (p i) x.1 (x.2 i)})
+  refine ⟨compact_space p hc,inferInstance,base_mul_cont p hm,continuous_id,?_,
+    idem_HS p hc hHS,group_HS p hp,not_relSep p hp hI⟩
+  intro x
+  have hr : x*x*x=x := (data p).regular x
+  exact ⟨x,⟨hr,hr⟩,fun y hy => inverse_unique p x y hy.1 hy.2⟩
+
+end Integrated
+#print axioms square_base
+#print axioms base_mul
+#print axioms idempotents_product_select
+#print axioms group_HS
+#print axioms idem_HS
+#print axioms idem_local_meet
+#print axioms hereditary_counterexample
+end JumpGroups
