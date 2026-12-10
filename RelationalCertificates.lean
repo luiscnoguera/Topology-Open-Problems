@@ -11019,6 +11019,7 @@ def lowerRead (l f : P → V) (R : Finset P) (p : P) : V :=
 def upperRead (u f : P → V) (R : Finset P) (p : P) : V :=
   if p ∈ R then f p else u p
 
+omit [Fintype P] in
 theorem read_admissible {l u f : P → V} (hf : Admissible l u f) (R : Finset P) :
     Admissible (lowerRead l f R) (upperRead u f R) f := by
   refine ⟨hf.1,fun p => ?_⟩
@@ -11026,6 +11027,7 @@ theorem read_admissible {l u f : P → V} (hf : Admissible l u f) (R : Finset P)
   · simp [lowerRead,upperRead,hp]
   · simpa [lowerRead,upperRead,hp] using hf.2 p
 
+omit [Fintype P] in
 theorem read_iff {l u f g : P → V} (hf : Admissible l u f) (R : Finset P) :
     Admissible (lowerRead l f R) (upperRead u f R) g ↔
     Admissible l u g ∧ ∀ p ∈ R, g p = f p := by
@@ -11046,6 +11048,7 @@ theorem read_iff {l u f g : P → V} (hf : Admissible l u f) (R : Finset P) :
     · simp [lowerRead,upperRead,hp,he p hp]
     · simpa [lowerRead,upperRead,hp] using hg.2 p
 
+omit [DecidableEq P] in
 theorem hi_at (u : P → V) (p : P) (a : V) :
     hi u p ≤ a ↔ ∃ q, p ≤ q ∧ u q ≤ a := by
   classical
@@ -11053,6 +11056,7 @@ theorem hi_at (u : P → V) (p : P) (a : V) :
   rw [Finset.inf'_le_iff]
   simp
 
+omit [DecidableEq P] in
 theorem lo_after (l : P → V) (p : P) (b : V) :
     b < lo l p ↔ ∃ q, q ≤ p ∧ b < l q := by
   classical
@@ -11101,6 +11105,7 @@ The exact boundary-to-support bridge is stated separately. -/
 def Bad (Bs : Finset (Finset P)) (A : Set P) : Prop :=
   ∃ B ∈ Bs, (↑B : Set P) ⊆ A
 
+omit [PartialOrder P] [Fintype P] [DecidableEq P] in
 theorem bad_mono (Bs : Finset (Finset P)) (A D : Set P)
     (h : A ⊆ D) : Bad Bs A → Bad Bs D := by
   rintro ⟨B,hB,hs⟩
@@ -11165,12 +11170,14 @@ theorem obligations_iff {l u f : P → V} (hf : Admissible l u f)
       by_cases h : hi u p ≤ a
       · exact Or.inl h
       · have ho : Sum.inl p ∈ obligations l u S Bs a b := by
-          simp [obligations,hp,h]
+          have hh : p ∈ S ∧ ¬ hi u p ≤ a := ⟨hp,h⟩
+          simpa [obligations] using hh
         exact Or.inr (hc _ ho)
     · rintro ⟨B,hB,hfill⟩
       by_cases h : ∀ p ∈ B, lo l p ≤ b
       · have ho : Sum.inr B ∈ obligations l u S Bs a b := by
-          simp [obligations,hB,h]
+          have hh : B ∈ Bs ∧ ∀ p ∈ B, lo l p ≤ b := ⟨hB,h⟩
+          simpa [obligations] using hh
         obtain ⟨q,hq,p,hp,hqp,hq'⟩ := hc _ ho
         exact (not_lt_of_ge (hfill hp)) ((death_read hf R p b).mpr
           (Or.inr ⟨q,hq,hqp,hq'⟩))
@@ -11205,7 +11212,7 @@ theorem cover_reduce (hit : I → O → Prop) (Oset : Finset O)
     exact hq o
   · intro o ho
     exact ⟨q ⟨o,ho⟩,Finset.mem_image.mpr ⟨⟨o,ho⟩,Finset.mem_attach _ _,rfl⟩,hhit ⟨o,ho⟩⟩
-  · exact Finset.card_image_le.trans_eq (Finset.card_attach Oset)
+  · exact Finset.card_image_le.trans_eq Finset.card_attach
 
 /-- Enumerate all allowed reading subsets of size at most the number
 of obligations, filter by exact coverage, and return the minimum.
@@ -11228,6 +11235,7 @@ theorem coverMin_le (hit : I → O → Prop) [DecidableRel hit]
     (WithTop.coe_le_coe.mpr hcost)
   exact Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (ht.trans hr),hcard,hcover⟩
 
+omit [DecidableEq I] [DecidableEq O] in
 theorem coverMin_attained (hit : I → O → Prop) [DecidableRel hit]
     (Oset : Finset O) (allowed : Finset I) (w : I → ℕ) (n : ℕ)
     (hn : coverMin hit Oset allowed w = (n : WithTop ℕ)) :
@@ -11245,7 +11253,7 @@ theorem coverMin_impossible (hit : I → O → Prop) [DecidableRel hit]
   · rintro h ⟨R,hR,hc⟩
     have hh := coverMin_le hit Oset allowed w R hR hc
     rw [h] at hh
-    exact (WithTop.coe_ne_top (a:=cost w R)) (top_le_iff.mp hh).symm
+    exact (WithTop.coe_ne_top (a:=cost w R)) (top_le_iff.mp hh)
   · intro h
     unfold coverMin
     apply Finset.min_eq_top.mpr
@@ -11290,6 +11298,39 @@ theorem tet_joint :
 #print axioms tet_individual_one
 #print axioms tet_individual_two
 #print axioms tet_joint
+
+/-- The verified minimizer applied to the actual three-predicate
+certificate, with a stated bridge to all filling supports. -/
+theorem joint_minimum_spec {l u f : P → V} (hf : Admissible l u f)
+    (S T : Finset P) (Bs : Finset (Finset P)) (B : Fin 3 → Set P → Prop)
+    (bridge : ∀ A, Bad Bs A ↔ ∃ i, B i A)
+    (a b : V) [DecidableRel (hits f a b)] (allowed : Finset P) (w : P → ℕ) :
+    let Cert := fun R : Finset P => ∀ g, Admissible l u g →
+      (∀ p ∈ R, g p = f p) →
+      (↑(S ∪ T) : Set P) ⊆ sublevel g a ∧ ∀ i, ¬ B i (sublevel g b)
+    let m := coverMin (hits f a b) (obligations l u (S ∪ T) Bs a b) allowed w
+    (∀ R ⊆ allowed, Cert R → m ≤ (cost w R : WithTop ℕ)) ∧
+    (∀ n : ℕ, m = (n : WithTop ℕ) →
+      ∃ R ⊆ allowed, Cert R ∧ cost w R = n) ∧
+    (m = ⊤ ↔ ¬ ∃ R ⊆ allowed, Cert R) := by
+  dsimp only
+  refine ⟨?_,?_,?_⟩
+  · intro R hR hc
+    exact coverMin_le _ _ _ _ R hR ((joint_certificate hf S T Bs B bridge a b R).mp hc)
+  · intro n hn
+    obtain ⟨R,hR,hc,_,he⟩ := coverMin_attained _ _ _ _ n hn
+    exact ⟨R,hR,(joint_certificate hf S T Bs B bridge a b R).mpr hc,he⟩
+  · rw [coverMin_impossible]
+    simp only [joint_certificate hf S T Bs B bridge a b]
+
+theorem early_late_disjoint (f : P → V) (a b : V) (hab : a ≤ b)
+    (q p : P) (B : Finset P) :
+    ¬ (hits f a b q (.inl p) ∧ hits f a b q (.inr B)) := by
+  rintro ⟨⟨_,he⟩,_,_,_,hl⟩
+  exact (not_lt_of_ge (he.trans hab)) hl
+
+#print axioms joint_minimum_spec
+#print axioms early_late_disjoint
 end PersistenceCertificates.JointCycles
 
 
