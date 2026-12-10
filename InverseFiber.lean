@@ -1078,3 +1078,74 @@ end Algebra
 #print axioms source_orbit_relCCC
 #print axioms relCCC_of_lower_source
 end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u w
+section Model
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+variable {E : Type w} [TopologicalSpace E] [SemilatticeInf E]
+variable [T2Space E] [CompactSpace E] [SecondCountableTopology E]
+
+/-- In the compact second-countable Lawson case, no separability
+of maximal groups is needed for the cellularity conclusion. -/
+theorem relCCC_of_lawson_model (D : InverseData S) (hc : Continuous D.inv)
+    (i : E → S) (hi : Continuous i)
+    (hfix : ∀ e : E, D.inv (i e)=i e)
+    (hprod : ∀ e f : E, i (e ⊓ f)=i e*i f)
+    (hs : ∀ x : S, ∃ e : E, i e=source D x)
+    (hm : Continuous (fun p : E × E => p.1 ⊓ p.2))
+    (hlaw : ∀ x : E, ∀ U : Set E, IsOpen U → x∈U →
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ V⊆U ∧
+        ∀ a∈V, ∀ b∈V, a ⊓ b ∈ V)
+    (hGroup : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) := by
+  have hshrink (x : E) (U : Set E) (hU : IsOpen U) (hx : x∈U) :
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ closure V⊆U := by
+    obtain ⟨V,hV,hsub⟩ := (hasBasis_opens_closure x).mem_iff.mp (hU.mem_nhds hx)
+    exact ⟨V,hV.2,hV.1,hsub⟩
+  obtain ⟨J,hJ,hLower⟩ := LowerCertificate.countable_lower_of_lawson hm hlaw hshrink
+  apply relCCC_of_lower_source D hc (i '' J) (hJ.image i) _
+    (orbit_relSep_of_model D i hi hs) hGroup
+  intro x
+  obtain ⟨e,he⟩ := hs x
+  rw [← he]
+  have hcl : i e∈closure (i '' {f | f∈J ∧ f≤e}) :=
+    image_closure_subset_closure_image hi ⟨e,hLower e,rfl⟩
+  apply closure_mono _ hcl
+  rintro z ⟨f,hf,rfl⟩
+  refine ⟨⟨f,hf.1,rfl⟩,hfix f,?_,?_⟩
+  · rw [← hprod,inf_idem]
+  · rw [← hprod,inf_eq_right.mpr hf.2]
+
+end Model
+section Concrete
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+
+theorem P1011b_lawson (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)]
+    (hlaw : ∀ e : Idem S, ∀ U : Set (Idem S), IsOpen U → e∈U →
+      ∃ V : Set (Idem S), IsOpen V ∧ e∈V ∧ V⊆U ∧
+        ∀ a∈V, ∀ b∈V, idemMul hcomm a b ∈ V)
+    (hGroup : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) := by
+  letI : SemilatticeInf (Idem S) := idemSemilattice hcomm
+  letI : CompactSpace (Idem S) := idem_compact
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  have hm : Continuous (fun p : Idem S × Idem S => p.1 ⊓ p.2) := by
+    change Continuous (fun p : Idem S × Idem S => idemMul hcomm p.1 p.2)
+    exact ((idem_val_continuous.comp continuous_fst).mul
+      (idem_val_continuous.comp continuous_snd)).subtype_mk _
+  exact relCCC_of_lawson_model D hc (fun e : Idem S => e.val)
+    idem_val_continuous (inv_idem_fixed D hcomm) (fun _ _ => rfl)
+    (fun x => ⟨sourceIndex D x,rfl⟩) hm hlaw hGroup
+end Concrete
+#print axioms relCCC_of_lawson_model
+#print axioms P1011b_lawson
+end InverseFiber
