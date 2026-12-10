@@ -2654,3 +2654,561 @@ end Topology
 #print axioms base_mul_cont
 #print axioms not_relSep
 end JumpGroups
+
+
+namespace InverseFiber
+open Set Topology
+
+/-- A countable set of labels sees a relative subset densely. -/
+def RelativeFiberWitness {X T : Type*} [TopologicalSpace X] (f : X → T) (A : Set X) : Prop :=
+  ∃ J : Set T, J.Countable ∧ A ⊆ closure (A ∩ f ⁻¹' J)
+
+/-- Exact relative compression, without continuity or openness of the label map. -/
+theorem relSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, RelSep (A ∩ f ⁻¹' {t})) :
+    RelSep A ↔ RelativeFiberWitness f A := by
+  constructor
+  · rintro ⟨D,hDA,hDc,hcl⟩
+    refine ⟨f '' D,hDc.image f,?_⟩
+    apply hcl.trans
+    apply closure_mono
+    exact fun x hx => ⟨hDA hx,x,hx,rfl⟩
+  · rintro ⟨J,hJ,hcl⟩
+    letI : Countable J := hJ.to_subtype
+    let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
+    have he : (⋃ t, B t) = A ∩ f ⁻¹' J := by
+      ext x
+      constructor
+      · intro hx
+        obtain ⟨t,ht⟩ := mem_iUnion.mp hx
+        have heq : f x=t.val := ht.2
+        refine ⟨ht.1,?_⟩
+        change f x ∈ J
+        rw [heq]
+        exact t.property
+      · intro hx
+        exact mem_iUnion.mpr ⟨⟨f x,hx.2⟩,hx.1,rfl⟩
+    obtain ⟨D,hD,hDc,hcov⟩ := relSep_iUnion B (fun t => h t.val)
+    rw [he] at hD hcov
+    exact ⟨D,hD.trans inter_subset_left,hDc,hcl.trans (closure_minimal hcov isClosed_closure)⟩
+
+theorem herRelSep_iff_relativeFiberWitness {X T : Type*} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, HerRelSep (A ∩ f ⁻¹' {t})) :
+    HerRelSep A ↔ ∀ B ⊆ A, RelativeFiberWitness f B := by
+  have hf (B : Set X) (hB : B ⊆ A) (t : T) : RelSep (B ∩ f ⁻¹' {t}) :=
+    h t _ (inter_subset_inter hB (Subset.rfl))
+  constructor
+  · intro ha B hB
+    exact (relSep_iff_relativeFiberWitness f B (hf B hB)).mp (ha B hB)
+  · intro ha B hB
+    exact (relSep_iff_relativeFiberWitness f B (hf B hB)).mpr (ha B hB)
+
+universe w
+
+theorem relCCC_of_relativeFiberWitness {X T : Type w} [TopologicalSpace X]
+    (f : X → T) (A : Set X) (h : ∀ t : T, RelCCC (A ∩ f ⁻¹' {t}))
+    (hw : RelativeFiberWitness f A) : RelCCC A := by
+  obtain ⟨J,hJ,hcl⟩ := hw
+  letI : Countable J := hJ.to_subtype
+  let B : J → Set X := fun t => A ∩ f ⁻¹' {t.val}
+  apply relCCC_dense_traces (J := J) A B (fun _ => inter_subset_left) _ (fun t => h t.val)
+  apply hcl.trans
+  apply closure_mono
+  intro x hx
+  exact mem_iUnion.mpr ⟨⟨f x,hx.2⟩,hx.1,rfl⟩
+
+#print axioms relSep_iff_relativeFiberWitness
+#print axioms herRelSep_iff_relativeFiberWitness
+#print axioms relCCC_of_relativeFiberWitness
+end InverseFiber
+
+namespace OneSidedDensity
+open Set Topology InverseFiber
+
+def RightGap (A : Set ℝ) : Set ℝ :=
+  {x ∈ A | ∃ b : ℝ, x<b ∧ ∀ y∈A, x<y → b≤y}
+
+theorem rightGap_countable (A : Set ℝ) : (RightGap A).Countable := by
+  classical
+  have hg (x : RightGap A) : ∃ q : ℚ, x.val < (q:ℝ) ∧
+      ∀ y∈A, x.val<y → (q:ℝ)<y := by
+    obtain ⟨b,hb,hgap⟩ := x.property.2
+    obtain ⟨q,hxq,hqb⟩ := exists_rat_btwn hb
+    exact ⟨q,hxq,fun y hy hxy => hqb.trans_le (hgap y hy hxy)⟩
+  choose q hq hsep using hg
+  have hi : Function.Injective q := by
+    intro x y he
+    apply Subtype.ext
+    rcases lt_trichotomy x.val y.val with h | h | h
+    · exact False.elim (not_lt_of_ge (le_of_lt (hq y)) (he ▸ hsep x y.val y.property.1 h))
+    · exact h
+    · exact False.elim (not_lt_of_ge (le_of_lt (hq x)) (he.symm ▸ hsep y x.val x.property.1 h))
+  letI : Countable (RightGap A) := hi.countable
+  exact Set.to_countable _
+
+/-- Every one-sided continuous real parametrization has hereditarily
+separable image. No global continuity for the Euclidean topology is assumed. -/
+theorem right_image_HS {X : Type*} [TopologicalSpace X] (f : ℝ → X)
+    (h : ∀ a : ℝ, ∀ U : Set X, IsOpen U → f a∈U →
+      ∃ b>a, ∀ t : ℝ, a≤t → t<b → f t∈U) :
+    HerRelSep (range f) := by
+  intro B hB
+  let A : Set ℝ := f ⁻¹' B
+  obtain ⟨D,hDA,hDc,hDcl⟩ := InverseFiber.model_relSep A
+  let W := D ∪ RightGap A
+  have hW : W ⊆ A := union_subset hDA (fun _ hx => hx.1)
+  refine ⟨f '' W,?_,(hDc.union (rightGap_countable A)).image _,?_⟩
+  · rintro _ ⟨a,ha,rfl⟩
+    exact hW ha
+  · intro x hx
+    obtain ⟨a,rfl⟩ := hB hx
+    have ha : a∈A := hx
+    apply mem_closure_iff.mpr
+    intro U hU hfU
+    obtain ⟨b,hab,hb⟩ := h a U hU hfU
+    by_cases hg : a∈RightGap A
+    · exact ⟨f a,hfU,a,Or.inr hg,rfl⟩
+    · have hsome : ∃ y∈A, a<y ∧ y<b := by
+        by_contra hn
+        apply hg
+        refine ⟨ha,b,hab,?_⟩
+        intro y hy hay
+        exact le_of_not_gt (fun hyb => hn ⟨y,hy,hay,hyb⟩)
+      obtain ⟨y,hy,hay,hyb⟩ := hsome
+      obtain ⟨t,ht,htD⟩ := mem_closure_iff.mp (hDcl hy) (Ioo a b) isOpen_Ioo ⟨hay,hyb⟩
+      exact ⟨f t,hb t ht.1.le ht.2,t,Or.inl htD,rfl⟩
+
+#print axioms rightGap_countable
+#print axioms right_image_HS
+end OneSidedDensity
+
+
+namespace JumpGroups
+open Set Topology InverseFiber PartialPermutationCube
+variable {E I : Type*} [LinearOrder E]
+
+theorem square_base (p : I → E) (x : Space p) :
+    x*x=base p x.val.1 := by
+  have h : x*x*x=x := (data p).regular x
+  have hi : (x*x)*(x*x)=x*x := by rw [← mul_assoc,h]
+  have he := idem_base p (x*x) hi
+  change x*x=base p (min x.val.1 x.val.1) at he
+  simpa using he
+
+theorem base_mul (p : I → E) (e f : E) :
+    base p e * base p f = base p (min e f) := by
+  classical
+  apply Subtype.ext
+  apply Prod.ext
+  · rfl
+  · funext i
+    change (if p i ≤ e then M.one else M.zero) * (if p i ≤ f then M.one else M.zero) =
+      (if p i ≤ min e f then M.one else M.zero)
+    by_cases he : p i ≤ e <;> by_cases hf : p i ≤ f <;> simp [he,hf,le_min_iff] <;> rfl
+
+theorem idempotents_product_select (p : I → E) (x y : Idem (Space p)) :
+    x.val*y.val=x.val ∨ x.val*y.val=y.val := by
+  have hx := idem_base p x.val x.property
+  have hy := idem_base p y.val y.property
+  rcases le_total x.val.val.1 y.val.val.1 with h|h
+  · left
+    calc
+      _ = base p x.val.val.1 * base p y.val.val.1 := congrArg₂ (·*·) hx hy
+      _ = base p x.val.val.1 := by rw [base_mul,min_eq_left h]
+      _ = x.val := hx.symm
+  · right
+    calc
+      _ = base p x.val.val.1 * base p y.val.val.1 := congrArg₂ (·*·) hx hy
+      _ = base p y.val.val.1 := by rw [base_mul,min_eq_right h]
+      _ = y.val := hy.symm
+
+section Topology
+variable [TopologicalSpace E]
+
+theorem group_HS (p : I → E) (hp : Function.Injective p) (a : Space p) :
+    HerRelSep (Fiber (data p) (target (data p) a) (target (data p) a)) := by
+  intro A hA
+  obtain ⟨F,_,hF⟩ := fiber_two p hp a.val.1
+  have hs : A ⊆ (F : Set (Space p)) := by
+    intro x hx
+    have he : x*x=a*a := (hA hx).1
+    have hh := congrArg (fun z : Space p => z.val.1) he
+    change min x.val.1 x.val.1 = min a.val.1 a.val.1 at hh
+    exact hF x (by simpa using hh)
+  exact ⟨A,Subset.rfl,F.finite_toSet.countable.mono hs,subset_closure⟩
+
+noncomputable def baseIndex (p : I → E) (e : E) : Idem (Space p) :=
+  ⟨base p e,base_idem p e⟩
+
+theorem idem_HS (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
+    (hHS : HerRelSep (univ : Set E)) :
+    HerRelSep (univ : Set (Idem (Space p))) := by
+  have hcont : Continuous (baseIndex p) := (base_cont p hc).subtype_mk _
+  have he : baseIndex p '' (univ : Set E) = (univ : Set (Idem (Space p))) := by
+    apply Set.eq_univ_of_forall
+    intro x
+    exact ⟨x.val.val.1,mem_univ _,Subtype.ext (idem_base p x.val x.property).symm⟩
+  rw [← he]
+  exact herRelSep_image (baseIndex p) hcont _ hHS
+
+def idemProd (p : I → E) (a b : Idem (Space p)) : Idem (Space p) :=
+  ⟨a.val*b.val,by
+    rcases idempotents_product_select p a b with h|h
+    · rw [h]; exact a.property
+    · rw [h]; exact b.property⟩
+
+omit [TopologicalSpace E] in
+theorem idem_local_meet (p : I → E) (V : Set (Idem (Space p))) :
+    ∀ a∈V, ∀ b∈V, idemProd p a b ∈ V := by
+  intro a ha b hb
+  rcases idempotents_product_select p a b with h|h
+  · have he : idemProd p a b = a := Subtype.ext h
+    rw [he]; exact ha
+  · have he : idemProd p a b = b := Subtype.ext h
+    rw [he]; exact hb
+
+end Topology
+
+section Integrated
+variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
+
+/-- Generic negative hereditary transfer theorem; the explicit split interval
+must still be supplied to obtain the unconditional numbered example. -/
+theorem hereditary_counterexample (p : I → E) (hp : Function.Injective p)
+    (hI : ¬ Countable I) (hc : ∀ i, IsClopen {e : E | p i ≤ e})
+    (hm : Continuous (fun q : E × E => min q.1 q.2))
+    (hHS : HerRelSep (univ : Set E)) :
+    CompactSpace (Space p) ∧ T2Space (Space p) ∧
+    Continuous (fun q : Space p × Space p => q.1*q.2) ∧
+    Continuous (data p).inv ∧
+    (∀ x : Space p, ∃! y, x*y*x=x ∧ y*x*y=y) ∧
+    HerRelSep (univ : Set (Idem (Space p))) ∧
+    (∀ a : Space p, HerRelSep (Fiber (data p) (target (data p) a) (target (data p) a))) ∧
+    ¬ RelSep (univ : Set (Space p)) := by
+  letI : T2Space (Space p) := inferInstanceAs
+    (T2Space {x : E × (I → M) // ∀ i, Allowed (p i) x.1 (x.2 i)})
+  refine ⟨compact_space p hc,inferInstance,base_mul_cont p hm,continuous_id,?_,
+    idem_HS p hc hHS,group_HS p hp,not_relSep p hp hI⟩
+  intro x
+  have hr : x*x*x=x := (data p).regular x
+  exact ⟨x,⟨hr,hr⟩,fun y hy => inverse_unique p x y hy.1 hy.2⟩
+
+end Integrated
+#print axioms square_base
+#print axioms base_mul
+#print axioms idempotents_product_select
+#print axioms group_HS
+#print axioms idem_HS
+#print axioms idem_local_meet
+#print axioms hereditary_counterexample
+end JumpGroups
+
+
+namespace SplitCuts
+open Set Topology InverseFiber PartialPermutationCube
+
+abbrev Cut := {f : ℝ → Bool // Antitone f}
+
+theorem true_le_eq : ∀ b : Bool, true ≤ b → b=true := by decide
+
+theorem cut_total (x y : Cut) : x ≤ y ∨ y ≤ x := by
+  classical
+  by_cases h : x ≤ y
+  · exact Or.inl h
+  · right
+    change ¬ (∀ i, x.val i ≤ y.val i) at h
+    obtain ⟨a,ha⟩ := not_forall.mp h
+    change ∀ i, y.val i ≤ x.val i
+    intro b
+    by_contra hb
+    rcases le_total a b with hab | hba
+    · have hy := y.property hab
+      cases hxa : x.val a <;> cases hya : y.val a <;>
+        cases hxb : x.val b <;> cases hyb : y.val b <;>
+        simp_all
+      exact (show ¬ true ≤ false by decide) hy
+    · have hx := x.property hba
+      cases hxa : x.val a <;> cases hya : y.val a <;>
+        cases hxb : x.val b <;> cases hyb : y.val b <;>
+        simp_all
+      exact (show ¬ true ≤ false by decide) hx
+
+noncomputable instance : LinearOrder Cut :=
+  { (inferInstance : PartialOrder Cut) with
+    le_total := cut_total
+    toDecidableLE := Classical.decRel _ }
+
+theorem closed_cut : IsClosed {f : ℝ → Bool | Antitone f} := by
+  have he : {f : ℝ → Bool | Antitone f} =
+      ⋂ a : ℝ, ⋂ b : ℝ, ⋂ (_ : a≤b), {f | f b ≤ f a} := by
+    ext f
+    simp [Antitone]
+  rw [he]
+  apply isClosed_iInter
+  intro a
+  apply isClosed_iInter
+  intro b
+  apply isClosed_iInter
+  intro _
+  have ha : Continuous (fun f : ℝ → Bool => f a) := continuous_apply a
+  have hb : Continuous (fun f : ℝ → Bool => f b) := continuous_apply b
+  exact (isClosed_discrete ({p : Bool×Bool | p.2 ≤ p.1} : Set (Bool×Bool))).preimage (ha.prodMk hb)
+
+instance : CompactSpace Cut := isCompact_iff_compactSpace.mp closed_cut.isCompact
+
+noncomputable def weak (a : ℝ) : Cut := by
+  classical
+  refine ⟨fun t => decide (t≤a),?_⟩
+  intro i j hij
+  by_cases hj : j≤a
+  · simp [hj,hij.trans hj]
+  · simp [hj]
+
+noncomputable def strict (a : ℝ) : Cut := by
+  classical
+  refine ⟨fun t => decide (t<a),?_⟩
+  intro i j hij
+  by_cases hj : j<a
+  · simp [hj,hij.trans_lt hj]
+  · simp [hj]
+
+theorem weak_le_iff (a : ℝ) (x : Cut) : weak a ≤ x ↔ x.val a=true := by
+  classical
+  constructor
+  · intro h
+    have hh := h a
+    change decide (a≤a) ≤ x.val a at hh
+    exact true_le_eq _ (by simpa using hh)
+  · intro h i
+    change decide (i≤a) ≤ x.val i
+    by_cases hi : i≤a
+    · have hh := x.property hi
+      rw [h] at hh
+      simpa [hi] using hh
+    · simp [hi]
+
+theorem weak_injective : Function.Injective weak := by
+  intro a b h
+  have he (i : ℝ) := congrArg (fun x : Cut => x.val i) h
+  rcases lt_trichotomy a b with hab | hab | hab
+  · have hh := he b
+    simp [weak,not_le_of_gt hab] at hh
+  · exact hab
+  · have hh := he a
+    simp [weak,not_le_of_gt hab] at hh
+
+theorem weak_clopen (a : ℝ) : IsClopen {x : Cut | weak a ≤ x} := by
+  have he : {x : Cut | weak a ≤ x} = {x | x.val a=true} :=
+    Set.ext (fun x => weak_le_iff a x)
+  rw [he]
+  have hc : Continuous (fun x : Cut => x.val a) :=
+    (continuous_apply a).comp continuous_subtype_val
+  exact ⟨(isClosed_discrete ({true} : Set Bool)).preimage hc,
+    (isOpen_discrete ({true} : Set Bool)).preimage hc⟩
+
+theorem min_eval (x y : Cut) (i : ℝ) :
+    (min x y).val i = min (x.val i) (y.val i) := by
+  rcases le_total x y with h | h
+  · rw [min_eq_left h,min_eq_left (h i)]
+  · rw [min_eq_right h,min_eq_right (h i)]
+
+theorem min_cont : Continuous (fun q : Cut×Cut => min q.1 q.2) := by
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro i
+  have hc : Continuous (fun x : Cut => x.val i) :=
+    (continuous_apply i).comp continuous_subtype_val
+  have he : (fun q : Cut×Cut => (min q.1 q.2).val i) =
+      fun q => min (q.1.val i) (q.2.val i) := funext (fun q => min_eval q.1 q.2 i)
+  change Continuous (fun q : Cut×Cut => (min q.1 q.2).val i)
+  rw [he]
+  exact (show Continuous (fun q : Bool×Bool => min q.1 q.2) from continuous_of_discreteTopology).comp
+    ((hc.comp continuous_fst).prodMk (hc.comp continuous_snd))
+
+/-- Finite coordinate tests turn coordinatewise right-local constancy
+into right-local continuity in the product subspace. -/
+theorem right_from_coordinates (f : ℝ → Cut)
+    (h : ∀ a i : ℝ, ∃ b>a, ∀ t : ℝ, a≤t → t<b → (f t).val i=(f a).val i) :
+    ∀ a : ℝ, ∀ U : Set Cut, IsOpen U → f a∈U →
+      ∃ b>a, ∀ t : ℝ, a≤t → t<b → f t∈U := by
+  classical
+  intro a U hU ha
+  obtain ⟨V,hV,hEq⟩ := isOpen_induced_iff.mp hU
+  have hva : (f a).val ∈ V := by rw [← hEq] at ha; exact ha
+  obtain ⟨F,hF⟩ := cyl_base V hV (f a).val hva
+  have hfinite : ∀ F : Finset ℝ, ∃ b>a, ∀ t : ℝ, a≤t → t<b →
+      ∀ i∈F, (f t).val i=(f a).val i := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => exact ⟨a+1,by linarith,by simp⟩
+    | @insert i F hi ih =>
+      obtain ⟨b,hb,hbb⟩ := ih
+      obtain ⟨c,hc,hcc⟩ := h a i
+      refine ⟨min b c,lt_min hb hc,?_⟩
+      intro t hat ht j hj
+      rcases Finset.mem_insert.mp hj with hj | hj
+      · subst j
+        exact hcc t hat (ht.trans_le (min_le_right _ _))
+      · exact hbb t hat (ht.trans_le (min_le_left _ _)) j hj
+  obtain ⟨b,hb,hlocal⟩ := hfinite F
+  refine ⟨b,hb,?_⟩
+  intro t hat htb
+  rw [← hEq]
+  exact hF (fun i hi => hlocal t hat htb i hi)
+
+theorem weak_HS : HerRelSep (range weak) := by
+  apply OneSidedDensity.right_image_HS weak (right_from_coordinates weak ?_)
+  intro a i
+  by_cases hi : i≤a
+  · refine ⟨a+1,by linarith,?_⟩
+    intro t hat _
+    simp [weak,hi,hi.trans hat]
+  · refine ⟨i,lt_of_not_ge hi,?_⟩
+    intro t _ ht
+    simp [weak,hi,not_le_of_gt ht]
+
+theorem strict_HS : HerRelSep (range (fun a : ℝ => strict (-a))) := by
+  apply OneSidedDensity.right_image_HS _ (right_from_coordinates _ ?_)
+  intro a i
+  by_cases hi : i < -a
+  · refine ⟨-i,by linarith,?_⟩
+    intro t _ ht
+    have hh : i < -t := by linarith
+    simp [strict,hi,hh]
+  · refine ⟨a+1,by linarith,?_⟩
+    intro t hat _
+    have hh : ¬ i < -t := by linarith [le_of_not_gt hi]
+    simp [strict,hi,hh]
+
+def bottom : Cut := ⟨fun _ => false,fun _ _ _ => le_rfl⟩
+def top : Cut := ⟨fun _ => true,fun _ _ _ => le_rfl⟩
+
+/-- Every initial Boolean cut is empty, full, strict, or weak at
+the supremum of the true coordinates. -/
+theorem cut_shape (x : Cut) :
+    x=bottom ∨ x=top ∨ (∃ a : ℝ, x=weak a) ∨ (∃ a : ℝ, x=strict a) := by
+  classical
+  let A : Set ℝ := {r | x.val r=true}
+  by_cases hA : A.Nonempty
+  · by_cases hb : BddAbove A
+    · let c := sSup A
+      have htrue (r : ℝ) (hr : r<c) : x.val r=true := by
+        have hs : ∃ s∈A, r<s := by
+          by_contra hn
+          have hupper : ∀ s∈A, s≤r := by
+            intro s hs
+            by_contra h
+            exact hn ⟨s,hs,lt_of_not_ge h⟩
+          exact not_lt_of_ge (csSup_le hA hupper) hr
+        obtain ⟨s,hs,hrs⟩ := hs
+        have hh := x.property hrs.le
+        change x.val s=true at hs
+        rw [hs] at hh
+        exact true_le_eq _ hh
+      have hfalse (r : ℝ) (hr : c<r) : x.val r=false := by
+        cases h : x.val r
+        · rfl
+        · exact False.elim (not_lt_of_ge (le_csSup hb (show r∈A from h)) hr)
+      cases hc : x.val c
+      · refine Or.inr (Or.inr (Or.inr ⟨c,Subtype.ext (funext (fun r => ?_))⟩))
+        change x.val r = decide (r<c)
+        rcases lt_trichotomy r c with hr | hr | hr
+        · simp [hr,htrue r hr]
+        · subst r; simp [hc]
+        · simp [not_lt_of_ge hr.le,hfalse r hr]
+      · refine Or.inr (Or.inr (Or.inl ⟨c,Subtype.ext (funext (fun r => ?_))⟩))
+        change x.val r = decide (r≤c)
+        rcases lt_trichotomy r c with hr | hr | hr
+        · simp [hr.le,htrue r hr]
+        · subst r; simp [hc]
+        · simp [not_le_of_gt hr,hfalse r hr]
+    · right; left
+      apply Subtype.ext
+      funext r
+      change x.val r=true
+      have hs : ∃ s∈A, r<s := by
+        apply Classical.byContradiction
+        intro hn
+        apply hb
+        refine ⟨r,?_⟩
+        intro s hs
+        exact le_of_not_gt (fun hh => hn ⟨s,hs,hh⟩)
+      obtain ⟨s,hs,hrs⟩ := hs
+      have hh := x.property hrs.le
+      change x.val s=true at hs
+      rw [hs] at hh
+      exact true_le_eq _ hh
+  · left
+    apply Subtype.ext
+    funext r
+    change x.val r=false
+    cases h : x.val r
+    · rfl
+    · exact False.elim (hA ⟨r,h⟩)
+
+theorem her_union {X : Type*} [TopologicalSpace X] {A B : Set X}
+    (ha : HerRelSep A) (hb : HerRelSep B) : HerRelSep (A∪B) := by
+  intro C hC
+  obtain ⟨D,hD,hDc,hDcl⟩ := ha (C∩A) inter_subset_right
+  obtain ⟨F,hF,hFc,hFcl⟩ := hb (C∩B) inter_subset_right
+  refine ⟨D∪F,union_subset (hD.trans inter_subset_left) (hF.trans inter_subset_left),
+    hDc.union hFc,?_⟩
+  intro x hx
+  rcases hC hx with h | h
+  · exact closure_mono (subset_union_left : D ⊆ D∪F) (hDcl ⟨hx,h⟩)
+  · exact closure_mono (subset_union_right : F ⊆ D∪F) (hFcl ⟨hx,h⟩)
+
+theorem finite_HS {X : Type*} [TopologicalSpace X] (A : Set X) (hA : A.Countable) :
+    HerRelSep A := fun B hB => ⟨B,Subset.rfl,hA.mono hB,subset_closure⟩
+
+theorem cut_HS : HerRelSep (univ : Set Cut) := by
+  have h : HerRelSep (range weak ∪ range (fun a : ℝ => strict (-a)) ∪ {bottom,top}) :=
+    her_union (her_union weak_HS strict_HS) (finite_HS _ ((Set.finite_singleton top).insert bottom).countable)
+  intro B hB
+  apply h B
+  intro x _
+  rcases cut_shape x with hx | hx | ⟨a,ha⟩ | ⟨a,ha⟩
+  · exact Or.inr (Or.inl hx)
+  · exact Or.inr (Or.inr hx)
+  · exact Or.inl (Or.inl ⟨a,ha.symm⟩)
+  · exact Or.inl (Or.inr ⟨-a,by simpa using ha.symm⟩)
+
+#print axioms cut_total
+#print axioms closed_cut
+#print axioms weak_le_iff
+#print axioms weak_injective
+#print axioms weak_clopen
+#print axioms min_cont
+#print axioms right_from_coordinates
+#print axioms weak_HS
+#print axioms strict_HS
+#print axioms cut_shape
+#print axioms cut_HS
+end SplitCuts
+
+
+namespace SplitCuts
+open Set Topology InverseFiber
+
+/-- Concrete ZFC counterexample to hereditary separability transfer.
+The chain of idempotents satisfies the Lawson property because every
+subset of a chain is closed under binary minimum. -/
+theorem P1011c_hereditary :
+    CompactSpace (JumpGroups.Space weak) ∧ T2Space (JumpGroups.Space weak) ∧
+    Continuous (fun q : JumpGroups.Space weak × JumpGroups.Space weak => q.1*q.2) ∧
+    Continuous (JumpGroups.data weak).inv ∧
+    (∀ x : JumpGroups.Space weak, ∃! y, x*y*x=x ∧ y*x*y=y) ∧
+    (∀ V : Set (Idem (JumpGroups.Space weak)), ∀ a∈V, ∀ b∈V,
+      JumpGroups.idemProd weak a b ∈ V) ∧
+    HerRelSep (univ : Set (Idem (JumpGroups.Space weak))) ∧
+    (∀ a : JumpGroups.Space weak, HerRelSep
+      (Fiber (JumpGroups.data weak) (target (JumpGroups.data weak) a)
+        (target (JumpGroups.data weak) a))) ∧
+    ¬ RelSep (univ : Set (JumpGroups.Space weak)) := by
+  obtain ⟨hc,ht,hm,hi,hu,he,hg,hn⟩ :=
+    JumpGroups.hereditary_counterexample weak weak_injective
+      (not_countable : ¬ Countable ℝ) weak_clopen min_cont cut_HS
+  exact ⟨hc,ht,hm,hi,hu,JumpGroups.idem_local_meet weak,he,hg,hn⟩
+
+#print axioms P1011c_hereditary
+end SplitCuts
