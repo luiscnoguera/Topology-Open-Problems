@@ -9446,3 +9446,134 @@ theorem path_domain_detector [CompletelyRegularSpace X]
 #print axioms compact_plateau
 #print axioms path_domain_detector
 end FunctionCertificates
+
+
+namespace BranchCategory.ScatteredCertificates
+open Set MixedCuts WellOrderClassification FiniteMixedSums
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Any suborder of the integers is a sum of at most two one-sided orders. -/
+theorem int_suborder_positive (A : Set ℝ) (ha : A.Nonempty)
+    (f : A → ℤ) (hf : StrictMono f)
+    (hTwo : ¬ Two A) (hOm : ¬ Omega A) (hOms : ¬ OmegaStar A) :
+    Representable A := by
+  classical
+  by_cases h : OneSided A
+  · rcases h with hw | hw
+    · exact (wellorder_classification A ha hw).mpr ⟨hTwo,hOm⟩
+    · exact (dual_wellorder_classification A ha hw).mpr ⟨hTwo,hOms⟩
+  let q0 (x : A) : Fin 2 := if f x < 0 then 0 else 1
+  let J := range q0
+  let q (x : A) : J := ⟨q0 x,mem_range_self x⟩
+  have hs : Function.Surjective q := by
+    rintro ⟨j,x,rfl⟩
+    exact ⟨x,rfl⟩
+  have hm : Monotone q := by
+    intro x y hxy
+    change q0 x ≤ q0 y
+    have hh := hf.monotone hxy
+    unfold q0
+    split_ifs <;> omega
+  apply P28_mixed_onesided_sum A ha h q hs hm
+    (Or.inl (InvImage.wf (fun j : J => j.val.val) Nat.lt_wfRel.wf))
+  intro j
+  have hj (x : {x : A // q x = j}) : q0 x.val = j.val :=
+    congrArg Subtype.val x.property
+  by_cases h0 : j.val = 0
+  · right
+    have hneg (x : {x : A // q x = j}) : f x.val < 0 := by
+      have hx := (hj x).trans h0
+      by_contra hn
+      simp [q0,hn] at hx
+    let m (x : {x : A // q x = j}) : ℕ := (-f x.val).toNat
+    apply (InvImage.wf m Nat.lt_wfRel.wf).mono
+    intro x y hxy
+    have hh : f y.val < f x.val := hf hxy
+    have hx := hneg x
+    have hy := hneg y
+    change (-f x.val).toNat < (-f y.val).toNat
+    omega
+  · left
+    have hpos (x : {x : A // q x = j}) : 0 ≤ f x.val := by
+      by_contra hn
+      have hh : f x.val < 0 := by omega
+      have hx := hj x
+      simp [q0,hh] at hx
+      exact h0 hx.symm
+    let m (x : {x : A // q x = j}) : ℕ := (f x.val).toNat
+    apply (InvImage.wf m Nat.lt_wfRel.wf).mono
+    intro x y hxy
+    have hh : f x.val < f y.val := hf hxy
+    have hx := hpos x
+    have hy := hpos y
+    change (f x.val).toNat < (f y.val).toNat
+    omega
+
+def intFiber {B : Set ℝ} (q : B → ℤ) (j : ℤ) : Set ℝ :=
+  {x | ∃ h : x ∈ B, q ⟨x,h⟩ = j}
+
+/-- A well-founded certificate of Hausdorff decomposition. Empty blocks
+are allowed. The classical Hausdorff theorem supplies such a certificate
+for every countable scattered order. That existence theorem is external. -/
+inductive IntDecomp : Set ℝ → Prop
+  | small (B : Set ℝ) (h : ∀ x y : B, x=y) : IntDecomp B
+  | sum (B : Set ℝ) (q : B → ℤ) (hm : Monotone q)
+      (h : ∀ j, IntDecomp (intFiber q j)) : IntDecomp B
+
+/-- Structural induction, strengthened to arbitrary embedded suborders.
+If a quotient or fiber contains the whole, do not assert rank decrease
+from proper inclusion: transfer the embedding to a strictly smaller
+decomposition certificate instead. -/
+theorem decomp_suborder_positive {B : Set ℝ} (h : IntDecomp B) :
+    ∀ (A : Set ℝ) (_ha : A.Nonempty) (f : A → B), StrictMono f →
+      ¬ Two A → ¬ Omega A → ¬ OmegaStar A → Representable A := by
+  classical
+  induction h with
+  | small B hsmall =>
+      intro A ha f hf ht ho hos
+      have hw : WellFounded ((· < ·) : A → A → Prop) := by
+        refine ⟨fun x => Acc.intro x (fun y hy => ?_)⟩
+        exact False.elim (hy.ne (hf.injective (hsmall (f y) (f x))))
+      exact (wellorder_classification A ha hw).mpr ⟨ht,ho⟩
+  | sum B q hm hblocks ih =>
+      intro A ha f hf ht ho hos
+      let q0 (x : A) : ℤ := q (f x)
+      let J := range q0
+      let p (x : A) : J := ⟨q0 x,mem_range_self x⟩
+      have hp : Function.Surjective p := by
+        rintro ⟨j,x,rfl⟩
+        exact ⟨x,rfl⟩
+      have hpm : Monotone p := fun _ _ hxy => hm (hf.monotone hxy)
+      by_cases hj : ConvexQuotient.EmbedsIndex A J
+      · obtain ⟨g,_,hg⟩ := hj
+        exact int_suborder_positive A ha (fun x => (g x).val)
+          (fun _ _ hxy => (hg _ _).mp hxy) ht ho hos
+      by_cases hb : ∃ j : J, ConvexQuotient.EmbedsFiber p j
+      · obtain ⟨j,g,_,hgq,hgo⟩ := hb
+        let k (x : A) : intFiber q j.val :=
+          ⟨(f (g x)).val,⟨(f (g x)).property,congrArg Subtype.val (hgq x)⟩⟩
+        exact ih j.val A ha k (fun _ _ hxy => hf ((hgo _ _).mp hxy)) ht ho hos
+      exact ConvexQuotient.P28_convex_quotient p ha hp hpm hj
+        (fun j hcopy => hb ⟨j,hcopy⟩)
+
+theorem P28_int_decomp_classification (A : Set ℝ) (ha : A.Nonempty)
+    (h : IntDecomp A) :
+    Representable A ↔ ¬ Two A ∧ ¬ Omega A ∧ ¬ OmegaStar A := by
+  constructor
+  · rintro ⟨I,hI,L,hR,hN⟩
+    letI := hI
+    refine ⟨?_,?_,?_⟩
+    · rintro ⟨a,b,hab,hall⟩
+      exact FiniteCuts.two_point_obstruction a b hab hall L hR hN
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omega_obstruction A L hR hN e he
+    · rintro ⟨e,he⟩
+      exact Extremal.P28_omegaStar_obstruction A L hR hN e he
+  · rintro ⟨ht,ho,hos⟩
+    exact decomp_suborder_positive h A ha id (fun _ _ hxy => hxy) ht ho hos
+
+#print axioms int_suborder_positive
+#print axioms decomp_suborder_positive
+#print axioms P28_int_decomp_classification
+end BranchCategory.ScatteredCertificates

@@ -56,6 +56,7 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 | Problema | Resultado |
 |---|---|
 | [P28 — buenos órdenes y sus duales](solved/derived/RelationalCertificates/P28WellOrders.md) | Clasificación completa de esta familia: se excluyen el orden de dos puntos y los tipos ω y ω*; el caso de un punto usa el árbol vacío. |
+| [P28 — órdenes dispersos reales](solved/derived/RelationalCertificates/P28Scattered.md) | Clasificación completa de los dispersos no vacíos: se excluyen 2, ω y ω*; el caso unitario usa el árbol vacío. |
 | [P76 — dominios con base clopen](solved/derived/RelationalCertificates/P76Clopen.md) | Los espacios objetivo no indiscretos son exactamente los que detectan la consonancia para toda esta familia de dominios. |
 | [P28 — sumas finitas de bloques ordinales y duales](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Clasificación: se excluyen exactamente 2, ω y ω*; el caso unitario admite el árbol vacío. |
 | [P76 — dominios completamente regulares y objetivos con camino distinguible](solved/derived/RelationalCertificates/P76ScalarMasks.md) | La Z-consonancia equivale a la consonancia si el objetivo admite un camino con extremos topológicamente distinguibles. |

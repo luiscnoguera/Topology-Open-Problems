@@ -153,3 +153,6 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [P28 finite mixed sums](P28FiniteMixedSums.md): complete family classification, including grafts of one-sided blocks.
 - [P76 scalar masks](P76ScalarMasks.md): completely regular domains and distinguishable-path targets.
 - [P374 clopen quotient](P374ClopenQuotient.md): reconstruction of the published equivalent witness, not the forcing solution.
+
+
+- [P28 scattered real orders](P28Scattered.md): complete scattered family, using Hausdorff decomposition and inductive certificate theorem.

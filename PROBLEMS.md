@@ -357,3 +357,8 @@ Complete written family classifications: [P28](https://github.com/luiscnoguera/T
 - **P28:** all nonempty finite convex sums of well-orders and reverse well-orders: precisely the types 2, ω and ω* are excluded (singleton uses empty tree). [Proof](solved/derived/RelationalCertificates/P28FiniteMixedSums.md). Arbitrary real orders not classified.
 - **P76:** completely regular domains, with any target admitting a path whose endpoints are topologically distinguishable: consonance iff Z-consonance. [Proof](solved/derived/RelationalCertificates/P76ScalarMasks.md). Not the full classification of target/domain pairs.
 - **P374:** the equivalent clopen-quotient witness is reconstructed, with published priority (Avilés–Martínez-Cervantes–Plebanek, Lemma 33). The full Woodin (*) question is not decided. [Proof](solved/derived/RelationalCertificates/P374ClopenQuotient.md).
+
+
+## P28 — scattered family
+
+Complete mathematical classification for nonempty scattered real orders, excluding 2, omega and omega-star (singleton uses the empty tree). [Proof and exact scope](solved/derived/RelationalCertificates/P28Scattered.md). The IntDecomp theorem uses the classical Hausdorff decomposition as a separate published input. General P28 still not classified.
