@@ -1,0 +1,140 @@
+{
+  "minima": {
+    "individual1": 2,
+    "individual2": 2,
+    "joint": 3,
+    "triple": 4
+  },
+  "cases": [
+    {
+      "name": "tetra three cycles, all values 0,1,2",
+      "k": 3,
+      "r": 3,
+      "admissible": 81,
+      "offered": 4,
+      "comparisons": 1296,
+      "certified": 1,
+      "actualIndependent": 1,
+      "hist": {
+        "4": 1,
+        "impossible": 80
+      }
+    },
+    {
+      "name": "tetra repeated cycle",
+      "k": 3,
+      "r": 3,
+      "admissible": 81,
+      "offered": 4,
+      "comparisons": 1296,
+      "certified": 0,
+      "actualIndependent": 0,
+      "hist": {
+        "impossible": 81
+      }
+    },
+    {
+      "name": "octa four cycles, ties and unequal costs",
+      "k": 4,
+      "r": 4,
+      "admissible": 256,
+      "offered": 8,
+      "comparisons": 65536,
+      "certified": 175,
+      "actualIndependent": 15,
+      "hist": {
+        "14": 8,
+        "15": 4,
+        "16": 2,
+        "17": 1,
+        "impossible": 241
+      }
+    },
+    {
+      "name": "octa prior exclusions",
+      "k": 3,
+      "r": 3,
+      "admissible": 64,
+      "offered": 6,
+      "comparisons": 4096,
+      "certified": 175,
+      "actualIndependent": 15,
+      "hist": {
+        "6": 8,
+        "7": 4,
+        "8": 2,
+        "9": 1,
+        "impossible": 49
+      }
+    },
+    {
+      "name": "tetra late edge, identical coface rows",
+      "k": 1,
+      "r": 1,
+      "admissible": 14,
+      "offered": 3,
+      "comparisons": 112,
+      "certified": 43,
+      "actualIndependent": 9,
+      "hist": {
+        "1": 1,
+        "5": 8,
+        "impossible": 5
+      }
+    },
+    {
+      "name": "octa late vertex, four identical rows",
+      "k": 3,
+      "r": 3,
+      "admissible": 48,
+      "offered": 5,
+      "comparisons": 1536,
+      "certified": 1263,
+      "actualIndependent": 47,
+      "hist": {
+        "1": 1,
+        "5": 46,
+        "impossible": 1
+      }
+    },
+    {
+      "name": "torus r=0",
+      "k": 2,
+      "r": 0,
+      "admissible": 8,
+      "offered": 3,
+      "comparisons": 64,
+      "certified": 64,
+      "actualIndependent": 8,
+      "hist": {
+        "0": 8
+      }
+    },
+    {
+      "name": "torus 0<r<k",
+      "k": 3,
+      "r": 1,
+      "admissible": 8,
+      "offered": 3,
+      "comparisons": 64,
+      "certified": 16,
+      "actualIndependent": 4,
+      "hist": {
+        "2": 4,
+        "impossible": 4
+      }
+    }
+  ],
+  "totalComparisons": 74000,
+  "totalOptima": 560,
+  "correlated": {
+    "trueCost": 0,
+    "coordinateMin": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "rejected": true
+  }
+}
