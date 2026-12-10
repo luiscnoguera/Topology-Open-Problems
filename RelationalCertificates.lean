@@ -7396,3 +7396,74 @@ theorem universal_split_iff_closedSequenceMeet [CompactSpace L] [T2Space L]
 #print axioms towerZero_nonempty
 #print axioms universal_split_iff_closedSequenceMeet
 end CoordinateCompression.CompactLifting
+
+
+namespace CoordinateCompression.CompactLifting
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe v
+variable {L : Type v} [TopologicalSpace L]
+
+/-- Connect the certificate to Mathlib's actual countable compactness,
+rather than leaving the usual equivalence as an external assumption. -/
+theorem closedSequenceMeet_iff_countablyCompact (G : Set L) :
+    ClosedSequenceMeet G ↔ IsCountablyCompact G := by
+  classical
+  rw [isCountablyCompact_iff_countable_open_cover]
+  constructor
+  · intro h U ho hcov
+    apply Classical.byContradiction
+    intro hn
+    let F (n : ℕ) : Set L := ⋂ i : Fin (n+1), (U i.val)ᶜ
+    have hm : Antitone F := by
+      intro m n hmn x hx
+      apply mem_iInter.mpr
+      intro i
+      exact mem_iInter.mp hx ⟨i.val,by have := i.isLt; omega⟩
+    have hc (n : ℕ) : IsClosed (F n) :=
+      isClosed_iInter (fun i : Fin (n+1) => (ho i.val).isClosed_compl)
+    have hne (n : ℕ) : (F n ∩ G).Nonempty := by
+      apply Classical.byContradiction
+      intro hbad
+      apply hn
+      refine ⟨Finset.range (n+1),?_⟩
+      intro x hx
+      apply Classical.byContradiction
+      intro hnot
+      have hxF : x∈F n := mem_iInter.mpr (fun i hxi =>
+        hnot (mem_iUnion.mpr ⟨i.val,mem_iUnion.mpr ⟨Finset.mem_range.mpr i.isLt,hxi⟩⟩))
+      exact hbad ⟨x,hxF,hx⟩
+    obtain ⟨x,hx,hxG⟩ := h F hm hc hne
+    obtain ⟨k,hk⟩ := mem_iUnion.mp (hcov hxG)
+    exact (mem_iInter.mp (mem_iInter.mp hx k) ⟨k,Nat.lt_succ_self k⟩) hk
+  · intro h F hm hc hne
+    apply Classical.byContradiction
+    intro hn
+    have hcov : G ⊆ ⋃ n : ℕ, (F n)ᶜ := by
+      intro x hx
+      apply Classical.byContradiction
+      intro hnot
+      apply hn
+      exact ⟨x,mem_iInter.mpr (fun n => Classical.byContradiction (fun hbad =>
+        hnot (mem_iUnion.mpr ⟨n,hbad⟩))),hx⟩
+    obtain ⟨J,hJ⟩ := h (fun n => (F n)ᶜ) (fun n => (hc n).isOpen_compl) hcov
+    obtain ⟨x,hx,hxG⟩ := hne (J.sup id)
+    obtain ⟨k,hk⟩ := mem_iUnion.mp (hJ hxG)
+    obtain ⟨hkJ,hkx⟩ := mem_iUnion.mp hk
+    exact hkx (hm (Finset.le_sup (f:=id) hkJ) hx)
+
+theorem countablyCompact_iff_split_lifting [CompactSpace L] [T2Space L]
+    (G : Set L) (hG : Dense G) :
+    IsCountablyCompact G ↔
+      ∀ (K : Type v) [TopologicalSpace K] [CompactSpace K] [T2Space K],
+        ∀ (f : K → L), Continuous f →
+          (∃ s : L → K, Continuous s ∧ Function.RightInverse s f) →
+          Dense (f ⁻¹' G) → ∀ C : Set K, IsClosed C → IsGδ C →
+            C.Nonempty → (C ∩ f ⁻¹' G).Nonempty :=
+  (closedSequenceMeet_iff_countablyCompact G).symm.trans
+    (universal_split_iff_closedSequenceMeet G hG)
+
+#print axioms closedSequenceMeet_iff_countablyCompact
+#print axioms countablyCompact_iff_split_lifting
+end CoordinateCompression.CompactLifting
