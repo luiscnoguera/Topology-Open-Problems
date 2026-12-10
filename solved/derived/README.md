@@ -66,3 +66,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Cone pruning and compact fiber intersection law](RelationalCertificates/README.md): six verified audits, CI 48450199318; [P31 affirmative implication](../P31/README.md) and exact compact-fiber characterization via finite intersections.
 
 - [Chain compression, category traces and star depth](RelationalCertificates/README.md): twelve audited theorems, including P30 reconstruction, open/closed weak-perfection inheritance, and feeble compactness implying 3-starcompactness. [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510).
+
+- [Hereditary and monotone covering compression](RelationalCertificates/MonotoneCovering.md): eleven new audited structural statements for P10–P14, [CI 48453759493](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493).
