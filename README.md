@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Resolver, o establecer su estado matemático exacto, los problemas de *Open Problems in Topology II*, editado por Elliott Pearl (Elsevier, 2007). Queremos usar los problemas ya resueltos como fuente de herramientas para atacar los que siguen abiertos, no solo recopilar soluciones. El [índice de la editorial](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) contiene 70 capítulos; todavía no hemos auditado todo el libro. [Registro de problemas](PROBLEMS.md) · [Bibliografía](literature/REFERENCES.md).
+Resolver, o establecer su estado matemático exacto, los problemas de *Open Problems in Topology II*, editado por Elliott Pearl (Elsevier, 2007). Queremos usar los problemas ya resueltos como fuente de herramientas para atacar los que siguen abiertos, no solo recopilar soluciones. El [índice de la editorial](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) contiene 70 capítulos; todavía no hemos auditado todo el libro. [Registro de problemas](PROBLEMS.md) · [Bibliografía](literature/REFERENCES.md) · [Continuidad de investigación](RESEARCH_HANDOFF.md).
 
 ## Metodología: extracción, conexión y verificación
 
@@ -52,6 +52,7 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 | 8 | [P15](solved/P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) | Reconstrucción pendiente |
 | 9 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
 | 10 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
+| 11 | [P32](solved/P32/README.md) — metrizabilidad wcU | Afirmativo, van Wouwe (1979) + Gruenhage–Zenor (2009) | [Caso separable verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279); formalización general pendiente |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
 
@@ -68,6 +69,7 @@ No se afirma que los restantes problemas del libro estén abiertos: su clasifica
 | Trazas y ultrafiltros | [Reducción de Efimov](solved/derived/Efimov/README.md) | Existencia en ZFC |
 | Jerarquías laminares | [Nagata](solved/derived/Nagata/README.md) | Métricas gruesamente equivalentes | 
 | Conos y retracciones | [Extensiones Lipschitz](solved/derived/LipExtension/README.md) | P1010, comparación parcial con factor 4D/δ |
+| Observaciones de fibras | [Lindelöf y separabilidad](solved/derived/FiberObservation/README.md), [núcleos D](solved/derived/FiberKernel/README.md) | P20, P1011, D-espacios |
 | Reindexación gruesa | [Invariancia de trasdim](solved/derived/CoarseRank/README.md) | Puente entre P1004, P1006 y P1007 |
 
 La unión óptima para dos rangos infinitos, la existencia de un compacto de Efimov y el problema general de los D-espacios siguen sin resolución en este proyecto. La prueba externa de Nagata está reconstruida; queda confirmar la numeración impresa (la construcción y la propiedad de ser propio ya están verificadas). [Cola de investigación](research/common-certificate-framework.md).
