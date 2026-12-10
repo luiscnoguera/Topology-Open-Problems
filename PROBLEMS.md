@@ -74,3 +74,5 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 P20: CCC counterexamples excluded in Lean; complete affirmative construction now archived in [P20](solved/P20/README.md).
 
 P20: integrated ZFC proof verified and archived; both separate obligations discharged.
+
+**P1011(c), source orbit refinement:** [six verified lemmas](solved/derived/SourceOrbits/README.md) remove the assumption of openness of the full pair projection, but countable lower approximation and target orbit separability remain obligations for the original general question.
