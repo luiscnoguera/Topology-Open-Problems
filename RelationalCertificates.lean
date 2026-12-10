@@ -1073,10 +1073,13 @@ theorem compact_preimage_by_constraints [TopologicalSpace Y]
       hall A (Finset.mem_biUnion.mpr ⟨F,hF,hA⟩)))
   obtain ⟨y,hy,hyD⟩ := compact_compressed B hB D hD hfinD
   have hyall : y∈p '' (⋂ A : C, A.val) := by
-    rw [compact_fibers_image_intersection p hf _ (fun A => hC A.val A.property)]
+    rw [compact_fibers_image_intersection p hf (fun A : C => A.val) (fun A => hC A.val A.property)]
     exact mem_iInter.mpr hyD
   obtain ⟨x,hx,hxy⟩ := hyall
-  exact ⟨x,hxy.symm ▸ hy,mem_iInter.mp hx⟩
+  refine ⟨x,?_,mem_iInter.mp hx⟩
+  change p x ∈ B
+  rw [hxy]
+  exact hy
 
 #print axioms compact_fibers_image_intersection
 #print axioms compact_fibers_iff_image_intersection
