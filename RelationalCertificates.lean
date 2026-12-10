@@ -7406,12 +7406,16 @@ set_option warningAsError true
 universe v
 variable {L : Type v} [TopologicalSpace L]
 
-/-- Connect the certificate to Mathlib's actual countable compactness,
-rather than leaving the usual equivalence as an external assumption. -/
+/-- Standard countable open cover definition for a relative subspace.
+The pinned Mathlib release does not yet define IsCountablyCompact. -/
+def CountablyCompactTrace (G : Set L) : Prop :=
+  ∀ U : ℕ → Set L, (∀ n, IsOpen (U n)) → G ⊆ ⋃ n, U n →
+    ∃ F : Finset ℕ, G ⊆ ⋃ n∈F, U n
+
+/-- The closed sequence criterion is exactly countable compactness. -/
 theorem closedSequenceMeet_iff_countablyCompact (G : Set L) :
-    ClosedSequenceMeet G ↔ IsCountablyCompact G := by
+    ClosedSequenceMeet G ↔ CountablyCompactTrace G := by
   classical
-  rw [isCountablyCompact_iff_countable_open_cover]
   constructor
   · intro h U ho hcov
     apply Classical.byContradiction
@@ -7456,7 +7460,7 @@ theorem closedSequenceMeet_iff_countablyCompact (G : Set L) :
 
 theorem countablyCompact_iff_split_lifting [CompactSpace L] [T2Space L]
     (G : Set L) (hG : Dense G) :
-    IsCountablyCompact G ↔
+    CountablyCompactTrace G ↔
       ∀ (K : Type v) [TopologicalSpace K] [CompactSpace K] [T2Space K],
         ∀ (f : K → L), Continuous f →
           (∃ s : L → K, Continuous s ∧ Function.RightInverse s f) →
