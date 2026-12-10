@@ -3571,3 +3571,220 @@ theorem not_CCC (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable I) 
 
 #print axioms not_CCC
 end JumpGroups
+
+
+namespace InverseFiber
+open Set Topology
+universe w v
+
+section CompactAssembly
+variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [CompactSpace S]
+variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
+
+/-- A separable observation space plus transport by a fixed set C
+gives countably many dense translates of C. The map need not be open. -/
+theorem dense_translates_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    ∃ R : Set S, R.Countable ∧
+      (univ : Set S) ⊆ closure (⋃ r : R, (fun c => r.val*c) '' C) := by
+  classical
+  obtain ⟨J,hJsub,hJ,hJcl⟩ := hQ
+  have hrep (j : J) : ∃ x : S, q x=j.val := hJsub j.property
+  choose r hr using hrep
+  letI : Countable J := hJ.to_subtype
+  let R : Set S := range r
+  have hc : IsClosed (q '' closure R) := (isClosed_closure.isCompact.image hq).isClosed
+  have hsub : J ⊆ q '' closure R := by
+    intro j hj
+    exact ⟨r ⟨j,hj⟩,subset_closure (mem_range_self ⟨j,hj⟩),hr ⟨j,hj⟩⟩
+  refine ⟨R,Set.countable_range _,?_⟩
+  intro x _
+  have hx : q x ∈ q '' closure R :=
+    closure_minimal hsub hc (hJcl (mem_range_self x))
+  obtain ⟨y,hy,hyq⟩ := hx
+  obtain ⟨c,hcC,hyc⟩ := ht y x hyq
+  have hxcl : x ∈ closure ((fun z : S => z*c) '' R) :=
+    image_closure_subset_closure_image (continuous_id.mul continuous_const) ⟨y,hy,hyc⟩
+  apply closure_mono _ hxcl
+  rintro _ ⟨z,hz,rfl⟩
+  exact mem_iUnion.mpr ⟨⟨z,hz⟩,c,hcC,rfl⟩
+
+theorem relCCC_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (hC : RelCCC C)
+    (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    RelCCC (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := dense_translates_of_compact_observation q hq hQ C ht
+  letI : Countable R := hR.to_subtype
+  exact relCCC_dense_traces _ (fun r : R => (fun c => r.val*c) '' C)
+    (fun _ => subset_univ _) hd
+    (fun r => relCCC_image _ (continuous_const.mul continuous_id) C hC)
+
+theorem relSep_of_compact_observation
+    (q : S → Y) (hq : Continuous q) (hQ : RelSep (range q))
+    (C : Set S) (hC : RelSep C)
+    (ht : ∀ x y, q x=q y → ∃ c∈C, x*c=y) :
+    RelSep (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := dense_translates_of_compact_observation q hq hQ C ht
+  letI : Countable R := hR.to_subtype
+  obtain ⟨A,_,hA,hcl⟩ := relSep_iUnion
+    (fun r : R => (fun c => r.val*c) '' C)
+    (fun r => relSep_image _ (continuous_const.mul continuous_id) C hC)
+  exact ⟨A,subset_univ _,hA,hd.trans (closure_minimal hcl isClosed_closure)⟩
+
+end CompactAssembly
+
+section Conjugation
+variable {S : Type w} [Semigroup S]
+
+def Centralizer (S : Type w) [Semigroup S] : Set S :=
+  {x | ∀ e : Idem S, x*e.val=e.val*x}
+
+def conjugate (D : InverseData S) (x : S) (e : Idem S) : S :=
+  x*e.val*D.inv x
+
+theorem conjugate_idem (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (e : Idem S) :
+    conjugate D x e * conjugate D x e = conjugate D x e := by
+  have h : e.val*source D x=source D x*e.val := hcomm e (sourceIndex D x)
+  unfold conjugate
+  calc
+    _ = x*(e.val*source D x*e.val)*D.inv x := by simp only [source,mul_assoc]
+    _ = x*(source D x*(e.val*e.val))*D.inv x := by rw [h,mul_assoc (source D x)]
+    _ = x*e.val*D.inv x := by
+      rw [e.property,← mul_assoc x]
+      change (x*(D.inv x*x))*e.val*D.inv x=x*e.val*D.inv x
+      rw [regular_right]
+
+def conjugateIndex (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x : S) (e : Idem S) : Idem S :=
+  ⟨conjugate D x e,conjugate_idem D hcomm x e⟩
+
+/-- Equality of endpoint and conjugation observations yields transport
+by the centralizer, not merely by the full maximal group. -/
+theorem central_transporter (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (x y : S) (hs : source D x=source D y) (ht : target D x=target D y)
+    (hconj : ∀ e : Idem S, conjugate D x e=conjugate D y e) :
+    ∃ c∈Centralizer S, x*c=y := by
+  let g := D.inv x*y
+  have hi : D.inv x ∈ Fiber D (target D (D.inv y)) (source D (D.inv y)) := by
+    change target D (D.inv x)=target D (D.inv y) ∧
+      source D (D.inv x)=source D (D.inv y)
+    simpa only [target_inv,source_inv] using And.intro hs ht
+  have hg : g ∈ Fiber D (source D x) (source D x) := by
+    simpa only [g,D.invol,target_inv,hs] using to_diagonal D (D.inv y) (D.inv x) hi
+  have hgt : target D g=source D x := hg.1
+  have hgs : source D g=source D x := hg.2
+  refine ⟨g,?_,?_⟩
+  · intro e
+    have hce : e.val*source D x=source D x*e.val := hcomm e (sourceIndex D x)
+    have hcg : e.val*source D g=source D g*e.val := hcomm e (sourceIndex D g)
+    have ha : g*e.val*D.inv g=source D x*e.val := by
+      calc
+        _ = D.inv x*(conjugate D y e)*x := by simp only [g,conjugate,D.rev,D.invol,mul_assoc]
+        _ = D.inv x*(conjugate D x e)*x := by rw [← hconj e]
+        _ = (source D x*e.val)*source D x := by simp only [conjugate,source,mul_assoc]
+        _ = source D x*e.val := by
+          rw [mul_assoc,hce,← mul_assoc,source_idem]
+    calc
+      g*e.val = (g*source D g)*e.val := by
+        change g*e.val=(g*(D.inv g*g))*e.val
+        rw [regular_right]
+      _ = g*(source D g*e.val) := mul_assoc _ _ _
+      _ = g*(e.val*source D g) := by rw [hcg]
+      _ = (g*e.val*D.inv g)*g := by simp only [source,mul_assoc]
+      _ = (source D x*e.val)*g := by rw [ha]
+      _ = e.val*(source D x*g) := by rw [← hce,mul_assoc]
+      _ = e.val*g := by rw [← hgt]; change e.val*(g*D.inv g*g)=e.val*g; rw [D.regular]
+  · calc
+      x*g = target D x*y := (mul_assoc _ _ _).symm
+      _ = target D y*y := by rw [ht]
+      _ = y := D.regular y
+
+variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
+
+def ConjugationCode (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (J : Set (Idem S))
+    (x : S) : (Idem S × Idem S) × (J → Idem S) :=
+  (endpoints D x,fun j => conjugateIndex D hcomm x j.val)
+
+theorem code_continuous (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val) (J : Set (Idem S)) :
+    Continuous (ConjugationCode D hcomm J) := by
+  have ht : Continuous (targetIndex D) := (continuous_id.mul hc).subtype_mk _
+  have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  exact (ht.prodMk hs).prodMk (continuous_pi fun j =>
+    ((continuous_id.mul continuous_const).mul hc).subtype_mk _)
+
+theorem code_transport (D : InverseData S)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    (J : Set (Idem S)) (hJ : Dense J) (x y : S)
+    (h : ConjugationCode D hcomm J x=ConjugationCode D hcomm J y) :
+    ∃ c∈Centralizer S, x*c=y := by
+  have hs : source D x=source D y :=
+    congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => z.1.2.val) h
+  have ht : target D x=target D y :=
+    congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => z.1.1.val) h
+  apply central_transporter D hcomm x y hs ht
+  have hclosed : IsClosed {e : Idem S | conjugate D x e=conjugate D y e} :=
+    isClosed_eq ((continuous_const.mul idem_val_continuous).mul continuous_const)
+      ((continuous_const.mul idem_val_continuous).mul continuous_const)
+  have hsub : J ⊆ {e : Idem S | conjugate D x e=conjugate D y e} := by
+    intro e he
+    exact congrArg (fun z : (Idem S × Idem S) × (J → Idem S) => (z.2 ⟨e,he⟩).val) h
+  intro e
+  exact closure_minimal hsub hclosed (hJ e)
+
+/-- New transfer: when idempotents are second countable, countably
+many left translates of the centralizer are dense in S. No Lawson. -/
+theorem countable_central_translates (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] :
+    ∃ R : Set S, R.Countable ∧
+      (univ : Set S) ⊆ closure (⋃ r : R, (fun c => r.val*c) '' Centralizer S) := by
+  obtain ⟨J,_,hJ,hcl⟩ := model_relSep (univ : Set (Idem S))
+  have hd : Dense J := fun e => hcl (mem_univ e)
+  letI : Countable J := hJ.to_subtype
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
+  let q := ConjugationCode D hcomm J
+  exact dense_translates_of_compact_observation q (code_continuous D hc hcomm J)
+    (model_relSep (range q)) (Centralizer S) (code_transport D hcomm J hd)
+
+theorem CCC_of_centralizer_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] (hC : RelCCC (Centralizer S)) :
+    RelCCC (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  letI : Countable R := hR.to_subtype
+  exact relCCC_dense_traces _ (fun r : R => (fun c => r.val*c) '' Centralizer S)
+    (fun _ => subset_univ _) hd
+    (fun r => relCCC_image _ (continuous_const.mul continuous_id) _ hC)
+
+theorem separable_of_centralizer_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val)
+    [SecondCountableTopology (Idem S)] (hC : RelSep (Centralizer S)) :
+    RelSep (univ : Set S) := by
+  obtain ⟨R,hR,hd⟩ := countable_central_translates D hc hcomm
+  letI : Countable R := hR.to_subtype
+  obtain ⟨A,_,hA,hcl⟩ := relSep_iUnion
+    (fun r : R => (fun c => r.val*c) '' Centralizer S)
+    (fun r => relSep_image _ (continuous_const.mul continuous_id) _ hC)
+  exact ⟨A,subset_univ _,hA,hd.trans (closure_minimal hcl isClosed_closure)⟩
+
+end Conjugation
+#print axioms dense_translates_of_compact_observation
+#print axioms relCCC_of_compact_observation
+#print axioms relSep_of_compact_observation
+#print axioms conjugate_idem
+#print axioms central_transporter
+#print axioms code_continuous
+#print axioms code_transport
+#print axioms countable_central_translates
+#print axioms CCC_of_centralizer_secondCountable
+#print axioms separable_of_centralizer_secondCountable
+end InverseFiber
