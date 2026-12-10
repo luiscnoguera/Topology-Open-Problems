@@ -254,9 +254,9 @@ set_option warningAsError true
 universe u v
 variable {X : Type u} {P : Type v} [TopologicalSpace X] [TopologicalSpace P]
 
+omit [TopologicalSpace X] in
 /-- Continuity in the parameter preserves a strict separation on a
 neighborhood of that parameter. Dense parameter sets therefore suffice. -/
-omit [TopologicalSpace X] in
 theorem dense_parameters (D : Set P) (hd : Dense D) (f : P → X → ℝ)
     (hc : ∀ x, Continuous (fun p => f p x))
     (hs : ∀ x y : X, x ≠ y → ∃ p, f p x ≠ f p y) :
