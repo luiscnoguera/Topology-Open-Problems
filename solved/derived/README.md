@@ -50,3 +50,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 
 - [Fixed-source orbit transfer](SourceOrbits/README.md): relative openness of the target quotient, lower-witness separability criterion for P1011(c); six new verified lemmas, [CI 48441493142](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48441493142). Full P1011(c) unresolved.
 - [Exact fiber observation calculus](FiberObservation/README.md): six additional verified laws and equivalences, [CI 48442043155](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48442043155).
+
+- [Compact approximation under maps](CompactApprox/README.md): WAC invariant under regular Hausdorff perfect surjections, AC invariant under finite-fiber perfect surjections, exact saturated Step transport; sixteen added verified theorems, CI [48444050145](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444050145), [48444563689](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444563689).
+- [Compact Lawson models](SourceOrbits/README.md): seven new verified theorems deriving lower witnesses and orbit separability from a compact second-countable meet-compatible Lawson model, CI [48444425452](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444425452). P1011(c) special case, not general resolution.
