@@ -1846,3 +1846,103 @@ theorem monotone_pair_compression (h : MonotoneLindelof X)
 #print axioms monotone_lindelof_trace
 #print axioms monotone_pair_compression
 end MonotoneCompression
+
+
+namespace HereditaryCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+/-- Hereditary countable compression excludes uncountable disjoint
+families: apply the cover certificate to their open union. -/
+theorem hereditary_trace_ccc (h : ∀ A : Set X, LindelofTrace A) :
+    ConePruning.CCC X := by
+  intro U hU hdis
+  obtain ⟨W,hW,hWc,hcov⟩ := h (⋃₀ U) U (fun V hV => (hU V hV).1)
+    (fun x hx => mem_sUnion.mp hx)
+  apply hWc.mono
+  intro V hV
+  obtain ⟨x,hx⟩ := (hU V hV).2
+  obtain ⟨P,hP,hxP⟩ := hcov x (mem_sUnion.mpr ⟨V,hV,hx⟩)
+  have he : V=P := by
+    by_contra hn
+    exact Set.disjoint_left.mp (hdis hV (hW hP) hn) hx hxP
+  exact he.symm ▸ hP
+
+/-- The converse of perfect_hereditary_trace for regular spaces:
+shrink locally away from a closed set, then compress to countably
+many closed witnesses on its complement. -/
+theorem hereditary_trace_perfect (h : ∀ A : Set X, LindelofTrace A)
+    (hshrink : ∀ C : Set X, IsClosed C → ∀ x∉C,
+      ∃ V : Set X, IsOpen V ∧ x∈V ∧ Disjoint (closure V) C) :
+    Perfect X := by
+  intro C hC
+  let U : Set (Set X) := {V | IsOpen V ∧ Disjoint (closure V) C}
+  have hcov : ∀ x∈Cᶜ, ∃ V∈U, x∈V := by
+    intro x hx
+    obtain ⟨V,hV,hxV,hd⟩ := hshrink C hC x hx
+    exact ⟨V,⟨hV,hd⟩,hxV⟩
+  obtain ⟨W,hW,hWc,hWcov⟩ := h Cᶜ U (fun V hV => hV.1) hcov
+  let T : Set (Set X) := (fun V : Set X => (closure V)ᶜ) '' W
+  refine ⟨T,?_,hWc.image _,?_⟩
+  · rintro V ⟨P,_,rfl⟩
+    exact isClosed_closure.isOpen_compl
+  · ext x
+    constructor
+    · intro hx
+      apply mem_sInter.mpr
+      rintro V ⟨P,hP,rfl⟩
+      exact fun hcl => Set.disjoint_left.mp (hW hP).2 hcl hx
+    · intro hx
+      by_contra hn
+      obtain ⟨V,hV,hxV⟩ := hWcov x hn
+      exact (mem_sInter.mp hx _ ⟨V,hV,rfl⟩) (subset_closure hxV)
+
+theorem regular_hereditary_perfect [RegularSpace X]
+    (h : ∀ A : Set X, LindelofTrace A) : Perfect X := by
+  apply hereditary_trace_perfect h
+  intro C hC x hx
+  obtain ⟨V,hV,hsub⟩ := (hasBasis_opens_closure x).mem_iff.mp (hC.isOpen_compl.mem_nhds hx)
+  exact ⟨V,hV.2,hV.1,Set.disjoint_left.mpr (fun _ hv hc => hsub hv hc)⟩
+
+/-- Transfer cover compression along an embedding, expressed by
+the open-trace identity alone. Injectivity is not necessary here. -/
+theorem lindelof_image_trace_lift {Y : Type*} [TopologicalSpace Y]
+    (f : Y → X) (h : LindelofTrace (range f))
+    (hopen : ∀ U : Set Y, IsOpen U → ∃ V : Set X, IsOpen V ∧ f ⁻¹' V=U) :
+    LindelofTrace (univ : Set Y) := by
+  classical
+  intro U hU hcov
+  have hw (O : U) : ∃ V : Set X, IsOpen V ∧ f ⁻¹' V=O.val := hopen _ (hU _ O.property)
+  choose V hV he using hw
+  let T : Set (Set X) := range V
+  have hT : ∀ P∈T, IsOpen P := by
+    rintro P ⟨O,rfl⟩
+    exact hV O
+  have hcovT : ∀ x∈range f, ∃ P∈T, x∈P := by
+    rintro x ⟨y,rfl⟩
+    obtain ⟨O,hO,hy⟩ := hcov y (mem_univ y)
+    refine ⟨V ⟨O,hO⟩,⟨⟨O,hO⟩,rfl⟩,?_⟩
+    change y∈f ⁻¹' V ⟨O,hO⟩
+    rw [he]
+    exact hy
+  obtain ⟨W,hW,hWc,hWcov⟩ := h T hT hcovT
+  have hp (P : W) : ∃ O : U, V O=P.val := hW P.property
+  choose pick hpick using hp
+  letI : Countable W := hWc.to_subtype
+  let S : Set (Set Y) := range (fun P : W => (pick P).val)
+  refine ⟨S,?_,Set.countable_range _,?_⟩
+  · rintro O ⟨P,rfl⟩
+    exact (pick P).property
+  · intro y _
+    obtain ⟨P,hP,hy⟩ := hWcov (f y) ⟨y,rfl⟩
+    refine ⟨(pick ⟨P,hP⟩).val,⟨⟨P,hP⟩,rfl⟩,?_⟩
+    rw [← he (pick ⟨P,hP⟩),hpick]
+    exact hy
+
+#print axioms hereditary_trace_ccc
+#print axioms regular_hereditary_perfect
+#print axioms lindelof_image_trace_lift
+end HereditaryCompression
