@@ -462,3 +462,161 @@ end SourceOrbits
 #print axioms dense_source_from_lower
 #print axioms separable_of_lower_source
 end InverseFiber
+
+
+/-! Obstruction to the lower-witness route. A countable lower-dense
+family cannot meet uncountably many isolated-from-below atoms. -/
+namespace LowerWitnessObstruction
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {I : Type u} {E : Type v} [TopologicalSpace E] [Preorder E]
+
+theorem atom_obstruction (a : I → E) (ha : Function.Injective a)
+    (hiso : ∀ i : I, ∃ U : Set E, IsOpen U ∧ a i ∈ U ∧
+      ∀ x ∈ U, x ≤ a i → x = a i)
+    (J : Set E) (hJ : J.Countable)
+    (hLower : ∀ x : E, x ∈ closure {y | y ∈ J ∧ y ≤ x}) :
+    Countable I := by
+  have hj (i : I) : a i ∈ J := by
+    obtain ⟨U,hU,haU,hu⟩ := hiso i
+    obtain ⟨x,hx,hxJ⟩ := mem_closure_iff.mp (hLower (a i)) U hU haU
+    exact (hu x hx hxJ.2) ▸ hxJ.1
+  let f : I → J := fun i => ⟨a i,hj i⟩
+  letI : Countable J := hJ.to_subtype
+  exact (show Function.Injective f from fun i j h => ha (congrArg Subtype.val h)).countable
+
+/-- Unit coordinate vectors in the product of real lines are isolated
+from below inside their principal lower cones only after restricting to
+binary values. Model that restriction explicitly. -/
+abbrev BinaryCube (I : Type u) := {f : I → ℝ // ∀ i, f i = 0 ∨ f i = 1}
+
+noncomputable def atom (i : I) : BinaryCube I := by
+  classical
+  exact ⟨fun j => if j=i then 1 else 0,fun j => by by_cases h : j=i <;> simp [h]⟩
+
+theorem atom_inj : Function.Injective (atom : I → BinaryCube I) := by
+  classical
+  intro i j h
+  by_contra hn
+  have he := congrArg (fun f : BinaryCube I => f.val i) h
+  simp [atom,hn] at he
+
+theorem binary_cube_no_lower_countable (hI : ¬ Countable I)
+    (J : Set (BinaryCube I)) (hJ : J.Countable) :
+    ¬ ∀ x : BinaryCube I, x ∈ closure {y | y ∈ J ∧ y ≤ x} := by
+  classical
+  intro h
+  apply hI
+  apply atom_obstruction atom atom_inj _ J hJ h
+  intro i
+  let U : Set (BinaryCube I) := {f | (0:ℝ) < f.val i}
+  refine ⟨U,isOpen_lt continuous_const ((continuous_apply i).comp continuous_subtype_val),?_,?_⟩
+  · simp [U,atom]
+  · intro x hx hle
+    apply Subtype.ext
+    funext j
+    by_cases hj : j=i
+    · subst j
+      have hxpos : 0 < x.val i := hx
+      rcases x.property i with he | he
+      · linarith
+      · simpa [atom] using he
+    · have hzero : x.val j ≤ 0 := by
+        have hh : x.val j ≤ (atom i).val j := hle j
+        simpa [atom,hj] using hh
+      rcases x.property j with he | he
+      · simpa [atom,hj] using he
+      · linarith
+
+#print axioms atom_obstruction
+#print axioms binary_cube_no_lower_countable
+end LowerWitnessObstruction
+
+
+namespace LowerCertificate
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {E : Type u} [TopologicalSpace E] [SemilatticeInf E]
+
+/-- Compact nonempty meet-closed sets have a minimum, by finite
+intersection of the closed principal lower cones. -/
+theorem compact_meet_min (K : Set E) (hK : IsCompact K) (hne : K.Nonempty)
+    (hmeet : ∀ x∈K, ∀ y∈K, x ⊓ y ∈ K)
+    (hclosed : ∀ x : E, IsClosed (Iic x)) :
+    ∃ m∈K, ∀ x∈K, m ≤ x := by
+  classical
+  by_contra hn
+  have hcover : K ⊆ ⋃ x : K, (Iic x.val)ᶜ := by
+    intro m hm
+    by_contra hnot
+    apply hn
+    refine ⟨m,hm,?_⟩
+    intro x hx
+    by_contra hle
+    exact hnot (mem_iUnion.mpr ⟨⟨x,hx⟩,hle⟩)
+  obtain ⟨t,ht⟩ := hK.elim_finite_subcover
+    (fun x : K => (Iic x.val)ᶜ) (fun x => (hclosed x.val).isOpen_compl) hcover
+  have hw (s : Finset K) : ∃ m∈K, ∀ x∈s, m ≤ x.val := by
+    induction s using Finset.induction_on with
+    | empty =>
+      obtain ⟨m,hm⟩ := hne
+      exact ⟨m,hm,by simp⟩
+    | @insert a s ha ih =>
+      obtain ⟨m,hm,hml⟩ := ih
+      refine ⟨a.val ⊓ m,hmeet _ a.property _ hm,?_⟩
+      intro x hx
+      rcases Finset.mem_insert.mp hx with he | hs
+      · subst x
+        exact inf_le_left
+      · exact inf_le_right.trans (hml x hs)
+  obtain ⟨m,hm,hl⟩ := hw t
+  obtain ⟨x,hx⟩ := mem_iUnion.mp (ht hm)
+  obtain ⟨hxt,hnle⟩ := mem_iUnion.mp hx
+  exact hnle (hl x hxt)
+
+/-- Countable local lower witnesses follow from a second-countable
+base and compact meet certificates inside every neighborhood.
+The latter are supplied by compact Hausdorff Lawson semilattices. -/
+theorem countable_lower_of_local_compact [SecondCountableTopology E]
+    (hclosed : ∀ x : E, IsClosed (Iic x))
+    (hlocal : ∀ x : E, ∀ U : Set E, IsOpen U → x∈U →
+      ∃ V K : Set E, IsOpen V ∧ x∈V ∧ V⊆K ∧ K⊆U ∧
+        IsCompact K ∧ ∀ a∈K, ∀ b∈K, a ⊓ b ∈ K) :
+    ∃ J : Set E, J.Countable ∧ ∀ x : E, x∈closure {y | y∈J ∧ y≤x} := by
+  classical
+  obtain ⟨B,hB,_,hb⟩ := exists_countable_basis E
+  have hw (U : B) (x : U.val) : ∃ V : Set E, ∃ m : E,
+      IsOpen V ∧ x.val∈V ∧ m∈U.val ∧ ∀ y∈V, m≤y := by
+    obtain ⟨V,K,hV,hx,hVK,hKU,hK,hmeet⟩ :=
+      hlocal x.val U.val (hb.isOpen U.property) x.property
+    obtain ⟨m,hm,hmin⟩ := compact_meet_min K hK ⟨x.val,hVK hx⟩ hmeet hclosed
+    exact ⟨V,m,hV,hx,hKU hm,fun y hy => hmin y (hVK hy)⟩
+  choose V m hV hx hm hmin using hw
+  have hcompress (U : B) : ∃ A : Set U.val, A.Countable ∧
+      (⋃ x∈A, V U x) = ⋃ x : U.val, V U x :=
+    isOpen_iUnion_countable (V U) (hV U)
+  choose A hA hEq using hcompress
+  let J : Set E := ⋃ U : B, m U '' A U
+  letI : Countable B := hB.to_subtype
+  have hJ : J.Countable := Set.countable_iUnion (fun U : B => (hA U).image (m U))
+  refine ⟨J,hJ,?_⟩
+  intro x
+  apply mem_closure_iff.mpr
+  intro O hO hxO
+  obtain ⟨U,hUB,hxU,hUO⟩ := hb.exists_subset_of_mem_open hxO hO
+  let u : B := ⟨U,hUB⟩
+  let a : u.val := ⟨x,hxU⟩
+  have hmem : x∈⋃ y : u.val, V u y := mem_iUnion.mpr ⟨a,hx u a⟩
+  rw [← hEq u] at hmem
+  obtain ⟨y,hy⟩ := mem_iUnion.mp hmem
+  obtain ⟨hyA,hyV⟩ := mem_iUnion.mp hy
+  refine ⟨m u y,hUO (hm u y),?_,hmin u y x hyV⟩
+  exact mem_iUnion.mpr ⟨u,⟨y,hyA,rfl⟩⟩
+
+#print axioms compact_meet_min
+#print axioms countable_lower_of_local_compact
+end LowerCertificate
