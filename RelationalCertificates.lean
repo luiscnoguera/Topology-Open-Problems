@@ -1237,3 +1237,148 @@ theorem weakPerfect_openEmbedding (f : Y → X) (hf : IsOpenEmbedding f)
 #print axioms trace_meeting_of_gdelta
 #print axioms weakPerfect_openEmbedding
 end CategoryWitness
+
+
+namespace ChainCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
+
+def SigmaChains (X : Type u) [LinearOrder X] : Prop :=
+  ∃ A : ℕ → Set (X × X), (∀ n, ∀ p∈A n, ∀ q∈A n, p≤q ∨ q≤p) ∧
+    ∀ p : X × X, ∃ n, p∈A n
+
+def Fiber (A : Set (X × X)) (x : X) : Set X := {y | (x,y)∈A}
+
+omit [TopologicalSpace X] [OrderTopology X] in
+theorem uncountable_three (S : Set X) (hS : ¬ S.Countable) :
+    ∃ a∈S, ∃ b∈S, ∃ c∈S, a<b ∧ b<c := by
+  classical
+  by_contra hn
+  have hne : S.Nonempty := by
+    by_contra h
+    exact hS (Set.not_nonempty_iff_eq_empty.mp h ▸ Set.countable_empty)
+  obtain ⟨a,ha⟩ := hne
+  by_cases hb : ∃ b∈S, b≠a
+  · obtain ⟨b,hb,hba⟩ := hb
+    apply hS
+    apply ((Set.countable_singleton a).union (Set.countable_singleton b)).mono
+    intro c hc
+    by_contra h
+    have hca : c≠a := fun e => h (Or.inl e)
+    have hcb : c≠b := fun e => h (Or.inr e)
+    rcases lt_or_gt_of_ne hba with hab | hab
+    · rcases lt_or_gt_of_ne hca with hca | hac
+      · rcases lt_or_gt_of_ne hcb with hcb | hbc
+        · exact hn ⟨c,hc,b,hb,a,ha,hcb,hab⟩
+        · exact hn ⟨b,hb,c,hc,a,ha,hbc,hca⟩
+      · exact hn ⟨b,hb,a,ha,c,hc,hab,hac⟩
+    · rcases lt_or_gt_of_ne hca with hca | hac
+      · exact hn ⟨c,hc,a,ha,b,hb,hca,hab⟩
+      · rcases lt_or_gt_of_ne hcb with hcb | hbc
+        · exact hn ⟨a,ha,c,hc,b,hb,hac,hcb⟩
+        · exact hn ⟨a,ha,b,hb,c,hc,hab,hbc⟩
+  · apply hS
+    apply (Set.countable_singleton a).mono
+    intro b hb'
+    by_contra h
+    exact hb ⟨b,hb',h⟩
+
+/-- Large vertical sections of a product chain have disjoint
+nonempty intervals. CCC therefore makes their exceptional indices
+countable, without requiring order density. -/
+theorem chain_large_fibers_countable (A : Set (X × X))
+    (hA : ∀ p∈A, ∀ q∈A, p≤q ∨ q≤p)
+    (hccc : ConePruning.CCC X) :
+    {x | ¬ (Fiber A x).Countable}.Countable := by
+  classical
+  let B : Set X := {x | ¬ (Fiber A x).Countable}
+  have hw (x : B) : ∃ a∈Fiber A x.val, ∃ b∈Fiber A x.val, ∃ c∈Fiber A x.val, a<b ∧ b<c :=
+    uncountable_three _ x.property
+  choose a ha b hb c hc hab hbc using hw
+  let V (x : B) : Set X := Ioo (a x) (c x)
+  have hn (x : B) : (V x).Nonempty := ⟨b x,hab x,hbc x⟩
+  have hdis (x y : B) (hxy : x≠y) : Disjoint (V x) (V y) := by
+    have hval : x.val≠y.val := fun h => hxy (Subtype.ext h)
+    rcases lt_or_gt_of_ne hval with h | h
+    · have hle : c x≤a y := by
+        rcases hA (x.val,c x) (hc x) (y.val,a y) (ha y) with h' | h'
+        · exact h'.2
+        · exact False.elim ((not_le_of_gt h) h'.1)
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hle.trans hz'.1.le)) hz.2)
+    · have hle : c y≤a x := by
+        rcases hA (y.val,c y) (hc y) (x.val,a x) (ha x) with h' | h'
+        · exact h'.2
+        · exact False.elim ((not_le_of_gt h) h'.1)
+      exact Set.disjoint_left.mpr (fun z hz hz' =>
+        (not_lt_of_ge (hle.trans hz.1.le)) hz'.2)
+  have hR : (range V).Countable := by
+    apply hccc
+    · rintro O ⟨x,rfl⟩
+      exact ⟨isOpen_Ioo,hn x⟩
+    · rintro O ⟨x,rfl⟩ P ⟨y,rfl⟩ hne
+      exact hdis x y (fun h => hne (congrArg V h))
+  letI : Countable (range V) := hR.to_subtype
+  let g (x : B) : range V := ⟨V x,⟨x,rfl⟩⟩
+  have hg : Function.Injective g := by
+    intro x y h
+    by_contra hne
+    have he : V x=V y := congrArg Subtype.val h
+    obtain ⟨z,hz⟩ := hn x
+    exact Set.disjoint_left.mp (hdis x y hne) hz (he ▸ hz)
+  letI : Countable B := hg.countable
+  exact Set.to_countable B
+
+/-- No uncountable CCC linear order has a countable chain cover of
+its square. This excludes every Souslin suborder of a Countryman line. -/
+theorem ccc_sigmaChains_countable (hc : ConePruning.CCC X)
+    (hs : SigmaChains X) : Countable X := by
+  classical
+  obtain ⟨A,hA,hcov⟩ := hs
+  let B : Set X := ⋃ n, {x | ¬ (Fiber (A n) x).Countable}
+  have hB : B.Countable := Set.countable_iUnion
+    (fun n => chain_large_fibers_countable (A n) (hA n) hc)
+  by_contra hn
+  have hex : ∃ x : X, x∉B := by
+    by_contra h
+    apply hn
+    have he : B=univ := Set.eq_univ_of_forall (fun x => by
+      by_contra hx
+      exact h ⟨x,hx⟩)
+    exact Set.countable_univ_iff.mp (he ▸ hB)
+  obtain ⟨x,hx⟩ := hex
+  have hF (n : ℕ) : (Fiber (A n) x).Countable := by
+    by_contra h
+    exact hx (mem_iUnion.mpr ⟨n,h⟩)
+  apply hn
+  apply Set.countable_univ_iff.mp
+  apply (Set.countable_iUnion hF).mono
+  intro y _
+  obtain ⟨n,hn⟩ := hcov (x,y)
+  exact mem_iUnion.mpr ⟨n,hn⟩
+
+omit [TopologicalSpace X] [OrderTopology X] in
+theorem sigmaChains_suborder {Y : Type v} [LinearOrder Y]
+    (f : Y ↪o X) (hs : SigmaChains X) : SigmaChains Y := by
+  obtain ⟨A,hA,hcov⟩ := hs
+  refine ⟨fun n => (fun p : Y × Y => (f p.1,f p.2)) ⁻¹' A n,?_,?_⟩
+  · intro n p hp q hq
+    rcases hA n _ hp _ hq with h | h
+    · exact Or.inl ⟨f.le_iff_le.mp h.1,f.le_iff_le.mp h.2⟩
+    · exact Or.inr ⟨f.le_iff_le.mp h.1,f.le_iff_le.mp h.2⟩
+  · intro p
+    exact hcov (f p.1,f p.2)
+
+theorem no_uncountable_ccc_suborder {Y : Type v} [LinearOrder Y]
+    [TopologicalSpace Y] [OrderTopology Y] (f : Y ↪o X)
+    (hs : SigmaChains X) (hc : ConePruning.CCC Y) : Countable Y :=
+  ccc_sigmaChains_countable hc (sigmaChains_suborder f hs)
+
+#print axioms chain_large_fibers_countable
+#print axioms ccc_sigmaChains_countable
+#print axioms sigmaChains_suborder
+#print axioms no_uncountable_ccc_suborder
+end ChainCompression
