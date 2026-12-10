@@ -32,3 +32,6 @@ No se atribuyen al proyecto las soluciones publicadas anteriormente.
 - [P65–P67 — trivial concordance](../P65-P67/README.md): three negative answers, published prior art Escardó–Lawson–Simpson (2004) and Jordan (2012), with the exact target-retract reconstruction. See handoff for formal boundary.
 
 - [P64](../P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.
+
+
+- [P64 — finite targets](../P64/README.md): negative, published classification by Jordan (2012); D2 is not a subspace of Sierpinski after T0 reflection.

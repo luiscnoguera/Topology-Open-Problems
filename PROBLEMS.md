@@ -385,3 +385,8 @@ All three questions have negative answers in ZFC, by one target N discrete disjo
 ### P64, P77 and P68
 
 P64 negative in the literature; P65–P67 remain prior-result reconstructions. P77 complete metric real-target family, not general numbered closure. P68 all T1 targets excluded on arbitrary domains, via L(N^N) and L(N); not a full solution or a claim about completely regular domains. [P64](solved/P64/README.md), [P77](research/P77-metric-concordance.md), [P68](research/P68-T1-generic-point.md). Formal evidence in RESEARCH_HANDOFF.md.
+
+
+### P64 / P77 / P68 follow-up
+
+P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpinski); general unnumbered Q9 classification known, no extra count. P65–P67 remain previous literature reconstructions. P77: metric X is R-concordant iff locally compact iff concordant (Jordan 2010 and book corecompactness bridge); same holds for target having R as continuous retract. P68: add one generic point to domain and target, preserving a published failure by a closed parameter slice; all continuous functions into T1 targets become constant. Thus no T1 target detects concordance on unrestricted domains, including R. This does not settle P68 or the analogous question on completely regular domains; no failing target proved for Jordan's specific examples. [P77](research/P77-metric-concordance.md), [P68](research/P68-generic-point.md). Formal audit and bibliographic limits in RESEARCH_HANDOFF.md.

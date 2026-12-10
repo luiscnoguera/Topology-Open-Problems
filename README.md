@@ -45,6 +45,7 @@ Estudiamos los problemas de *Open Problems in Topology II* (ed. Elliott Pearl, 2
 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) |
 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) |
 | [P64 — concordancia trivial para objetivos finitos](solved/P64/README.md) | Negativo, Jordan (2012): el discreto de dos puntos no es un objetivo universal. |
+| [P64 — concordancia trivial de objetivos finitos](solved/P64/README.md) | Negativo: el discreto de dos puntos, por la clasificación de Jordan (2012). |
 | [P65–P67 — concordancia trivial](solved/P65-P67/README.md) | Negativo: el objetivo ℕ ⊔ S refuta simultáneamente las tres variantes; reconstrucción de resultados conocidos. |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
@@ -63,6 +64,8 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 | [P76 — dominios con base clopen](solved/derived/RelationalCertificates/P76Clopen.md) | Los espacios objetivo no indiscretos son exactamente los que detectan la consonancia para toda esta familia de dominios. |
 | [P28 — sumas finitas de bloques ordinales y duales](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Clasificación: se excluyen exactamente 2, ω y ω*; el caso unitario admite el árbol vacío. |
 | [P76 — dominios completamente regulares y objetivos con camino distinguible](solved/derived/RelationalCertificates/P76ScalarMasks.md) | La Z-consonancia equivale a la consonancia si el objetivo admite un camino con extremos topológicamente distinguibles. |
+| [P77 — concordancia en dominios metrizables](research/P77-metric-concordance.md) | ℝ-concordancia, compacidad local y concordancia son equivalentes (Jordan, 2010, y corecompacidad). |
+| [P68 — exclusión de objetivos T₁](research/P68-generic-point.md) | Ningún objetivo T₁, incluida ℝ, detecta concordancia para todos los dominios topológicos. |
 | [P1010 — conjetura de igualdad](solved/derived/P1010Equality/README.md) | Contraejemplo exacto: λ = 1 y Λ = 15/14. La pregunta de comparación general no se decide con este ejemplo. |
 | [P365 — cociente común](research/ch16-common-quotient-and-P28-cofinal.md) | Si un producto de compactos Hausdorff es perfecto, todo cociente Hausdorff común de sus factores es metrizable. |
 
