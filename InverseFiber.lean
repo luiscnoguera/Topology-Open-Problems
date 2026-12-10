@@ -939,3 +939,142 @@ end ConcreteIdempotents
 #print axioms idem_compact
 #print axioms separable_of_lawson_idem
 end InverseFiber
+
+
+namespace InverseFiber
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+/-- Indexed version of relative cellularity. The index universe matches
+the ambient universe, hence includes the type of all open-set families. -/
+def RelCCC {S : Type u} [TopologicalSpace S] (A : Set S) : Prop :=
+  ∀ (I : Type u) (U : I → Set S), (∀ i, IsOpen (U i)) →
+    (∀ i, (U i ∩ A).Nonempty) →
+    (∀ i j, i ≠ j → Disjoint (U i ∩ A) (U j ∩ A)) → Countable I
+
+section General
+variable {S : Type u} [TopologicalSpace S]
+
+/-- Continuous images preserve cellularity, even for relative subsets. -/
+theorem relCCC_image (f : S → S) (hf : Continuous f) (A : Set S)
+    (hA : RelCCC A) : RelCCC (f '' A) := by
+  intro I U ho hn hd
+  apply hA I (fun i => f ⁻¹' U i) (fun i => (ho i).preimage hf)
+  · intro i
+    obtain ⟨y,hy,hyA⟩ := hn i
+    obtain ⟨x,hx,rfl⟩ := hyA
+    exact ⟨x,hy,hx⟩
+  · intro i j hij
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    exact Set.disjoint_left.mp (hd i j hij) ⟨hx.1,x,hx.2,rfl⟩ ⟨hy.1,x,hy.2,rfl⟩
+
+/-- A countable family of CCC traces dense in A suffices. -/
+theorem relCCC_dense_traces {J : Type u} [Countable J] (A : Set S)
+    (B : J → Set S) (hsub : ∀ j, B j ⊆ A)
+    (hdense : A ⊆ closure (⋃ j, B j)) (hB : ∀ j, RelCCC (B j)) :
+    RelCCC A := by
+  classical
+  intro I U ho hn hd
+  let C (j : J) : Set I := {i | (U i ∩ B j).Nonempty}
+  have hc (j : J) : (C j).Countable := by
+    have h : Countable (C j) := by
+      apply hB j (C j) (fun i => U i.val) (fun i => ho i.val)
+      · intro i
+        exact i.property
+      · intro i k hik
+        have hne : i.val ≠ k.val := fun h => hik (Subtype.ext h)
+        apply Set.disjoint_left.mpr
+        intro x hx hy
+        exact Set.disjoint_left.mp (hd _ _ hne) ⟨hx.1,hsub j hx.2⟩ ⟨hy.1,hsub j hy.2⟩
+    letI : Countable (C j) := h
+    exact Set.to_countable _
+  have hall : (univ : Set I) ⊆ ⋃ j, C j := by
+    intro i _
+    obtain ⟨x,hx,hxA⟩ := hn i
+    obtain ⟨y,hy,hyB⟩ := mem_closure_iff.mp (hdense hxA) (U i) (ho i) hx
+    obtain ⟨j,hj⟩ := mem_iUnion.mp hyB
+    exact mem_iUnion.mpr ⟨j,y,hy,hj⟩
+  letI : Countable (univ : Set I) := ((Set.countable_iUnion hc).mono hall).to_subtype
+  exact (show Function.Injective (fun i : I => (⟨i,mem_univ i⟩ : (univ : Set I))) from
+      fun i j he => congrArg Subtype.val he).countable
+
+end General
+
+section Algebra
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+theorem fiber_relCCC (D : InverseData S) (e f : S)
+    (h : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (Fiber D e f) := by
+  by_cases hn : (Fiber D e f).Nonempty
+  · obtain ⟨a,ha⟩ := hn
+    have he : target D a=e := ha.1
+    have hf : source D a=f := ha.2
+    rw [← he,← hf,← fiber_image D a]
+    exact relCCC_image (fun g => g*a) (continuous_id.mul continuous_const) _ (h a)
+  · intro I U _ hne _
+    have hI : IsEmpty I := ⟨fun i => by
+      obtain ⟨x,_,hx⟩ := hne i
+      exact hn ⟨x,hx⟩⟩
+    letI := hI
+    infer_instance
+
+variable [T2Space S] [CompactSpace S]
+
+/-- Fixed source projection needs only CCC fibers, not separable groups.
+The already-proved relative openness yields dense countably many fibers. -/
+theorem source_orbit_relCCC (D : InverseData S) (hc : Continuous D.inv)
+    (e : S) (hOrbit : RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC {x | source D x=e} := by
+  obtain ⟨J,hJsub,hJcount,hJcl⟩ := hOrbit
+  letI : Countable J := hJcount.to_subtype
+  let F : J → Set S := fun t => Fiber D t.val e
+  apply relCCC_dense_traces _ F (fun _ _ hx => hx.2) _ (fun t => fiber_relCCC D t.val e hGroup)
+  intro x hx
+  apply mem_closure_iff.mpr
+  intro U hU hxU
+  obtain ⟨V,hV,hEq⟩ := source_orbit_relative_open D hc e U hU
+  have hxIm : target D x ∈ target D '' (U∩{z | source D z=e}) :=
+    ⟨x,⟨hxU,hx⟩,rfl⟩
+  rw [← hEq] at hxIm
+  obtain ⟨t,htV,htJ⟩ := mem_closure_iff.mp (hJcl hxIm.2) V hV hxIm.1
+  have htIm : t ∈ target D '' (U∩{z | source D z=e}) := by
+    rw [← hEq]
+    exact ⟨htV,hJsub htJ⟩
+  obtain ⟨z,hz,hzt⟩ := htIm
+  exact ⟨z,hz.1,mem_iUnion.mpr ⟨⟨t,htJ⟩,hzt,hz.2⟩⟩
+
+theorem relCCC_of_lower_source (D : InverseData S) (hc : Continuous D.inv)
+    (J : Set S) (hJ : J.Countable)
+    (h : ∀ x : S, source D x ∈ closure
+      {e | e∈J ∧ D.inv e=e ∧ e*e=e ∧ source D x*e=e})
+    (hOrbit : ∀ e : S, RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelCCC (Fiber D (target D a) (target D a))) :
+    RelCCC (univ : Set S) := by
+  letI : Countable J := hJ.to_subtype
+  let F : J → Set S := fun e => {x | source D x=e.val}
+  apply relCCC_dense_traces _ F (fun _ => subset_univ _) _ (fun e => source_orbit_relCCC D hc e.val (hOrbit e.val) hGroup)
+  have hEq : (⋃ e : J, F e) = source D ⁻¹' J := by
+    ext x
+    constructor
+    · intro hx
+      obtain ⟨e,he⟩ := mem_iUnion.mp hx
+      change source D x ∈ J
+      rw [show source D x=e.val from he]
+      exact e.property
+    · intro hx
+      exact mem_iUnion.mpr ⟨⟨source D x,hx⟩,rfl⟩
+  rw [hEq]
+  intro x _
+  exact dense_source_from_lower D J h x
+
+end Algebra
+#print axioms relCCC_dense_traces
+#print axioms fiber_relCCC
+#print axioms source_orbit_relCCC
+#print axioms relCCC_of_lower_source
+end InverseFiber
