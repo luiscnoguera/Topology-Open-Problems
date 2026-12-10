@@ -7752,3 +7752,70 @@ theorem branch_rep_has_max (A : Set ℝ) (L : I → I → Prop)
 #print axioms rightmost_branch
 #print axioms branch_rep_has_max
 end BranchCategory.Extremal
+
+
+namespace BranchCategory.Extremal
+open Set
+variable {I : Type} [PartialOrder I]
+
+/-- If A has order type omega, the no-sibling-copy constraint forces
+a rightmost member in every sibling class. -/
+theorem omega_forces_rightmost (A : Set ℝ) (L : I → I → Prop)
+    (hT : OrderedTree I L) (hNo : NoSiblingCopy A L)
+    (e : A ≃ ℕ) (he : ∀ x y : A, x.val<y.val ↔ e x<e y) :
+    ∀ a : I, ∃ b, SamePred a b ∧ Rightmost L b := by
+  classical
+  intro a
+  by_contra h
+  let C := {b : I // SamePred a b}
+  have hstep (b : C) : ∃ c : C, L b.val c.val := by
+    by_contra hn
+    apply h
+    refine ⟨b.val,b.property,?_⟩
+    intro c hc hl
+    exact hn ⟨⟨c,fun t => (b.property t).trans (hc t)⟩,hl⟩
+  choose next hn using hstep
+  let g : ℕ → C := Nat.rec ⟨a,fun _ => Iff.rfl⟩ (fun _ b => next b)
+  have hsucc (n : ℕ) : L (g n).val (g (n+1)).val := hn (g n)
+  have hlt (n m : ℕ) (h : n<m) : L (g n).val (g m).val := by
+    induction m with
+    | zero => omega
+    | succ m ih =>
+      by_cases heq : n=m
+      · subst n
+        exact hsucc m
+      · exact hT.trans _ _ _ (ih (by omega)) (hsucc m)
+  have hirr (x : I) : ¬ L x x := fun h => hT.asymm x x h h
+  have hginj : Function.Injective (fun n => (g n).val) := by
+    intro n m hnm
+    rcases lt_trichotomy n m with h | h | h
+    · exact False.elim (hirr _ (hnm ▸ hlt n m h))
+    · exact h
+    · exact False.elim (hirr _ (hnm ▸ hlt m n h))
+  apply hNo
+  let F (x : A) : I := (g (e x)).val
+  refine ⟨F,hginj.comp e.injective,?_,?_⟩
+  · intro x y hxy
+    exact ⟨(hginj.comp e.injective).ne hxy,fun t =>
+      ((g (e x)).property t).symm.trans ((g (e y)).property t)⟩
+  · intro x y
+    rw [he]
+    constructor
+    · exact hlt _ _
+    · intro hl
+      by_contra hn'
+      rcases lt_or_eq_of_le (le_of_not_gt hn') with hr | hr
+      · exact hT.asymm _ _ hl (hlt _ _ hr)
+      · exact hirr _ (hr ▸ hl)
+
+theorem P28_omega_obstruction (A : Set ℝ) (L : I → I → Prop)
+    (h : OrderedRepresentation A I L) (hNo : NoSiblingCopy A L)
+    (e : A ≃ ℕ) (he : ∀ x y : A, x.val<y.val ↔ e x<e y) : False := by
+  obtain ⟨x,hx⟩ := branch_rep_has_max A L h (omega_forces_rightmost A L h.1 hNo e he)
+  let y := e.symm (e x+1)
+  have hy : x.val<y.val := (he x y).mpr (by simp [y])
+  exact not_lt_of_ge (hx y) hy
+
+#print axioms omega_forces_rightmost
+#print axioms P28_omega_obstruction
+end BranchCategory.Extremal
