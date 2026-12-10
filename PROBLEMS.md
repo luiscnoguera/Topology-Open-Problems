@@ -93,8 +93,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
 | P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |
 | P61 | 17 | 7 Tychonoff | Isbell Tychonoff | PUBLISHED AFFIRMATIVE — Dolecki–Mynard Thm 2.10; formalization not done |
-| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | COMPLETE WRITTEN CLASSIFICATION — universal detectors exactly targets containing Sierpinski; Lean full mathematical audits clean, integral rerun pending; Q dissonance external. [Proof](research/P62-P63-universal-detectors.md) |
-| P63 | 18 | 8 Alexandroff | Consonance detection | COMPLETE WRITTEN CLASSIFICATION — precisely non-partition Alexandroff targets; integral Lean rerun pending; see P62 |
+| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | CLOSED, literature-assisted formal classification — targets containing Sierpinski exactly; green Lean iff, Q dissonance external. [Proof](solved/P62-P63/README.md) |
+| P63 | 18 | 8 Alexandroff | Consonance detection | CLOSED, literature-assisted classification — precisely non-partition Alexandroff targets; see P62 |
 | P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | EXAMINED — unknown |
 | P65 | 19 | 9 locally finite | Universal target concordance | EXAMINED — unknown |
 | P66 | 19 | 9 Alexandroff | Universal target concordance | EXAMINED — unknown |
@@ -287,3 +287,10 @@ Current coverage remains 70/70 editorial chapter locators, 8/70 with confirmed s
 
 - **P1011(b) — SOLVED, internally verified unrestricted affirmative:** [proof](solved/P1011/P1011b.md), [CI 48607032133](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), exact commit f0c7d4954ae971abf0470d85768a95355d7dd907, blob e419afd5e48b1dd1ad84ae6a593641479c6f6752, archive 7b253e62b4b7c3c45194bde930a469543fa63172. No Lawson, no group metrizability; literature priority unresolved. Rechecked original Q1011(b) in accessible chapter, printed page not independently recovered. (d) bridges separate; no overall claim about all subparts being completely formalized.
 - **P62–P63 — complete written iff classification:** [proof and exact printed scope](research/P62-P63-universal-detectors.md). Generated-topology bridge and converse generic-point obstruction all printed standard axioms in 48608137065 but a misplaced doc comment caused nonzero exit. Corrected commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, integral CI pending at checkpoint. The only external mathematical witness is classical nonconsonance of Q; do not call this an internally formalized concrete Q counterexample. P76 partial; P28 general classification still open.
+
+
+## P62–P63 — universal consonance detector classification verified (literature-assisted)
+
+[CI 48608685669](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669), job 149374701196, exact source commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, archived in main 076b7f1b7a3eeae31e74fd88fe33a3957bb6e678. Ten new standard-axiom audits, full file green. Topology equality iff finite certificate compression; open embedding preserves consonance in restriction direction; generic point makes all tests trivial or singleton for targets with symmetric specialization. Integrated universal_detector_characterization iff SierpinskiPair for every domain in witness universe, assuming hx : ¬ Consonant X (external known Q witness from printed book p.19; not internally formalized). Printed Q8 p.18 imposes no separation restrictions; p.17 explicitly defines compactness without separation; written pair/subspace and partition topology crosswalk. P62 general iff and P63 exact Alexandroff case mathematically closed; not claim self-contained Lean proof of Q dissonance. [Proof](solved/P62-P63/README.md). P76 partial only; R case for completely regular domains is published (Dolecki–Mynard Prop.2.4). Priority unestablished.
+
+P28 successor well-orders candidate 9e7e53c629fc1532cd647d7910e25a6861c38ad4, CI 48608938815; pending audit. General P28 open.
