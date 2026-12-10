@@ -1158,6 +1158,25 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 def WeakPerfect (X : Type u) [TopologicalSpace X] : Prop :=
   ∀ C : Set X, IsClosed C → ∃ D : Set X, IsGδ D ∧ closure D=C
 
+theorem gdelta_preimage (f : Y → X) (hf : Continuous f) {D : Set X}
+    (hD : IsGδ D) : IsGδ (f ⁻¹' D) := by
+  obtain ⟨T,hT,hcount,hEq⟩ := hD
+  refine ⟨(fun s : Set X => f ⁻¹' s) '' T,?_,hcount.image _,?_⟩
+  · rintro U ⟨V,hV,rfl⟩
+    exact (hT V hV).preimage hf
+  · rw [hEq]
+    ext y
+    constructor
+    · intro hy
+      apply mem_sInter.mpr
+      rintro U ⟨V,hV,rfl⟩
+      exact mem_sInter.mp hy V hV
+    · intro hy
+      change f y ∈ ⋂₀ T
+      apply mem_sInter.mpr
+      intro V hV
+      exact mem_sInter.mp hy (f ⁻¹' V) ⟨V,hV,rfl⟩
+
 /-- A dense G-delta witness can be pulled back if every nonempty
 relative-open trace of its ambient closure meets that witness in the
 subspace. No Baire axiom is needed in this exact trace formulation. -/
@@ -1170,7 +1189,8 @@ theorem weakPerfect_embedding (f : Y → X) (hf : IsEmbedding f)
   let C := closure (f '' A)
   obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
   have hpre : f ⁻¹' C=A := by
-    rw [hf.isInducing.closure_eq_preimage_closure_image, hA.closure_eq]
+    change f ⁻¹' closure (f '' A)=A
+    rw [← hf.isInducing.closure_eq_preimage_closure_image, hA.closure_eq]
   have hCA : C∩range f=f '' A := by
     ext x
     constructor
@@ -1179,7 +1199,7 @@ theorem weakPerfect_embedding (f : Y → X) (hf : IsEmbedding f)
     · rintro ⟨y,hy,rfl⟩
       exact ⟨subset_closure ⟨y,hy,rfl⟩,⟨y,rfl⟩⟩
   have hcl' := hmeet C D isClosed_closure hD hcl (by rw [hCA])
-  refine ⟨f ⁻¹' D,hD.preimage hf.continuous,?_⟩
+  refine ⟨f ⁻¹' D,gdelta_preimage f hf.continuous hD,?_⟩
   rw [hf.isInducing.closure_eq_preimage_closure_image]
   have he : f '' (f ⁻¹' D)=D∩range f := by
     ext x
@@ -1190,6 +1210,7 @@ theorem weakPerfect_embedding (f : Y → X) (hf : IsEmbedding f)
       exact ⟨y,hx,rfl⟩
   rw [he,hcl',hpre]
 
+omit [TopologicalSpace Y] in
 /-- G-delta-density of a subspace in every closed trace is a sufficient
 condition: each nonempty relatively open part of a dense G-delta
 witness is again a nonempty ambient G-delta set. -/
@@ -1217,13 +1238,14 @@ theorem weakPerfect_openEmbedding (f : Y → X) (hf : IsOpenEmbedding f)
   intro A hA
   let C := closure (f '' A)
   obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
-  refine ⟨f ⁻¹' D,hD.preimage hf.continuous,?_⟩
+  refine ⟨f ⁻¹' D,gdelta_preimage f hf.continuous hD,?_⟩
   apply Set.Subset.antisymm
   · apply closure_minimal _ hA
     intro y hy
     have h : f y∈C := hcl ▸ subset_closure hy
     have he : f ⁻¹' C=A := by
-      rw [hf.isEmbedding.isInducing.closure_eq_preimage_closure_image,hA.closure_eq]
+      change f ⁻¹' closure (f '' A)=A
+      rw [← hf.isEmbedding.isInducing.closure_eq_preimage_closure_image,hA.closure_eq]
     exact he ▸ h
   · intro y hy
     apply mem_closure_iff.mpr
@@ -1372,6 +1394,7 @@ theorem sigmaChains_suborder {Y : Type v} [LinearOrder Y]
   · intro p
     exact hcov (f p.1,f p.2)
 
+omit [TopologicalSpace X] [OrderTopology X] in
 theorem no_uncountable_ccc_suborder {Y : Type v} [LinearOrder Y]
     [TopologicalSpace Y] [OrderTopology Y] (f : Y ↪o X)
     (hs : SigmaChains X) (hc : ConePruning.CCC Y) : Countable Y :=
