@@ -303,3 +303,165 @@ theorem D_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
 #print axioms D_perfect_iff
 #print axioms D_closedEmbedding
 end FiberKernel
+
+
+/-! D-kernels and star-kernels share the same closed-discrete
+certificate, but have different incidence relations. -/
+namespace FiberKernel
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+def StarCovers {Z : Type*} (U : Set (Set Z)) (D : Set Z) : Prop :=
+  ∀ x : Z, ∃ O∈U, x∈O ∧ (O∩D).Nonempty
+
+def OpenCover {Z : Type*} [TopologicalSpace Z] (U : Set (Set Z)) : Prop :=
+  (∀ O∈U, IsOpen O) ∧ ∀ x : Z, ∃ O∈U, x∈O
+
+def StarCountable (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∀ U : Set (Set Z), OpenCover U →
+    ∃ D : Set Z, D.Countable ∧ StarCovers U D
+
+def DiscreteStarCountable (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∀ U : Set (Set Z), OpenCover U →
+    ∃ D : Set Z, D.Countable ∧ LocalKernel D ∧ StarCovers U D
+
+def PropertyA (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∀ U : Set (Set Z), OpenCover U →
+    ∀ D : Set Z, Dense D →
+    ∃ E⊆D, LocalKernel E ∧ StarCovers U E
+
+def CountableExtent (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∀ D : Set Z, LocalKernel D → D.Countable
+
+theorem discreteStar_to_star (h : DiscreteStarCountable X) : StarCountable X := by
+  intro U hU
+  obtain ⟨D,hDc,_,hcov⟩ := h U hU
+  exact ⟨D,hDc,hcov⟩
+
+theorem propertyA_countable_dense (h : PropertyA X)
+    (D : Set X) (hD : Dense D) (hc : D.Countable) :
+    DiscreteStarCountable X := by
+  intro U hU
+  obtain ⟨E,hE,hK,hcov⟩ := h U hU D hD
+  exact ⟨E,hc.mono hE,hK,hcov⟩
+
+/-- For (a)-spaces of countable extent the dense-set selection may
+always be countable, independently of separability. -/
+theorem propertyA_countable_extent (h : PropertyA X) (he : CountableExtent X)
+    (U : Set (Set X)) (hU : OpenCover U) (D : Set X) (hD : Dense D) :
+    ∃ E⊆D, E.Countable ∧ LocalKernel E ∧ StarCovers U E := by
+  obtain ⟨E,hED,hK,hcov⟩ := h U hU D hD
+  exact ⟨E,hED,he E hK,hK,hcov⟩
+
+/-- D-space with countable extent gives countable genuine subcovers,
+a stronger conclusion than countable star domination. -/
+theorem D_countable_extent_lindelof (h : DProperty X) (he : CountableExtent X)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    ∃ V⊆U, V.Countable ∧ ∀ x : X, ∃ O∈V, x∈O := by
+  classical
+  choose N hN hxN using hU.2
+  obtain ⟨D,hK,hcov⟩ := h N (fun x => hU.1 _ (hN x)) hxN
+  refine ⟨N '' D,?_,(he D hK).image _,?_⟩
+  · rintro O ⟨x,_,rfl⟩
+    exact hN x
+  · intro x
+    obtain ⟨d,hd,hxd⟩ := hcov x
+    exact ⟨N d,⟨d,hd,rfl⟩,hxd⟩
+
+/-- An arbitrary closed discrete set with disjoint open expansion
+in a star-Lindelof space is countable. This explains why the
+large-extent examples must fail collectionwise Hausdorffness. -/
+theorem star_disjoint_expansion_countable (h : StarCountable X)
+    (D : Set X) (hD : LocalKernel D) (V : D → Set X)
+    (hV : ∀ d, IsOpen (V d))
+    (hx : ∀ d, d.val∈V d)
+    (hd : ∀ d e : D, d≠e → Disjoint (V d) (V e)) :
+    D.Countable := by
+  classical
+  let U := insert Dᶜ (range V)
+  have hU : OpenCover U := by
+    constructor
+    · intro O hO
+      rcases mem_insert_iff.mp hO with he | ⟨d,rfl⟩
+      · rw [he]
+        exact (kernel_closed hD).isOpen_compl
+      · exact hV d
+    · intro x
+      by_cases hxD : x∈D
+      · exact ⟨V ⟨x,hxD⟩,mem_insert_of_mem _ ⟨⟨x,hxD⟩,rfl⟩,hx ⟨x,hxD⟩⟩
+      · exact ⟨Dᶜ,mem_insert _ _,hxD⟩
+  obtain ⟨E,hE,hcov⟩ := h U hU
+  have hw (d : D) : ∃ z : E, z.val∈V d := by
+    obtain ⟨O,hO,hdO,z,hzO,hzE⟩ := hcov d.val
+    rcases mem_insert_iff.mp hO with he | ⟨e,rfl⟩
+    · have hh : d.val∉D := he ▸ hdO
+      exact False.elim (hh d.property)
+    · have he : d=e := by
+        by_contra hn
+        exact Set.disjoint_left.mp (hd d e hn) (hx d) hdO
+      exact ⟨⟨z,hzE⟩,he.symm ▸ hzO⟩
+  choose g hg using hw
+  have hinj : Function.Injective g := by
+    intro d e he
+    by_contra hn
+    exact Set.disjoint_left.mp (hd d e hn) (hg d) (he.symm ▸ hg e)
+  letI : Countable E := hE.to_subtype
+  letI : Countable D := hinj.countable
+  exact Set.to_countable D
+
+/-- A closed continuous surjection preserves the discrete version
+of star-Lindelofness. No compact-fiber hypothesis is needed. -/
+theorem discreteStar_closed_image (p : X → Y) (hc : Continuous p)
+    (hp : IsClosedMap p) (hs : Function.Surjective p)
+    (h : DiscreteStarCountable X) : DiscreteStarCountable Y := by
+  intro U hU
+  let V : Set (Set X) := (fun O : Set Y => p ⁻¹' O) '' U
+  have hV : OpenCover V := by
+    constructor
+    · rintro O ⟨P,hP,rfl⟩
+      exact (hU.1 P hP).preimage hc
+    · intro x
+      obtain ⟨P,hP,hx⟩ := hU.2 (p x)
+      exact ⟨p ⁻¹' P,⟨P,hP,rfl⟩,hx⟩
+  obtain ⟨D,hDc,hK,hcov⟩ := h V hV
+  refine ⟨p '' D,hDc.image _,kernel_closed_image p hp hK,?_⟩
+  intro y
+  obtain ⟨x,rfl⟩ := hs y
+  obtain ⟨O,⟨P,hP,rfl⟩,hx,z,hz,hzD⟩ := hcov x
+  exact ⟨P,hP,hx,p z,hz,⟨z,hzD,rfl⟩⟩
+
+/-- Property (a) descends along closed continuous surjections that
+lift dense sets densely. Quasi-openness suffices by FiberObservation. -/
+theorem propertyA_closed_image (p : X → Y) (hc : Continuous p)
+    (hp : IsClosedMap p) (hs : Function.Surjective p)
+    (hlift : ∀ D : Set Y, Dense D → Dense (p ⁻¹' D))
+    (h : PropertyA X) : PropertyA Y := by
+  intro U hU D hD
+  let V : Set (Set X) := (fun O : Set Y => p ⁻¹' O) '' U
+  have hV : OpenCover V := by
+    constructor
+    · rintro O ⟨P,hP,rfl⟩
+      exact (hU.1 P hP).preimage hc
+    · intro x
+      obtain ⟨P,hP,hx⟩ := hU.2 (p x)
+      exact ⟨p ⁻¹' P,⟨P,hP,rfl⟩,hx⟩
+  obtain ⟨E,hED,hK,hcov⟩ := h V hV (p ⁻¹' D) (hlift D hD)
+  refine ⟨p '' E,?_,kernel_closed_image p hp hK,?_⟩
+  · rintro y ⟨x,hx,rfl⟩
+    exact hED hx
+  · intro y
+    obtain ⟨x,rfl⟩ := hs y
+    obtain ⟨O,⟨P,hP,rfl⟩,hx,z,hz,hzE⟩ := hcov x
+    exact ⟨P,hP,hx,p z,hz,⟨z,hzE,rfl⟩⟩
+
+#print axioms discreteStar_to_star
+#print axioms propertyA_countable_dense
+#print axioms propertyA_countable_extent
+#print axioms D_countable_extent_lindelof
+#print axioms star_disjoint_expansion_countable
+#print axioms discreteStar_closed_image
+#print axioms propertyA_closed_image
+end FiberKernel
