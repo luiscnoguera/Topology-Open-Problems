@@ -47,7 +47,9 @@ theorem pair_iff (l u : I → V) (h : ∀ i, l i ≤ u i) {i j : I} (hne : i ≠
     let g : I → V := fun p => if p = i then u p else l p
     have hg : Box l u g := by
       intro p
-      by_cases hp : p = i <;> simp [g, hp, h p]
+      by_cases hp : p = i
+      · simp [g, hp, h i]
+      · simp [g, hp, h p]
     simpa [g, Ne.symm hne] using hall g hg
   · intro hh g hg
     exact (hg i).2.trans_lt (hh.trans_le (hg j).1)
@@ -121,33 +123,36 @@ theorem triangle_positive (w₀ w₁ w₂ x₀ x₁ x₂ : ℝ)
   have hp := mul_pos hp₂ hx₂
   linarith
 
-structure Node where
-  lo : ℤ
-  hi : ℤ
-  actual : ℤ
+structure Node (V : Type) where
+  lo : V
+  hi : V
+  actual : V
   cost : ℕ
   offered : Bool
-def Node.lower (n : Node) (r : Bool) : ℤ := if r then n.actual else n.lo
-def Node.upper (n : Node) (r : Bool) : ℤ := if r then n.actual else n.hi
+def Node.lower {V : Type} (n : Node V) (r : Bool) : V := if r then n.actual else n.lo
+def Node.upper {V : Type} (n : Node V) (r : Bool) : V := if r then n.actual else n.hi
 
 structure Stage where
   cost : ℕ
   allowed : Bool → Bool → Bool
 
-def localTest (n : Node) (prev : Option Node) (first last p b : Bool) : Prop :=
+def localTest {V : Type} [LinearOrder V] [Zero V]
+    (n : Node V) (prev : Option (Node V)) (first last p b : Bool) : Prop :=
   (b = true → n.offered = true) ∧ (first = true → n.upper b < 0) ∧
   (last = true → 0 < n.lower b) ∧ (∀ old, prev = some old → old.upper p < n.lower b)
 
-def makeStage (n : Node) (prev : Option Node) (first last : Bool) : Stage :=
+def makeStage {V : Type} [LinearOrder V] [Zero V]
+    (n : Node V) (prev : Option (Node V)) (first last : Bool) : Stage :=
   ⟨n.cost,fun p b =>
     (!b || n.offered) && (!first || decide (n.upper b < 0)) &&
     (!last || decide (0 < n.lower b)) &&
     (match prev with | none => true | some old => decide (old.upper p < n.lower b))⟩
 
-theorem stage_iff (n : Node) (prev : Option Node) (first last p b : Bool) :
+theorem stage_iff {V : Type} [LinearOrder V] [Zero V]
+    (n : Node V) (prev : Option (Node V)) (first last p b : Bool) :
     (makeStage n prev first last).allowed p b = true ↔ localTest n prev first last p b := by
   cases prev <;> cases first <;> cases last <;> cases b <;>
-    simp [makeStage, localTest]
+    simp [makeStage, localTest, and_assoc]
 
 def Within (x : Option ℕ) (budget : ℕ) : Prop := ∃ c, x = some c ∧ c ≤ budget
 def best : Option ℕ → Option ℕ → Option ℕ
@@ -165,12 +170,16 @@ theorem within_best (x y : Option ℕ) (budget : ℕ) :
 
 theorem within_add (w : ℕ) (x : Option ℕ) (budget : ℕ) :
     Within (addCost w x) budget ↔ w ≤ budget ∧ Within x (budget-w) := by
-  cases x <;> simp [Within, addCost] <;> omega
+  cases x with
+  | none => simp [Within, addCost]
+  | some c => simp [Within, addCost]; omega
 
 theorem within_choice (s : Stage) (p b : Bool) (tail : Option ℕ) (budget : ℕ) :
     Within (choice s p b tail) budget ↔ s.allowed p b = true ∧
       readCost s b ≤ budget ∧ Within tail (budget-readCost s b) := by
-  cases h : s.allowed p b <;> simp [choice, h, within_add, Within]
+  cases h : s.allowed p b with
+  | false => simp [choice, h, Within]
+  | true => simp [choice, h, within_add]
 
 /-- The pair carries both conditional minima. One recursive call per stage. -/
 def dp : List Stage → Option ℕ × Option ℕ
@@ -218,11 +227,45 @@ theorem impossible_spec (ss : List Stage) (p : Bool) (h : value ss p = none) :
   rw [← optimum, h]
   simp [Within]
 
+
+/-- A concrete sequence of binary decisions with its exact summed cost. -/
+inductive Selection : List Stage → Bool → ℕ → Prop
+  | nil (p : Bool) : Selection [] p 0
+  | cons {s : Stage} {ss : List Stage} {p b : Bool} {c : ℕ} :
+      s.allowed p b = true → Selection ss b c →
+        Selection (s::ss) p (readCost s b+c)
+
+theorem feasible_selection (ss : List Stage) (p : Bool) (budget : ℕ) :
+    Feasible ss p budget ↔ ∃ c, Selection ss p c ∧ c ≤ budget := by
+  induction ss generalizing p budget with
+  | nil =>
+    constructor
+    · intro _
+      exact ⟨0, Selection.nil p, Nat.zero_le _⟩
+    · intro _
+      trivial
+  | cons s ss ih =>
+    constructor
+    · rintro ⟨b,hb,hw,hf⟩
+      obtain ⟨c,hc,hle⟩ := (ih b _).mp hf
+      exact ⟨readCost s b+c, Selection.cons hb hc, by omega⟩
+    · rintro ⟨c,hc,hle⟩
+      cases hc with
+      | cons hb hs =>
+        refine ⟨_,hb,by omega,(ih _ _).mpr ⟨_,hs,by omega⟩⟩
+
+theorem optimum_selection (ss : List Stage) (p : Bool) (budget : ℕ) :
+    Within (value ss p) budget ↔ ∃ c, Selection ss p c ∧ c ≤ budget :=
+  (optimum ss p budget).trans (feasible_selection ss p budget)
+
+#print axioms feasible_selection
+#print axioms optimum_selection
+
 namespace Tests
-def bottom : Node := ⟨-4,-4,-4,1,false⟩
-def left : Node := ⟨-3,2,-1,2,true⟩
-def right (offer : Bool) : Node := ⟨-2,3,1,7,offer⟩
-def top : Node := ⟨4,4,4,1,false⟩
+def bottom : Node ℤ := ⟨-4,-4,-4,1,false⟩
+def left : Node ℤ := ⟨-3,2,-1,2,true⟩
+def right (offer : Bool) : Node ℤ := ⟨-2,3,1,7,offer⟩
+def top : Node ℤ := ⟨4,4,4,1,false⟩
 def sample (offer : Bool) : List Stage :=
   [makeStage bottom none true false,
    makeStage left (some bottom) false false,
