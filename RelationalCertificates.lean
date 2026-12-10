@@ -11200,6 +11200,7 @@ variable {I O : Type} [DecidableEq I] [DecidableEq O]
 
 def cost (w : I → ℕ) (R : Finset I) : ℕ := ∑ q ∈ R, w q
 
+omit [DecidableEq O] in
 theorem cover_reduce (hit : I → O → Prop) (Oset : Finset O)
     (R : Finset I) (h : Covers hit Oset R) :
     ∃ T ⊆ R, Covers hit Oset T ∧ T.card ≤ Oset.card := by
@@ -11323,6 +11324,7 @@ theorem joint_minimum_spec {l u f : P → V} (hf : Admissible l u f)
   · rw [coverMin_impossible]
     simp only [joint_certificate hf S T Bs B bridge a b]
 
+omit [Fintype P] [DecidableEq P] in
 theorem early_late_disjoint (f : P → V) (a b : V) (hab : a ≤ b)
     (q p : P) (B : Finset P) :
     ¬ (hits f a b q (.inl p) ∧ hits f a b q (.inr B)) := by
@@ -11385,7 +11387,7 @@ theorem complement_solves {adj : F → F → Prop} {z : F → F → Bool}
   have h := hx i j hij
   cases hi' : x i <;> cases hj : x j <;> simp_all
 
-omit [PartialOrder P] [Fintype P] in
+omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 theorem dual_two [DecidableEq P] (adj : F → F → Prop)
     (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
     (o : F) (z : F → F → Bool) (x : F → Bool) (hx : Solves adj z x)
@@ -11426,6 +11428,7 @@ theorem dual_none (adj : F → F → Prop) (z : F → F → Bool)
 
 /-- Existence of a list of at most six filling supports; the actual
 simplicial-boundary interpretation of the dual equations is external. -/
+omit [PartialOrder P] [Fintype P] [DecidableEq F] in
 theorem dual_family [DecidableEq P] (adj : F → F → Prop)
     (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
     (o : F) (z : Fin 3 → F → F → Bool) (face : F → P) :
