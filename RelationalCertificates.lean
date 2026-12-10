@@ -4153,3 +4153,276 @@ theorem point_order_iff (A : Set ℝ) (h : Scheme A P) (x y : A) :
 #print axioms convex_cells_left
 #print axioms point_order_iff
 end BranchCategory.TreeNode
+
+
+namespace MonotoneRepair
+open Set Topology MonotoneCompression HereditaryCompression
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} [TopologicalSpace X]
+
+/-- Canonical monotone open lift of a relative open set. -/
+def liftOpen {Y : Type v} [TopologicalSpace Y] (f : Y → X) (U : Set Y) : Set X :=
+  ⋃₀ {V : Set X | IsOpen V ∧ f ⁻¹' V ⊆ U}
+
+theorem liftOpen_open {Y : Type v} [TopologicalSpace Y] (f : Y → X) (U : Set Y) :
+    IsOpen (liftOpen f U) := isOpen_sUnion (fun _ h => h.1)
+
+theorem liftOpen_mono {Y : Type v} [TopologicalSpace Y] (f : Y → X) :
+    Monotone (liftOpen f) := by
+  intro U V h x hx
+  obtain ⟨W,hW,hxW⟩ := mem_sUnion.mp hx
+  exact mem_sUnion.mpr ⟨W,⟨hW.1,hW.2.trans h⟩,hxW⟩
+
+theorem liftOpen_trace {Y : Type v} [TopologicalSpace Y] (f : Y → X)
+    (hf : IsInducing f) {U : Set Y} (hU : IsOpen U) :
+    f ⁻¹' liftOpen f U=U := by
+  ext y
+  constructor
+  · intro hy
+    obtain ⟨W,hW,hyW⟩ := mem_sUnion.mp hy
+    exact hW.2 hyW
+  · intro hy
+    obtain ⟨W,hW,he⟩ := hf.isOpen_iff.mp hU
+    exact mem_sUnion.mpr ⟨W,⟨hW,he ▸ Subset.rfl⟩,he.symm ▸ hy⟩
+
+/-- F-sigma embeddings preserve mL, with an operator monotone
+on all covers and no order or perfection premise. -/
+theorem monotone_fsigma_embedding {Y : Type v} [TopologicalSpace Y]
+    (f : Y → X) (hf : IsEmbedding f) (hX : MonotoneLindelof X)
+    (F : ℕ → Set X) (hF : ∀ n, IsClosed (F n))
+    (he : range f=⋃ n, F n) : MonotoneLindelof Y := by
+  classical
+  obtain ⟨r,hr,hm⟩ := hX
+  let L (n : ℕ) (U : Set (Set Y)) : Set (Set X) :=
+    insert (F n)ᶜ (liftOpen f '' U)
+  have hL (n : ℕ) (U : Set (Set Y)) (hU : Cover U) : Cover (L n U) := by
+    constructor
+    · intro O hO
+      rcases mem_insert_iff.mp hO with h | ⟨V,hV,rfl⟩
+      · rw [h]
+        exact (hF n).isOpen_compl
+      · exact liftOpen_open f V
+    · intro x
+      by_cases hx : x∈F n
+      · have hx' : x∈range f := he.symm ▸ mem_iUnion.mpr ⟨n,hx⟩
+        obtain ⟨y,rfl⟩ := hx'
+        obtain ⟨V,hV,hyV⟩ := hU.2 y
+        refine ⟨liftOpen f V,mem_insert_of_mem _ ⟨V,hV,rfl⟩,?_⟩
+        change y∈f ⁻¹' liftOpen f V
+        rw [liftOpen_trace f hf.isInducing (hU.1 V hV)]
+        exact hyV
+      · exact ⟨(F n)ᶜ,mem_insert _ _,hx⟩
+  let R (n : ℕ) (U : Set (Set Y)) :=
+    (fun O : Set X => f ⁻¹' O) '' {O∈r (L n U) | (O∩F n).Nonempty}
+  let s (U : Set (Set Y)) := ⋃ n, R n U
+  refine ⟨s,?_,?_⟩
+  · intro U hU
+    refine ⟨⟨?_,?_⟩,Set.countable_iUnion (fun n =>
+      (((hr _ (hL n U hU)).2.1).mono (show {O∈r (L n U) | (O∩F n).Nonempty} ⊆
+        r (L n U) from fun _ h => h.1)).image _),?_⟩
+    · intro V hV
+      obtain ⟨n,hV⟩ := mem_iUnion.mp hV
+      obtain ⟨O,hO,rfl⟩ := hV
+      exact ((hr _ (hL n U hU)).1.1 _ hO.1).preimage hf.continuous
+    · intro y
+      have hy : f y∈⋃ n,F n := he ▸ mem_range_self y
+      obtain ⟨n,hn⟩ := mem_iUnion.mp hy
+      obtain ⟨O,hO,hyO⟩ := (hr _ (hL n U hU)).1.2 (f y)
+      exact ⟨f ⁻¹' O,mem_iUnion.mpr ⟨n,O,⟨hO,f y,hyO,hn⟩,rfl⟩,hyO⟩
+    · intro V hV
+      obtain ⟨n,hV⟩ := mem_iUnion.mp hV
+      obtain ⟨O,hO,rfl⟩ := hV
+      obtain ⟨W,hW,hsub⟩ := (hr _ (hL n U hU)).2.2 O hO.1
+      rcases mem_insert_iff.mp hW with hw | ⟨T,hT,rfl⟩
+      · obtain ⟨x,hx,hxF⟩ := hO.2
+        exact False.elim ((hw ▸ hsub hx : x∈(F n)ᶜ) hxF)
+      · refine ⟨T,hT,?_⟩
+        rw [← liftOpen_trace f hf.isInducing (hU.1 T hT)]
+        exact preimage_mono hsub
+  · intro U V hU hV huv W hW
+    obtain ⟨n,hW⟩ := mem_iUnion.mp hW
+    obtain ⟨O,hO,rfl⟩ := hW
+    have hLV : Refines (L n U) (L n V) := by
+      intro P hP
+      rcases mem_insert_iff.mp hP with hp | ⟨T,hT,rfl⟩
+      · exact ⟨(F n)ᶜ,mem_insert _ _,hp ▸ Subset.rfl⟩
+      · obtain ⟨T',hT',hsub⟩ := huv T hT
+        exact ⟨liftOpen f T',mem_insert_of_mem _ ⟨T',hT',rfl⟩,liftOpen_mono f hsub⟩
+    obtain ⟨O',hO',hsub⟩ := hm _ _ (hL n U hU) (hL n V hV) hLV O hO.1
+    obtain ⟨x,hx,hxF⟩ := hO.2
+    exact ⟨f ⁻¹' O',mem_iUnion.mpr ⟨n,O',⟨hO',x,hsub hx,hxF⟩,rfl⟩,preimage_mono hsub⟩
+
+theorem monotone_open_perfect (hX : MonotoneLindelof X) (hp : Perfect X)
+    (A : Set X) (hA : IsOpen A) : MonotoneLindelof A := by
+  obtain ⟨V,hV,he⟩ := CategoryWitness.gdelta_sequence _ (hp Aᶜ hA.isClosed_compl)
+  have hEq : range (Subtype.val : A → X)=⋃ n,(V n)ᶜ := by
+    rw [Subtype.range_coe]
+    ext x
+    constructor
+    · intro hx
+      by_contra hn
+      have hx' : x∈⋂ n,V n := mem_iInter.mpr (fun n => by
+        by_contra h
+        exact hn (mem_iUnion.mpr ⟨n,h⟩))
+      exact (he.symm ▸ hx' : x∈Aᶜ) hx
+    · intro hx
+      obtain ⟨n,hn⟩ := mem_iUnion.mp hx
+      by_contra h
+      exact hn (mem_iInter.mp (he ▸ (show x∈Aᶜ from h)) n)
+  exact monotone_fsigma_embedding Subtype.val IsEmbedding.subtypeVal hX
+    (fun n => (V n)ᶜ) (fun n => (hV n).isClosed_compl) hEq
+
+/-- A chain of open sets admits countably many cofinal members
+in a hereditarily Lindelof space. This cofinality, rather than
+an arbitrary subcover, is what ensures monotonicity. -/
+theorem chain_cofinal (h : ∀ A : Set X, LindelofTrace A)
+    (C : Set (Set X)) (ho : ∀ V∈C, IsOpen V)
+    (hc : ∀ V∈C, ∀ W∈C, V⊆W ∨ W⊆V) :
+    ∃ D⊆C, D.Countable ∧ Refines C D := by
+  classical
+  obtain ⟨D,hD,hDc,hcov⟩ := h (⋃₀ C) C ho (fun _ hx => mem_sUnion.mp hx)
+  by_cases hm : ∃ M∈C, ∀ V∈C, V⊆M
+  · obtain ⟨M,hM,hm⟩ := hm
+    exact ⟨{M},singleton_subset_iff.mpr hM,Set.countable_singleton _,fun V hV => ⟨M,rfl,hm V hV⟩⟩
+  · refine ⟨D,hD,hDc,?_⟩
+    intro V hV
+    by_contra hn
+    apply hm
+    refine ⟨V,hV,?_⟩
+    intro W hW x hx
+    obtain ⟨O,hO,hxO⟩ := hcov x (mem_sUnion.mpr ⟨W,hW,hx⟩)
+    rcases hc V hV O (hD hO) with hVO | hOV
+    · exact False.elim (hn ⟨O,hO,hVO⟩)
+    · exact hOV hxO
+
+/-- A cover-independent countable family of chains, together
+with countably many isolated local witnesses, gives mL. -/
+theorem chain_base_monotone {I : Type v} [Countable I]
+    (h : ∀ A : Set X, LindelofTrace A)
+    (C : I → Set (Set X)) (ho : ∀ i V, V∈C i → IsOpen V)
+    (hc : ∀ i V, V∈C i → ∀ W∈C i, V⊆W ∨ W⊆V)
+    (B : Set (Set X)) (hBc : B.Countable) (hBo : ∀ V∈B, IsOpen V)
+    (hbase : ∀ x : X, ∀ U : Set X, IsOpen U → x∈U →
+      ∃ V, (V∈B ∨ ∃ i, V∈C i) ∧ x∈V ∧ V⊆U) : MonotoneLindelof X := by
+  classical
+  let A (U : Set (Set X)) (i : I) := {V∈C i | ∃ O∈U, V⊆O}
+  have hw (U : Set (Set X)) (i : I) :=
+    chain_cofinal h (A U i) (fun V hV => ho i V hV.1)
+      (fun V hV W hW => hc i V hV.1 W hW.1)
+  choose D hD hDc hcov using hw
+  let R (U : Set (Set X)) := {V∈B | ∃ O∈U, V⊆O} ∪ ⋃ i, D U i
+  refine ⟨R,?_,?_⟩
+  · intro U hU
+    refine ⟨⟨?_,?_⟩, (hBc.mono (fun _ h => h.1)).union
+      (Set.countable_iUnion (hDc U)),?_⟩
+    · intro V hV
+      rcases hV with hV | hV
+      · exact hBo V hV.1
+      · obtain ⟨i,hi⟩ := mem_iUnion.mp hV
+        exact ho i V (hD U i hi).1
+    · intro x
+      obtain ⟨O,hO,hx⟩ := hU.2 x
+      obtain ⟨V,hV,hxV,hsub⟩ := hbase x O (hU.1 O hO) hx
+      rcases hV with hB | ⟨i,hi⟩
+      · exact ⟨V,Or.inl ⟨hB,O,hO,hsub⟩,hxV⟩
+      · obtain ⟨W,hW,hVW⟩ := hcov U i V ⟨hi,O,hO,hsub⟩
+        exact ⟨W,Or.inr (mem_iUnion.mpr ⟨i,hW⟩),hVW hxV⟩
+    · intro V hV
+      rcases hV with hV | hV
+      · exact hV.2
+      · obtain ⟨i,hi⟩ := mem_iUnion.mp hV
+        exact (hD U i hi).2
+  · intro U V _ _ hUV W hW
+    rcases hW with hW | hW
+    · obtain ⟨O,hO,hsub⟩ := hW.2
+      obtain ⟨P,hP,hOP⟩ := hUV O hO
+      exact ⟨W,Or.inl ⟨hW.1,P,hP,hsub.trans hOP⟩,Subset.rfl⟩
+    · obtain ⟨i,hi⟩ := mem_iUnion.mp hW
+      obtain ⟨O,hO,hWO⟩ := (hD U i hi).2
+      obtain ⟨P,hP,hOP⟩ := hUV O hO
+      obtain ⟨T,hT,hWT⟩ := hcov V i W ⟨(hD U i hi).1,P,hP,hWO.trans hOP⟩
+      exact ⟨T,Or.inr (mem_iUnion.mpr ⟨i,hT⟩),hWT⟩
+
+section Ordered
+variable [LinearOrder X]
+
+def Side (d : X) (b : Bool) : Set (Set X) :=
+  {W | ∃ V : Set X, IsOpen V ∧ OrdConnected V ∧ d∈V ∧
+    W=V∩(if b then Ioi d else Iio d)}
+
+theorem side_chain (d : X) (b : Bool) (V W : Set X)
+    (hV : V∈Side d b) (hW : W∈Side d b) : V⊆W ∨ W⊆V := by
+  classical
+  obtain ⟨A,_,hA,hdA,rfl⟩ := hV
+  obtain ⟨B,_,hB,hdB,rfl⟩ := hW
+  by_contra hn
+  have hx : ∃ x∈A∩(if b then Ioi d else Iio d), x∉B∩(if b then Ioi d else Iio d) := by
+    by_contra h
+    exact hn (Or.inl (fun x hx => by
+      by_contra hn'
+      exact h ⟨x,hx,hn'⟩))
+  have hy : ∃ y∈B∩(if b then Ioi d else Iio d), y∉A∩(if b then Ioi d else Iio d) := by
+    by_contra h
+    exact hn (Or.inr (fun y hy => by
+      by_contra hn'
+      exact h ⟨y,hy,hn'⟩))
+  obtain ⟨x,⟨hxA,hx⟩,hxB⟩ := hx
+  obtain ⟨y,⟨hyB,hy⟩,hyA⟩ := hy
+  cases b
+  · have hx' : x<d := hx
+    have hy' : y<d := hy
+    rcases le_total x y with h | h
+    · exact hyA ⟨hA.out hxA hdA ⟨h,hy'.le⟩,hy⟩
+    · exact hxB ⟨hB.out hyB hdB ⟨h,hx'.le⟩,hx⟩
+  · have hx' : d<x := hx
+    have hy' : d<y := hy
+    rcases le_total x y with h | h
+    · exact hxB ⟨hB.out hdB hyB ⟨hx'.le,h⟩,hx⟩
+    · exact hyA ⟨hA.out hdA hxA ⟨hy'.le,h⟩,hy⟩
+
+/-- No transfinite tree is needed for the separable case of
+Gruenhage's theorem: two chains per dense anchor suffice. -/
+theorem separable_ordered_monotone (hGO : ConvexLocal X)
+    (hHL : ∀ A : Set X, LindelofTrace A)
+    (D : Set X) (hD : D.Countable) (hd : Dense D)
+    (hbase : ∀ x : X, ∃ B : Set (Set X), B.Countable ∧
+      (∀ V∈B, IsOpen V ∧ x∈V) ∧
+      ∀ U : Set X, IsOpen U → x∈U → ∃ V∈B, V⊆U) :
+    MonotoneLindelof X := by
+  classical
+  have hw (d : D) := hbase d.val
+  choose B hBc hBo hB using hw
+  letI : Countable D := hD.to_subtype
+  apply chain_base_monotone hHL (fun p : D×Bool => Side p.1.val p.2) ?_
+    (fun p V hV W hW => side_chain p.1.val p.2 V W hV hW)
+    (⋃ d : D,B d) (Set.countable_iUnion hBc) ?_ ?_
+  · intro p W hW
+    obtain ⟨V,hV,_,_,rfl⟩ := hW
+    cases hb : p.2
+    · simpa only [hb,Bool.false_eq_true,if_false] using hV.inter (hGO.1 p.1.val).2
+    · simpa only [hb,if_true] using hV.inter (hGO.1 p.1.val).1
+  · intro W hW
+    obtain ⟨d,hdW⟩ := mem_iUnion.mp hW
+    exact (hBo d W hdW).1
+  · intro x U hU hx
+    obtain ⟨V,hV,hxV,hsub,hconv⟩ := hGO.2 x U hU hx
+    obtain ⟨d,hdV,hdD⟩ := mem_closure_iff.mp (hd x) V hV hxV
+    rcases lt_trichotomy d x with hdx | he | hxd
+    · refine ⟨V∩Ioi d,Or.inr ⟨(⟨d,hdD⟩,true),V,hV,hconv,hdV,rfl⟩,⟨hxV,hdx⟩,?_⟩
+      exact inter_subset_left.trans hsub
+    · subst d
+      obtain ⟨W,hW,hWU⟩ := hB ⟨x,hdD⟩ U hU hx
+      exact ⟨W,Or.inl (mem_iUnion.mpr ⟨⟨x,hdD⟩,hW⟩),(hBo _ W hW).2,hWU⟩
+    · refine ⟨V∩Iio d,Or.inr ⟨(⟨d,hdD⟩,false),V,hV,hconv,hdV,rfl⟩,⟨hxV,hxd⟩,?_⟩
+      exact inter_subset_left.trans hsub
+
+end Ordered
+#print axioms liftOpen_trace
+#print axioms monotone_fsigma_embedding
+#print axioms monotone_open_perfect
+#print axioms chain_cofinal
+#print axioms chain_base_monotone
+#print axioms separable_ordered_monotone
+end MonotoneRepair
