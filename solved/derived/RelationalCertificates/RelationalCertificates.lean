@@ -11998,3 +11998,424 @@ theorem joint_dual_minimum {l u f : P → V} (hf : Admissible l u f)
 #print axioms tight_read_iff
 #print axioms joint_dual_minimum
 end PersistenceCertificates.Joint
+
+
+namespace PersistenceCertificates.Many
+open Set
+open scoped BigOperators Matrix
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- Arbitrarily many forbidden combinations; no enumeration assumption. -/
+theorem robust_many {P V I : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
+    {l u f : P → V} (hf : Admissible l u f) (S : Set P)
+    (Fills : I → Set P → Prop)
+    (hm : ∀ i A B, A ⊆ B → Fills i A → Fills i B) (a b : V) :
+    (∀ g, Admissible l u g → S ⊆ sublevel g a ∧
+      ∀ i, ¬ Fills i (sublevel g b)) ↔
+    S ⊆ sublevel (hi u) a ∧ ∀ i, ¬ Fills i (sublevel (lo l) b) := by
+  simpa only [not_exists] using
+    robust_iff hf S (fun K => ∃ i, Fills i K)
+      (fun A B hAB ⟨i,hi'⟩ => ⟨i,hm i A B hAB hi'⟩) a b
+
+abbrev Bit := ZMod 2
+
+def augMatrix {F I : Type} (s : F → I → Bit) : Matrix F (Option I) Bit :=
+  fun f i => match i with
+  | none => 1
+  | some j => s f j
+
+def Bad {F I : Type} [Fintype I] (A : Matrix F (Option I) Bit) : Prop :=
+  ∃ v : Option I → Bit, (∃ j, v (some j) ≠ 0) ∧ A *ᵥ v = 0
+
+noncomputable def matrixRank {F I : Type} [Fintype I] (A : Matrix F (Option I) Bit) : ℕ :=
+  Module.finrank Bit (LinearMap.range A.mulVecLin)
+
+theorem rank_full_iff {F I : Type} [Fintype I] (A : Matrix F (Option I) Bit) :
+    matrixRank A = Fintype.card (Option I) ↔ ∀ v, A *ᵥ v = 0 → v = 0 := by
+  have h := A.mulVecLin.finrank_range_add_finrank_ker
+  rw [Module.finrank_pi] at h
+  rw [← Matrix.ker_mulVecLin_eq_bot_iff, ← Submodule.finrank_eq_zero]
+  unfold matrixRank
+  omega
+
+theorem bad_iff_not_full {F I : Type} [Fintype I] [Nonempty I]
+    (s : F → I → Bit) :
+    (¬ Bad (augMatrix s)) ↔ matrixRank (augMatrix s) = Fintype.card (Option I) := by
+  classical
+  rw [rank_full_iff]
+  constructor
+  · intro h v hv
+    have ht : ∀ j : I, v (some j) = 0 := by
+      intro j
+      by_contra hj
+      exact h ⟨v,⟨j,hj⟩,hv⟩
+    cases isEmpty_or_nonempty F with
+    | inl hF =>
+      obtain ⟨j⟩ := ‹Nonempty I›
+      exfalso
+      apply h
+      refine ⟨fun i => if i = some j then 1 else 0,⟨j,by simp⟩,?_⟩
+      funext f
+      exact False.elim (hF.false f)
+    | inr hF =>
+      obtain ⟨f⟩ := hF
+      have he : (augMatrix s *ᵥ v) f = v none := by
+        change (∑ i : Option I, augMatrix s f i * v i) = v none
+        rw [Finset.sum_eq_single none]
+        · simp [augMatrix]
+        · intro i _ hi
+          cases i with
+          | none => exact False.elim (hi rfl)
+          | some j => simp [ht j]
+        · simp
+      have hn : v none = 0 := he.symm.trans (congrFun hv f)
+      funext i
+      cases i with
+      | none => exact hn
+      | some j => exact ht j
+  · intro h ⟨v,⟨j,hj⟩,hv⟩
+    exact hj (congrFun (h v hv) (some j))
+
+/-- The geometric bridge explicitly identifies a bounding nonzero
+combination with a nonzero tail and a constant value on absent faces.
+The first column is the constant term in that equation. -/
+theorem rank_certificate {F I C : Type} [Fintype I] [Nonempty I]
+    (s : F → I → Bit) (Bounds : C → Prop)
+    (bridge : (∃ c, Bounds c) ↔ Bad (augMatrix s)) :
+    (∀ c, ¬ Bounds c) ↔ matrixRank (augMatrix s) = Fintype.card (Option I) := by
+  rw [← not_exists,bridge,bad_iff_not_full]
+
+section Reduction
+variable {P V F W : Type} [PartialOrder P] [Fintype P] [DecidableEq P]
+    [LinearOrder V] [AddCommGroup W] [Module Bit W]
+
+/-- Equality of the two common kernels: each late read may stand for
+all its face cofaces if their rows coincide. Geometric homogeneity
+and existence of a representative coface are explicit premises. -/
+theorem late_kernel_reduction {l u f : P → V} (hf : Admissible l u f)
+    (S : Finset P) (b : V) (face : F → P)
+    (row : F → W →ₗ[Bit] Bit) (read : P → W →ₗ[Bit] Bit)
+    (hom : ∀ q i, b < f q → q ≤ face i → row i = read q)
+    (rep : ∀ q, b < f q → ∃ i, q ≤ face i) (v : W) :
+    (∀ i, b < lo (Joint.tight l f S) (face i) → row i v = 0) ↔
+    (∀ i, b < lo l (face i) → row i v = 0) ∧
+      (∀ q∈S, b < f q → read q v = 0) := by
+  constructor
+  · intro h
+    refine ⟨fun i hi' => h i ((Joint.late_read hf S (face i) b).mpr (Or.inl hi')),?_⟩
+    intro q hq hlate
+    obtain ⟨i,hi'⟩ := rep q hlate
+    rw [← hom q i hlate hi']
+    exact h i ((Joint.late_read hf S (face i) b).mpr (Or.inr ⟨q,hq,hi',hlate⟩))
+  · rintro ⟨h0,h1⟩ i hi'
+    rcases (Joint.late_read hf S (face i) b).mp hi' with h | ⟨q,hq,hqi,hlate⟩
+    · exact h0 i h
+    · rw [hom q i hlate hqi]
+      exact h1 q hq hlate
+end Reduction
+
+section Greedy
+variable {W : Type} [AddCommGroup W] [Module Bit W] [FiniteDimensional Bit W]
+abbrev State (W : Type) [AddCommGroup W] [Module Bit W] := Submodule Bit W
+abbrev Item (W : Type) [AddCommGroup W] [Module Bit W] := ℕ × (W →ₗ[Bit] Bit)
+noncomputable def dim (G : State W) : ℕ := Module.finrank Bit G
+def step (G : State W) (i : Item W) : State W := G ⊓ LinearMap.ker i.2
+noncomputable def drop (G : State W) (i : Item W) : ℕ := dim G - dim (step G i)
+
+omit [FiniteDimensional Bit W] in
+theorem step_le (G : State W) (i : Item W) : step G i ≤ G := inf_le_left
+
+omit [FiniteDimensional Bit W] in
+theorem step_mono {G C : State W} (h : G ≤ C) (i : Item W) :
+    step G i ≤ step C i := inf_le_inf_right _ h
+
+theorem drop_spec (G : State W) (i : Item W) :
+    dim G = dim (step G i) + drop G i ∧ drop G i ≤ 1 := by
+  have hle := Submodule.finrank_mono (step_le G i)
+  have hsum := Submodule.finrank_sup_add_finrank_inf_eq G (LinearMap.ker i.2)
+  have hr := i.2.finrank_range_add_finrank_ker
+  have hsup := Submodule.finrank_mono (show G ⊔ LinearMap.ker i.2 ≤ ⊤ from le_top)
+  have hR := Submodule.finrank_mono (show LinearMap.range i.2 ≤ ⊤ from le_top)
+  rw [finrank_top] at hsup hR
+  have hone : Module.finrank Bit Bit = 1 := by simp
+  rw [hone] at hR
+  simp only [drop,dim,step]
+  change Module.finrank Bit ↥(G ⊓ LinearMap.ker i.2) ≤ Module.finrank Bit G at hle
+  omega
+
+theorem drop_zero_step (G : State W) (i : Item W) (h : drop G i = 0) :
+    step G i = G := by
+  by_contra hn
+  have hlt := Submodule.finrank_lt_finrank_of_lt (lt_of_le_of_ne (step_le G i) hn)
+  have he := (drop_spec G i).1
+  unfold dim at he
+  omega
+
+def allKernel (G : State W) : List (Item W) → State W
+  | [] => G
+  | i::xs => allKernel (step G i) xs
+
+noncomputable def greedyCost (G : State W) : List (Item W) → ℕ
+  | [] => 0
+  | i::xs => i.1 * drop G i + greedyCost (step G i) xs
+
+def OrderedFrom (b : ℕ) : List (Item W) → Prop
+  | [] => True
+  | i::xs => b ≤ i.1 ∧ OrderedFrom i.1 xs
+
+/-- Each item is offered once at its actual cost. The relation enumerates
+exactly the binary choices to inspect or skip, and the resulting kernel. -/
+inductive Picks : State W → List (Item W) → State W → ℕ → Prop
+  | nil (G) : Picks G [] G 0
+  | skip {G i xs F c} : Picks G xs F c → Picks G (i::xs) F c
+  | take {G i xs F c} : Picks (step G i) xs F c → Picks G (i::xs) F (i.1+c)
+
+omit [FiniteDimensional Bit W] in
+theorem all_mono (xs : List (Item W)) {G C : State W} (h : G ≤ C) :
+    allKernel G xs ≤ allKernel C xs := by
+  induction xs generalizing G C with
+  | nil => exact h
+  | cons i xs ih => exact ih (step_mono h i)
+
+omit [FiniteDimensional Bit W] in
+theorem all_minimal {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ}
+    (h : Picks C xs F c) : allKernel C xs ≤ F := by
+  induction h with
+  | nil => exact le_rfl
+  | @skip G i xs F c _hs ih =>
+      exact (all_mono xs (step_le G i)).trans ih
+  | take _ ih => exact ih
+
+theorem greedy_attains (xs : List (Item W)) (G : State W) :
+    Picks G xs (allKernel G xs) (greedyCost G xs) := by
+  induction xs generalizing G with
+  | nil => exact Picks.nil G
+  | cons i xs ih =>
+      have hd := (drop_spec G i).2
+      by_cases hz : drop G i = 0
+      · have he := drop_zero_step G i hz
+        simp only [allKernel,greedyCost,hz,Nat.mul_zero,zero_add,he]
+        exact Picks.skip (ih G)
+      · have ho : drop G i = 1 := by omega
+        simp only [allKernel,greedyCost,ho,Nat.mul_one]
+        exact Picks.take (ih (step G i))
+
+/-- Arithmetic potential for the exchange proof. The dimension gap
+is paid at the cheapest remaining weight. -/
+theorem potential_step (x y x' y' dx dy g c w b t : ℕ)
+    (hx : x = x'+dx) (hy : y = y'+dy)
+    (hxy : x≤y) (hb : b≤w) (ht : dy≤t)
+    (hh : g+w*y'≤c+w*x') :
+    w*dx+g+b*y ≤ w*t+c+b*x := by
+  have hmul := Nat.mul_le_mul_left w ht
+  have hp : w*dx+g+w*y ≤ w*t+c+w*x := by
+    rw [hx,hy,Nat.mul_add,Nat.mul_add]
+    omega
+  have hdiff := Nat.mul_le_mul_left (w-b) hxy
+  have he : w = b+(w-b) := by omega
+  calc
+    w*dx+g+b*y ≤ w*t+c+b*x := by
+      have hwy : w*y = b*y+(w-b)*y := by
+        conv_lhs => rw [he]
+        exact Nat.add_mul _ _ _
+      have hwx : w*x = b*x+(w-b)*x := by
+        conv_lhs => rw [he]
+        exact Nat.add_mul _ _ _
+      rw [hwy,hwx] at hp
+      omega
+
+theorem greedy_compare {C : State W} {xs : List (Item W)} {F : State W} {c : ℕ}
+    (h : Picks C xs F c) :
+    ∀ (G : State W) (b : ℕ), G ≤ C → OrderedFrom b xs →
+      allKernel G xs = F → greedyCost G xs+b*dim C ≤ c+b*dim G := by
+  induction h with
+  | nil C =>
+    intro G b _ _ he
+    change G=C at he
+    simp [he,greedyCost]
+  | @skip C i xs F c _hs ih =>
+    intro G b hGC ho he
+    have hh := ih (step G i) i.1 ((step_le G i).trans hGC) ho.2 he
+    have hg := (drop_spec G i).1
+    change i.1*drop G i+greedyCost (step G i) xs+b*dim C≤c+b*dim G
+    have hp := potential_step (dim G) (dim C) (dim (step G i)) (dim C)
+      (drop G i) 0 (greedyCost (step G i) xs) c i.1 b 0 hg (by omega)
+      (Submodule.finrank_mono hGC) ho.1 (by omega) hh
+    simpa using hp
+  | @take C i xs F c _hs ih =>
+    intro G b hGC ho he
+    have hh := ih (step G i) i.1 (step_mono hGC i) ho.2 he
+    have hg := (drop_spec G i).1
+    have hc := drop_spec C i
+    change i.1*drop G i+greedyCost (step G i) xs+b*dim C ≤ i.1+c+b*dim G
+    have hp := potential_step (dim G) (dim C) (dim (step G i)) (dim (step C i))
+      (drop G i) (drop C i) (greedyCost (step G i) xs) c i.1 b 1 hg hc.1
+      (Submodule.finrank_mono hGC) ho.1 hc.2 hh
+    simpa using hp
+
+/-- Exact budget theorem, including infeasibility. The algorithm scans
+the cost-ordered readings, paying only when the common kernel drops. -/
+theorem greedy_optimal (G : State W) (xs : List (Item W)) (ho : OrderedFrom 0 xs)
+    (budget : ℕ) :
+    (allKernel G xs = ⊥ ∧ greedyCost G xs ≤ budget) ↔
+      ∃ c, Picks G xs ⊥ c ∧ c ≤ budget := by
+  constructor
+  · rintro ⟨he,hc⟩
+    exact ⟨greedyCost G xs,he ▸ greedy_attains xs G,hc⟩
+  · rintro ⟨c,hc,hb⟩
+    have he : allKernel G xs = ⊥ := le_bot_iff.mp (all_minimal hc)
+    have h := greedy_compare hc G 0 le_rfl ho he
+    exact ⟨he,(by simpa using h : greedyCost G xs≤c).trans hb⟩
+
+end Greedy
+
+/- Concrete computable test for the three face-boundary cycles in the
+tetrahedron: any successful selection must include all four rows.
+The earlier certified DP gives the minimum independently. -/
+namespace TetraThree
+open PersistenceCertificates.Joint
+def supports : Finset (Finset (Fin 4)) :=
+  {{0},{1},{2},{3},{0,1},{0,2},{0,3},{1,2},{1,3},{2,3},
+   {0,1,2},{0,1,3},{0,2,3},{1,2,3}}
+theorem triple_cost : Tetra.solve supports = some 4 := by decide
+def signatures : Matrix (Fin 4) (Option (Fin 3)) Bit :=
+  augMatrix (fun i j => if i.val=j.val then 1 else 0)
+theorem triple_full : ∀ v : Option (Fin 3) → Bit, signatures *ᵥ v = 0 → v = 0 := by
+  decide
+theorem triple_rank : matrixRank signatures = 4 := by
+  have h := (rank_full_iff signatures).mpr triple_full
+  simpa using h
+#print axioms triple_cost
+#print axioms triple_full
+#print axioms triple_rank
+end TetraThree
+
+#print axioms robust_many
+#print axioms rank_full_iff
+#print axioms bad_iff_not_full
+#print axioms rank_certificate
+#print axioms late_kernel_reduction
+#print axioms drop_spec
+#print axioms greedy_attains
+#print axioms greedy_compare
+#print axioms greedy_optimal
+end PersistenceCertificates.Many
+
+
+namespace PersistenceCertificates.Many
+open Set
+open scoped BigOperators Matrix
+set_option autoImplicit false
+set_option warningAsError true
+
+def combination {F I : Type} [Fintype I]
+    (s : F → I → Bit) (v : I → Bit) (f : F) : Bit :=
+  ∑ i, s f i * v i
+
+theorem aug_apply {F I : Type} [Fintype I] (s : F → I → Bit)
+    (v : Option I → Bit) (f : F) :
+    (augMatrix s *ᵥ v) f = v none + combination s (fun i => v (some i)) f := by
+  change (∑ i : Option I, augMatrix s f i * v i) = _
+  rw [univ_option,Finset.sum_insertNone]
+  simp [augMatrix,combination]
+
+theorem bad_constant_iff {F I : Type} [Fintype I] (s : F → I → Bit) :
+    Bad (augMatrix s) ↔
+      ∃ v : I → Bit, v ≠ 0 ∧ ∃ c : Bit, ∀ f, combination s v f = c := by
+  constructor
+  · rintro ⟨v,⟨j,hj⟩,hv⟩
+    refine ⟨fun i => v (some i),fun h => hj (congrFun h j),-(v none),?_⟩
+    intro f
+    have hh := congrFun hv f
+    rw [aug_apply] at hh
+    exact eq_neg_of_add_eq_zero_right hh
+  · rintro ⟨v,hv,c,hc⟩
+    have hj : ∃ j, v j ≠ 0 := by
+      by_contra hn
+      push_neg at hn
+      exact hv (funext hn)
+    refine ⟨fun i => i.elim (-c) v,hj,?_⟩
+    funext f
+    rw [aug_apply]
+    change -c + combination s v f = 0
+    rw [hc]
+    exact neg_add_cancel c
+
+theorem empty_index_no_bad {F I : Type} [Fintype I] [IsEmpty I]
+    (s : F → I → Bit) : ¬ Bad (augMatrix s) := by
+  rintro ⟨_,⟨j,_⟩,_⟩
+  exact isEmptyElim j
+
+/-- Algebraic boundary bridge. beta parametrizes exactly the globally
+fillable coefficients; s supplies linear lifts; ker boundary consists
+exactly of constant face chains. The last premise is the connected
+closed surface dual equation statement, proved geometrically in writing.
+No homology identification or basis existence is silently asserted. -/
+theorem algebraic_filling_iff {F I J C : Type} [Fintype I]
+    [AddCommGroup C] [Module Bit C]
+    (boundary : (F → Bit) →ₗ[Bit] C)
+    (cycle : (J → Bit) →ₗ[Bit] C)
+    (beta : (I → Bit) →ₗ[Bit] (J → Bit))
+    (hinj : Function.Injective beta)
+    (hbasis : ∀ a, (∃ x, boundary x = cycle a) ↔ ∃ v, beta v = a)
+    (s : F → I → Bit)
+    (hfill : ∀ v, boundary (combination s v) = cycle (beta v))
+    (hconst : ∀ x, boundary x = 0 ↔ ∃ c : Bit, ∀ f, x f = c)
+    (A : Set F) :
+    (∃ a : J → Bit, a ≠ 0 ∧ ∃ x : F → Bit,
+      boundary x = cycle a ∧ ∀ f∈A, x f = 0) ↔
+      Bad (augMatrix (fun f : A => s f.val)) := by
+  rw [bad_constant_iff]
+  constructor
+  · rintro ⟨a,ha,x,hx,hzero⟩
+    obtain ⟨v,hv⟩ := (hbasis a).mp ⟨x,hx⟩
+    have hn : v ≠ 0 := by
+      intro he
+      apply ha
+      rw [← hv,he,map_zero]
+    have hb : boundary (x-combination s v) = 0 := by
+      rw [map_sub,hx,hfill,hv,sub_self]
+    obtain ⟨c,hc⟩ := (hconst _).mp hb
+    refine ⟨v,hn,-c,fun f => ?_⟩
+    have h := hc f.val
+    change x f.val - combination s v f.val = c at h
+    rw [hzero f.val f.property,zero_sub] at h
+    have he := congrArg Neg.neg h
+    simpa [combination] using he
+  · rintro ⟨v,hv,c,hc⟩
+    have hn : beta v ≠ 0 := by
+      intro he
+      exact hv (hinj (he.trans beta.map_zero.symm))
+    have hz : boundary (fun _ => c) = 0 := (hconst _).mpr ⟨c,fun _ => rfl⟩
+    refine ⟨beta v,hn,combination s v-(fun _ => c),?_,?_⟩
+    · rw [map_sub,hfill,hz,sub_zero]
+    · intro f hf
+      have he := hc ⟨f,hf⟩
+      change combination s v f - c = 0
+      change combination s v f = c at he
+      rw [he,sub_self]
+
+theorem algebraic_rank_iff {F I J C : Type} [Fintype I] [Nonempty I]
+    [AddCommGroup C] [Module Bit C]
+    (boundary : (F → Bit) →ₗ[Bit] C)
+    (cycle : (J → Bit) →ₗ[Bit] C)
+    (beta : (I → Bit) →ₗ[Bit] (J → Bit))
+    (hinj : Function.Injective beta)
+    (hbasis : ∀ a, (∃ x, boundary x = cycle a) ↔ ∃ v, beta v = a)
+    (s : F → I → Bit)
+    (hfill : ∀ v, boundary (combination s v) = cycle (beta v))
+    (hconst : ∀ x, boundary x = 0 ↔ ∃ c : Bit, ∀ f, x f = c)
+    (A : Set F) :
+    (¬ ∃ a : J → Bit, a ≠ 0 ∧ ∃ x : F → Bit,
+      boundary x = cycle a ∧ ∀ f∈A, x f = 0) ↔
+      matrixRank (augMatrix (fun f : A => s f.val)) = Fintype.card (Option I) := by
+  rw [algebraic_filling_iff boundary cycle beta hinj hbasis s hfill hconst A,
+    bad_iff_not_full]
+
+#print axioms aug_apply
+#print axioms bad_constant_iff
+#print axioms empty_index_no_bad
+#print axioms algebraic_filling_iff
+#print axioms algebraic_rank_iff
+end PersistenceCertificates.Many

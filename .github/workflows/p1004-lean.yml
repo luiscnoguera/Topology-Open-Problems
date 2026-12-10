@@ -39,6 +39,7 @@ jobs:
           node experiments/block-rank-audit.js
           node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
           node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
+          node experiments/ch49-rank-persistence.js | diff -u experiments/ch49-rank-persistence-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
