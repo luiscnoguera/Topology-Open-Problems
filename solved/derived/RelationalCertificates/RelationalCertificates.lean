@@ -3167,3 +3167,681 @@ end Subspace
 #print axioms convexLocal_of_basis
 #print axioms P26_hereditary
 end OrderedCategory
+
+
+/-! P29: countable ordered carriers and removal of boundary exceptions. -/
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+def Between (S : Set ℝ) : Set ℝ :=
+  {x | ∃ a∈S, ∃ b∈S, a<x ∧ x<b}
+
+def ConvexTrace (A S : Set ℝ) : Prop :=
+  S⊆A ∧ ∀ a∈S, ∀ b∈S, ∀ x∈A, a≤x → x≤b → x∈S
+
+def Low (S : Set ℝ) : Set ℝ := {x∈S | ∀ y∈S, x≤y}
+def High (S : Set ℝ) : Set ℝ := {x∈S | ∀ y∈S, y≤x}
+
+theorem low_countable (S : Set ℝ) : (Low S).Countable :=
+  Set.Subsingleton.countable (fun x hx y hy => le_antisymm (hx.2 y hy.1) (hy.2 x hx.1))
+
+theorem high_countable (S : Set ℝ) : (High S).Countable :=
+  Set.Subsingleton.countable (fun x hx y hy => le_antisymm (hy.2 x hx.1) (hx.2 y hy.1))
+
+theorem between_open (S : Set ℝ) : IsOpen (Between S) := by
+  have he : Between S=⋃ a : S, ⋃ b : S, Ioo a.val b.val := by
+    ext x
+    constructor
+    · rintro ⟨a,ha,b,hb,hax,hxb⟩
+      exact mem_iUnion.mpr ⟨⟨a,ha⟩,mem_iUnion.mpr ⟨⟨b,hb⟩,hax,hxb⟩⟩
+    · intro hx
+      obtain ⟨a,ha⟩ := mem_iUnion.mp hx
+      obtain ⟨b,hb⟩ := mem_iUnion.mp ha
+      exact ⟨a.val,a.property,b.val,b.property,hb.1,hb.2⟩
+  rw [he]
+  exact isOpen_iUnion (fun a => isOpen_iUnion (fun b => isOpen_Ioo))
+
+theorem between_mem {A S : Set ℝ} (h : ConvexTrace A S)
+    {x : ℝ} (hx : x∈A) (hb : x∈Between S) : x∈S := by
+  obtain ⟨a,ha,b,hb,hax,hxb⟩ := hb
+  exact h.2 a ha b hb x hx hax.le hxb.le
+
+theorem between_or_edge {S : Set ℝ} {x : ℝ} (hx : x∈S) :
+    x∈Between S ∨ x∈Low S ∨ x∈High S := by
+  classical
+  by_cases hl : ∃ a∈S, a<x
+  · by_cases hr : ∃ b∈S, x<b
+    · obtain ⟨a,ha,hax⟩ := hl
+      obtain ⟨b,hb,hxb⟩ := hr
+      exact Or.inl ⟨a,ha,b,hb,hax,hxb⟩
+    · exact Or.inr (Or.inr ⟨hx,fun y hy => le_of_not_gt (fun h => hr ⟨y,hy,h⟩)⟩)
+  · exact Or.inr (Or.inl ⟨hx,fun y hy => le_of_not_gt (fun h => hl ⟨y,hy,h⟩)⟩)
+
+theorem between_disjoint {A S T : Set ℝ} (hS : ConvexTrace A S)
+    (hT : ConvexTrace A T) (hd : Disjoint S T) : Disjoint (Between S) (Between T) := by
+  apply Set.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨a,ha,b,hb,hax,hxb⟩ := hx
+  obtain ⟨c,hc,d,hd',hcx,hxd⟩ := hy
+  rcases le_total a c with hac | hca
+  · exact Set.disjoint_left.mp hd (hS.2 a ha b hb c (hT.1 hc) hac (hcx.trans hxb).le) hc
+  · exact Set.disjoint_left.mp hd ha (hT.2 c hc d hd' a (hS.1 ha) hca (hax.trans hxd).le)
+
+def LeftTest (A : Set ℝ) (q : ℚ) : Set ℝ :=
+  Iic (q : ℝ) ∪ ⋃ a : {a ∈ A | (q : ℝ)<a}, Ioi a.val
+
+def RightTest (A : Set ℝ) (q : ℚ) : Set ℝ :=
+  Ici (q : ℝ) ∪ ⋃ a : {a ∈ A | a<(q : ℝ)}, Iio a.val
+
+def TwoSided (A : Set ℝ) : Set ℝ :=
+  ⋂ q : ℚ, LeftTest A q ∩ RightTest A q
+
+theorem leftTest_gdelta (A : Set ℝ) (q : ℚ) : IsGδ (LeftTest A q) :=
+  isClosed_Iic.isGδ.union (isOpen_iUnion (fun _ => isOpen_Ioi)).isGδ
+
+theorem rightTest_gdelta (A : Set ℝ) (q : ℚ) : IsGδ (RightTest A q) :=
+  isClosed_Ici.isGδ.union (isOpen_iUnion (fun _ => isOpen_Iio)).isGδ
+
+theorem twoSided_gdelta (A : Set ℝ) : IsGδ (TwoSided A) :=
+  IsGδ.iInter (fun q => (leftTest_gdelta A q).inter (rightTest_gdelta A q))
+
+theorem left_exception (A : Set ℝ) (q : ℚ) : (A \ LeftTest A q).Countable := by
+  apply Set.Subsingleton.countable
+  intro x hx y hy
+  have hxq : (q : ℝ)<x := lt_of_not_ge (fun h => hx.2 (Or.inl h))
+  have hyq : (q : ℝ)<y := lt_of_not_ge (fun h => hy.2 (Or.inl h))
+  rcases lt_trichotomy x y with h | h | h
+  · exact False.elim (hy.2 (Or.inr (mem_iUnion.mpr ⟨⟨x,hx.1,hxq⟩,h⟩)))
+  · exact h
+  · exact False.elim (hx.2 (Or.inr (mem_iUnion.mpr ⟨⟨y,hy.1,hyq⟩,h⟩)))
+
+theorem right_exception (A : Set ℝ) (q : ℚ) : (A \ RightTest A q).Countable := by
+  apply Set.Subsingleton.countable
+  intro x hx y hy
+  have hxq : x<(q : ℝ) := lt_of_not_ge (fun h => hx.2 (Or.inl h))
+  have hyq : y<(q : ℝ) := lt_of_not_ge (fun h => hy.2 (Or.inl h))
+  rcases lt_trichotomy x y with h | h | h
+  · exact False.elim (hx.2 (Or.inr (mem_iUnion.mpr ⟨⟨y,hy.1,hyq⟩,h⟩)))
+  · exact h
+  · exact False.elim (hy.2 (Or.inr (mem_iUnion.mpr ⟨⟨x,hx.1,hxq⟩,h⟩)))
+
+theorem twoSided_exceptions_countable (A : Set ℝ) : (A \ TwoSided A).Countable := by
+  classical
+  apply (Set.countable_iUnion (fun q : ℚ =>
+    (left_exception A q).union (right_exception A q))).mono
+  rintro x ⟨hx,hn⟩
+  by_contra h
+  apply hn
+  apply mem_iInter.mpr
+  intro q
+  constructor
+  · by_contra hl
+    exact h (mem_iUnion.mpr ⟨q,Or.inl ⟨hx,hl⟩⟩)
+  · by_contra hr
+    exact h (mem_iUnion.mpr ⟨q,Or.inr ⟨hx,hr⟩⟩)
+
+theorem twoSided_left {A : Set ℝ} {x y : ℝ} (hx : x∈TwoSided A)
+    (hy : y<x) : ∃ z∈A, y<z ∧ z<x := by
+  obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn hy
+  rcases (mem_iInter.mp hx q).1 with h | h
+  · exact False.elim (not_le_of_gt hq2 h)
+  · obtain ⟨a,ha⟩ := mem_iUnion.mp h
+    exact ⟨a.val,a.property.1,hq1.trans a.property.2,ha⟩
+
+theorem twoSided_right {A : Set ℝ} {x y : ℝ} (hx : x∈TwoSided A)
+    (hy : x<y) : ∃ z∈A, x<z ∧ z<y := by
+  obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn hy
+  rcases (mem_iInter.mp hx q).2 with h | h
+  · exact False.elim (not_le_of_gt hq1 h)
+  · obtain ⟨a,ha⟩ := mem_iUnion.mp h
+    exact ⟨a.val,a.property.1,ha,a.property.2.trans hq2⟩
+
+section Certificates
+variable {I : Type u} [PartialOrder I]
+def Compatible (i j : I) : Prop := i ≤ j ∨ j ≤ i
+
+def MaxChain (M : Set I) : Prop :=
+  (∀ i∈M, ∀ j∈M, Compatible i j) ∧
+    ∀ i, i∈M ∨ ∃ j∈M, ¬ Compatible i j
+
+/-- Exact realization of maximal chains of countably many ordered
+convex carriers. These are precisely the incidence properties
+of node cylinders in a branch-space representation. -/
+structure CarrierModel (A : Set ℝ) (C : I → Set ℝ) : Prop where
+  convex : ∀ i, ConvexTrace A (C i)
+  disjoint : ∀ i j, ¬ Compatible i j → Disjoint (C i) (C j)
+  maximal : ∀ x∈A, MaxChain {i | x∈C i}
+  realize : ∀ M : Set I, MaxChain M → ∃ x∈A, ∀ i, x∈C i ↔ i∈M
+  separate : ∀ x∈A, ∀ y∈A, x≠y → ∃ i, x∈C i ∧ y∉C i
+
+def EdgeSet (C : I → Set ℝ) : Set ℝ := ⋃ i, Low (C i) ∪ High (C i)
+
+omit [PartialOrder I] in
+theorem edgeSet_countable [Countable I] (C : I → Set ℝ) : (EdgeSet C).Countable :=
+  Set.countable_iUnion (fun i => (low_countable (C i)).union (high_countable (C i)))
+
+def ChainTests (C : I → Set ℝ) : Set ℝ :=
+  ⋂ i, Between (C i) ∪ ⋃ j : {j : I | ¬ Compatible i j}, Between (C j.val)
+
+theorem chainTests_gdelta [Countable I] (C : I → Set ℝ) : IsGδ (ChainTests C) :=
+  IsGδ.iInter (fun i => ((between_open (C i)).union
+    (isOpen_iUnion (fun j : {j : I | ¬ Compatible i j} => between_open (C j.val)))).isGδ)
+
+theorem chainTests_realize {A : Set ℝ} {C : I → Set ℝ}
+    (h : CarrierModel A C) {x : ℝ}
+    (hx : x∈TwoSided A) (ht : x∈ChainTests C) : x∈A := by
+  classical
+  let M : Set I := {i | x∈Between (C i)}
+  have hm : MaxChain M := by
+    constructor
+    · intro i hi j hj
+      by_contra hn
+      exact Set.disjoint_left.mp (between_disjoint (h.convex i) (h.convex j)
+        (h.disjoint i j hn)) hi hj
+    · intro i
+      rcases mem_iInter.mp ht i with hi | hi
+      · exact Or.inl hi
+      · obtain ⟨j,hj⟩ := mem_iUnion.mp hi
+        exact Or.inr ⟨j.val,hj,j.property⟩
+  obtain ⟨y,hy,he⟩ := h.realize M hm
+  rcases lt_trichotomy x y with hxy | hxy | hyx
+  · obtain ⟨z,hz,hxz,hzy⟩ := twoSided_right hx hxy
+    obtain ⟨i,hiy,hiz⟩ := h.separate y hy z hz (ne_of_gt hzy)
+    obtain ⟨a,ha,b,_,hax,_⟩ := (he i).mp hiy
+    exact False.elim (hiz ((h.convex i).2 a ha y hiy z hz (hax.trans hxz).le hzy.le))
+  · exact hxy ▸ hy
+  · obtain ⟨z,hz,hyz,hzx⟩ := twoSided_left hx hyx
+    obtain ⟨i,hiy,hiz⟩ := h.separate y hy z hz (ne_of_lt hyz)
+    obtain ⟨a,_,b,hb,_,hxb⟩ := (he i).mp hiy
+    exact False.elim (hiz ((h.convex i).2 y hiy b hb z hz hyz.le (hzx.trans hxb).le))
+
+/-- The necessary half of the proposed P29 characterization:
+after deleting countably many boundary points, a countable convex
+maximal-chain carrier model is an actual G-delta of the real line. -/
+theorem carrierModel_countable_repair [Countable I] {A : Set ℝ} {C : I → Set ℝ}
+    (h : CarrierModel A C) : ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  classical
+  let D := (A \ TwoSided A) ∪ (A∩EdgeSet C)
+  have hDc : D.Countable := (twoSided_exceptions_countable A).union
+    ((edgeSet_countable C).mono inter_subset_right)
+  have hDA : D⊆A := union_subset (fun _ hx => hx.1) inter_subset_left
+  have he : A \ D = (TwoSided A ∩ ChainTests C) ∩ (EdgeSet C)ᶜ := by
+    ext x
+    constructor
+    · rintro ⟨hx,hD⟩
+      have hxT : x∈TwoSided A := by
+        by_contra hn
+        exact hD (Or.inl ⟨hx,hn⟩)
+      have hxE : x∉EdgeSet C := fun hE => hD (Or.inr ⟨hx,hE⟩)
+      have hb (i : I) (hi : x∈C i) : x∈Between (C i) := by
+        rcases between_or_edge hi with h' | h' | h'
+        · exact h'
+        · exact False.elim (hxE (mem_iUnion.mpr ⟨i,Or.inl h'⟩))
+        · exact False.elim (hxE (mem_iUnion.mpr ⟨i,Or.inr h'⟩))
+      refine ⟨⟨hxT,mem_iInter.mpr (fun i => ?_)⟩,hxE⟩
+      rcases (h.maximal x hx).2 i with hi | ⟨j,hj,hn⟩
+      · exact Or.inl (hb i hi)
+      · exact Or.inr (mem_iUnion.mpr ⟨⟨j,hn⟩,hb j hj⟩)
+    · rintro ⟨⟨hxT,hxC⟩,hxE⟩
+      have hx := chainTests_realize h hxT hxC
+      refine ⟨hx,?_⟩
+      rintro (hn | hn)
+      · exact hn.2 hxT
+      · exact hxE hn.2
+  refine ⟨D,hDA,hDc,?_⟩
+  rw [he]
+  exact ((twoSided_gdelta A).inter (chainTests_gdelta C)).inter
+    (edgeSet_countable C).isGδ_compl
+end Certificates
+
+#print axioms between_disjoint
+#print axioms twoSided_exceptions_countable
+#print axioms chainTests_realize
+#print axioms carrierModel_countable_repair
+end BranchCategory
+
+
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+def CutCell (F : Finset ℝ) (x : ℝ) : Set ℝ :=
+  {y | ∀ a∈F, (y<a ↔ x<a) ∧ (a<y ↔ a<x)}
+
+theorem cutCell_self (F : Finset ℝ) (x : ℝ) : x∈CutCell F x :=
+  fun _ _ => ⟨Iff.rfl,Iff.rfl⟩
+
+theorem cutCell_eq (F : Finset ℝ) {x y : ℝ} (hy : y∈CutCell F x) :
+    CutCell F y=CutCell F x := by
+  ext z
+  constructor
+  · intro hz a ha
+    exact ⟨(hz a ha).1.trans (hy a ha).1,(hz a ha).2.trans (hy a ha).2⟩
+  · intro hz a ha
+    exact ⟨(hz a ha).1.trans (hy a ha).1.symm,(hz a ha).2.trans (hy a ha).2.symm⟩
+
+theorem cutCell_mono {F G : Finset ℝ} (h : F⊆G) (x : ℝ) :
+    CutCell G x⊆CutCell F x := fun _ hz a ha => hz a (h ha)
+
+theorem cutCell_countable (F : Finset ℝ) : (range (CutCell F)).Countable := by
+  classical
+  let T := (↑F : Set ℝ) → Bool × Bool
+  let g (s : T) : Set ℝ := {y | ∀ a : (↑F : Set ℝ),
+    decide (y<a.val)=(s a).1 ∧ decide (a.val<y)=(s a).2}
+  apply (Set.finite_range g).countable.mono
+  rintro _ ⟨x,rfl⟩
+  refine ⟨fun a => (decide (x<a.val),decide (a.val<x)),?_⟩
+  ext y
+  simp only [g,CutCell,mem_setOf_eq,decide_eq_decide]
+  constructor
+  · intro h a ha
+    exact h ⟨a,ha⟩
+  · intro h a
+    exact h a.val a.property
+
+theorem cutCell_convex (F : Finset ℝ) (x : ℝ) : OrdConnected (CutCell F x) := by
+  constructor
+  intro a ha b hb y hy
+  intro t ht
+  constructor
+  · constructor
+    · intro h
+      exact (ha t ht).1.mp (hy.1.trans_lt h)
+    · intro h
+      exact hy.2.trans_lt ((hb t ht).1.mpr h)
+  · constructor
+    · intro h
+      exact (hb t ht).2.mp (h.trans_le hy.2)
+    · intro h
+      exact ((ha t ht).2.mpr h).trans_le hy.1
+
+theorem cutCell_open_or_singleton (F : Finset ℝ) (x : ℝ) :
+    IsOpen (CutCell F x) ∨ CutCell F x={x} := by
+  classical
+  by_cases hx : x∈F
+  · right
+    ext y
+    constructor
+    · intro hy
+      have hl := (hy x hx).1
+      have hr := (hy x hx).2
+      exact le_antisymm (le_of_not_gt (fun h => lt_irrefl x (hr.mp h)))
+        (le_of_not_gt (fun h => lt_irrefl x (hl.mp h)))
+    · intro hy
+      have he : y=x := hy
+      exact he.symm ▸ cutCell_self F x
+  · left
+    have he : CutCell F x = ⋂ a : (↑F : Set ℝ), (if x<a.val then Iio a.val else Ioi a.val) := by
+      ext y
+      constructor
+      · intro hy
+        apply mem_iInter.mpr
+        intro a
+        by_cases h : x<a.val
+        · simpa [h] using (hy a.val a.property).1.mpr h
+        · have h' : a.val<x := lt_of_le_of_ne (le_of_not_gt h)
+            (fun he => hx (he ▸ a.property))
+          simpa [h] using (hy a.val a.property).2.mpr h'
+      · intro hy a ha
+        have hm := mem_iInter.mp hy (⟨a,ha⟩ : (↑F : Set ℝ))
+        by_cases h : x<a
+        · have hy' : y<a := by simpa [h] using hm
+          exact ⟨⟨fun _ => h,fun _ => hy'⟩,⟨fun h' => False.elim (not_lt_of_ge hy'.le h'),
+            fun h' => False.elim (not_lt_of_ge h.le h')⟩⟩
+        · have h' : a<x := lt_of_le_of_ne (le_of_not_gt h) (fun he => hx (he ▸ ha))
+          have hy' : a<y := by simpa [h] using hm
+          exact ⟨⟨fun h'' => False.elim (not_lt_of_ge hy'.le h''),fun h'' => False.elim (h h'')⟩,
+            ⟨fun _ => h',fun _ => hy'⟩⟩
+    rw [he]
+    exact isOpen_iInter_of_finite (fun a => by
+      split_ifs
+      · exact isOpen_Iio
+      · exact isOpen_Ioi)
+
+/-- Countable disjoint convex cells covering an arbitrary open
+subset of the real line, with compact closure inside that open
+set and uniformly small diameter. Finite endpoint repairs replace
+the usual dyadic grid construction. -/
+theorem small_cell_partition (O : Set ℝ) (hO : IsOpen O) (ε : ℝ) (hε : 0<ε) :
+    ∃ P : Set (Set ℝ), P.Countable ∧ P.Pairwise Disjoint ∧
+      (∀ x∈O, ∃ B∈P, x∈B) ∧
+      ∀ B∈P, B.Nonempty ∧ OrdConnected B ∧
+        (IsOpen B ∨ ∃ x : ℝ, B={x}) ∧
+        IsCompact (closure B) ∧ closure B⊆O ∧
+        ∀ x∈closure B, ∀ y∈closure B, dist x y ≤ ε := by
+  classical
+  obtain ⟨p,hp⟩ := exists_surjective_nat (ℚ × ℚ)
+  let a (n : ℕ) : ℝ := (p n).1
+  let b (n : ℕ) : ℝ := (p n).2
+  let Good (n : ℕ) : Prop := Icc (a n) (b n)⊆O ∧ b n - a n ≤ ε
+  let U (n : ℕ) : Set ℝ := if Good n then Ioo (a n) (b n) else ∅
+  let F (n : ℕ) : Finset ℝ :=
+    (Finset.range (n+1)).image a ∪ (Finset.range (n+1)).image b
+  have hFa (n : ℕ) : a n∈F n :=
+    Finset.mem_union_left _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
+  have hFb (n : ℕ) : b n∈F n :=
+    Finset.mem_union_right _ (Finset.mem_image.mpr ⟨n,Finset.mem_range.mpr (Nat.lt_succ_self n),rfl⟩)
+  have hFm {n m : ℕ} (h : n ≤ m) : F n⊆F m := by
+    intro x hx
+    rcases Finset.mem_union.mp hx with ha | hb
+    · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp ha
+      exact Finset.mem_union_left _ (Finset.mem_image.mpr
+        ⟨k,Finset.mem_range.mpr (by have := Finset.mem_range.mp hk; omega),rfl⟩)
+    · obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hb
+      exact Finset.mem_union_right _ (Finset.mem_image.mpr
+        ⟨k,Finset.mem_range.mpr (by have := Finset.mem_range.mp hk; omega),rfl⟩)
+  have hconst {n m : ℕ} (hnm : n ≤ m) {x y : ℝ} (hy : y∈CutCell (F m) x) :
+      (y∈U n ↔ x∈U n) := by
+    have hya := (hy (a n) (hFm hnm (hFa n))).2
+    have hyb := (hy (b n) (hFm hnm (hFb n))).1
+    unfold U
+    split_ifs
+    · exact and_congr hya hyb
+    · rfl
+  have hcover (x : ℝ) (hx : x∈O) : ∃ n, x∈U n := by
+    obtain ⟨δ,hδ,hball⟩ := Metric.isOpen_iff.mp hO x hx
+    let t := min (δ/2) (ε/4)
+    have ht : 0<t := lt_min (by linarith) (by linarith)
+    have htδ : t<δ := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+    have htε : t≤ε/4 := min_le_right _ _
+    obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn (show x-t<x by linarith)
+    obtain ⟨s,hs1,hs2⟩ := exists_rat_btwn (show x<x+t by linarith)
+    obtain ⟨n,hn⟩ := hp (q,s)
+    have ha : a n=(q : ℝ) := congrArg (fun z : ℚ × ℚ => (z.1 : ℝ)) hn
+    have hb : b n=(s : ℝ) := congrArg (fun z : ℚ × ℚ => (z.2 : ℝ)) hn
+    have hg : Good n := by
+      constructor
+      · intro y hy
+        apply hball
+        rw [Metric.mem_ball,Real.dist_eq,abs_lt]
+        rw [ha,hb] at hy
+        exact ⟨by linarith [hy.1],by linarith [hy.2]⟩
+      · rw [ha,hb]
+        linarith
+    exact ⟨n,by simp only [U,if_pos hg,mem_Ioo,ha,hb]; exact ⟨hq2,hs1⟩⟩
+  let Q (n : ℕ) : Set (Set ℝ) :=
+    {B | ∃ x∈U n, (∀ k < n, x ∉ U k) ∧ B=CutCell (F n) x}
+  let P := ⋃ n,Q n
+  refine ⟨P,Set.countable_iUnion (fun n => (cutCell_countable (F n)).mono ?_),?_,?_,?_⟩
+  · rintro B ⟨x,_,_,rfl⟩
+    exact ⟨x,rfl⟩
+  · intro B hB C hC hne
+    apply Set.disjoint_left.mpr
+    intro z hzB hzC
+    obtain ⟨n,x,hx,hxmin,rfl⟩ := mem_iUnion.mp hB
+    obtain ⟨m,y,hy,hymin,rfl⟩ := mem_iUnion.mp hC
+    rcases lt_trichotomy n m with hnm | hnm | hmn
+    · have hzU := (hconst (le_refl n) hzB).mpr hx
+      exact hymin n hnm ((hconst hnm.le hzC).mp hzU)
+    · subst m
+      exact hne ((cutCell_eq _ hzB).symm.trans (cutCell_eq _ hzC))
+    · have hzU := (hconst (le_refl m) hzC).mpr hy
+      exact hxmin m hmn ((hconst hmn.le hzB).mp hzU)
+  · intro x hx
+    have he := hcover x hx
+    let n := Nat.find he
+    exact ⟨CutCell (F n) x,mem_iUnion.mpr ⟨n,x,Nat.find_spec he,
+      fun k hk => Nat.find_min he hk,rfl⟩,cutCell_self _ _⟩
+  · intro B hB
+    obtain ⟨n,x,hx,_,rfl⟩ := mem_iUnion.mp hB
+    have hg : Good n := by
+      by_contra hn
+      simp [U,hn] at hx
+    have hsub : CutCell (F n) x⊆Icc (a n) (b n) := by
+      intro y hy
+      have h := (hconst (le_refl n) hy).mpr hx
+      simp only [U,if_pos hg,mem_Ioo] at h
+      exact ⟨h.1.le,h.2.le⟩
+    have hcl := closure_minimal hsub isClosed_Icc
+    refine ⟨⟨x,cutCell_self _ _⟩,cutCell_convex _ _,?_,
+      isCompact_Icc.of_isClosed_subset isClosed_closure hcl,hcl.trans hg.1,?_⟩
+    · rcases cutCell_open_or_singleton (F n) x with h | h
+      · exact Or.inl h
+      · exact Or.inr ⟨x,h⟩
+    · intro y hy z hz
+      rw [Real.dist_eq,abs_le]
+      exact ⟨by linarith [(hcl hy).1,(hcl hz).2,hg.2],
+        by linarith [(hcl hy).2,(hcl hz).1,hg.2]⟩
+
+#print axioms cutCell_countable
+#print axioms small_cell_partition
+end BranchCategory
+
+
+namespace BranchCategory
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+
+def GoodCell (A B : Set ℝ) : Prop :=
+  (B∩A).Nonempty ∧ OrdConnected B ∧ (IsOpen B ∨ ∃ x∈A, B={x})
+
+def Partition (A : Set ℝ) (P : Set (Set ℝ)) : Prop :=
+  P.Countable ∧ P.Pairwise Disjoint ∧
+  (∀ x∈A, ∃ B∈P, x∈B) ∧ ∀ B∈P, GoodCell A B
+
+def SmallIn (A W B : Set ℝ) (ε : ℝ) : Prop :=
+  IsCompact (closure B) ∧ (closure B⊆W ∨ ∃ x∈A, B={x}) ∧
+  ∀ x∈closure B, ∀ y∈closure B, dist x y≤ε
+
+/-- One level of countable-exception repair: retain compact cells
+inside the open test; make each exceptional point a singleton. -/
+theorem local_children (A B W : Set ℝ) (hB : GoodCell A B)
+    (hW : IsOpen W) (hExc : (A \ W).Countable) (ε : ℝ) (hε : 0<ε) :
+    ∃ Q : Set (Set ℝ), Q.Countable ∧ Q.Pairwise Disjoint ∧
+      (∀ x∈A∩B, ∃ C∈Q, x∈C) ∧
+      ∀ C∈Q, GoodCell A C ∧ closure C⊆B ∧ SmallIn A W C ε := by
+  classical
+  rcases hB.2.2 with hOpen | ⟨x,hx,he⟩
+  · obtain ⟨P,hPc,hPd,hCov,hP⟩ := small_cell_partition (B∩W)
+      (hOpen.inter hW) ε hε
+    let Q₁ : Set (Set ℝ) := {C∈P | (C∩A).Nonempty}
+    let E := (A∩B) \ W
+    let Q₂ : Set (Set ℝ) := (fun x : ℝ => ({x} : Set ℝ)) '' E
+    have hEc : E.Countable := by
+      apply hExc.mono
+      intro x hx
+      exact ⟨hx.1.1,hx.2⟩
+    have hQW (C : Set ℝ) (hC : C∈Q₁) : closure C⊆W :=
+      fun _ h => ((hP C hC.1).2.2.2.2.1 h).2
+    have hQB (C : Set ℝ) (hC : C∈Q₁) : closure C⊆B :=
+      fun _ h => ((hP C hC.1).2.2.2.2.1 h).1
+    refine ⟨Q₁∪Q₂,(hPc.mono (show Q₁ ⊆ P from fun _ h => h.1)).union (hEc.image _),?_,?_,?_⟩
+    · intro C hC K hK hn
+      rcases hC with hC | hC <;> rcases hK with hK | hK
+      · exact hPd hC.1 hK.1 hn
+      · obtain ⟨x,hx,rfl⟩ := hK
+        apply Set.disjoint_left.mpr
+        intro y hy hyx
+        have he' : y=x := hyx
+        exact hx.2 (hQW C hC (subset_closure (he' ▸ hy)))
+      · obtain ⟨x,hx,rfl⟩ := hC
+        apply Set.disjoint_left.mpr
+        intro y hyx hy
+        have he' : y=x := hyx
+        exact hx.2 (hQW K hK (subset_closure (he' ▸ hy)))
+      · obtain ⟨x,_,rfl⟩ := hC
+        obtain ⟨y,_,rfl⟩ := hK
+        apply Set.disjoint_left.mpr
+        intro z hz hz'
+        exact hn (congrArg (fun t : ℝ => ({t} : Set ℝ))
+          ((show z=x from hz).symm.trans (show z=y from hz')))
+    · intro x hx
+      by_cases h : x∈W
+      · obtain ⟨C,hC,hxC⟩ := hCov x ⟨hx.2,h⟩
+        exact ⟨C,Or.inl ⟨hC,x,hxC,hx.1⟩,hxC⟩
+      · exact ⟨{x},Or.inr ⟨x,⟨hx,h⟩,rfl⟩,rfl⟩
+    · intro C hC
+      rcases hC with hC | ⟨x,hx,rfl⟩
+      · obtain ⟨_,hconv,hop,hcomp,_,hd⟩ := hP C hC.1
+        refine ⟨⟨hC.2,hconv,?_⟩,hQB C hC,⟨hcomp,Or.inl (hQW C hC),hd⟩⟩
+        rcases hop with hop | ⟨x,he'⟩
+        · exact Or.inl hop
+        · obtain ⟨y,hy,hyA⟩ := hC.2
+          rw [he'] at hy
+          exact Or.inr ⟨x,(show y=x from hy) ▸ hyA,he'⟩
+      · refine ⟨⟨⟨x,rfl,hx.1.1⟩,ordConnected_singleton,Or.inr ⟨x,hx.1.1,rfl⟩⟩,?_,?_⟩
+        · rw [closure_singleton]
+          exact singleton_subset_iff.mpr hx.1.2
+        · rw [SmallIn,closure_singleton]
+          refine ⟨isCompact_singleton,Or.inr ⟨x,hx.1.1,rfl⟩,?_⟩
+          intro a ha b hb
+          have ha' : a=x := ha
+          have hb' : b=x := hb
+          simpa [ha',hb'] using hε.le
+  · subst B
+    refine ⟨{{x}},Set.countable_singleton _,?_,?_,?_⟩
+    · intro C hC K hK hn
+      exact False.elim (hn ((show C=({x} : Set ℝ) from hC).trans
+        (show K=({x} : Set ℝ) from hK).symm))
+    · intro y hy
+      exact ⟨{x},rfl,hy.2⟩
+    · intro C hC
+      have he' : C=({x} : Set ℝ) := hC
+      subst C
+      refine ⟨hB,by rw [closure_singleton],?_⟩
+      rw [SmallIn,closure_singleton]
+      refine ⟨isCompact_singleton,Or.inr ⟨x,hx,rfl⟩,?_⟩
+      intro a ha b hb
+      have ha' : a=x := ha
+      have hb' : b=x := hb
+      simpa [ha',hb'] using hε.le
+
+theorem refine_partition (A W : Set ℝ) (P : Set (Set ℝ)) (hP : Partition A P)
+    (hW : IsOpen W) (hExc : (A \ W).Countable) (ε : ℝ) (hε : 0<ε) :
+    ∃ Q : Set (Set ℝ), Partition A Q ∧
+      ∀ B∈Q, (∃ C∈P, closure B⊆C) ∧ SmallIn A W B ε := by
+  classical
+  have hw (B : P) := local_children A B.val W (hP.2.2.2 B.val B.property)
+    hW hExc ε hε
+  choose Q hc hd hcov hcell using hw
+  letI : Countable P := hP.1.to_subtype
+  refine ⟨⋃ B : P, Q B,⟨Set.countable_iUnion hc,?_,?_,?_⟩,?_⟩
+  · intro C hC K hK hn
+    obtain ⟨B,hCB⟩ := mem_iUnion.mp hC
+    obtain ⟨E,hKE⟩ := mem_iUnion.mp hK
+    by_cases he : B=E
+    · subst E
+      exact hd B hCB hKE hn
+    · exact (hP.2.1 B.property E.property (fun h => he (Subtype.ext h))).mono
+        (subset_closure.trans (hcell B C hCB).2.1)
+        (subset_closure.trans (hcell E K hKE).2.1)
+  · intro x hx
+    obtain ⟨B,hB,hxB⟩ := hP.2.2.1 x hx
+    obtain ⟨C,hC,hxC⟩ := hcov ⟨B,hB⟩ x ⟨hx,hxB⟩
+    exact ⟨C,mem_iUnion.mpr ⟨⟨B,hB⟩,hC⟩,hxC⟩
+  · intro C hC
+    obtain ⟨B,hB⟩ := mem_iUnion.mp hC
+    exact (hcell B C hB).1
+  · intro C hC
+    obtain ⟨B,hB⟩ := mem_iUnion.mp hC
+    exact ⟨⟨B.val,B.property,(hcell B C hB).2.1⟩,(hcell B C hB).2.2⟩
+
+/-- Countable convex partition model with a unique realization of
+every nested choice of cells. This is a rooted height-omega tree
+after adding a root and using inclusion between successive levels. -/
+structure Scheme (A : Set ℝ) (P : ℕ → Set (Set ℝ)) : Prop where
+  partition : ∀ n, Partition A (P n)
+  parent : ∀ n B, B∈P (n+1) → ∃ C∈P n, closure B⊆C
+  complete : ∀ f : ℕ → Set ℝ, (∀ n, f n∈P n) →
+    (∀ n, f (n+1)⊆f n) → ∃! x, x∈A ∧ ∀ n, x∈f n
+
+theorem countable_repair_scheme {A D : Set ℝ} (hne : A.Nonempty)
+    (hDc : D.Countable) (hG : IsGδ (A \ D)) :
+    ∃ P : ℕ → Set (Set ℝ), Scheme A P := by
+  classical
+  obtain ⟨W,hW,he⟩ := CategoryWitness.gdelta_sequence _ hG
+  let ε (n : ℕ) : ℝ := 1/((n : ℝ)+1)
+  have hε (n : ℕ) : 0<ε n := by
+    unfold ε
+    positivity
+  have hExc (n : ℕ) : (A \ W n).Countable := by
+    apply hDc.mono
+    rintro x ⟨hx,hn⟩
+    by_contra hxD
+    exact hn (mem_iInter.mp (he ▸ (show x∈A \ D from ⟨hx,hxD⟩)) n)
+  have hroot : Partition A ({univ} : Set (Set ℝ)) := by
+    refine ⟨Set.countable_singleton _,?_,?_,?_⟩
+    · intro B hB C hC hn
+      exact False.elim (hn ((show B=(univ : Set ℝ) from hB).trans
+        (show C=(univ : Set ℝ) from hC).symm))
+    · intro x _
+      exact ⟨univ,rfl,mem_univ _⟩
+    · intro B hB
+      have he' : B=(univ : Set ℝ) := hB
+      subst B
+      obtain ⟨x,hx⟩ := hne
+      exact ⟨⟨x,mem_univ _,hx⟩,ordConnected_univ,Or.inl isOpen_univ⟩
+  let Next (n : ℕ) (P : {P : Set (Set ℝ) // Partition A P}) :=
+    Classical.choose (refine_partition A (W n) P.val P.property (hW n) (hExc n) (ε n) (hε n))
+  have hNext (n : ℕ) (P : {P : Set (Set ℝ) // Partition A P}) :=
+    Classical.choose_spec (refine_partition A (W n) P.val P.property (hW n) (hExc n) (ε n) (hε n))
+  let Q : ℕ → {P : Set (Set ℝ) // Partition A P} :=
+    Nat.rec ⟨{univ},hroot⟩ (fun n P => ⟨Next n P,(hNext n P).1⟩)
+  let P (n : ℕ) : Set (Set ℝ) := (Q n).val
+  have hstep (n : ℕ) (B : Set ℝ) (hB : B∈P (n+1)) :
+      (∃ C∈P n, closure B⊆C) ∧ SmallIn A (W n) B (ε n) :=
+    (hNext n (Q n)).2 B hB
+  refine ⟨P,⟨fun n => (Q n).property,fun n B hB => (hstep n B hB).1,?_⟩⟩
+  intro f hf hm
+  have hmono : ∀ n m : ℕ, n ≤ m → f m⊆f n := by
+    intro n m hnm
+    induction m with
+    | zero =>
+      have h : n=0 := by omega
+      subst n
+      exact Subset.rfl
+    | succ m ih =>
+      by_cases he' : n=m+1
+      · rw [he']
+      · exact (hm m).trans (ih (by omega))
+  have hcl (n : ℕ) : closure (f (n+1))⊆f n := by
+    obtain ⟨B,hB,hsub⟩ := (hstep n _ (hf (n+1))).1
+    have he' : B=f n := by
+      by_contra hn
+      obtain ⟨x,hx,_⟩ := (Q (n+1)).property.2.2.2 _ (hf (n+1)) |>.1
+      exact Set.disjoint_left.mp ((Q n).property.2.1 hB (hf n) hn)
+        (hsub (subset_closure hx)) (hm n hx)
+    exact he' ▸ hsub
+  have hSmall (n : ℕ) := (hstep n _ (hf (n+1))).2
+  have hclosedMono (n m : ℕ) (hnm : n ≤ m) :
+      closure (f (m+1))⊆closure (f (n+1)) :=
+    closure_mono (hmono _ _ (by omega))
+  have hne' (n : ℕ) : (closure (f 1)∩closure (f (n+1))).Nonempty := by
+    obtain ⟨x,hx,_⟩ := (Q (n+1)).property.2.2.2 _ (hf (n+1)) |>.1
+    exact ⟨x,hclosedMono 0 n (Nat.zero_le n) (subset_closure hx),subset_closure hx⟩
+  obtain ⟨x,_,hx⟩ := ConstraintCompression.compact_compressed
+    (closure (f 1)) (hSmall 0).1 (fun n : ℕ => closure (f (n+1)))
+    (fun _ => isClosed_closure)
+    (ConstraintCompression.decreasing_finiteRealizable _ _ hclosedMono hne')
+  have hxf (n : ℕ) : x∈f n := hcl n (hx n)
+  have hxA : x∈A := by
+    by_cases h : ∃ n y, y∈A ∧ f (n+1)={y}
+    · obtain ⟨n,y,hy,he'⟩ := h
+      have hx' : x∈({y} : Set ℝ) := he' ▸ hxf (n+1)
+      exact (show x=y from hx').symm ▸ hy
+    · have hxW : ∀ n, x∈W n := by
+        intro n
+        rcases (hSmall n).2.1 with hsub | ⟨y,hy,he'⟩
+        · exact hsub (hx n)
+        · exact False.elim (h ⟨n,y,hy,he'⟩)
+      exact (show x∈A \ D from he.symm ▸ mem_iInter.mpr hxW).1
+  refine ⟨x,⟨hxA,hxf⟩,?_⟩
+  intro y hy
+  by_contra hn
+  have hp : 0<dist y x := dist_pos.mpr hn
+  obtain ⟨n,hn'⟩ := exists_nat_gt (1/dist y x)
+  have hbound := (hSmall n).2.2 y (subset_closure (hy.2 (n+1))) x (hx n)
+  have hpos : 0 < (n : ℝ)+1 := by positivity
+  have h1 : 1 < (n : ℝ)*dist y x := (div_lt_iff₀ hp).mp hn'
+  have h2 : dist y x*((n : ℝ)+1)≤1 := (le_div_iff₀ hpos).mp hbound
+  nlinarith
+
+#print axioms local_children
+#print axioms refine_partition
+#print axioms countable_repair_scheme
+end BranchCategory
