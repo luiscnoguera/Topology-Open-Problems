@@ -12320,6 +12320,7 @@ section ReadingSpan
 variable {P V F W : Type} [PartialOrder P] [Fintype P] [LinearOrder V]
   [DecidableEq P] [AddCommGroup W] [Module K W]
 
+omit [AddCommGroup W] [Module K W] in
 /-- A late read can be represented by one row whenever its face cofaces
 are nonempty and have a common signature. For face reads this holds
 because the only face coface is itself; for surface edges/vertices
