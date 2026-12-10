@@ -5498,3 +5498,305 @@ end ConvexQuotient
 #print axioms ConvexQuotient.no_copy_iff
 #print axioms ConvexQuotient.P28_quotient_injection_obstruction
 end BranchCategory
+
+
+namespace BranchCategory.Graft
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+variable {J : Type} {K : J → Type} [∀ j, PartialOrder (K j)]
+
+/-- Attach an independent local tree below each new root. -/
+inductive Node (K : J → Type)
+  | root (j : J)
+  | inner (j : J) (t : K j)
+
+def Below : Node K → Node K → Prop
+  | .root j, .root k => j=k
+  | .root j, .inner k _ => j=k
+  | .inner _ _, .root _ => False
+  | .inner j t, .inner k u => ∃ e : j=k, e ▸ t ≤ u
+
+instance : PartialOrder (Node K) where
+  le := Below
+  le_refl a := by cases a with
+    | root j => rfl
+    | inner j t => exact ⟨rfl,le_rfl⟩
+  le_trans a b c hab hbc := by
+    cases a <;> cases b <;> cases c <;> try contradiction
+    all_goals first
+      | exact hab.trans hbc
+      | obtain ⟨rfl,_⟩ := hbc; exact hab
+      | obtain ⟨rfl,h⟩ := hab; obtain ⟨rfl,k⟩ := hbc; exact ⟨rfl,h.trans k⟩
+  le_antisymm a b hab hba := by
+    cases a <;> cases b <;> try contradiction
+    · exact congrArg Node.root hab
+    · obtain ⟨rfl,h⟩ := hab
+      obtain ⟨e,k⟩ := hba
+      have he : e=rfl := Subsingleton.elim _ _
+      subst e
+      exact congrArg (Node.inner _) (le_antisymm h k)
+
+theorem inner_le {j : J} {t u : K j} :
+    Node.inner j t ≤ Node.inner j u ↔ t≤u := by
+  constructor
+  · rintro ⟨e,h⟩
+    have he : e=rfl := Subsingleton.elim _ _
+    subst e
+    exact h
+  · intro h
+    exact ⟨rfl,h⟩
+
+theorem inner_lt {j : J} {t u : K j} :
+    Node.inner j t < Node.inner j u ↔ t<u := by
+  rw [lt_iff_le_not_le,lt_iff_le_not_le,inner_le,inner_le]
+
+theorem root_lt_inner (j : J) (t : K j) :
+    Node.root j < Node.inner j t :=
+  lt_of_le_of_ne rfl (by intro h; cases h)
+
+theorem no_below_root {a : Node K} {j : J} : ¬ a<Node.root j := by
+  intro h
+  cases a with
+  | root k => exact h.ne (congrArg Node.root h.le)
+  | inner k t => exact h.le
+
+theorem treeLike (hT : ∀ j, TreeLike (K j)) : TreeLike (Node K) := by
+  intro t a b ha hb
+  cases t with
+  | root j =>
+    cases a <;> cases b <;> try contradiction
+    exact Or.inl (ha.trans hb.symm)
+  | inner j t =>
+    cases a with
+    | root k =>
+      cases b with
+      | root m => exact Or.inl (ha.trans hb.symm)
+      | inner m u =>
+        obtain ⟨rfl,_⟩ := hb
+        exact Or.inl ha
+    | inner k s =>
+      obtain ⟨rfl,ha'⟩ := ha
+      cases b with
+      | root m => exact Or.inr hb
+      | inner m u =>
+        obtain ⟨rfl,hb'⟩ := hb
+        rcases hT j t s u ha' hb' with h | h
+        · exact Or.inl (inner_le.mpr h)
+        · exact Or.inr (inner_le.mpr h)
+
+theorem wellFounded (hw : ∀ j, WellFounded ((· < ·) : K j → K j → Prop)) :
+    WellFounded ((· < ·) : Node K → Node K → Prop) := by
+  have hroot (j : J) : Acc ((· < ·) : Node K → Node K → Prop) (Node.root j) :=
+    Acc.intro _ (fun _ h => False.elim (no_below_root h))
+  refine ⟨?_⟩
+  intro a
+  cases a with
+  | root j => exact hroot j
+  | inner j t =>
+    induction t using (hw j).induction with
+    | h t ih =>
+      refine Acc.intro _ (fun b hb => ?_)
+      cases b with
+      | root k => exact hroot k
+      | inner k u =>
+        obtain ⟨e,_⟩ := hb.le
+        subst k
+        exact ih u (inner_lt.mp hb)
+
+/-- Siblings at the new root level, or inside exactly one local tree. -/
+theorem root_sibling {j k : J} (hne : j≠k) :
+    Sibling (Node.root j : Node K) (Node.root k) :=
+  ⟨fun h => hne (Node.root.inj h),fun _ => ⟨fun h => False.elim (no_below_root h),
+    fun h => False.elim (no_below_root h)⟩⟩
+
+theorem root_inner_not_sibling (j k : J) (t : K k) :
+    ¬ Sibling (Node.root j) (Node.inner k t) := by
+  intro h
+  exact no_below_root ((h.2 (Node.root k)).mpr (root_lt_inner k t))
+
+theorem inner_sibling_same {j k : J} {t : K j} {u : K k}
+    (h : Sibling (Node.inner j t) (Node.inner k u)) : j=k :=
+  ((h.2 (Node.root j)).mp (root_lt_inner j t)).le
+
+theorem inner_sibling_iff {j : J} {t u : K j} :
+    Sibling (Node.inner j t) (Node.inner j u) ↔ Sibling t u := by
+  constructor
+  · intro h
+    exact ⟨fun he => h.1 (congrArg (Node.inner j) he),fun v =>
+      ⟨fun hv => inner_lt.mp ((h.2 _).mp (inner_lt.mpr hv)),
+       fun hv => inner_lt.mp ((h.2 _).mpr (inner_lt.mpr hv))⟩⟩
+  · intro h
+    refine ⟨fun he => h.1 (by cases he; rfl),fun v => ?_⟩
+    cases v with
+    | root k =>
+      constructor <;> intro hv
+      · exact lt_of_le_of_ne (show k=j from hv.le) (by intro he; cases he)
+      · exact lt_of_le_of_ne (show k=j from hv.le) (by intro he; cases he)
+    | inner k s =>
+      constructor <;> intro hv
+      · obtain ⟨e,_⟩ := hv.le
+        subst k
+        exact inner_lt.mpr ((h.2 s).mp (inner_lt.mp hv))
+      · obtain ⟨e,_⟩ := hv.le
+        subst k
+        exact inner_lt.mpr ((h.2 s).mpr (inner_lt.mp hv))
+
+def Lex [LinearOrder J] (L : ∀ j, K j → K j → Prop) :
+    Node K → Node K → Prop
+  | .root j, .root k => j<k
+  | .inner j t, .inner k u => ∃ e : j=k, L k (e ▸ t) u
+  | _,_ => False
+
+theorem inner_lex [LinearOrder J] (L : ∀ j, K j → K j → Prop)
+    {j : J} {t u : K j} : Lex L (Node.inner j t) (Node.inner j u) ↔ L j t u := by
+  constructor
+  · rintro ⟨e,h⟩
+    have he : e=rfl := Subsingleton.elim _ _
+    subst e
+    exact h
+  · intro h
+    exact ⟨rfl,h⟩
+
+theorem orderedTree [LinearOrder J] (L : ∀ j, K j → K j → Prop)
+    (hT : ∀ j, OrderedTree (K j) (L j)) : OrderedTree (Node K) (Lex L) := by
+  refine ⟨wellFounded (fun j => (hT j).wf),treeLike (fun j => (hT j).tree),?_,?_,?_⟩
+  · intro a b hab hba
+    cases a <;> cases b <;> try contradiction
+    · exact lt_asymm hab hba
+    · obtain ⟨rfl,h⟩ := hab
+      exact (hT _).asymm _ _ h (inner_lex L |>.mp hba)
+  · intro a b hs
+    cases a with
+    | root j =>
+      cases b with
+      | root k => exact lt_or_gt_of_ne (fun he => hs.1 (congrArg Node.root he))
+      | inner k t => exact False.elim (root_inner_not_sibling j k t hs)
+    | inner j t =>
+      cases b with
+      | root k =>
+        exact False.elim (root_inner_not_sibling k j t ⟨hs.1.symm,fun v => (hs.2 v).symm⟩)
+      | inner k u =>
+        have e := inner_sibling_same hs
+        subst k
+        rcases (hT j).sibling_total t u (inner_sibling_iff.mp hs) with h | h
+        · exact Or.inl (inner_lex L |>.mpr h)
+        · exact Or.inr (inner_lex L |>.mpr h)
+  · intro a b c hab hbc
+    cases a <;> cases b <;> cases c <;> try contradiction
+    · exact lt_trans hab hbc
+    · obtain ⟨rfl,h⟩ := hab
+      obtain ⟨rfl,k⟩ := hbc
+      exact ⟨rfl,(hT _).trans _ _ _ h k⟩
+
+def Join (j : J) (M : Set (K j)) : Set (Node K) :=
+  insert (Node.root j) (Node.inner j '' M)
+
+theorem inner_mem_join {j : J} {M : Set (K j)} {t : K j} :
+    Node.inner j t∈Join j M ↔ t∈M := by
+  constructor
+  · rintro (he | ⟨u,hu,he⟩)
+    · cases he
+    · have h : u=t := by cases he; rfl
+      exact h ▸ hu
+  · intro ht
+    exact Or.inr ⟨t,ht,rfl⟩
+
+theorem join_maximal (j : J) (M : Set (K j)) (hM : MaxChain M) :
+    MaxChain (Join j M) := by
+  constructor
+  · intro a ha b hb
+    rcases ha with rfl | ⟨s,hs,rfl⟩ <;> rcases hb with rfl | ⟨t,ht,rfl⟩
+    · exact Or.inl le_rfl
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+    · rcases hM.1 s hs t ht with h | h
+      · exact Or.inl (inner_le.mpr h)
+      · exact Or.inr (inner_le.mpr h)
+  · intro a
+    cases a with
+    | root k =>
+      by_cases he : k=j
+      · exact Or.inl (Or.inl (congrArg Node.root he))
+      · refine Or.inr ⟨Node.root j,Or.inl rfl,?_⟩
+        rintro (h | h)
+        · exact he h
+        · exact he h.symm
+    | inner k t =>
+      by_cases he : k=j
+      · subst k
+        rcases hM.2 t with h | ⟨u,hu,hn⟩
+        · exact Or.inl (inner_mem_join.mpr h)
+        · refine Or.inr ⟨Node.inner j u,inner_mem_join.mpr hu,?_⟩
+          rintro (h | h)
+          · exact hn (Or.inl (inner_le.mp h))
+          · exact hn (Or.inr (inner_le.mp h))
+      · refine Or.inr ⟨Node.root j,Or.inl rfl,?_⟩
+        rintro (h | h)
+        · exact h
+        · exact he h.symm
+
+theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
+    ∃ j : J, ∃ B : Set (K j), MaxChain B ∧ M=Join j B := by
+  classical
+  have add (a : Node K) (ha : ∀ b∈M, Compatible a b) : a∈M := by
+    rcases hM.2 a with h | ⟨b,hb,hn⟩
+    · exact h
+    · exact False.elim (hn (ha b hb))
+  have hroot : ∃ j : J, Node.root j∈M := by
+    by_cases h : M.Nonempty
+    · obtain ⟨a,ha⟩ := h
+      cases a with
+      | root j => exact ⟨j,ha⟩
+      | inner j t =>
+        refine ⟨j,add _ (fun b hb => ?_)⟩
+        rcases hM.1 (Node.inner j t) ha b hb with h | h
+        · exact Or.inl ((root_lt_inner j t).le.trans h)
+        · cases b with
+          | root k => exact Or.inl (show j=k from (show k=j from h).symm)
+          | inner k u =>
+            obtain ⟨rfl,_⟩ := h
+            exact Or.inl rfl
+    · exact ⟨Classical.choice ‹Nonempty J›,add _ (fun b hb => False.elim (h ⟨b,hb⟩))⟩
+  obtain ⟨j,hj⟩ := hroot
+  let B : Set (K j) := {t | Node.inner j t∈M}
+  have he : M=Join j B := by
+    ext a
+    constructor
+    · intro ha
+      have hc := hM.1 a ha (Node.root j) hj
+      cases a with
+      | root k =>
+        rcases hc with h | h
+        · exact Or.inl (congrArg Node.root (show k=j from h))
+        · exact Or.inl (congrArg Node.root (show j=k from h).symm)
+      | inner k t =>
+        rcases hc with h | h
+        · exact False.elim h
+        · have e : j=k := h
+          subst k
+          exact inner_mem_join.mpr ha
+    · rintro (rfl | ⟨t,ht,rfl⟩)
+      · exact hj
+      · exact ht
+  refine ⟨j,B,⟨?_,?_⟩,he⟩
+  · intro s hs t ht
+    rcases hM.1 (Node.inner j s) hs (Node.inner j t) ht with h | h
+    · exact Or.inl (inner_le.mp h)
+    · exact Or.inr (inner_le.mp h)
+  · intro t
+    rcases hM.2 (Node.inner j t) with h | ⟨a,ha,hn⟩
+    · exact Or.inl h
+    · rw [he] at ha
+      rcases ha with rfl | ⟨s,hs,rfl⟩
+      · exact False.elim (hn (Or.inr rfl))
+      · refine Or.inr ⟨s,hs,?_⟩
+        rintro (h | h)
+        · exact hn (Or.inl (inner_le.mpr h))
+        · exact hn (Or.inr (inner_le.mpr h))
+
+#print axioms orderedTree
+#print axioms join_maximal
+#print axioms maximal_join
+end BranchCategory.Graft
