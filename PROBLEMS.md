@@ -83,3 +83,5 @@ P20: integrated ZFC proof verified and archived; both separate obligations disch
 **P1012, derived map invariance:** [WAC perfect-map and AC finite-fiber perfect-map equivalences](solved/derived/CompactApprox/README.md), CI 48444050145 and 48444563689. Original numbered solution unchanged.
 
 **P22 follow-on:** clopen countable-component decomposition verified, CI 48448053441. **P34/P35:** feeble compactness + countable first-star domination implies finite double-star domination, CI 48448053441; general questions remain unresolved here.
+
+**P31:** affirmative implication by full-height interior-cone pruning. [Complete written argument and verified structural theorem](solved/P31/README.md), CI 48450199318. Original tree/ordinal crosswalk written, not separately formalized; priority and independent review pending.
