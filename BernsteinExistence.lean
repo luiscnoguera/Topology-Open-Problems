@@ -11,8 +11,7 @@ abbrev BigClosed := {F : Set ℝ // IsClosed F ∧ ¬ F.Countable}
 abbrev I := (Cardinal.continuum.{0}).ord.toType
 
 theorem I_card : #I = 𝔠 := by
-  change (Cardinal.continuum.{0}).ord.card = _
-  exact Cardinal.card_ord _
+  rw [show I = (Cardinal.continuum.{0}).ord.toType from rfl, Ordinal.mk_toType, Cardinal.card_ord]
 
 theorem closed_big_card (F : BigClosed) : #F.val = 𝔠 := by
   apply le_antisymm
@@ -46,24 +45,22 @@ theorem code_injective : Function.Injective code := by
 theorem family_card : #BigClosed ≤ 𝔠 := by
   apply (Cardinal.mk_le_of_injective code_injective).trans
   rw [Cardinal.mk_set,← Cardinal.two_power_aleph0]
-  exact Cardinal.power_le_power_left Cardinal.mk_le_aleph0
+  exact Cardinal.power_le_power_left (by norm_num) Cardinal.mk_le_aleph0
 
 instance : Nonempty BigClosed := ⟨⟨univ,isClosed_univ,Cardinal.not_countable_real⟩⟩
 
 theorem enumeration : ∃ F : I → BigClosed, Function.Surjective F := by
   have h : #BigClosed ≤ #I := I_card ▸ family_card
-  obtain ⟨e⟩ := Cardinal.le_def.mp h
+  obtain ⟨e⟩ := (Cardinal.le_def BigClosed I).mp h
   exact ⟨Function.surjInv e.injective,Function.surjective_surjInv e.injective⟩
 
-def used (i : I) (p : ∀ j : I, j<i → ℝ×ℝ) : Set ℝ :=
-  range (fun j : {j : I // j<i} => (p j.val j.property).1) ∪
-  range (fun j : {j : I // j<i} => (p j.val j.property).2)
+def used (i : I) (p : ∀ j : I, (j < i) → ℝ × ℝ) : Set ℝ :=
+  range (fun j : {j : I // j < i} => (p j.val j.property).1) ∪
+  range (fun j : {j : I // j < i} => (p j.val j.property).2)
 
-theorem used_small (i : I) (p : ∀ j : I, j<i → ℝ×ℝ) :
+theorem used_small (i : I) (p : ∀ j : I, (j < i) → ℝ × ℝ) :
     #(used i p) < 𝔠 := by
-  have hi : #{j : I // j<i} < 𝔠 := by
-    rw [Ordinal.card_typein]
-    exact Cardinal.lt_ord.mp (Ordinal.typein_lt_self i)
+  have hi : #{j : I // j < i} < 𝔠 := Cardinal.card_typein_toType_lt _ i
   unfold used
   apply (Cardinal.mk_union_le _ _).trans_lt
   exact Cardinal.add_lt_of_lt Cardinal.aleph0_le_continuum
@@ -75,9 +72,9 @@ theorem fresh (F : BigClosed) (S : Set ℝ) (hs : #S < 𝔠) :
   push_neg at h
   have hc := Cardinal.mk_le_mk_of_subset (show F.val⊆S from h)
   rw [closed_big_card] at hc
-  exact hs.not_ge hc
+  exact (not_le_of_gt hs) hc
 
-theorem fresh_pair (F : I → BigClosed) (i : I) (p : ∀ j : I, j<i → ℝ×ℝ) :
+theorem fresh_pair (F : I → BigClosed) (i : I) (p : ∀ j : I, (j < i) → ℝ × ℝ) :
     ∃ t : ℝ×ℝ, t.1∈(F i).val ∧ t.2∈(F i).val ∧ t.1≠t.2 ∧
       t.1∉used i p ∧ t.2∉used i p := by
   obtain ⟨x,hx,hxu⟩ := fresh (F i) (used i p) (used_small i p)
@@ -130,8 +127,9 @@ theorem exists_bernstein_small_closed :
     have he : #B = 𝔠 :=
       (Cardinal.mk_range_eq _ (first_inj F)).trans I_card
     rw [he] at h
-    exact Cardinal.aleph0_lt_continuum.not_ge h
+    exact (not_le_of_gt Cardinal.aleph0_lt_continuum) h
   · intro C hc hsub
+    classical
     by_contra hn
     obtain ⟨i,hi⟩ := hF ⟨C,hc,hn⟩
     have hm : (pick F i).2∈C := by
