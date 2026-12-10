@@ -3301,7 +3301,7 @@ theorem twoSided_right {A : Set ℝ} {x y : ℝ} (hx : x∈TwoSided A)
 
 section Certificates
 variable {I : Type u} [PartialOrder I]
-def Compatible (i j : I) : Prop := i≤j ∨ j≤i
+def Compatible (i j : I) : Prop := i ≤ j ∨ j ≤ i
 
 def MaxChain (M : Set I) : Prop :=
   (∀ i∈M, ∀ j∈M, Compatible i j) ∧
@@ -3319,6 +3319,7 @@ structure CarrierModel (A : Set ℝ) (C : I → Set ℝ) : Prop where
 
 def EdgeSet (C : I → Set ℝ) : Set ℝ := ⋃ i, Low (C i) ∪ High (C i)
 
+omit [PartialOrder I] in
 theorem edgeSet_countable [Countable I] (C : I → Set ℝ) : (EdgeSet C).Countable :=
   Set.countable_iUnion (fun i => (low_countable (C i)).union (high_countable (C i)))
 
@@ -3327,7 +3328,7 @@ def ChainTests (C : I → Set ℝ) : Set ℝ :=
 
 theorem chainTests_gdelta [Countable I] (C : I → Set ℝ) : IsGδ (ChainTests C) :=
   IsGδ.iInter (fun i => ((between_open (C i)).union
-    (isOpen_iUnion (fun j => between_open (C j.val)))).isGδ)
+    (isOpen_iUnion (fun j : {j : I | ¬ Compatible i j} => between_open (C j.val)))).isGδ)
 
 theorem chainTests_realize {A : Set ℝ} {C : I → Set ℝ}
     (h : CarrierModel A C) {x : ℝ}
