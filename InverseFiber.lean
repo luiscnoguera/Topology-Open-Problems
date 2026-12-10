@@ -2153,7 +2153,13 @@ theorem label_support (i₀ : I) (x : Central I) :
   intro j hj k hk
   rcases central_shape x.val x.property with h | h
   · have ho (b : Bool) : M.one ≠ (if b then M.right else M.left) := by cases b <;> decide
-    cases j <;> cases k <;> simp_all [label]
+    have onlyNone (l : Option (I × Bool)) (hl : label i₀ x l = true) : l=none := by
+      cases l with
+      | none => rfl
+      | some p =>
+        have bad : M.one = (if p.2 then M.right else M.left) := by simpa [label,h] using hl
+        exact False.elim (ho p.2 bad)
+    exact (onlyNone j hj).trans (onlyNone k hk).symm
   · have hnot (j : I) : x.val.val j ≠ M.one := by
       rcases h.1 j with he|he|he <;> rw [he] <;> decide
     cases j with
@@ -2173,4 +2179,121 @@ theorem label_support (i₀ : I) (x : Central I) :
 
 #print axioms label_closedEmbedding
 #print axioms label_support
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology MatrixUnitCube
+
+/-- A separable family of points of a Sigma-product uses only countably
+many coordinates. Equality on that set separates the whole family. -/
+theorem countable_coordinates {X J : Type*} [TopologicalSpace X]
+    (D : Set X) (hd : Dense D) (hc : D.Countable) (f : X → J → ℝ)
+    (hf : Continuous f) (hs : ∀ x, {j | f x j ≠ 0}.Countable) :
+    ∃ K : Set J, K.Countable ∧ ∀ x j, j ∉ K → f x j=0 := by
+  let K := ⋃ x : D, {j | f x.val j ≠ 0}
+  letI : Countable D := hc.to_subtype
+  refine ⟨K,countable_iUnion (fun x => hs x.val),?_⟩
+  intro x j hj
+  have hclosed : IsClosed {x | f x j = 0} :=
+    isClosed_eq ((continuous_apply j).comp hf) continuous_const
+  apply closure_minimal (s := D) (t := {x | f x j = 0}) _ hclosed (hd x)
+  intro y hy
+  by_contra hn
+  exact hj (mem_iUnion.mpr ⟨⟨y,hy⟩,hn⟩)
+
+theorem bits_dense : ∃ D : Set (Index → Bool), D.Countable ∧ Dense D := by
+  classical
+  let bit (a : Dg) := decide (a.val = B.left)
+  let encode (b : Bool) : Dg := if b then ⟨B.left,rfl⟩ else ⟨B.zero,rfl⟩
+  have decode (b : Bool) : bit (encode b)=b := by cases b <;> decide
+  let F (a : Index → Dg) : Index → Bool := fun i => bit (a i)
+  have hF : Continuous F := continuous_pi (fun i =>
+    (show Continuous bit from continuous_of_discreteTopology).comp (continuous_apply i))
+  obtain ⟨D,_,hc,hd⟩ := diag_cube_separable
+  refine ⟨F '' D,hc.image _,?_⟩
+  intro b
+  have he : F (fun i => encode (b i)) = b := funext (fun i => decode (b i))
+  exact image_closure_subset_closure_image hF ⟨_,hd (mem_univ _),he⟩
+
+theorem metric_fragments {X : Type*} [MetricSpace X] : Fragments (dist : X → X → ℝ) := by
+  intro A hA ε hε
+  obtain ⟨a,ha⟩ := hA
+  refine ⟨Metric.ball a (ε/2),Metric.isOpen_ball,⟨a,ha,Metric.mem_ball_self (by positivity)⟩,?_⟩
+  intro x hx y hy
+  have h1 := Metric.mem_ball.mp hx.2
+  have h2 := Metric.mem_ball.mp hy.2
+  rw [dist_comm y a] at h2
+  linarith [dist_triangle x a y]
+
+theorem no_sigma_embedding {J : Type*} (f : PartialPermutationCube.Space Index → J → ℝ)
+    (hf : Continuous f) (hi : Function.Injective f)
+    (hs : ∀ x, {j | f x j ≠ 0}.Countable) : False := by
+  classical
+  obtain ⟨D,hc,hd⟩ := bits_dense
+  let g : (Index → Bool) → J → ℝ := f ∘ units
+  have hg : Continuous g := hf.comp units_closedEmbedding.continuous
+  obtain ⟨K,hK,hzero⟩ := countable_coordinates D hd hc g hg (fun x => hs (units x))
+  letI : Countable K := hK.to_subtype
+  letI := TopologicalSpace.metrizableSpaceMetric (K → ℝ)
+  let p (x : Index → Bool) (j : K) := g x j.val
+  have hp : Continuous p := continuous_pi (fun j => (continuous_apply j.val).comp hg)
+  have hinj : Function.Injective p := by
+    intro x y he
+    apply hi.comp units_closedEmbedding.injective
+    change g x = g y
+    funext j
+    by_cases hj : j∈K
+    · exact congrFun he ⟨j,hj⟩
+    · rw [hzero x j hj,hzero y j hj]
+  exact cube_not_fragmented (fun h => index_uncountable (countable_univ_iff.mp h)) _
+    (fun x y h => dist_pos.mpr (hinj.ne h)) (fragments_pullback p hp dist metric_fragments)
+
+theorem central_sigma_embedding (i₀ : Index) :
+    ∃ f : PartialPermutationCube.Central Index → Option (Index × Bool) → ℝ,
+      IsClosedEmbedding f ∧ ∀ x, {j | f x j ≠ 0}.Subsingleton := by
+  classical
+  let v : Bool → ℝ := fun b => if b then 1 else 0
+  let f (x : PartialPermutationCube.Central Index) (j : Option (Index × Bool)) := v (label i₀ x j)
+  have hC : IsClosed {x : PartialPermutationCube.Space Index | ∀ e : InverseFiber.Idem (PartialPermutationCube.Space Index), x*e.val=e.val*x} := by
+    have he : {x : PartialPermutationCube.Space Index | ∀ e : InverseFiber.Idem (PartialPermutationCube.Space Index), x*e.val=e.val*x} =
+        {x | x*x=x} := Set.ext (fun x => central_iff x)
+    rw [he]
+    exact isClosed_eq (continuous_id.mul continuous_id) continuous_id
+  letI : CompactSpace (PartialPermutationCube.Central Index) := isCompact_iff_compactSpace.mp hC.isCompact
+  refine ⟨f,Continuous.isClosedEmbedding ?_ ?_,?_⟩
+  · exact continuous_pi (fun j => (show Continuous v from continuous_of_discreteTopology).comp
+      ((continuous_apply j).comp (label_closedEmbedding i₀).continuous))
+  · intro x y he
+    apply (label_closedEmbedding i₀).injective
+    funext j
+    have hh := congrFun he j
+    change v (label i₀ x j) = v (label i₀ y j) at hh
+    cases hx : label i₀ x j <;> cases hy : label i₀ y j <;> simp_all [v]
+  · intro x a ha b hb
+    apply label_support i₀ x
+    · cases h : label i₀ x a <;> simp_all [f,v]
+    · cases h : label i₀ x b <;> simp_all [f,v]
+
+#print axioms countable_coordinates
+#print axioms bits_dense
+#print axioms no_sigma_embedding
+#print axioms central_sigma_embedding
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set
+
+theorem compact_inverse_witness (I : Type*) :
+    CompactSpace (Space I) ∧ T2Space (Space I) ∧
+      Continuous (fun p : Space I × Space I => p.1*p.2) ∧ Continuous (inverse : Space I → Space I) ∧
+      ∀ x : Space I, ∃! y : Space I, x*y*x=x ∧ y*x*y=y := by
+  refine ⟨inferInstance,inferInstance,continuous_mul,inverse_continuous,?_⟩
+  intro x
+  refine ⟨inverse x,⟨(data I).regular x,?_⟩,fun y hy => inverse_unique x y hy.1 hy.2⟩
+  have h := (data I).regular (inverse x)
+  change inverse x * inverse (inverse x) * inverse x = inverse x at h
+  have hi : inverse (inverse x) = x := (data I).invol x
+  simpa only [hi] using h
+
+#print axioms compact_inverse_witness
 end PartialPermutationCube
