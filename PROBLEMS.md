@@ -93,8 +93,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
 | P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |
 | P61 | 17 | 7 Tychonoff | Isbell Tychonoff | PUBLISHED AFFIRMATIVE — Dolecki–Mynard Thm 2.10; formalization not done |
-| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | WRITTEN positive for every target containing S; published real-target special case; Lean candidate |
-| P63 | 18 | 8 Alexandroff | Consonance detection | WRITTEN negative if unrestricted (singleton target, nonconsonant Q); positive with S embedding; scope check |
+| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | COMPLETE WRITTEN CLASSIFICATION — universal detectors exactly targets containing Sierpinski; Lean full mathematical audits clean, integral rerun pending; Q dissonance external. [Proof](research/P62-P63-universal-detectors.md) |
+| P63 | 18 | 8 Alexandroff | Consonance detection | COMPLETE WRITTEN CLASSIFICATION — precisely non-partition Alexandroff targets; integral Lean rerun pending; see P62 |
 | P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | EXAMINED — unknown |
 | P65 | 19 | 9 locally finite | Universal target concordance | EXAMINED — unknown |
 | P66 | 19 | 9 Alexandroff | Universal target concordance | EXAMINED — unknown |
@@ -107,7 +107,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P73 | 20 | 13 not q-space | Real-harmonic example | EXAMINED — unknown |
 | P74 | 20 | 14 | Z-harmonic implies consonant | PARTIAL — real target with completely regular domain, Prop 2.4 |
 | P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
-| P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — same detector as P62 |
+| P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — for targets containing Sierpinski no domain restriction, R for completely regular domains (published); other fixed-target domain classes unresolved |
 | P77 | 20 | 16(2) | Z-concordant implies concordant | EXAMINED — unknown |
 | P78 | 20 | 16(3) | Z-harmonic implies harmonic | EXAMINED — unknown |
 | P79 | 20 | 17 harmonic | Map characterization from regular locally compact source | EXAMINED — unknown |
@@ -138,7 +138,7 @@ Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](htt
 | P1008 | Ch. 60, Lviv (accessible version) | Linear extension of metrics to invariant metrics on a free topological group | STATUS-UNVERIFIED | [Source](https://arxiv.org/abs/1202.1381); Metric cone, equivariance, group actions; don't identify with compact-group result |
 | P1009 | Ch. 60, Lviv (accessible version) | Continuous linear extension of Lipschitz pseudometrics on closed subsets of compact metric spaces | SOLVED-ZFC (negative) | [Source](https://doi.org/10.5486/pmd.2012.4913); Repovs–Zarichnyi (2012), Theorem 4.1; reconstruction pending |
 | P1010 | Ch. 60, Lviv (accessible version) | Compare Lipschitz function and pseudometric extension constants | EQUALITY-CONJECTURE-REFUTED-IN-LEAN; GENERAL-COMPARISON-UNRESOLVED; PRIORITY-UNVERIFIED | [Source](https://arxiv.org/abs/1207.2952); [Exact simplex counterexample (lambda=1, Lambda=15/14)](solved/derived/P1010Equality/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48395155343) |
-| P1011 | Ch. 60, Lviv (accessible version) | Transfer topological properties of compact inverse semigroups from Clifford/semilattice pieces | STATUS-UNVERIFIED | [Source](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); Investigate fibers and decompositions; four subquestions must be separated |
+| P1011 | Ch. 60, Lviv (accessible version) | Transfer topological properties of compact inverse semigroups from Clifford/semilattice pieces | (a),(c) verified negative; (b) VERIFIED GENERAL AFFIRMATIVE; (d) six-class written negative with partial formal bridges | [Source](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); Investigate fibers and decompositions; four subquestions must be separated |
 | P1012 | Ch. 60, Lviv | Countably compact WAC space not AC | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); LITERATURE-STATUS-UNVERIFIED | [Proof and Lean](solved/P1012/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 
 The P995 number and negative resolution are established by the original research article, but the book chapter needs direct confirmation. The D-space numbering follows Tsaban's reference to the published chapter; some earlier survey drafts use different local numbering.
@@ -281,3 +281,9 @@ Current coverage remains 70/70 editorial chapter locators, 8/70 with confirmed s
 
 
 **P1011(b), 2026-12-10 direct proof:** [complete written affirmative argument, Lean pending](research/P1011b-finite-haar-capacity.md). No Lawson or group metrizability; local finite translate cover of nearby lower groups + normalized Haar + fixed finite meets yields countable cellular family and family-dependent transversal. Compose with conjugation reduction. Full Banakh 2003 text unavailable, theorem number/page not confirmed; no novelty claim. Reduction-only CI 48604879674, full CI 48605130949 pending. Do not mark fully solved until verification; (c) discrepancy independent.
+
+
+## Current authoritative close-cycle status (supersedes older historical pending notes)
+
+- **P1011(b) — SOLVED, internally verified unrestricted affirmative:** [proof](solved/P1011/P1011b.md), [CI 48607032133](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), exact commit f0c7d4954ae971abf0470d85768a95355d7dd907, blob e419afd5e48b1dd1ad84ae6a593641479c6f6752, archive 7b253e62b4b7c3c45194bde930a469543fa63172. No Lawson, no group metrizability; literature priority unresolved. Rechecked original Q1011(b) in accessible chapter, printed page not independently recovered. (d) bridges separate; no overall claim about all subparts being completely formalized.
+- **P62–P63 — complete written iff classification:** [proof and exact printed scope](research/P62-P63-universal-detectors.md). Generated-topology bridge and converse generic-point obstruction all printed standard axioms in 48608137065 but a misplaced doc comment caused nonzero exit. Corrected commit c7d1cbe2246821c646c660085c209f58735f596d, blob 572f445a0ee92489cb33617518748c884333c37b, integral CI pending at checkpoint. The only external mathematical witness is classical nonconsonance of Q; do not call this an internally formalized concrete Q counterexample. P76 partial; P28 general classification still open.
