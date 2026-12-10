@@ -112,9 +112,9 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | CLOSED, literature-assisted formal classification — targets containing Sierpinski exactly; green Lean iff, Q dissonance external. [Proof](solved/P62-P63/README.md) |
 | P63 | 18 | 8 Alexandroff | Consonance detection | CLOSED, literature-assisted classification — precisely non-partition Alexandroff targets; see P62 |
 | P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | EXAMINED — unknown |
-| P65 | 19 | 9 locally finite | Universal target concordance | EXAMINED — unknown |
-| P66 | 19 | 9 Alexandroff | Universal target concordance | EXAMINED — unknown |
-| P67 | 19 | 9 containing S | Universal target concordance | WRITTEN obstruction via retract of disjoint sum R+S; prior art unknown |
+| P65 | 19 | 9 locally finite | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
+| P66 | 19 | 9 Alexandroff | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
+| P67 | 19 | 9 containing S | Universal target concordance | SOLVED NEGATIVE — common N+S target by exact retract transfer, prior general classification Jordan 2012 [P65–P67](solved/P65-P67/README.md) |
 | P68 | 19 | 10 | Single target detecting concordance | EXAMINED — unknown |
 | P69 | 19 | 11 | Noncomplete metrizable consonant example in ZFC | EXAMINED — Bouziad 1999 analytic independence; 2024 game lead, full status unknown |
 | P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | EXAMINED — known local compact and corecompact cases; Jordan leads |
@@ -375,3 +375,8 @@ Complete negative result for all countable orders containing Q, including lexico
 ### P28 — uncountable orders outside P29
 
 Every uncountable real suborder satisfying P29 is positive in P28. No Bernstein set satisfies P29, and none has a representation with all nodes countable (Funk–Lutzer Lemma 2.2). Every embedding-rigid uncountable real order is positive by a two-point convex quotient. ZFC simultaneous diagonalization yields embedding-rigid Bernstein sets, giving concrete positive examples outside P29. [Construction, verified quotient criterion, and prior art](solved/derived/RelationalCertificates/P28RigidBernstein.md). Arbitrary Bernstein sets and general P28 are not classified. Formal audit in RESEARCH_HANDOFF.md.
+
+
+## Chapter 3 — P65–P67 mathematical closure (literature-based reconstruction)
+
+All three questions have negative answers in ZFC, by one target N discrete disjoint union Sierpinski and domain N^N. The general continuous target-retract transfer is proved for both Isbell and greatest splitting, with equality of both induced topologies. Published counterexample Escardo–Lawson–Simpson (2004), Example 5.12 pp.122–123, book reference [18]. The general range-universal classification of Jordan (2012) is identified in the publisher abstract, full article unavailable; no novelty claim. P64 not decided by this example, remains separate for literature audit. Three numbered answers, not an additional solution for the unnumbered general clause. [Proof](solved/P65-P67/README.md). P68 next: totally disconnected targets cannot detect concordance (written constant-function argument; formal audit in handoff), not a decision of general P68.

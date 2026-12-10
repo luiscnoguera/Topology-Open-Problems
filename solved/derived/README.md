@@ -184,3 +184,6 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 
 - [P28 embedding-rigid Bernstein orders](RelationalCertificates/P28RigidBernstein.md): positive uncountable family outside P29; verified quotient and no-countable-tree theorems, written ZFC existence, published countable-node reduction.
+
+
+- [Target retracts preserve concordance](../P65-P67/README.md): postcomposition is continuous for both Isbell and greatest splitting, with exact pullback for retracts. The counterexample transfers to all targets having a nonconcordant retract.

@@ -9977,3 +9977,299 @@ theorem rigid_outside_P29 (A : Set ℝ) (hA : ¬ A.Countable)
 #print axioms no_countable_tree
 #print axioms rigid_outside_P29
 end BranchCategory.RigidUncountable
+
+
+namespace FunctionCertificates.Concordance
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X Y Z : Type u} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
+
+def post (k : C(Y,Z)) (f : C(X,Y)) : C(X,Z) := k.comp f
+
+/-- Joint continuity of the uncurried family, with the ordinary product. -/
+def Joint {P : Type u} [TopologicalSpace P] (g : P → C(X,Y)) : Prop :=
+  Continuous (fun p : P × X => g p.1 p.2)
+
+def Splitting (t : TopologicalSpace C(X,Y)) : Prop :=
+  ∀ (P : Type u) [TopologicalSpace P] (g : P → C(X,Y)),
+    Joint g → @Continuous P C(X,Y) _ t g
+
+/-- The final topology for all jointly continuous families. -/
+def splitTopology (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    TopologicalSpace C(X,Y) where
+  IsOpen U := ∀ (P : Type u) [TopologicalSpace P] (g : P → C(X,Y)),
+    Joint g → IsOpen (g ⁻¹' U)
+  isOpen_univ := by
+    intro P _ g _
+    rw [preimage_univ]
+    exact isOpen_univ
+  isOpen_inter U V hU hV := by
+    intro P _ g hg
+    exact (hU P g hg).inter (hV P g hg)
+  isOpen_sUnion S hS := by
+    intro P _ g hg
+    rw [preimage_sUnion]
+    apply isOpen_iUnion
+    intro U
+    apply isOpen_iUnion
+    intro hU
+    exact hS U hU P g hg
+
+theorem split_is_splitting : Splitting (splitTopology X Y) := by
+  intro P _ g hg
+  exact continuous_def.mpr (fun U hU => hU P g hg)
+
+theorem split_finest (t : TopologicalSpace C(X,Y)) (ht : Splitting t) :
+    splitTopology X Y ≤ t := by
+  intro U hU P _ g hg
+  exact (ht P g hg).isOpen_preimage U hU
+
+theorem joint_post {P : Type u} [TopologicalSpace P]
+    (k : C(Y,Z)) (g : P → C(X,Y)) (hg : Joint g) :
+    Joint (post k ∘ g) := k.continuous.comp hg
+
+/-- Pullback of the target splitting topology is splitting: this
+is the universal-property proof, not continuity of evaluation. -/
+theorem induced_post_splitting (k : C(Y,Z)) :
+    Splitting ((splitTopology X Z).induced (post (X:=X) k)) := by
+  intro P _ g hg
+  apply continuous_def.mpr
+  intro U hU
+  obtain ⟨V,hV,rfl⟩ := hU
+  exact hV P (post k ∘ g) (joint_post k g hg)
+
+theorem post_split_cont (k : C(Y,Z)) :
+    @Continuous C(X,Y) C(X,Z) (splitTopology X Y) (splitTopology X Z) (post k) := by
+  apply continuous_def.mpr
+  intro V hV
+  exact split_finest _ (induced_post_splitting k) _ ⟨V,hV,rfl⟩
+
+theorem post_is_cont (k : C(Y,Z)) :
+    @Continuous C(X,Y) C(X,Z) (isTopology X Y) (isTopology X Z) (post k) := by
+  letI : TopologicalSpace C(X,Y) := isTopology X Y
+  change @Continuous C(X,Y) C(X,Z) _ (generateFrom (isSubbase X Z)) (post k)
+  apply continuous_generateFrom_iff.mpr
+  rintro U ⟨H,W,hH,hW,rfl⟩
+  have he : (post (X:=X) k) ⁻¹' isTest H W = isTest H (k ⁻¹' W) := by
+    ext f
+    rfl
+  rw [he]
+  exact isOpen_generateFrom_of_mem ⟨H,k ⁻¹' W,hH,hW.preimage k.continuous,rfl⟩
+
+/-- This also tests every topology on the function set for which
+evaluation is jointly continuous. With Proposition 5.13 of
+Escardo-Lawson-Simpson, it identifies the same-universe definition
+with the unrestricted greatest splitting topology. -/
+theorem split_le_conjoining (t : TopologicalSpace C(X,Y))
+    (he : @Continuous (C(X,Y) × X) Y (@instTopologicalSpaceProd _ _ t inferInstance)
+      inferInstance (fun p => p.1 p.2)) :
+    t ≤ splitTopology X Y := by
+  intro U hU
+  letI : TopologicalSpace C(X,Y) := t
+  exact hU C(X,Y) id he
+
+#print axioms split_le_conjoining
+
+/-- For a continuous section and retraction, the initial topology
+on the section is exactly the original topology. -/
+theorem retract_induced_eq {A B : Type u} (tA : TopologicalSpace A)
+    (tB : TopologicalSpace B) (i : A → B) (r : B → A)
+    (hi : @Continuous A B tA tB i) (hr : @Continuous B A tB tA r)
+    (hri : Function.LeftInverse r i) : tA = tB.induced i := by
+  apply le_antisymm
+  · intro U hU
+    obtain ⟨V,hV,rfl⟩ := hU
+    exact hi.isOpen_preimage V hV
+  · intro U hU
+    refine ⟨r ⁻¹' U,hr.isOpen_preimage U hU,?_⟩
+    ext x
+    change r (i x)∈U ↔ x∈U
+    rw [hri x]
+
+theorem post_leftInverse (i : C(Y,Z)) (r : C(Z,Y))
+    (h : Function.LeftInverse r i) :
+    Function.LeftInverse (post (X:=X) r) (post (X:=X) i) := by
+  intro f
+  ext x
+  exact h (f x)
+
+theorem is_retract_exact (i : C(Y,Z)) (r : C(Z,Y))
+    (h : Function.LeftInverse r i) :
+    isTopology X Y = (isTopology X Z).induced (post (X:=X) i) :=
+  retract_induced_eq _ _ _ _ (post_is_cont i) (post_is_cont r) (post_leftInverse i r h)
+
+theorem split_retract_exact (i : C(Y,Z)) (r : C(Z,Y))
+    (h : Function.LeftInverse r i) :
+    splitTopology X Y = (splitTopology X Z).induced (post (X:=X) i) :=
+  retract_induced_eq _ _ _ _ (post_split_cont i) (post_split_cont r) (post_leftInverse i r h)
+
+def Concordant (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] : Prop :=
+  isTopology X Y = splitTopology X Y
+
+theorem concordance_retract (i : C(Y,Z)) (r : C(Z,Y))
+    (h : Function.LeftInverse r i) (hc : Concordant X Z) : Concordant X Y := by
+  change isTopology X Z = splitTopology X Z at hc
+  change isTopology X Y = splitTopology X Y
+  rw [is_retract_exact i r h,split_retract_exact i r h,hc]
+
+theorem nonconcordance_extension (i : C(Y,Z)) (r : C(Z,Y))
+    (h : Function.LeftInverse r i) (hn : ¬ Concordant X Y) : ¬ Concordant X Z :=
+  fun hc => hn (concordance_retract i r h hc)
+
+#print axioms split_is_splitting
+#print axioms split_finest
+#print axioms induced_post_splitting
+#print axioms post_split_cont
+#print axioms post_is_cont
+#print axioms retract_induced_eq
+#print axioms is_retract_exact
+#print axioms split_retract_exact
+#print axioms concordance_retract
+#print axioms nonconcordance_extension
+
+end FunctionCertificates.Concordance
+
+namespace FunctionCertificates.ConcordanceExample
+open Set Topology TopologicalSpace Concordance
+set_option autoImplicit false
+set_option warningAsError true
+
+inductive SPoint
+  | p
+  | q
+  deriving DecidableEq
+
+instance : TopologicalSpace SPoint where
+  IsOpen U := SPoint.q∈U → SPoint.p∈U
+  isOpen_univ := fun _ => mem_univ _
+  isOpen_inter _ _ hU hV h := ⟨hU h.1,hV h.2⟩
+  isOpen_sUnion _ hU h := by
+    obtain ⟨U,hU',hq⟩ := mem_sUnion.mp h
+    exact mem_sUnion.mpr ⟨U,hU',hU U hU' hq⟩
+
+/-- Disjoint topological sum of the discrete naturals and Sierpinski.
+The only condition on an open is that q implies p on the second summand. -/
+inductive Target
+  | nat : ℕ → Target
+  | p
+  | q
+  deriving DecidableEq
+
+instance : TopologicalSpace Target where
+  IsOpen U := Target.q∈U → Target.p∈U
+  isOpen_univ := fun _ => mem_univ _
+  isOpen_inter _ _ hU hV h := ⟨hU h.1,hV h.2⟩
+  isOpen_sUnion _ hU h := by
+    obtain ⟨U,hU',hq⟩ := mem_sUnion.mp h
+    exact mem_sUnion.mpr ⟨U,hU',hU U hU' hq⟩
+
+def includeNat : C(ℕ,Target) := ⟨Target.nat,continuous_of_discreteTopology⟩
+
+def retractFn : Target → ℕ
+  | .nat n => n
+  | .p => 0
+  | .q => 0
+
+def retractNat : C(Target,ℕ) := ⟨retractFn,continuous_def.mpr (fun _U _ h => h)⟩
+
+theorem retract_nat_id : Function.LeftInverse retractNat includeNat := fun _ => rfl
+
+def minOpen : Target → Set Target
+  | .nat n => {Target.nat n}
+  | .p => {Target.p}
+  | .q => {Target.p,Target.q}
+
+theorem minOpen_spec (z : Target) :
+    IsOpen (minOpen z) ∧ z∈minOpen z ∧
+      (minOpen z).Finite ∧ ∀ U : Set Target, IsOpen U → z∈U → minOpen z⊆U := by
+  cases z with
+  | nat n =>
+    refine ⟨?_,by simp [minOpen],by simp [minOpen],?_⟩
+    · change Target.q∈({Target.nat n} : Set Target) → Target.p∈({Target.nat n} : Set Target)
+      simp
+    · intro U _ hn
+      exact singleton_subset_iff.mpr hn
+  | p =>
+    refine ⟨?_,by simp [minOpen],by simp [minOpen],?_⟩
+    · change Target.q∈({Target.p} : Set Target) → Target.p∈({Target.p} : Set Target)
+      simp
+    · intro U _ hp
+      exact singleton_subset_iff.mpr hp
+  | q =>
+    refine ⟨?_,by simp [minOpen],by simp [minOpen],?_⟩
+    · change Target.q∈({Target.p,Target.q} : Set Target) → Target.p∈({Target.p,Target.q} : Set Target)
+      simp
+    · intro U hU hq
+      intro x hx
+      simp only [minOpen,mem_insert_iff,mem_singleton_iff] at hx
+      rcases hx with rfl | rfl
+      · exact hU hq
+      · exact hq
+
+def LocallyFinite (Z : Type) [TopologicalSpace Z] : Prop :=
+  ∀ z : Z, ∃ U : Set Z, IsOpen U ∧ z∈U ∧ U.Finite
+
+def Alexandrov (Z : Type) [TopologicalSpace Z] : Prop :=
+  ∀ z : Z, ∃ U : Set Z, IsOpen U ∧ z∈U ∧
+    ∀ V : Set Z, IsOpen V → z∈V → U⊆V
+
+def ContainsS (Z : Type) [TopologicalSpace Z] : Prop :=
+  ∃ i : SPoint → Z, Function.Injective i ∧
+    (inferInstance : TopologicalSpace SPoint) = (inferInstance : TopologicalSpace Z).induced i
+
+def includeS : SPoint → Target
+  | .p => .p
+  | .q => .q
+
+theorem target_locallyFinite : LocallyFinite Target :=
+  fun z => ⟨minOpen z,(minOpen_spec z).1,(minOpen_spec z).2.1,(minOpen_spec z).2.2.1⟩
+
+theorem target_alexandrov : Alexandrov Target :=
+  fun z => ⟨minOpen z,(minOpen_spec z).1,(minOpen_spec z).2.1,(minOpen_spec z).2.2.2⟩
+
+theorem target_containsS : ContainsS Target := by
+  refine ⟨includeS,?_,?_⟩
+  · intro x y h
+    cases x <;> cases y <;> simp_all [includeS]
+  · apply le_antisymm
+    · intro U hU
+      obtain ⟨V,hV,rfl⟩ := hU
+      intro hq
+      exact hV hq
+    · intro U hU
+      refine ⟨includeS '' U,?_,?_⟩
+      · intro hq
+        obtain ⟨x,hx,he⟩ := hq
+        cases x with
+        | p => contradiction
+        | q => exact ⟨SPoint.p,hU hx,rfl⟩
+      · ext x
+        constructor
+        · rintro ⟨y,hy,he⟩
+          have hh : y=x := by cases x <;> cases y <;> simp_all [includeS]
+          exact hh ▸ hy
+        · intro hx
+          exact ⟨x,hx,rfl⟩
+
+theorem target_infinite : Infinite Target :=
+  Infinite.of_injective Target.nat (fun _ _ h => Target.nat.inj h)
+
+/-- The printed counterexample is an explicit premise from
+Escardo-Lawson-Simpson Example 5.12, not an axiom declaration. -/
+theorem P65_P66_P67 (hpublished : ¬ Concordant (ℕ → ℕ) ℕ) :
+    LocallyFinite Target ∧ Alexandrov Target ∧ ContainsS Target ∧
+      ¬ Concordant (ℕ → ℕ) Target :=
+  ⟨target_locallyFinite,target_alexandrov,target_containsS,
+    nonconcordance_extension includeNat retractNat retract_nat_id hpublished⟩
+
+#print axioms retract_nat_id
+#print axioms minOpen_spec
+#print axioms target_locallyFinite
+#print axioms target_alexandrov
+#print axioms target_containsS
+#print axioms target_infinite
+#print axioms P65_P66_P67
+
+end FunctionCertificates.ConcordanceExample

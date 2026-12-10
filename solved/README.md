@@ -42,3 +42,6 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 
 
 [Verified derived results](derived/README.md) are not additional solved book problems. Published proofs are linked in each external problem's source guide, and missing formalizations are explicitly marked. Related unclassified results and preliminary announcements remain in [the registry](../PROBLEMS.md) and [literature](../literature/REFERENCES.md).
+
+
+- [P65–P67 — trivial concordance](P65-P67/README.md): three negative answers, published prior art Escardó–Lawson–Simpson (2004) and Jordan (2012), with the exact target-retract reconstruction. See handoff for formal boundary.
