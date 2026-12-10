@@ -2282,7 +2282,7 @@ theorem pointFinite_gdelta_glue (U : I → Set X)
     (hfin : ∀ x : X, ({i | x∈U i} : Set I).Finite)
     (D : I → Set X) (hsub : ∀ i, D i⊆U i)
     (V : I → ℕ → Set X) (hV : ∀ i n, IsOpen (V i n))
-    (hmono : ∀ i n m, n≤m → V i m⊆V i n)
+    (hmono : ∀ (i : I) (n m : ℕ), n ≤ m → V i m ⊆ V i n)
     (he : ∀ i, D i=⋂ n, V i n) :
     IsGδ (⋃ i, D i) := by
   classical
@@ -2328,7 +2328,7 @@ theorem pointFinite_gdelta_glue (U : I → Set X)
 finite-intersection tests, without any separation assumption. -/
 theorem decreasing_tests (V : ℕ → Set X) (hV : ∀ n, IsOpen (V n)) :
     ∃ W : ℕ → Set X, (∀ n, IsOpen (W n)) ∧
-      (∀ n m, n≤m → W m⊆W n) ∧ (⋂ n, W n) = ⋂ n, V n := by
+      (∀ n m : ℕ, n ≤ m → W m ⊆ W n) ∧ (⋂ n, W n) = ⋂ n, V n := by
   let W (n : ℕ) := ⋂ i : Fin (n+1), V i.val
   refine ⟨W,fun n => isOpen_iInter_of_finite (fun i => hV i.val),?_,?_⟩
   · intro n m hnm x hx
@@ -2405,7 +2405,14 @@ theorem meager_piBase_dense_gdelta (P : ℕ → Set X)
       exact hdF k n (le_of_not_gt hn) hx
     exact ⟨k,Finset.mem_range.mpr hk,rfl⟩
   have hG (n : ℕ) : IsGδ ((F n∩D) ∪ (F n)ᶜ) := by
-    have ht : IsGδ (F n∩D) := (htrace n).isGδ hp
+    have hfinite (S : Finset X) : IsGδ (↑S : Set X) := by
+      induction S using Finset.induction_on with
+      | empty => simpa using (isOpen_empty : IsOpen (∅ : Set X)).isGδ
+      | insert a s ha ih =>
+        rw [Finset.coe_insert, ← singleton_union]
+        exact (hp a).union ih
+    have ht : IsGδ (F n∩D) := by
+      simpa only [Set.Finite.coe_toFinset] using hfinite (htrace n).toFinset
     exact ht.union (hF n).isOpen_compl.isGδ
   have he : D=⋂ n, (F n∩D) ∪ (F n)ᶜ := by
     ext x
