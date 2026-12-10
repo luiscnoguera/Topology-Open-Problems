@@ -663,3 +663,144 @@ end IdealCompression
 #print axioms dense_right_ideals
 #print axioms separable_iff_translation_images
 end InverseFiber
+
+
+namespace LowerCertificate
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {E : Type u} [TopologicalSpace E] [SemilatticeInf E]
+
+/-- Closing a meet-closed subset preserves its algebraic structure. -/
+theorem meet_closed_closure
+    (hc : Continuous (fun p : E × E => p.1 ⊓ p.2))
+    (A : Set E) (hA : ∀ x∈A, ∀ y∈A, x ⊓ y ∈ A) :
+    ∀ x∈closure A, ∀ y∈closure A, x ⊓ y ∈ closure A := by
+  intro x hx y hy
+  have hleft (a : E) (ha : a∈A) : a ⊓ y ∈ closure A := by
+    have hcont : Continuous (fun b : E => a ⊓ b) :=
+      hc.comp (continuous_const.prodMk continuous_id)
+    have hsub : A ⊆ (fun b : E => a ⊓ b) ⁻¹' closure A :=
+      fun b hb => subset_closure (hA a ha b hb)
+    exact closure_minimal hsub (isClosed_closure.preimage hcont) hy
+  have hcont : Continuous (fun a : E => a ⊓ y) :=
+    hc.comp (continuous_id.prodMk continuous_const)
+  exact closure_minimal (fun a ha => hleft a ha)
+    (isClosed_closure.preimage hcont) hx
+
+theorem closed_lower_cone [T2Space E]
+    (hc : Continuous (fun p : E × E => p.1 ⊓ p.2)) (e : E) :
+    IsClosed (Iic e) := by
+  have hcont : Continuous (fun x : E => x ⊓ e) :=
+    hc.comp (continuous_id.prodMk continuous_const)
+  have he : Iic e = {x | x ⊓ e = x} := by
+    ext x
+    exact inf_eq_left.symm
+  rw [he]
+  exact isClosed_eq hcont continuous_id
+
+/-- Explicit Lawson local basis, regular shrinking and compactness
+give the previously isolated compact local certificate hypothesis. -/
+theorem countable_lower_of_lawson [T2Space E] [CompactSpace E]
+    [SecondCountableTopology E]
+    (hc : Continuous (fun p : E × E => p.1 ⊓ p.2))
+    (hlaw : ∀ x : E, ∀ U : Set E, IsOpen U → x∈U →
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ V⊆U ∧
+        ∀ a∈V, ∀ b∈V, a ⊓ b ∈ V)
+    (hshrink : ∀ x : E, ∀ U : Set E, IsOpen U → x∈U →
+      ∃ V : Set E, IsOpen V ∧ x∈V ∧ closure V⊆U) :
+    ∃ J : Set E, J.Countable ∧ ∀ x : E, x∈closure {y | y∈J ∧ y≤x} := by
+  apply countable_lower_of_local_compact (closed_lower_cone hc)
+  intro x U hU hx
+  obtain ⟨W,hW,hxW,hclW⟩ := hshrink x U hU hx
+  obtain ⟨V,hV,hxV,hVW,hmeet⟩ := hlaw x W hW hxW
+  exact ⟨V,closure V,hV,hxV,subset_closure,
+    (closure_mono hVW).trans hclW,isClosed_closure.isCompact,
+    meet_closed_closure hc V hmeet⟩
+
+#print axioms meet_closed_closure
+#print axioms closed_lower_cone
+#print axioms countable_lower_of_lawson
+end LowerCertificate
+
+namespace InverseFiber
+open Set Topology TopologicalSpace
+set_option autoImplicit false
+set_option warningAsError true
+section TransferFromModel
+universe w
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+variable [T2Space S] [CompactSpace S]
+variable {E : Type w} [TopologicalSpace E] [SemilatticeInf E]
+
+/-- The transfer does not depend on a chosen implementation of the
+idempotent semilattice. A continuous meet-compatible model suffices. -/
+theorem separable_of_model_lower (D : InverseData S) (hc : Continuous D.inv)
+    (i : E → S) (hi : Continuous i)
+    (hfix : ∀ e : E, D.inv (i e)=i e)
+    (hprod : ∀ e f : E, i (e ⊓ f)=i e*i f)
+    (hs : ∀ x : S, ∃ e : E, i e=source D x)
+    (J : Set E) (hJ : J.Countable)
+    (hLower : ∀ e : E, e∈closure {f | f∈J ∧ f≤e})
+    (hOrbit : ∀ e : S, RelSep (target D '' {x | source D x=e}))
+    (hGroup : ∀ a : S, RelSep (Fiber D (target D a) (target D a))) :
+    RelSep (univ : Set S) := by
+  apply separable_of_lower_source D hc (i '' J) (hJ.image i) _ hOrbit hGroup
+  intro x
+  obtain ⟨e,he⟩ := hs x
+  rw [← he]
+  have hcl : i e∈closure (i '' {f | f∈J ∧ f≤e}) :=
+    image_closure_subset_closure_image hi ⟨e,hLower e,rfl⟩
+  apply closure_mono _ hcl
+  rintro z ⟨f,hf,rfl⟩
+  refine ⟨⟨f,hf.1,rfl⟩,hfix f,?_,?_⟩
+  · rw [← hprod,inf_idem]
+  · rw [← hprod,inf_eq_right.mpr hf.2]
+
+/-- Every subset of a second-countable space has a countable dense
+subset relative to itself, using basis traces. -/
+theorem model_relSep [SecondCountableTopology E] (A : Set E) : RelSep A := by
+  classical
+  obtain ⟨B,hB,_,hb⟩ := exists_countable_basis E
+  let C : Set (Set E) := {U | U∈B ∧ (U∩A).Nonempty}
+  have hC : C.Countable := hB.mono (fun _ h => h.1)
+  have hw (U : C) : ∃ x : E, x∈U.val ∧ x∈A := U.property.2
+  choose d hdU hdA using hw
+  letI : Countable C := hC.to_subtype
+  let W : Set E := range d
+  refine ⟨W,?_,Set.countable_range d,?_⟩
+  · rintro x ⟨j,rfl⟩
+    exact hdA j
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨V,hVB,hxV,hVU⟩ := hb.exists_subset_of_mem_open hxU hU
+    let j : C := ⟨V,hVB,⟨x,hxV,hx⟩⟩
+    exact ⟨d j,hVU (hdU j),⟨j,rfl⟩⟩
+
+/-- Target orbits need not be assumed separable if all source
+idempotents are continuously parametrized by a second-countable model. -/
+theorem orbit_relSep_of_model [SecondCountableTopology E]
+    (D : InverseData S) (i : E → S) (hi : Continuous i)
+    (hs : ∀ x : S, ∃ e : E, i e=source D x) (e : S) :
+    RelSep (target D '' {x | source D x=e}) := by
+  let A : Set S := target D '' {x | source D x=e}
+  have he : i '' (i ⁻¹' A) = A := by
+    ext y
+    constructor
+    · rintro ⟨z,hz,rfl⟩
+      exact hz
+    · rintro ⟨x,hx,rfl⟩
+      obtain ⟨f,hf⟩ := hs (D.inv x)
+      rw [source_inv] at hf
+      exact ⟨f,by rw [hf]; exact ⟨x,hx,rfl⟩,hf⟩
+  change RelSep A
+  rw [← he]
+  exact relSep_image i hi _ (model_relSep _)
+
+end TransferFromModel
+#print axioms separable_of_model_lower
+#print axioms model_relSep
+#print axioms orbit_relSep_of_model
+end InverseFiber
