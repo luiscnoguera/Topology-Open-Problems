@@ -8028,3 +8028,342 @@ theorem consonance_detector (p q : Z)
 #print axioms merge_indicator_tests
 #print axioms consonance_detector
 end FunctionCertificates
+
+
+namespace FunctionCertificates
+open Set TopologicalSpace
+variable {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+
+def coTest (K : Set X) (W : Set Z) : Set C(X,Z) :=
+  {f | MapsTo f K W}
+
+def isTest (H : Set (Set X)) (W : Set Z) : Set C(X,Z) :=
+  {f | f ⁻¹' W ∈ H}
+
+def coSubbase (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    Set (Set C(X,Z)) :=
+  {A | ∃ K W, IsCompact K ∧ IsOpen W ∧ A=coTest K W}
+
+def isSubbase (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    Set (Set C(X,Z)) :=
+  {A | ∃ H W, CompactFamily H ∧ IsOpen W ∧ A=isTest H W}
+
+def coTopology (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    TopologicalSpace C(X,Z) := generateFrom (coSubbase X Z)
+
+def isTopology (X Z : Type*) [TopologicalSpace X] [TopologicalSpace Z] :
+    TopologicalSpace C(X,Z) := generateFrom (isSubbase X Z)
+
+def compactGenerator (K : Set X) : Set (Set X) :=
+  {V | IsOpen V ∧ K ⊆ V}
+
+theorem generator_compact (K : Set X) (hK : IsCompact K) :
+    CompactFamily (compactGenerator K) := by
+  classical
+  refine ⟨fun V hV => hV.1,fun U hU V hV hUV => ⟨hV,hU.2.trans hUV⟩,?_⟩
+  intro A hA hKA
+  have hcov : K ⊆ ⋃ a : A, a.val := by
+    intro x hx
+    obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp (hKA.2 hx)
+    exact mem_iUnion.mpr ⟨⟨V,hV⟩,hxV⟩
+  obtain ⟨F,hF⟩ := hK.elim_finite_subcover (fun a : A => a.val)
+    (fun a => hA a.val a.property) hcov
+  let T := F.image Subtype.val
+  refine ⟨T,?_,?_,?_⟩
+  · intro V hV
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hV
+    exact a.property
+  · apply isOpen_sUnion
+    intro V hV
+    obtain ⟨a,_,rfl⟩ := Finset.mem_image.mp hV
+    exact hA a.val a.property
+  · intro x hx
+    obtain ⟨a,ha⟩ := mem_iUnion.mp (hF hx)
+    obtain ⟨haF,hxa⟩ := mem_iUnion.mp ha
+    exact mem_sUnion.mpr ⟨a.val,Finset.mem_image.mpr ⟨a,haF,rfl⟩,hxa⟩
+
+theorem is_finer_co : isTopology X Z ≤ coTopology X Z := by
+  apply generateFrom_anti
+  rintro A ⟨K,W,hK,hW,rfl⟩
+  refine ⟨compactGenerator K,W,generator_compact K hK,hW,?_⟩
+  ext f
+  exact ⟨fun h => ⟨hW.preimage f.continuous,h⟩,fun h => h.2⟩
+
+/-- Every open in the generated compact-open topology has a finite
+certificate at each member. This is the missing topology bridge. -/
+theorem co_open_certificate (A : Set C(X,Z)) (hA : @IsOpen _ (coTopology X Z) A)
+    (f : C(X,Z)) (hf : f∈A) :
+    ∃ F : Finset (Set X × Set Z),
+      (∀ t∈F, IsCompact t.1 ∧ IsOpen t.2 ∧ MapsTo f t.1 t.2) ∧
+      ∀ g : C(X,Z), (∀ t∈F, MapsTo g t.1 t.2) → g∈A := by
+  classical
+  change GenerateOpen (coSubbase X Z) A at hA
+  induction hA with
+  | basic A h =>
+    obtain ⟨K,W,hK,hW,rfl⟩ := h
+    refine ⟨{(K,W)},?_,?_⟩
+    · intro t ht
+      rcases Finset.mem_singleton.mp ht with rfl
+      exact ⟨hK,hW,hf⟩
+    · intro g hg
+      exact hg (K,W) (Finset.mem_singleton_self _)
+  | univ => exact ⟨∅,by simp,fun _ _ => mem_univ _⟩
+  | inter U V hU hV ihU ihV =>
+    obtain ⟨F,hF,hsubF⟩ := ihU hf.1
+    obtain ⟨G,hG,hsubG⟩ := ihV hf.2
+    refine ⟨F∪G,?_,?_⟩
+    · intro t ht
+      exact (Finset.mem_union.mp ht).elim (hF t) (hG t)
+    · intro g hg
+      exact ⟨hsubF g (fun t ht => hg t (Finset.mem_union.mpr (Or.inl ht))),
+        hsubG g (fun t ht => hg t (Finset.mem_union.mpr (Or.inr ht)))⟩
+  | sUnion B hB ih =>
+    obtain ⟨U,hUB,hfU⟩ := mem_sUnion.mp hf
+    obtain ⟨F,hF,hsub⟩ := ih U hUB hfU
+    exact ⟨F,hF,fun g hg => mem_sUnion.mpr ⟨U,hUB,hsub g hg⟩⟩
+
+theorem compresses_iff_topologies :
+    Compresses X Z ↔ coTopology X Z = isTopology X Z := by
+  classical
+  constructor
+  · intro h
+    apply le_antisymm _ is_finer_co
+    apply le_generateFrom_iff_subset_isOpen.mpr
+    rintro A ⟨H,W,hH,hW,rfl⟩
+    letI : TopologicalSpace C(X,Z) := coTopology X Z
+    change IsOpen (isTest H W)
+    apply isOpen_iff_mem_nhds.mpr
+    intro f hf
+    obtain ⟨F,hF,hsub⟩ := h H hH W hW f f.continuous hf
+    let V : Set C(X,Z) := ⋂ t : F, coTest t.val.1 t.val.2
+    have hV : IsOpen V := isOpen_iInter_of_finite (fun t : F =>
+      isOpen_generateFrom_of_mem ⟨t.val.1,t.val.2,(hF t.val t.property).1,
+        (hF t.val t.property).2.1,rfl⟩)
+    have hfV : f∈V := mem_iInter.mpr (fun t : F => (hF t.val t.property).2.2)
+    apply Filter.mem_of_superset (hV.mem_nhds hfV)
+    intro g hg
+    exact hsub g g.continuous (fun t ht => mem_iInter.mp hg ⟨t,ht⟩)
+  · intro h H hH W hW f hf hmem
+    let A : Set C(X,Z) := isTest H W
+    have hA : @IsOpen _ (coTopology X Z) A := by
+      rw [h]
+      exact isOpen_generateFrom_of_mem ⟨H,W,hH,hW,rfl⟩
+    obtain ⟨F,hF,hsub⟩ := co_open_certificate A hA ⟨f,hf⟩ hmem
+    exact ⟨F,hF,fun g hg htest => hsub ⟨g,hg⟩ htest⟩
+
+/-- Exact printed topology equality, not merely an auxiliary predicate. -/
+theorem sierpinski_topology_detector (p q : Z)
+    (hs : ∀ W : Set Z, IsOpen W → q∈W → p∈W)
+    (W : Set Z) (hW : IsOpen W) (hp : p∈W) (hq : q∉W) :
+    coTopology X Z = isTopology X Z ↔ Consonant X :=
+  compresses_iff_topologies.symm.trans (consonance_detector p q hs W hW hp hq)
+
+theorem consonance_all_targets (h : Consonant X) :
+    coTopology X Z = isTopology X Z :=
+  compresses_iff_topologies.mp (consonant_compresses h)
+
+#print axioms generator_compact
+#print axioms is_finer_co
+#print axioms co_open_certificate
+#print axioms compresses_iff_topologies
+#print axioms sierpinski_topology_detector
+#print axioms consonance_all_targets
+end FunctionCertificates
+
+
+namespace FunctionCertificates
+open Set Topology TopologicalSpace
+
+/-- Consonance is invariant in the required direction under passage
+to an open embedded subspace. -/
+theorem consonant_open_embedding {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    (j : X → Y) (hj : IsOpenEmbedding j) (hY : Consonant Y) : Consonant X := by
+  classical
+  intro H hH U hU
+  let L : Set (Set Y) := {V | IsOpen V ∧ j ⁻¹' V ∈ H}
+  have hL : CompactFamily L := by
+    refine ⟨fun V h => h.1,?_,?_⟩
+    · intro V hV W hW hVW
+      exact ⟨hW,hH.2.1 _ hV.2 _ (hW.preimage hj.continuous) (preimage_mono hVW)⟩
+    · intro A hA hLA
+      let B : Set (Set X) := (fun V : Set Y => j ⁻¹' V) '' A
+      have hB : ∀ W∈B, IsOpen W := by
+        rintro W ⟨V,hV,rfl⟩
+        exact (hA V hV).preimage hj.continuous
+      have he : ⋃₀ B = j ⁻¹' ⋃₀ A := by
+        ext x
+        constructor
+        · rintro ⟨W,⟨V,hV,rfl⟩,hx⟩
+          exact mem_sUnion.mpr ⟨V,hV,hx⟩
+        · intro hx
+          obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+          exact mem_sUnion.mpr ⟨j ⁻¹' V,⟨V,hV,rfl⟩,hxV⟩
+      obtain ⟨F,hF,hFH⟩ := hH.2.2 B hB (he ▸ hLA.2)
+      have hr (W : F) : ∃ V ∈ A, j ⁻¹' V = W.val := hF W.val W.property
+      choose r hrA hre using hr
+      let T : Finset (Set Y) := F.attach.image r
+      refine ⟨T,?_,?_,?_⟩
+      · intro V hV
+        obtain ⟨W,_,rfl⟩ := Finset.mem_image.mp hV
+        exact hrA W
+      · apply isOpen_sUnion
+        intro V hV
+        obtain ⟨W,_,rfl⟩ := Finset.mem_image.mp hV
+        exact hA _ (hrA W)
+      · have he' : j ⁻¹' ⋃₀ (↑T : Set (Set Y)) = ⋃₀ (↑F : Set (Set X)) := by
+          ext x
+          constructor
+          · intro hx
+            obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+            obtain ⟨W,_,rfl⟩ := Finset.mem_image.mp hV
+            exact mem_sUnion.mpr ⟨W.val,W.property,by rwa [← hre W]⟩
+          · intro hx
+            obtain ⟨W,hW,hxW⟩ := mem_sUnion.mp hx
+            let w : F := ⟨W,hW⟩
+            exact mem_sUnion.mpr ⟨r w,Finset.mem_image.mpr ⟨w,Finset.mem_attach _ _,rfl⟩,
+              by change x∈j ⁻¹' r w; rw [hre w]; exact hxW⟩
+        rw [he']
+        exact hFH
+  have hU' : j '' U ∈ L := by
+    refine ⟨hj.isOpenMap _ (hH.1 U hU),?_⟩
+    rwa [preimage_image_eq _ hj.injective]
+  obtain ⟨K,hK,hKU,hgen⟩ := hY L hL _ hU'
+  have hKr : K ⊆ range j := hKU.trans (image_subset_range _ _)
+  refine ⟨j ⁻¹' K,hj.isInducing.isCompact_preimage' hK hKr,?_,?_⟩
+  · intro x hx
+    obtain ⟨y,hy,he⟩ := hKU hx
+    exact (hj.injective he) ▸ hy
+  · intro V hV hKV
+    have hsub : K ⊆ j '' V := by
+      intro y hy
+      obtain ⟨x,rfl⟩ := hKr hy
+      exact ⟨x,hKV hy,rfl⟩
+    have hmem := hgen _ (hj.isOpenMap _ hV) hsub
+    have hpre := hmem.2
+    rwa [preimage_image_eq _ hj.injective] at hpre
+
+def SierpinskiPair (Z : Type*) [TopologicalSpace Z] : Prop :=
+  ∃ p q : Z, (∀ W : Set Z, IsOpen W → q∈W → p∈W) ∧
+    ∃ W : Set Z, IsOpen W ∧ p∈W ∧ q∉W
+
+/-- A space with a point whose sole open neighborhood is the whole
+space cannot distinguish images into a target with symmetric specialization. -/
+theorem generic_domain_compresses {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+    (b : X) (hb : ∀ U : Set X, IsOpen U → b∈U → U=univ)
+    (hZ : ¬ SierpinskiPair Z) : Compresses X Z := by
+  classical
+  have hconstant (f : X → Z) (hf : Continuous f) (W : Set Z) (hW : IsOpen W) :
+      ∀ x, f x∈W ↔ f b∈W := by
+    intro x
+    have hs : ∀ V : Set Z, IsOpen V → f b∈V → f x∈V := by
+      intro V hV hv
+      have he := hb (f ⁻¹' V) (hV.preimage hf) hv
+      change x∈f ⁻¹' V
+      rw [he]
+      exact mem_univ x
+    constructor
+    · intro hx
+      by_cases hn : f b∈W
+      · exact hn
+      · exact False.elim (hZ ⟨f x,f b,hs,W,hW,hx,hn⟩)
+    · exact hs W hW
+  intro H hH W hW f hf hmem
+  by_cases h : f b∈W
+  · refine ⟨{({b},W)},?_,?_⟩
+    · intro t ht
+      rcases Finset.mem_singleton.mp ht with rfl
+      exact ⟨isCompact_singleton,hW,fun x hx => by simpa using
+        (mem_singleton_iff.mp hx) ▸ h⟩
+    · intro g hg hgtest
+      have hgb : g b∈W := hgtest ({b},W) (Finset.mem_singleton_self _) (mem_singleton b)
+      have he (k : X → Z) (hk : Continuous k) (hkb : k b∈W) : k ⁻¹' W = univ :=
+        eq_univ_of_forall (fun x => (hconstant k hk W hW x).2 hkb)
+      rw [he g hg hgb,← he f hf h]
+      exact hmem
+  · have he : f ⁻¹' W = ∅ := by
+      ext x
+      constructor
+      · intro hx
+        exact False.elim (h ((hconstant f hf W hW x).1 hx))
+      · intro hx
+        exact False.elim hx
+    refine ⟨∅,by simp,?_⟩
+    intro g hg _
+    apply hH.2.1 ∅ (he ▸ hmem) _ (hW.preimage hg) (empty_subset _)
+
+namespace GenericExtension
+def Space (X : Type*) := Option X
+
+def add {X : Type*} (x : X) : Space X := some x
+def point {X : Type*} : Space X := none
+
+variable {X : Type*} [TopologicalSpace X]
+
+omit [TopologicalSpace X] in
+theorem add_inj : Function.Injective (@add X) := by
+  intro x y h
+  exact Option.some.inj h
+
+instance : TopologicalSpace (Space X) where
+  IsOpen U := IsOpen (add ⁻¹' U) ∧ (point∈U → U=univ)
+  isOpen_univ := ⟨isOpen_univ,fun _ => rfl⟩
+  isOpen_inter U V hU hV := ⟨hU.1.inter hV.1,fun h => by rw [hU.2 h.1,hV.2 h.2,inter_self]⟩
+  isOpen_sUnion A hA := by
+    refine ⟨?_,?_⟩
+    · have he : add ⁻¹' ⋃₀ A = ⋃ U : A, add ⁻¹' U.val := by
+        ext x
+        constructor
+        · intro hx
+          obtain ⟨U,hU,hxU⟩ := mem_sUnion.mp hx
+          exact mem_iUnion.mpr ⟨⟨U,hU⟩,hxU⟩
+        · intro hx
+          obtain ⟨U,hU⟩ := mem_iUnion.mp hx
+          exact mem_sUnion.mpr ⟨U.val,U.property,hU⟩
+      rw [he]
+      exact isOpen_iUnion (fun U : A => (hA U.val U.property).1)
+    · intro h
+      obtain ⟨U,hU,hp⟩ := mem_sUnion.mp h
+      have he := (hA U hU).2 hp
+      exact eq_univ_of_forall (fun x => mem_sUnion.mpr ⟨U,hU,he ▸ mem_univ x⟩)
+
+theorem generic (U : Set (Space X)) (hU : IsOpen U) (hp : point∈U) :
+    U=univ := hU.2 hp
+
+theorem add_embedding : IsOpenEmbedding (@add X) := by
+  apply IsOpenEmbedding.of_continuous_injective_isOpenMap
+  · exact continuous_def.mpr (fun U hU => hU.1)
+  · exact add_inj
+  · intro U hU
+    refine ⟨?_,?_⟩
+    · rwa [preimage_image_eq _ add_inj]
+    · rintro ⟨x,_,hx⟩
+      exact False.elim (Option.noConfusion hx)
+
+end GenericExtension
+
+universe detectorU
+
+/-- Universal target detection is exactly existence of a Sierpinski pair,
+provided one nonconsonant space is available (e.g. the classical Q example).
+The negative direction uses no separation assumption on the domain. -/
+theorem universal_detector_characterization {Z : Type*} [TopologicalSpace Z]
+    {X : Type detectorU} [TopologicalSpace X] (hx : ¬ Consonant X) :
+    (∀ (Y : Type detectorU) [TopologicalSpace Y],
+      coTopology Y Z = isTopology Y Z → Consonant Y) ↔ SierpinskiPair Z := by
+  classical
+  constructor
+  · intro h
+    by_contra hn
+    let Y := GenericExtension.Space X
+    have hco : coTopology Y Z = isTopology Y Z :=
+      compresses_iff_topologies.mp (generic_domain_compresses GenericExtension.point
+        GenericExtension.generic hn)
+    exact hx (consonant_open_embedding GenericExtension.add GenericExtension.add_embedding (h Y hco))
+  · rintro ⟨p,q,hpq,W,hW,hp,hq⟩ Y _ hY
+    exact (sierpinski_topology_detector p q hpq W hW hp hq).mp hY
+
+#print axioms consonant_open_embedding
+#print axioms generic_domain_compresses
+#print axioms GenericExtension.add_embedding
+#print axioms universal_detector_characterization
+end FunctionCertificates
