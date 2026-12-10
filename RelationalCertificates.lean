@@ -4950,3 +4950,189 @@ theorem P29_ordered_tree_necessity [Countable I] (A : Set ℝ) (hT : TreeLike I)
 #print axioms ordered_tree_carrier
 #print axioms P29_ordered_tree_necessity
 end BranchCategory
+
+
+namespace BranchCategory
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- A single representation interface: well-founded strict predecessors,
+linearly ordered ancestor sets, and strict linear ordering on siblings.
+Only the sibling comparisons are used in branch lexicography. -/
+structure OrderedTree (I : Type) [PartialOrder I] (L : I → I → Prop) : Prop where
+  wf : WellFounded ((· < ·) : I → I → Prop)
+  tree : TreeLike I
+  asymm : ∀ a b, L a b → ¬ L b a
+  sibling_total : ∀ a b, Sibling a b → L a b ∨ L b a
+  trans : ∀ a b c, L a b → L b c → L a c
+
+def OrderedRepresentation (A : Set ℝ) (I : Type) [PartialOrder I]
+    (L : I → I → Prop) : Prop :=
+  OrderedTree I L ∧ ∃ f : A ≃ {M : Set I // MaxChain M},
+    ∀ x y : A, x.val < y.val ↔ BranchLex L (f x).val (f y).val
+
+namespace TreeNode
+variable {P : ℕ → Set (Set ℝ)}
+
+theorem strict_level (A : Set ℝ) (h : Scheme A P) {t u : TreeNode P}
+    (htu : t<u) : t.level < u.level := by
+  apply lt_of_le_of_ne htu.le.1
+  intro he
+  obtain ⟨x,hx,_⟩ := cell_nonempty A h u
+  exact htu.ne (same_level A h he (htu.le.2 hx) hx)
+
+theorem treeLike (A : Set ℝ) (h : Scheme A P) : TreeLike (TreeNode P) := by
+  intro t a b ha hb
+  obtain ⟨x,hx,hxA⟩ := cell_nonempty A h t
+  exact common_point_compatible A h ⟨x,hxA⟩ (ha.2 hx) (hb.2 hx)
+
+def Left (t u : TreeNode P) : Prop :=
+  ∀ b∈t.cell, ∀ c∈u.cell, b<c
+
+theorem sibling_level (A : Set ℝ) (h : Scheme A P) {t u : TreeNode P}
+    (hs : Sibling t u) : t.level=u.level := by
+  by_contra hn
+  rcases lt_or_gt_of_ne hn with hlt | hlt
+  · obtain ⟨v,⟨hv,hle⟩,_⟩ := ancestor_unique A h u t.level hlt.le
+    have hvu : v<u := lt_of_le_of_ne hle (fun he => hlt.ne (hv.symm.trans (congrArg level he)))
+    have hvt := (hs.2 v).mpr hvu
+    have hh := strict_level A h hvt
+    omega
+  · obtain ⟨v,⟨hv,hle⟩,_⟩ := ancestor_unique A h t u.level hlt.le
+    have hvt : v<t := lt_of_le_of_ne hle (fun he => hlt.ne (hv.symm.trans (congrArg level he)))
+    have hvu := (hs.2 v).mp hvt
+    have hh := strict_level A h hvu
+    omega
+
+theorem left_asymm (A : Set ℝ) (h : Scheme A P) (t u : TreeNode P)
+    (htu : Left t u) : ¬ Left u t := by
+  intro hut
+  obtain ⟨x,hx,_⟩ := cell_nonempty A h t
+  obtain ⟨y,hy,_⟩ := cell_nonempty A h u
+  exact (not_lt_of_ge (htu x hx y hy).le) (hut y hy x hx)
+
+theorem left_trans (A : Set ℝ) (h : Scheme A P) (a b c : TreeNode P)
+    (hab : Left a b) (hbc : Left b c) : Left a c := by
+  obtain ⟨z,hz,_⟩ := cell_nonempty A h b
+  exact fun x hx y hy => (hab x hx z hz).trans (hbc z hz y hy)
+
+theorem siblings_left_total (A : Set ℝ) (h : Scheme A P) (t u : TreeNode P)
+    (hs : Sibling t u) : Left t u ∨ Left u t := by
+  have hl := sibling_level A h hs
+  have hne : t.cell ≠ u.cell := fun he => hs.1 (ext_node hl he)
+  have hu : u.cell∈P t.level := hl.symm ▸ u.cell_mem
+  have hd := (h.partition t.level).2.1 t.cell_mem hu hne
+  obtain ⟨x,hx,_⟩ := cell_nonempty A h t
+  obtain ⟨y,hy,_⟩ := cell_nonempty A h u
+  have hxy : x≠y := fun he => Set.disjoint_left.mp hd hx (he.symm ▸ hy)
+  have hc := ((h.partition t.level).2.2.2 _ t.cell_mem).2.1
+  have hc' := ((h.partition u.level).2.2.2 _ u.cell_mem).2.1
+  rcases lt_or_gt_of_ne hxy with hlt | hlt
+  · exact Or.inl (convex_cells_left hc hc' hd hx hy hlt)
+  · exact Or.inr (convex_cells_left hc' hc hd.symm hy hx hlt)
+
+noncomputable def pointBranch (A : Set ℝ) (h : Scheme A P) (x : A) :
+    {M : Set (TreeNode P) // MaxChain M} :=
+  ⟨{t | x.val∈t.cell},point_maximal A h x⟩
+
+theorem pointBranch_bijective (A : Set ℝ) (hne : A.Nonempty) (h : Scheme A P) :
+    Function.Bijective (pointBranch A h) := by
+  constructor
+  · intro x y he
+    apply Subtype.ext
+    by_contra hn
+    obtain ⟨t,ht,hu⟩ := point_separated A h x y hn
+    exact hu (show t∈(pointBranch A h y).val from
+      congrArg Subtype.val he ▸ (show t∈(pointBranch A h x).val from ht))
+  · intro M
+    obtain ⟨x,hx,he⟩ := maximal_realized A hne h M.val M.property
+    refine ⟨⟨x,hx⟩,Subtype.ext ?_⟩
+    ext t
+    exact he t
+
+theorem first_difference_siblings (A : Set ℝ) (h : Scheme A P) (x y : A)
+    (n : ℕ) (hne : atPoint A h x n ≠ atPoint A h y n)
+    (he : ∀ k<n, atPoint A h x k=atPoint A h y k) :
+    Sibling (atPoint A h x n) (atPoint A h y n) := by
+  refine ⟨hne,fun t => ⟨?_,?_⟩⟩
+  · intro ht
+    have hl : t.level < n := strict_level A h ht
+    have hx : x.val∈t.cell := ht.le.2 (atPoint_mem A h x n)
+    have et := atPoint_eq A h x t hx
+    have et' : t=atPoint A h y t.level := et.symm.trans (he _ hl)
+    apply lt_of_le_of_ne
+    · rw [et']
+      exact atPoint_mono A h y hl.le
+    · intro hh
+      have hl' := congrArg level hh
+      change t.level=n at hl'
+      omega
+  · intro ht
+    have hl : t.level < n := strict_level A h ht
+    have hy : y.val∈t.cell := ht.le.2 (atPoint_mem A h y n)
+    have et := atPoint_eq A h y t hy
+    have et' : t=atPoint A h x t.level := et.symm.trans (he _ hl).symm
+    apply lt_of_le_of_ne
+    · rw [et']
+      exact atPoint_mono A h x hl.le
+    · intro hh
+      have hl' := congrArg level hh
+      change t.level=n at hl'
+      omega
+
+theorem pointBranch_order (A : Set ℝ) (h : Scheme A P) (x y : A) :
+    x.val<y.val ↔ BranchLex Left (pointBranch A h x).val (pointBranch A h y).val := by
+  constructor
+  · intro hxy
+    obtain ⟨n,he,hl⟩ := (point_order_iff A h x y).mp hxy
+    have hne : atPoint A h x n ≠ atPoint A h y n := by
+      intro h'
+      have hy : y.val∈(atPoint A h x n).cell := h'.symm ▸ atPoint_mem A h y n
+      exact (lt_irrefl y.val) (hl y.val hy y.val (atPoint_mem A h y n))
+    exact ⟨atPoint A h x n,atPoint_mem A h x n,atPoint A h y n,atPoint_mem A h y n,
+      first_difference_siblings A h x y n hne he,hl⟩
+  · rintro ⟨t,ht,u,hu,_,hle⟩
+    exact hle x.val ht y.val hu
+
+theorem scheme_ordered_representation (A : Set ℝ) (hne : A.Nonempty) (h : Scheme A P) :
+    OrderedRepresentation A (TreeNode P) Left := by
+  classical
+  refine ⟨⟨?_,treeLike A h,left_asymm A h,siblings_left_total A h,left_trans A h⟩,?_⟩
+  · exact (InvImage.wf level Nat.lt_wfRel.wf).mono (fun _ _ ht => strict_level A h ht)
+  · exact ⟨Equiv.ofBijective (pointBranch A h) (pointBranch_bijective A hne h),
+      pointBranch_order A h⟩
+end TreeNode
+
+/-- Integrated original P29 statement, with a genuine well-founded
+ordered tree and lexicographic order on the maximal branches. -/
+theorem P29_ordered_tree_iff (A : Set ℝ) (hne : A.Nonempty) :
+    (∃ (I : Type) (_ : PartialOrder I) (_ : Countable I) (L : I → I → Prop),
+      OrderedRepresentation A I L) ↔ ∃ D⊆A, D.Countable ∧ IsGδ (A \ D) := by
+  constructor
+  · rintro ⟨I,hI,hIc,L,hT,f,hf⟩
+    letI := hI
+    letI := hIc
+    exact P29_ordered_tree_necessity A hT.tree L hT.asymm f (fun x y => (hf x y).mp)
+  · rintro ⟨D,_,hDc,hG⟩
+    obtain ⟨P,hP⟩ := countable_repair_scheme hne hDc hG
+    exact ⟨TreeNode P,inferInstance,TreeNode.countable_nodes A hP,
+      TreeNode.Left,TreeNode.scheme_ordered_representation A hne hP⟩
+
+theorem P28_uncountable_case (A : Set ℝ) (hA : ¬ A.Countable)
+    (hG : ∃ D⊆A, D.Countable ∧ IsGδ (A \ D)) :
+    ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
+      OrderedRepresentation A I L ∧ ¬ ∃ f : A → I, Function.Injective f := by
+  have hne : A.Nonempty := by
+    by_contra hn
+    exact hA (Set.not_nonempty_iff_eq_empty.mp hn ▸ Set.countable_empty)
+  obtain ⟨I,hI,hIc,L,hrep⟩ := (P29_ordered_tree_iff A hne).mpr hG
+  letI := hIc
+  refine ⟨I,hI,L,hrep,?_⟩
+  rintro ⟨f,hf⟩
+  exact hA (letI : Countable A := hf.countable; Set.to_countable A)
+
+#print axioms TreeNode.scheme_ordered_representation
+#print axioms P29_ordered_tree_iff
+#print axioms P28_uncountable_case
+end BranchCategory
