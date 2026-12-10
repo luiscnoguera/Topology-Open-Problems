@@ -1439,7 +1439,7 @@ theorem finite_prefix (F : Finset Index) :
   intro hn
   have hle : k (i,j) ≤ (F.product F).sup k :=
     Finset.le_sup (f:=k) (Finset.mem_product.mpr ⟨hi,hj⟩)
-  have hlt : k (i,j)<n := by dsimp [n]; omega
+  have hlt : k (i,j)<n := Nat.lt_succ_of_le hle
   exact hk (i,j) hn (congrFun he ⟨k (i,j),hlt⟩)
 
 /-- A finite-coordinate pattern of a function into a finite alphabet
