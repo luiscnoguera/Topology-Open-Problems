@@ -110,3 +110,5 @@ La unión óptima para dos rangos infinitos, la existencia de un compacto de Efi
 **P35 — [respuesta negativa escrita](solved/P35/README.md):** todo grupo pseudocompacto Hausdorff es 2-starcompact. Compresión de coordenadas numerables y pétalos disjuntos, teorema central verificado en [CI 48485220106](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106). La aplicación a grupos usa Comfort–Ross y Grekas–Mercourakis como resultados externos explícitos; prioridad y revisión independiente pendientes.
 
 **P35 — verificación final del puente Gδ:** [CI 48485761909](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485761909), trece declaraciones auditadas; [demostración y alcance](solved/P35/README.md). Respuesta negativa escrita con dos teoremas clásicos externos; prioridad pendiente.
+
+**P1011(b), caso parcial:** [seis teoremas de transferencia CCC verificados](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48486752298), [documentación](solved/derived/SourceOrbits/README.md). Caso de semirretículo de idempotentes Lawson segundo numerable, con grupos maximales CCC. No se afirma solución general.
