@@ -1,0 +1,141 @@
+{
+  "required": {
+    "tie": {
+      "h": 3,
+      "minimum": 3,
+      "reads": [
+        0,
+        2
+      ]
+    },
+    "forced": {
+      "h": 3,
+      "minimum": 8,
+      "reads": [
+        0,
+        3
+      ]
+    },
+    "restricted": {
+      "h": 3,
+      "minimum": "impossible"
+    }
+  },
+  "cases": [
+    {
+      "name": "tetra requested intervals",
+      "faces": 4,
+      "realizations": 27,
+      "offered": 4,
+      "comparisons": 432,
+      "certified": 90,
+      "hist": {
+        "3": 9,
+        "8": 6,
+        "10": 12
+      }
+    },
+    {
+      "name": "tetra restricted offered reads",
+      "faces": 4,
+      "realizations": 27,
+      "offered": 3,
+      "comparisons": 216,
+      "certified": 18,
+      "hist": {
+        "3": 9,
+        "impossible": 18
+      }
+    },
+    {
+      "name": "tetra h=a and ties",
+      "faces": 4,
+      "realizations": 1,
+      "offered": 4,
+      "comparisons": 16,
+      "certified": 16,
+      "hist": {
+        "0": 1
+      }
+    },
+    {
+      "name": "tetra h=a with one actually late",
+      "faces": 4,
+      "realizations": 3,
+      "offered": 4,
+      "comparisons": 48,
+      "certified": 48,
+      "hist": {
+        "0": 3
+      }
+    },
+    {
+      "name": "tetra h=a uncertain final two",
+      "faces": 4,
+      "realizations": 9,
+      "offered": 4,
+      "comparisons": 144,
+      "certified": 60,
+      "hist": {
+        "2": 3,
+        "7": 2,
+        "9": 4
+      }
+    },
+    {
+      "name": "octa unequal costs and ties",
+      "faces": 8,
+      "realizations": 256,
+      "offered": 8,
+      "comparisons": 65536,
+      "certified": 272,
+      "hist": {
+        "18": 2,
+        "19": 2,
+        "20": 2,
+        "21": 1,
+        "22": 2,
+        "23": 247
+      }
+    },
+    {
+      "name": "tetra variable skeleton reads are redundant",
+      "faces": 4,
+      "realizations": 80,
+      "offered": 7,
+      "comparisons": 10240,
+      "certified": 1280,
+      "hist": {
+        "6": 60,
+        "8": 20
+      }
+    }
+  ],
+  "totalComparisons": 76632,
+  "totalOptima": 403,
+  "correlated": {
+    "allowed": [
+      [
+        0,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        0,
+        2,
+        3
+      ]
+    ],
+    "coordinateMin": [
+      0,
+      0,
+      2,
+      3
+    ],
+    "trueCost": 0,
+    "intervalHullCost": 2,
+    "rejected": true
+  }
+}
