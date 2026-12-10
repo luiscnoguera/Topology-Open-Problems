@@ -6751,6 +6751,7 @@ def GdeltaDense {Z : Type w} [TopologicalSpace Z] (G : Set Z) : Prop :=
 def coordinateFiber (J : Set I) (a : ∀ i, Y i) : Set (∀ i, Y i) :=
   {x | ∀ i ∈ J, x i = a i}
 
+omit [CompactSpace (∀ i, Y i)] in
 theorem fiber_closed (J : Set I) (a : ∀ i, Y i) : IsClosed (coordinateFiber J a) := by
   have he : coordinateFiber J a = ⋂ i : J, (fun x : ∀ i, Y i => x i.val) ⁻¹' {a i.val} := by
     ext x
@@ -6762,6 +6763,7 @@ theorem fiber_closed (J : Set I) (a : ∀ i, Y i) : IsClosed (coordinateFiber J 
   rw [he]
   exact isClosed_iInter (fun i => isClosed_singleton.preimage (continuous_apply i.val))
 
+omit [CompactSpace (∀ i, Y i)] [∀ i, T1Space (Y i)] in
 theorem fiber_gdelta (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
     (J : Set I) (hJ : J.Countable) (a : ∀ i, Y i) : IsGδ (coordinateFiber J a) := by
   letI : Countable J := hJ.to_subtype
@@ -6773,7 +6775,7 @@ theorem fiber_gdelta (hpoint : ∀ i (y : Y i), IsGδ ({y} : Set (Y i)))
     · intro hx i hi
       exact mem_iInter.mp hx ⟨i,hi⟩
   rw [he]
-  exact IsGδ.iInter (fun i => (hpoint i.val (a i.val)).preimage (continuous_apply i.val))
+  exact IsGδ.iInter (fun i => CategoryWitness.gdelta_preimage (fun x : ∀ i, Y i => x i.val) (continuous_apply i.val) (hpoint i.val (a i.val)))
 
 theorem trace_of_gdelta_image {Z : Type w} [TopologicalSpace Z] (f : (∀ i, Y i) → Z)
     (G : Set Z) (hG : GdeltaDense G)
@@ -6802,7 +6804,11 @@ theorem twoStar_of_gdelta_image {Z : Type w} [TopologicalSpace Z]
   have hgs : Function.Surjective g := by
     intro z
     obtain ⟨x,hx⟩ := hs z.val
-    refine ⟨⟨x,hx.symm ▸ z.property⟩,Subtype.ext hx⟩
+    have hxG : x ∈ f ⁻¹' G := by
+      change f x ∈ G
+      rw [hx]
+      exact z.property
+    exact ⟨⟨x,hxG⟩,Subtype.ext hx⟩
   exact twoStar_continuous_image g hg hgs
     (twoStar_of_trace B hB (trace_of_gdelta_image f G hG hpoint hmap) hbase)
 
