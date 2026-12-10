@@ -1497,3 +1497,352 @@ theorem weakPerfect_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
 
 #print axioms weakPerfect_closedEmbedding
 end CategoryWitness
+
+
+namespace HereditaryCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {X : Type u} [TopologicalSpace X]
+
+def LindelofTrace (A : Set X) : Prop :=
+  ∀ U : Set (Set X), (∀ V∈U, IsOpen V) →
+    (∀ x∈A, ∃ V∈U, x∈V) →
+    ∃ W⊆U, W.Countable ∧ ∀ x∈A, ∃ V∈W, x∈V
+
+def Perfect (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ C : Set X, IsClosed C → IsGδ C
+
+theorem closed_trace (h : LindelofTrace (univ : Set X))
+    (A : Set X) (hA : IsClosed A) : LindelofTrace A := by
+  classical
+  intro U hU hcov
+  let V := insert Aᶜ U
+  have hV : ∀ O∈V, IsOpen O := by
+    intro O hO
+    rcases mem_insert_iff.mp hO with he | hm
+    · rw [he]
+      exact hA.isOpen_compl
+    · exact hU O hm
+  have hcover : ∀ x∈(univ : Set X), ∃ O∈V, x∈O := by
+    intro x _
+    by_cases hx : x∈A
+    · obtain ⟨O,hO,hxO⟩ := hcov x hx
+      exact ⟨O,mem_insert_of_mem _ hO,hxO⟩
+    · exact ⟨Aᶜ,mem_insert _ _,hx⟩
+  obtain ⟨W,hW,hWc,hWcov⟩ := h V hV hcover
+  refine ⟨W∩U,inter_subset_right,hWc.mono inter_subset_left,?_⟩
+  intro x hx
+  obtain ⟨O,hO,hxO⟩ := hWcov x (mem_univ x)
+  rcases mem_insert_iff.mp (hW hO) with he | hm
+  · have hbad : x∈Aᶜ := he ▸ hxO
+    exact False.elim (hbad hx)
+  · exact ⟨O,⟨hO,hm⟩,hxO⟩
+
+theorem countable_union_trace {I : Type*} [Countable I] (A : I → Set X)
+    (hA : ∀ i, LindelofTrace (A i)) : LindelofTrace (⋃ i, A i) := by
+  classical
+  intro U hU hcov
+  have hw (i : I) : ∃ W⊆U, W.Countable ∧ ∀ x∈A i, ∃ V∈W, x∈V :=
+    hA i U hU (fun x hx => hcov x (mem_iUnion.mpr ⟨i,hx⟩))
+  choose W hsub hc hcover using hw
+  refine ⟨⋃ i, W i,?_,Set.countable_iUnion hc,?_⟩
+  · intro V hV
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hV
+    exact hsub i hi
+  · intro x hx
+    obtain ⟨i,hi⟩ := mem_iUnion.mp hx
+    obtain ⟨V,hV,hxV⟩ := hcover i x hi
+    exact ⟨V,mem_iUnion.mpr ⟨i,hV⟩,hxV⟩
+
+/-- The finite/countable cover compression of a perfect Lindelof
+space extends to every open trace. -/
+theorem perfect_open_trace (h : LindelofTrace (univ : Set X))
+    (hp : Perfect X) (A : Set X) (hA : IsOpen A) : LindelofTrace A := by
+  obtain ⟨T,hT,hTc,he⟩ := hp Aᶜ hA.isClosed_compl
+  letI : Countable T := hTc.to_subtype
+  have hEq : A=⋃ V : T, V.valᶜ := by
+    ext x
+    constructor
+    · intro hx
+      by_contra hn
+      have h : x∈⋂₀ T := mem_sInter.mpr (fun V hV => by
+        by_contra hv
+        exact hn (mem_iUnion.mpr ⟨⟨V,hV⟩,hv⟩))
+      rw [← he] at h
+      exact h hx
+    · intro hx
+      obtain ⟨V,hV⟩ := mem_iUnion.mp hx
+      by_contra hn
+      have h : x∈⋂₀ T := by
+        rw [← he]
+        exact hn
+      exact hV (mem_sInter.mp h V.val V.property)
+  rw [hEq]
+  exact countable_union_trace _ (fun V => closed_trace h _ (hT V.val V.property).isClosed_compl)
+
+/-- Every subset of a perfect Lindelof space is Lindelof, by
+compressing the union of the ambient open cover first. -/
+theorem perfect_hereditary_trace (h : LindelofTrace (univ : Set X))
+    (hp : Perfect X) (A : Set X) : LindelofTrace A := by
+  intro U hU hcov
+  have hO : IsOpen (⋃₀ U) := isOpen_sUnion hU
+  obtain ⟨W,hW,hWc,hWcov⟩ := perfect_open_trace h hp _ hO U hU
+    (fun x hx => mem_sUnion.mp hx)
+  exact ⟨W,hW,hWc,fun x hx => hWcov x (mem_sUnion.mpr (hcov x hx))⟩
+
+
+#print axioms closed_trace
+#print axioms countable_union_trace
+#print axioms perfect_open_trace
+#print axioms perfect_hereditary_trace
+end HereditaryCompression
+
+
+namespace HereditaryCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+variable {L : Type u} [LinearOrder L] [TopologicalSpace L]
+
+/-- A GO space admits convex open refinements and has open strict rays. -/
+def ConvexLocal (L : Type u) [LinearOrder L] [TopologicalSpace L] : Prop :=
+  (∀ x : L, IsOpen (Ioi x) ∧ IsOpen (Iio x)) ∧
+  ∀ x : L, ∀ U : Set L, IsOpen U → x∈U →
+    ∃ V : Set L, IsOpen V ∧ x∈V ∧ V⊆U ∧ OrdConnected V
+
+/-- A G-delta singleton has a countable open neighborhood base
+in a GO space, including the one-sided isolated cases. -/
+theorem gdelta_point_countable_base (hGO : ConvexLocal L)
+    (x : L) (hG : IsGδ ({x} : Set L)) :
+    ∃ B : Set (Set L), B.Countable ∧ (∀ V∈B, IsOpen V ∧ x∈V) ∧
+      ∀ U : Set L, IsOpen U → x∈U → ∃ V∈B, V⊆U := by
+  classical
+  obtain ⟨T,hT,hTc,he⟩ := hG
+  let J := insert (univ : Set L) T
+  have hJ : J.Countable := hTc.insert _
+  letI : Countable J := hJ.to_subtype
+  have hJopen (V : J) : IsOpen V.val := by
+    rcases mem_insert_iff.mp V.property with h | h
+    · rw [h]
+      exact isOpen_univ
+    · exact hT _ h
+  have hxJ (V : J) : x∈V.val := by
+    rcases mem_insert_iff.mp V.property with h | h
+    · rw [h]
+      exact mem_univ _
+    · have hx : x∈⋂₀ T := he ▸ mem_singleton x
+      exact mem_sInter.mp hx _ h
+  have hw (j : J) : ∃ V : Set L, IsOpen V ∧ x∈V ∧ V⊆j.val ∧ OrdConnected V :=
+    hGO.2 x j.val (hJopen j) (hxJ j)
+  choose W hWo hWx hWs hWc using hw
+  have hsep (y : L) (hy : y≠x) : ∃ j : J, y∉W j := by
+    by_contra hn
+    have h : y∈⋂₀ T := by
+      apply mem_sInter.mpr
+      intro V hV
+      let j : J := ⟨V,mem_insert_of_mem _ hV⟩
+      have hmem : y∈W j := by
+        by_contra hyW
+        exact hn ⟨j,hyW⟩
+      exact hWs j hmem
+    rw [← he] at h
+    exact hy h
+  let A : Set L := if IsOpen (Ici x) then Ici x else univ
+  let C : Set L := if IsOpen (Iic x) then Iic x else univ
+  have hAo : IsOpen A := by
+    unfold A
+    split_ifs with h
+    · exact h
+    · exact isOpen_univ
+  have hCo : IsOpen C := by
+    unfold C
+    split_ifs with h
+    · exact h
+    · exact isOpen_univ
+  have hxA : x∈A := by simp [A]
+  have hxC : x∈C := by simp [C]
+  let B := range (fun ij : J × J => (W ij.1 ∩ W ij.2) ∩ (A∩C))
+  refine ⟨B,Set.countable_range _,?_,?_⟩
+  · rintro V ⟨⟨i,j⟩,rfl⟩
+    exact ⟨((hWo i).inter (hWo j)).inter (hAo.inter hCo),⟨hWx i,hWx j⟩,hxA,hxC⟩
+  · intro U hU hxU
+    obtain ⟨V,hVo,hVx,hVU,hVc⟩ := hGO.2 x U hU hxU
+    have hleft : ∃ i : J, ∀ y∈W i, y∈A → y≤x → y∈V := by
+      by_cases h : ∃ a∈V, a<x
+      · obtain ⟨a,ha,hax⟩ := h
+        obtain ⟨i,hi⟩ := hsep a (ne_of_lt hax)
+        refine ⟨i,?_⟩
+        intro y hy _ hyx
+        have hay : a<y := by
+          by_contra hn
+          exact hi ((hWc i).out hy (hWx i) ⟨le_of_not_gt hn,hax.le⟩)
+        exact hVc.out ha hVx ⟨hay.le,hyx⟩
+      · have hAeq : Ici x = V ∪ Ioi x := by
+          ext y
+          constructor
+          · intro hy
+            rcases lt_or_eq_of_le hy with hlt | he
+            · exact Or.inr hlt
+            · exact Or.inl (he ▸ hVx)
+          · rintro (hy | hy)
+            · by_contra hn
+              exact h ⟨y,hy,lt_of_not_ge hn⟩
+            · exact hy.le
+        have ho : IsOpen (Ici x) := hAeq ▸ hVo.union (hGO.1 x).1
+        refine ⟨⟨univ,mem_insert _ _⟩,?_⟩
+        intro y _ hy hyx
+        have hxy : x≤y := by simpa [A,ho] using hy
+        exact (le_antisymm hyx hxy).symm ▸ hVx
+    have hright : ∃ j : J, ∀ y∈W j, y∈C → x≤y → y∈V := by
+      by_cases h : ∃ b∈V, x<b
+      · obtain ⟨b,hb,hxb⟩ := h
+        obtain ⟨j,hj⟩ := hsep b (ne_of_gt hxb)
+        refine ⟨j,?_⟩
+        intro y hy _ hxy
+        have hyb : y<b := by
+          by_contra hn
+          exact hj ((hWc j).out (hWx j) hy ⟨hxb.le,le_of_not_gt hn⟩)
+        exact hVc.out hVx hb ⟨hxy,hyb.le⟩
+      · have hCeq : Iic x = V ∪ Iio x := by
+          ext y
+          constructor
+          · intro hy
+            rcases lt_or_eq_of_le hy with hlt | he
+            · exact Or.inr hlt
+            · exact Or.inl (he.symm ▸ hVx)
+          · rintro (hy | hy)
+            · by_contra hn
+              exact h ⟨y,hy,lt_of_not_ge hn⟩
+            · exact hy.le
+        have ho : IsOpen (Iic x) := hCeq ▸ hVo.union (hGO.1 x).2
+        refine ⟨⟨univ,mem_insert _ _⟩,?_⟩
+        intro y _ hy hxy
+        have hyx : y≤x := by simpa [C,ho] using hy
+        exact (le_antisymm hyx hxy).symm ▸ hVx
+    obtain ⟨i,hi⟩ := hleft
+    obtain ⟨j,hj⟩ := hright
+    refine ⟨(W i∩W j)∩(A∩C),⟨(i,j),rfl⟩,?_⟩
+    intro y hy
+    exact hVU ((le_total y x).elim (hi y hy.1.1 hy.2.1) (hj y hy.1.2 hy.2.2))
+
+theorem perfect_go_countable_base [T1Space L] (hGO : ConvexLocal L)
+    (hp : Perfect L) (x : L) :
+    ∃ B : Set (Set L), B.Countable ∧ (∀ V∈B, IsOpen V ∧ x∈V) ∧
+      ∀ U : Set L, IsOpen U → x∈U → ∃ V∈B, V⊆U :=
+  gdelta_point_countable_base hGO x (hp {x} isClosed_singleton)
+
+#print axioms gdelta_point_countable_base
+#print axioms perfect_go_countable_base
+end HereditaryCompression
+
+namespace MonotoneCompression
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} [TopologicalSpace X]
+
+def Cover (U : Set (Set X)) : Prop :=
+  (∀ O∈U, IsOpen O) ∧ ∀ x : X, ∃ O∈U, x∈O
+def Refines (V U : Set (Set X)) : Prop :=
+  ∀ O∈V, ∃ P∈U, O⊆P
+def MonotoneLindelof (X : Type u) [TopologicalSpace X] : Prop :=
+  ∃ r : Set (Set X) → Set (Set X),
+    (∀ U, Cover U → Cover (r U) ∧ (r U).Countable ∧ Refines (r U) U) ∧
+    ∀ U V, Cover U → Cover V → Refines U V → Refines (r U) (r V)
+
+theorem monotone_lindelof_trace (h : MonotoneLindelof X) :
+    HereditaryCompression.LindelofTrace (univ : Set X) := by
+  classical
+  obtain ⟨r,hr,_⟩ := h
+  intro U hU hcov
+  obtain ⟨hR,hRc,hRU⟩ := hr U ⟨hU,fun x => hcov x (mem_univ x)⟩
+  have hw (O : r U) : ∃ P∈U, O.val⊆P := hRU _ O.property
+  choose pick hp hsub using hw
+  letI : Countable (r U) := hRc.to_subtype
+  refine ⟨range pick,?_ ,Set.countable_range _,?_⟩
+  · rintro P ⟨O,rfl⟩
+    exact hp O
+  · intro x _
+    obtain ⟨O,hO,hx⟩ := hR.2 x
+    exact ⟨pick ⟨O,hO⟩,⟨⟨O,hO⟩,rfl⟩,hsub ⟨O,hO⟩ hx⟩
+
+/-- The monotone refinement operator implies countable domination of
+neighborhood-pair constraints (Gruenhage Theorem 2.1).
+The conclusion holds for every subfamily of the given constraints. -/
+theorem monotone_pair_compression (h : MonotoneLindelof X)
+    {I : Type v} (x : I → X) (A B : I → Set X)
+    (hx : ∀ i, x i∈A i) (hB : ∀ i, IsOpen (B i))
+    (hAB : ∀ i, closure (A i)⊆B i) :
+    ∃ W : I → Set X, (∀ i, IsOpen (W i) ∧ x i∈W i ∧ W i⊆B i) ∧
+      ∀ S : Set I, ∃ D⊆S, D.Countable ∧
+        ∀ i∈S, ∃ j∈D, W i⊆B j ∨ Disjoint (W i) (A j) := by
+  classical
+  obtain ⟨r,hr,hm⟩ := h
+  let U (i : I) : Set (Set X) := {B i, (closure (A i))ᶜ}
+  have hU (i : I) : Cover (U i) := by
+    constructor
+    · intro V hV
+      rcases mem_insert_iff.mp hV with he | he
+      · rw [he]
+        exact hB i
+      · have he' : V=(closure (A i))ᶜ := he
+        rw [he']
+        exact isClosed_closure.isOpen_compl
+    · intro y
+      by_cases hy : y∈B i
+      · exact ⟨B i,mem_insert _ _,hy⟩
+      · exact ⟨_,mem_insert_of_mem _ rfl,fun h => hy (hAB i h)⟩
+  have hw (i : I) : ∃ V∈r (U i), x i∈V := (hr (U i) (hU i)).1.2 (x i)
+  choose W hW hxW using hw
+  have hlocal (i : I) : IsOpen (W i) ∧ x i∈W i ∧ W i⊆B i := by
+    obtain ⟨V,hV,hsub⟩ := (hr (U i) (hU i)).2.2 _ (hW i)
+    refine ⟨(hr (U i) (hU i)).1.1 _ (hW i),hxW i,?_⟩
+    rcases mem_insert_iff.mp hV with he | he
+    · simpa [he] using hsub
+    · have he' : V=(closure (A i))ᶜ := he
+      have hbad : x i∈(closure (A i))ᶜ := he' ▸ hsub (hxW i)
+      exact False.elim (hbad (subset_closure (hx i)))
+  refine ⟨W,hlocal,?_⟩
+  intro S
+  by_cases hs : S.Nonempty
+  · let V : Set (Set X) := ⋃ i : S, U i.val
+    have hV : Cover V := by
+      constructor
+      · intro P hP
+        obtain ⟨i,hi⟩ := mem_iUnion.mp hP
+        exact (hU i.val).1 P hi
+      · intro y
+        obtain ⟨i,hi⟩ := hs
+        obtain ⟨P,hP,hy⟩ := (hU i).2 y
+        exact ⟨P,mem_iUnion.mpr ⟨⟨i,hi⟩,hP⟩,hy⟩
+    have hchoose (P : r V) : ∃ j∈S, P.val⊆B j ∨ Disjoint P.val (A j) := by
+      obtain ⟨Q,hQ,hPQ⟩ := (hr V hV).2.2 P.val P.property
+      obtain ⟨j,hj⟩ := mem_iUnion.mp hQ
+      refine ⟨j.val,j.property,?_⟩
+      rcases mem_insert_iff.mp hj with he | he
+      · exact Or.inl (he ▸ hPQ)
+      · have he' : Q=(closure (A j.val))ᶜ := he
+        exact Or.inr (Set.disjoint_left.mpr (fun y hy hyA =>
+          (he' ▸ hPQ hy) (subset_closure hyA)))
+    choose pick hp hcompat using hchoose
+    letI : Countable (r V) := (hr V hV).2.1.to_subtype
+    refine ⟨range pick,?_,Set.countable_range _,?_⟩
+    · rintro j ⟨P,rfl⟩
+      exact hp P
+    · intro i hi
+      have hUV : Refines (U i) V := fun P hP =>
+        ⟨P,mem_iUnion.mpr ⟨⟨i,hi⟩,hP⟩,Subset.rfl⟩
+      obtain ⟨P,hP,hsub⟩ := hm (U i) V (hU i) hV hUV (W i) (hW i)
+      refine ⟨pick ⟨P,hP⟩,⟨⟨P,hP⟩,rfl⟩,?_⟩
+      rcases hcompat ⟨P,hP⟩ with h | h
+      · exact Or.inl (hsub.trans h)
+      · exact Or.inr (h.mono_left hsub)
+  · exact ⟨∅,empty_subset _,Set.countable_empty,fun i hi => False.elim (hs ⟨i,hi⟩)⟩
+
+#print axioms monotone_lindelof_trace
+#print axioms monotone_pair_compression
+end MonotoneCompression
