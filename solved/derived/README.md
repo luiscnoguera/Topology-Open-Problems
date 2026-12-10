@@ -55,3 +55,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Compact Lawson models](SourceOrbits/README.md): seven new verified theorems deriving lower witnesses and orbit separability from a compact second-countable meet-compatible Lawson model, CI [48444425452](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48444425452). P1011(c) special case, not general resolution.
 
 - [Open perfect AC counterexample](CompactApprox/README.md#sharp-failure-of-ac-lifting-even-for-open-perfect-maps-verified): explicit sequential fan × compact convergent sequence is WAC but not AC; projection is open perfect onto AC space, ten new verified lemmas, CI [48445105802](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48445105802).
+
+- [Concrete idempotents](SourceOrbits/README.md): actual compact second-countable Lawson idempotent semilattice case, CI 48445401606.
+- [Minimal rectangles](RelationalCertificates/README.md): five verified results for P22 (published Gruenhage mechanism); CI 48446470147.
