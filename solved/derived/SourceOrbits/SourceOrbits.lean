@@ -620,3 +620,46 @@ theorem countable_lower_of_local_compact [SecondCountableTopology E]
 #print axioms compact_meet_min
 #print axioms countable_lower_of_local_compact
 end LowerCertificate
+
+
+namespace InverseFiber
+section IdealCompression
+open Set Topology
+variable {S : Type u} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
+
+/-- Countable compression by right translations, without requiring
+the parameter to lie below the source of the element. -/
+theorem dense_right_ideals (D : InverseData S) (J : Set S)
+    (hJ : ∀ x : S, source D x ∈ closure J) :
+    Dense (⋃ d : J, (fun x : S => x*d.val) '' (univ : Set S)) := by
+  intro x
+  have hx : x ∈ closure ((fun d : S => x*d) '' J) :=
+    image_closure_subset_closure_image (continuous_const.mul continuous_id)
+      ⟨source D x,hJ x,regular_right D x⟩
+  apply closure_mono _ hx
+  rintro z ⟨d,hd,rfl⟩
+  exact mem_iUnion.mpr ⟨⟨d,hd⟩,x,mem_univ _,rfl⟩
+
+/-- Exact separability reduction to countably many principal right
+translation images. The backward implication uses dense observations;
+the forward implication uses continuity. -/
+theorem separable_iff_translation_images (D : InverseData S)
+    (J : Set S) (hcount : J.Countable)
+    (hJ : ∀ x : S, source D x ∈ closure J) :
+    RelSep (univ : Set S) ↔
+      ∀ d ∈ J, RelSep ((fun x : S => x*d) '' (univ : Set S)) := by
+  constructor
+  · intro h d _
+    exact relSep_image (fun x => x*d) (continuous_id.mul continuous_const) _ h
+  · intro h
+    letI : Countable J := hcount.to_subtype
+    let F : J → Set S := fun d => (fun x : S => x*d.val) '' (univ : Set S)
+    obtain ⟨W,_,hW,hcl⟩ := relSep_iUnion F (fun d => h d.val d.property)
+    refine ⟨W,subset_univ _,hW,?_⟩
+    intro x _
+    exact (closure_minimal hcl isClosed_closure) (dense_right_ideals D J hJ x)
+
+end IdealCompression
+#print axioms dense_right_ideals
+#print axioms separable_iff_translation_images
+end InverseFiber
