@@ -1813,7 +1813,9 @@ theorem closed_good : IsClosed {x : I → M | Good x} := by
   let U (i : I) := (fun x : I → M => x i) ⁻¹' {m | UnitVal m}
   let Z (i : I) := (fun x : I → M => x i) ⁻¹' {M.zero}
   have hU (i : I) : IsClosed (U i) := (isClosed_discrete _).preimage (continuous_apply i)
-  have hL (i : I) : IsClosed (U i)ᶜ := (isClosed_discrete {m : M | ¬ UnitVal m}).preimage (continuous_apply i)
+  have hL (i : I) : IsClosed (U i)ᶜ := by
+    have ho : IsOpen (U i) := (isOpen_discrete _).preimage (continuous_apply i)
+    exact ho.isClosed_compl
   have hZ (i : I) : IsClosed (Z i) := (isClosed_discrete _).preimage (continuous_apply i)
   have he : {x : I → M | Good x} =
       (⋂ i, U i) ∪ ((⋂ i, (U i)ᶜ) ∩ ⋂ i, ⋂ j, ⋂ (_ : i≠j), Z i ∪ Z j) := by
@@ -2027,4 +2029,148 @@ theorem P1011d_fragmentation (hI : ¬ (univ : Set I).Countable) :
 #print axioms cube_not_fragmented
 #print axioms central_fragmented
 #print axioms P1011d_fragmentation
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology
+
+theorem discreteDistance_lsc {X : Type*} [TopologicalSpace X] [T2Space X] :
+    LowerSemicontinuous (fun p : X × X => discreteDistance p.1 p.2) := by
+  classical
+  apply lowerSemicontinuous_iff_isOpen_preimage.mpr
+  intro r
+  by_cases h0 : r < 0
+  · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r = univ := by
+      ext p
+      simp only [mem_preimage,mem_Ioi,mem_univ,iff_true,discreteDistance]
+      split <;> linarith
+    rw [he]
+    exact isOpen_univ
+  · by_cases h1 : r < 1
+    · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r =
+          {p : X × X | p.1=p.2}ᶜ := by
+        ext p
+        by_cases h : p.1=p.2 <;> simp [discreteDistance,h,h0,h1]
+      rw [he]
+      exact (isClosed_eq continuous_fst continuous_snd).isOpen_compl
+    · have he : (fun p : X × X => discreteDistance p.1 p.2) ⁻¹' Ioi r = ∅ := by
+        ext p
+        by_cases h : p.1=p.2 <;> simp [discreteDistance,h,h0,h1]
+      rw [he]
+      exact isOpen_empty
+
+theorem discreteDistance_metric {X : Type*} (x y z : X) :
+    (discreteDistance x y = 0 ↔ x=y) ∧ 0 ≤ discreteDistance x y ∧
+    discreteDistance x y = discreteDistance y x ∧
+    discreteDistance x z ≤ discreteDistance x y + discreteDistance y z := by
+  classical
+  by_cases h : x=y <;> by_cases k : y=z <;> by_cases t : x=z <;>
+    simp_all [discreteDistance,eq_comm]
+
+/-- The usual lower-semicontinuous fragmenting metric criterion for RN
+compacta, witnessed on the actual continuum-indexed counterexample. -/
+theorem P1011d_RN_witness :
+    LowerSemicontinuous (fun p : Central MatrixUnitCube.Index × Central MatrixUnitCube.Index =>
+      discreteDistance p.1 p.2) ∧
+    Fragments (discreteDistance : Central MatrixUnitCube.Index → Central MatrixUnitCube.Index → ℝ) ∧
+    ∀ d : Space MatrixUnitCube.Index → Space MatrixUnitCube.Index → ℝ,
+      (∀ x y, x≠y → 0 < d x y) → ¬ Fragments d := by
+  refine ⟨discreteDistance_lsc,P1011d_fragmentation ?_⟩
+  exact fun h => MatrixUnitCube.index_uncountable (Set.countable_univ_iff.mp h)
+
+#print axioms discreteDistance_lsc
+#print axioms discreteDistance_metric
+#print axioms P1011d_RN_witness
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+
+/-- No coding of the ambient semigroup by reals (binary sequences) is
+injective. This is the cardinal obstruction in the Rosenthal argument. -/
+theorem no_real_code : ¬ ∃ f : Space MatrixUnitCube.Index → MatrixUnitCube.Index,
+    Function.Injective f := by
+  classical
+  rintro ⟨f,hf⟩
+  let code : (MatrixUnitCube.Index → Bool) → MatrixUnitCube.Index := f ∘ units
+  have hinj : Function.Injective code := hf.comp units_closedEmbedding.injective
+  let decode := Function.invFun code
+  have hleft : Function.LeftInverse decode code := Function.leftInverse_invFun hinj
+  let diagonal (i : MatrixUnitCube.Index) := !(decode i i)
+  have he := congrFun (hleft diagonal) (code diagonal)
+  change decode (code diagonal) (code diagonal) = !(decode (code diagonal) (code diagonal)) at he
+  cases h : decode (code diagonal) (code diagonal) <;> simp [h] at he
+
+#print axioms no_real_code
+end PartialPermutationCube
+
+namespace PartialPermutationCube
+open Set Topology
+variable {I : Type*}
+
+/-- Indicator coordinates isolate the two sparse idempotents per site.
+The extra coordinate records the isolated total identity. -/
+def label (i₀ : I) (x : Central I) : Option (I × Bool) → Bool
+  | none => decide (x.val.val i₀ = M.one)
+  | some (i,b) => decide (x.val.val i = if b then M.right else M.left)
+
+theorem label_closedEmbedding (i₀ : I) : IsClosedEmbedding (label i₀) := by
+  classical
+  have closedC : IsClosed {x : Space I | ∀ e : InverseFiber.Idem (Space I), x*e.val=e.val*x} := by
+    have he : {x : Space I | ∀ e : InverseFiber.Idem (Space I), x*e.val=e.val*x} =
+        {x | x*x=x} := Set.ext (fun x => central_iff x)
+    rw [he]
+    exact isClosed_eq (continuous_id.mul continuous_id) continuous_id
+  letI : CompactSpace (Central I) := isCompact_iff_compactSpace.mp closedC.isCompact
+  apply Continuous.isClosedEmbedding
+  · apply continuous_pi
+    intro j
+    have hc (i : I) (m : M) : Continuous (fun x : Central I => decide (x.val.val i=m)) :=
+      (show Continuous (fun z : M => decide (z=m)) from continuous_of_discreteTopology).comp
+        ((eval_cont i).comp continuous_subtype_val)
+    cases j with
+    | none => exact hc i₀ M.one
+    | some p => exact hc p.1 _
+  · intro x y h
+    have ht := congrFun h none
+    change decide (x.val.val i₀=M.one) = decide (y.val.val i₀=M.one) at ht
+    have bits (i : I) (b : Bool) := congrFun h (some (i,b))
+    rcases central_shape x.val x.property with hx | hx
+    · have hy : y.val.val i₀=M.one := by simpa [hx i₀] using ht.symm
+      exact central_detect_point x y i₀ (by rw [hx i₀]; decide) ((hx i₀).trans hy.symm)
+    · rcases central_shape y.val y.property with hy | hy
+      · have he : x.val.val i₀=M.one := by simpa [hy i₀] using ht
+        rcases hx.1 i₀ with hh|hh|hh <;> rw [he] at hh <;> cases hh
+      · apply Subtype.ext
+        apply Subtype.ext
+        funext i
+        have hl := bits i false
+        have hr := bits i true
+        rcases hx.1 i with hx|hx|hx <;> rcases hy.1 i with hy|hy|hy <;>
+          simp_all [label]
+
+theorem label_support (i₀ : I) (x : Central I) :
+    {j | label i₀ x j = true}.Subsingleton := by
+  intro j hj k hk
+  rcases central_shape x.val x.property with h | h
+  · have ho (b : Bool) : M.one ≠ (if b then M.right else M.left) := by cases b <;> decide
+    cases j <;> cases k <;> simp_all [label]
+  · have hnot (j : I) : x.val.val j ≠ M.one := by
+      rcases h.1 j with he|he|he <;> rw [he] <;> decide
+    cases j with
+    | none => simp [label,hnot] at hj
+    | some j =>
+      cases k with
+      | none => simp [label,hnot] at hk
+      | some k =>
+        obtain ⟨i,b⟩ := j
+        obtain ⟨l,c⟩ := k
+        by_cases he : i=l
+        · subst l
+          cases b <;> cases c <;> simp_all [label]
+        · rcases h.2 i l he with h0 | h0
+          · cases b <;> simp [label,h0] at hj
+          · cases c <;> simp [label,h0] at hk
+
+#print axioms label_closedEmbedding
+#print axioms label_support
 end PartialPermutationCube
