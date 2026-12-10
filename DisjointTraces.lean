@@ -220,13 +220,14 @@ theorem kernel_closed_image (p : X → Y) (hp : IsClosedMap p)
     {D : Set X} (hD : LocalKernel D) : LocalKernel (p '' D) := by
   intro y
   let E : Set X := D \ p ⁻¹' {y}
-  have hE : IsClosed E := kernel_closed (kernel_mono hD sdiff_subset)
+  have hE : IsClosed E := kernel_closed (kernel_mono hD (fun _ h => h.1))
   refine ⟨(p '' E)ᶜ,(hp _ hE).isOpen_compl,?_,?_⟩
   · rintro ⟨x,hx,hxy⟩
     exact hx.2 hxy
   · rintro z ⟨x,hx,rfl⟩ hz
-    by_contra hn
-    exact hz ⟨x,⟨hx,hn⟩,rfl⟩
+    by_cases hxy : p x = y
+    · exact hxy
+    · exact False.elim (hz ⟨x,⟨hx,hxy⟩,rfl⟩)
 
 /-- D-spaces descend along continuous closed surjections. Compact
 fibers are not needed for this direction. -/
@@ -270,10 +271,10 @@ theorem D_closedEmbedding (f : Y → X) (hf : IsClosedEmbedding f)
     unfold M
     split_ifs with hx
     · have hh := Classical.choose_spec hx
-      rw [← hh]
-      change Classical.choose hx ∈ f ⁻¹' V (Classical.choose hx)
-      rw [he]
-      exact hself _
+      have hmem : Classical.choose hx ∈ f ⁻¹' V (Classical.choose hx) := by
+        rw [he]
+        exact hself _
+      exact hh ▸ hmem
     · exact hx
   obtain ⟨D,hDK,hcov⟩ := hD M hM hMx
   refine ⟨f ⁻¹' D,?_,?_⟩
