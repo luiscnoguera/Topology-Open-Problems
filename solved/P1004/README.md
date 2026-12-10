@@ -1,6 +1,6 @@
 # P1004 — affirmative uniform ordinal bound
 
-**Status:** internally reviewed mathematical proof and Lean-verified resolution; independent expert review and literature priority remain pending. No novelty or optimality claim. Verified in main at commit c214701fcd307a74f8901e9417d4be1a4a528d13, [CI 48366703183](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183).
+**Status:** internally reviewed mathematical proof and Lean-verified resolution; independent expert review remain pending. No optimality claim. Verified in main at commit c214701fcd307a74f8901e9417d4be1a4a528d13, [CI 48366703183](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183).
 
 ## Statement
 
@@ -37,7 +37,7 @@ Consequently F(xi)=(xi+1)*xi+xi suffices. All operations are ordinal. Swapping f
 
 ## Transfer and scientific limits
 
-P1002 supplies realization examples of all countable ranks. P1003 and Satkiewicz's prior product proof supply the qualitative cover/block construction. The quantitative rank budget is the reusable extraction; see [Satkiewicz 2013](https://arxiv.org/abs/1310.1258), [Bell–Nagórko 2018](https://doi.org/10.2140/agt.2018.18.221) and [Wu–Zhu–Radul 2022](https://doi.org/10.1016/j.topol.2022.108135). This archive is the project's formal resolution, not a claim of peer-reviewed publication, priority or sharpness. Earlier candidate documents are historical.
+P1002 supplies realization examples of all countable ranks. P1003 and Satkiewicz's prior product proof supply the qualitative cover/block construction. The quantitative rank budget is the reusable extraction; see [Satkiewicz 2013](https://arxiv.org/abs/1310.1258), [Bell–Nagórko 2018](https://doi.org/10.2140/agt.2018.18.221) and [Wu–Zhu–Radul 2022](https://doi.org/10.1016/j.topol.2022.108135). This archive is the project's formal resolution, not a claim of peer-reviewed publication or sharpness. Earlier candidate documents are historical.
 
 ## Archived material
 

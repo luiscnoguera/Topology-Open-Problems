@@ -12,7 +12,7 @@ Forward: assign each point a color of some covering family containing it (take t
 
 Backward: take the monochromatic chain components as the family for each color. Different components have no pair at distance <r_i, hence their infimum distance is at least r_i. They cover X and satisfy the diameter constraint. Taking the existential quantifier over D gives exactly W_X(s). If bounds initially vary by family, take their finite maximum.
 
-This graph-language formulation makes the diameter obligation explicit and may simplify a Lean formalization or finite fixed-D search. For a finite metric space with no prescribed D, one color always suffices; numerical tests of finite spaces alone cannot detect transfinite dimension. This is a standard graph-coloring viewpoint, not a novelty claim.
+This graph-language formulation makes the diameter obligation explicit and may simplify a Lean formalization or finite fixed-D search. For a finite metric space with no prescribed D, one color always suffices; numerical tests of finite spaces alone cannot detect transfinite dimension. This is a standard graph-coloring viewpoint.
 
 ## C. Why pointwise ranks do not provide a uniform family bound
 

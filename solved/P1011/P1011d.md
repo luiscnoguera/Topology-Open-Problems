@@ -1,6 +1,6 @@
 # P1011(d): total permutations and singleton partial maps
 
-**Status:** Written ZFC counterexample to each of the six transfer assertions in P1011(d). See below for the Lean boundary. Priority and independent review are open.
+**Status:** Written ZFC counterexample to each of the six transfer assertions in P1011(d). See below for the Lean boundary. Independent review are open.
 
 [Numbered question, P1011(d)](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar). [Banakh–Bokalo's definition](https://www.academia.edu/174286444/On_cardinal_invariants_and_metrizability_of_topological_inverse_semigroups) takes C to be the centralizer of **all idempotents**. A maximal subgroup need not lie in C. This distinction is essential here.
 

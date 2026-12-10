@@ -1,6 +1,6 @@
 # P1008 — negative answer to the vector-space variant
 
-The [Lviv chapter version](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) asks for linear extension of metrics to left-invariant metrics on a free topological group, and additionally asks an analogous question for norms on the free linear space. The following proves the vector-space variant negatively for a four-point compact discrete space, even with additivity alone. The original left-invariant nonabelian question is NOT answered by this theorem. Scientific priority remains unverified.
+The [Lviv chapter version](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) asks for linear extension of metrics to left-invariant metrics on a free topological group, and additionally asks an analogous question for norms on the free linear space. The following proves the vector-space variant negatively for a four-point compact discrete space, even with additivity alone. The original left-invariant nonabelian question is NOT answered by this theorem.
 
 ## Proof
 

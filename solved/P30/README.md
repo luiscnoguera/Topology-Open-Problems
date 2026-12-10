@@ -1,6 +1,6 @@
 # P30 — Lindelöf Aronszajn line without a Souslin subline
 
-**Answer: affirmative in ZFC, from prior published ingredients.** The obstruction argument below has been formally checked; the published construction is not separately formalized. No priority claim.
+**Answer: affirmative in ZFC, from prior published ingredients.** The obstruction argument below has been formally checked; the published construction is not separately formalized.
 
 Original question: Bennett–Lutzer, *Open Problems in Topology II* (2007), Q20 (first), printed p. 6, marginal number 30. [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf).
 

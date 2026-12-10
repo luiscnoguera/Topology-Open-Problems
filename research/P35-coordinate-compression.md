@@ -1,6 +1,6 @@
 # P35 — Pseudocompact groups and double-star compactness
 
-**Status:** Complete written proof candidate (negative answer to existence question); formal verification in progress; independent review and priority not established. Do not count as a fully Lean-verified numbered solution yet.
+**Status:** Complete written proof candidate (negative answer to existence question); formal verification in progress; independent review not established. Do not count as a fully Lean-verified numbered solution yet.
 
 ## Question and conclusion
 
@@ -49,7 +49,7 @@ Countable-coordinate closure turns each finite local obstruction into a countabl
 
 - W.W. Comfort and K.A. Ross, *Pseudocompactness and uniform continuity in topological groups*, Pacific J. Math. 16 (1966), 483–496, [paper](https://msp.org/pjm/1966/16-3/pjm-v16-n3-p08-s.pdf).
 - S. Grekas and S. Mercourakis, *On the measure theoretic structure of compact groups*, Trans. Amer. Math. Soc. 350 (1998), 2779–2796, Theorem 1.1 and Proposition 1.8, [DOI](https://doi.org/10.1090/S0002-9947-98-02182-5). Proposition 1.8 explicitly supplies both the product map and preservation of compact Gδ sets.
-- D. Dikranjan, *Countably compact groups satisfying the open mapping theorem*, Topology Appl. 98 (1999), 81–129, section 5, records the problem as open at that time. This is not evidence of its current open status. Priority search and independent review remain necessary.
+- D. Dikranjan, *Countably compact groups satisfying the open mapping theorem*, Topology Appl. 98 (1999), 81–129, section 5, records the problem as open at that time. This is not evidence of its current open status. Independent review remains necessary.
 
 ## Lean status
 

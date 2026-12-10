@@ -1,6 +1,6 @@
 # Observation topology — exact reconstruction by relational tests
 
-This is a formal reconstruction of the classical topological basis and Kuratowski closure axioms, not a claim of novelty or an algorithm deciding arbitrary topology problems.
+This is a formal reconstruction of the classical topological basis and Kuratowski closure axioms, not an algorithm deciding arbitrary topology problems.
 
 Take a set X and a family T of subsets, interpreted as tests/observations. Define C_T(A)={x: for every U∈T with x∈U, there is y∈U∩A}. For any family T the operator is extensive, monotone and idempotent. It preserves the empty set exactly when T covers X. It preserves binary unions exactly when T satisfies local meet: whenever x∈U∩V for U,V∈T, some W∈T contains x and lies inside U∩V.
 

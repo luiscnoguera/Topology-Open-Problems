@@ -1,6 +1,6 @@
 # P20 — Bernstein integer-fiber construction
 
-Status: complete written argument in ZFC using the classical Bernstein-set theorem; Lean topological realization verified. No claim of novelty or priority. The authors' book question (printed P20, Q12; [draft](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf), different marginal number) asks for a nonmetrizable Lindelöf LOTS with a countable rectangular open cover of its off-diagonal.
+Status: complete written argument in ZFC using the classical Bernstein-set theorem; Lean topological realization verified. The authors' book question (printed P20, Q12; [draft](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf), different marginal number) asks for a nonmetrizable Lindelöf LOTS with a countable rectangular open cover of its off-diagonal.
 
 Prior ingredients: Bennett–Lutzer, *Off-diagonal metrization theorems*, Topology Proceedings 22 (1997), 37–58, [Lemma 3.5 and Example 3.6](https://topology.nipissingu.ca/tp/reprints/v22/tp22103.pdf); Bennett–Lutzer, *Recent developments in the topology of ordered spaces*, 2002, [Example 5.16(b)](https://www.math.wm.edu/~lutzer/drafts/PragueSurveyFinal.pdf), uses a Bernstein set and integer lexicographic fibers to construct a Lindelöf nonmetrizable LOTS. The former gives the rectangular-cover mechanism. We combine these published ingredients on the same construction over R.
 

@@ -8,4 +8,4 @@ Gruenhage proves the conclusion for every monotonically compact LOTS, without th
 
 Reference: Gary Gruenhage, *Monotonically compact and monotonically Lindelöf spaces*, Questions and Answers in General Topology 26 (2008), 121–130, [author's paper](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf). See also [Monotonically compact T2-spaces are metrizable](https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf).
 
-Status: SOLVED-ZFC, prior published result. No Lean reconstruction yet and no novelty claim. Research connection: monotone refinement operators and ordered-cover certificates.
+Status: SOLVED-ZFC, prior published result. No Lean reconstruction yet. Research connection: monotone refinement operators and ordered-cover certificates.

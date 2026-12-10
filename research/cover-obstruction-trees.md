@@ -6,7 +6,7 @@ P1002 and P1003 are a particularly useful solved pair, since they share the exac
 
 For a metric space X, a finite increasing sequence of positive integral scales s=(r_1,...,r_k) is feasible if there are k families of subsets covering X, with each family uniformly bounded in diameter and its distinct members separated by distance greater than r_i. Bounds may depend on the scales and the family, but not on individual members. Write W_X(s) for feasibility.
 
-Define the obstruction tree T_X to contain the strictly increasing finite sequences for which W_X(s) fails, plus the empty root. This is a standard kind of covering-tree representation, related to the work of Radul and Satkiewicz, not a priority claim.
+Define the obstruction tree T_X to contain the strictly increasing finite sequences for which W_X(s) fails, plus the empty root. This is a standard kind of covering-tree representation, related to the work of Radul and Satkiewicz.
 
 ## Elementary equivalence
 
@@ -34,11 +34,11 @@ Sources: [Lviv chapter](https://www.academia.edu/121845275/Problems_from_the_Lvi
 
 ## Follow-up: explicit candidate ordinal bound
 
-The proposed task above now has a [written candidate proof](p1004-ordinal-product-bound.md). Satkiewicz's Sections 1.1–1.2 already establish the rank comparison, and his Theorem 7 supplies the consecutive-block construction. The follow-up makes the ordinal descent quantitative. See also [alternative abstractions and counterexamples](alternative-abstractions.md). The literature status and scientific priority of P1004 remain under investigation.
+The proposed task above now has a [written candidate proof](p1004-ordinal-product-bound.md). Satkiewicz's Sections 1.1–1.2 already establish the rank comparison, and his Theorem 7 supplies the consecutive-block construction. The follow-up makes the ordinal descent quantitative. See also [alternative abstractions and counterexamples](alternative-abstractions.md). The literature status of P1004 remain under investigation.
 
 ## Follow-up (2026-12-09)
 
-The exact root-rank normalization, a rectangular-cover composition lemma and an ordinal-decreasing block scheduler are developed in [P1004-block-rank.md](P1004-block-rank.md). The argument gives a candidate explicit uniform bound, not just a research proposal. Satkiewicz already introduced the increasing obstruction tree and the successive-block mechanism in his 2013 preprint (Sections 1.2 and 2.2). Our candidate quantifies that mechanism; priority and formal verification are pending.
+The exact root-rank normalization, a rectangular-cover composition lemma and an ordinal-decreasing block scheduler are developed in [P1004-block-rank.md](P1004-block-rank.md). The argument gives a candidate explicit uniform bound, not just a research proposal. Satkiewicz already introduced the increasing obstruction tree and the successive-block mechanism in his 2013 preprint (Sections 1.2 and 2.2). Our candidate quantifies that mechanism; formal verification are pending.
 
 ## Research update — 2026-12-09
 

@@ -29,4 +29,4 @@ Conversely assume the stated metric exists. At any original scale r>0 choose a u
 
 [Lean source](LinearNagata.lean), final theorem NagataCertificates.P1007_metric_characterization, [CI 48380853882](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882) at commit 4b44350401f1702a1dbdc80ef4d69ca3eed9d432. Fifteen printed audits passed; twelve inherited from P1006 and three new ones (grow_linear_hierarchy, linear_hierarchy and P1007_metric_characterization). No sorryAx. The new results depend only on propext, Classical.choice, Quot.sound. Reproduce from root: lake build P1004; lake env lean -DwarningAsError=true solved/P1007/LinearNagata.lean.
 
-Status: previously addressed in literature; an alternative coarse metric characterization formally proved in this project. No claim of priority, topological remetrization or peer review.
+Status: previously addressed in literature; an alternative coarse metric characterization formally proved in this project., topological remetrization or peer review.

@@ -1,6 +1,6 @@
 # Problem 31 — affirmative implication
 
-**Status:** project-developed proof of the stated implication, with verified Lean structural theorem and written crosswalk to the original tree terminology. Priority and independent review are not established.
+**Status:** project-developed proof of the stated implication, with verified Lean structural theorem and written crosswalk to the original tree terminology. Independent review are not established.
 
 ## Original question
 

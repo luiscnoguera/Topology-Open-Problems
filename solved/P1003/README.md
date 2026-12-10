@@ -4,4 +4,4 @@
 
 [Complete mathematical proof](proof.md) · [Lean formalization](PropertyCBridge.lean) · [Verification](verification.md)
 
-**Extraction:** exact equivalence of finite-scale obstruction accessibility with real-sequence asymptotic property C, and block composition. The published result is not a novelty claim.
+**Extraction:** exact equivalence of finite-scale obstruction accessibility with real-sequence asymptotic property C, and block composition. The original result is published.

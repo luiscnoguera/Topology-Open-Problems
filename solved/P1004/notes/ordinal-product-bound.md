@@ -1,6 +1,6 @@
 # P1004 — candidate uniform ordinal bound for products
 
-Date: 2026-12-09. Status: complete proposed mathematical argument, awaiting independent review and Lean formalization. Literature priority and the current external status of P1004 remain unverified. This is not an announcement of a new established solution.
+Date: 2026-12-09. Status: complete proposed mathematical argument, awaiting independent review and Lean formalization. the current external status of P1004 remain unverified. This is not an announcement of a new established solution.
 
 ## 1. Statement and prior art
 

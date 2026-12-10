@@ -1,10 +1,10 @@
 # P26 — Weak perfection is hereditary in GO-spaces
 
-**Status:** complete affirmative proof in the defining convex-basis formulation, verified in Lean. No additional mathematical hypotheses or set-theoretic axioms beyond classical logic. Priority and independent mathematical review remain unverified.
+**Status:** complete affirmative proof in the defining convex-basis formulation, verified in Lean. No additional mathematical hypotheses or set-theoretic axioms beyond classical logic. independent mathematical review remain unverified.
 
 ## Original question
 
-Bennett–Lutzer, *Selected ordered space problems*, Chapter 1 of *Open Problems in Topology II* (2007), Question 17, printed p. 6, marginal number 26: does every subspace of a weakly perfect GO-space inherit weak perfection? [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf). Bennett–Hosobuchi–Lutzer, *Weakly Perfect Generalized Ordered Spaces*, Houston J. Math. 26 (2000), 609–626, [paper](https://www.math.wm.edu/~lutzer/papers/wkperfhouston.pdf), explicitly asks the general hereditary question. The limited literature search did not establish priority.
+Bennett–Lutzer, *Selected ordered space problems*, Chapter 1 of *Open Problems in Topology II* (2007), Question 17, printed p. 6, marginal number 26: does every subspace of a weakly perfect GO-space inherit weak perfection? [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf). Bennett–Hosobuchi–Lutzer, *Weakly Perfect Generalized Ordered Spaces*, Houston J. Math. 26 (2000), 609–626, [paper](https://www.math.wm.edu/~lutzer/papers/wkperfhouston.pdf), explicitly asks the general hereditary question.
 
 A space is weakly perfect when every closed C has an ambient G-delta subset D with closure D=C. A GO-space is a Hausdorff linearly ordered space with a convex open base. Strict rays are open: if x>a, choose a convex open neighborhood of x avoiding a; convexity forces it into (a,infinity), and similarly for left rays. In fact T1 plus the convex-base premise suffices here. The property of having a convex open base is inherited by arbitrary subspaces with the restricted order.
 
@@ -53,4 +53,4 @@ Taking f to be the inclusion of any subspace of a weakly perfect GO-space proves
 
 ## Common certificate mechanism
 
-Maximal compatible carriers + ordered bracketing + finite-level exception control. Individual density constraints need not share a point in the subspace. Instead the missing common witness is repaired by a union of disjointly carried point samples whose exceptional traces are finite unions at each test level. This is a concrete new application of the project's framework, not a universal foundational axiom. Independent review and literature priority should precede a publication claim.
+Maximal compatible carriers + ordered bracketing + finite-level exception control. Individual density constraints need not share a point in the subspace. Instead the missing common witness is repaired by a union of disjointly carried point samples whose exceptional traces are finite unions at each test level. This is a concrete new application of the project's framework, not a universal foundational axiom. Independent review should precede a publication claim.

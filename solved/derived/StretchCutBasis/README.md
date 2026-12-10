@@ -4,4 +4,4 @@ The verified cut-basis transfer admits a distortion parameter S>=0. With the sam
 
 A spanning tree on a finite terminal set supplies root-path indicators and edge lengths; the stretch is max d_tree(a,b)/d_A(a,b). The scalar expansion telescopes along root paths. This is a mathematical application of the certificate, not a separately audited graph theorem. Convex combinations of such tree certificates may reduce the aggregate distortion; no universal stretch independent of A has been proved.
 
-[Lean](StretchCutBasis.lean) · [CI 48402238124](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48402238124), commit 6be6d9372c5851522b3c37d5cd1b36cd8c36c805, three audits, only propext, Classical.choice and Quot.sound; no sorryAx. Partial comparison, no full P1010 resolution or priority claim.
+[Lean](StretchCutBasis.lean) · [CI 48402238124](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48402238124), commit 6be6d9372c5851522b3c37d5cd1b36cd8c36c805, three audits, only propext, Classical.choice and Quot.sound; no sorryAx. Partial comparison, no full P1010 resolution.

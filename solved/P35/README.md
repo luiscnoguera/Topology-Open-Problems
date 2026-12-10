@@ -1,6 +1,6 @@
 # P35 — Pseudocompact groups and double-star compactness
 
-**Status:** Complete written negative answer in ZFC, with central product theorem and continuous-image transfer verified in Lean. The application to general groups uses the two explicitly cited external classical theorems; not a fully internal formalization of the entire original question. Independent review and priority remain unverified.
+**Status:** Complete written negative answer in ZFC, with central product theorem and continuous-image transfer verified in Lean. The application to general groups uses the two explicitly cited external classical theorems; not a fully internal formalization of the entire original question. Independent review remain unverified.
 
 ## Question and conclusion
 
@@ -49,7 +49,7 @@ Countable-coordinate closure turns each finite local obstruction into a countabl
 
 - W.W. Comfort and K.A. Ross, *Pseudocompactness and uniform continuity in topological groups*, Pacific J. Math. 16 (1966), 483–496, [paper](https://msp.org/pjm/1966/16-3/pjm-v16-n3-p08-s.pdf).
 - S. Grekas and S. Mercourakis, *On the measure theoretic structure of compact groups*, Trans. Amer. Math. Soc. 350 (1998), 2779–2796, Theorem 1.1 and Proposition 1.8, [DOI](https://doi.org/10.1090/S0002-9947-98-02182-5). Proposition 1.8 explicitly supplies both the product map and preservation of compact Gδ sets.
-- D. Dikranjan, *Countably compact groups satisfying the open mapping theorem*, Topology Appl. 98 (1999), 81–129, section 5, records the problem as open at that time. This is not evidence of its current open status. Priority search and independent review remain necessary.
+- D. Dikranjan, *Countably compact groups satisfying the open mapping theorem*, Topology Appl. 98 (1999), 81–129, section 5, records the problem as open at that time. This is not evidence of its current open status. Independent review remains necessary.
 
 ## Lean status
 
@@ -57,4 +57,4 @@ Experimental branch chapter2-relational-certificates, module RelationalCertifica
 
 ### Final Gδ image bridge (verified)
 
-[CI 48485761909](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485761909) SUCCESS, job 148944113023, branch commit `951dfeb62b049f2f24074b3cf83f58ba3c571f66`, blob `62138c4e1c8dbcf042e4e5bc880c4a97f85b6e9c`, archived verbatim in main `8a1cdad830146084dc9f77a014936d6fbc86fbc2`. Four additional audited declarations: `fiber_closed`, `fiber_gdelta`, `trace_of_gdelta_image`, `twoStar_of_gdelta_image`. All thirteen CoordinateCompression audits use only standard Lean axioms. This formally connects compact Gδ-preserving product maps and Gδ-dense subsets to the product theorem and continuous image transfer. The classical group completion and compact-group representation theorems remain explicit external inputs; no full internal group theorem or priority claim.
+[CI 48485761909](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485761909) SUCCESS, job 148944113023, branch commit `951dfeb62b049f2f24074b3cf83f58ba3c571f66`, blob `62138c4e1c8dbcf042e4e5bc880c4a97f85b6e9c`, archived verbatim in main `8a1cdad830146084dc9f77a014936d6fbc86fbc2`. Four additional audited declarations: `fiber_closed`, `fiber_gdelta`, `trace_of_gdelta_image`, `twoStar_of_gdelta_image`. All thirteen CoordinateCompression audits use only standard Lean axioms. This formally connects compact Gδ-preserving product maps and Gδ-dense subsets to the product theorem and continuous image transfer. The classical group completion and compact-group representation theorems remain explicit external inputs; no full internal group theorem.

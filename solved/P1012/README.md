@@ -1,6 +1,6 @@
 # P1012 — ordinal plank counterexample
 
-Status: INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); literature priority and independent review remain unverified.
+Status: INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); independent review remain unverified.
 
 Source: [Lviv seminar chapter](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar), question 1012: a countably compact weak AC space that is not AC. For Hausdorff spaces weak AC is the compact closed-set test (k-space); AC means one-step compact approximation (k'-space). See the verified CompactApprox module on main.
 
@@ -17,6 +17,6 @@ All spaces have the subspace topology of the ordinal product and are Hausdorff (
 
 The mechanism is an exact two-stage compact approximation of A at c: all noncorner points of the top row belong to C(A) via the compact vertical sequences, and c is in the compact top-row closure of those points. The single-step obstruction arises from the countable supremum of bounds below omega_1. This uses the same budget-and-composition reasoning as the ordinal rank and compact witness modules, with distinct quantifier roles for countable versus arbitrary compact approximations.
 
-Related literature search found [Closed embeddings of spaces and groups into pseudocompact k_R-groups](https://doi.org/10.1007/s10474-026-01602-1), Theorem 8.1 (omega-bounded spaces of weight <= omega_1 are k-spaces). This corroborates the WAC route but is not needed for the direct proof. No matching prior solution of P1012 was located in the limited search; that is not evidence of priority.
+Related literature search found [Closed embeddings of spaces and groups into pseudocompact k_R-groups](https://doi.org/10.1007/s10474-026-01602-1), Theorem 8.1 (omega-bounded spaces of weight <= omega_1 are k-spaces). This corroborates the WAC route but is not needed for the direct proof. No matching prior solution of P1012 was located in the limited search; that is not evidence.
 
 Formal source: [OrdinalPlank.lean](OrdinalPlank.lean). P1012_countably_compact_candidate states the explicit countable-open-cover property, weak AC and non-AC for the concrete subtype. [CI 48410176338](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338), commit 80b669f198b125c87c96f7aab2478e6d030b5d08. Six ordinal-plank audits, five inherited compact-approximation audits; only propext, Classical.choice, Quot.sound. No sorryAx. exact_two_steps proves Step(A)=X\\{corner} and Step(Step(A))=X.

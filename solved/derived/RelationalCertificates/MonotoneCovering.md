@@ -2,7 +2,7 @@
 
 ## Provenance and exact scope
 
-Printed chapter 1, Questions 8 (four parts) and 9, pp.4–5 of *Open Problems in Topology II* (2007), [publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf). The key published result is G. Gruenhage, *Monotonically compact and monotonically Lindelöf spaces*, Questions Answers Gen. Topology 26 (2008), 121–130, [Theorem 5.1](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf): every first-countable Lindelöf GO-space is monotonically Lindelöf (mL). This is a reconstruction using published ingredients, not a claim of priority.
+Printed chapter 1, Questions 8 (four parts) and 9, pp.4–5 of *Open Problems in Topology II* (2007), [publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf). The key published result is G. Gruenhage, *Monotonically compact and monotonically Lindelöf spaces*, Questions Answers Gen. Topology 26 (2008), 121–130, [Theorem 5.1](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf): every first-countable Lindelöf GO-space is monotonically Lindelöf (mL). This is a reconstruction using published ingredients, not a claim.
 
 ## Shared implications
 

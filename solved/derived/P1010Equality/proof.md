@@ -1,12 +1,12 @@
 # P1010 / Repovš–Zarichnyi Question 5.1 — finite separation
 
-This project-developed, Lean-verified proof gives a negative answer to the equality conjecture in Repovš–Zarichnyi (2012), Question 5.1 (https://arxiv.org/abs/1207.2952). The original Lviv P1010 asks more broadly to compare the constants. This proof establishes strict inequality for one compact pair, not a universal comparison in either direction. No priority claim.
+This project-developed, Lean-verified proof gives a negative answer to the equality conjecture in Repovš–Zarichnyi (2012), Question 5.1 (https://arxiv.org/abs/1207.2952). The original Lviv P1010 asks more broadly to compare the constants. This proof establishes strict inequality for one compact pair, not a universal comparison in either direction.
 
 ## Metric pair
 
 Let A={e0,e1,e2,e3} be the four vertices of the probability simplex in R^4. Let X consist of A and the six edge midpoints mij=(ei+ej)/2, i<j. Use d(x,y)=||x-y||_1/2. On A all distinct distances are 1. On X they are 1/2 if the corresponding supports intersect and the points are distinct, and 1 if disjoint.
 
-The scalar extension E(f)(mij)=(f(i)+f(j))/2, with E(f)(ei)=f(i), is linear. For any x,y, subtract their common coordinate masses; the positive and negative masses are both d(x,y). Since the oscillation of f on A equals its Lipschitz seminorm, |E(f)(x)-E(f)(y)|<=Lip(f)d(x,y). Restriction forces the optimal scalar constant to be 1.
+The scalar extension E(f)(mij)=(f(i)+f(j))/2, with E(f)(ei)=f(i), is linear. For any x,y, subtract their common coordinate masses; the positive and negative masses are both d(x,y). Since the oscillation of f on A equals its Lipschitz seminorm |E(f)(x)-E(f)(y)|<=Lip(f)d(x,y). Restriction forces the optimal scalar constant to be 1.
 
 ## Exact lower bound for pseudometrics
 
@@ -75,4 +75,4 @@ The optimal pseudometric extension constant of this pair is exactly 15/14. The e
 
 For each of seven cut inputs the integer table qNat(i,x,y)=28 U(cut_i)(x,y) satisfies nonnegativity, diagonal zero, symmetry, triangle inequalities and restriction, all checked in Lean by finite decidable arithmetic. Therefore U(p) is a nonnegative combination of pseudometrics and restricts correctly for every p. Every coefficient is nonnegative, and for p<=d4, U(p)(x,y)<=sum_k c_{xy,k}/28. The verified integer inequality sum_k c_{xy,k}<=15*dist2(x,y), where dist2=2 dist10, gives U(p)<=15/14 dist10. The previous lower certificate proves optimality. No floating point arithmetic is used in the proof.
 
-[CI 48395155343](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48395155343), commit f937b37d928b5aa2cd496473ea9d65613cfbcdaa, ten printed audits including exact_kernel_constant, no sorryAx. The exact values are lambda=1 and Lambda=15/14. This resolves the equality conjecture negatively, but not the universal comparison in P1010. Priority remains unverified.
+[CI 48395155343](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48395155343), commit f937b37d928b5aa2cd496473ea9d65613cfbcdaa, ten printed audits including exact_kernel_constant, no sorryAx. The exact values are lambda=1 and Lambda=15/14. This resolves the equality conjecture negatively, but not the universal comparison in P1010.

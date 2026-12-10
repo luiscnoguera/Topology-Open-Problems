@@ -8,7 +8,7 @@ The cited preprint, Proposition 2.3 and Theorem 2.4, provides an affirmative con
 
 The earlier colored sets meeting a later set are absorbed into it. A laminar family has the property that any two intersecting members are comparable by inclusion. Absorption preserves this nesting condition for old-to-new comparisons. If old mesh <=D, absorption enlarges mesh by at most 2D and reduces separation by at most 2D. This is closely related to the verified saturation operation for metric unions.
 
-The new branch nagata-laminar-certificates tests absorb_laminar, absorb_metric and hierarchical_nagata. The last theorem reconstructs an integer metric from a finite-color hierarchy under explicit cofinality, zero-level separation, one-level enlargement and nesting hypotheses. The pigeonhole step identifies two of n+2 points in the same color; nesting then establishes the Nagata inequality. These are extractions, not yet the complete construction from asdim or properness formalization. No priority claim.
+The new branch nagata-laminar-certificates tests absorb_laminar, absorb_metric and hierarchical_nagata. The last theorem reconstructs an integer metric from a finite-color hierarchy under explicit cofinality, zero-level separation, one-level enlargement and nesting hypotheses. The pigeonhole step identifies two of n+2 points in the same color; nesting then establishes the Nagata inequality. These are extractions, not yet the complete construction from asdim or properness formalization.
 
 The next missing bridge is to build an infinite hierarchy of colored covers from finite asdim and verify the net/properness step. This is a promising calibration problem, unlike claiming a new open-problem resolution when a literature proof already exists.
 

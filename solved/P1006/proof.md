@@ -2,7 +2,7 @@
 
 ## Statement and attribution
 
-The accessible [Lviv chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) labels the question 1006: if a proper metric space X has asdim X <= n, must it be coarsely equivalent to a proper metric space with Nagata's property N2_n? [Higes–Mitra (2008)](https://arxiv.org/abs/0812.1641) give an affirmative proof of the general coarse metric construction and cite book problem 1400. We use P1006 as the chapter-version identifier and retain the numbering discrepancy pending comparison with the printed edition. This is a reconstruction of a known affirmative result, not a novelty claim.
+The accessible [Lviv chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) labels the question 1006: if a proper metric space X has asdim X <= n, must it be coarsely equivalent to a proper metric space with Nagata's property N2_n? [Higes–Mitra (2008)](https://arxiv.org/abs/0812.1641) give an affirmative proof of the general coarse metric construction and cite book problem 1400. We use P1006 as the chapter-version identifier and retain the numbering discrepancy pending comparison with the printed edition. This is a reconstruction of a known affirmative result.
 
 The Lean hypothesis ColoredCovers X n is the standard finite-color characterization of asdim <= n: for every r>0 there are n+1 families of r-separated subsets, a common mesh bound and a cover of X. The common mesh is equivalent to a bound per family since there are finitely many colors. Weak separation at r and strict separation are equivalent as quantified covering properties by increasing the requested radius.
 
@@ -22,6 +22,6 @@ The Lean hypothesis ColoredCovers X n is the standard finite-color characterizat
 
 ## Formal verification
 
-[Lean source](NagataCertificates.lean) · [CI 48378936663](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663), commit bce2d38c94f0984d5b1bf02bac975f1b36314bb5. Twelve audited theorems, none dependent on sorryAx; absorb_laminar has no axioms, the others use only propext, Classical.choice and Quot.sound. Final theorem NagataCertificates.proper_nagata_target constructs a subset Z, explicit MetricSpace Z and ProperSpace instance, Nagata inequality, coarse control and inverse identities. The written definition crosswalk above identifies the original statement. No peer-review or novelty claim.
+[Lean source](NagataCertificates.lean) · [CI 48378936663](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663), commit bce2d38c94f0984d5b1bf02bac975f1b36314bb5. Twelve audited theorems, none dependent on sorryAx; absorb_laminar has no axioms, the others use only propext, Classical.choice and Quot.sound. Final theorem NagataCertificates.proper_nagata_target constructs a subset Z, explicit MetricSpace Z and ProperSpace instance, Nagata inequality, coarse control and inverse identities. The written definition crosswalk above identifies the original statement. No peer-review claim.
 
 Reproduce from repository root: lake build P1004; lake env lean -DwarningAsError=true solved/P1006/NagataCertificates.lean.

@@ -1,6 +1,6 @@
 # P27 — Lindelöf GO-spaces with a small diagonal and p-embedding
 
-**Status:** affirmative written reduction in ZFC; central new bridge machine-verified; final metrization uses two classical published results, not formalized here. Priority and independent review pending.
+**Status:** affirmative written reduction in ZFC; central new bridge machine-verified; final metrization uses two classical published results, not formalized here. Independent review pending.
 
 ## Original question
 
@@ -28,8 +28,8 @@ Let X be a GO-space with linear order <, topology τ, Lindelöf and small diagon
 
 Seven audited declarations: countable_separation, separated_intervals_countable, countable_cut_probes, countable_ray_certificates, uncountable_ray_crossing, ray_crossing_smallDiag, P27_order_topology. All use only propext, Classical.choice, Quot.sound. P27_order_topology proves small diagonal and Lindelöf in the coarser order topology. Steps 1–5 verified; standard GO axioms supply ConvexLocal, and the small diagonal definition using arbitrary uncountable sets is equivalent in ZFC to the omega-one formulation. Step 6 is an explicit literature bridge, not a Lean theorem.
 
-## Sources and priority
+## Sources
 
 - [Bennett–Lutzer (1997), Thm 4.1](https://doi.org/10.4064/fm-153-2-99-123), [author PDF](https://www.math.wm.edu/~lutzer/papers/SmallDiagonal.pdf).
 - [Bennett–Lutzer survey (2002), Thm 5.1(b'), Question 5.6](https://www.math.wm.edu/~lutzer/drafts/PragueSurveyFinal.pdf).
-- [Gruenhage, Spaces having a small diagonal, arXiv:math/9910153 (1999)](https://arxiv.org/pdf/math/9910153), p.10 remark after Proposition 3.1 attributes the general Lindelöf suborderable G-delta conclusion to Bennett–Lutzer. However, the 2002 survey and 2007 problem collection still ask the exact p-embedding question. This earlier attribution makes novelty uncertain; we do not claim to have located an explicit earlier publication of the exact solution, nor claim originality. The argument above proves the central implication directly independently of the remark.
+- [Gruenhage, Spaces having a small diagonal, arXiv:math/9910153 (1999)](https://arxiv.org/pdf/math/9910153), p.10 remark after Proposition 3.1 attributes the general Lindelöf suborderable G-delta conclusion to Bennett–Lutzer. However, the 2002 survey and 2007 problem collection still ask the exact p-embedding question. The earlier attribution is relevant to the exact implication. The argument above proves the central implication directly independently of the remark.

@@ -6,4 +6,4 @@ Conversely in a compact LOTS, enlarge E by immediate predecessors and successors
 
 In the lexicographic triple of P18, rational base coordinates and all endpoint fibers form a countable core: nontrivial convex open sets either meet two different base coordinates or lie in endpoint fibers. A neighborhood of a nonmiddle point in a nonendpoint fiber contains another base coordinate. The middle fiber points are uncountably many isolated points, so the space is not separable. The proof P18_from_core does not use the earlier explicit D.
 
-[Lean](UnifiedOrderedWitnesses.lean) · [CI 48434394972](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48434394972) at e8f01fdf425a660341dda9e88bacb1ed7c8bdb43. Four new audited theorems, standard axioms only, no sorryAx. Reuses earlier order-cut and compact lexicographic definitions. No priority claim.
+[Lean](UnifiedOrderedWitnesses.lean) · [CI 48434394972](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48434394972) at e8f01fdf425a660341dda9e88bacb1ed7c8bdb43. Four new audited theorems, standard axioms only, no sorryAx. Reuses earlier order-cut and compact lexicographic definitions.

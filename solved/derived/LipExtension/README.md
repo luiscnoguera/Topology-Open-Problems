@@ -15,7 +15,7 @@ Let A be a nonempty metric subspace of X with diameter at most D and distance at
 
 ## Scope and next dependency
 
-The factor D/delta can grow without bound in finite approximations, so this does not supply a general comparison independent of the metric or reconstruct the compact counterexample in P1009. For general infinite discrete A the full-cone hypothesis is stronger than an operator defined only on Lipschitz pseudometrics. The next research target is a norm-controlled decomposition that avoids the aspect ratio, or a counterexample. Related arguments use positive-cone completion in the cited P1009 proof; no priority claim.
+The factor D/delta can grow without bound in finite approximations, so this does not supply a general comparison independent of the metric or reconstruct the compact counterexample in P1009. For general infinite discrete A the full-cone hypothesis is stronger than an operator defined only on Lipschitz pseudometrics. The next research target is a norm-controlled decomposition that avoids the aspect ratio, or a counterexample. Related arguments use positive-cone completion in the cited P1009 proof.
 
 ## Verification
 

@@ -1,6 +1,6 @@
 # Coarse rank monotonicity and invariance
 
-A reconstruction of coarse invariance through the P1004 obstruction calculus; not an additional solved numbered problem or a priority claim. See [Satkiewicz, Transfinite Asymptotic Dimension](https://arxiv.org/abs/1310.1258).
+A reconstruction of coarse invariance through the P1004 obstruction calculus; not an additional solved numbered problem. See [Satkiewicz, Transfinite Asymptotic Dimension](https://arxiv.org/abs/1310.1258).
 
 ## Statement
 

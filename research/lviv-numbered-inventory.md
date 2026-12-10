@@ -14,7 +14,7 @@ Source: [chapter 60, pp.655–667](https://doi.org/10.1016/B978-044452208-5/5006
 | P1011 | Transfer topological properties of compact inverse semigroups from Clifford/semilattice pieces | STATUS-UNVERIFIED | Investigate fibers and decompositions; four subquestions must be separated | [Reference](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) |
 | P1012 | Countably compact W AC space not AC | STATUS-UNVERIFIED | Approximation by compact closures; compare countably compact groups | [Reference](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar) |
 
-Previously audited: P1002, P1003, P1004. P1006 proper-target step is now verified. Priority: study exact P1007 crosswalk; extract retraction bounds for P1010 and reconstruct P1009; then tackle P1001/P1005. P1011 and P1012 require separate literature checks. Do not count derived results as new book resolutions.
+Previously audited: P1002, P1003, P1004. P1006 proper-target step is now verified. Next: study exact P1007 crosswalk; extract retraction bounds for P1010 and reconstruct P1009; then tackle P1001/P1005. P1011 and P1012 require separate literature checks. Do not count derived results as new book resolutions.
 
 P1010: bounded uniformly discrete case now has a checked cone-to-scalar transfer with aspect-ratio bound, [proof and Lean](../solved/derived/LipExtension/README.md). The unrestricted question remains unresolved here.
 

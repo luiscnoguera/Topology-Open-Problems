@@ -1,6 +1,6 @@
 # P20 — affirmative ZFC answer by Bernstein integer fibers
 
-Status: complete project reconstruction using published ingredients; integrated Lean theorem verified. No claim of scientific priority. Original question: Bennett–Lutzer, chapter 1 Q12, printed number 20 in *Open Problems in Topology II* (2007). [Author draft Q12](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf) has different marginal numbering. The question asks for a nonmetrizable Lindelöf LOTS with a countable open rectangular cover of the off-diagonal.
+Status: complete project reconstruction using published ingredients; integrated Lean theorem verified. Original question: Bennett–Lutzer, chapter 1 Q12, printed number 20 in *Open Problems in Topology II* (2007). [Author draft Q12](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf) has different marginal numbering. The question asks for a nonmetrizable Lindelöf LOTS with a countable open rectangular cover of the off-diagonal.
 
 ## Proof
 
@@ -14,7 +14,7 @@ For each rational r take the rectangle pi^{-1}((-infinity,r)) × pi^{-1}((r,infi
 
 ## Provenance
 
-Bennett–Lutzer, *Off-diagonal metrization theorems* (1997), [paper](https://www.math.wm.edu/~lutzer/papers/OffDiagonal.pdf), gives the rectangular-cover mechanism and conditional examples. Bennett–Lutzer, *Recent developments in the topology of ordered spaces* (2002), [survey, Example 5.16(b)](https://www.math.wm.edu/~lutzer/drafts/PragueSurveyFinal.pdf), supplies the Bernstein lexicographic construction. The project combines these ingredients and formalizes the full statement. No exhaustive priority search or independent mathematical review is claimed.
+Bennett–Lutzer, *Off-diagonal metrization theorems* (1997), [paper](https://www.math.wm.edu/~lutzer/papers/OffDiagonal.pdf), gives the rectangular-cover mechanism and conditional examples. Bennett–Lutzer, *Recent developments in the topology of ordered spaces* (2002), [survey, Example 5.16(b)](https://www.math.wm.edu/~lutzer/drafts/PragueSurveyFinal.pdf), supplies the Bernstein lexicographic construction. The project combines these ingredients and formalizes the full statement. or independent mathematical review is claimed.
 
 ## Verification
 

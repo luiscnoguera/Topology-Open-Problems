@@ -2,7 +2,7 @@
 
 For nonempty asymptotically separated sets A,B in a metric space, the continuous function f(x)=(dist(x,A)+1)/(dist(x,A)+dist(x,B)+2) belongs to [0,1], tends to zero along A and one along B at infinity, and is slowly oscillating. The denominator tends to infinity: otherwise points far from the basepoint would be within a fixed distance of both sets, contradicting their asymptotic separation. The elementary ratio estimate bounds |f(x)-f(y)| by dist(x,y)/(dist(x,A)+dist(x,B)+2); thus every fixed distance scale has oscillation tending to zero. In a proper metric space this supplies a Higson function (standard mathematical interpretation, not a formalization of the compactification).
 
-[Lean](HigsonCertificates.lean) · [CI 48396312371](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48396312371) at commit 2a93dd356c775fd4a5c4222c57dcf18ed6fa8ee0, three audited theorems: distance_sum_grows, ratio_bound, higson_separator. Only propext, Classical.choice and Quot.sound. No sorryAx. This standard separator construction is a bridge, not a dimension comparison or a resolution of P1001/P1005. No novelty claim.
+[Lean](HigsonCertificates.lean) · [CI 48396312371](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48396312371) at commit 2a93dd356c775fd4a5c4222c57dcf18ed6fa8ee0, three audited theorems: distance_sum_grows, ratio_bound, higson_separator. Only propext, Classical.choice and Quot.sound. No sorryAx. This standard separator construction is a bridge, not a dimension comparison or a resolution of P1001/P1005.
 
 ## Converse and chain-cut certificates
 

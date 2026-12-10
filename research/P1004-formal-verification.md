@@ -41,4 +41,4 @@ The finite tests are auxiliary controls; the infinite theorem is checked by Lean
 
 ## Scientific limits
 
-Formal verification establishes the precise mathematical proposition encoded above. Independent expert review of the correspondence with the published conventions and a thorough search for prior explicit bounds remain appropriate. The known qualitative product theorem and tree/block methods are due to earlier authors, including Satkiewicz and Bell–Nagórko. No claim of novelty or optimality is made.
+Formal verification establishes the precise mathematical proposition encoded above. Independent expert review of the correspondence with the published conventions and a thorough search for prior explicit bounds remain appropriate. The known qualitative product theorem and tree/block methods are due to earlier authors, including Satkiewicz and Bell–Nagórko. No claim of optimality is made.

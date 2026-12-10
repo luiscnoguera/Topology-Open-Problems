@@ -6,4 +6,4 @@ A pseudometric p on A={0,1,2} has unique nonnegative star weights w_i=(p_ij+p_ik
 
 For two terminals one may use a 1-Lipschitz real extension of the distance coordinate and its absolute differences to extend any scalar or pseudometric datum, so both optimal constants are 1. For a singleton both seminorms are zero. Combined with the four-terminal counterexample, three_terminal_comparison therefore locates the first possible cardinality of a strict gap Lambda>lambda at four (the one- and two-terminal observations here are written mathematics).
 
-[Lean](ThreeTerminal.lean) · [CI 48394289691](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48394289691). Commit 8ce8cdecfef110703438dc886665d8b425b93f91. Three printed audits, only propext, Classical.choice and Quot.sound. No sorryAx. No novelty claim and no full resolution of P1010.
+[Lean](ThreeTerminal.lean) · [CI 48394289691](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48394289691). Commit 8ce8cdecfef110703438dc886665d8b425b93f91. Three printed audits, only propext, Classical.choice and Quot.sound. No sorryAx. and no full resolution of P1010.
