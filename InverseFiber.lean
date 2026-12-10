@@ -4137,9 +4137,7 @@ open Set Topology InverseFiber
 universe w
 variable {S : Type w} [Semigroup S]
 variable (D : InverseData S)
-variable (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
-
-theorem source_mul_clifford (x y : S) :
+theorem source_mul_clifford (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (x y : S) :
     source D (x*y)=source D x*source D y := by
   have h := hcentral (D.inv y) (sourceIndex D x)
   unfold source
@@ -4150,16 +4148,16 @@ theorem source_mul_clifford (x y : S) :
     _ = (source D x*D.inv y)*y := by rw [h]
     _ = source D x*source D y := mul_assoc _ _ _
 
-theorem source_of_idem (e : Idem S) : source D e.val=e.val := by
+theorem source_of_idem (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (e : Idem S) : source D e.val=e.val := by
   unfold source
   rw [inv_idem_fixed D (fun e f => hcentral e.val f),e.property]
 
-theorem source_inv_clifford (x : S) : source D (D.inv x)=source D x :=
+theorem source_inv_clifford (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (x : S) : source D (D.inv x)=source D x :=
   (source_inv D x).trans (centralizer_Clifford D x (hcentral x)).symm
 
 abbrev GroupFiber (D : InverseData S) (e : Idem S) := {x : S // source D x=e.val}
 
-def fiberGroup (e : Idem S) : Group (GroupFiber D e) := by
+def fiberGroup (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (e : Idem S) : Group (GroupFiber D e) := by
   letI : Mul (GroupFiber D e) :=
     ⟨fun x y => ⟨x.val*y.val,by
       rw [source_mul_clifford D hcentral,x.property,y.property,e.property]⟩⟩
@@ -4172,15 +4170,18 @@ def fiberGroup (e : Idem S) : Group (GroupFiber D e) := by
   · intro x
     apply Subtype.ext
     change e.val*x.val=x.val
-    rw [← x.property,← centralizer_Clifford D x.val (hcentral x.val)]
-    exact D.regular x.val
+    calc
+      e.val*x.val = source D x.val*x.val := congrArg (fun z : S => z*x.val) x.property.symm
+      _ = target D x.val*x.val := congrArg (fun z : S => z*x.val) (centralizer_Clifford D x.val (hcentral x.val))
+      _ = x.val := D.regular x.val
   · intro x
     exact Subtype.ext x.property
 
 section Topology
 variable [TopologicalSpace S] [ContinuousMul S] [T2Space S] [CompactSpace S]
 
-def fiberTopologicalGroup (hc : Continuous D.inv) (e : Idem S) :
+omit [T2Space S] [CompactSpace S] in
+def fiberTopologicalGroup (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (hc : Continuous D.inv) (e : Idem S) :
     @IsTopologicalGroup (GroupFiber D e) inferInstance (fiberGroup D hcentral e) := by
   letI := fiberGroup D hcentral e
   exact {
@@ -4195,7 +4196,7 @@ theorem fiberCompact (hc : Continuous D.inv) (e : Idem S) :
 
 /-- The finite number of left translates required at one fiber also
 covers every nearby lower fiber, using translations by its own group. -/
-theorem local_finite_cover (hc : Continuous D.inv) (U : Set S) (hU : IsOpen U)
+theorem local_finite_cover (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (hc : Continuous D.inv) (U : Set S) (hU : IsOpen U)
     (x : S) (hx : x∈U) :
     ∃ n : ℕ, ∃ V : Set (Idem S), IsOpen V ∧ sourceIndex D x∈V ∧
       ∀ f∈V, source D x*f.val=f.val →
@@ -4267,7 +4268,7 @@ end CliffordCapacity
 
 
 namespace CliffordCapacity
-open Set Topology InverseFiber MeasureTheory
+open Set Topology TopologicalSpace InverseFiber MeasureTheory
 open scoped BigOperators ENNReal
 universe w
 
@@ -4317,10 +4318,8 @@ theorem compact_group_capacity {G : Type w} [TopologicalSpace G] [Group G]
 section Semigroup
 variable {S : Type w} [Semigroup S] [TopologicalSpace S] [ContinuousMul S]
 variable [T2Space S] [CompactSpace S]
-variable (D : InverseData S) (hc : Continuous D.inv)
-variable (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
-
-theorem fiber_cover_capacity (f : Idem S) (n : ℕ) (U : Fin (n+1) → Set S)
+theorem fiber_cover_capacity (D : InverseData S) (hc : Continuous D.inv)
+    (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x) (f : Idem S) (n : ℕ) (U : Fin (n+1) → Set S)
     (ho : ∀ i, IsOpen (U i))
     (hd : Pairwise (fun i j => Disjoint (U i) (U j)))
     (hcov : ∀ i, ∃ F : Finset S, F.card≤n ∧
@@ -4347,7 +4346,9 @@ theorem fiber_cover_capacity (f : Idem S) (n : ℕ) (U : Fin (n+1) → Set S)
 
 /-- Direct Clifford CCC theorem. Compact group Haar and finitely many
 controlled meets replace Lawson and metrizability of all groups. -/
-theorem Clifford_CCC_secondCountable [SecondCountableTopology (Idem S)] :
+theorem Clifford_CCC_secondCountable (D : InverseData S) (hc : Continuous D.inv)
+    (hcentral : ∀ (x : S) (e : Idem S), x*e.val=e.val*x)
+    [SecondCountableTopology (Idem S)] :
     RelCCC (univ : Set S) := by
   classical
   let hcomm : ∀ e f : Idem S, e.val*f.val=f.val*e.val := fun e f => hcentral e.val f
