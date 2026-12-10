@@ -80,3 +80,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Maximal independent star-kernel compression](FiberKernel/README.md): three audited results, CI 48459011983; countable extent implies discretely star-Lindelof, linked to P34/P35 via earlier feeble theorem.
 
 - [Countable compactness exact law](RelationalCertificates/README.md): four new audits, CI 48459265519; weaker countably compact active carriers suffice for G-delta synchronization.
+
+- [AC discrete-factor classification](CompactApprox/README.md): nine audited results, CI 48460232860 and 48460724096, arbitrary Hausdorff Y passes the indexed fan test iff discrete; compact factors iff finite.
+- [Finite-fiber arbitrary-test realization](RelationalCertificates/README.md): six audited results, CI 48460465048, including weak perfection preservation by continuous open finite-to-one surjections.
