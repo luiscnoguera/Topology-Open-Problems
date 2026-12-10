@@ -5655,6 +5655,7 @@ def Lex [LinearOrder J] (L : ∀ j, K j → K j → Prop) :
   | .inner j t, .inner k u => ∃ e : j=k, L k (e ▸ t) u
   | _,_ => False
 
+omit [∀ j, PartialOrder (K j)] in
 theorem inner_lex [LinearOrder J] (L : ∀ j, K j → K j → Prop)
     {j : J} {t u : K j} : Lex L (Node.inner j t) (Node.inner j u) ↔ L j t u := by
   constructor
@@ -5768,6 +5769,10 @@ theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
     · exact ⟨Classical.choice ‹Nonempty J›,add _ (fun b hb => False.elim (h ⟨b,hb⟩))⟩
   obtain ⟨j,hj⟩ := hroot
   let B : Set (K j) := {t | Node.inner j t∈M}
+  have transport (k : J) (t : K k) (e : j=k) (ht : Node.inner k t∈M) :
+      Node.inner k t∈Join j B := by
+    cases e
+    exact inner_mem_join.mpr ht
   have he : M=Join j B := by
     ext a
     constructor
@@ -5781,9 +5786,7 @@ theorem maximal_join [Nonempty J] (M : Set (Node K)) (hM : MaxChain M) :
       | inner k t =>
         rcases hc with h | h
         · exact False.elim h
-        · have e : j=k := h
-          subst k
-          exact inner_mem_join.mpr ha
+        · exact transport k t h ha
     · intro ha
       rcases ha with he' | ⟨t,ht,he'⟩
       · exact he'.symm ▸ hj
@@ -5970,8 +5973,8 @@ theorem representation {A : Set ℝ} (q : A → J) (hne : A.Nonempty)
     have hJoin : ∀ j k : J, ∀ hj : q y=j, ∀ hk : q y=k,
         Join j (f j ⟨y,hj⟩).val = Join k (f k ⟨y,hk⟩).val := by
       intro j k hj hk
-      have hjk := hj.symm.trans hk
-      subst k
+      cases hj
+      cases hk
       rfl
     rw [hJoin (q y) (q x) rfl he.symm,join_lex_same]
     exact h
