@@ -1654,6 +1654,7 @@ theorem endpoints_embedding (D : InverseData S) (hc : Continuous D.inv)
     (hg : ∀ e : S, (Fiber D e e).Subsingleton) : IsEmbedding (endpoints D) := by
   have ht : Continuous (targetIndex D) := (continuous_id.mul hc).subtype_mk _
   have hs : Continuous (sourceIndex D) := (hc.mul continuous_id).subtype_mk _
+  letI : T2Space (Idem S) := inferInstanceAs (T2Space {e : S // e*e=e})
   have he : Continuous (endpoints D) := ht.prodMk hs
   exact (he.isClosedEmbedding ((endpoints_injective_iff D).mpr hg)).isEmbedding
 
