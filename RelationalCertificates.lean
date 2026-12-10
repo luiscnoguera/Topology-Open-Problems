@@ -1085,3 +1085,155 @@ theorem compact_preimage_by_constraints [TopologicalSpace Y]
 #print axioms compact_fibers_iff_image_intersection
 #print axioms compact_preimage_by_constraints
 end ConstraintCompression
+
+
+namespace RelationalCertificates
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe w
+variable {X : Type w} [TopologicalSpace X]
+
+/-- The third incidence step eliminates the open packing obstruction:
+any two first stars meeting one cover member are linked in three steps. -/
+theorem feeble_three_star (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U) :
+    FiniteDom (Comp (CoverRel U) (Comp (CoverRel U) (CoverRel U))) := by
+  classical
+  by_contra hn
+  obtain ⟨s,hs⟩ := infinite_obstruction _ hn
+  let V : ℕ → Set X := fun n => {x | CoverRel U x (s n)}
+  have hV : ∀ n, IsOpen (V n) := fun n => coverRel_open U hU (s n)
+  have hne (n : ℕ) : (V n).Nonempty := by
+    obtain ⟨O,hO,hnO⟩ := hU.2 (s n)
+    exact ⟨s n,O,hO,hnO,hnO⟩
+  obtain ⟨x,hx⟩ := (openTailCluster_of_feeble h) V hV hne
+  obtain ⟨O,hO,hxO⟩ := hU.2 x
+  obtain ⟨i,_,a,haO,hai⟩ := hx O (hU.1 O hO) hxO 0
+  obtain ⟨j,hij,b,hbO,hbj⟩ := hx O (hU.1 O hO) hxO (i+1)
+  obtain ⟨P,hP,hbP,hjP⟩ := hbj
+  exact hs i j (by omega) ⟨b,⟨P,hP,hjP,hbP⟩,a,⟨O,hO,hbO,haO⟩,hai⟩
+
+/-- Exact obstruction at depth two: there are disjoint first stars,
+but an open cover element intersects infinitely many of them.
+This is the remaining configuration in P34 and P35. -/
+theorem feeble_two_star_obstruction (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U)
+    (hn : ¬ FiniteDom (Comp (CoverRel U) (CoverRel U))) :
+    ∃ s : ℕ → X, ∃ O∈U,
+      (∀ i j, i < j → Disjoint {x | CoverRel U x (s i)} {x | CoverRel U x (s j)}) ∧
+      ∀ N : ℕ, ∃ n ≥ N, (O∩{x | CoverRel U x (s n)}).Nonempty := by
+  obtain ⟨s,hopen,hself,hdis⟩ := star_packing U hU hn
+  obtain ⟨x,hx⟩ := (openTailCluster_of_feeble h)
+    (fun n => {x | CoverRel U x (s n)}) hopen (fun n => ⟨s n,hself n⟩)
+  obtain ⟨O,hO,hxO⟩ := hU.2 x
+  exact ⟨s,O,hO,hdis,hx O (hU.1 O hO) hxO⟩
+
+/-- If each member of a cover intersects only finitely many stars of
+every disjoint-star sequence, feeble compactness suffices at depth two. -/
+theorem feeble_two_star_of_finite_crossings (h : Feeble X)
+    (U : Set (Set X)) (hU : OpenCover U)
+    (hc : ∀ s : ℕ → X,
+      (∀ i j, i < j → Disjoint {x | CoverRel U x (s i)} {x | CoverRel U x (s j)}) →
+      ∀ O∈U, ∃ N : ℕ, ∀ n ≥ N, Disjoint O {x | CoverRel U x (s n)}) :
+    FiniteDom (Comp (CoverRel U) (CoverRel U)) := by
+  by_contra hn
+  obtain ⟨s,O,hO,hd,ht⟩ := feeble_two_star_obstruction h U hU hn
+  obtain ⟨N,hN⟩ := hc s hd O hO
+  obtain ⟨n,hn, x,hxO,hxn⟩ := ht N
+  exact Set.disjoint_left.mp (hN n hn) hxO hxn
+
+#print axioms feeble_three_star
+#print axioms feeble_two_star_obstruction
+#print axioms feeble_two_star_of_finite_crossings
+end RelationalCertificates
+
+namespace CategoryWitness
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+universe u v
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
+
+def WeakPerfect (X : Type u) [TopologicalSpace X] : Prop :=
+  ∀ C : Set X, IsClosed C → ∃ D : Set X, IsGδ D ∧ closure D=C
+
+/-- A dense G-delta witness can be pulled back if every nonempty
+relative-open trace of its ambient closure meets that witness in the
+subspace. No Baire axiom is needed in this exact trace formulation. -/
+theorem weakPerfect_embedding (f : Y → X) (hf : IsEmbedding f)
+    (hX : WeakPerfect X)
+    (hmeet : ∀ C D : Set X, IsClosed C → IsGδ D → closure D=C →
+      closure (C∩range f)=C → closure (D∩range f)=C) :
+    WeakPerfect Y := by
+  intro A hA
+  let C := closure (f '' A)
+  obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
+  have hpre : f ⁻¹' C=A := by
+    rw [hf.isInducing.closure_eq_preimage_closure_image, hA.closure_eq]
+  have hCA : C∩range f=f '' A := by
+    ext x
+    constructor
+    · rintro ⟨hx,y,rfl⟩
+      exact ⟨y,by rw [← hpre]; exact hx,rfl⟩
+    · rintro ⟨y,hy,rfl⟩
+      exact ⟨subset_closure ⟨y,hy,rfl⟩,⟨y,rfl⟩⟩
+  have hcl' := hmeet C D isClosed_closure hD hcl (by rw [hCA])
+  refine ⟨f ⁻¹' D,hD.preimage hf.continuous,?_⟩
+  rw [hf.isInducing.closure_eq_preimage_closure_image]
+  have he : f '' (f ⁻¹' D)=D∩range f := by
+    ext x
+    constructor
+    · rintro ⟨y,hy,rfl⟩
+      exact ⟨hy,y,rfl⟩
+    · rintro ⟨hx,y,rfl⟩
+      exact ⟨y,hx,rfl⟩
+  rw [he,hcl',hpre]
+
+/-- G-delta-density of a subspace in every closed trace is a sufficient
+condition: each nonempty relatively open part of a dense G-delta
+witness is again a nonempty ambient G-delta set. -/
+theorem trace_meeting_of_gdelta (f : Y → X)
+    (h : ∀ C D : Set X, IsClosed C → IsGδ D → D⊆C → D.Nonempty →
+      closure (C∩range f)=C → (D∩range f).Nonempty)
+    (C D : Set X) (hC : IsClosed C) (hD : IsGδ D)
+    (hcl : closure D=C) (htrace : closure (C∩range f)=C) :
+    closure (D∩range f)=C := by
+  apply Set.Subset.antisymm
+  · rw [← hcl]
+    exact closure_mono inter_subset_left
+  · intro x hx
+    apply mem_closure_iff.mpr
+    intro U hU hxU
+    obtain ⟨z,hzU,hzD⟩ := mem_closure_iff.mp (hcl.symm ▸ hx) U hU hxU
+    have hsub : D⊆C := hcl ▸ subset_closure
+    obtain ⟨y,hy,hyR⟩ := h C (U∩D) hC (hU.isGδ.inter hD)
+      (fun _ hy => hsub hy.2) ⟨z,hzU,hzD⟩ htrace
+    exact ⟨y,hy.1,hy.2,hyR⟩
+
+/-- The weakly perfect property is hereditary to open embeddings. -/
+theorem weakPerfect_openEmbedding (f : Y → X) (hf : IsOpenEmbedding f)
+    (hX : WeakPerfect X) : WeakPerfect Y := by
+  intro A hA
+  let C := closure (f '' A)
+  obtain ⟨D,hD,hcl⟩ := hX C isClosed_closure
+  refine ⟨f ⁻¹' D,hD.preimage hf.continuous,?_⟩
+  apply Set.Subset.antisymm
+  · apply closure_minimal _ hA
+    intro y hy
+    have h : f y∈C := hcl ▸ subset_closure hy
+    have he : f ⁻¹' C=A := by
+      rw [hf.isEmbedding.isInducing.closure_eq_preimage_closure_image,hA.closure_eq]
+    exact he ▸ h
+  · intro y hy
+    apply mem_closure_iff.mpr
+    intro U hU hyU
+    have hyC : f y∈closure D := hcl.symm ▸ subset_closure ⟨y,hy,rfl⟩
+    obtain ⟨z,hz,hzD⟩ := mem_closure_iff.mp hyC (f '' U) (hf.isOpenMap U hU) ⟨y,hyU,rfl⟩
+    obtain ⟨w,hw,rfl⟩ := hz
+    exact ⟨w,hw,hzD⟩
+
+#print axioms weakPerfect_embedding
+#print axioms trace_meeting_of_gdelta
+#print axioms weakPerfect_openEmbedding
+end CategoryWitness
