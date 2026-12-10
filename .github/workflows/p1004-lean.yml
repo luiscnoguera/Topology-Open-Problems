@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main]
+    branches: [p1004-lean-verification, main, ch49-prism-certificates]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -21,6 +21,11 @@ jobs:
           lean --version
           lake update
           lake exe cache get
+      - name: Audit new prism theorem first
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true solved/derived/RelationalCertificates/Ch49Prism.lean | tee prism-audit.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' prism-audit.txt; then exit 1; fi
       - name: Verify archived source matches canonical module
         run: |
           cmp P1004.lean solved/P1004/P1004.lean
