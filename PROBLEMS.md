@@ -38,7 +38,7 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P17 | Q10 | Monotone covering properties | SOLVED-ZFC (Affirmative); [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf); [archive](solved/P17/README.md) |
 | P18 | Q11(a) | Separability from a dense Lindelöf off-diagonal subspace | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P18/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); priority unverified; [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
-| P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | [Sigma-compact case excluded in Lean](solved/derived/RectangularNetwork/README.md); general question unresolved here |
+| P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients, priority unverified; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | P23–P32 | Q14–Q21 | Domain representation, compact subsets, weak perfection, trees, separating families | Literature audit pending |
 
 ## Status rules
@@ -70,6 +70,6 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 | P34 | CCC pseudocompact space failing 2-starcompactness | [Dense countably compact subspaces excluded in Lean](solved/derived/RelationalCertificates/README.md); general status unverified |
 | P35 | Pseudocompact group failing 2-starcompactness | Same obstruction; general status unverified |
 
-P20: [CCC counterexamples excluded](solved/derived/ConvexSeparation/README.md), verified CI 48435022248. General existence not yet formally established.
+P20: CCC counterexamples excluded in Lean; complete affirmative construction now archived in [P20](solved/P20/README.md).
 
-P20: affirmative written ZFC argument from published Bernstein fiber ingredients; [conditional topological realization verified](solved/derived/BernsteinFibers/README.md). Independent Lean existence proof still pending; no priority claim.
+P20: integrated ZFC proof verified and archived; both separate obligations discharged.

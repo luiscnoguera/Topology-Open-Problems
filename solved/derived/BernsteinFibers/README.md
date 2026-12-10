@@ -17,3 +17,5 @@ For rational r use the two rectangles π^{-1}((-∞,r))×π^{-1}((r,∞)) and it
 This gives an affirmative written answer to P20 in ZFC, using known constructions. It also explains the verified exclusion of CCC counterexamples: X has an uncountable family of open singletons. Formal goal P20_from_Bernstein verifies the entire construction under the explicit hypothesis of an uncountable set whose closed subsets are countable. The hypothesis is a ZFC theorem, not an additional set-theoretic axiom; to count as an unconditional fully Lean-verified resolution within the repository, a separate formal existence proof must be supplied. The topological module passed CI 48436864529 at 78373ebd06a8620966dfa867d036cc3041852d6c with five printed audits, only propext, Classical.choice, Quot.sound; no sorryAx. The independent existence module remains experimental.
 
 [Lean](BernsteinFibers.lean) · [CI 48436864529](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48436864529).
+
+**Superseded status:** the existence obligation and integrated statement are now verified: [P20 complete proof](../../P20/README.md).

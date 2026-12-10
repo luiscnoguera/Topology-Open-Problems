@@ -16,3 +16,7 @@ La prioridad científica de P1004, P1012, P19 y P18 no está establecida. Los [r
 ### Complete variants of questions (not counted as full numbered resolutions)
 
 [P1008 vector-space variant](../derived/P1008Vector/README.md): negative proof verified in Lean; priority unverified. Original left-invariant group question remains unresolved here.
+
+## Reconstrucción completa con ingredientes publicados
+
+- [P20](../P20/README.md): respuesta afirmativa en ZFC mediante fibras de Bernstein, [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252). Prioridad de la respuesta exacta no establecida; no se afirma una construcción original.

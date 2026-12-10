@@ -34,3 +34,8 @@ Initial coverage is selective. This list is a work plan, not an assertion that e
 ## P1004 follow-up
 
 The [2013 full text](https://arxiv.org/html/1310.1258) confirms the tree equivalence (Section 1.2), successive-block decomposition (Theorem 7) and product closure (Theorem 9). The [candidate block-rank argument](../research/P1004-block-rank.md) uses these antecedents explicitly. Related rank arithmetic in hereditary spreading families merits further comparison. No exhaustive priority search is claimed.
+
+## Ordered-space and D-space updates
+
+- P20: Bennett–Lutzer (1997, 2002) published ingredients, [integrated project proof](../solved/P20/README.md), priority unverified.
+- [Tsaban, A solution of the D-space Problem (2026)](https://arxiv.org/abs/2609.08039): preliminary conditional result under diamond; author's independent-review caveat retained. Lemma 2.2 uses finite block trace allocation, connecting to selection matrices and Efimov trace constraints. No complete formal reconstruction claimed.
