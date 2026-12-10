@@ -6597,3 +6597,142 @@ theorem compatible_petals (B : ∀ i, ℕ → Set (Y i)) {X : Set (∀ i, Y i)}
 
 end
 end CoordinateCompression
+
+
+namespace CoordinateCompression
+open Set RelationalCertificates
+noncomputable section
+universe u v w
+variable {I : Type u} {Y : I → Type v}
+
+theorem root_center (B : ∀ i, ℕ → Set (Y i)) {X : Set (∀ i, Y i)}
+    (hX : FullTrace X) (U : Set (Pattern I)) (hU : ∀ p ∈ U, (Cyl B p).Nonempty)
+    (r : Pattern I)
+    (h : ∀ F : Finset I, ∃ q ∈ U, Extends r q ∧ Disjoint (petal r q) F) :
+    ∃ x : X, ∀ q ∈ U, ∀ a ∈ Cyl B r ∩ Cyl B q,
+      ∃ z : X, z.val ∈ Cyl B q ∧
+        ∃ p ∈ U, z.val ∈ Cyl B p ∧ x.val ∈ Cyl B p := by
+  obtain ⟨p,hp,hd⟩ := disjoint_sequence U r h
+  obtain ⟨x,hx,hall⟩ := realize_petals B hX r p (fun n => (hp n).2)
+    (fun n => hU _ (hp n).1) hd
+  refine ⟨⟨x,hx⟩,?_⟩
+  intro q _ a ha
+  obtain ⟨n,hn⟩ := avoid_finite (fun n => petal r (p n)) hd (support q)
+  obtain ⟨z,hz,hzp,hzq⟩ := compatible_petals B hX r (p n) q (hp n).2 hn ha.1 ha.2 (hall n)
+  exact ⟨⟨z,hz⟩,hzq,p n,(hp n).1,hzp,hall n⟩
+
+variable [∀ i, TopologicalSpace (Y i)]
+
+theorem cyl_open (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    (p : Pattern I) : IsOpen (Cyl B p) := by
+  classical
+  induction p using Finset.induction_on with
+  | empty =>
+    have he : Cyl B (∅ : Pattern I) = univ := by ext x; simp [Cyl]
+    rw [he]
+    exact isOpen_univ
+  | insert t p _ ih =>
+    have he : Cyl B (insert t p) = (fun x : ∀ i, Y i => x t.1) ⁻¹' B t.1 t.2 ∩ Cyl B p := by
+      ext x
+      constructor
+      · intro hx
+        exact ⟨hx t (Finset.mem_insert_self _ _),fun s hs => hx s (Finset.mem_insert_of_mem hs)⟩
+      · rintro ⟨ht,hp⟩ s hs
+        rcases Finset.mem_insert.mp hs with rfl | hs
+        · exact ht
+        · exact hp s hs
+    rw [he]
+    exact ((hB _ _).preimage (continuous_apply _)).inter ih
+
+theorem finite_cylinder_stars (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    [CompactSpace (∀ i, Y i)] {X : Set (∀ i, Y i)} (hX : FullTrace X)
+    (U : Set (Pattern I)) (hU : ∀ p ∈ U, (Cyl B p).Nonempty)
+    (hcov : ∀ x ∈ X, ∃ p ∈ U, x ∈ Cyl B p) :
+    ∃ F : Finset X, ∀ x : X, ∃ y ∈ F, ∃ z : X,
+      (∃ q ∈ U, x.val ∈ Cyl B q ∧ z.val ∈ Cyl B q) ∧
+      (∃ p ∈ U, z.val ∈ Cyl B p ∧ y.val ∈ Cyl B p) := by
+  classical
+  obtain ⟨J,hJ,hroot⟩ := countable_roots U
+  let R := restrict J '' U
+  have hR (r : R) : ∃ x : X, ∀ q ∈ U, ∀ a ∈ Cyl B r.val ∩ Cyl B q,
+      ∃ z : X, z.val ∈ Cyl B q ∧
+        ∃ p ∈ U, z.val ∈ Cyl B p ∧ x.val ∈ Cyl B p := by
+    obtain ⟨p,hp,he⟩ := r.property
+    apply root_center B hX U hU
+    rw [← he]
+    exact hroot p hp
+  choose center hc using hR
+  have hcover : (univ : Set (∀ i, Y i)) ⊆ ⋃ r : R, Cyl B r.val := by
+    intro a _
+    obtain ⟨x,hx,hagree⟩ := hX J hJ a
+    obtain ⟨p,hp,hxp⟩ := hcov x hx
+    refine mem_iUnion.mpr ⟨⟨restrict J p,p,hp,rfl⟩,?_⟩
+    intro t ht
+    obtain ⟨htp,htj⟩ := mem_restrict.mp ht
+    rw [← hagree t.1 htj]
+    exact hxp t htp
+  obtain ⟨G,hG⟩ := isCompact_univ.elim_finite_subcover (fun r : R => Cyl B r.val)
+    (fun r => cyl_open B hB r.val) hcover
+  refine ⟨G.image center,?_⟩
+  intro x
+  obtain ⟨r,hr⟩ := mem_iUnion.mp (hG (mem_univ x.val))
+  obtain ⟨hrG,hxr⟩ := mem_iUnion.mp hr
+  obtain ⟨q,hq,hxq⟩ := hcov x.val x.property
+  obtain ⟨z,hzq,p,hp,hzp,hy⟩ := hc r q hq x.val ⟨hxr,hxq⟩
+  exact ⟨center r,Finset.mem_image.mpr ⟨r,hrG,rfl⟩,z,⟨q,hq,hxq,hzq⟩,⟨p,hp,hzp,hy⟩⟩
+
+def TwoStar (Z : Type w) [TopologicalSpace Z] : Prop :=
+  ∀ U : Set (Set Z), OpenCover U → FiniteDom (Comp (CoverRel U) (CoverRel U))
+
+theorem twoStar_of_trace (B : ∀ i, ℕ → Set (Y i)) (hB : ∀ i k, IsOpen (B i k))
+    [CompactSpace (∀ i, Y i)] {X : Set (∀ i, Y i)} (hX : FullTrace X)
+    (hbase : ∀ x : (∀ i, Y i), ∀ O : Set (∀ i, Y i), IsOpen O → x ∈ O →
+      ∃ p : Pattern I, x ∈ Cyl B p ∧ Cyl B p ⊆ O) : TwoStar X := by
+  classical
+  intro U hU
+  let V : Set (Pattern I) := {p | (Cyl B p).Nonempty ∧
+    ∃ O ∈ U, (Subtype.val ⁻¹' Cyl B p : Set X) ⊆ O}
+  have hv : ∀ x ∈ X, ∃ p ∈ V, x ∈ Cyl B p := by
+    intro x hx
+    obtain ⟨O,hO,hxO⟩ := hU.2 ⟨x,hx⟩
+    obtain ⟨W,hW,he⟩ := isOpen_induced_iff.mp (hU.1 O hO)
+    have hxW : x ∈ W := by
+      change (⟨x,hx⟩ : X) ∈ Subtype.val ⁻¹' W
+      rw [he]
+      exact hxO
+    obtain ⟨p,hp,hsub⟩ := hbase x W hW hxW
+    refine ⟨p,⟨⟨x,hp⟩,O,hO,?_⟩,hp⟩
+    intro y hy
+    rw [← he]
+    exact hsub hy
+  obtain ⟨F,hF⟩ := finite_cylinder_stars B hB hX V (fun p hp => hp.1) hv
+  refine ⟨F,?_⟩
+  intro x
+  obtain ⟨y,hy,z,⟨q,hq,hxq,hzq⟩,⟨p,hp,hzp,hyp⟩⟩ := hF x
+  obtain ⟨O,hO,hsub⟩ := hq.2
+  obtain ⟨W,hW,hsub'⟩ := hp.2
+  exact ⟨y,hy,z,⟨O,hO,hsub hxq,hsub hzq⟩,⟨W,hW,hsub' hzp,hsub' hyp⟩⟩
+
+theorem twoStar_continuous_image {A : Type u} {Z : Type w}
+    [TopologicalSpace A] [TopologicalSpace Z] (f : A → Z) (hf : Continuous f)
+    (hs : Function.Surjective f) (hA : TwoStar A) : TwoStar Z := by
+  classical
+  intro U hU
+  let V : Set (Set A) := (fun O : Set Z => f ⁻¹' O) '' U
+  have hV : OpenCover V := by
+    constructor
+    · rintro W ⟨O,hO,rfl⟩
+      exact (hU.1 O hO).preimage hf
+    · intro x
+      obtain ⟨O,hO,hx⟩ := hU.2 (f x)
+      exact ⟨f ⁻¹' O,⟨O,hO,rfl⟩,hx⟩
+  apply dom_transfer _ _ f hs _ (hA V hV)
+  rintro x y ⟨z,⟨O,⟨P,hP,rfl⟩,hx,hz⟩,⟨W,⟨Q,hQ,rfl⟩,hz',hy⟩⟩
+  exact ⟨f z,⟨P,hP,hx,hz⟩,⟨Q,hQ,hz',hy⟩⟩
+
+#print axioms root_center
+#print axioms finite_cylinder_stars
+#print axioms twoStar_of_trace
+#print axioms twoStar_continuous_image
+end
+end CoordinateCompression
