@@ -41,3 +41,9 @@ D-space and Efimov share one [verified Lean module](TopologyTransfers/TopologyTr
 P20 is now completely verified: [canonical problem archive](../P20/README.md). The conditional Bernstein-fiber module is preserved as infrastructure.
 
 - [Disjoint finite trace allocation](DisjointTraces/README.md): verified fresh-block and trace realization; auxiliary D-space/Efimov connection. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438908171).
+
+## Fiber observation transfer
+
+- [Fiber observations](FiberObservation/README.md): residual Lindelöfness, dense lifts, separability and P20 reconstruction; [CI 48439793661](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48439793661).
+- [Fiber kernels](FiberKernel/README.md): D-property preserved by continuous closed maps with compact fibers (in the preimage direction), plus trace allocation; [CI 48439952835](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48439952835).
+- [Separating parameters](../P32/README.md): verified separable wcU LOTS case; [CI 48440205279](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48440205279). Full P32 answered by prior literature, not by this partial formalization.
