@@ -12299,3 +12299,121 @@ end TetraThree
 #print axioms greedy_compare
 #print axioms greedy_optimal
 end PersistenceCertificates.Many
+
+
+namespace PersistenceCertificates.Many
+open Set
+open scoped BigOperators Matrix
+set_option autoImplicit false
+set_option warningAsError true
+
+def combination {F I : Type} [Fintype I]
+    (s : F → I → Bit) (v : I → Bit) (f : F) : Bit :=
+  ∑ i, s f i * v i
+
+theorem aug_apply {F I : Type} [Fintype I] (s : F → I → Bit)
+    (v : Option I → Bit) (f : F) :
+    (augMatrix s *ᵥ v) f = v none + combination s (fun i => v (some i)) f := by
+  change (∑ i : Option I, augMatrix s f i * v i) = _
+  rw [univ_option,Finset.sum_insertNone]
+  simp [augMatrix,combination]
+
+theorem bad_constant_iff {F I : Type} [Fintype I] (s : F → I → Bit) :
+    Bad (augMatrix s) ↔
+      ∃ v : I → Bit, v ≠ 0 ∧ ∃ c : Bit, ∀ f, combination s v f = c := by
+  constructor
+  · rintro ⟨v,⟨j,hj⟩,hv⟩
+    refine ⟨fun i => v (some i),fun h => hj (congrFun h j),-(v none),?_⟩
+    intro f
+    have hh := congrFun hv f
+    rw [aug_apply] at hh
+    exact eq_neg_of_add_eq_zero_right hh
+  · rintro ⟨v,hv,c,hc⟩
+    have hj : ∃ j, v j ≠ 0 := by
+      by_contra hn
+      push_neg at hn
+      exact hv (funext hn)
+    refine ⟨fun i => i.elim (-c) v,hj,?_⟩
+    funext f
+    rw [aug_apply]
+    change -c + combination s v f = 0
+    rw [hc]
+    simp
+
+theorem empty_index_no_bad {F I : Type} [Fintype I] [IsEmpty I]
+    (s : F → I → Bit) : ¬ Bad (augMatrix s) := by
+  rintro ⟨_,⟨j,_⟩,_⟩
+  exact isEmptyElim j
+
+/-- Algebraic boundary bridge. beta parametrizes exactly the globally
+fillable coefficients; s supplies linear lifts; ker boundary consists
+exactly of constant face chains. The last premise is the connected
+closed surface dual equation statement, proved geometrically in writing.
+No homology identification or basis existence is silently asserted. -/
+theorem algebraic_filling_iff {F I J C : Type} [Fintype I]
+    [AddCommGroup C] [Module Bit C]
+    (boundary : (F → Bit) →ₗ[Bit] C)
+    (cycle : (J → Bit) →ₗ[Bit] C)
+    (beta : (I → Bit) →ₗ[Bit] (J → Bit))
+    (hinj : Function.Injective beta)
+    (hbasis : ∀ a, (∃ x, boundary x = cycle a) ↔ ∃ v, beta v = a)
+    (s : F → I → Bit)
+    (hfill : ∀ v, boundary (combination s v) = cycle (beta v))
+    (hconst : ∀ x, boundary x = 0 ↔ ∃ c : Bit, ∀ f, x f = c)
+    (A : Set F) :
+    (∃ a : J → Bit, a ≠ 0 ∧ ∃ x : F → Bit,
+      boundary x = cycle a ∧ ∀ f∈A, x f = 0) ↔
+      Bad (augMatrix (fun f : A => s f.val)) := by
+  rw [bad_constant_iff]
+  constructor
+  · rintro ⟨a,ha,x,hx,hzero⟩
+    obtain ⟨v,hv⟩ := (hbasis a).mp ⟨x,hx⟩
+    have hn : v ≠ 0 := by
+      intro he
+      apply ha
+      rw [← hv,he,map_zero]
+    have hb : boundary (x-combination s v) = 0 := by
+      rw [map_sub,hx,hfill,hv,sub_self]
+    obtain ⟨c,hc⟩ := (hconst _).mp hb
+    refine ⟨v,hn,-c,fun f => ?_⟩
+    have h := hc f.val
+    change x f.val - combination s v f.val = c at h
+    rw [hzero f.val f.property,zero_sub] at h
+    have he := congrArg Neg.neg h
+    simpa [combination] using he
+  · rintro ⟨v,hv,c,hc⟩
+    have hn : beta v ≠ 0 := by
+      intro he
+      exact hv (hinj (he.trans beta.map_zero.symm))
+    have hz : boundary (fun _ => c) = 0 := (hconst _).mpr ⟨c,fun _ => rfl⟩
+    refine ⟨beta v,hn,combination s v-(fun _ => c),?_,?_⟩
+    · rw [map_sub,hfill,hz,sub_zero]
+    · intro f hf
+      have he := hc ⟨f,hf⟩
+      change combination s v f - c = 0
+      change combination s v f = c at he
+      rw [he,sub_self]
+
+theorem algebraic_rank_iff {F I J C : Type} [Fintype I] [Nonempty I]
+    [AddCommGroup C] [Module Bit C]
+    (boundary : (F → Bit) →ₗ[Bit] C)
+    (cycle : (J → Bit) →ₗ[Bit] C)
+    (beta : (I → Bit) →ₗ[Bit] (J → Bit))
+    (hinj : Function.Injective beta)
+    (hbasis : ∀ a, (∃ x, boundary x = cycle a) ↔ ∃ v, beta v = a)
+    (s : F → I → Bit)
+    (hfill : ∀ v, boundary (combination s v) = cycle (beta v))
+    (hconst : ∀ x, boundary x = 0 ↔ ∃ c : Bit, ∀ f, x f = c)
+    (A : Set F) :
+    (¬ ∃ a : J → Bit, a ≠ 0 ∧ ∃ x : F → Bit,
+      boundary x = cycle a ∧ ∀ f∈A, x f = 0) ↔
+      matrixRank (augMatrix (fun f : A => s f.val)) = Fintype.card (Option I) := by
+  rw [algebraic_filling_iff boundary cycle beta hinj hbasis s hfill hconst A,
+    bad_iff_not_full]
+
+#print axioms aug_apply
+#print axioms bad_constant_iff
+#print axioms empty_index_no_bad
+#print axioms algebraic_filling_iff
+#print axioms algebraic_rank_iff
+end PersistenceCertificates.Many
