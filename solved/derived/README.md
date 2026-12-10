@@ -78,3 +78,5 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [Compact-carrier and point-finite category compression](RelationalCertificates/README.md): five audited results, CI 48458698678; P26 partial reductions and translation of published category arguments.
 
 - [Maximal independent star-kernel compression](FiberKernel/README.md): three audited results, CI 48459011983; countable extent implies discretely star-Lindelof, linked to P34/P35 via earlier feeble theorem.
+
+- [Countable compactness exact law](RelationalCertificates/README.md): four new audits, CI 48459265519; weaker countably compact active carriers suffice for G-delta synchronization.
