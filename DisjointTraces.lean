@@ -64,13 +64,13 @@ allocated block, while containing the protected set I. -/
 theorem realize_traces (F : ℕ → ℕ → Finset A)
     (hd : ∀ r i j : ℕ, i ≠ j → Disjoint (F r i) (F r j))
     (I : Set A) (hI : ∀ r m, Disjoint (↑(F r m) : Set A) I)
-    (request : ℕ → ℕ) (pattern : ℕ → Set A) :
+    (request : ℕ → ℕ) (pattern : ℕ → ℕ → Set A) :
     ∃ g : ℕ → ℕ, ∃ X : Set A, I ⊆ X ∧
       ∀ n, X ∩ (↑(F (request n) (g n)) : Set A) =
-        pattern n ∩ (↑(F (request n) (g n)) : Set A) := by
+        pattern n (g n) ∩ (↑(F (request n) (g n)) : Set A) := by
   obtain ⟨g,hg⟩ := allocate F hd request
   let S (n : ℕ) : Set A := ↑(F (request n) (g n))
-  let X := I ∪ ⋃ n : ℕ, pattern n ∩ S n
+  let X := I ∪ ⋃ n : ℕ, pattern n (g n) ∩ S n
   refine ⟨g,X,subset_union_left,?_⟩
   intro n
   ext x
