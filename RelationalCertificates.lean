@@ -11669,14 +11669,14 @@ theorem dp_optimal (cover : Q → Finset O) (cost : Q → ℕ)
       · rintro ⟨S,hS,hcov,_⟩
         exfalso
         apply hR
-        apply Finset.eq_empty_iff_forall_notMem.mpr
+        apply Finset.eq_empty_iff_forall_not_mem.mpr
         intro o ho
         obtain ⟨q,hq,_⟩ := hcov o ho
         simpa using hS hq
   | cons q qs ih =>
-    simp only [dp,within_best,within_pay,ih]
+    simp only [dp,within_best,within_pay,ih,Feasible]
     constructor
-    · rintro (⟨S,hS,hcov,hcost⟩ | ⟨j,S,hS,hcov,hcost,hbudget⟩)
+    · rintro (⟨S,hS,hcov,hcost⟩ | ⟨j,⟨S,hS,hcov,hcost⟩,hbudget⟩)
       · refine ⟨S,?_,hcov,hcost⟩
         intro x hx
         simp only [List.toFinset_cons,Finset.mem_insert]
@@ -11698,7 +11698,7 @@ theorem dp_optimal (cover : Q → Finset O) (cost : Q → ℕ)
     · rintro ⟨S,hS,hcov,hcost⟩
       by_cases hq : q∈S
       · right
-        refine ⟨∑ x∈S.erase q,cost x,S.erase q,?_,?_,le_rfl,?_⟩
+        refine ⟨∑ x∈S.erase q,cost x,⟨S.erase q,?_,?_,le_rfl⟩,?_⟩
         · intro x hx
           have hh := hS (Finset.mem_of_mem_erase hx)
           simp only [List.toFinset_cons,Finset.mem_insert] at hh
@@ -11782,7 +11782,9 @@ theorem individual_one : solve B1=some 2 := by decide
 theorem independent_two : solve (B0∪B1∪Bsum)=some 3 := by decide
 theorem individual_not_joint :
     Hits B0 ({0,1} : Finset (Fin 4)) ∧ Hits B1 {0,1} ∧
-      ¬ Hits (B0∪B1∪Bsum) {0,1} := by decide
+      ¬ Hits (B0∪B1∪Bsum) {0,1} := by
+  unfold Hits
+  decide
 
 #print axioms individual_zero
 #print axioms individual_one
