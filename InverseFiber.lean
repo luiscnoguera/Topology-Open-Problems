@@ -2475,6 +2475,7 @@ variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
 instance (p : I → E) : TopologicalSpace (Space p) := inferInstanceAs
   (TopologicalSpace {x : E × (I → M) // ∀ i, Allowed (p i) x.1 (x.2 i)})
 
+omit [CompactSpace E] in
 theorem closed_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
     IsClosed {x : E × (I → M) | ∀ i, Allowed (p i) x.1 (x.2 i)} := by
   have he : {x : E × (I → M) | ∀ i, Allowed (p i) x.1 (x.2 i)} =
@@ -2497,6 +2498,7 @@ theorem closed_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
 theorem compact_space (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
     CompactSpace (Space p) := isCompact_iff_compactSpace.mp (closed_space p hc).isCompact
 
+omit [T2Space E] [CompactSpace E] in
 theorem mark_open (p : I → E) (hp : Function.Injective p) (i : I) :
     IsOpen ({mark p i} : Set (Space p)) := by
   classical
@@ -2582,6 +2584,7 @@ theorem fiber_two (p : I → E) (hp : Function.Injective p) (e : E) :
 section Topology
 variable [TopologicalSpace E] [T2Space E] [CompactSpace E]
 
+omit [T2Space E] [CompactSpace E] in
 theorem base_cont (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
     Continuous (base p) := by
   classical
@@ -2590,7 +2593,7 @@ theorem base_cont (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
   apply continuous_pi
   intro i
   apply continuous_def.mpr
-  intro U hU
+  intro U _
   change IsOpen {e : E | (if p i ≤ e then M.one else M.zero) ∈ U}
   by_cases h1 : M.one ∈ U <;> by_cases h0 : M.zero ∈ U
   · have he : {e : E | (if p i ≤ e then M.one else M.zero) ∈ U} = univ := by
@@ -2606,6 +2609,7 @@ theorem base_cont (p : I → E) (hc : ∀ i, IsClopen {e : E | p i ≤ e}) :
       ext e; by_cases h : p i ≤ e <;> simp [h,h1,h0]
     rw [he]; exact isOpen_empty
 
+omit [T2Space E] [CompactSpace E] in
 theorem base_mul_cont (p : I → E)
     (hm : Continuous (fun q : E × E => min q.1 q.2)) :
     Continuous (fun q : Space p × Space p => q.1*q.2) := by
@@ -2621,9 +2625,11 @@ theorem base_mul_cont (p : I → E)
   exact (show Continuous (fun q : M × M => q.1*q.2) from continuous_of_discreteTopology).comp
     ((hvi.comp continuous_fst).prodMk (hvi.comp continuous_snd))
 
+omit [TopologicalSpace E] [T2Space E] [CompactSpace E] in
 theorem marks_injective (p : I → E) (hp : Function.Injective p) :
     Function.Injective (mark p) := fun _ _ h => hp (congrArg (fun z : Space p => z.val.1) h)
 
+omit [T2Space E] [CompactSpace E] in
 /-- Isolated jump markers obstruct separability, despite two-point level fibers. -/
 theorem not_relSep (p : I → E) (hp : Function.Injective p) (hI : ¬ Countable I) :
     ¬ InverseFiber.RelSep (univ : Set (Space p)) := by
