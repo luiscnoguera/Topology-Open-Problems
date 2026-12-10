@@ -109,3 +109,8 @@ Theorems: feeble_interior_sequence, gdelta_shrink, image_inter_sequence, dense_p
 ## P28 extremal branch obstruction — verified partial result
 
 [CI 48590580198](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48590580198), job 149309032833, branch commit 69d2571c82551fcf531a6876bdb462ad631e9e16, exact blob eb6e840f6332ac1efc5c5027450e6f5f27bc0e11. Four individual audits (min_below, good_chain, rightmost_branch, branch_rep_has_max) use only propext, Classical.choice, Quot.sound. If every sibling class of an ordered well-founded tree has a rightmost member, its maximal-branch order has a greatest element. The omega-type no-copy obstruction is a further candidate, not part of this verified snapshot. See [research note](../../../research/P28-extremal-branches.md). General P28 and priority remain unresolved.
+
+
+## P28: order type omega excluded — verified
+
+CI [48592686724](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48592686724), job 149316663374, commit 7a2ecc42e6e6eeadd5901dbb9bdeab5f732bb6b4, exact blob e4c38ea4ce0011db223e2cbc7206ae9ae6dcf2a1. All six Extremal audits standard axioms; two new theorems omega_forces_rightmost and P28_omega_obstruction. The previous 48591885661 and 48590846192 failures superseded. Publisher preview printed p.6 Q19 rechecked: it requests classification of real subsets under no-copy node orders, not a universal yes/no, so omega is a verified excluded order type, not a full resolution. Funk–Lutzer 2005 Proposition 4.8 already excludes Q; their Proposition 4.10 uses related extremal branch selection. No priority claim. The order-dual omega-star and broader classification are next.

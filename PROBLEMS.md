@@ -136,3 +136,8 @@ P10–P14: [shared literature-based proof and eleven verified structural reducti
 
 
 **P1011(d) — negative ZFC answers for all six classes:** [written proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/P1011/P1011d.md), [formal core CI 48587755082](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082). Fragmentability, RN and countable-support embedding obstructions are checked in Lean; Eberlein, Gul'ko and Rosenthal class bridges remain written. The full numbered question remains partially open (general (b), hereditary (c)); priority not established.
+
+
+## P28: order type omega excluded — verified
+
+CI [48592686724](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48592686724), job 149316663374, commit 7a2ecc42e6e6eeadd5901dbb9bdeab5f732bb6b4, exact blob e4c38ea4ce0011db223e2cbc7206ae9ae6dcf2a1. All six Extremal audits standard axioms; two new theorems omega_forces_rightmost and P28_omega_obstruction. The previous 48591885661 and 48590846192 failures superseded. Publisher preview printed p.6 Q19 rechecked: it requests classification of real subsets under no-copy node orders, not a universal yes/no, so omega is a verified excluded order type, not a full resolution. Funk–Lutzer 2005 Proposition 4.8 already excludes Q; their Proposition 4.10 uses related extremal branch selection. No priority claim. The order-dual omega-star and broader classification are next.
