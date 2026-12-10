@@ -348,5 +348,12 @@ Complete written family classifications: [P28](https://github.com/luiscnoguera/T
 
 | ID | Printed page | Local question | Original target | Scope |
 |---|---:|---|---|---|
-| P374 | 154 | 12 (*) | Nonmetrizable perfect compactum contains a closed subspace with uncountably many clopens | Examined; known equivalent zero-dimensional quotient witness, reconstructed by binary observations; full forcing question not decided. [Proof and prior art](research/P374-clopen-quotient.md) |
+| P374 | 154 | 12 (*) | Nonmetrizable perfect compactum contains a closed subspace with uncountably many clopens | Examined; known equivalent zero-dimensional quotient witness, reconstructed by binary observations; full forcing question not decided. [Proof and prior art](solved/derived/RelationalCertificates/P374ClopenQuotient.md) |
 
+
+
+## Further family results — P28 and P76
+
+- **P28:** all nonempty finite convex sums of well-orders and reverse well-orders: precisely the types 2, ω and ω* are excluded (singleton uses empty tree). [Proof](solved/derived/RelationalCertificates/P28FiniteMixedSums.md). Arbitrary real orders not classified.
+- **P76:** completely regular domains, with any target admitting a path whose endpoints are topologically distinguishable: consonance iff Z-consonance. [Proof](solved/derived/RelationalCertificates/P76ScalarMasks.md). Not the full classification of target/domain pairs.
+- **P374:** the equivalent clopen-quotient witness is reconstructed, with published priority (Avilés–Martínez-Cervantes–Plebanek, Lemma 33). The full Woodin (*) question is not decided. [Proof](solved/derived/RelationalCertificates/P374ClopenQuotient.md).

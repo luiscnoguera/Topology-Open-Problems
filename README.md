@@ -57,6 +57,8 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 |---|---|
 | [P28 — buenos órdenes y sus duales](solved/derived/RelationalCertificates/P28WellOrders.md) | Clasificación completa de esta familia: se excluyen el orden de dos puntos y los tipos ω y ω*; el caso de un punto usa el árbol vacío. |
 | [P76 — dominios con base clopen](solved/derived/RelationalCertificates/P76Clopen.md) | Los espacios objetivo no indiscretos son exactamente los que detectan la consonancia para toda esta familia de dominios. |
+| [P28 — sumas finitas de bloques ordinales y duales](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Clasificación: se excluyen exactamente 2, ω y ω*; el caso unitario admite el árbol vacío. |
+| [P76 — dominios completamente regulares y objetivos con camino distinguible](solved/derived/RelationalCertificates/P76ScalarMasks.md) | La Z-consonancia equivale a la consonancia si el objetivo admite un camino con extremos topológicamente distinguibles. |
 | [P1010 — conjetura de igualdad](solved/derived/P1010Equality/README.md) | Contraejemplo exacto: λ = 1 y Λ = 15/14. La pregunta de comparación general no se decide con este ejemplo. |
 | [P365 — cociente común](research/ch16-common-quotient-and-P28-cofinal.md) | Si un producto de compactos Hausdorff es perfecto, todo cociente Hausdorff común de sus factores es metrizable. |
 
