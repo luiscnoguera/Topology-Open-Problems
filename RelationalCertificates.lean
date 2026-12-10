@@ -3952,8 +3952,8 @@ theorem point_maximal (A : Set ℝ) (h : Scheme A P) (x : A) :
       rcases hc with hc | hc
       · exact hc.2 (atPoint_mem A h x _)
       · have he : t=atPoint A h x t.level := by
-          obtain ⟨y,hy,_⟩ := cell_nonempty A h (atPoint A h x t.level)
-          exact same_level A h rfl (hc.2 hy) hy
+          obtain ⟨y,hy,_⟩ := cell_nonempty A h t
+          exact same_level A h rfl hy (hc.2 hy)
         rw [he]
         exact atPoint_mem A h x _
 
@@ -4000,7 +4000,8 @@ theorem maximal_visits (A : Set ℝ) (hA : A.Nonempty) (h : Scheme A P)
       have hut : u≤t := by
         rcases hM.1 u hu t ht with hut | htu
         · exact hut
-        · have he : u.level=t.level := by omega
+        · have htl := htu.1
+          have he : u.level=t.level := by omega
           have heu : u=t := by
             obtain ⟨y,hy,_⟩ := cell_nonempty A h u
             exact same_level A h he hy (htu.2 hy)
@@ -4018,7 +4019,10 @@ theorem maximal_realized (A : Set ℝ) (hA : A.Nonempty) (h : Scheme A P)
     · have hl := hs.1
       rw [hlev,hlev] at hl
       omega
-  have hmem (n : ℕ) : (f n).cell∈P n := hlev n ▸ (f n).cell_mem
+  have hmem (n : ℕ) : (f n).cell∈P n := by
+    have hh := (f n).cell_mem
+    rw [hlev n] at hh
+    exact hh
   obtain ⟨x,hx,_⟩ := h.complete (fun n => (f n).cell) hmem (fun n => (hstep n).2)
   refine ⟨x,hx.1,fun t => ⟨?_,?_⟩⟩
   · intro ht
@@ -4093,3 +4097,59 @@ theorem countable_carrier_iff (A : Set ℝ) (hA : A.Nonempty) :
 #print axioms TreeNode.scheme_carrier
 #print axioms countable_carrier_iff
 end BranchCategory
+
+
+namespace BranchCategory.TreeNode
+open Set Topology
+set_option autoImplicit false
+set_option warningAsError true
+variable {P : ℕ → Set (Set ℝ)}
+
+/-- The sibling ordering is the actual left-to-right ordering
+of disjoint convex real cells, not an arbitrary linear extension. -/
+theorem convex_cells_left {B C : Set ℝ} (hB : OrdConnected B)
+    (hC : OrdConnected C) (hd : Disjoint B C)
+    {x y : ℝ} (hx : x∈B) (hy : y∈C) (hxy : x<y) :
+    ∀ b∈B, ∀ c∈C, b<c := by
+  intro b hb c hc
+  have hxc : x<c := lt_of_not_ge (fun h =>
+    Set.disjoint_left.mp hd hx (hC.out hc hy ⟨h,hxy.le⟩))
+  exact lt_of_not_ge (fun h => Set.disjoint_left.mp hd
+    (hB.out hx hb ⟨hxc.le,h⟩) hc)
+
+def LexBefore (f g : ℕ → TreeNode P) : Prop :=
+  ∃ n : ℕ, (∀ k<n, f k=g k) ∧
+    ∀ b∈(f n).cell, ∀ c∈(g n).cell, b<c
+
+/-- The order of realized points is exactly the lexicographic
+order of their distinct branches. -/
+theorem point_order_iff (A : Set ℝ) (h : Scheme A P) (x y : A) :
+    x.val<y.val ↔ LexBefore (atPoint A h x) (atPoint A h y) := by
+  classical
+  constructor
+  · intro hxy
+    obtain ⟨t,ht,hu⟩ := point_separated A h x y hxy.ne
+    have hex : ∃ n, atPoint A h x n≠atPoint A h y n := by
+      refine ⟨t.level,?_⟩
+      intro he
+      have hxt := atPoint_eq A h x t ht
+      exact hu (hxt ▸ (he.symm ▸ atPoint_mem A h y t.level))
+    let n := Nat.find hex
+    have hne := Nat.find_spec hex
+    have hcne : (atPoint A h x n).cell≠(atPoint A h y n).cell :=
+      fun he => hne (ext_node rfl he)
+    have hd := (h.partition n).2.1 (atPoint A h x n).cell_mem
+      (atPoint A h y n).cell_mem hcne
+    exact ⟨n,fun k hk => by
+      by_contra hbad
+      exact Nat.find_min hex hk hbad,
+      convex_cells_left
+        ((h.partition n).2.2.2 _ (atPoint A h x n).cell_mem).2.1
+        ((h.partition n).2.2.2 _ (atPoint A h y n).cell_mem).2.1
+        hd (atPoint_mem A h x n) (atPoint_mem A h y n) hxy⟩
+  · rintro ⟨n,_,hord⟩
+    exact hord x.val (atPoint_mem A h x n) y.val (atPoint_mem A h y n)
+
+#print axioms convex_cells_left
+#print axioms point_order_iff
+end BranchCategory.TreeNode
