@@ -1114,9 +1114,12 @@ theorem bounded_color (F : I → Finset I) (d : ℕ) (hb : ∀ i, (F i).card ≤
           obtain ⟨k,h1,h2⟩ := mem_iUnion.mp hc
           exact ⟨h.1,h.2,h1.trans h2.symm⟩
       rw [he]
-      exact isOpen_iUnion (fun k =>
-        ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.1)).inter
-          ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.2)))
+      apply isOpen_iUnion
+      intro k
+      change IsOpen (((fun c : I → C => c p.1) ⁻¹' ({k} : Set C)) ∩
+        ((fun c : I → C => c p.2) ⁻¹' ({k} : Set C)))
+      exact ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.1)).inter
+        ((isOpen_discrete ({k} : Set C)).preimage (continuous_apply p.2))
     · have he : U p=∅ := by
         ext c
         exact ⟨fun hc => False.elim (h ⟨hc.1,hc.2.1⟩),fun hc => False.elim hc⟩
