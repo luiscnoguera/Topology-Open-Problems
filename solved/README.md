@@ -49,4 +49,3 @@ Las reconstrucciones en Lean de resultados conocidos son aportaciones de formali
 - [P64](P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.
 
 
-- [P64 — finite targets](P64/README.md): negative, published classification by Jordan (2012); D2 is not a subspace of Sierpinski after T0 reflection.

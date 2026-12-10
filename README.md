@@ -45,7 +45,6 @@ Estudiamos los problemas de *Open Problems in Topology II* (ed. Elliott Pearl, 2
 | [P14](solved/P14/README.md) — herencia monótonamente Lindelöf | Afirmativo, Gruenhage (2008) |
 | [P52](solved/P52/README.md) — cota universal de extensión | Negativo, Song (2003) |
 | [P64 — concordancia trivial para objetivos finitos](solved/P64/README.md) | Negativo, Jordan (2012): el discreto de dos puntos no es un objetivo universal. |
-| [P64 — concordancia trivial de objetivos finitos](solved/P64/README.md) | Negativo: el discreto de dos puntos, por la clasificación de Jordan (2012). |
 | [P65–P67 — concordancia trivial](solved/P65-P67/README.md) | Negativo: el objetivo ℕ ⊔ S refuta simultáneamente las tres variantes; reconstrucción de resultados conocidos. |
 
 [Índice de nuestras soluciones](solved/ours/README.md) · [Índice de soluciones anteriores](solved/previous/README.md).
