@@ -114,3 +114,8 @@ Theorems: feeble_interior_sequence, gdelta_shrink, image_inter_sequence, dense_p
 ## P28: order type omega excluded — verified
 
 CI [48592686724](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48592686724), job 149316663374, commit 7a2ecc42e6e6eeadd5901dbb9bdeab5f732bb6b4, exact blob e4c38ea4ce0011db223e2cbc7206ae9ae6dcf2a1. All six Extremal audits standard axioms; two new theorems omega_forces_rightmost and P28_omega_obstruction. The previous 48591885661 and 48590846192 failures superseded. Publisher preview printed p.6 Q19 rechecked: it requests classification of real subsets under no-copy node orders, not a universal yes/no, so omega is a verified excluded order type, not a full resolution. Funk–Lutzer 2005 Proposition 4.8 already excludes Q; their Proposition 4.10 uses related extremal branch selection. No priority claim. The order-dual omega-star and broader classification are next.
+
+
+## P28 duality — verified
+
+CI [48594525071](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48594525071), job 149323310372, commit f76e97234c2da905be7adcb487b2321c2b37a770, exact blob 720a21ca396c6fb949aeecc0832210b7a39a7313. Reverse sibling comparisons and reverse A through an order anti-isomorphism. P28_omegaStar_obstruction verified, no sorryAx. Partial classification only. Scope and prior art remain as before.

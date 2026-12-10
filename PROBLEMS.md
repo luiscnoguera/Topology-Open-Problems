@@ -1,3 +1,123 @@
+
+# Published-edition coverage register (2026-12-10)
+
+Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf), PDF indices 7–11, ISBN 9780444522085. All 70 chapter starts checked against the rendered pages. [ScienceDirect index](https://www.sciencedirect.com/book/9780444522085/open-problems-in-topology-ii). The earlier draft at carmamaths has different pagination, so it is NOT authoritative. The printed subject index starts p.751; full subject index and complete statement catalogue not acquired. Chapter starts, not guessed end pages. A short topic label is not a statement. Unexamined entries require the full printed chapter, via publisher/library/author copy; no question count or numbering inferred. Historical registry below remains preserved, but this table governs coverage. PARTIAL means selected prior work, not complete chapter examination. No chapter certified fully analyzed; chapter 3 has its full statement inventory only.
+
+| Part | Chapter | Printed start | Topic | Statement coverage / missing source |
+|---|---:|---:|---|---|
+| 1 | 1 | 3 | GO spaces | PARTIAL — P1–P32 historical rows; Q1/Q2 mapping correction below |
+| 1 | 2 | 9 | Star covers | PARTIAL — P33–P52 historical rows; subinciso audit pending |
+| 1 | 3 | 15 | Function spaces | STATEMENTS INDEXED — P53–P81; 17 local entries, 29 marginal IDs; see below |
+| 1 | 4 | 23 | Special networks | UNEXAMINED — full printed chapter required |
+| 1 | 5 | 35 | Real function extensions | UNEXAMINED — full printed chapter required |
+| 1 | 6 | 47 | LΣ spaces | UNEXAMINED — full printed chapter required |
+| 1 | 7 | 51 | Resolvability | UNEXAMINED — full printed chapter required |
+| 1 | 8 | 61 | Games and Ramsey theory | UNEXAMINED — full printed chapter required |
+| 1 | 9 | 91 | Selection principles | UNEXAMINED — full printed chapter required |
+| 2 | 10 | 111 | Set-theory survey | PARTIAL — local Q1 and Q14; other statements not audited |
+| 2 | 11 | 115 | Thin-tall spaces | UNEXAMINED — full printed chapter required |
+| 2 | 12 | 125 | Sequential order | UNEXAMINED — full printed chapter required |
+| 2 | 13 | 129 | D-spaces | PARTIAL — D-space local Q1 |
+| 2 | 14 | 135 | Remainder of N | UNEXAMINED — full printed chapter required |
+| 2 | 15 | 143 | Stratifiability | UNEXAMINED — full printed chapter required |
+| 2 | 16 | 151 | Perfect compacta | UNEXAMINED — full printed chapter required |
+| 2 | 17 | 161 | Hyperspace selections | UNEXAMINED — full printed chapter required |
+| 2 | 18 | 171 | Efimov | PARTIAL — Efimov core; further questions not enumerated |
+| 2 | 19 | 179 | MAD families | UNEXAMINED — full printed chapter required |
+| 2 | 20 | 185 | Splendid spaces | UNEXAMINED — full printed chapter required |
+| 2 | 21 | 189 | Homogeneous compacta | UNEXAMINED — full printed chapter required |
+| 2 | 22 | 197 | Normal squares | UNEXAMINED — full printed chapter required |
+| 2 | 23 | 201 | Fréchet groups | PARTIAL — Malykhin core; further questions not enumerated |
+| 2 | 24 | 207 | Stone–Čech remainders | UNEXAMINED — full printed chapter required |
+| 2 | 25 | 217 | First countability | UNEXAMINED — full printed chapter required |
+| 2 | 26 | 225 | Linear Lindelöfness | UNEXAMINED — full printed chapter required |
+| 2 | 27 | 233 | Dowker spaces | UNEXAMINED — full printed chapter required |
+| 2 | 28 | 241 | Reflection | UNEXAMINED — full printed chapter required |
+| 2 | 29 | 249 | Scarborough–Stone | UNEXAMINED — full printed chapter required |
+| 3 | 30 | 259 | Continua | UNEXAMINED — full printed chapter required |
+| 3 | 31 | 263 | Fixed points | UNEXAMINED — full printed chapter required |
+| 3 | 32 | 279 | Hyperspaces | UNEXAMINED — full printed chapter required |
+| 3 | 33 | 289 | Inverse limits | UNEXAMINED — full printed chapter required |
+| 3 | 34 | 303 | Indecomposability | UNEXAMINED — full printed chapter required |
+| 3 | 35 | 319 | Dendroids | UNEXAMINED — full printed chapter required |
+| 3 | 36 | 335 | Half-homogeneity | UNEXAMINED — full printed chapter required |
+| 3 | 37 | 345 | Homogeneous continua | UNEXAMINED — full printed chapter required |
+| 4 | 38 | 359 | Group uniformities | UNEXAMINED — full printed chapter required |
+| 4 | 39 | 367 | Special maps | UNEXAMINED — full printed chapter required |
+| 4 | 40 | 377 | Dense subgroups | UNEXAMINED — full printed chapter required |
+| 4 | 41 | 389 | Group structure | UNEXAMINED — full printed chapter required |
+| 4 | 42 | 407 | Duality and Bohr | UNEXAMINED — full printed chapter required |
+| 4 | 43 | 423 | Transformation groups | UNEXAMINED — full printed chapter required |
+| 4 | 44 | 439 | Large groups | UNEXAMINED — full printed chapter required |
+| 5 | 45 | 453 | Minimal flows | UNEXAMINED — full printed chapter required |
+| 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
+| 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
+| 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
+| 6 | 49 | 493 | Computational topology | UNEXAMINED — full printed chapter required |
+| 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
+| 7 | 51 | 561 | ODEs | UNEXAMINED — full printed chapter required |
+| 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
+| 7 | 53 | 581 | t-equivalence | UNEXAMINED — full printed chapter required |
+| 7 | 54 | 585 | Nonlinear analysis | UNEXAMINED — full printed chapter required |
+| 7 | 55 | 595 | Function-space metacompactness | UNEXAMINED — full printed chapter required |
+| 8 | 56 | 601 | Infinite dimension | UNEXAMINED — full printed chapter required |
+| 8 | 57 | 625 | Classical dimension | UNEXAMINED — full printed chapter required |
+| 8 | 58 | 637 | Weak infinite dimension | UNEXAMINED — full printed chapter required |
+| 8 | 59 | 647 | Compact dimension | UNEXAMINED — full printed chapter required |
+| 9 | 60 | 655 | Lviv | PARTIAL — selected P1001–P1012; printed crosswalk pending |
+| 9 | 61 | 669 | Bizerte–Sfax–Tunis | UNEXAMINED — full printed chapter required |
+| 9 | 62 | 675 | Cantor sets | UNEXAMINED — full printed chapter required |
+| 9 | 63 | 679 | Galway | UNEXAMINED — full printed chapter required |
+| 9 | 64 | 691 | Quasi-uniformities | UNEXAMINED — full printed chapter required |
+| 9 | 65 | 697 | North Bay | UNEXAMINED — full printed chapter required |
+| 9 | 66 | 711 | Moscow | UNEXAMINED — full printed chapter required |
+| 9 | 67 | 727 | George Mason | UNEXAMINED — full printed chapter required |
+| 9 | 68 | 731 | Generalized metric spaces | UNEXAMINED — full printed chapter required |
+| 9 | 69 | 737 | Madrid | UNEXAMINED — full printed chapter required |
+| 9 | 70 | 743 | Universal spaces | UNEXAMINED — full printed chapter required |
+
+Coverage counts: 70/70 chapter locators; 8 chapters with some statement-level work (1,2,3,10,13,18,23,60), 62 without confirmed statement-level work in this inventory. This conservative count does not deny other historical leads. 0/70 certified complete per-problem literature and certificate audit; denominator of all subquestions still unknown. P995 remains a literature lead without a verified chapter locator. Correct prior chapter 1 grouping: printed p.3 Q1 carries P1–P2; its equivalence clause is not separately numbered; Q2 carries P3. Do not treat prior P1–P3/Q1 row as authoritative.
+
+## Chapter 3 — exact marginal number / local question crosswalk
+
+All 17 local question blocks checked at printed pp.16–20, preview PDF indices 28–32. Each marginal number below has a separate row; unnumbered general portions and the bundled P70 and P79–81 questions are explicit. The question labels are compact mathematical paraphrases; full hypotheses and source references in [certificate notes](research/ch03-function-certificates.md). Status is project/literature evidence, not a claim that no solution exists.
+
+| ID | Printed page | Local question / subcase | Target | Evidence/status |
+|---|---:|---|---|---|
+| P53 | 16 | 1 | Natural topology description | EXAMINED — literature lead 2008; characterization not established |
+| P54 | 16 | 2 regular | Natural regularity | EXAMINED — unknown |
+| P55 | 16 | 2 Tychonoff | Natural complete regularity + T1 | EXAMINED — unknown |
+| P56 | 16 | 3 | Single test space vs given class | EXAMINED — unknown |
+| P57 | 17 | 4 | Single test space vs all spaces | EXAMINED — unknown |
+| P58 | 17 | 5 | Class membership of greatest splitting space | EXAMINED — unknown |
+| P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
+| P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |
+| P61 | 17 | 7 Tychonoff | Isbell Tychonoff | PUBLISHED AFFIRMATIVE — Dolecki–Mynard Thm 2.10; formalization not done |
+| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | WRITTEN positive for every target containing S; published real-target special case; Lean candidate |
+| P63 | 18 | 8 Alexandroff | Consonance detection | WRITTEN negative if unrestricted (singleton target, nonconsonant Q); positive with S embedding; scope check |
+| P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | EXAMINED — unknown |
+| P65 | 19 | 9 locally finite | Universal target concordance | EXAMINED — unknown |
+| P66 | 19 | 9 Alexandroff | Universal target concordance | EXAMINED — unknown |
+| P67 | 19 | 9 containing S | Universal target concordance | WRITTEN obstruction via retract of disjoint sum R+S; prior art unknown |
+| P68 | 19 | 10 | Single target detecting concordance | EXAMINED — unknown |
+| P69 | 19 | 11 | Noncomplete metrizable consonant example in ZFC | EXAMINED — Bouziad 1999 analytic independence; 2024 game lead, full status unknown |
+| P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | EXAMINED — known local compact and corecompact cases; Jordan leads |
+| P71 | 20 | 13 non-locally compact | Real-harmonic example, completely regular | PUBLISHED EXAMPLE LEAD — Jordan 2010; erratum must check |
+| P72 | 20 | 13 not point-countable type | Real-harmonic example | EXAMINED — unknown |
+| P73 | 20 | 13 not q-space | Real-harmonic example | EXAMINED — unknown |
+| P74 | 20 | 14 | Z-harmonic implies consonant | PARTIAL — real target with completely regular domain, Prop 2.4 |
+| P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
+| P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — same detector as P62 |
+| P77 | 20 | 16(2) | Z-concordant implies concordant | EXAMINED — unknown |
+| P78 | 20 | 16(3) | Z-harmonic implies harmonic | EXAMINED — unknown |
+| P79 | 20 | 17 harmonic | Map characterization from regular locally compact source | EXAMINED — unknown |
+| P80 | 20 | 17 consonant | Map characterization from regular locally compact source | PARTIAL — real-consonant iff consonant on completely regular spaces; Q-covering bridge |
+| P81 | 20 | 17 concordant | Map characterization from regular locally compact source | EXAMINED — unknown |
+
+P8 and P9 general characterization clauses have no separate marginal ID; track them under C03-Q8-general and C03-Q9-general respectively. P70 has three separately tracked objectives (harmonic, consonant, concordant) in the certificate notes. P62/P63 and P64–67 number assignment follows order of printed variants; general clauses remain distinct. All literature audits are provisional except the explicitly matching published claims; not all 29 have independent literature searches. No new full numbered proof in Lean yet for this chapter.
+
+---
+
 # Problem registry — initial literature audit
 
 Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](https://www.sciencedirect.com/book/9780444522085/open-problems-in-topology-ii). Descriptions are short original paraphrases, not transcriptions. IDs beginning P are book-wide numbers where verified. Chapter-qualified labels are local registry IDs, not asserted book numbers.

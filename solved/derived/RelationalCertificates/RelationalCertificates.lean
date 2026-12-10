@@ -7829,3 +7829,77 @@ theorem P28_omega_obstruction (A : Set ℝ) (L : I → I → Prop)
 #print axioms omega_forces_rightmost
 #print axioms P28_omega_obstruction
 end BranchCategory.Extremal
+
+
+namespace BranchCategory.Extremal
+open Set
+variable {I : Type} [PartialOrder I]
+
+def Reverse (L : I → I → Prop) : I → I → Prop := fun a b => L b a
+
+theorem reverse_tree (L : I → I → Prop) (hT : OrderedTree I L) :
+    OrderedTree I (Reverse L) := by
+  refine ⟨hT.wf,hT.tree,?_,?_,?_⟩
+  · intro a b h
+    exact hT.asymm b a h
+  · intro a b h
+    exact (hT.sibling_total a b h).symm
+  · intro a b c hab hbc
+    exact hT.trans c b a hbc hab
+
+theorem reverse_lex (L : I → I → Prop) (M N : Set I) :
+    BranchLex (Reverse L) M N ↔ BranchLex L N M := by
+  constructor <;> rintro ⟨a,ha,b,hb,hs,hab⟩ <;>
+    exact ⟨b,hb,a,ha,⟨hs.1.symm,fun t => (hs.2 t).symm⟩,hab⟩
+
+/-- The nondegenerate ordered-tree representation is invariant under
+reversing the represented order and all sibling orders simultaneously. -/
+theorem reverse_rep (A B : Set ℝ) (L : I → I → Prop)
+    (e : A ≃ B) (he : ∀ x y : A, x.val<y.val ↔ (e y).val<(e x).val)
+    (h : OrderedRepresentation A I L) (hNo : NoSiblingCopy A L) :
+    OrderedRepresentation B I (Reverse L) ∧ NoSiblingCopy B (Reverse L) := by
+  obtain ⟨hT,f,hf⟩ := h
+  constructor
+  · refine ⟨reverse_tree L hT,e.symm.trans f,?_⟩
+    intro x y
+    change x.val<y.val ↔ BranchLex (Reverse L) (f (e.symm x)).val (f (e.symm y)).val
+    rw [reverse_lex,← hf]
+    simpa using (he (e.symm y) (e.symm x)).symm
+  · rintro ⟨g,hg,hs,ho⟩
+    apply hNo
+    refine ⟨g ∘ e,hg.comp e.injective,fun x y hxy => hs (e x) (e y) (e.injective.ne hxy),?_⟩
+    intro x y
+    exact (he x y).trans (ho (e y) (e x))
+
+noncomputable def negEquiv (A : Set ℝ) : A ≃ ((fun x : ℝ => -x) '' A) :=
+  Equiv.ofBijective (fun x : A => ⟨-x.val,⟨x.val,x.property,rfl⟩⟩) (by
+    constructor
+    · intro x y h
+      apply Subtype.ext
+      have he : -x.val = -y.val := congrArg Subtype.val h
+      linarith
+    · rintro ⟨b,a,ha,rfl⟩
+      exact ⟨⟨a,ha⟩,rfl⟩)
+
+theorem P28_omegaStar_obstruction (A : Set ℝ) (L : I → I → Prop)
+    (h : OrderedRepresentation A I L) (hNo : NoSiblingCopy A L)
+    (e : A ≃ ℕ) (he : ∀ x y : A, x.val<y.val ↔ e y<e x) : False := by
+  let B := (fun x : ℝ => -x) '' A
+  let k : A ≃ B := negEquiv A
+  have hk : ∀ x y : A, x.val<y.val ↔ (k y).val<(k x).val := by
+    intro x y
+    change x.val<y.val ↔ -y.val < -x.val
+    exact neg_lt_neg_iff.symm
+  obtain ⟨hB,hBn⟩ := reverse_rep A B L k hk h hNo
+  let j := k.symm.trans e
+  apply P28_omega_obstruction B (Reverse L) hB hBn j
+  intro x y
+  change x.val<y.val ↔ e (k.symm x)<e (k.symm y)
+  rw [← he (k.symm y) (k.symm x)]
+  simpa using (hk (k.symm y) (k.symm x)).symm
+
+#print axioms reverse_tree
+#print axioms reverse_lex
+#print axioms reverse_rep
+#print axioms P28_omegaStar_obstruction
+end BranchCategory.Extremal
