@@ -1667,3 +1667,238 @@ theorem P1011b_trivial_groups_second_countable (D : InverseData S) (hc : Continu
 #print axioms endpoints_embedding
 #print axioms P1011b_trivial_groups_second_countable
 end InverseFiber
+
+namespace PartialPermutationCube
+open Set Topology InverseFiber
+set_option maxHeartbeats 1200000
+
+inductive M where
+  | zero | left | right | forward | backward | one | swap
+  deriving DecidableEq, Fintype
+
+/-- Composition of the seven partial bijections of a two-point set. -/
+def compose : M → M → M
+  | .zero => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .zero
+    | .forward => .zero
+    | .backward => .zero
+    | .one => .zero
+    | .swap => .zero
+  | .left => fun
+    | .zero => .zero
+    | .left => .left
+    | .right => .zero
+    | .forward => .forward
+    | .backward => .zero
+    | .one => .left
+    | .swap => .forward
+  | .right => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .right
+    | .forward => .zero
+    | .backward => .backward
+    | .one => .right
+    | .swap => .backward
+  | .forward => fun
+    | .zero => .zero
+    | .left => .zero
+    | .right => .forward
+    | .forward => .zero
+    | .backward => .left
+    | .one => .forward
+    | .swap => .left
+  | .backward => fun
+    | .zero => .zero
+    | .left => .backward
+    | .right => .zero
+    | .forward => .right
+    | .backward => .zero
+    | .one => .backward
+    | .swap => .right
+  | .one => fun
+    | .zero => .zero
+    | .left => .left
+    | .right => .right
+    | .forward => .forward
+    | .backward => .backward
+    | .one => .one
+    | .swap => .swap
+  | .swap => fun
+    | .zero => .zero
+    | .left => .backward
+    | .right => .forward
+    | .forward => .right
+    | .backward => .left
+    | .one => .swap
+    | .swap => .one
+
+instance : Semigroup M where
+  mul := compose
+  mul_assoc a b c := by cases a <;> cases b <;> cases c <;> rfl
+
+def rev : M → M
+  | .forward => .backward
+  | .backward => .forward
+  | x => x
+
+abbrev UnitVal (m : M) : Prop := m = .one ∨ m = .swap
+abbrev Diag (m : M) : Prop := m*m=m
+theorem unit_mul : ∀ a b : M, UnitVal a → UnitVal b → UnitVal (a*b) := by decide
+theorem low_mul_left : ∀ a b : M, ¬ UnitVal a → ¬ UnitVal (a*b) := by decide
+theorem low_mul_right : ∀ a b : M, ¬ UnitVal b → ¬ UnitVal (a*b) := by decide
+theorem zero_left : ∀ a : M, M.zero*a=M.zero := by decide
+theorem zero_right : ∀ a : M, a*M.zero=M.zero := by decide
+theorem unit_rev : ∀ a : M, UnitVal (rev a) ↔ UnitVal a := by decide
+theorem diag_comm : ∀ a b : M, Diag a → Diag b → a*b=b*a := by decide
+theorem detect : ∀ a : M, a*M.left=M.left*a → Diag a := by decide
+theorem unique_rev : ∀ a b : M, a*b*a=a → b*a*b=b → b=rev a := by decide
+
+instance : TopologicalSpace M := ⊥
+instance : DiscreteTopology M := ⟨rfl⟩
+instance : CompactSpace M := Finite.compactSpace
+variable {I : Type*}
+
+def Sparse (x : I → M) : Prop :=
+  (∀ i, ¬ UnitVal (x i)) ∧ ∀ i j, i≠j → x i=.zero ∨ x j=.zero
+
+def Good (x : I → M) : Prop := (∀ i, UnitVal (x i)) ∨ Sparse x
+abbrev Space (I : Type*) := {x : I → M // Good x}
+
+theorem mul_good (x y : Space I) : Good (fun i => x.val i*y.val i) := by
+  by_cases h : Sparse x.val
+  · refine Or.inr ⟨fun i => low_mul_left _ _ (h.1 i),?_⟩
+    intro i j hn
+    rcases h.2 i j hn with hi | hj
+    · exact Or.inl (hi ▸ zero_left _)
+    · exact Or.inr (hj ▸ zero_left _)
+  · have hx := x.property.resolve_right h
+    rcases y.property with hy | hy
+    · exact Or.inl (fun i => unit_mul _ _ (hx i) (hy i))
+    · refine Or.inr ⟨fun i => low_mul_right _ _ (hy.1 i),?_⟩
+      intro i j hn
+      rcases hy.2 i j hn with hi | hj
+      · exact Or.inl (hi ▸ zero_right _)
+      · exact Or.inr (hj ▸ zero_right _)
+
+instance : Semigroup (Space I) where
+  mul x y := ⟨_,mul_good x y⟩
+  mul_assoc x y z := Subtype.ext (funext (fun i => mul_assoc (x.val i) (y.val i) (z.val i)))
+
+def inverse (x : Space I) : Space I := by
+  refine ⟨fun i => rev (x.val i),?_⟩
+  rcases x.property with h | h
+  · exact Or.inl (fun i => (unit_rev _).mpr (h i))
+  · refine Or.inr ⟨fun i hi => h.1 i ((unit_rev _).mp hi),?_⟩
+    intro i j hn
+    rcases h.2 i j hn with hi | hj
+    · exact Or.inl (congrArg rev hi)
+    · exact Or.inr (congrArg rev hj)
+
+def data (I : Type*) : InverseData (Space I) where
+  inv := inverse
+  invol x := Subtype.ext (funext (fun i => (show ∀ a : M, rev (rev a)=a by decide) (x.val i)))
+  rev x y := Subtype.ext (funext (fun i =>
+    (show ∀ a b : M, rev (a*b)=rev b*rev a by decide) (x.val i) (y.val i)))
+  regular x := Subtype.ext (funext (fun i =>
+    (show ∀ a : M, a*rev a*a=a by decide) (x.val i)))
+
+theorem inverse_unique (x y : Space I) (hx : x*y*x=x) (hy : y*x*y=y) : y=inverse x :=
+  Subtype.ext (funext (fun i => unique_rev _ _ (congrFun (congrArg Subtype.val hx) i)
+    (congrFun (congrArg Subtype.val hy) i)))
+
+theorem closed_good : IsClosed {x : I → M | Good x} := by
+  let U (i : I) := (fun x : I → M => x i) ⁻¹' {m | UnitVal m}
+  let Z (i : I) := (fun x : I → M => x i) ⁻¹' {M.zero}
+  have hU (i : I) : IsClosed (U i) := (isClosed_discrete _).preimage (continuous_apply i)
+  have hL (i : I) : IsClosed (U i)ᶜ := (isClosed_discrete _).preimage (continuous_apply i)
+  have hZ (i : I) : IsClosed (Z i) := (isClosed_discrete _).preimage (continuous_apply i)
+  have he : {x : I → M | Good x} =
+      (⋂ i, U i) ∪ ((⋂ i, (U i)ᶜ) ∩ ⋂ i, ⋂ j, ⋂ (_ : i≠j), Z i ∪ Z j) := by
+    ext x
+    simp only [Good,Sparse,U,Z,mem_setOf_eq,mem_union,mem_iInter,mem_inter_iff,
+      mem_compl_iff,mem_preimage,mem_singleton_iff]
+  rw [he]
+  exact (isClosed_iInter hU).union ((isClosed_iInter hL).inter (isClosed_iInter (fun i =>
+    isClosed_iInter (fun j => isClosed_iInter (fun _ => (hZ i).union (hZ j))))))
+
+instance : CompactSpace (Space I) := isCompact_iff_compactSpace.mp closed_good.isCompact
+
+theorem eval_cont (i : I) : Continuous (fun x : Space I => x.val i) :=
+  (continuous_apply i).comp continuous_subtype_val
+
+instance : ContinuousMul (Space I) where
+  continuous_mul := by
+    apply Continuous.subtype_mk
+    apply continuous_pi
+    intro i
+    exact (show Continuous (fun p : M × M => p.1*p.2) from continuous_of_discreteTopology).comp
+      (((eval_cont i).comp continuous_fst).prodMk ((eval_cont i).comp continuous_snd))
+
+theorem inverse_continuous : Continuous (inverse : Space I → Space I) := by
+  apply Continuous.subtype_mk
+  exact continuous_pi (fun i => (show Continuous rev from continuous_of_discreteTopology).comp (eval_cont i))
+
+noncomputable def test (i : I) : Idem (Space I) := by
+  classical
+  let x (j : I) : M := if j=i then .left else .zero
+  have h : Sparse x := by
+    refine ⟨fun j => ?_,?_⟩
+    · by_cases hj : j=i <;> simp [x,hj,UnitVal]
+    · intro j k hjk
+      by_cases hj : j=i
+      · exact Or.inr (if_neg (fun hk => hjk (hj.trans hk.symm)))
+      · exact Or.inl (if_neg hj)
+  refine ⟨⟨x,Or.inr h⟩,Subtype.ext (funext (fun j => ?_))⟩
+  change x j*x j=x j
+  by_cases hj : j=i <;> simp only [x,if_pos,if_neg,hj] <;> rfl
+
+theorem central_iff (x : Space I) :
+    (∀ e : Idem (Space I), x*e.val=e.val*x) ↔ x*x=x := by
+  classical
+  constructor
+  · intro h
+    apply Subtype.ext
+    funext i
+    apply detect
+    have he := congrFun (congrArg Subtype.val (h (test i))) i
+    change x.val i*(if i=i then M.left else M.zero)=(if i=i then M.left else M.zero)*x.val i at he
+    simpa only [if_pos rfl] using he
+  · intro h e
+    exact Subtype.ext (funext (fun i => diag_comm _ _
+      (congrFun (congrArg Subtype.val h) i) (congrFun (congrArg Subtype.val e.property) i)))
+
+def unitOf : Bool → M | false => .one | true => .swap
+def units (x : I → Bool) : Space I :=
+  ⟨fun i => unitOf (x i),Or.inl (fun i => (show ∀ b, UnitVal (unitOf b) by decide) _)⟩
+
+theorem units_closedEmbedding : IsClosedEmbedding (units : (I → Bool) → Space I) := by
+  apply Continuous.isClosedEmbedding
+  · apply Continuous.subtype_mk
+    exact continuous_pi (fun i => (show Continuous unitOf from continuous_of_discreteTopology).comp
+      (continuous_apply i))
+  · intro x y h
+    funext i
+    have he := congrFun (congrArg Subtype.val h) i
+    exact (show ∀ a b, unitOf a=unitOf b → a=b by decide) _ _ he
+
+theorem central_shape (x : Space I) (h : ∀ e : Idem (Space I), x*e.val=e.val*x) :
+    (∀ i, x.val i=.one) ∨
+      ((∀ i, x.val i=.zero ∨ x.val i=.left ∨ x.val i=.right) ∧
+        ∀ i j, i≠j → x.val i=.zero ∨ x.val j=.zero) := by
+  have hd (i : I) : Diag (x.val i) := congrFun (congrArg Subtype.val ((central_iff x).mp h)) i
+  rcases x.property with hu | hs
+  · exact Or.inl (fun i => (show ∀ m : M, UnitVal m → Diag m → m=.one by decide) _ (hu i) (hd i))
+  · exact Or.inr ⟨fun i => (show ∀ m : M, ¬ UnitVal m → Diag m →
+        m=.zero ∨ m=.left ∨ m=.right by decide) _ (hs.1 i) (hd i),hs.2⟩
+
+#print axioms data
+#print axioms inverse_unique
+#print axioms closed_good
+#print axioms inverse_continuous
+#print axioms central_iff
+#print axioms units_closedEmbedding
+#print axioms central_shape
+end PartialPermutationCube
