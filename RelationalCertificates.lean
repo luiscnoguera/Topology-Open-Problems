@@ -8388,8 +8388,8 @@ theorem monotone_self_ge {L : Type} [LinearOrder L]
 admit the required nondegenerate representation: split off the last point.
 This applies to infinite successor ordinals as well as finite orders. -/
 theorem P28_wellorder_max (A : Set ℝ) (hw : WellFounded ((· < ·) : A → A → Prop))
-    (m : A) (hm : ∀ x : A, x≤m)
-    (a b c : A) (hab : a≠b) (hac : a≠c) (hbc : b≠c) :
+    (m : A) (hm : ∀ x : A, x ≤ m)
+    (a b c : A) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
     ∃ (I : Type) (_ : PartialOrder I) (L : I → I → Prop),
       OrderedRepresentation A I L ∧ NoSiblingCopy A L := by
   classical
@@ -8407,7 +8407,7 @@ theorem P28_wellorder_max (A : Set ℝ) (hw : WellFounded ((· < ·) : A → A �
   have hmono : Monotone q := by
     intro x y hxy
     by_cases hx : x=m
-    · have hy : y=m := le_antisymm (hm y) (hx ▸ hxy)
+    · have hy : y = m := le_antisymm (hm y) (by simpa only [hx] using hxy)
       simp [q,hx,hy]
     · simp [q,hx]
   apply P28_convex_quotient q ⟨m.val,m.property⟩ hsurj hmono
