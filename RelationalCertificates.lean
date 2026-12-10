@@ -12045,7 +12045,7 @@ theorem span_iff (s : F → W) (A : Set F)
       have hm : (1,s i) ∈ S := Submodule.subset_span ⟨i,hi,rfl⟩
       have hh : L (1,s i) ∈ S.map L := ⟨_,hm,rfl⟩
       rw [hmap] at hh
-      simpa using hh
+      exact (Submodule.mem_bot K).mp hh
     let φ : Module.Dual K W := L.comp (LinearMap.inr K K W)
     have hdec (c : K) (w : W) : L (c,w)=c * L (1,0) + φ w := by
       have he : (c,w) = c • ((1 : K),(0 : W)) + ((0 : K),w) := by simp
@@ -12249,7 +12249,9 @@ theorem row_gain (W : Submodule K M) (v : M) :
       have he : x=0 := by simpa using hx
       subst x
       exact Submodule.zero_mem _
-    simp [addRow,hs]
+    change Module.finrank K (W ⊔ Submodule.span K ({0} : Set M)) ≤ Module.finrank K W+1
+    rw [hs,sup_bot_eq]
+    omega
   · rw [finrank_span_singleton hv] at h
     unfold addRow
     omega
@@ -12469,4 +12471,61 @@ end Tetra
 #print axioms Tetra.two
 #print axioms Tetra.three
 #print axioms Tetra.three_rank
+end PersistenceCertificates.RankCycles
+
+
+namespace PersistenceCertificates.RankCycles
+open Set
+set_option autoImplicit false
+set_option warningAsError true
+
+/-- The coordinate bridge from the computed basis of the fillable
+coefficient space is explicit: each nonzero functional supplies a
+solution of the corresponding binary dual system. -/
+theorem dual_signature_bridge {F P W : Type} [AddCommGroup W] [Module K W]
+    (adj : F → F → Prop)
+    (conn : ∀ h : F → Bool, (∀ i j, adj i j → h i=h j) → ∀ i j, h i=h j)
+    (o : F) (s : F → W) (face : F → P) (A : Set P)
+    (z : Module.Dual K W → F → F → Bool)
+    (x : Module.Dual K W → F → Bool)
+    (hx : ∀ φ, φ ≠ 0 → Joint.Solves adj (z φ) (x φ))
+    (heval : ∀ φ i, (if x φ i then (1:K) else 0)=φ (s i)) :
+    (∃ φ, φ ≠ 0 ∧ Joint.DualFills adj (z φ) face A) ↔
+      AffineBad s {i | face i ∉ A} := by
+  constructor
+  · rintro ⟨φ,hφ,hfill⟩
+    obtain ⟨c,hc⟩ := (dual_constant_iff adj conn o (z φ) (x φ) (hx φ hφ) face A).mp hfill
+    refine ⟨φ,hφ,if c then 1 else 0,fun i hi => ?_⟩
+    rw [← heval φ i,hc i hi]
+  · rintro ⟨φ,hφ,c,hc⟩
+    refine ⟨φ,hφ,(dual_constant_iff adj conn o (z φ) (x φ) (hx φ hφ) face A).mpr ?_⟩
+    refine ⟨decide (c=1),fun i hi => ?_⟩
+    have h := (heval φ i).trans (hc i hi)
+    cases hxi : x φ i
+    · have h0 : (0:K)=c := by simpa only [hxi,Bool.false_eq_true,if_false] using h
+      rw [← h0]
+      decide
+    · have h1 : (1:K)=c := by simpa only [hxi,if_true] using h
+      rw [← h1]
+      decide
+
+theorem coordinate_rank_iff {F : Type} (r : ℕ) (hr : 0<r)
+    (s : F → (Fin r → K)) (A : Set F) :
+    Module.finrank K (Submodule.span K (rows s A)) = r+1 ↔ ¬ AffineBad s A := by
+  have hpos : ∃ φ : Module.Dual K (Fin r → K), φ≠0 := by
+    let i : Fin r := ⟨0,hr⟩
+    let φ : Module.Dual K (Fin r → K) := LinearMap.proj i
+    refine ⟨φ,?_⟩
+    intro he
+    have h := congrArg (fun L : Module.Dual K (Fin r → K) => L (fun _ => 1)) he
+    change (1:K)=0 at h
+    exact one_ne_zero h
+  have hd : Module.finrank K (K × (Fin r → K))=r+1 := by
+    rw [Module.finrank_prod,Module.finrank_fintype_fun_eq_card]
+    simp [Nat.add_comm]
+  rw [← hd]
+  exact rank_iff s A hpos
+
+#print axioms dual_signature_bridge
+#print axioms coordinate_rank_iff
 end PersistenceCertificates.RankCycles
