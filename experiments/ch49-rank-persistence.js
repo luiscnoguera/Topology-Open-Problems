@@ -1,18 +1,51 @@
 // Run: node experiments/ch49-rank-persistence.js
 const {mesh}=require('./ch49-persistence-certificates.js');
+// General binary algebra: arbitrary-width BigInt edge/face/coefficient vectors.
+const bit=(x,i)=>Boolean(x&(1n<<BigInt(i))),one=i=>1n<<BigInt(i),B=x=>BigInt(x>>>0);
+function reduce(p,v){while(v.z){const i=v.z.toString(2).length-1;if(!p.has(i))return i;const w=p.get(i);v.z^=w.z;v.x^=w.x;v.a^=w.a}return -1}
+function linearSignatures(boundaries,Z){
+  if([...boundaries,...Z].some(x=>typeof x!=="bigint"||x<0n))throw Error("nonnegative BigInt columns required");
+  const p=new Map(),deps=[];
+  boundaries.forEach((z,i)=>{const v={z,x:one(i),a:0n},j=reduce(p,v);if(j>=0)p.set(j,v)});
+  Z.forEach((z,i)=>{const v={z,x:0n,a:one(i)},j=reduce(p,v);if(j<0)deps.push(v);else p.set(j,v)});
+  for(const d of deps){let z=0n;Z.forEach((w,i)=>{if(bit(d.a,i))z^=w});boundaries.forEach((w,i)=>{if(bit(d.x,i))z^=w});if(z)throw Error("bad relation")}
+  return {r:deps.length,basis:deps.map(d=>d.a),fillings:deps.map(d=>d.x),rows:boundaries.map((_,i)=>deps.reduce((s,v,j)=>bit(v.x,i)?s|one(j+1):s,1n))};
+}
+function insert(p,z){const v={z,x:0n,a:0n},i=reduce(p,v);if(i<0)return false;p.set(i,v);return true}
+// Each offered item is one genuinely late reading, with the common augmented
+// signature of its face cofaces. Initial rows are known absent before reads.
+// Exact safe integer costs; arbitrary real weights in the mathematical proof.
+function minimumRankReads(r,initial,offered){
+  if(!Number.isInteger(r)||r<0||[...initial,...offered.map(o=>o.row)].some(x=>typeof x!=="bigint"||x<0n||!(x&1n)||x>>BigInt(r+1)))throw Error("invalid augmented row");
+  if(offered.some(o=>!Number.isSafeInteger(o.cost)||o.cost<=0)||!Number.isSafeInteger(offered.reduce((s,o)=>s+o.cost,0)))throw Error("positive safe integer costs required");
+  if(r===0)return {cost:0,chosen:[],rank:0};
+  const piv=new Map();initial.forEach(z=>insert(piv,z));let cost=0,chosen=[];
+  for(const o of offered.slice().sort((a,b)=>a.cost-b.cost)){if(piv.size===r+1)break;if(insert(piv,o.row)){cost+=o.cost;chosen.push(o.id)}}
+  return {cost:piv.size===r+1?cost:Infinity,chosen:piv.size===r+1?chosen:[],rank:piv.size};
+}
+function boundaryColumns(faces){
+  const edges=new Map(),columns=faces.map(f=>{
+    if(f.length!==3||new Set(f).size!==3)throw Error("triangles required");
+    let z=0n;for(let i=0;i<3;i++){const key=JSON.stringify([f[i],f[(i+1)%3]].sort((a,b)=>a-b));if(!edges.has(key))edges.set(key,edges.size);z|=one(edges.get(key))}return z
+  });return {edges,columns}
+}
+// The small-mesh oracle below uses the existing legacy mesh helper only for
+// enumerating small boundaries. The production functions above have no 32-bit cap.
 function audit(mesh){
- const bit=(x,i)=>Boolean(x&(1n<<BigInt(i))),one=i=>1n<<BigInt(i),B=x=>BigInt(x>>>0);
- function reduce(p,v){while(v.z){const i=v.z.toString(2).length-1;if(!p.has(i))return i;const w=p.get(i);v.z^=w.z;v.x^=w.x;v.a^=w.a}return -1}
- function signatures(M,Z){const p=new Map(),deps=[];M.masks.forEach((z,i)=>{const v={z:B(z),x:one(i),a:0n},j=reduce(p,v);if(j>=0)p.set(j,v)});Z.forEach((z,i)=>{const v={z,x:0n,a:one(i)},j=reduce(p,v);if(j<0)deps.push(v);else p.set(j,v)});for(const d of deps){let z=0n;Z.forEach((w,i)=>{if(bit(d.a,i))z^=w});M.masks.forEach((w,i)=>{if(bit(d.x,i))z^=B(w)});if(z)throw Error("bad relation")}return {r:deps.length,rows:M.faces.map((_,i)=>deps.reduce((s,v,j)=>bit(v.x,i)?s|one(j+1):s,1n))}}
- function insert(p,z){const v={z,x:0n,a:0n},i=reduce(p,v);if(i<0)return false;p.set(i,v);return true}
  function prepare(M,Z,l,u,vars,correlated=false){
   if(correlated)throw Error("interval-only model");
-  const n=M.faces.length,{r,rows}=signatures(M,Z),cells=[...M.faces,...M.edges.map(e=>e.split(",").map(Number)),...Array.from(new Set(M.faces.flat())).map(v=>[v])],le=(i,j)=>cells[i].every(x=>cells[j].includes(x));
+  const n=M.faces.length,{r,rows}=linearSignatures(M.masks.map(B),Z),cells=[...M.faces,...M.edges.map(e=>e.split(",").map(Number)),...Array.from(new Set(M.faces.flat())).map(v=>[v])],le=(i,j)=>cells[i].every(x=>cells[j].includes(x));
   const support=M.edges.flatMap((_,i)=>Z.some(z=>bit(z,i))?[n+i]:[]);
   const L=cells.map((_,i)=>Math.max(...l.filter((_,j)=>le(j,i)))),U=cells.map((_,i)=>Math.min(...u.filter((_,j)=>le(i,j))));
   if(!support.every(i=>U[i]<=0))throw Error("birth not guaranteed");if(L.some((v,i)=>v>U[i]))throw Error("infeasible intervals");
   const initial=rows.filter((_,i)=>L[i]>1),cofaces=vars.map(q=>rows.filter((_,i)=>le(q,i)));
-  function optimum(v,w,R=null){if(r===0)return 0;const piv=new Map();initial.forEach(z=>insert(piv,z));let cost=0;for(const i of vars.map((_,i)=>i).sort((i,j)=>w[i]-w[j]||i-j)){if(piv.size===r+1)break;if(v[vars[i]]<=1||(R!==null&&!(R&(1<<i))))continue;const rs=cofaces[i];if(!rs.length||rs.some(z=>z!==rs[0]))throw Error("late signatures differ");if(insert(piv,rs[0]))cost+=w[i]}return piv.size===r+1?cost:Infinity}
+  function optimum(v,w,R=null){
+    const offered=[];
+    for(let i=0;i<vars.length;i++){if(v[vars[i]]<=1||(R!==null&&!(R&(1<<i))))continue;
+      const rs=cofaces[i];if(!rs.length||rs.some(z=>z!==rs[0]))throw Error("late signatures differ");
+      offered.push({row:rs[0],cost:w[i],id:vars[i]})}
+    return minimumRankReads(r,initial,offered).cost
+  }
   return {r,rows,cells,le,support,optimum}
  }
  function model(faces,zfn,low,high,overrides=[],weights=null){
@@ -40,4 +73,5 @@ function audit(mesh){
  const cases=[T1,T2,T12,T123,O,rep,R0,mixed,MV].map((m,i)=>({name:["tetra one","tetra other","tetra pair","tetra triple","octa four preexcluded","tetra repeated","torus r=0","torus 0<r<k","octa vertex"][i],...m.summary}));
  return {required,cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalMinimumComparisons:cases.reduce((s,c)=>s+c.admissible,0),correlated:{rejected,trueMinimum:0}}
 }
-console.log(JSON.stringify(audit(mesh),null,2));
+module.exports={linearSignatures,minimumRankReads,boundaryColumns,audit};
+if(require.main===module)console.log(JSON.stringify(audit(mesh),null,2));
