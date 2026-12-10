@@ -5213,6 +5213,7 @@ theorem pair_maximal (q : A → J) (x : A) : MaxChain (PairBranch q x) := by
       · exact Or.inr ⟨leaf q x,Or.inr rfl,by
           simp [Compatible,root,leaf,LE.le,Below,he,Ne.symm he]⟩
 
+omit [LinearOrder J] in
 theorem realized (q : A → J) (hne : A.Nonempty) (hs : Function.Surjective q)
     (M : Set (Node q)) (hM : MaxChain M) : ∃ x : A, PairBranch q x=M := by
   classical
@@ -5265,6 +5266,7 @@ def Left (q : A → J) : Node q → Node q → Prop
   | Sum.inr x, Sum.inr y => x.val<y.val
   | _, _ => False
 
+omit [LinearOrder J] in
 theorem root_sibling (q : A → J) {i j : J} (hne : i≠j) :
     Sibling (root q i) (root q j) := by
   refine ⟨fun h => hne (Sum.inl.inj h),fun t => ?_⟩
@@ -5274,6 +5276,7 @@ theorem root_sibling (q : A → J) {i j : J} (hne : i≠j) :
   · have hr := strict_rank ht
     exact False.elim (Nat.not_lt_zero _ hr)
 
+omit [LinearOrder J] in
 theorem leaf_sibling (q : A → J) {x y : A} (hne : x≠y) (he : q x=q y) :
     Sibling (leaf q x) (leaf q y) := by
   refine ⟨fun h => hne (Sum.inr.inj h),fun t => ?_⟩
@@ -5289,6 +5292,7 @@ theorem leaf_sibling (q : A → J) {x y : A} (hne : x≠y) (he : q x=q y) :
     · have hr := strict_rank ht
       exact False.elim (Nat.lt_irrefl _ hr)
 
+omit [LinearOrder J] in
 theorem root_leaf_not_sibling (q : A → J) (j : J) (x : A) :
     ¬ Sibling (root q j) (leaf q x) := by
   intro h
