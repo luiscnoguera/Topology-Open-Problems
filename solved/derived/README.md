@@ -73,3 +73,6 @@ P20 is now completely verified: [canonical problem archive](../P20/README.md). T
 - [D-kernel closed-map transport](FiberKernel/README.md): five new verified statements, D perfect-surjection equivalence for T1 domain and closed-image preservation without compact fibers, CI 48455994841.
 
 - [Star kernels and extent](FiberKernel/README.md): seven verified results, including countability obstruction for disjoint open expansions and closed-map transport, CI 48456719340. P52 literature answer, not full construction in Lean.
+
+- [P38 closed slice extension](FiberKernel/README.md): five audited results, CI 48457937593; Tychonoff spaces of weight <= continuum have separable closed extensions. General P38/P39 unresolved.
+- [Compact-carrier and point-finite category compression](RelationalCertificates/README.md): five audited results, CI 48458698678; P26 partial reductions and translation of published category arguments.
