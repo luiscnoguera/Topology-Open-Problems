@@ -23,6 +23,17 @@ function minimumRankReads(r,initial,offered){
   for(const o of offered.slice().sort((a,b)=>a.cost-b.cost)){if(piv.size===r+1)break;if(insert(piv,o.row)){cost+=o.cost;chosen.push(o.id)}}
   return {cost:piv.size===r+1?cost:Infinity,chosen:piv.size===r+1?chosen:[],rank:piv.size};
 }
+// Face-only interface. Bounds are the lower envelopes at faces; the caller
+// must supply the already-verified guaranteed-birth premise, not arbitrary
+// correlated marginal bounds. The output includes an actual optimal witness.
+function faceOnlyMinimum({boundaries,cycles,lower,actual,b,offered,guaranteedBirth,correlated=false}){
+  if(correlated)throw Error("interval-only model");
+  if(guaranteedBirth!==true)throw Error("birth must be guaranteed");
+  const {r,rows,basis,fillings}=linearSignatures(boundaries,cycles);
+  if(lower.length!==rows.length||actual.length!==rows.length||lower.some((x,i)=>x>actual[i]))throw Error("invalid lower envelopes");
+  if(new Set(offered.map(o=>o.id)).size!==offered.length||offered.some(o=>!Number.isInteger(o.id)||o.id<0||o.id>=rows.length))throw Error("invalid offered faces");
+  return {r,basis,fillings,...minimumRankReads(r,rows.filter((_,i)=>lower[i]>b),offered.filter(o=>actual[o.id]>b).map(o=>({...o,row:rows[o.id]})))};
+}
 function boundaryColumns(faces){
   const edges=new Map(),columns=faces.map(f=>{
     if(f.length!==3||new Set(f).size!==3)throw Error("triangles required");
@@ -67,11 +78,18 @@ function audit(mesh){
  const tor=[],id=(i,j)=>((i+3)%3)*3+(j+3)%3;for(let i=0;i<3;i++)for(let j=0;j<3;j++)tor.push([id(i,j),id(i+1,j),id(i+1,j+1)],[id(i,j),id(i+1,j+1),id(i,j+1)]);
  function loops(M){let x=0,y=0;for(let i=0;i<3;i++){x|=1<<M.em.get([id(i,0),id(i+1,0)].sort((a,b)=>a-b).join(","));y|=1<<M.em.get([id(0,i),id(0,i+1)].sort((a,b)=>a-b).join(","))}return [x,y]}
  const ov=Array.from({length:16},(_,i)=>[i+2,2,2]),R0=model(tor,loops,1,2,ov),mixed=model(tor,M=>[...loops(M),M.masks[0]],1,2,ov);if(R0.D.r!==0||mixed.D.r!==1)throw Error("torus ranks");
- const om=mesh(oct),vi=om.faces.length+om.edges.length+Array.from(new Set(oct.flat())).indexOf(1),MV=model(oct,zfaces([0,1,2]),1,2,[[0,2,2],[1,2,2],[2,2,2],[3,1,1],[vi,0,2]]);
+ const om=mesh(oct),vi=om.faces.length+om.edges.length+Array.from(new Set(oct.flat())).indexOf(1);
+ const mvBounds=[[0,2,2],[1,2,2],[2,2,2],[3,1,1],[vi,1,2],...om.edges.flatMap((e,i)=>e.split(",").includes("1")?[[om.faces.length+i,1,2]]:[])];
+ const mvWeights=Array.from({length:9},(_,i)=>i===8?1:5);
+ const MV=model(oct,zfaces([0,1,2]),1,2,mvBounds,mvWeights);
+ if(MV.D.optimum(MV.u,MV.w)!==1)throw Error("late vertex should be uniquely cheapest");
+ const big=[];for(let i=0;i<20;i++){big.push([20,i,(i+1)%20],[21,i,(i+1)%20])}
+ const bc=boundaryColumns(big),large=faceOnlyMinimum({boundaries:bc.columns,cycles:bc.columns.slice(0,35),lower:Array(40).fill(0),actual:Array(40).fill(2),b:1,offered:big.map((_,id)=>({id,cost:1})),guaranteedBirth:true});
+ if(large.r!==35||large.cost!==36||large.rank!==36||large.chosen.length!==36)throw Error("large-width regression");
  const corr=[[2,2,2,1],[2,2,1,2]].map(v=>[...v,...T12.l.slice(4)]);if(!corr.every(T12.good)||T12.good(corr[0].map((_,i)=>Math.min(...corr.map(v=>v[i])))))throw Error("correlation");
  let rejected=false;try{prepare(T12.M,T12.Z,T12.l,T12.u,T12.vars,true)}catch(e){rejected=String(e).includes("interval-only model")}if(!rejected)throw Error("correlation guard");
  const cases=[T1,T2,T12,T123,O,rep,R0,mixed,MV].map((m,i)=>({name:["tetra one","tetra other","tetra pair","tetra triple","octa four preexcluded","tetra repeated","torus r=0","torus 0<r<k","octa vertex"][i],...m.summary}));
- return {required,cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalMinimumComparisons:cases.reduce((s,c)=>s+c.admissible,0),correlated:{rejected,trueMinimum:0}}
+ return {required,cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalMinimumComparisons:cases.reduce((s,c)=>s+c.admissible,0),correlated:{rejected,trueMinimum:0},large:{faces:40,edges:bc.edges.size,k:35,r:large.r,rank:large.rank,cost:large.cost}}
 }
-module.exports={linearSignatures,minimumRankReads,boundaryColumns,audit};
+module.exports={linearSignatures,minimumRankReads,faceOnlyMinimum,boundaryColumns,audit};
 if(require.main===module)console.log(JSON.stringify(audit(mesh),null,2));

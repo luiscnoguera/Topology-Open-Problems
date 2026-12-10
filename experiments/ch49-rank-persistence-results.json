@@ -179,31 +179,41 @@
       "k": 3,
       "r": 3,
       "faces": 8,
-      "variables": 5,
-      "admissible": 16,
-      "comparisons": 512,
-      "certified": 350,
-      "actualIndependent": 15,
+      "variables": 9,
+      "admissible": 48,
+      "comparisons": 24576,
+      "certified": 21277,
+      "actualIndependent": 47,
       "hist": {
-        "1": 8,
-        "3": 4,
-        "4": 2,
-        "5": 1,
+        "1": 1,
+        "5": 46,
         "impossible": 1
       },
       "weights": [
-        4,
-        1,
-        3,
         5,
-        2
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        1
       ]
     }
   ],
-  "totalComparisons": 23408,
-  "totalMinimumComparisons": 557,
+  "totalComparisons": 47472,
+  "totalMinimumComparisons": 589,
   "correlated": {
     "rejected": true,
     "trueMinimum": 0
+  },
+  "large": {
+    "faces": 40,
+    "edges": 60,
+    "k": 35,
+    "r": 35,
+    "rank": 36,
+    "cost": 36
   }
 }
