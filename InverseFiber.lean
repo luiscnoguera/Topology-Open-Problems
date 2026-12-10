@@ -2902,3 +2902,273 @@ end Integrated
 #print axioms idem_local_meet
 #print axioms hereditary_counterexample
 end JumpGroups
+
+
+namespace SplitCuts
+open Set Topology InverseFiber PartialPermutationCube
+
+abbrev Cut := {f : ℝ → Bool // Antitone f}
+
+theorem cut_total (x y : Cut) : x ≤ y ∨ y ≤ x := by
+  classical
+  by_cases h : x ≤ y
+  · exact Or.inl h
+  · right
+    change ¬ (∀ i, x.val i ≤ y.val i) at h
+    obtain ⟨a,ha⟩ := not_forall.mp h
+    change ∀ i, y.val i ≤ x.val i
+    intro b
+    by_contra hb
+    rcases le_total a b with hab | hba
+    · have hy := y.property hab
+      cases hxa : x.val a <;> cases hya : y.val a <;>
+        cases hxb : x.val b <;> cases hyb : y.val b <;>
+        simp_all
+    · have hx := x.property hba
+      cases hxa : x.val a <;> cases hya : y.val a <;>
+        cases hxb : x.val b <;> cases hyb : y.val b <;>
+        simp_all
+
+noncomputable instance : LinearOrder Cut :=
+  { (inferInstance : PartialOrder Cut) with
+    le_total := cut_total
+    toDecidableLE := Classical.decRel _ }
+
+theorem closed_cut : IsClosed {f : ℝ → Bool | Antitone f} := by
+  have he : {f : ℝ → Bool | Antitone f} =
+      ⋂ a : ℝ, ⋂ b : ℝ, ⋂ (_ : a≤b), {f | f b ≤ f a} := by
+    ext f
+    simp [Antitone]
+  rw [he]
+  exact isClosed_iInter (fun a => isClosed_iInter (fun b => isClosed_iInter (fun _ =>
+    (isClosed_discrete ({p : Bool×Bool | p.2 ≤ p.1} : Set (Bool×Bool))).preimage
+      ((continuous_apply a).prodMk (continuous_apply b)))))
+
+instance : CompactSpace Cut := isCompact_iff_compactSpace.mp closed_cut.isCompact
+
+noncomputable def weak (a : ℝ) : Cut := by
+  classical
+  refine ⟨fun t => decide (t≤a),?_⟩
+  intro i j hij
+  by_cases hj : j≤a
+  · simp [hj,hij.trans hj]
+  · simp [hj]
+
+noncomputable def strict (a : ℝ) : Cut := by
+  classical
+  refine ⟨fun t => decide (t<a),?_⟩
+  intro i j hij
+  by_cases hj : j<a
+  · simp [hj,hij.trans_lt hj]
+  · simp [hj]
+
+theorem weak_le_iff (a : ℝ) (x : Cut) : weak a ≤ x ↔ x.val a=true := by
+  classical
+  constructor
+  · intro h
+    have hh := h a
+    change decide (a≤a) ≤ x.val a at hh
+    simpa using hh
+  · intro h i
+    change decide (i≤a) ≤ x.val i
+    by_cases hi : i≤a
+    · have hh := x.property hi
+      rw [h] at hh
+      simpa [hi] using hh
+    · simp [hi]
+
+theorem weak_injective : Function.Injective weak := by
+  intro a b h
+  have he (i : ℝ) := congrArg (fun x : Cut => x.val i) h
+  rcases lt_trichotomy a b with hab | hab | hab
+  · have hh := he b
+    simp [weak,not_le_of_gt hab] at hh
+  · exact hab
+  · have hh := he a
+    simp [weak,not_le_of_gt hab] at hh
+
+theorem weak_clopen (a : ℝ) : IsClopen {x : Cut | weak a ≤ x} := by
+  have he : {x : Cut | weak a ≤ x} = {x | x.val a=true} :=
+    Set.ext (fun x => weak_le_iff a x)
+  rw [he]
+  have hc : Continuous (fun x : Cut => x.val a) :=
+    (continuous_apply a).comp continuous_subtype_val
+  exact ⟨(isClosed_discrete ({true} : Set Bool)).preimage hc,
+    (isOpen_discrete ({true} : Set Bool)).preimage hc⟩
+
+theorem min_eval (x y : Cut) (i : ℝ) :
+    (min x y).val i = min (x.val i) (y.val i) := by
+  rcases le_total x y with h | h
+  · rw [min_eq_left h,min_eq_left (h i)]
+  · rw [min_eq_right h,min_eq_right (h i)]
+
+theorem min_cont : Continuous (fun q : Cut×Cut => min q.1 q.2) := by
+  apply Continuous.subtype_mk
+  apply continuous_pi
+  intro i
+  have hc : Continuous (fun x : Cut => x.val i) :=
+    (continuous_apply i).comp continuous_subtype_val
+  have he : (fun q : Cut×Cut => (min q.1 q.2).val i) =
+      fun q => min (q.1.val i) (q.2.val i) := funext (fun q => min_eval q.1 q.2 i)
+  rw [he]
+  exact (show Continuous (fun q : Bool×Bool => min q.1 q.2) from continuous_of_discreteTopology).comp
+    ((hc.comp continuous_fst).prodMk (hc.comp continuous_snd))
+
+/-- Finite coordinate tests turn coordinatewise right-local constancy
+into right-local continuity in the product subspace. -/
+theorem right_from_coordinates (f : ℝ → Cut)
+    (h : ∀ a i : ℝ, ∃ b>a, ∀ t : ℝ, a≤t → t<b → (f t).val i=(f a).val i) :
+    ∀ a : ℝ, ∀ U : Set Cut, IsOpen U → f a∈U →
+      ∃ b>a, ∀ t : ℝ, a≤t → t<b → f t∈U := by
+  classical
+  intro a U hU ha
+  obtain ⟨V,hV,hEq⟩ := isOpen_induced_iff.mp hU
+  have hva : (f a).val ∈ V := by rw [← hEq] at ha; exact ha
+  obtain ⟨F,hF⟩ := cyl_base V hV (f a).val hva
+  have hfinite : ∀ F : Finset ℝ, ∃ b>a, ∀ t : ℝ, a≤t → t<b →
+      ∀ i∈F, (f t).val i=(f a).val i := by
+    intro F
+    induction F using Finset.induction_on with
+    | empty => exact ⟨a+1,by linarith,by simp⟩
+    | @insert i F hi ih =>
+      obtain ⟨b,hb,hbb⟩ := ih
+      obtain ⟨c,hc,hcc⟩ := h a i
+      refine ⟨min b c,lt_min hb hc,?_⟩
+      intro t hat ht j hj
+      rcases Finset.mem_insert.mp hj with hj | hj
+      · subst j
+        exact hcc t hat (ht.trans_le (min_le_right _ _))
+      · exact hbb t hat (ht.trans_le (min_le_left _ _)) j hj
+  obtain ⟨b,hb,hlocal⟩ := hfinite F
+  refine ⟨b,hb,?_⟩
+  intro t hat htb
+  rw [← hEq]
+  exact hF (fun i hi => hlocal t hat htb i hi)
+
+theorem weak_HS : HerRelSep (range weak) := by
+  apply OneSidedDensity.right_image_HS weak (right_from_coordinates weak ?_)
+  intro a i
+  by_cases hi : i≤a
+  · refine ⟨a+1,by linarith,?_⟩
+    intro t hat _
+    simp [weak,hi,hi.trans hat]
+  · refine ⟨i,lt_of_not_ge hi,?_⟩
+    intro t _ ht
+    simp [weak,hi,not_le_of_gt ht]
+
+theorem strict_HS : HerRelSep (range (fun a : ℝ => strict (-a))) := by
+  apply OneSidedDensity.right_image_HS _ (right_from_coordinates _ ?_)
+  intro a i
+  by_cases hi : i < -a
+  · refine ⟨-i,by linarith,?_⟩
+    intro t _ ht
+    have hh : i < -t := by linarith
+    simp [strict,hi,hh]
+  · refine ⟨a+1,by linarith,?_⟩
+    intro t hat _
+    have hh : ¬ i < -t := by linarith [le_of_not_gt hi]
+    simp [strict,hi,hh]
+
+def bottom : Cut := ⟨fun _ => false,fun _ _ _ => le_rfl⟩
+def top : Cut := ⟨fun _ => true,fun _ _ _ => le_rfl⟩
+
+/-- Every initial Boolean cut is empty, full, strict, or weak at
+the supremum of the true coordinates. -/
+theorem cut_shape (x : Cut) :
+    x=bottom ∨ x=top ∨ (∃ a : ℝ, x=weak a) ∨ (∃ a : ℝ, x=strict a) := by
+  classical
+  let A : Set ℝ := {r | x.val r=true}
+  by_cases hA : A.Nonempty
+  · by_cases hb : BddAbove A
+    · let c := sSup A
+      have htrue (r : ℝ) (hr : r<c) : x.val r=true := by
+        have hs : ∃ s∈A, r<s := by
+          by_contra hn
+          have hupper : ∀ s∈A, s≤r := by
+            intro s hs
+            by_contra h
+            exact hn ⟨s,hs,lt_of_not_ge h⟩
+          exact not_lt_of_ge (csSup_le hA hupper) hr
+        obtain ⟨s,hs,hrs⟩ := hs
+        have hh := x.property hrs.le
+        change x.val s=true at hs
+        rw [hs] at hh
+        simpa using hh
+      have hfalse (r : ℝ) (hr : c<r) : x.val r=false := by
+        cases h : x.val r
+        · rfl
+        · exact False.elim (not_lt_of_ge (le_csSup hb (show r∈A from h)) hr)
+      cases hc : x.val c
+      · refine Or.inr (Or.inr (Or.inr ⟨c,Subtype.ext (funext (fun r => ?_))⟩))
+        change x.val r = decide (r<c)
+        rcases lt_trichotomy r c with hr | hr | hr
+        · simp [hr,htrue r hr]
+        · subst r; simp [hc]
+        · simp [not_lt_of_ge hr.le,hfalse r hr]
+      · refine Or.inr (Or.inr (Or.inl ⟨c,Subtype.ext (funext (fun r => ?_))⟩))
+        change x.val r = decide (r≤c)
+        rcases lt_trichotomy r c with hr | hr | hr
+        · simp [hr.le,htrue r hr]
+        · subst r; simp [hc]
+        · simp [not_le_of_gt hr,hfalse r hr]
+    · right; left
+      apply Subtype.ext
+      funext r
+      change x.val r=true
+      have hs : ∃ s∈A, r<s := by
+        by_contra hn
+        apply hb
+        refine ⟨r,?_⟩
+        intro s hs
+        exact le_of_not_gt (fun hh => hn ⟨s,hs,hh⟩)
+      obtain ⟨s,hs,hrs⟩ := hs
+      have hh := x.property hrs.le
+      change x.val s=true at hs
+      rw [hs] at hh
+      simpa using hh
+  · left
+    apply Subtype.ext
+    funext r
+    change x.val r=false
+    cases h : x.val r
+    · rfl
+    · exact False.elim (hA ⟨r,h⟩)
+
+theorem her_union {X : Type*} [TopologicalSpace X] {A B : Set X}
+    (ha : HerRelSep A) (hb : HerRelSep B) : HerRelSep (A∪B) := by
+  intro C hC
+  obtain ⟨D,hD,hDc,hDcl⟩ := ha (C∩A) inter_subset_right
+  obtain ⟨F,hF,hFc,hFcl⟩ := hb (C∩B) inter_subset_right
+  refine ⟨D∪F,union_subset (hD.trans inter_subset_left) (hF.trans inter_subset_left),
+    hDc.union hFc,?_⟩
+  intro x hx
+  rcases hC hx with h | h
+  · exact closure_mono (subset_union_left : D ⊆ D∪F) (hDcl ⟨hx,h⟩)
+  · exact closure_mono (subset_union_right : F ⊆ D∪F) (hFcl ⟨hx,h⟩)
+
+theorem finite_HS {X : Type*} [TopologicalSpace X] (A : Set X) (hA : A.Countable) :
+    HerRelSep A := fun B hB => ⟨B,Subset.rfl,hA.mono hB,subset_closure⟩
+
+theorem cut_HS : HerRelSep (univ : Set Cut) := by
+  have h : HerRelSep (range weak ∪ range (fun a : ℝ => strict (-a)) ∪ {bottom,top}) :=
+    her_union (her_union weak_HS strict_HS) (finite_HS _ ((Set.finite_singleton top).insert bottom).countable)
+  apply h
+  intro x _
+  rcases cut_shape x with hx | hx | ⟨a,ha⟩ | ⟨a,ha⟩
+  · exact Or.inr (Or.inl hx)
+  · exact Or.inr (Or.inr hx)
+  · exact Or.inl (Or.inl ⟨a,ha.symm⟩)
+  · exact Or.inl (Or.inr ⟨-a,by simpa using ha.symm⟩)
+
+#print axioms cut_total
+#print axioms closed_cut
+#print axioms weak_le_iff
+#print axioms weak_injective
+#print axioms weak_clopen
+#print axioms min_cont
+#print axioms right_from_coordinates
+#print axioms weak_HS
+#print axioms strict_HS
+#print axioms cut_shape
+#print axioms cut_HS
+end SplitCuts
