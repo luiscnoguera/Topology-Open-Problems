@@ -67,5 +67,7 @@ Estos resultados cierran una familia de casos o una pregunta relacionada, no el 
 | [P68 — exclusión de objetivos T₁](solved/derived/RelationalCertificates/P68GenericPoint.md) | Ningún objetivo T₁, incluida ℝ, detecta concordancia para todos los dominios topológicos. |
 | [P1010 — conjetura de igualdad](solved/derived/P1010Equality/README.md) | Contraejemplo exacto: λ = 1 y Λ = 15/14. La pregunta de comparación general no se decide con este ejemplo. |
 | [P365 — cociente común](research/ch16-common-quotient-and-P28-cofinal.md) | Si un producto de compactos Hausdorff es perfecto, todo cociente Hausdorff común de sus factores es metrizable. |
+| [Cap. 49, 5.3 — certificados de persistencia](research/ch49-Q5.3-persistence-certificates.md) | Criterio necesario y suficiente y costo mínimo de certificar un ciclo en filtraciones por intervalos sobre superficies cerradas; las correlaciones requieren otro criterio. |
+| [P1144 — aproximación de espacios de soluciones](research/P1144-compatible-approximation.md) | Pegado bajo compatibilidad exacta y aproximabilidad global para inclusiones localmente acotadas de valores compactos convexos y semicontinuidad superior. |
 
 [Más resultados derivados](solved/derived/README.md) · [Marco de certificados](research/common-certificate-framework.md)

@@ -286,7 +286,7 @@ CI [48592686724](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 
 ### Acquisition ledger: Chapter 49 (Part VI), not examined
 
-Blackmore–Peters, Computational topology, printed pp. 493–545, DOI [10.1016/B978-044452208-5/50049-1](https://doi.org/10.1016/B978-044452208-5/50049-1). [NJIT record](https://digitalcommons.njit.edu/fac_pubs/13158/) independently confirms pagination and authors; abstract only. [Author-hosted PDF](https://tpeters.engr.uconn.edu/ctop-prob.pdf) is indexed with matching printed pagination but direct retrieval failed in this cycle; snippets are not sufficient to enumerate hypotheses or subproblems. Obtain readable full text, verify page labels against published edition, enumerate all numbered statements and subincisos before counting any examined. Chapter 49 remains unexamined. If unavailable, rotate to chapter 45 or 52, not back exclusively to Part I or IX.
+Blackmore–Peters, Computational topology, printed pp. 493–545, DOI [10.1016/B978-044452208-5/50049-1](https://doi.org/10.1016/B978-044452208-5/50049-1). [NJIT record](https://digitalcommons.njit.edu/fac_pubs/13158/) independently confirms pagination and authors; abstract only. [Author-hosted PDF](https://tpeters.engr.uconn.edu/ctop-prob.pdf) is indexed with matching printed pagination but direct retrieval failed in this cycle; snippets are not sufficient to enumerate hypotheses or subproblems. Obtain readable full text, verify page labels against published edition, enumerate all numbered statements and subincisos before counting any examined. Historical access checkpoint superseded: Q5.3 text now checked in author-hosted indexed p.513 and preprint p.512; the rest of Chapter 49 is not yet examined.
 
 Current coverage remains 70/70 editorial chapter locators, 8/70 with confirmed statement-level work, 0/70 fully audited; Chapter 3 statement inventory is complete but literature/formal audit is not.
 
@@ -387,3 +387,13 @@ All three questions have negative answers in ZFC, by one target N discrete disjo
 ### P64 / P77 / P68 follow-up
 
 P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpinski); general unnumbered Q9 classification known, no extra count. P65–P67 remain previous literature reconstructions. P77: metric X is R-concordant iff locally compact iff concordant (Jordan 2010 and book corecompactness bridge); same holds for target having R as continuous retract. P68: add one generic point to domain and target, preserving a published failure by a closed parameter slice; all continuous functions into T1 targets become constant. Thus no T1 target detects concordance on unrestricted domains, including R. This does not settle P68 or the analogous question on completely regular domains; no failing target proved for Jordan's specific examples. [P77](solved/derived/RelationalCertificates/P77MetricConcordance.md), [P68](solved/derived/RelationalCertificates/P68GenericPoint.md). Formal audit and bibliographic limits in RESEARCH_HANDOFF.md.
+
+
+## Chapters 49 and 51 — statement-level examination
+
+| Problem | Source and page | Exact scope | Status |
+|---|---|---|---|
+| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact robust fixed-cycle persistence and minimum certificate cost for interval-constrained finite filtrations on closed surfaces; correlations counterexample, reproducible exhaustive tests. [Proof](research/ch49-Q5.3-persistence-certificates.md). No full topological classification. |
+| P1144 | Filippov ch.51 Q4, preprint p.562; final printed question page not verified | Local closure of R_ceu(V) in R_c(V) implies global closure? | PARTIAL — compatible local approximants glue; global affirmative family for locally bounded USC nonempty compact convex-valued inclusions; scalar counterexample to naive interpolation, not to P1144. [Proof](research/P1144-compatible-approximation.md). General compatibility problem unresolved. |
+
+These are two examined statements, not complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.

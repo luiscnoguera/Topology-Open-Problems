@@ -24,8 +24,8 @@ jobs:
       - name: Verify archived source matches canonical module
         run: |
           cmp P1004.lean solved/P1004/P1004.lean
-          for f in experiments/* tests/*; do
-            if [ -f "$f" ]; then cmp "$f" "solved/P1004/$f"; fi
+          for f in solved/P1004/experiments/* solved/P1004/tests/*; do
+            if [ -f "$f" ]; then cmp "${f#solved/P1004/}" "$f"; fi
           done
       - name: Check extracted lemmas and audit axioms
         run: |
@@ -37,6 +37,7 @@ jobs:
           python -m unittest discover -s tests -v
           python experiments/test_block_rank.py
           node experiments/block-rank-audit.js
+          node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
