@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main]
+    branches: [p1004-lean-verification, main, ch49-unique-crossing]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -43,6 +43,7 @@ jobs:
           node experiments/ch49-module-cost.js | diff -u experiments/ch49-module-cost-results.json -
           node experiments/ch49-module-persistence.js | diff -u experiments/ch49-module-persistence-results.json -
           node experiments/ch49-prism-certificates.js | diff -u experiments/ch49-prism-results.json -
+          node experiments/ch49-unique-crossing.js | diff -u experiments/ch49-unique-crossing-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
