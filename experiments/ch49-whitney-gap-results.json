@@ -1,0 +1,54 @@
+{
+  "samples": [
+    {
+      "h": "1/2",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/4",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/8",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/16",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/32",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/64",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/128",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    },
+    {
+      "h": "1/256",
+      "hessian": "-1/2",
+      "curvature": "1/4",
+      "curvatureGap": "3/4"
+    }
+  ],
+  "gramComparisons": 25,
+  "claim": "local algebra only"
+}
