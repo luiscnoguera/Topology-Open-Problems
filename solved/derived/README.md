@@ -202,3 +202,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — full abstract H1 persistence module](RelationalCertificates/Ch49ModulePersistence.md): exact penultimate-arrival criterion and minimum face-read cost with guaranteed skeleton, arbitrary simplex offers reduce to faces. All-degree extension and ambient obstruction in writing. Partial model of Q5.3.
 
 - [Chapter 49 Q5.3 — robust geometric prism certificate](RelationalCertificates/Ch49PrismGeometry.md): tubular zero graphs with ambient isotopy, exact independent-box nodal test and linear-time minimum-cost path algorithm; conditional C^k tolerance estimates. Partial reconstruction family.
+
+- [Chapter 49 Q5.3 — ambient field homotopy without a known tube](RelationalCertificates/Ch49AmbientHomotopy.md): convex smooth families with box sign/derivative margins and boundary exclusion, exact fixed-test Bernstein coefficient inspection cost, mixed observables complete for uniform regularity, and conditional Whitney flow bounds. Partial reconstruction family.
