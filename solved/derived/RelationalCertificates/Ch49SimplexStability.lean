@@ -3,7 +3,7 @@ import Mathlib
 namespace SimplexStability
 
 theorem separation_survives (d e h : ℝ)
-    (hd : 0 < d) (he : e < d / 2) (hh : d - 2 * e ≤ h) :
+    (he : e < d / 2) (hh : d - 2 * e ≤ h) :
     0 < h := by
   linarith
 
@@ -14,6 +14,7 @@ theorem cancellation_budget (d e s x u : ℝ)
   have h := mul_le_mul_of_nonneg_left hx (show 0 ≤ 2 * e / d by positivity)
   have hEq : (2 * e / d) * (s * d) = 2 * e * s := by
     field_simp [hd.ne']
+    ring
   rw [hEq] at h
   exact hu.trans h
 
