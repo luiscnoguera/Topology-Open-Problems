@@ -348,14 +348,14 @@ theorem measurement_difference (x y m e : ℝ)
 
 omit [Fintype J] in
 theorem term_bound (a b e : ℝ) (h : |b|≤e) :
-    |a*b|≤|a|*e := by
+    |a*b| ≤ |a| * e := by
   rw [abs_mul]
   exact mul_le_mul_of_nonneg_left h (abs_nonneg a)
 
 theorem inverse_bound (B : I → J → ℝ) (d : I → ℝ) (m e : J → ℝ)
     (hinv : ∀ i, d i=∑ j,B i j*m j)
     (hm : ∀ j, |m j|≤e j) (i : I) :
-    |d i|≤∑ j, |B i j|*e j := by
+    |d i| ≤ ∑ j, |B i j| * e j := by
   rw [hinv,abs_le]
   constructor
   · have h := Finset.sum_le_sum (s := (Finset.univ : Finset J))
@@ -434,5 +434,40 @@ end Tests
 #print axioms Tests.correlated_row
 #print axioms Tests.marginal_row_fails
 #print axioms Tests.rank_deficient
+
+section PolytopeOptimization
+variable {I V Q T A J : Type} [Fintype I] [Fintype V] [Nonempty V] [DecidableEq Q]
+
+def GoodVertices (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (v : V → I → ℝ) : Prop :=
+  ∀ t, ∃ a, alts t a ∧ ∀ j, rows t a j → ∀ z, 0 < eval (w t a j) (v z)
+
+/-- The fixed read selection changes the entire feasible polytope,
+not independent coordinate extrema. The list may be padded by repeats. -/
+noncomputable def minPolytope (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (v : Finset Q → V → I → ℝ)
+    (cost : Q → ℕ) (offered : List Q) : Option ℕ := by
+  classical
+  exact optimize (fun R => GoodVertices alts rows w (v R)) cost offered
+
+theorem minPolytope_spec (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (P : Finset Q → (I → ℝ) → Prop)
+    (v : Finset Q → V → I → ℝ) (hv : ∀ R j, P R (v R j))
+    (hh : ∀ R, Hull (P R) (v R)) (cost : Q → ℕ) (offered : List Q) (budget : ℕ) :
+    Within (minPolytope alts rows w v cost offered) budget ↔
+    ∃ R : Finset Q, R⊆offered.toFinset ∧
+      (∀ t, ∃ a, alts t a ∧ ∀ j, rows t a j → ∀ g, P R g → 0 < eval (w t a j) g) ∧
+      (∑ q∈R,cost q)≤budget := by
+  classical
+  unfold minPolytope
+  rw [optimum]
+  constructor
+  · rintro ⟨R,hR,hgood,hcost⟩
+    exact ⟨R,hR,(vertex_finite_criterion alts rows w (P R) (v R) (hv R) (hh R)).mp hgood,hcost⟩
+  · rintro ⟨R,hR,hgood,hcost⟩
+    exact ⟨R,hR,(vertex_finite_criterion alts rows w (P R) (v R) (hv R) (hh R)).mpr hgood,hcost⟩
+end PolytopeOptimization
+
+#print axioms minPolytope_spec
 end PointSamples
 end AmbientHomotopyCertificate
