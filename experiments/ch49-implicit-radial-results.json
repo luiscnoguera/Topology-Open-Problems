@@ -1,0 +1,64 @@
+{
+  "circleChecks": 16,
+  "facetTuples": 14068,
+  "intervalChecks": 40320,
+  "empty": 12267,
+  "rationalSelections": 22739,
+  "algebraicSelections": 5314,
+  "solid": [
+    {
+      "dimension": 2,
+      "a2": "1/2",
+      "facets": 4
+    },
+    {
+      "dimension": 3,
+      "a2": "1/3",
+      "facets": 8
+    },
+    {
+      "dimension": 4,
+      "a2": "1/4",
+      "facets": 16
+    },
+    {
+      "dimension": 5,
+      "a2": "1/5",
+      "facets": 32
+    },
+    {
+      "dimension": 3,
+      "a2": "4/9",
+      "facets": 344,
+      "cloud": "signed permutations of (1,2,2)/3"
+    }
+  ],
+  "example": {
+    "a2": "256/257",
+    "delta": "1/10",
+    "prior": [
+      "9/10",
+      "11/10"
+    ],
+    "interval": {
+      "left": {
+        "kind": "radical",
+        "sqrt": "256/257",
+        "sign": -1,
+        "sqrt2": "157/25700"
+      },
+      "right": {
+        "kind": "radical",
+        "sqrt": "256/257",
+        "sign": 1,
+        "sqrt2": "157/25700"
+      },
+      "selected": {
+        "kind": "radical",
+        "sqrt": "256/257",
+        "sign": -1,
+        "sqrt2": "157/25700"
+      }
+    }
+  }
+}
