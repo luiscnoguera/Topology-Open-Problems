@@ -50,6 +50,7 @@ jobs:
           node experiments/ch49-coverage-witnesses.js | diff -u experiments/ch49-coverage-witnesses-results.json -
           node experiments/ch49-cloud-components.js | diff -u experiments/ch49-cloud-components-results.json -
           node experiments/ch49-ideal-transport.js | diff -u experiments/ch49-ideal-transport-results.json -
+          node experiments/ch49-noncompact.js | diff -u experiments/ch49-noncompact-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
