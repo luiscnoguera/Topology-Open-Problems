@@ -11,7 +11,7 @@ theorem radial_margin (r a b c d : ℝ) (hr : 0 < r)
   linarith
 
 theorem radial_length_budget (r s e : ℝ)
-    (hr : 0 ≤ r) (hs : 0 ≤ s) (he : 0 ≤ e)
+    (hs : 0 ≤ s)
     (h₁ : 3 * s ≤ 4 * r) (h₂ : e ≤ 1 / 8) :
     e * s ≤ r / 6 := by
   have h₃ : e * s ≤ (1 / 8 : ℝ) * s :=
@@ -36,12 +36,13 @@ theorem unit_lift_separation (f : ℝ → ℝ) (hf : StrictMono f)
   rw [hper x] at h₂
   constructor <;> linarith
 
-theorem local_cost_bound (r R : ℝ) (hr : 0 ≤ r) (hR : r ≤ R)
+theorem local_cost_bound (r R : ℝ) (hR : r ≤ R)
     (a b : ℝ) (ha : |a| ≤ r) (hb : |b| ≤ R) :
     |a - b| ≤ 2 * R := by
-  calc
-    |a - b| ≤ |a| + |b| := abs_sub_le a b
-    _ ≤ 2 * R := by linarith
+  apply abs_le.mpr
+  constructor
+  · linarith [neg_abs_le a, le_abs_self b]
+  · linarith [le_abs_self a, neg_abs_le b]
 
 #print axioms radial_margin
 #print axioms radial_length_budget
