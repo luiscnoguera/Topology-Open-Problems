@@ -44,4 +44,35 @@ theorem alternating_gap {a b e f : ℝ} (he : 0 < e)
 #print axioms precision_budget
 #print axioms alternating_gap
 
+theorem literal_pair_threshold {a b r d : ℝ} (ha : a < r) (hb : b < r) :
+    (∀ e : ℝ, a < e → b < e → e < r → d < e) ↔ d ≤ max a b := by
+  constructor
+  · intro h
+    by_contra hnot
+    have hd : max a b < d := lt_of_not_ge hnot
+    have hr : max a b < r := max_lt ha hb
+    have hm : max a b < min d r := by
+      rcases le_total d r with hle | hle
+      · simpa [min_eq_left hle] using hd
+      · simpa [min_eq_right hle] using hr
+    let e := (max a b + min d r) / 2
+    have he₁ : max a b < e := by dsimp [e]; linarith
+    have he₂ : e < min d r := by dsimp [e]; linarith
+    have hde := h e (lt_of_le_of_lt (le_max_left a b) he₁)
+      (lt_of_le_of_lt (le_max_right a b) he₁)
+      (lt_of_lt_of_le he₂ (min_le_right d r))
+    have hed := lt_of_lt_of_le he₂ (min_le_left d r)
+    exact (not_lt_of_ge hed.le) hde
+  · intro h e hae hbe _
+    exact lt_of_le_of_lt h (max_lt hae hbe)
+
+theorem normalized_pair_budget {e D : ℝ} (he : 0 < e) (hD : 0 < D)
+    (h : 4 * e < D) : 4 * e ^ 2 / D < e := by
+  apply (div_lt_iff₀ hD).2
+  have hmul := mul_pos he (show 0 < D - 4 * e by linarith)
+  nlinarith
+
+#print axioms literal_pair_threshold
+#print axioms normalized_pair_budget
+
 end PersistentChoice
