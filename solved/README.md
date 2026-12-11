@@ -21,6 +21,7 @@ The project developed and verified the Lean proofs for P1004, P1012, P19, and P1
 | [P27 — small diagonal](P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |
 | [P35 — pseudocompact groups](P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact | [Main theorem verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106); application uses two published results |
 | [Ch. 49, Q5.3](Ch49-Q5.3/README.md) | Complete reformulation of fidelity and persistence under incomplete prototype information | [Proof materials](Ch49-Q5.3/README.md#8-proof-materials) |
+| [Ch. 49, Q5.5](Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius and effective branch certificates; sharp adaptive reconstruction example | Written proof and Lean core; [materials](Ch49-Q5.5/README.md#appendix) |
 
 ### Solutions from the literature
 

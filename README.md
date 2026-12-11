@@ -23,6 +23,7 @@ We study the problems in *Open Problems in Topology II* (edited by Elliott Pearl
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
+| [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
 
 ### Solutions from the literature
 
@@ -68,8 +69,7 @@ These results settle a family of cases or a related question, not the full numbe
 | [P68 — exclusion of T₁ targets](solved/derived/RelationalCertificates/P68GenericPoint.md) | No T₁ target, including ℝ, detects concordance for every topological domain |
 | [P1010 — equality conjecture](solved/derived/P1010Equality/README.md) | Exact counterexample: λ = 1 and Λ = 15/14. The general comparison question remains open here |
 | [P365 — common quotient](research/ch16-common-quotient-and-P28-cofinal.md) | If a product of compact Hausdorff spaces is perfect, every common Hausdorff quotient of its factors is metrizable |
-| [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-paper.md) | Counterexamples to position-and-tangent closeness, including a fixed Whitney-stratified unknot and tangent-close trefoils; positive intrinsic-derivative and projection certificates. Stronger unspecified proximity interpretations remain open. |
-| [Ch. 49, Q5.5 — stability](research/Ch49-SIPKP-stability.md) | Exact half-separation radius for labeled affine simplicial embeddings, with an ambient isotopy and effective reconstruction stability bounds. |
-| [P1144 — approximation of solution spaces](research/P1144-compatible-approximation.md) | Gluing by exact agreement of approximants or by compatible intersections of velocity sets; locally bounded upper semicontinuous differential inclusions with convex values |
+| [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-closed-stratum.md) | Paired-angle counterexamples; intrinsic first-derivative ambient stability for compact closed singular strata with regular complement, including circular strata and nontrivial normal bundles. Higher-depth link comparison remains open. |
+| [P1144 — approximation of solution spaces](research/P1144-finite-spatial-exclusion.md) | One global unique solution space robustly excludes any finite list of forbidden compact trajectories under the original local closure hypothesis; uniform compact hyperspace exclusion remains open. |
 
 [More derived results](solved/derived/README.md) · [Certificate framework](research/common-certificate-framework.md)
