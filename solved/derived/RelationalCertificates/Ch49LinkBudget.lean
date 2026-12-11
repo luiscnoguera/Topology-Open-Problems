@@ -11,8 +11,8 @@ theorem radial_root_ratio (e r R : ℝ) (he : 0 ≤ e)
   have h₃ := mul_le_mul_of_nonneg_left h₂ he
   refine ⟨h₂, abs_le.mpr ⟨?_, ?_⟩⟩ <;> linarith
 
-theorem implicit_derivative (e r v : ℝ) (he : 0 ≤ e)
-    (he' : e ≤ 1/16) (hr : 0 ≤ r)
+theorem implicit_derivative (e r v : ℝ)
+    (he' : e ≤ 1/16)
     (h : (1-3*e)*|v| ≤ 3*e*r) :
     |v| ≤ 4*e*r := by
   have hp : 0 ≤ |v| := abs_nonneg v
