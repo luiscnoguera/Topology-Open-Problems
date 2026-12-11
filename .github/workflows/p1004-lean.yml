@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration, ch49-q53-final-integration, ch49-sipkp-research, ch49-stability-sipkp-next, ch49-p1144-general-next, p1144-planar-cells, p1144-relative-collars]
+    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration, ch49-q53-final-integration, ch49-sipkp-research, ch49-stability-sipkp-next, ch49-p1144-general-next, p1144-planar-cells, p1144-relative-collars, p1144-path-space-splicing]
   pull_request:
   workflow_dispatch:
 permissions:
