@@ -99,6 +99,12 @@ function audit(oldOptimize){
  const mixed=model([fixed([-4,-1,-2,4]),fixed([-4,2,1,4]),fixed([-4,-1,-2,4]),fixed([-4,2,1,4])]);
  const mixedF=mixed.columns.flat().map(n=>n.lo),mixedWitness=evaluate(prepare(mixed,mixedF),new Set());
  if(!mixedWitness||mixedWitness.kind!=="cross"||!oracleBad(mixed,mixedF)||edgeBad(-1,2,2,-1)===null)throw Error("interior edge test");
+ // Independent exact count on a single piecewise-linear fiber. A zero slab
+ // contributes infinitely many distinct zeros. Otherwise count zero nodes
+ // once, and strict sign changes in open slabs.
+ function fiberRoots(a){if(a.some((x,j)=>j>0&&x===0&&a[j-1]===0))return null;return a.filter(x=>x===0).length+a.slice(1).filter((x,j)=>x*a[j]<0).length}
+ const fiberCounts=[fiberRoots([-4,-1,-2,4]),fiberRoots([-4,2,1,4]),fiberRoots([-8,1,-1,8]),fiberRoots([-4,0,0,4]),fiberRoots([-4,0,2,4])];
+ if(JSON.stringify(fiberCounts)!=="[1,1,3,null,1]")throw Error("direct fiber-root count");
  const saving=model(Array.from({length:4},()=>[nd(-8),nd(-6,-2,2),nd(-6,-2,7),nd(8)]),{scale:2});
  const savingF=Array.from({length:4},()=>[-8,-4,-3,8]).flat(),savingResult=optimize(saving,savingF);
  if(savingResult.cost!==0||savingResult.clauses.length)throw Error("saving");
@@ -124,7 +130,9 @@ function audit(oldOptimize){
   const hist={};A.forEach((v,i)=>{const s=solveCover(ns,C[i]),expected=Number.isFinite(opt[i])?opt[i]:null;if(s.cost!==expected)throw Error("minimum mismatch "+name);if(s.cost!==null&&(evaluate(P[i],new Set(s.reads))!==null||s.reads.reduce((c,j)=>c+ns[j].cost,0)!==s.cost))throw Error("bad witness");hist[String(expected)]=(hist[String(expected)]??0)+1});
   return {name,completions:A.length,offered:off.length,comparisons,validRealizations:good.filter(Boolean).length,hist};
  }
- const cases=[check("edge interaction and alternatives",m),check("restricted offer",restricted),check("forced reads at vertices",forced),check("interior reversal",mixed),check("zero slab",zero),check("single nodal zero",nodal),check("strict exterior signs",signs),check("small tetrahedral boxes",small)];
+ const octa={columns:[...small.columns,fixed([-2,-1,1,2]),fixed([-2,-1,1,2])],triangles:[]};
+ for(let i=0;i<2;i++)for(let j=2;j<4;j++)for(let k=4;k<6;k++)octa.triangles.push([i,j,k]);
+ const cases=[check("octahedral boxes",octa),check("edge interaction and alternatives",m),check("restricted offer",restricted),check("forced reads at vertices",forced),check("interior reversal",mixed),check("zero slab",zero),check("single nodal zero",nodal),check("strict exterior signs",signs),check("small tetrahedral boxes",small)];
  const exact=optimize(m,actual),restrictedResult=optimize(restricted,actual);
  if(exact.cost!==2||restrictedResult.cost!==7||optimize(mixed,mixedF).cost!==null||optimize(zero,zero.columns.flat().map(n=>n.lo)).cost!==null||optimize(nodal,nodal.columns.flat().map(n=>n.lo)).cost!==0)throw Error("explicit optimum test");
  const impossible=base(false);impossible.columns[1][2].offered=false;const impossibleResult=optimize(impossible,actual);if(impossibleResult.cost!==null)throw Error("restricted impossible");
@@ -132,7 +140,7 @@ function audit(oldOptimize){
  const c0=Array.from({length:4},()=>[-4,-1,-1,4]).flat(),c1=Array.from({length:4},()=>[-4,1,1,4]).flat(),bad=Array.from({length:4},()=>[-4,1,-1,4]).flat();
  if(oracleBad(corr,c0)||oracleBad(corr,c1)||!oracleBad(corr,bad))throw Error("correlation example");
  let rejected=false;try{optimize(corr,c0)}catch(e){rejected=String(e).includes("independent intervals")}if(!rejected)throw Error("correlation guard");
- return {cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalOptima:cases.reduce((s,c)=>s+c.completions,0),tests:{mixedWitness,saving:{uniqueCost:savingResult.cost,monotoneCost:36,scale:2,columns:4},exact,restricted:restrictedResult,impossible:impossibleResult},correlated:{rejected,badBoxCompletion:true}};
+ return {cases,totalComparisons:cases.reduce((s,c)=>s+c.comparisons,0),totalOptima:cases.reduce((s,c)=>s+c.completions,0),tests:{mixedWitness,fiberCounts,saving:{uniqueCost:savingResult.cost,monotoneCost:36,scale:2,columns:4},exact,restricted:restrictedResult,impossible:impossibleResult},correlated:{rejected,badBoxCompletion:true}};
 }
 module.exports={optimize,oracleBad,audit};
 if(require.main===module)console.log(JSON.stringify(audit(require('./ch49-prism-certificates.js').optimize),null,2));
