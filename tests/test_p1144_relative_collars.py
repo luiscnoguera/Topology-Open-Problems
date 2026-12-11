@@ -125,7 +125,56 @@ def test_relative_collar_and_inverse():
     print("relative collar exact inverses:", checked)
 
 
+
+def clip(x):
+    return max(Q(0),min(Q(1),x))
+
+
+def dist_grid(x, offset, step):
+    q=(x-offset)/step
+    k=floor(q)
+    return step*min(q-k,k+1-q)
+
+
+def excursion_profile(x):
+    k=floor(x); u=x-k
+    return (-1 if k%2 else 1)*4*u*(1-u), (-1 if k%2 else 1)*4*(1-2*u)
+
+
+def excursion_field(x,y,first):
+    c=clip(3-12*dist_grid(x,Q(0),Q(1)))
+    offset=Q(-1,2) if first else Q(1,2)
+    alpha=clip(2*dist_grid(x,offset,Q(2)))
+    b=clip(4*(y if first else -y)-1)
+    rho=clip(2-abs(y))
+    chi=rho*max(c,alpha*b)
+    return chi, chi*excursion_profile(x)[1]
+
+
+def test_fixed_interface_excursion():
+    witnesses=0; barriers=0; collar=0
+    for m in range(1,13):
+        for k in range(0, 48*m+1):
+            t=Q(k,48*m)
+            p,dp=excursion_profile(m*t)
+            y=p/m
+            assert abs(y)<=Q(1,m)
+            assert excursion_field(m*t,m*y,p>=0)==(Q(1),dp)
+            witnesses+=1
+        for k,j in product(range(-8,9),range(-12,13)):
+            y=Q(j,4)
+            assert excursion_field(2*k-Q(1,2),y,True)==(0,0)
+            assert excursion_field(2*k+Q(1,2),y,False)==(0,0)
+            barriers+=2
+        for k,j in product(range(-48,49),range(-4,5)):
+            x,y=Q(k,12),Q(j,16)
+            assert excursion_field(x,y,True)==excursion_field(x,y,False)
+            collar+=1
+    print("fixed-interface exact path values:",witnesses,
+          "barrier values:",barriers,"collar equalities:",collar)
+
 if __name__ == "__main__":
     test_variable_tilted_grid_all_phases()
     test_cantor_diagonal_budgets()
     test_relative_collar_and_inverse()
+    test_fixed_interface_excursion()
