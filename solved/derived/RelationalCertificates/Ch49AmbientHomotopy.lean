@@ -360,7 +360,7 @@ theorem inverse_bound (B : I → J → ℝ) (d : I → ℝ) (m e : J → ℝ)
   constructor
   · have h := Finset.sum_le_sum (s := (Finset.univ : Finset J))
       (fun j _ => (abs_le.mp (term_bound (B i j) (m j) (e j) (hm j))).1)
-    rw [← Finset.sum_neg_distrib] at h
+    rw [Finset.sum_neg_distrib] at h
     exact h
   · exact Finset.sum_le_sum
       (fun j _ => (abs_le.mp (term_bound (B i j) (m j) (e j) (hm j))).2)
