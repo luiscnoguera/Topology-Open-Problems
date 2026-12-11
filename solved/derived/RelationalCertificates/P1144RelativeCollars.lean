@@ -14,9 +14,9 @@ theorem collision_near [MetricSpace X] (f g : X → X) (a b : X)
     (r s : ℝ) (hf : dist a (f a) ≤ r) (hg : dist (g b) b ≤ s)
     (h : f a = g b) :
     dist a b ≤ r+s := by
-  have ht := dist_triangle a (f a) b
-  rw [h] at ht
-  exact ht.trans (add_le_add hf hg)
+  calc
+    dist a b ≤ dist a (f a) + dist (f a) b := dist_triangle _ _ _
+    _ ≤ r+s := add_le_add hf (by simpa only [h] using hg)
 
 -- The overlap buffer contains every possible cross-branch collision.
 -- Agreement just on the nominal intersection is insufficient.
@@ -39,7 +39,7 @@ theorem patched_injective {X Y : Type*} (D₁ D₂ : Set X) [DecidablePred (· �
     exact hg h
 
 -- A common branch on the overlap gives the actual restriction.
-theorem patched_restrict_right {X Y : Type*} (D₁ D₂ : Set X)
+theorem patched_restrict_right {X Y : Type*} (D₁ D₂ : Set X) [DecidablePred (· ∈ D₁)]
     (f g : X → Y) (hagree : ∀ x ∈ D₁ ∩ D₂, f x = g x) :
     ∀ x ∈ D₂, (if x ∈ D₁ then f x else g x) = g x := by
   classical
