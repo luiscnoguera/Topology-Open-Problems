@@ -1,0 +1,17 @@
+{
+  "sphereChordChecks": 2304,
+  "unionWithinComponentChecks": 4608,
+  "unionCrossComponentChecks": 4608,
+  "kktChecks": 432,
+  "compatible": [
+    0,
+    1
+  ],
+  "chosen": 0,
+  "alternativeActual": 1,
+  "inconsistentCandidates": 0,
+  "exactHausdorffComparisons": 2540,
+  "rankLossScales": 30,
+  "finiteDifferenceChecks": 272,
+  "affineSingleton": true
+}
