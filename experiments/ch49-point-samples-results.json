@@ -128,6 +128,14 @@
   "independentHullFails": true,
   "simplex3Vertices": 4,
   "geometry": {
+    "cusp": {
+      "scale": "5/4",
+      "mappedPoint": [
+        "45/64",
+        "27/64"
+      ],
+      "diameterBound": "1/4"
+    },
     "crossingSphere": {
       "radialLower": "7/16",
       "gramLower": "28",

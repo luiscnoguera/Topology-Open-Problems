@@ -1,6 +1,6 @@
 // Exact bounded rational LP and point-sample Bernstein certificate.
 function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a}
-function Q(n,d=1n){if(typeof n==="string"&&n.includes("/")){const v=n.split("/");if(v.length!==2)throw Error("rational");return Q(v[0],v[1])}n=BigInt(n);d=BigInt(d);if(!d)throw Error("division by zero");if(d<0n){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
+function Q(n,d=1n){if([n,d].some(x=>typeof x==='number'&&!Number.isSafeInteger(x)))throw Error('use exact integer or rational strings');if(typeof n==="string"&&n.includes("/")){const v=n.split("/");if(v.length!==2)throw Error("rational");return Q(v[0],v[1])}n=BigInt(n);d=BigInt(d);if(!d)throw Error("division by zero");if(d<0n){n=-n;d=-d}const g=gcd(n,d);return [n/g,d/g]}
 function add(a,b){return Q(a[0]*b[1]+b[0]*a[1],a[1]*b[1])}
 function neg(a){return [-a[0],a[1]]}
 function sub(a,b){return add(a,neg(b))}
@@ -55,7 +55,9 @@ function geometryAudit(){
  // 1/32 centered 1+2r above north pole is disjoint and within 3r of it.
  const r=Q("1/32"),gap=r,cloudDist=mul(Q(3),r);
  if(cmp(cloudDist,Q(1))>=0||gap[0]<=0n)throw Error("hidden component");
- return {crossingSphere:{radialLower:fmt(radial),gramLower:fmt(gram),tangentAmbiguity:["3/4","1","5/4"]},mesh:{lipschitzUpper:fmt(L),determinantRatios:small.map(fmt),degenerateRatios:degenerate.map(fmt)},hiddenComponent:{radius:fmt(r),gap:fmt(gap),extraCloudDistanceBound:fmt(cloudDist)}}
+ const scale=Q("5/4"),x=Q("9/16"),y=Q("27/64"),X=mul(scale,x);
+ if(cmp(mul(mul(mul(scale,scale),scale),mul(y,y)),mul(mul(X,X),X))!==0||cmp(sub(X,x),Q("1/4"))>0)throw Error("cusp template identity");
+ return {cusp:{scale:fmt(scale),mappedPoint:[fmt(X),fmt(y)],diameterBound:"1/4"},crossingSphere:{radialLower:fmt(radial),gramLower:fmt(gram),tangentAmbiguity:["3/4","1","5/4"]},mesh:{lipschitzUpper:fmt(L),determinantRatios:small.map(fmt),degenerateRatios:degenerate.map(fmt)},hiddenComponent:{radius:fmt(r),gap:fmt(gap),extraCloudDistanceBound:fmt(cloudDist)}}
 }
 
 function audit(makeTests){
