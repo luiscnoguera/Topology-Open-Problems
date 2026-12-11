@@ -278,3 +278,158 @@ end Tests
 #print axioms Tests.restricted
 #print axioms Tests.cost_zero
 end AmbientHomotopyCertificate
+
+
+namespace AmbientHomotopyCertificate
+namespace SamplePolytope
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Linear
+variable {I J V : Type} [Fintype I]
+
+def Observed (A : J → I → ℝ) (l u : J → ℝ) (c : I → ℝ) : Prop :=
+  ∀ j, l j ≤ eval (A j) c ∧ eval (A j) c ≤ u j
+
+theorem eval_segment (w a b : I → ℝ) (s : ℝ) :
+    eval w (fun i => (1-s)*a i+s*b i) = (1-s)*eval w a+s*eval w b := by
+  unfold eval
+  rw [Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+theorem observed_convex (A : J → I → ℝ) (l u : J → ℝ) (a b : I → ℝ)
+    (ha : Observed A l u a) (hb : Observed A l u b)
+    (s : ℝ) (hs : 0≤s) (hs' : s≤1) :
+    Observed A l u (fun i => (1-s)*a i+s*b i) := by
+  intro j
+  rw [eval_segment]
+  constructor
+  · exact homotopy_margin _ _ _ _ hs hs' (ha j).1 (hb j).1
+  · have h₁ := mul_le_mul_of_nonneg_left (ha j).2 (sub_nonneg.mpr hs')
+    have h₂ := mul_le_mul_of_nonneg_left (hb j).2 hs
+    linarith
+
+variable [Fintype V]
+
+/-- Finite LP crosswalk: the representation premise is the standard
+bounded-polyhedron = convex hull of its vertices theorem. -/
+theorem vertex_iff (P : (I → ℝ) → Prop) (v : V → I → ℝ)
+    (hv : ∀ j, P (v j))
+    (repr : ∀ c, P c → ∃ t : V → ℝ, (∀ j, 0≤t j) ∧
+      (∑ j,t j)=1 ∧ ∀ i,c i=∑ j,t j*v j i)
+    (w : I → ℝ) :
+    (∀ c, P c → 0 < eval w c) ↔ ∀ j, 0 < eval w (v j) := by
+  constructor
+  · intro h j
+    exact h _ (hv j)
+  · intro h c hc
+    obtain ⟨t,ht,hs,hr⟩ := repr c hc
+    have he : eval w c = ∑ j,t j*eval w (v j) := by
+      calc
+        eval w c = ∑ i, ∑ j,t j*(w i*v j i) := by
+          unfold eval
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [hr i,Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro j _
+          ring
+        _ = ∑ j,t j*eval w (v j) := by
+          rw [Finset.sum_comm]
+          simp only [eval,Finset.mul_sum]
+    rw [he]
+    have hp : ∃ j,0<t j := by
+      by_contra hn
+      push_neg at hn
+      have hz : (∑ j,t j)=0 :=
+        Finset.sum_eq_zero fun j _ => le_antisymm (hn j) (ht j)
+      linarith
+    obtain ⟨j,hj⟩ := hp
+    have hl : t j*eval w (v j) ≤ ∑ z,t z*eval w (v z) :=
+      Finset.single_le_sum (fun z _ => mul_nonneg (ht z) (h z).le) (Finset.mem_univ j)
+    exact (mul_pos hj (h j)).trans_le hl
+
+theorem vertex_alternatives {T A B : Type} (allowed : T → A → Prop)
+    (rows : T → A → B → Prop) (w : T → A → B → I → ℝ)
+    (P : (I → ℝ) → Prop) (v : V → I → ℝ)
+    (hv : ∀ j, P (v j))
+    (repr : ∀ c, P c → ∃ t : V → ℝ, (∀ j,0≤t j) ∧
+      (∑ j,t j)=1 ∧ ∀ i,c i=∑ j,t j*v j i) :
+    (∀ x, ∃ a, allowed x a ∧ ∀ b, rows x a b → ∀ j, 0 < eval (w x a b) (v j)) ↔
+    (∀ x, ∃ a, allowed x a ∧ ∀ b, rows x a b → ∀ c, P c → 0 < eval (w x a b) c) := by
+  constructor
+  · intro h x
+    obtain ⟨a,ha,hh⟩ := h x
+    exact ⟨a,ha,fun b hb => (vertex_iff P v hv repr (w x a b)).mpr (hh b hb)⟩
+  · intro h x
+    obtain ⟨a,ha,hh⟩ := h x
+    exact ⟨a,ha,fun b hb => (vertex_iff P v hv repr (w x a b)).mp (hh b hb)⟩
+end Linear
+
+section Recovery
+variable {I J : Type} [Fintype I] [Fintype J]
+
+/-- A left inverse of the evaluation matrix supplies explicit width
+bounds; the premise is the exact left-inverse identity on differences. -/
+theorem coefficient_width (A : J → I → ℝ) (B : I → J → ℝ)
+    (l u : J → ℝ) (c d : I → ℝ)
+    (hc : Observed A l u c) (hd : Observed A l u d)
+    (hleft : ∀ i,c i-d i=∑ j,B i j*(eval (A j) c-eval (A j) d)) (i : I) :
+    |c i-d i| ≤ ∑ j, |B i j|*(u j-l j) := by
+  rw [hleft i]
+  calc
+    |∑ j,B i j*(eval (A j) c-eval (A j) d)| ≤
+        ∑ j,|B i j*(eval (A j) c-eval (A j) d)| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j,|B i j|*(u j-l j) := by
+      apply Finset.sum_le_sum
+      intro j _
+      rw [abs_mul]
+      apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+      exact abs_le.mpr ⟨by linarith [(hc j).1,(hd j).2],
+        by linarith [(hc j).2,(hd j).1]⟩
+end Recovery
+
+section Unified
+variable {X : Type}
+
+theorem incompatible_pair {iso approx : X → X → Prop}
+    (htrans : ∀ a b c, iso a b → iso b c → iso a c)
+    (hsym : ∀ a b, iso a b → iso b a)
+    (hforget : ∀ a b, approx a b → iso a b)
+    (C : Set X) {x y : X} (hx : x∈C) (hy : y∈C) (hne : ¬ iso x y) :
+    ¬ ∃ v, ∀ z∈C, approx v z := by
+  rintro ⟨v,hv⟩
+  exact hne (htrans x v y (hsym v x (hforget v x (hv x hx))) (hforget v y (hv y hy)))
+
+/-- Direct pair witnesses on a nested candidate family, not composition
+of an approximate equivalence relation. -/
+theorem nested_outputs (C : ℕ → Set X) (approx : ℕ → X → X → Prop)
+    (hnest : ∀ i j, i≤j → C j⊆C i)
+    (hpair : ∀ n a b, a∈C n → b∈C n → approx n a b)
+    (out : ℕ → X) (hout : ∀ n,out n∈C n)
+    (n i j : ℕ) (hi : n≤i) (hj : n≤j) :
+    approx n (out i) (out j) :=
+  hpair n _ _ (hnest n i hi (hout i)) (hnest n j hj (hout j))
+
+theorem nested_truth (C : ℕ → Set X) (approx : ℕ → X → X → Prop)
+    (hpair : ∀ n a b, a∈C n → b∈C n → approx n a b)
+    (out : ℕ → X) (hout : ∀ n,out n∈C n)
+    (truth : X) (ht : ∀ n,truth∈C n) (n : ℕ) :
+    approx n (out n) truth :=
+  hpair n _ _ (hout n) (ht n)
+end Unified
+
+#print axioms eval_segment
+#print axioms observed_convex
+#print axioms vertex_iff
+#print axioms vertex_alternatives
+#print axioms coefficient_width
+#print axioms incompatible_pair
+#print axioms nested_outputs
+#print axioms nested_truth
+end SamplePolytope
+end AmbientHomotopyCertificate

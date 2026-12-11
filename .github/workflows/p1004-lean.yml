@@ -21,6 +21,11 @@ jobs:
           lean --version
           lake update
           lake exe cache get
+      - name: Audit sample polytope first
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true solved/derived/RelationalCertificates/Ch49AmbientHomotopy.lean | tee sample-audit.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' sample-audit.txt; then exit 1; fi
       - name: Verify archived source matches canonical module
         run: |
           cmp P1004.lean solved/P1004/P1004.lean
