@@ -126,5 +126,36 @@
     ]
   },
   "independentHullFails": true,
-  "simplex3Vertices": 4
+  "simplex3Vertices": 4,
+  "geometry": {
+    "crossingSphere": {
+      "radialLower": "7/16",
+      "gramLower": "28",
+      "tangentAmbiguity": [
+        "3/4",
+        "1",
+        "5/4"
+      ]
+    },
+    "mesh": {
+      "lipschitzUpper": "3/4",
+      "determinantRatios": [
+        "3/4",
+        "5/4",
+        "1",
+        "1"
+      ],
+      "degenerateRatios": [
+        "0",
+        "2",
+        "1",
+        "1"
+      ]
+    },
+    "hiddenComponent": {
+      "radius": "1/32",
+      "gap": "1/32",
+      "extraCloudDistanceBound": "3/32"
+    }
+  }
 }

@@ -35,6 +35,29 @@ function scaled(v){let d=1n;for(const x of v)d=d*x[1]/gcd(d,x[1]);return {d,v:v.
 function passes(S,V){if(!V.length)throw Error("empty data: inconsistent, not success");const cv=fullVertices(S,V).map(scaled);return S.P.tests.every(t=>t.alternatives.some(a=>a.every(row=>cv.every(c=>row.reduce((s,w,i)=>s+w*c.v[i],0n)>0n))))}
 function minRow(S,V,row){const vv=fullVertices(S,V).map(v=>dot(row.map(x=>Q(x)),v));return vv.reduce((a,b)=>cmp(a,b)<=0?a:b)}
 function optimize(S){if(!Number.isSafeInteger(S.groups.reduce((s,m)=>s+m.cost,0)))throw Error("cost overflow");let best=null,reads=[],comparisons=0;function go(i,H,R,c){if(i===S.groups.length){comparisons++;let V=vertices(H,S.n);if(!V.length)throw Error("inconsistent");if(passes(S,V)&&(best===null||c<best)){best=c;reads=R.slice()}return}go(i+1,H,R,c);const m=S.groups[i];go(i+1,[...H,...m.H],[...R,i],c+m.cost)}go(0,S.box,[],0);return {cost:best,reads,comparisons}}
+
+function geometryAudit(){
+ // At a transverse intersection of the two spheres centered at +/-e1,
+ // x=(c-d)/4, y²+z²=(c+d)/2-1-x²; determinant Gram =64(y²+z²).
+ // A verified rational bound is uniform over the whole parameter box.
+ const lo=Q("3/2"),hi=Q("5/2"),xMax=div(sub(hi,lo),Q(4)),radial=sub(sub(lo,Q(1)),mul(xMax,xMax)),gram=mul(Q(64),radial);
+ if(cmp(radial,Q("7/16"))!==0||cmp(gram,Q(28))!==0)throw Error("transverse sphere bound");
+ // Exact oriented tetrahedral determinants for the four cells obtained by
+ // starring the unit simplex at its barycenter; move only the center.
+ const outer=[[0,0,0],[1,0,0],[0,1,0],[0,0,1]].map(p=>p.map(x=>Q(x)));
+ function det(a,b,c){return add(sub(mul(a[0],sub(mul(b[1],c[2]),mul(b[2],c[1]))),mul(a[1],sub(mul(b[0],c[2]),mul(b[2],c[0])))),mul(a[2],sub(mul(b[0],c[1]),mul(b[1],c[0]))))}
+ const center=[Q("1/4"),Q("1/4"),Q("1/4")];
+ function ratios(h){return outer.map((_,i)=>{const face=outer.filter((_,j)=>j!==i),old=det(...face.map(p=>p.map((v,k)=>sub(v,center[k])))),next=[add(center[0],h),center[1],center[2]],now=det(...face.map(p=>p.map((v,k)=>sub(v,next[k]))));return div(now,old)})}
+ const small=ratios(Q("1/16")),degenerate=ratios(Q("1/4")),L=mul(Q(12),Q("1/16"));
+ if(small.some(x=>x[0]<=0n)||!degenerate.some(x=>x[0]===0n)||cmp(L,Q(1))>=0)throw Error("mesh displacement test");
+ // Six axis points on unit sphere form a 1-net: every unit point has
+ // some coordinate magnitude >=1/sqrt(3)>1/2. Extra sphere of radius
+ // 1/32 centered 1+2r above north pole is disjoint and within 3r of it.
+ const r=Q("1/32"),gap=r,cloudDist=mul(Q(3),r);
+ if(cmp(cloudDist,Q(1))>=0||gap[0]<=0n)throw Error("hidden component");
+ return {crossingSphere:{radialLower:fmt(radial),gramLower:fmt(gram),tangentAmbiguity:["3/4","1","5/4"]},mesh:{lipschitzUpper:fmt(L),determinantRatios:small.map(fmt),degenerateRatios:degenerate.map(fmt)},hiddenComponent:{radius:fmt(r),gap:fmt(gap),extraCloudDistanceBound:fmt(cloudDist)}}
+}
+
 function audit(makeTests){
  const t=(exp,lo,hi=lo,actual=lo,cost=1)=>({exp,lo,hi,actual,cost,offered:lo!==hi});
  const grid=[-12,-5,-3,-1,1,5,12],model=(a,b,actualA,actualB,mixed=[])=>({degree:2,coordinateScale:4,coefficientScale:1,grid,terms:[t([2,0,0],1),t([0,2,0],1),t([0,0,2],1),t([1,0,0],...a,actualA),t([0,0,0],...b,actualB)],mixed});
@@ -65,7 +88,7 @@ function audit(makeTests){
  const H3=[0,1,2].flatMap(j=>[{a:[0,1,2].map(i=>Q(i===j?1:0)),b:Q(1)},{a:[0,1,2].map(i=>Q(i===j?-1:0)),b:Q(0)}]);
  const V3=vertices([...H3,{a:[Q(1),Q(1),Q(1)],b:Q(1)}],3);
  if(V3.length!==4||vertices([...H3,{a:[Q(1),Q(0),Q(0)],b:Q(-1)}],3).length!==0||vertices([],0).length!==1)throw Error("LP degeneracy");
- return {table,optimum:opt,rowChecks,rankDeficientAmbiguity:{vertices:BV.map(v=>v.map(fmt)),oneSphere:[1,-1],empty:[-1,1]},unisolvent:{vertices:UV.map(v=>v.map(fmt)),widths:widths.map(fmt)},independentHullFails:!table[0].pass,simplex3Vertices:V3.length};
+ return {table,optimum:opt,rowChecks,rankDeficientAmbiguity:{vertices:BV.map(v=>v.map(fmt)),oneSphere:[1,-1],empty:[-1,1]},unisolvent:{vertices:UV.map(v=>v.map(fmt)),widths:widths.map(fmt)},independentHullFails:!table[0].pass,simplex3Vertices:V3.length,geometry:geometryAudit()};
 }
 module.exports={vertices,setup,passes,optimize,audit};
 if(require.main===module)console.log(JSON.stringify(audit(require('./ch49-ambient-homotopy.js').makeTests),null,2));
