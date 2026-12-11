@@ -68,6 +68,8 @@ These results settle a family of cases or a related question, not the full numbe
 | [P68 — exclusion of T₁ targets](solved/derived/RelationalCertificates/P68GenericPoint.md) | No T₁ target, including ℝ, detects concordance for every topological domain |
 | [P1010 — equality conjecture](solved/derived/P1010Equality/README.md) | Exact counterexample: λ = 1 and Λ = 15/14. The general comparison question remains open here |
 | [P365 — common quotient](research/ch16-common-quotient-and-P28-cofinal.md) | If a product of compact Hausdorff spaces is perfect, every common Hausdorff quotient of its factors is metrizable |
+| [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-paper.md) | Counterexamples to position-and-tangent closeness, including a fixed Whitney-stratified unknot and tangent-close trefoils; positive intrinsic-derivative and projection certificates. Stronger unspecified proximity interpretations remain open. |
+| [Ch. 49, Q5.5 — stability](research/Ch49-SIPKP-stability.md) | Exact half-separation radius for labeled affine simplicial embeddings, with an ambient isotopy and effective reconstruction stability bounds. |
 | [P1144 — approximation of solution spaces](research/P1144-compatible-approximation.md) | Gluing by exact agreement of approximants or by compatible intersections of velocity sets; locally bounded upper semicontinuous differential inclusions with convex values |
 
 [More derived results](solved/derived/README.md) · [Certificate framework](research/common-certificate-framework.md)

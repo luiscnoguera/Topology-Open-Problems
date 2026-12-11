@@ -69,7 +69,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
 | 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
 | 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
-| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 answered as the numbered reformulation of (iii); constructive identification/classification conditional; other chapter statements not audited |
+| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 answered as the numbered reformulation of (iii); Q5.6 position/tangent versions refuted with controlled positive cases; Q5.5 stability theorem for labeled affine complexes; other chapter statements not audited |
 | 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
 | 7 | 51 | 561 | ODEs | PARTIAL — P1144/Q4 preprint p.562, compatible approximation; final question page and remaining statements not audited |
 | 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
@@ -394,9 +394,11 @@ P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpin
 | Problem | Source and page | Exact scope | Status |
 |---|---|---|---|
 | C49-Q5.3 | Blackmore–Peters, preprint p.512 (page image checked) | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | SOLVED — complete mathematical answer to the requested reformulation, [proof and materials](solved/Ch49-Q5.3/README.md). Exact equivalence to original observable fidelity, sound type reports and persistence, full-tail constructive theorems under stated data models, exact fixed-data compact similarity characterization and unrestricted nested positive-order obstruction. Not a universal reconstruction or optimization theorem. |
+| C49-Q5.5 | Blackmore–Peters, preprint p.512 (page image checked) | Define stability of computational topology algorithms and develop methods to determine it | PARTIAL — faithful and persistent stability in declared observation models; exact radius of independent vertex perturbation preserving labeled affine embeddings, computable separation certificate and direct ambient transport. General algorithm stability not classified. [Proof](research/Ch49-SIPKP-stability.md). |
+| C49-Q5.6 / 1092? (preprint margin) | Blackmore–Peters, preprint p.513 (page image checked) | Prove or refute the self-intersection precedes knotting principle | PARTIAL — weak and paired oriented-tangent versions refuted, even with a fixed compact Whitney-(b)-stratified unknot, smooth-on-strata paired trefoils and common-parameter finite-order derivative convergence. Positive finite-graph intrinsic derivative, projection-degree and quasiconvex certificates. Stronger intrinsic Whitney topology on general stratified objects not settled. [English manuscript](research/Ch49-SIPKP-paper.md). |
 | P1144 | Filippov ch.51 Q4, preprint p.562; final printed question page not verified | Local closure of R_ceu(V) in R_c(V) implies global closure? | PARTIAL — compatible local approximants glue; compatible intersections of local compact convex velocity sets also suffice; global affirmative family for locally bounded USC nonempty compact convex-valued inclusions; scalar counterexample to naive interpolation, not to P1144. [Proof](research/P1144-compatible-approximation.md). General compatibility problem unresolved. |
 
-These are two examined statements, not complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.
+These four examined statements do not constitute complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.
 
 
 ### Chapter 49 Q5.3 — coverage by original input and prototype class
@@ -447,3 +449,8 @@ General constructive reconstruction remains conditional. Earlier connectedness l
 ### Q5.3 — complete reformulation
 
 [Solution and proof materials](solved/Ch49-Q5.3/README.md). Includes the observable-equivalence theorem, exact persistence of finite type information under closed-fiber refinement, fixed-data similarity characterization and compact restricted formats, noncompact scale counterexample, joint compact/finite-catalog selection and its computability limits, actual acquisition and incidence/interval/point reconstruction, representation repair, and all-output nested counterexample. This resolves the numbered reformulation, not (iv) or unrestricted identification/classification.
+
+
+### Q5.5–Q5.6: precise proximity and stability regimes
+
+See [the SIPKP manuscript](research/Ch49-SIPKP-paper.md) and [sharp affine stability radius](research/Ch49-SIPKP-stability.md). The numbered SIPKP statement does not specify all sufficient proximity hypotheses; the paired-angle and fixed-parameter variants are false, while intrinsic relative displacement and one-sheet certificates give positive cases. Q5.5 is answered constructively for independent vertex uncertainty in finite labeled affine complexes; arbitrary computational topology algorithms are not classified. Preprint page images 512–513 and 507–509 were inspected. Earlier finite-total-curvature graph isotopy and smooth surface reconstruction results are credited, not counted as new solutions.
