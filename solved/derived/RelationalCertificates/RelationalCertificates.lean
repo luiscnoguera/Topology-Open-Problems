@@ -13269,10 +13269,10 @@ theorem direction_exists (a : Fin 3 → ℝ) :
     · have h20 : (2 : Fin 3) ≠ 0 := by decide
       have h21 : (2 : Fin 3) ≠ 1 := by decide
       norm_num [d,Fin.sum_univ_three,h20,h21]
-    · simp [d,mix,Fin.sum_univ_three,h.1] <;> norm_num
+    · simp [d,mix,Fin.sum_univ_three,h.1]
   · let d : Fin 3 → ℝ := fun v => if v=0 then a 1-a 2 else if v=1 then a 2-a 0 else a 0-a 1
     refine ⟨d,?_,?_,?_⟩
-    · simp [d,Fin.sum_univ_three] <;> ring
+    · simp [d,Fin.sum_univ_three]
     · simp [d,mix,Fin.sum_univ_three] <;> ring
     · by_cases h12 : a 1=a 2
       · have h01 : a 0≠a 1 := fun he => h ⟨he,h12⟩
