@@ -19,3 +19,16 @@ For fixed-degree polynomials in a compact coefficient polytope all required deri
 Counterexample stress test: the earlier reach-only high derivative obstruction uses unbounded higher derivatives/complexity; no contradiction. Singular defining powers require regular replacement, not this rank test. Noncompact escaping levels violate confinement. An inconsistent family or empty candidate is not a nonempty manifold reconstruction.
 
 Analytic proof written, not Lean-verified. Next finite unit: exact arithmetic of the reach lower bound and KKT Schur margin; compare with sphere and disconnected factor example. 
+
+## Unit 3: explicit rational recurrence, with an independent sphere series oracle
+
+Let E(p,lambda)=(p+DF(p)^T lambda,F(p)). Equip pairs with max of block Euclidean norms. Let L_j bound ||D^j F|| on K, L=L_1, and r<=mu/(4M). Use
+  Bv=5/(4mu²)*(4L/3+1), Bu=4/3*(1+L Bv), B=max(Bu,Bv).
+Then ||(DE)^-1||<=B at the solutions. For degree d, E is polynomial of degree at most d. For ell>=2, its Taylor coefficient operator norm (D^ell E / ell!) is bounded by
+  K_ell=((r/mu)*L_(ell+1)+(ell+1)*L_ell)/ell!,
+by the product rule for DF^T lambda and the block max norm. L_j=0 above the degree. For any unit direction v at x, write the normalized Taylor coefficients a_j of (p(x+t v),lambda(x+t v)), j>=1. Expand E along this line; E equals (x+t v,0). Thus ||a_1||<=B, and for j>=2 the order-j equation is DE*a_j plus products of lower coefficients. Define nonnegative scalar series majorants:
+  b_1=B,
+  b_j=B sum_(ell=2)^min(j,d) K_ell [t^j](sum_(i=1)^(j-1) b_i t^i)^ell.
+Triangle inequality and induction give ||a_j||<=b_j. The real polarization identity for symmetric j-linear tensors bounds their operator norms by j^j/j! times the diagonal unit-vector supremum; hence ||D^j(p,lambda)||<=j^j b_j. Using grad d_S²=2(x-p(x)), one obtains ||D^j d_S²||<=2(j-1)^(j-1)b_(j-1) for j>=3, ||Hess d_S²||<=2(1+B), gradient bound 2r and value bound r². For an arbitrary desired finite order this is a terminating rational bound from certified rational mu,M,L_j. It may be very conservative; no optimality is claimed. Feed these numbers to the prior high-order ridge theorem on a tube of radius no larger than r, shrinking its reach parameter accordingly.
+
+Exact experiment ch49-polynomial-reach.js: radii 1,2,3, seven rational points on each circle (equally applicable to a great circle of the sphere), every distinct pair verifies equality of the chord estimate. At radial distances R*(1+offset), offset=-1/8,0,1/8, use exact generalized binomial series of p=(R/r0)(r0,t)/sqrt(1+(t/r0)^2) and lambda=(r0/R*sqrt(1+(t/r0)^2)-1)/2 through degree 8. Independently check p·p=R² and (1+2lambda)p=(r0,t) coefficient by coefficient, compare their coefficients and distance-squared derivatives to the majorants, and check the scalar Schur margin. BigInt rational arithmetic; this does not execute a continuum projection solver or the ridge extractor. Overstating mu gives an invalid radius bound (negative control). Formal Lean checks the equidistance and chord margin algebra, scalar Schur margin, convolution majorization, sphere radius identity; analytic normal/tubular/KKT derivative arguments are written, not Lean geometry.

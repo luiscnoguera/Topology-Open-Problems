@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "radius": 1,
+      "reachLower": 1,
+      "B": "79/18",
+      "order": 8,
+      "majorantLastNumeratorDigits": 31
+    },
+    {
+      "radius": 2,
+      "reachLower": 2,
+      "B": "143/36",
+      "order": 8,
+      "majorantLastNumeratorDigits": 35
+    },
+    {
+      "radius": 3,
+      "reachLower": 3,
+      "B": "23/6",
+      "order": 8,
+      "majorantLastNumeratorDigits": 23
+    }
+  ],
+  "chordComparisons": 63,
+  "taylorBoundComparisons": 288,
+  "exactKKTIdentities": 243,
+  "scalarSchurComparisons": 27,
+  "negativeControl": "overstated singular-value margin would imply reach > actual radius"
+}
