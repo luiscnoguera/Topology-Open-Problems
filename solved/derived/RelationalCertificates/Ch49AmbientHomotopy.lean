@@ -378,13 +378,13 @@ theorem coefficient_width (A : J → I → ℝ) (B : I → J → ℝ)
     (l u : J → ℝ) (c d : I → ℝ)
     (hc : Observed A l u c) (hd : Observed A l u d)
     (hleft : ∀ i,c i-d i=∑ j,B i j*(eval (A j) c-eval (A j) d)) (i : I) :
-    |c i-d i| ≤ ∑ j, |B i j|*(u j-l j) := by
+    |c i-d i| ≤ ∑ j, |B i j| *(u j-l j) := by
   rw [hleft i]
   calc
     |∑ j,B i j*(eval (A j) c-eval (A j) d)| ≤
-        ∑ j,|B i j*(eval (A j) c-eval (A j) d)| :=
+        ∑ j, |B i j*(eval (A j) c-eval (A j) d)| :=
       Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ j,|B i j|*(u j-l j) := by
+    _ ≤ ∑ j, |B i j| *(u j-l j) := by
       apply Finset.sum_le_sum
       intro j _
       rw [abs_mul]
