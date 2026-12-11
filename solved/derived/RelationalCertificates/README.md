@@ -178,3 +178,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — arbitrary fixed persistent cycles](Ch49RankPersistence.md): full augmented signature rank, optimal cost-ordered independent-row scan with guaranteed birth, homogeneous late simplex cofaces, and exact abstract H1 module criterion under guaranteed skeleton. Partial model, not full reconstruction.
 
 - [Chapter 49 Q5.3 — full abstract H1 persistence module](Ch49ModulePersistence.md): exact penultimate-arrival criterion and minimum face-read cost with guaranteed skeleton, arbitrary simplex offers reduce to faces. All-degree extension and ambient obstruction in writing. Partial model of Q5.3.
+
+- [Chapter 49 Q5.3 — robust geometric prism certificate](Ch49PrismGeometry.md): tubular zero graphs with ambient isotopy, exact independent-box nodal test and linear-time minimum-cost path algorithm; conditional C^k tolerance estimates. Partial reconstruction family.
