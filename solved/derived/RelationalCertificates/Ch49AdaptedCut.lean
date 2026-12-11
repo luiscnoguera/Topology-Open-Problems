@@ -134,3 +134,30 @@ theorem relative_transport (D : P → E → E) (a b : P → E)
 #print axioms plaque_inverse
 #print axioms relative_transport
 end PlaqueTransport
+
+namespace PlaqueTransport
+variable {E : Type*} [NormedAddCommGroup E]
+
+/-- If the two displacement maps have Lipschitz constants at most 1/4,
+the transition displacement has Lipschitz constant at most 2/3. -/
+theorem transition_bound (a b L : E → E)
+    (ha : ∀ x y, ‖a x - a y‖ ≤ ‖x-y‖ / 4)
+    (hb : ∀ x y, ‖b x - b y‖ ≤ ‖x-y‖ / 4)
+    (he : ∀ x, L x + b (L x) = x + a x) (x y : E) :
+    ‖(L x-x)-(L y-y)‖ ≤ (2/3 : ℝ)*‖x-y‖ := by
+  have hd (z : E) : L z-z = a z-b (L z) := by
+    calc
+      L z-z = L z+b (L z)-z-b (L z) := by abel
+      _ = a z-b (L z) := by rw [he z]; abel
+  have ht : ‖L x-L y‖ ≤ ‖(L x-x)-(L y-y)‖ + ‖x-y‖ := by
+    have h := norm_add_le ((L x-x)-(L y-y)) (x-y)
+    rw [show (L x-x)-(L y-y)+(x-y)=L x-L y by abel] at h
+    exact h
+  have hs : ‖(L x-x)-(L y-y)‖ ≤ ‖a x-a y‖ + ‖b (L x)-b (L y)‖ := by
+    rw [hd x,hd y,show (a x-b (L x))-(a y-b (L y)) =
+      (a x-a y)-(b (L x)-b (L y)) by abel]
+    exact norm_sub_le _ _
+  linarith [ha x y,hb (L x) (L y)]
+
+#print axioms transition_bound
+end PlaqueTransport

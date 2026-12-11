@@ -69,3 +69,26 @@ theorem no_common_section (x w : ℕ → ℝ) (N : ℕ) (δ : ℝ)
 #print axioms variation_bound
 #print axioms no_common_section
 end TransverseClocks
+
+namespace TransverseClocks
+
+/-- One clock for a finite family controls each member, including
+physical elapsed time. The individual functions may change with n. -/
+theorem common_clock {J : Type*} [Fintype J] (v : J → ℝ → ℝ)
+    (h : ∀ j, Monotone (v j)) (s t : ℝ) (hst : s ≤ t) :
+    let τ := fun r => r + ∑ j, v j r
+    t-s ≤ τ t-τ s ∧ ∀ j, v j t-v j s ≤ τ t-τ s := by
+  classical
+  have hn (j : J) : 0 ≤ v j t-v j s := sub_nonneg.mpr (h j hst)
+  have hs : 0 ≤ ∑ j, (v j t-v j s) := Finset.sum_nonneg (fun j _ => hn j)
+  rw [Finset.sum_sub_distrib] at hs
+  dsimp only
+  refine ⟨by linarith,?_⟩
+  intro j
+  have hj : v j t-v j s ≤ ∑ k, (v k t-v k s) :=
+    Finset.single_le_sum (f := fun k => v k t-v k s) (fun k _ => hn k) (Finset.mem_univ j)
+  rw [Finset.sum_sub_distrib] at hj
+  linarith
+
+#print axioms common_clock
+end TransverseClocks
