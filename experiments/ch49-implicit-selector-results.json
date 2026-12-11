@@ -1,0 +1,16 @@
+{
+  "cases": 3780,
+  "pointChecks": 34484,
+  "empty": 2444,
+  "disconnected": 66,
+  "isolated": 496,
+  "continuousCompatibleInterval": [
+    [
+      0,
+      1
+    ]
+  ],
+  "chosen": 0,
+  "alternativeActual": 1,
+  "escapeChecks": 198
+}

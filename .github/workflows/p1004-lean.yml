@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main]
+    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -50,6 +50,9 @@ jobs:
           node experiments/ch49-coverage-witnesses.js | diff -u experiments/ch49-coverage-witnesses-results.json -
           node experiments/ch49-cloud-components.js | diff -u experiments/ch49-cloud-components-results.json -
           node experiments/ch49-ideal-transport.js | diff -u experiments/ch49-ideal-transport-results.json -
+          node experiments/ch49-regular-implicit.js | diff -u experiments/ch49-regular-implicit-results.json -
+          node experiments/ch49-implicit-selector.js | diff -u experiments/ch49-implicit-selector-results.json -
+          node experiments/ch49-implicit-kkt.js | diff -u experiments/ch49-implicit-kkt-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems

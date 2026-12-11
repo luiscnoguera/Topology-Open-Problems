@@ -1,0 +1,21 @@
+{
+  "matrices": 756,
+  "detChecks": 756,
+  "inverseIdentityEntries": 20736,
+  "vectorChecks": 5400,
+  "saddleResiduals": 5400,
+  "dimensions": [
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ]
+  ]
+}

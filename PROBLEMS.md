@@ -432,3 +432,8 @@ Complementary coverage proof and independent LP oracle: [Ch49Coverage.md](solved
 | Reach plus finite point/jet data | [Counterexample](research/Ch49-reach-derivative-obstruction.md) to uniform third signed-distance derivative bounds | Does not refute every Whitney shape renderer |
 
 General Q5.3 constructive coverage remains partial. Earlier connectedness limitation is removed for the componentwise renderer under union reach; arbitrary codimension now has direct transport. Audit status in RESEARCH_HANDOFF.md.
+
+### Q5.3 — regular algebraic implicit-output case
+
+[Unified proof](solved/derived/RelationalCertificates/Ch49RegularImplicit.md): complete nonempty regular polynomial zero sets in a compact effective semialgebraic prior and common spatial containment (or localized from a bounded cloud). Derives uniform reach σ/H including different components, effective squared-distance derivatives via KKT, exact two-sided Hausdorff compatibility and algebraic sampling by real QE, then constructs uniform finite-order ambient Whitney witnesses and inverse. The implicit-output case is mathematically closed under these hypotheses; literal tolerance-indexed (iii)' holds when certified acquisition errors meet the stated schedule. Exact interval selector implemented for continuous one-dimensional translation priors; general QE procedure specified and justified but not implemented. Counterexamples: rank loss in x²−c, and regular compact fibers with escape at infinity despite a compact coefficient prior. General Q5.3 remains partial: singular strata, restricted mesh/NURBS output, arbitrary incomplete data and k=∞ not covered by this theorem. Proof and audit scope in RESEARCH_HANDOFF.md.
+
