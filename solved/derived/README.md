@@ -210,3 +210,7 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — compatible prototypes and certified persistence](RelationalCertificates/Ch49CompatiblePrototypes.md): robust reformulation, correlated measurement LP, simultaneous transport and finite ambient semialgebraic catalogue; partial constructive coverage.
 
 - [Chapter 49 Q5.3 — complementary coverage and smooth cloud renderer](RelationalCertificates/Ch49Coverage.md): common C^0 offset renderer for reach-bounded connected hypersurfaces; theoretical finite-k smoothing and quantitative Whitney transfer with signed-distance bounds; independent correlated LP oracle. Conditional constructive coverage.
+
+- [Q5.3 Common cloud components](RelationalCertificates/Ch49CloudComponents.md)
+- [Q5.3 Reach pair transport](RelationalCertificates/Ch49ReachPairTransport.md)
+- [Q5.3 Singular ideal transport](RelationalCertificates/Ch49IdealTransport.md)

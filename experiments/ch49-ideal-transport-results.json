@@ -1,0 +1,81 @@
+{
+  "cuspC": {
+    "possible": true,
+    "unknowns": 11,
+    "equations": 26,
+    "rank": 11,
+    "coeff": [
+      {
+        "kind": "Yx",
+        "exp": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "coefficient": "1/1"
+      },
+      {
+        "kind": "Yy",
+        "exp": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "coefficient": "2/1"
+      },
+      {
+        "kind": "B",
+        "exp": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "coefficient": "4/1"
+      }
+    ]
+  },
+  "cuspB": {
+    "possible": true,
+    "unknowns": 31,
+    "equations": 69,
+    "rank": 31,
+    "coeff": [
+      {
+        "kind": "Yy",
+        "exp": [
+          0,
+          0,
+          2,
+          0
+        ],
+        "coefficient": "1/1"
+      }
+    ]
+  },
+  "nonnecessaryMultiplicity": [
+    {
+      "possible": false,
+      "unknowns": 3,
+      "equations": 5
+    },
+    {
+      "possible": false,
+      "unknowns": 15,
+      "equations": 18
+    },
+    {
+      "possible": false,
+      "unknowns": 45,
+      "equations": 46
+    },
+    {
+      "possible": false,
+      "unknowns": 105,
+      "equations": 96
+    }
+  ],
+  "directIdentityChecks": 750
+}

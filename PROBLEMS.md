@@ -421,3 +421,14 @@ General reformulation and conditional constructive coverage in [Ch49CompatiblePr
 
 
 Complementary coverage proof and independent LP oracle: [Ch49Coverage.md](solved/derived/RelationalCertificates/Ch49Coverage.md). The main ledger above incorporates the cloud theorem; the earlier ambient semialgebraic catalogue remains valid and is not displaced. First additional gap: infer higher signed-distance derivative moduli from finite normal/derivative observations, or construct a common renderer in disconnected/higher-codimension classes; non-normal singular strata and noncompact Whitney control remain outside the constructive theorem. See handoff for exact source and aggregate checks.
+
+### Q5.3 — extension: common components, arbitrary codimension, singular transport
+
+| Class | Additional result | Remaining limitation |
+|---|---|---|
+| Compact disconnected hypersurfaces; common cloud, union reach and Hausdorff error certified | [Common component partition and renderer](solved/derived/RelationalCertificates/Ch49CloudComponents.md), including nesting | Higher-order derivative control for smooth quantitative renderer |
+| Compact smooth boundaryless submanifolds, arbitrary codimension | [Direct projection transport](solved/derived/RelationalCertificates/Ch49ReachPairTransport.md): h <= rho/100 gives ambient smooth equivalence and explicit C^0/C^1 errors | Direct witnesses, not alone a cloud-only extraction algorithm; higher-order quantitative control |
+| Singular zero sets with persistent nontransverse strata | [Logarithmic transport](solved/derived/RelationalCertificates/Ch49IdealTransport.md): smooth lifting identity; exact finite-degree coefficient search | Sufficient, not necessary; failed lift search is not ambiguity |
+| Reach plus finite point/jet data | [Counterexample](research/Ch49-reach-derivative-obstruction.md) to uniform third signed-distance derivative bounds | Does not refute every Whitney shape renderer |
+
+General Q5.3 constructive coverage remains partial. Earlier connectedness limitation is removed for the componentwise renderer under union reach; arbitrary codimension now has direct transport. Audit status in RESEARCH_HANDOFF.md.
