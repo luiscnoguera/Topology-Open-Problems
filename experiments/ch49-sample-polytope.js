@@ -71,6 +71,24 @@ function evaluate(P,R,oracle=false){
  const good=P.tests.every(t=>t.some(a=>a.every(positive)));
  return {status:good?"pass":"fail",...(oracle?{}:{vertices:V.map(v=>v.map(fmt)).sort(),widths:P.U.map((_,j)=>fmt(sub(V.reduce((x,v)=>cmp(x,v[j])>=0?x:v[j],V[0][j]),V.reduce((x,v)=>cmp(x,v[j])<=0?x:v[j],V[0][j]))))})}
 }
+// Produce an explicit alternative index and attained positive row margin
+// for each spatial box/patch, using the exact vertex representation.
+function witness(P,R){
+ const V=vertices(P.data(R),P.n);if(!V.length)return null;const cache=new Map();
+ function minimum(r){const key=r.join(',');if(cache.has(key))return cache.get(key);let m=null;
+  for(const v of V){const x=add(dot(r.slice(0,P.n).map(x=>q(x)),v),q(r[P.n]));if(m===null||cmp(x,m)<0)m=x}
+  cache.set(key,m);return m;
+ }
+ const boxes=[];
+ for(let i=0;i<P.tests.length;i++){
+  const test=P.tests[i];let picked=null;
+  for(let j=0;j<test.length;j++){let m=null;for(const row of test[j]){const v=minimum(row);if(m===null||cmp(v,m)<0)m=v;if(m[0]<=0n)break}
+   if(m[0]>0n){picked={alternative:j,margin:div(m,q(P.P.scale))};break}
+  }
+  if(!picked)return null;boxes.push(picked)
+ }
+ return boxes.map(b=>({alternative:b.alternative,margin:fmt(b.margin)}));
+}
 function optimize(P){
  // Reject inconsistent fixed-instance observations (including unused offers).
  if(!P.data(P.offers.map((_,i)=>i)).every(r=>cmp(dot(r.slice(0,P.n).map(x=>q(x)),P.actual),q(r[P.n]))<=0))throw Error("actual not compatible");
@@ -87,7 +105,9 @@ function audit(){
  for(const [name,model] of models){const P=prepare(model),e=evaluate(P,[]);let best=null;
   for(let mask=0;mask<2**P.offers.length;mask++){let R=P.offers.flatMap((_,i)=>mask&(1<<i)?[i]:[]),p=evaluate(P,R),o=evaluate(P,R,true);if(p.status!==o.status)throw Error("oracle mismatch "+name);comparisons++;if(o.status==="pass"){let c=R.reduce((s,i)=>s+P.offers[i].cost,0);if(best===null||c<best)best=c}}
   let result=null;if(e.status!=="inconsistent"){result=optimize(P);if(result.cost!==best)throw Error("minimum mismatch "+name)}
-  cases.push({name,...e,...(result??{})})
+  let summary=null;
+  if(result&&result.cost!==null){let cert=witness(P,result.reads);if(!cert||cert.length!==P.tests.length)throw Error("missing witness");let m=cert.map(x=>read(x.margin)).reduce((x,y)=>cmp(x,y)<=0?x:y);if(m[0]<=0n)throw Error("nonpositive margin");summary={certifiedBoxes:cert.length,minimumMargin:fmt(m)}}
+  cases.push({name,...e,...(result??{}),...(summary??{})})
  }
  if(cases[0].status!=="fail"||cases[1].status!=="pass"||cases[2].cost!==2||cases[3].status!=="pass"||cases[4].widths[0]!=="1"||cases[5].vertices.length!==1||cases[6].status!=="inconsistent")throw Error("mandatory regression "+JSON.stringify(cases));
  // Direct LP rows with exact point and oblique segments, zero strict margin.
@@ -95,5 +115,5 @@ function audit(){
  for(const {rows,n} of tests)for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)for(let c=-2;c<=2;c++){let r=[BigInt(a),BigInt(b),BigInt(c)],v=vertices(rows,n);let x=v.every(p=>add(dot(r.slice(0,n).map(x=>q(x)),p),q(r[n]))[0]>0n),y=!feasible([...rows,[r[0],r[1],-r[2]]],n);if(x!==y)throw Error("LP row mismatch");rowComparisons++}
  return {cases,comparisons,minimumComparisons:cases.filter(c=>c.status!=="inconsistent").length,rowComparisons};
 }
-module.exports={prepare,evaluate,optimize,vertices,feasible,audit};
+module.exports={prepare,evaluate,optimize,witness,vertices,feasible,audit};
 if(require.main===module)console.log(JSON.stringify(audit(),null,2));

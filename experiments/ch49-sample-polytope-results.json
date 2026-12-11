@@ -46,7 +46,9 @@
         "1"
       ],
       "cost": 0,
-      "reads": []
+      "reads": [],
+      "certifiedBoxes": 1215,
+      "minimumMargin": "1/16"
     },
     {
       "name": "minimum acquisition",
@@ -76,7 +78,9 @@
       "cost": 2,
       "reads": [
         0
-      ]
+      ],
+      "certifiedBoxes": 1215,
+      "minimumMargin": "1/16"
     },
     {
       "name": "unisolvent noisy",
@@ -104,7 +108,9 @@
         "1/32"
       ],
       "cost": 0,
-      "reads": []
+      "reads": [],
+      "certifiedBoxes": 1215,
+      "minimumMargin": "1/32"
     },
     {
       "name": "rank defect",
@@ -124,7 +130,9 @@
         "0"
       ],
       "cost": 0,
-      "reads": []
+      "reads": [],
+      "certifiedBoxes": 1215,
+      "minimumMargin": "1/16"
     },
     {
       "name": "point polytope",
@@ -140,7 +148,9 @@
         "0"
       ],
       "cost": 0,
-      "reads": []
+      "reads": [],
+      "certifiedBoxes": 1215,
+      "minimumMargin": "1/16"
     },
     {
       "name": "inconsistent",

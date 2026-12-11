@@ -423,6 +423,51 @@ theorem nested_truth (C : ℕ → Set X) (approx : ℕ → X → X → Prop)
   hpair n _ _ (hout n) (ht n)
 end Unified
 
+
+section IntegratedMinimum
+variable {I V Q T A J : Type} [Fintype I] [Fintype V] [DecidableEq Q]
+
+def VertexGood (allowed : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (vertices : Finset Q → V → I → ℝ)
+    (R : Finset Q) : Prop :=
+  ∀ t, ∃ a, allowed t a ∧ ∀ j, rows t a j →
+    ∀ v, 0 < eval (w t a j) (vertices R v)
+
+noncomputable def polytopeMinimum (allowed : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (vertices : Finset Q → V → I → ℝ)
+    (cost : Q → ℕ) (offered : List Q) : Option ℕ := by
+  classical
+  exact optimize (VertexGood allowed rows w vertices) cost offered
+
+/-- Exact finite alternative cost; every read set may have a different
+correlated polytope. A common finite index may be padded with duplicate
+vertices. No product-box hypothesis. -/
+theorem polytopeMinimum_spec (allowed : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (vertices : Finset Q → V → I → ℝ)
+    (P : Finset Q → (I → ℝ) → Prop)
+    (hv : ∀ R v, P R (vertices R v))
+    (repr : ∀ R c, P R c → ∃ t : V → ℝ, (∀ v, 0 ≤ t v) ∧
+      (∑ v,t v)=1 ∧ ∀ i,c i=∑ v,t v*vertices R v i)
+    (cost : Q → ℕ) (offered : List Q) (budget : ℕ) :
+    Within (polytopeMinimum allowed rows w vertices cost offered) budget ↔
+    ∃ R : Finset Q, R⊆offered.toFinset ∧
+      (∀ x, ∃ a, allowed x a ∧ ∀ j, rows x a j →
+        ∀ c, P R c → 0 < eval (w x a j) c) ∧
+      (∑ q∈R,cost q)≤budget := by
+  classical
+  unfold polytopeMinimum
+  rw [optimum]
+  constructor
+  · rintro ⟨R,hR,hgood,hcost⟩
+    exact ⟨R,hR,(vertex_alternatives allowed rows w (P R) (vertices R)
+      (hv R) (repr R)).mp hgood,hcost⟩
+  · rintro ⟨R,hR,hgood,hcost⟩
+    exact ⟨R,hR,(vertex_alternatives allowed rows w (P R) (vertices R)
+      (hv R) (repr R)).mpr hgood,hcost⟩
+end IntegratedMinimum
+
+#print axioms polytopeMinimum_spec
+
 #print axioms eval_segment
 #print axioms observed_convex
 #print axioms vertex_iff
