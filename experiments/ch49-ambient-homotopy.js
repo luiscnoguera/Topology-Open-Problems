@@ -4,7 +4,7 @@ function fact(n){let v=1n;for(let i=2;i<=n;i++)v*=BigInt(i);return v}
 function power(a,n){return BigInt(a)**BigInt(n)}
 function bern1(lo,hi,e,j,n,D){
  // All rows share the positive scale D^n*n! per coordinate.
- let s=0n;for(let r=0;r<=Math.min(e,j);r++)s+=choose(e,r)*power(lo,e-r)*power(hi-lo,r)*choose(j,r)*(fact(n)/choose(n,r));
+ let s=0n;for(let r=0;r<=Math.min(e,j);r++)s+=choose(e,r)*power(lo,e-r)*power(BigInt(hi)-BigInt(lo),r)*choose(j,r)*(fact(n)/choose(n,r));
  return s*power(D,n-e)
 }
 function makeTests(model){
@@ -62,15 +62,17 @@ function audit(){
  const two=M([t([0,0,0],-16,0,-8,4),t([1,0,0],-24,24,0,7)]);
  const wide=M([t([0,0,0],-16,0,-8,4),t([1,0,0],-16,16,0,7),t([0,1,0],-8,8,0,2)]);
  const boundaryFail=M([t([0,0,0],-40,-40)]);
+ const conservative=M([t([0,0,0],1)]);
+ const refined={...conservative,grid:[-4,-2,-1,0,1,2,4]};
  const cases=[];
- for(const [name,m] of [["perturbed spheres",sphere],["ambiguity resolved",ambiguity],["singular actual",singular],["restricted offer",restricted],["two required coefficients",two],["wide three coefficients",wide],["boundary intersection",boundaryFail]]){
+ for(const [name,m] of [["perturbed spheres",sphere],["ambiguity resolved",ambiguity],["singular actual",singular],["restricted offer",restricted],["two required coefficients",two],["wide three coefficients",wide],["boundary intersection",boundaryFail],["conservative finite failure",conservative],["refinement rescues positive field",refined]]){
   const P=makeTests(m),items=P.terms.flatMap((t,i)=>t.offered?[i]:[]),res=optimize(P);let best=null,comparisons=0,valid=0;
   for(let mask=0;mask<2**items.length;mask++){const R=new Set(items.filter((_,i)=>mask&(1<<i)));const a=passes(P,R),b=cornerPasses(P,R);if(a!==b)throw Error("corner mismatch "+name);comparisons++;if(b){valid++;let c=[...R].reduce((s,i)=>s+P.terms[i].cost,0);if(best===null||c<best)best=c}}
   if(best!==res.cost||(best!==null&&!passes(P,new Set(res.reads))))throw Error("minimum mismatch "+name);
   const boundaryBefore=P.tests.slice(0,P.boundaryCount).every(t=>t.alternatives.some(a=>a.every(row=>rowLower(row,P.terms,new Set())>0n)));
   cases.push({name,boxes:P.boxCount,boundaryPatches:P.boundaryCount,offered:items.length,comparisons,valid,cost:res.cost,reads:res.reads,visited:res.visited,boundaryBefore});
  }
- if(cases[0].cost!==0||cases[1].cost!==4||!cases[1].boundaryBefore||cases[2].cost!==null||cases[3].cost!==null||cases[4].cost!==11||cases[6].cost!==null)throw Error("mandatory tests "+JSON.stringify(cases));
+ if(cases[0].cost!==0||cases[1].cost!==4||!cases[1].boundaryBefore||cases[2].cost!==null||cases[3].cost!==null||cases[4].cost!==11||cases[6].cost!==null||cases[7].cost!==null||!cases[7].boundaryBefore||cases[8].cost!==0)throw Error("mandatory tests "+JSON.stringify(cases));
  // Independent point-evaluation identities at each tensor grid corner:
  // Bernstein corner rows equal actual signed polynomial/derivative values.
  const P=makeTests(sphere);let cornerIdentities=0;

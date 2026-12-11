@@ -92,10 +92,34 @@
       "reads": [],
       "visited": 1,
       "boundaryBefore": false
+    },
+    {
+      "name": "conservative finite failure",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 0,
+      "comparisons": 1,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": true
+    },
+    {
+      "name": "refinement rescues positive field",
+      "boxes": 216,
+      "boundaryPatches": 216,
+      "offered": 0,
+      "comparisons": 1,
+      "valid": 1,
+      "cost": 0,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": true
     }
   ],
-  "comparisons": 34,
-  "minimumComparisons": 7,
+  "comparisons": 36,
+  "minimumComparisons": 9,
   "cornerIdentities": 72800,
   "correlatedRejected": true
 }
