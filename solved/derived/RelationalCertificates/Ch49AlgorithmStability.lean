@@ -22,7 +22,8 @@ theorem stability_iff_no_bad [MetricSpace X] (Good : X → Prop)
 theorem exact_radius_of_boundary [MetricSpace X] (Good : X → Prop)
     (x : X) (r : ℝ) (h : stableAt Good x r)
     (y : X) (hy : ¬ Good y) (hd : dist y x = r) :
-    ∀ R : ℝ, r < R → ¬ stableAt Good x R := by
+    stableAt Good x r ∧ ∀ R : ℝ, r < R → ¬ stableAt Good x R := by
+  refine ⟨h, ?_⟩
   intro R hR hS
   exact hy (hS y (hd ▸ hR))
 
