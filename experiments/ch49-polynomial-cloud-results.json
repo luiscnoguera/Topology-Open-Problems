@@ -1,0 +1,41 @@
+{
+  "circleInstances": [
+    {
+      "samples": 16,
+      "delta": "1/2",
+      "selected": "1",
+      "other": "9/8",
+      "rejected": "2"
+    },
+    {
+      "samples": 32,
+      "delta": "1/4",
+      "selected": "1",
+      "other": "17/16",
+      "rejected": "2"
+    },
+    {
+      "samples": 64,
+      "delta": "1/8",
+      "selected": "1",
+      "other": "33/32",
+      "rejected": "2"
+    },
+    {
+      "samples": 128,
+      "delta": "1/16",
+      "selected": "1",
+      "other": "65/64",
+      "rejected": "2"
+    },
+    {
+      "samples": 256,
+      "delta": "1/32",
+      "selected": "1",
+      "other": "129/128",
+      "rejected": "2"
+    }
+  ],
+  "finiteDifferenceComparisons": 216,
+  "scope": "exact circle predicate and polynomial arithmetic; not generic QE or analytic formalization"
+}
