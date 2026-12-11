@@ -1,0 +1,26 @@
+{
+  "saddleComparisons": 588,
+  "spheres": [
+    {
+      "radius": 1,
+      "reachBound": 1
+    },
+    {
+      "radius": 2,
+      "reachBound": 2
+    },
+    {
+      "radius": 3,
+      "reachBound": 3
+    },
+    {
+      "radius": 4,
+      "reachBound": 4
+    },
+    {
+      "radius": 5,
+      "reachBound": 5
+    }
+  ],
+  "scope": "scalar Schur and reach arithmetic only"
+}
