@@ -1,0 +1,15 @@
+{
+  "nested": {
+    "inner": 200,
+    "outer": 200,
+    "pairComparisons": 79800,
+    "components": 2,
+    "tooSmallThreshold": 400,
+    "tooLargeThreshold": 1,
+    "reachLower": 1,
+    "hausdorffUpper": "2/25",
+    "declaredDelta": "9/100"
+  },
+  "graphCases": 1024,
+  "validHypotheses": 114
+}
