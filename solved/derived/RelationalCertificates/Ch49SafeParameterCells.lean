@@ -18,7 +18,9 @@ theorem path_sound (cell : C → Set P) (T : P → P → Prop)
     {i j : C} (h : Path cell i j) :
     ∀ p∈cell i, ∀ q∈cell j, T p q := by
   induction h with
-  | refl i => exact localCert i
+  | refl =>
+    intro p hp q hq
+    exact localCert _ p q hp hq
   | step _ hmeet ih =>
     intro p hp q hq
     obtain ⟨w,hw,hw'⟩ := hmeet
