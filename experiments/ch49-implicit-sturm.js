@@ -19,6 +19,14 @@ function unionIntervals(list){const s=list.slice().sort((a,b)=>cmp(a[0],b[0])||c
 const intervals=(P,d)=>P.map(p=>[sub(p,d),add(p,d)]);
 function poly(f,g,c){return trim(Array.from({length:Math.max(f.length,g.length)},(_,i)=>add(f[i]??Q(0),mul(c,g[i]??Q(0)))));}
 function compatible(f,g,c,P,d){const seq=sturm(poly(f,g,c)),I=intervals(P,d);return I.every(([a,b])=>countClosed(seq,a,b)>0)&&unionIntervals(I).reduce((s,[a,b])=>s+countClosed(seq,a,b),0)===totalRoots(seq);}
+// Sufficient global validation: reject every complex multiple root, not only real ones.
+function det(A){const n=A.length,M=A.map(r=>r.slice());let v=Q(1);for(let j=0;j<n;j++){let i=j;while(i<n&&!sg(M[i][j]))i++;if(i===n)return Q(0);if(i!==j){[M[i],M[j]]=[M[j],M[i]];v=neg(v);}const pivot=M[j][j];v=mul(v,pivot);for(let k=j+1;k<n;k++){const t=div(M[k][j],pivot);for(let l=j+1;l<n;l++)M[k][l]=sub(M[k][l],mul(t,M[j][l]));M[k][j]=Q(0);}}return v;}
+function polyAdd(p,q){return trim(Array.from({length:Math.max(p.length,q.length)},(_,i)=>add(p[i]??Q(0),q[i]??Q(0))));}
+function polyMul(p,q){if(!p.length||!q.length)return [];const r=Array.from({length:p.length+q.length-1},()=>Q(0));for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]=add(r[i+j],mul(p[i],q[j]));return trim(r);}
+function sylvesterAt(f,g,c,d){const p=Array.from({length:d+1},(_,i)=>add(f[i]??Q(0),mul(c,g[i]??Q(0)))).reverse();const q=p.slice(0,-1).map((a,i)=>mul(a,Q(d-i)));const n=2*d-1;const M=Array.from({length:n},()=>Array.from({length:n},()=>Q(0)));for(let i=0;i<d-1;i++)for(let j=0;j<p.length;j++)M[i][i+j]=p[j];for(let i=0;i<d;i++)for(let j=0;j<q.length;j++)M[d-1+i][i+j]=q[j];return det(M);}
+function resultantPoly(f,g,d){const n=2*d;let r=[];for(let i=0;i<n;i++){let basis=[Q(1)],den=Q(1);for(let j=0;j<n;j++)if(i!==j){basis=polyMul(basis,[Q(-j),Q(1)]);den=mul(den,Q(i-j));}const scale=div(sylvesterAt(f,g,Q(i),d),den);r=polyAdd(r,basis.map(x=>mul(x,scale)));}return r;}
+function validate(f,g,L,U){if(!le(L,U))return {ok:false,reason:'invalid prior'};const d=Math.max(trim(f).length,trim(g).length)-1;if(d<1)return {ok:false,reason:'degree below one'};const a=c=>add(f[d]??Q(0),mul(c,g[d]??Q(0)));if(!sg(a(L))||sg(a(L))!==sg(a(U)))return {ok:false,reason:'leading coefficient can vanish'};const R=resultantPoly(f,g,d);if(!R.length||(R.length>1&&countClosed(sturm(R),L,U)>0))return {ok:false,reason:'resultant may vanish',resultant:R.map(fmt)};const count=totalRoots(sturm(poly(f,g,mid(L,U))));return {ok:count>0,reason:count?'certified':'empty real fiber',count,resultant:R.map(fmt)};}
+
 function select(f,g,L,U,P,d){assert(P.length>0&&sg(d)>=0&&le(L,U),'invalid input');const points=[L,U];for(const [a,b] of intervals(P,d))for(const x of [a,b]){const v=evaluate(g,x);if(!sg(v))continue;const c=div(neg(evaluate(f,x)),v);if(le(L,c)&&le(c,U))points.push(c);}const knots=[...new Map(points.map(x=>[fmt(x),x])).values()].sort(cmp),pieces=[],cells=[];
  for(let i=0;i<knots.length;i++){const a=knots[i],ok=compatible(f,g,a,P,d);cells.push({a,b:a,c:a,ok});if(ok)pieces.push([a,a]);if(i+1<knots.length){const b=knots[i+1],c=mid(a,b),o=compatible(f,g,c,P,d);cells.push({a,b,c,ok:o});if(o){assert(ok&&compatible(f,g,b,P,d),'feasible set not closed: input contract violated');pieces.push([a,b]);}}}
  const feasible=unionIntervals(pieces);return {feasible,selected:feasible.length?feasible[0][0]:null,cells};
@@ -35,6 +43,9 @@ for(let mask=1;mask<1<<grid.length;mask++){const P=grid.filter((_,i)=>mask>>i&1)
 if(sol.selected===null)empty++;else{nonempty++;components+=sol.feasible.length;assert(oracle(kind,sol.selected,P,d),'selected root fiber incompatible');}
 }}
 const P=kind==='quadratic'?[Q(-1),Q(1)]:[Q(-1),Q(0),Q(1)],d=Q(1,10),sol=select(f,g,L,U,P,d);assert(sol.selected!==null,'example unexpectedly empty');examples.push({kind,P:P.map(fmt),delta:fmt(d),feasible:sol.feasible.map(i=>i.map(fmt)),selected:fmt(sol.selected)});}
-return {cases,cellChecks,rootCountChecks,empty,nonempty,components,examples};
+const certs=families.map(({kind,f,g,L,U})=>({kind,...validate(f,g,L,U)}));assert(certs.every(x=>x.ok),'expected valid priors');assert(JSON.stringify(certs[0].resultant)==='["0","-4"]','quadratic resultant');assert(JSON.stringify(certs[1].resultant)==='["-4","0","27"]','cubic resultant');
+const casesV=[['rank loss',[0,0,1],[-1],0,1,false],['leading loss',[-1],[0,0,1],0,1,false],['empty',[0,0,1],[1],1,2,false],['fixed simple root',[0,-1,1],[1,-1],2,3,true],['repeated complex factor',[0,1,0,2,0,1],[-1,0,-2,0,-1],0,1,false],['linear',[0,1],[-1],0,1,true],['nonzero leading variation',[-1,0,1],[0,0,1],0,1,true]];
+const other=casesV.map(([name,f,g,L,U,ok])=>{const v=validate(f.map(x=>Q(x)),g.map(x=>Q(x)),Q(L),Q(U));assert(v.ok===ok,'prior validation '+name);return {name,...v};});
+return {cases,cellChecks,rootCountChecks,empty,nonempty,components,examples,certs,other};
 }
 if(require.main===module)console.log(JSON.stringify(sturmAudit(),null,2));

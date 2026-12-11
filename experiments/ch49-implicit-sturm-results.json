@@ -37,5 +37,91 @@
       ],
       "selected": "-99/1000"
     }
+  ],
+  "certs": [
+    {
+      "kind": "quadratic",
+      "ok": true,
+      "reason": "certified",
+      "count": 2,
+      "resultant": [
+        "0",
+        "-4"
+      ]
+    },
+    {
+      "kind": "cubic",
+      "ok": true,
+      "reason": "certified",
+      "count": 3,
+      "resultant": [
+        "-4",
+        "0",
+        "27"
+      ]
+    }
+  ],
+  "other": [
+    {
+      "name": "rank loss",
+      "ok": false,
+      "reason": "resultant may vanish",
+      "resultant": [
+        "0",
+        "-4"
+      ]
+    },
+    {
+      "name": "leading loss",
+      "ok": false,
+      "reason": "leading coefficient can vanish"
+    },
+    {
+      "name": "empty",
+      "ok": false,
+      "reason": "empty real fiber",
+      "count": 0,
+      "resultant": [
+        "0",
+        "4"
+      ]
+    },
+    {
+      "name": "fixed simple root",
+      "ok": true,
+      "reason": "certified",
+      "count": 2,
+      "resultant": [
+        "-1",
+        "2",
+        "-1"
+      ]
+    },
+    {
+      "name": "repeated complex factor",
+      "ok": false,
+      "reason": "resultant may vanish",
+      "resultant": []
+    },
+    {
+      "name": "linear",
+      "ok": true,
+      "reason": "certified",
+      "count": 1,
+      "resultant": [
+        "1"
+      ]
+    },
+    {
+      "name": "nonzero leading variation",
+      "ok": true,
+      "reason": "certified",
+      "count": 2,
+      "resultant": [
+        "-4",
+        "-8",
+        "-4"
+      ]
+    }
   ]
 }
