@@ -1,0 +1,83 @@
+{
+  "tripleChecks": 400,
+  "slackLPChecks": 50,
+  "asymmetry": {
+    "forward": null,
+    "reverse": {
+      "orientation": 1,
+      "a": "13/20",
+      "b": "7/40"
+    }
+  },
+  "strictBoundary": true,
+  "pairWithoutMutualTolerance": {
+    "commonOutput": [
+      0,
+      "3/4",
+      2
+    ],
+    "witnesses": [
+      {
+        "orientation": 1,
+        "a": "26/25",
+        "b": "-7/50"
+      },
+      {
+        "orientation": 1,
+        "a": "24/25",
+        "b": "7/50"
+      }
+    ]
+  },
+  "costTable": [
+    {
+      "mask": 0,
+      "active": 3,
+      "cost": 0,
+      "valid": false
+    },
+    {
+      "mask": 1,
+      "active": 2,
+      "cost": 2,
+      "valid": false
+    },
+    {
+      "mask": 2,
+      "active": 2,
+      "cost": 7,
+      "valid": false
+    },
+    {
+      "mask": 3,
+      "active": 1,
+      "cost": 9,
+      "valid": true
+    },
+    {
+      "mask": 4,
+      "active": 1,
+      "cost": 10,
+      "valid": true
+    },
+    {
+      "mask": 5,
+      "active": 1,
+      "cost": 12,
+      "valid": true
+    },
+    {
+      "mask": 6,
+      "active": 1,
+      "cost": 17,
+      "valid": true
+    },
+    {
+      "mask": 7,
+      "active": 1,
+      "cost": 19,
+      "valid": true
+    }
+  ],
+  "minimum": 9
+}

@@ -55,6 +55,7 @@ jobs:
           node experiments/ch49-polynomial-reach.js | diff -u experiments/ch49-polynomial-reach-results.json -
           node experiments/ch49-safe-cells.js | diff -u experiments/ch49-safe-cells-results.json -
           node experiments/ch49-curvature-obstruction.js | diff -u experiments/ch49-curvature-obstruction-results.json -
+          node experiments/ch49-finite-point-shape.js | diff -u experiments/ch49-finite-point-shape-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
