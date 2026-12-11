@@ -1,0 +1,156 @@
+{
+  "edge": [
+    [
+      true,
+      false,
+      true,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      true,
+      false,
+      false
+    ],
+    [
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  ],
+  "table": [
+    {
+      "reads": [],
+      "active": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "cost": 0,
+      "valid": false
+    },
+    {
+      "reads": [
+        "a+b"
+      ],
+      "active": [
+        0,
+        2,
+        4
+      ],
+      "cost": 2,
+      "valid": false
+    },
+    {
+      "reads": [
+        "a-b"
+      ],
+      "active": [
+        0,
+        3,
+        4
+      ],
+      "cost": 7,
+      "valid": false
+    },
+    {
+      "reads": [
+        "a+b",
+        "a-b"
+      ],
+      "active": [
+        0
+      ],
+      "cost": 9,
+      "valid": true
+    },
+    {
+      "reads": [
+        "a"
+      ],
+      "active": [
+        0,
+        2,
+        3
+      ],
+      "cost": 10,
+      "valid": true
+    },
+    {
+      "reads": [
+        "a+b",
+        "a"
+      ],
+      "active": [
+        0
+      ],
+      "cost": 12,
+      "valid": true
+    },
+    {
+      "reads": [
+        "a-b",
+        "a"
+      ],
+      "active": [
+        0
+      ],
+      "cost": 17,
+      "valid": true
+    },
+    {
+      "reads": [
+        "a+b",
+        "a-b",
+        "a"
+      ],
+      "active": [
+        0
+      ],
+      "cost": 19,
+      "valid": true
+    }
+  ],
+  "minimum": 9,
+  "clauses": [
+    [
+      "a-b",
+      "a"
+    ],
+    [
+      "a+b",
+      "a"
+    ]
+  ],
+  "LPComparisons": 65,
+  "graphComparisons": 25,
+  "activeOnlyDisconnected": [
+    0,
+    1
+  ],
+  "restrictedImpossible": true,
+  "componentCounts": {
+    "outer": 2,
+    "inner": 1
+  }
+}
