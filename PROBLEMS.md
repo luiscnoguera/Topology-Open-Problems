@@ -69,7 +69,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
 | 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
 | 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
-| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 preprint p.512: complete proposed reformulation under explicit observation semantics; conditional constructive coverage, other chapter statements not audited |
+| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 preprint p.512: complete proposed reformulation; exact fixed-data similarity characterization, conditional constructive reconstruction, other chapter statements not audited |
 | 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
 | 7 | 51 | 561 | ODEs | PARTIAL — P1144/Q4 preprint p.562, compatible approximation; final question page and remaining statements not audited |
 | 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
@@ -442,3 +442,8 @@ General Q5.3 constructive coverage remains partial. Earlier connectedness limita
 ### Q5.3 — faithful and persistent joint choice
 
 [Unified answer](research/Ch49-persistent-choice.md): complete proposed reformulation of (iii) under explicit observation semantics, retains literal (iii)' and nonvacuous full tail, distinguishes exact type and partial information; actual finite obstructions and strict-margin repair in [Ch49-finite-obstructions.md](research/Ch49-finite-obstructions.md). Exact compact joint feasibility criterion for controlled continuous defects, discrete-to-full-tail selection, constructive order-zero normalization for compact prototypes and similarity-invariant formats (or bounded output diameter), finite-order direct comparison with controlled local ambient jets, regular effective-incidence acquisition schedule. No universal reconstruction theorem or assertion of accepted historical solution. Arbitrary finite-order strata require controlled jets or closed compact witness constraints; k=infinity and general noncompact/output-specific constructive cases remain outside these sufficient results. Other chapter problems not covered.
+
+
+### Q5.3 — exact fixed-data reconstruction and limits of refinable data
+
+[Fixed-data identifiability](research/Ch49-fixed-data-identifiability.md): nonempty compact prototypes, unrestricted output, all k: arbitrarily small common tolerance iff one Euclidean similarity class iff constant exactly faithful persistent output. Positive normalized Hausdorff obstruction; effective semialgebraic decision and sampling for implicit format, no regularity required. [Nested obstruction](research/Ch49-nested-obstruction.md) refutes per-stage feasibility implying literal (iii)' for k>=1 even with nested data, unique limiting truth and unrestricted CDT_1^k output. [Certified acquisition](research/Ch49-effective-acquisition.md) constructs clouds from a total certified distance operation, direct regular incidence reconstruction and interval cluster renderer; compact selection for nonsemialgebraic interval subfamilies. Original (i),(iii),(iii)' under stated data models; (ii) only stated classes, (iv) not optimized, no claim of universal reconstruction or full Chapter 49 solution.
