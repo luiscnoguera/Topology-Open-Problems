@@ -1,5 +1,8 @@
 import Mathlib
 
+open Filter Set
+open scoped Topology
+
 namespace P1144OrderedBarriers
 
 -- A fixed ordered label between consecutive barriers shadows one trajectory
@@ -50,5 +53,32 @@ theorem comparator_closed {T : Type*} (Good : (T → ℝ) → Prop)
 #print axioms strict_offsets
 #print axioms min_selected
 #print axioms comparator_closed
+
+-- The actual compact-shadowing step used by the scalar theorem.
+theorem compact_shadow_limit {X : Type*} [MetricSpace X]
+    (Z : Set X) (hZ : IsCompact Z) (u v : ℕ → X)
+    (hv : ∀ n, v n ∈ Z)
+    (hclose : Tendsto (fun n => dist (u n) (v n)) atTop (𝓝 0)) :
+    ∃ z ∈ Z, ∃ j : ℕ → ℕ, StrictMono j ∧
+      Tendsto (u ∘ j) atTop (𝓝 z) := by
+  obtain ⟨z, hz, j, hj, ht⟩ := hZ.isSeqCompact (x := v) hv
+  refine ⟨z, hz, j, hj, ?_⟩
+  have hc := hclose.comp hj.tendsto_atTop
+  apply Metric.tendsto_atTop.mpr
+  intro e he
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hc (e/2) (by linarith)
+  obtain ⟨M, hM⟩ := Metric.tendsto_atTop.mp ht (e/2) (by linarith)
+  refine ⟨max N M, ?_⟩
+  intro n hn
+  have h₁ := hN n (le_trans (le_max_left N M) hn)
+  have h₂ := hM n (le_trans (le_max_right N M) hn)
+  change dist (dist (u (j n)) (v (j n))) 0 < e/2 at h₁
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg] at h₁
+  change dist (v (j n)) z < e/2 at h₂
+  change dist (u (j n)) z < e
+  have h₃ := dist_triangle (u (j n)) (v (j n)) z
+  linarith
+
+#print axioms compact_shadow_limit
 
 end P1144OrderedBarriers
