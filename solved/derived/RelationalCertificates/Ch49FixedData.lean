@@ -26,7 +26,7 @@ theorem normalized_gap (a b e delta : ℝ)
   have hmul := mul_le_mul_of_nonneg_right h hp
   calc
     delta * (a * b) ≤ (3 * e / a + 3 * e / b) * (a * b) := hmul
-    _ = 3 * e * (a + b) := by field_simp [ha.ne', hb.ne'] <;> ring
+    _ = 3 * e * (a + b) := by field_simp [ha.ne', hb.ne']; ring
 
 theorem derivative_forces_scale (u L : ℝ)
     (hu : 0 < u) (hu' : u ≤ 11 / 1000)
