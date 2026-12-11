@@ -58,12 +58,15 @@ def inverse_linear(C, breaks, c):
     # Exact inverse on each affine segment; the caller provides a
     # finite bracket containing the requested label.
     b = sorted(set(breaks))
-    for l,r in zip(b,b[1:]):
-        u,v = C(l),C(r)
-        if u <= c <= v:
-            assert v > u
-            return l+(r-l)*(c-u)/(v-u)
-    raise AssertionError("inverse outside bracket")
+    lo,hi=0,len(b)-1
+    assert C(b[lo]) <= c <= C(b[hi])
+    while hi-lo>1:
+        mid=(lo+hi)//2
+        if C(b[mid])<=c:lo=mid
+        else:hi=mid
+    l,r=b[lo],b[hi];u,v=C(l),C(r)
+    assert u<=c<=v and v>u
+    return l+(r-l)*(c-u)/(v-u)
 
 
 class WeightedQuantiles(unittest.TestCase):
