@@ -75,7 +75,7 @@ theorem exclude_closed (W : ℕ → X → X → Prop) (R : X → X → Prop)
   classical
   by_contra h
   have hf : ∃ᶠ n in atTop, ¬ (∀ x y, W n x y → (x,y) ∉ F) := by
-    unfold Frequently
+    change ¬ (∀ᶠ n in atTop, ¬ ¬ (∀ x y, W n x y → (x,y) ∉ F))
     simpa only [not_not] using h
   obtain ⟨i,hi,hn⟩ := extraction_of_frequently_atTop hf
   push_neg at hn
@@ -83,7 +83,8 @@ theorem exclude_closed (W : ℕ → X → X → Prop) (R : X → X → Prop)
   obtain ⟨z,hz,j,hj,hlim⟩ := hF.isCompact.isSeqCompact
     (x := fun n => (a n,b n)) hf'
   exact hbad z.1 z.2 hz (hw (i ∘ j) (hi.comp hj) (a ∘ j) (b ∘ j)
-    z.1 z.2 hlim.fst hlim.snd (fun n => hw' (j n)))
+    z.1 z.2 (continuous_fst.continuousAt.tendsto.comp hlim)
+    (continuous_snd.continuousAt.tendsto.comp hlim) (fun n => hw' (j n)))
 
 theorem finite_atlas_exclusion {J : Type*} [Finite J]
     (W : J → ℕ → X → X → Prop) (R : X → X → Prop)

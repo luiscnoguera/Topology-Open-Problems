@@ -1,0 +1,49 @@
+# Relative base and radius correction on a regular band
+
+## Result for Q5.6
+
+Work in the strong intrinsic regime of [the SIPKP manuscript](Ch49-SIPKP-link-obstruction.md). Let X be a closed subset of a smooth ambient manifold with a finite smooth Whitney stratification. Let p be a smooth map to a smooth manifold B, defined on an open ambient band, and suppose p restricts to a submersion on every stratum meeting it. Fix a compact portion of X inside that band. Let q:X→B on the band be continuous and smooth on each stratum, uniformly close to p in position and in derivative on unit stratum tangents on a slightly larger compact neighborhood. Measure errors in any of finitely many relatively compact coordinate charts.
+
+For errors sufficiently small there is an ambient topological isotopy supported inside the band, preserving every source stratum, whose last map H satisfies
+
+    q(H(x)) = p(x)
+
+on the prescribed compact portion. One can keep fixed every point of X where p=q throughout the isotopy and the whole exterior of any preassigned neighborhood of the compact portion. The maps can be made uniformly close to the identity as the errors tend to zero. No estimate on transverse derivatives of H is claimed.
+
+For the normal bundle over a compact closed singular stratum, take p=(base,radius) and q=p∘f, where f is the given strong correspondence. The ordinary chain rule on each stratum and uniform continuity of Dp on the fixed enlarged band give the required estimates. The corrected f∘H respects **both** base and radius on a smaller band. This removes the base mismatch left by the purely radial construction from Section 9 of the earlier note for smooth Whitney strata. The ambient correction H preserves the source. Extending the resulting map between the source and target links to their ambient fibers is a separate problem.
+
+## 1. Local plaques with uniform horizontal control
+
+Include the open ambient complement in the stratification locally. Its full tangent spaces satisfy both Whitney conditions against the source strata. Around a point of an l-dimensional stratum use [Murolo, du Plessis and Trotman, Theorem 7](https://doi.org/10.1112/jlms.70021) on the ambient stratified neighborhood. Whitney regularity implies the required Bekka regularity. The controlled foliation has smooth l-dimensional plaques contained in individual strata with continuous tangent planes, and the plaque through the center is an open part of its stratum. We need only local foliation boxes. The external input is this theorem, not a claim of Lipschitz control between plaques.
+
+Let m=dim B. Complete the m local coordinate functions of p to l smooth ambient functions whose restriction to the central tangent plane is invertible. On shrinking the box the same differential restricted to the plaque planes is invertible with uniformly bounded inverse. Here are details of the common coordinates. In controlled foliation coordinates the tubular projection to the central stratum parametrizes the plaques, with horizontal derivatives given by inversion of its differential on the continuous plaque planes. Its local inverse along each plaque thus has uniformly bounded, continuously varying horizontal derivative after shrinking. In these coordinates the completed functions have horizontal derivative uniformly close to a single invertible matrix. After linear normalization and shrinking once more their difference from the identity has Lipschitz constant less than 1/2 on a convex box in the horizontal variables, uniformly in nearby transverse labels. Values at the center vary continuously. The contraction argument on closed balls yields a common smaller image box with continuous inverse in all variables. This gives coordinates (u,z) where p is u in a chart of B, u ranges in an m-ball, and the extra l−m coordinates have been absorbed into the transverse label z. Each u-plaque stays in one stratum. We can take a closed smaller product with a compact metric transversal T, with the patch supports strictly inside. The labels for X form a closed subset A of T. The map u↦x(u,z) has uniformly bounded derivative.
+
+Consequently a small intrinsic derivative error for q gives a small Lipschitz bound in u for the coordinate displacement q(x(u,z))−u on each source plaque. This implication never differentiates in z. The same bound, up to a fixed constant, holds after multiplying the displacement by a fixed smooth ambient cutoff. All boxes, cutoffs and bounds are chosen from p and the source before choosing the error threshold.
+
+## 2. Local reversible transport
+
+Consider two maps p₀,p₁ on X close to p as above, agreeing off a compact patch contained strictly inside one such box. In base coordinates, on the source plaques they read u+d₀(u,z), u+d₁(u,z). Multiply both displacements by a common horizontal cutoff equal to one on a neighborhood of the patch projection and zero near the horizontal boundary. Extend by zero to all of Euclidean m-space in u. Their sup norms and horizontal Lipschitz constants are as small as desired, say Lipschitz constants at most 1/4. The two modified maps agree wherever the originals agreed. In particular their difference vanishes for labels in a collar of the transverse boundary.
+
+For each z in A the maps Tᵢ(u)=u+dᵢ(u,z) are homeomorphisms of Euclidean space. Solve Tᵢ(u)=b by the contraction u↦b−dᵢ(u,z). If inputs vary continuously, the solutions vary continuously by the residual bound
+
+    ‖u−Tᵢ⁻¹(b)‖ ≤ ‖Tᵢ(u)−b‖/(1−Lip(dᵢ)).
+
+Let L_z=T₁⁻¹T₀ and write L_z(u)=u+e_z(u). The displacement is zero wherever the two maps agree. Also Lip(L_z)≤(1+1/4)/(1−1/4)=5/3, and e_z=d₀−d₁∘L_z has Lipschitz constant at most 2/3. Its uniform norm tends to zero with the errors. The modified equations yield the original equality p₁(L_z(u),z)=p₀(u,z) throughout the box: where the maps differ, both u and its image stay in the region of cutoff one for small enough errors by the support margin. Elsewhere L_z is the identity.
+
+Extend the map z↦e_z in the sup norm to all of T, preserving the bounds and support. In detail prescribe zero also on a closed collar of the transverse boundary disjoint from the support of the difference, giving closed data on A′. For z outside A′ use a locally finite partition of unity on the complement subordinate to balls of radius less than one third the center's distance to A′. For each ball use the value at a nearest point of A′ to its center and take the partition-weighted sum. As z approaches a point of A′ all active sample labels approach the same point, proving continuity in sup norm. If A′ is empty take zero. Convex averaging preserves the horizontal Lipschitz bound, the uniform size bound and the common zero collar in u. Thus (u,z)↦(u+t e_z(u),z), 0≤t≤1, is an ambient isotopy, with inverses continuous by the same contraction argument. It is stationary near the box boundary and preserves every stratum by staying on the same plaque. This extends each transport inside the source ambient manifold without requiring the target to carry controlled plaque coordinates.
+
+## 3. Patching without differentiating previous transports
+
+Choose finitely many boxes as above and smooth nonnegative functions θᵢ compactly supported in their interiors, summing to one on a neighborhood of the prescribed compact portion and at most one everywhere. On the working neighborhood write q(x)=exp_{p(x)} v(x) using a smooth auxiliary metric on B and the short logarithm. Near the diagonal this is smooth in its two arguments, and v and its derivatives along unit stratum tangents tend uniformly to zero by the chain rule and the identity log_b(b)=0. Define
+
+    pᵢ(x)=exp_{p(x)}((θ₁(x)+⋯+θᵢ(x))v(x)),    p₀=p.
+
+Use p outside the support region. Each pᵢ has the needed small error in every relevant box, and consecutive maps differ only in the i-th patch. Section 2 gives an ambient isotopy ending at Lᵢ with pᵢ∘Lᵢ=pᵢ₋₁ on X. Compose the finitely many maps in increasing order to obtain p_N∘H=p. The compact portion remains inside the neighborhood where the sum is one since each displacement tends uniformly to zero and the list is fixed. This proves the asserted equation. At all common fixed-data points the two maps agree at every step. The construction estimates the maps pᵢ on the original source only. In particular it has no dependence on bounds for derivatives of Lᵢ on another box's plaques.
+
+For the cut application take the compact portion to include a closed subband, with room on either side. On a still smaller subband the correspondence is onto the target portion as well, provided the original f is a homeomorphism onto Y and uniformly close on the whole compact prototype. Indeed f⁻¹ and H⁻¹ move points uniformly little, so every preimage of that smaller target portion lies in the corrected source region. Applying the equation to the preimage proves exact equality of the base and radius there.
+
+## 4. What remains
+
+The corrected cut homeomorphism is continuous, respects the base and radial fibers, and preserves the prescribed source strata under the correction. Transitioning between different plaque boxes can destroy transverse differentiability. The oscillating pages in the previous manuscript warn against imposing derivative inheritance on the fixed links. This proof supplies no extension from an abstract fiber homeomorphism of links to a homeomorphism of their ambient pairs. A possible next test is whether the induced map on the complements of arbitrarily small neighborhoods extends relatively, with coherent choices over the base.
+
+The Lean module Ch49AdaptedCut.lean addresses root continuity, movement estimates and the parameter-dependent contraction used above. The controlled foliation theorem, construction of the boxes, extension by convex averaging and ambient gluing are written arguments. Independent review and priority are pending.
