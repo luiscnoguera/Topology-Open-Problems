@@ -13266,7 +13266,9 @@ theorem direction_exists (a : Fin 3 → ℝ) :
   by_cases h : a 0=a 1 ∧ a 1=a 2
   · let d : Fin 3 → ℝ := fun v => if v=0 then 1 else if v=1 then -1 else 0
     refine ⟨d,?_,?_,0,by norm_num [d]⟩
-    · norm_num [d,Fin.sum_univ_three] <;> decide
+    · have h20 : (2 : Fin 3) ≠ 0 := by decide
+      have h21 : (2 : Fin 3) ≠ 1 := by decide
+      norm_num [d,Fin.sum_univ_three,h20,h21]
     · simp [d,mix,Fin.sum_univ_three,h.1] <;> norm_num
   · let d : Fin 3 → ℝ := fun v => if v=0 then a 1-a 2 else if v=1 then a 2-a 0 else a 0-a 1
     refine ⟨d,?_,?_,?_⟩
