@@ -13,19 +13,21 @@ function makeTests(model){
  if(!Number.isSafeInteger(n)||n<1||n>8||![D,C].every(x=>Number.isSafeInteger(x)&&x>0)||grid.length<2||grid.some((x,i)=>!Number.isSafeInteger(x)||(i&&x<=grid[i-1])))throw Error("invalid model");
  let total=0;const seen=new Set();
  for(const t of terms){if(t.exp.length!==3||t.exp.some(e=>!Number.isSafeInteger(e)||e<0)||t.exp.reduce((a,b)=>a+b,0)>n||![t.lo,t.hi,t.actual,t.cost].every(Number.isSafeInteger)||t.lo>t.actual||t.actual>t.hi||t.cost<=0||typeof t.offered!=="boolean")throw Error("invalid coefficient");if(seen.has(t.exp.join(",")))throw Error("duplicate monomial");seen.add(t.exp.join(","));total+=t.cost;if(!Number.isSafeInteger(total))throw Error("cost overflow")}
+ const mixed=model.mixed??[];
+ if(mixed.some(v=>v.length!==4||!v.some(Boolean)||v.some(z=>!Number.isSafeInteger(z))))throw Error("invalid mixed direction");
  const dirs=model.directions??[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
  if(dirs.some(v=>v.length!==3||!v.some(Boolean)||v.some(z=>!Number.isSafeInteger(z))))throw Error("invalid direction");
  const box=[],boundary=[],intervals=grid.slice(1).map((x,i)=>[grid[i],x]),cache=new Map();
  function b(lo,hi,e,j){const key=[lo,hi,e,j].join(",");if(!cache.has(key))cache.set(key,bern1(lo,hi,e,j,n,D));return cache.get(key)}
- function row(B,J,v,sign){
+ function row(B,J,v,sign,lambda=0){
   return terms.map(t=>{
    const mon=e=>e.reduce((p,a,k)=>p*b(B[k][0],B[k][1],a,J[k]),1n);
    if(v===null)return BigInt(sign)*mon(t.exp);
-   let w=0n;for(let k=0;k<3;k++)if(v[k]&&t.exp[k]){let e=t.exp.slice();e[k]--;w+=BigInt(v[k])*BigInt(t.exp[k])*mon(e)}return w;
+   let w=BigInt(lambda)*mon(t.exp);for(let k=0;k<3;k++)if(v[k]&&t.exp[k]){let e=t.exp.slice();e[k]--;w+=BigInt(v[k])*BigInt(t.exp[k])*mon(e)}return w;
   })
  }
- function alternative(B,v,sign){const rows=[];for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let k=0;k<=n;k++)rows.push(row(B,[i,j,k],v,sign));return rows}
- function test(B,bd){return {B,boundary:bd,alternatives:[alternative(B,null,1),alternative(B,null,-1),...(!bd?dirs.map(v=>alternative(B,v,1)):[])]}}
+ function alternative(B,v,sign,lambda=0){const rows=[];for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let k=0;k<=n;k++)rows.push(row(B,[i,j,k],v,sign,lambda));return rows}
+ function test(B,bd){return {B,boundary:bd,alternatives:[alternative(B,null,1),alternative(B,null,-1),...(!bd?[...dirs.map(v=>alternative(B,v,1)),...mixed.map(w=>alternative(B,w.slice(1),1,w[0]))]:[])]}}
  for(const x of intervals)for(const y of intervals)for(const z of intervals)box.push(test([x,y,z],false));
  for(let k=0;k<3;k++)for(const h of [grid[0],grid.at(-1)])for(const x of intervals)for(const y of intervals){const B=[];let j=0;for(let l=0;l<3;l++)B.push(l===k?[h,h]:[x,y][j++]);boundary.push(test(B,true))}
  return {tests:[...boundary,...box],boundaryCount:boundary.length,boxCount:box.length,terms,scale:power(D,n)**3n*fact(n)**3n*BigInt(C),dirs}
@@ -64,15 +66,17 @@ function audit(){
  const boundaryFail=M([t([0,0,0],-40,-40)]);
  const conservative=M([t([0,0,0],1)]);
  const refined={...conservative,grid:[-4,-2,-1,0,1,2,4]};
+ const translated={degree:2,coordinateScale:4,coefficientScale:1,grid:[-12,-8,-4,-2,-1,1,2,4,6,8,12],terms:[t([2,0,0],1),t([0,2,0],1),t([0,0,2],1),t([0,0,0],-1),t([1,0,0],-2,0,0,5)]};
+ const translatedMixed={...translated,mixed:[[-1,1,0,0]]};
  const cases=[];
- for(const [name,m] of [["perturbed spheres",sphere],["ambiguity resolved",ambiguity],["singular actual",singular],["restricted offer",restricted],["two required coefficients",two],["wide three coefficients",wide],["boundary intersection",boundaryFail],["conservative finite failure",conservative],["refinement rescues positive field",refined]]){
+ for(const [name,m] of [["perturbed spheres",sphere],["ambiguity resolved",ambiguity],["singular actual",singular],["restricted offer",restricted],["two required coefficients",two],["wide three coefficients",wide],["boundary intersection",boundaryFail],["conservative finite failure",conservative],["refinement rescues positive field",refined],["translated sphere pure directions",translated],["translated sphere mixed value-gradient",translatedMixed]]){
   const P=makeTests(m),items=P.terms.flatMap((t,i)=>t.offered?[i]:[]),res=optimize(P);let best=null,comparisons=0,valid=0;
   for(let mask=0;mask<2**items.length;mask++){const R=new Set(items.filter((_,i)=>mask&(1<<i)));const a=passes(P,R),b=cornerPasses(P,R);if(a!==b)throw Error("corner mismatch "+name);comparisons++;if(b){valid++;let c=[...R].reduce((s,i)=>s+P.terms[i].cost,0);if(best===null||c<best)best=c}}
   if(best!==res.cost||(best!==null&&!passes(P,new Set(res.reads))))throw Error("minimum mismatch "+name);
   const boundaryBefore=P.tests.slice(0,P.boundaryCount).every(t=>t.alternatives.some(a=>a.every(row=>rowLower(row,P.terms,new Set())>0n)));
   cases.push({name,boxes:P.boxCount,boundaryPatches:P.boundaryCount,offered:items.length,comparisons,valid,cost:res.cost,reads:res.reads,visited:res.visited,boundaryBefore});
  }
- if(cases[0].cost!==0||cases[1].cost!==4||!cases[1].boundaryBefore||cases[2].cost!==null||cases[3].cost!==null||cases[4].cost!==11||cases[6].cost!==null||cases[7].cost!==null||!cases[7].boundaryBefore||cases[8].cost!==0)throw Error("mandatory tests "+JSON.stringify(cases));
+ if(cases[0].cost!==0||cases[1].cost!==4||!cases[1].boundaryBefore||cases[2].cost!==null||cases[3].cost!==null||cases[4].cost!==11||cases[6].cost!==null||cases[7].cost!==null||!cases[7].boundaryBefore||cases[8].cost!==0||cases[9].cost!==5||cases[10].cost!==0)throw Error("mandatory tests "+JSON.stringify(cases));
  // Independent point-evaluation identities at each tensor grid corner:
  // Bernstein corner rows equal actual signed polynomial/derivative values.
  const P=makeTests(sphere);let cornerIdentities=0;

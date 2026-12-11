@@ -116,10 +116,36 @@
       "reads": [],
       "visited": 1,
       "boundaryBefore": true
+    },
+    {
+      "name": "translated sphere pure directions",
+      "boxes": 1000,
+      "boundaryPatches": 600,
+      "offered": 1,
+      "comparisons": 2,
+      "valid": 1,
+      "cost": 5,
+      "reads": [
+        4
+      ],
+      "visited": 3,
+      "boundaryBefore": true
+    },
+    {
+      "name": "translated sphere mixed value-gradient",
+      "boxes": 1000,
+      "boundaryPatches": 600,
+      "offered": 1,
+      "comparisons": 2,
+      "valid": 2,
+      "cost": 0,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": true
     }
   ],
-  "comparisons": 36,
-  "minimumComparisons": 9,
+  "comparisons": 40,
+  "minimumComparisons": 11,
   "cornerIdentities": 72800,
   "correlatedRejected": true
 }
