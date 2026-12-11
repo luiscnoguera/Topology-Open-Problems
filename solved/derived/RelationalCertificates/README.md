@@ -182,3 +182,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — robust geometric prism certificate](Ch49PrismGeometry.md): tubular zero graphs with ambient isotopy, exact independent-box nodal test and linear-time minimum-cost path algorithm; conditional C^k tolerance estimates. Partial reconstruction family.
 
 - [Chapter 49 Q5.3 — ambient field homotopy without a known tube](Ch49AmbientHomotopy.md): convex smooth families with box sign/derivative margins and boundary exclusion, exact fixed-test Bernstein coefficient inspection cost, mixed observables complete for uniform regularity, and conditional Whitney flow bounds. Partial reconstruction family.
+
+- [Chapter 49 Q5.3 — exact unique crossing without monotonicity](Ch49UniqueCrossing.md): edge and adjacent-layer reduction, optimal weighted coverage; partial family.

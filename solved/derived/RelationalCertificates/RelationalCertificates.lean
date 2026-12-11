@@ -12917,3 +12917,558 @@ theorem penultimate_counts {F V : Type} [Fintype F] [DecidableEq F]
     exact (not_lt_of_ge ((hrest i hn).trans (le_max_right a (f q)))) ((mem_absent f _ i).mp hi)
 #print axioms penultimate_counts
 end PersistenceCertificates.ModuleCost
+
+
+namespace PrismUniqueCrossing
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Geometry
+variable {I V : Type} [Fintype V]
+
+def mix (w x : V → ℝ) : ℝ := ∑ v, w v * x v
+def Weights (w : V → ℝ) : Prop := (∀ v, 0 ≤ w v) ∧ ∑ v, w v = 1
+def Box (l u g : I → ℝ) : Prop := ∀ i, l i ≤ g i ∧ g i ≤ u i
+
+theorem mix_mono (w x y : V → ℝ) (hw : ∀ v, 0 ≤ w v) (h : ∀ v, x v ≤ y v) :
+    mix w x ≤ mix w y :=
+  Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (h v) (hw v)
+
+def Inversion (left right : V → I) (g : I → ℝ) : Prop :=
+  ∃ w : V → ℝ, Weights w ∧ 0 ≤ mix w (g ∘ left) ∧ mix w (g ∘ right) ≤ 0
+
+/-- Two different layers have disjoint node sets. The adverse
+endpoints can be realized simultaneously at every vertex. -/
+theorem inversion_extrema (l u : I → ℝ) (h : ∀ i, l i ≤ u i)
+    (left right : V → I) (hd : ∀ v z, left v ≠ right z) :
+    (∃ g, Box l u g ∧ Inversion left right g) ↔
+    ∃ w : V → ℝ, Weights w ∧ 0 ≤ mix w (u ∘ left) ∧ mix w (l ∘ right) ≤ 0 := by
+  classical
+  constructor
+  · rintro ⟨g,hg,w,hw,ha,hb⟩
+    exact ⟨w,hw,ha.trans (mix_mono _ _ _ hw.1 (fun v => (hg (left v)).2)),
+      (mix_mono _ _ _ hw.1 (fun v => (hg (right v)).1)).trans hb⟩
+  · rintro ⟨w,hw,ha,hb⟩
+    let g : I → ℝ := fun i => if i ∈ Set.range left then u i else l i
+    have hg : Box l u g := by
+      intro i
+      by_cases hi : i ∈ Set.range left
+      · change l i ≤ g i ∧ g i ≤ u i
+        rw [show g i = u i from if_pos hi]
+        exact ⟨h i,le_rfl⟩
+      · change l i ≤ g i ∧ g i ≤ u i
+        rw [show g i = l i from if_neg hi]
+        exact ⟨le_rfl,h i⟩
+    have hleft : g ∘ left = u ∘ left := by
+      funext v
+      change (if left v ∈ Set.range left then u (left v) else l (left v)) = u (left v)
+      exact if_pos ⟨v,rfl⟩
+    have hright : g ∘ right = l ∘ right := by
+      funext v
+      have hn : right v ∉ Set.range left := by
+        rintro ⟨z,hz⟩
+        exact hd z v hz
+      change (if right v ∈ Set.range left then u (right v) else l (right v)) = l (right v)
+      exact if_neg hn
+    exact ⟨g,hg,w,hw,by rw [hleft]; exact ha,by rw [hright]; exact hb⟩
+
+/-- The actual geometry is tested at consecutive layers only. -/
+theorem adjacent_witness (g : ℕ → ℝ) {i j : ℕ} (hi : 0 ≤ g i)
+    (hij : i < j) (hj : g j ≤ 0) :
+    ∃ q, i ≤ q ∧ q+1 ≤ j ∧ 0 ≤ g q ∧ g (q+1) ≤ 0 := by
+  revert hij hj
+  induction j with
+  | zero => omega
+  | succ j ih =>
+    intro hij hj
+    by_cases h : 0 ≤ g j
+    · exact ⟨j,by omega,le_rfl,h,hj⟩
+    · have hlt : i < j := by
+        by_contra hn
+        have he : i=j := by omega
+        rw [he] at hi
+        exact h hi
+      obtain ⟨q,hq,hq',ha,hb⟩ := ih hlt (le_of_lt (lt_of_not_ge h))
+      exact ⟨q,hq,by omega,ha,hb⟩
+
+def interp (a b t : ℝ) : ℝ := (1-t)*a+t*b
+
+noncomputable def signInterval (a b : ℝ) : Option (ℝ × ℝ) :=
+  if a < 0 then
+    if b < 0 then none else some (-a/(b-a),1)
+  else if b < 0 then some (0,a/(a-b)) else some (0,1)
+
+def InInterval (o : Option (ℝ × ℝ)) (t : ℝ) : Prop :=
+  ∃ l u, o=some (l,u) ∧ l≤t ∧ t≤u
+
+theorem in_some (l u t : ℝ) :
+    InInterval (some (l,u)) t ↔ l ≤ t ∧ t ≤ u := by
+  constructor
+  · rintro ⟨l',u',h,hl,hu⟩
+    have he := Option.some.inj h
+    rw [show l=l' from congrArg Prod.fst he,show u=u' from congrArg Prod.snd he]
+    exact ⟨hl,hu⟩
+  · rintro ⟨hl,hu⟩
+    exact ⟨l,u,rfl,hl,hu⟩
+
+/-- Exact one-dimensional halfspace clipping, including zeros. -/
+theorem interval_iff (a b t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    InInterval (signInterval a b) t ↔ 0 ≤ interp a b t := by
+  classical
+  by_cases ha : a < 0
+  · by_cases hb : b < 0
+    · have hneg : interp a b t < 0 := by
+        unfold interp
+        by_cases h : t < 1
+        · have h1 := mul_neg_of_pos_of_neg (sub_pos.mpr h) ha
+          have h2 := mul_nonpos_of_nonneg_of_nonpos ht hb.le
+          linarith
+        · have he : t=1 := le_antisymm ht' (le_of_not_gt h)
+          simp [he,hb]
+      simp [signInterval,ha,hb,InInterval,not_le.mpr hneg]
+    · have hp : 0 < b-a := by linarith
+      rw [signInterval,if_pos ha,if_neg hb,in_some]
+      simp only [ht',and_true]
+      rw [div_le_iff₀ hp]
+      unfold interp
+      constructor <;> intro h <;> nlinarith
+  · by_cases hb : b < 0
+    · have hp : 0 < a-b := by linarith
+      rw [signInterval,if_neg ha,if_pos hb,in_some]
+      simp only [ht,true_and]
+      rw [le_div_iff₀ hp]
+      unfold interp
+      constructor <;> intro h <;> nlinarith
+    · have hn : 0 ≤ interp a b t :=
+        add_nonneg (mul_nonneg (sub_nonneg.mpr ht') (le_of_not_gt ha))
+          (mul_nonneg ht (le_of_not_gt hb))
+      simp [signInterval,ha,hb,in_some,ht,ht',hn]
+
+theorem segment_clip_iff (a b c d : ℝ) :
+    (∃ t, 0≤t ∧ t≤1 ∧ 0 ≤ interp a c t ∧ 0 ≤ interp b d t) ↔
+    ∃ l u l' u', signInterval a c=some (l,u) ∧ signInterval b d=some (l',u') ∧
+      max 0 (max l l') ≤ min 1 (min u u') := by
+  constructor
+  · rintro ⟨t,h0,h1,ha,hb⟩
+    obtain ⟨l,u,hl,hlo,hup⟩ := (interval_iff a c t h0 h1).mpr ha
+    obtain ⟨l',u',hl',hlo',hup'⟩ := (interval_iff b d t h0 h1).mpr hb
+    exact ⟨l,u,l',u',hl,hl',(max_le h0 (max_le hlo hlo')).trans
+      (le_min h1 (le_min hup hup'))⟩
+  · rintro ⟨l,u,l',u',hl,hl',h⟩
+    let t := max 0 (max l l')
+    have h0 : 0≤t := le_max_left _ _
+    have h1 : t≤1 := h.trans (min_le_left _ _)
+    have hL : l≤t := (le_max_left _ _).trans (le_max_right _ _)
+    have hL' : l'≤t := (le_max_right _ _).trans (le_max_right _ _)
+    have hU : t≤u := h.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have hU' : t≤u' := h.trans ((min_le_right _ _).trans (min_le_right _ _))
+    exact ⟨t,h0,h1,(interval_iff a c t h0 h1).mp ⟨l,u,hl,hL,hU⟩,
+      (interval_iff b d t h0 h1).mp ⟨l',u',hl',hL',hU'⟩⟩
+
+end Geometry
+
+section Obligations
+variable {Q T : Type} [DecidableEq Q]
+
+def MaxBad (A : Finset Q) (bad : Finset Q → Prop) (B : Finset Q) : Prop :=
+  B⊆A ∧ bad B ∧ ∀ C, B⊆C → C⊆A → bad C → C=B
+
+theorem extend_bad (A R : Finset Q) (bad : Finset Q → Prop) (hR : R⊆A) (hb : bad R) :
+    ∃ B, R⊆B ∧ MaxBad A bad B := by
+  classical
+  let S := A.powerset.filter (fun B => R⊆B ∧ bad B)
+  have hS : S.Nonempty := ⟨R,by simp [S,hR,hb]⟩
+  obtain ⟨B,hB,hmax⟩ := Finset.exists_max_image S Finset.card hS
+  have hB' : B⊆A ∧ R⊆B ∧ bad B := by simpa [S] using hB
+  refine ⟨B,hB'.2.1,hB'.1,hB'.2.2,?_⟩
+  intro C hBC hCA hc
+  have hC : C∈S := by simp [S,hCA,hB'.2.1.trans hBC,hc]
+  exact (Finset.eq_of_subset_of_card_le hBC (hmax C hC)).symm
+
+theorem local_obligations (A R : Finset Q) (bad : Finset Q → Prop)
+    (hR : R⊆A) (hdown : ∀ B C, B⊆C → bad C → bad B) :
+    (¬ bad R) ↔ ∀ B, MaxBad A bad B → ∃ q∈R, q∈A\B := by
+  classical
+  constructor
+  · intro hn B hB
+    by_contra h
+    push_neg at h
+    have hrb : R⊆B := by
+      intro q hq
+      by_contra hqb
+      exact h q hq (Finset.mem_sdiff.mpr ⟨hR hq,hqb⟩)
+    exact hn (hdown _ _ hrb hB.2.1)
+  · intro hall hb
+    obtain ⟨B,hrb,hB⟩ := extend_bad A R bad hR hb
+    obtain ⟨q,hq,hq'⟩ := hall B hB
+    exact (Finset.mem_sdiff.mp hq').2 (hrb hq)
+
+noncomputable def clauses (A : Finset Q) (bad : Finset Q → Prop) : Finset (Finset Q) := by
+  classical
+  exact (A.powerset.filter (MaxBad A bad)).image (fun B => A\B)
+
+theorem mem_clauses (A : Finset Q) (bad : Finset Q → Prop) (C : Finset Q) :
+    C∈clauses A bad ↔ ∃ B, MaxBad A bad B ∧ C=A\B := by
+  classical
+  constructor
+  · intro h
+    obtain ⟨B,hB,he⟩ := Finset.mem_image.mp h
+    exact ⟨B,(Finset.mem_filter.mp hB).2,he.symm⟩
+  · rintro ⟨B,hB,rfl⟩
+    exact Finset.mem_image.mpr ⟨B,Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr hB.1,hB⟩,rfl⟩
+
+noncomputable def allClauses (tests : Finset T) (A : T → Finset Q)
+    (bad : T → Finset Q → Prop) : Finset (Finset Q) :=
+  tests.biUnion fun t => clauses (A t) (bad t)
+
+def Hits (O : Finset (Finset Q)) (R : Finset Q) : Prop :=
+  ∀ C∈O, ∃ q∈R, q∈C
+
+theorem global_obligations (tests : Finset T) (A : T → Finset Q)
+    (bad : T → Finset Q → Prop)
+    (hdown : ∀ t B C, B⊆C → bad t C → bad t B) (R : Finset Q) :
+    (∀ t∈tests, ¬ bad t (R∩A t)) ↔ Hits (allClauses tests A bad) R := by
+  classical
+  constructor
+  · intro h C hC
+    obtain ⟨t,ht,hC'⟩ := Finset.mem_biUnion.mp hC
+    obtain ⟨B,hB,rfl⟩ := (mem_clauses _ _ _).mp hC'
+    obtain ⟨q,hq,hq'⟩ := (local_obligations (A t) (R∩A t) (bad t)
+      Finset.inter_subset_right (hdown t)).mp (h t ht) B hB
+    exact ⟨q,(Finset.mem_inter.mp hq).1,hq'⟩
+  · intro h t ht
+    apply (local_obligations (A t) (R∩A t) (bad t)
+      Finset.inter_subset_right (hdown t)).mpr
+    intro B hB
+    have hc : A t\B ∈ allClauses tests A bad :=
+      Finset.mem_biUnion.mpr ⟨t,ht,(mem_clauses _ _ _).mpr ⟨B,hB,rfl⟩⟩
+    obtain ⟨q,hq,hq'⟩ := h _ hc
+    exact ⟨q,Finset.mem_inter.mpr ⟨hq,(Finset.mem_sdiff.mp hq').1⟩,hq'⟩
+
+omit [DecidableEq Q] in
+theorem subsumption (O D : Finset (Finset Q)) (hD : D⊆O)
+    (hsmall : ∀ C∈O, ∃ B∈D, B⊆C) (R : Finset Q) :
+    Hits D R ↔ Hits O R := by
+  constructor
+  · intro h C hc
+    obtain ⟨B,hB,hsub⟩ := hsmall C hc
+    obtain ⟨q,hq,hqb⟩ := h B hB
+    exact ⟨q,hq,hsub hqb⟩
+  · intro h C hc
+    exact h C (hD hc)
+
+def hit (O : Finset (Finset Q)) (q : Q) : Finset (Finset Q) :=
+  O.filter fun C => q∈C
+
+theorem covers_iff (O : Finset (Finset Q)) (R : Finset Q) :
+    PersistenceCertificates.Joint.Covers (hit O) O R ↔ Hits O R := by
+  constructor
+  · intro h C hC
+    obtain ⟨q,hq,hq'⟩ := h C hC
+    exact ⟨q,hq,(Finset.mem_filter.mp hq').2⟩
+  · intro h C hC
+    obtain ⟨q,hq,hq'⟩ := h C hC
+    exact ⟨q,hq,Finset.mem_filter.mpr ⟨hC,hq'⟩⟩
+
+/-- Reuse the existing verified weighted cover DP, with finite local
+bad predicates. A geometric encoding supplies the downward closure
+of bad readings and the local-to-global equivalence. -/
+theorem minimum (tests : Finset T) (A : T → Finset Q)
+    (bad : T → Finset Q → Prop)
+    (hdown : ∀ t B C, B⊆C → bad t C → bad t B)
+    (items : List Q) (cost : Q → ℕ) (budget : ℕ) :
+    PersistenceCertificates.Joint.Within
+      (PersistenceCertificates.Joint.dp (hit (allClauses tests A bad)) cost items
+        (allClauses tests A bad)) budget ↔
+    ∃ R : Finset Q, R⊆items.toFinset ∧ (∀ t∈tests, ¬ bad t (R∩A t)) ∧
+      (∑ q∈R,cost q)≤budget := by
+  rw [PersistenceCertificates.Joint.dp_optimal]
+  unfold PersistenceCertificates.Joint.Feasible
+  simp only [covers_iff,← global_obligations tests A bad hdown]
+
+omit [DecidableEq Q] in
+theorem empty_clause_impossible (O : Finset (Finset Q)) (h : ∅∈O) (R : Finset Q) :
+    ¬ Hits O R := by
+  intro hR
+  obtain ⟨q,_,hq⟩ := hR ∅ h
+  exact Finset.not_mem_empty q hq
+
+end Obligations
+
+namespace Tests
+open PersistenceCertificates.Joint
+
+def sample : Finset (Finset (Fin 2)) := {{0,1}}
+def weights (q : Fin 2) : ℕ := if q=0 then 2 else 7
+def solve (items : List (Fin 2)) : Option ℕ := dp (hit sample) weights items sample
+theorem alternative : solve [0,1] = some 2 := by decide
+theorem restricted : solve [1] = some 7 := by decide
+theorem impossible : solve [] = none := by decide
+
+theorem midpoint : 0 ≤ interp (-1) 2 (1/2) ∧ 0 ≤ interp 2 (-1) (1/2) := by
+  norm_num [interp]
+
+#print axioms alternative
+#print axioms restricted
+#print axioms impossible
+#print axioms midpoint
+end Tests
+
+#print axioms inversion_extrema
+#print axioms adjacent_witness
+#print axioms interval_iff
+#print axioms segment_clip_iff
+#print axioms extend_bad
+#print axioms local_obligations
+#print axioms global_obligations
+#print axioms subsumption
+#print axioms minimum
+#print axioms empty_clause_impossible
+end PrismUniqueCrossing
+
+
+namespace PrismUniqueCrossing
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Boundary
+
+/-- Move from barycentric weights along a direction until a coordinate
+vanishes, without leaving the nonnegative orthant. -/
+theorem push_boundary {V : Type} [Fintype V] (w d : V → ℝ)
+    (hw : ∀ v, 0≤w v) (hn : ∃ v, d v<0) :
+    ∃ t : ℝ, 0≤t ∧ (∀ v, 0≤w v+t*d v) ∧ ∃ v, w v+t*d v=0 := by
+  classical
+  let S := Finset.univ.filter (fun v : V => d v<0)
+  obtain ⟨v,hv⟩ := hn
+  have hS : S.Nonempty := ⟨v,by simp [S,hv]⟩
+  obtain ⟨i,hi,hmin⟩ := Finset.exists_min_image S (fun v => w v / (-d v)) hS
+  have hi' : d i<0 := (Finset.mem_filter.mp hi).2
+  let t := w i / (-d i)
+  have ht : 0≤t := div_nonneg (hw i) (neg_nonneg.mpr hi'.le)
+  refine ⟨t,ht,?_,i,?_⟩
+  · intro j
+    by_cases hj : d j<0
+    · have h := hmin j (by simp [S,hj])
+      have hh : t * (-d j) ≤ w j :=
+        (le_div_iff₀ (neg_pos.mpr hj)).mp h
+      linarith
+    · exact add_nonneg (hw j) (mul_nonneg ht (le_of_not_gt hj))
+  · have h : t * (-d i) = w i := by
+      dsimp [t]
+      exact div_mul_cancel₀ _ (neg_ne_zero.mpr (ne_of_lt hi'))
+    linarith
+
+theorem direction_exists (a : Fin 3 → ℝ) :
+    ∃ d : Fin 3 → ℝ, (∑ v,d v)=0 ∧ mix d a=0 ∧ ∃ v,d v≠0 := by
+  by_cases h : a 0=a 1 ∧ a 1=a 2
+  · let d : Fin 3 → ℝ := fun v => if v=0 then 1 else if v=1 then -1 else 0
+    refine ⟨d,?_,?_,0,by norm_num [d]⟩
+    · have h20 : (2 : Fin 3) ≠ 0 := by decide
+      have h21 : (2 : Fin 3) ≠ 1 := by decide
+      norm_num [d,Fin.sum_univ_three,h20,h21]
+    · simp [d,mix,Fin.sum_univ_three,h.1]
+  · let d : Fin 3 → ℝ := fun v => if v=0 then a 1-a 2 else if v=1 then a 2-a 0 else a 0-a 1
+    refine ⟨d,?_,?_,?_⟩
+    · simp [d,Fin.sum_univ_three]
+    · simp [d,mix,Fin.sum_univ_three]; ring
+    · by_cases h12 : a 1=a 2
+      · have h01 : a 0≠a 1 := fun he => h ⟨he,h12⟩
+        exact ⟨2,by simpa [d] using sub_ne_zero.mpr h01⟩
+      · exact ⟨0,by simpa [d] using sub_ne_zero.mpr h12⟩
+
+theorem negative_direction {V : Type} [Fintype V] (d : V → ℝ)
+    (hz : (∑ v,d v)=0) (hn : ∃ v,d v≠0) :
+    ∃ v,d v<0 := by
+  classical
+  by_contra hh
+  push_neg at hh
+  obtain ⟨i,hi⟩ := hn
+  have hp : 0<d i := lt_of_le_of_ne (hh i) (Ne.symm hi)
+  have hs : d i ≤ ∑ v,d v := Finset.single_le_sum (fun v _ => hh v) (Finset.mem_univ i)
+  linarith
+
+theorem mix_move {V : Type} [Fintype V] (w d a : V → ℝ) (t : ℝ) :
+    mix (fun v => w v+t*d v) a = mix w a+t*mix d a := by
+  simp only [mix,add_mul,mul_assoc,Finset.sum_add_distrib,Finset.mul_sum]
+
+/-- A feasible point of the triangle has a feasible point on its
+boundary. The first affine observable is preserved; the second does
+not decrease. No assumption on generic position or strict inequalities. -/
+theorem triangle_boundary_iff (a b : Fin 3 → ℝ) :
+    (∃ w, Weights w ∧ 0 ≤ mix w a ∧ 0 ≤ mix w b) ↔
+    ∃ w, Weights w ∧ 0 ≤ mix w a ∧ 0 ≤ mix w b ∧ ∃ i,w i=0 := by
+  constructor
+  · rintro ⟨w,hw,ha,hb⟩
+    obtain ⟨d,hd,hd',hn⟩ := direction_exists a
+    have he : ∃ e : Fin 3 → ℝ, (∑ v,e v)=0 ∧ mix e a=0 ∧
+        0 ≤ mix e b ∧ ∃ v,e v≠0 := by
+      by_cases hh : 0 ≤ mix d b
+      · exact ⟨d,hd,hd',hh,hn⟩
+      · refine ⟨fun v => -d v,?_,?_,?_,?_⟩
+        · simp [Finset.sum_neg_distrib,hd]
+        · have h : mix (fun v => -d v) a = -mix d a := by
+            simp [mix,neg_mul,Finset.sum_neg_distrib]
+          rw [h,hd',neg_zero]
+        · have h : mix (fun v => -d v) b = -mix d b := by
+            simp [mix,neg_mul,Finset.sum_neg_distrib]
+          rw [h]
+          linarith
+        · obtain ⟨v,hv⟩ := hn
+          exact ⟨v,neg_ne_zero.mpr hv⟩
+    obtain ⟨e,he,hea,heb,hen⟩ := he
+    obtain ⟨t,ht,htw,hi⟩ := push_boundary w e hw.1 (negative_direction e he hen)
+    refine ⟨fun v => w v+t*e v,⟨htw,?_⟩,?_,?_,hi⟩
+    · simp [Finset.sum_add_distrib,← Finset.mul_sum,he,hw.2]
+    · rw [mix_move,hea,mul_zero,add_zero]
+      exact ha
+    · rw [mix_move]
+      exact add_nonneg hb (mul_nonneg ht heb)
+  · rintro ⟨w,hw,ha,hb,_⟩
+    exact ⟨w,hw,ha,hb⟩
+end Boundary
+
+section Reads
+variable {Q T : Type} [DecidableEq Q]
+
+def Agrees (f g : Q → ℝ) (R : Finset Q) : Prop := ∀ q∈R, g q=f q
+def BadRead (l u f : Q → ℝ) (test : (Q → ℝ) → Prop) (R : Finset Q) : Prop :=
+  ∃ g, Box l u g ∧ Agrees f g R ∧ test g
+
+omit [DecidableEq Q] in
+theorem bad_down (l u f : Q → ℝ) (test : (Q → ℝ) → Prop)
+    (B C : Finset Q) (h : B⊆C) (hb : BadRead l u f test C) :
+    BadRead l u f test B := by
+  obtain ⟨g,hg,ha,ht⟩ := hb
+  exact ⟨g,hg,fun q hq => ha q (h hq),ht⟩
+
+def Local (S : Finset Q) (test : (Q → ℝ) → Prop) : Prop :=
+  ∀ g h : Q → ℝ, (∀ q∈S, g q=h q) → (test g ↔ test h)
+
+omit [DecidableEq Q] in
+theorem inversion_local {V : Type} [Fintype V] (left right : V → Q)
+    (S : Finset Q) (hl : ∀ v,left v∈S) (hr : ∀ v,right v∈S) :
+    Local S (Inversion left right) := by
+  intro g h he
+  have hL : g ∘ left = h ∘ left := funext (fun v => he _ (hl v))
+  have hR : g ∘ right = h ∘ right := funext (fun v => he _ (hr v))
+  unfold Inversion
+  rw [hL,hR]
+
+/-- Independent box completion can be patched by actual values outside
+a test support, including all other offered reads. -/
+theorem bad_local (l u f : Q → ℝ) (hf : Box l u f)
+    (S A R : Finset Q) (hR : R⊆A) (test : (Q → ℝ) → Prop) (hl : Local S test) :
+    BadRead l u f test (R∩(S∩A)) ↔ BadRead l u f test R := by
+  constructor
+  · rintro ⟨g,hg,ha,ht⟩
+    let h : Q → ℝ := fun q => if q∈S then g q else f q
+    have hbox : Box l u h := by
+      intro q
+      by_cases hq : q∈S
+      · simpa [h,hq] using hg q
+      · simpa [h,hq] using hf q
+    have hag : Agrees f h R := by
+      intro q hq
+      by_cases hqs : q∈S
+      · simp [h,hqs,ha q (Finset.mem_inter.mpr ⟨hq,Finset.mem_inter.mpr ⟨hqs,hR hq⟩⟩)]
+      · simp [h,hqs]
+    have he : ∀ q∈S,g q=h q := by
+      intro q hq
+      simp [h,hq]
+    exact ⟨h,hbox,hag,(hl g h he).mp ht⟩
+  · exact bad_down l u f test _ _ Finset.inter_subset_left
+
+/-- Integrated budget theorem for a finite list of local geometric
+violations of independent-box completions. The only geometric premise
+is that the specified test depends on its stated support. -/
+theorem minimum_readings (l u f : Q → ℝ) (hf : Box l u f)
+    (tests : Finset T) (S : T → Finset Q) (test : T → (Q → ℝ) → Prop)
+    (hl : ∀ t, Local (S t) (test t))
+    (items : List Q) (cost : Q → ℕ) (budget : ℕ) :
+    let O := allClauses tests (fun t => S t∩items.toFinset)
+      (fun t => BadRead l u f (test t))
+    PersistenceCertificates.Joint.Within
+      (PersistenceCertificates.Joint.dp (hit O) cost items O) budget ↔
+    ∃ R : Finset Q, R⊆items.toFinset ∧
+      (∀ g, Box l u g → Agrees f g R → ∀ t∈tests, ¬ test t g) ∧
+      (∑ q∈R,cost q)≤budget := by
+  dsimp only
+  rw [minimum tests (fun t => S t∩items.toFinset)
+    (fun t => BadRead l u f (test t)) (fun t => bad_down l u f (test t))]
+  constructor
+  · rintro ⟨R,hR,hbad,hc⟩
+    refine ⟨R,hR,?_,hc⟩
+    intro g hg ha t ht hb
+    exact hbad t ht ((bad_local l u f hf (S t) items.toFinset R hR (test t) (hl t)).mpr
+      ⟨g,hg,ha,hb⟩)
+  · rintro ⟨R,hR,hbad,hc⟩
+    refine ⟨R,hR,?_,hc⟩
+    intro t ht h
+    obtain ⟨g,hg,ha,hb⟩ :=
+      (bad_local l u f hf (S t) items.toFinset R hR (test t) (hl t)).mp h
+    exact hbad g hg ha t ht hb
+end Reads
+
+#print axioms push_boundary
+#print axioms triangle_boundary_iff
+#print axioms inversion_local
+#print axioms bad_local
+#print axioms minimum_readings
+end PrismUniqueCrossing
+
+
+namespace PrismUniqueCrossing
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section UpdatedBounds
+variable {Q : Type} [DecidableEq Q]
+
+def lower (l f : Q → ℝ) (R : Finset Q) (q : Q) : ℝ := if q∈R then f q else l q
+def upper (u f : Q → ℝ) (R : Finset Q) (q : Q) : ℝ := if q∈R then f q else u q
+
+theorem updated_box (l u f g : Q → ℝ) (R : Finset Q) (hf : Box l u f) :
+    Box (lower l f R) (upper u f R) g ↔ Box l u g ∧ Agrees f g R := by
+  constructor
+  · intro h
+    constructor
+    · intro q
+      by_cases hq : q∈R
+      · have hh : f q ≤ g q ∧ g q ≤ f q := by simpa [lower,upper,hq] using h q
+        rw [le_antisymm hh.2 hh.1]
+        exact hf q
+      · simpa [lower,upper,hq] using h q
+    · intro q hq
+      have hh : f q ≤ g q ∧ g q ≤ f q := by simpa [lower,upper,hq] using h q
+      exact le_antisymm hh.2 hh.1
+  · rintro ⟨hg,ha⟩ q
+    by_cases hq : q∈R
+    · simp [lower,upper,hq,ha q hq]
+    · simpa [lower,upper,hq] using hg q
+
+theorem read_inversion_extrema {V : Type} [Fintype V] (l u f : Q → ℝ)
+    (R : Finset Q) (hf : Box l u f) (left right : V → Q) (hd : ∀ v z,left v≠right z) :
+    BadRead l u f (Inversion left right) R ↔
+    ∃ w : V → ℝ, Weights w ∧ 0 ≤ mix w (upper u f R ∘ left) ∧
+      mix w (lower l f R ∘ right) ≤ 0 := by
+  have h : ∀ q, lower l f R q ≤ upper u f R q := by
+    intro q
+    by_cases hq : q∈R
+    · simp [lower,upper,hq]
+    · simpa [lower,upper,hq] using (hf q).1.trans (hf q).2
+  rw [← inversion_extrema _ _ h left right hd]
+  constructor
+  · rintro ⟨g,hg,ha,hi⟩
+    exact ⟨g,(updated_box l u f g R hf).mpr ⟨hg,ha⟩,hi⟩
+  · rintro ⟨g,hg,hi⟩
+    obtain ⟨hb,ha⟩ := (updated_box l u f g R hf).mp hg
+    exact ⟨g,hb,ha,hi⟩
+end UpdatedBounds
+
+#print axioms updated_box
+#print axioms read_inversion_extrema
+end PrismUniqueCrossing
