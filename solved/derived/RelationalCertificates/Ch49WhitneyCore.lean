@@ -31,6 +31,10 @@ theorem squared_difference (a b h B : ℝ) (hh : 0 ≤ h)
   rw [show a^2-b^2 = (a-b)*(a+b) by ring, abs_mul]
   exact mul_le_mul hab hsum (abs_nonneg _) hh
 
+theorem cusp_contact_identity (a x y : ℝ) :
+    (a+x^2)*(-x^3*(1-x))+y*y = y^2-x^3*(a+x^2)*(1-x) := by ring
+
+#print axioms cusp_contact_identity
 #print axioms squared_difference
 #print axioms nearest_contradiction
 #print axioms mixed_margin

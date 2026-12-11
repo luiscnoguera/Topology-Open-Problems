@@ -53,6 +53,7 @@ jobs:
           node experiments/ch49-whitney-gap.js | diff -u experiments/ch49-whitney-gap-results.json -
           node experiments/ch49-distance-prior.js | diff -u experiments/ch49-distance-prior-results.json -
           node experiments/ch49-polynomial-cloud.js | diff -u experiments/ch49-polynomial-cloud-results.json -
+          node experiments/ch49-cusp-contact.js | diff -u experiments/ch49-cusp-contact-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems

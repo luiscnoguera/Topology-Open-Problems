@@ -1,0 +1,42 @@
+{
+  "scales": [
+    {
+      "a": "1/4",
+      "x": "1/4",
+      "squaredGapRatio": "5",
+      "hausdorffUpper": "1/2"
+    },
+    {
+      "a": "1/16",
+      "x": "1/16",
+      "squaredGapRatio": "17",
+      "hausdorffUpper": "1/4"
+    },
+    {
+      "a": "1/64",
+      "x": "1/64",
+      "squaredGapRatio": "65",
+      "hausdorffUpper": "1/8"
+    },
+    {
+      "a": "1/256",
+      "x": "1/256",
+      "squaredGapRatio": "257",
+      "hausdorffUpper": "1/16"
+    },
+    {
+      "a": "1/1024",
+      "x": "1/1024",
+      "squaredGapRatio": "1025",
+      "hausdorffUpper": "1/32"
+    },
+    {
+      "a": "1/4096",
+      "x": "1/4096",
+      "squaredGapRatio": "4097",
+      "hausdorffUpper": "1/64"
+    }
+  ],
+  "identities": 245,
+  "scope": "exact squared-gap and cleared polynomial identity only"
+}
