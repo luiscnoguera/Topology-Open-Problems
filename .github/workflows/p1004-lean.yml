@@ -51,6 +51,7 @@ jobs:
           node experiments/ch49-unique-crossing.js | diff -u experiments/ch49-unique-crossing-results.json -
           node experiments/ch49-ambient-homotopy.js | diff -u experiments/ch49-ambient-homotopy-results.json -
           node experiments/ch49-sample-polytope.js | diff -u experiments/ch49-sample-polytope-results.json -
+          node experiments/ch49-coverage-witnesses.js | diff -u experiments/ch49-coverage-witnesses-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
