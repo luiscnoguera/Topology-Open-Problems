@@ -1,0 +1,2 @@
+function audit(){let rows=[];for(const n of [1n,2n,10n,100n,1000n]){const F=x=>x*(x-n);const gradNumer=x=>2n*x-n;if(F(0n)!==0n||F(n)!==0n||gradNumer(0n)!==-n||gradNumer(n)!==n)throw Error("root/gradient identity");rows.push({s:"1/"+n,movingRoot:String(n),gradientMagnitude:1,reachLower:String(n)+"/2",velocityRatio:String(n*n),linearGrowthRatio:String(n*n)+"/"+String(1n+n)})}return {rows,checks:rows.length*4}}
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));

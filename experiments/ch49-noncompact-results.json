@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "s": "1/1",
+      "movingRoot": "1",
+      "gradientMagnitude": 1,
+      "reachLower": "1/2",
+      "velocityRatio": "1",
+      "linearGrowthRatio": "1/2"
+    },
+    {
+      "s": "1/2",
+      "movingRoot": "2",
+      "gradientMagnitude": 1,
+      "reachLower": "2/2",
+      "velocityRatio": "4",
+      "linearGrowthRatio": "4/3"
+    },
+    {
+      "s": "1/10",
+      "movingRoot": "10",
+      "gradientMagnitude": 1,
+      "reachLower": "10/2",
+      "velocityRatio": "100",
+      "linearGrowthRatio": "100/11"
+    },
+    {
+      "s": "1/100",
+      "movingRoot": "100",
+      "gradientMagnitude": 1,
+      "reachLower": "100/2",
+      "velocityRatio": "10000",
+      "linearGrowthRatio": "10000/101"
+    },
+    {
+      "s": "1/1000",
+      "movingRoot": "1000",
+      "gradientMagnitude": 1,
+      "reachLower": "1000/2",
+      "velocityRatio": "1000000",
+      "linearGrowthRatio": "1000000/1001"
+    }
+  ],
+  "checks": 20
+}
