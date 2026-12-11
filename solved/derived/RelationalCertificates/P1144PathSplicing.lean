@@ -66,9 +66,9 @@ theorem patch_bijective {X : Type*} (S : Set X) [DecidablePred (· ∈ S)]
     by_cases hy : P.symm y ∈ S
     · have hx : Q.symm y ∈ S := (hside (Q.symm y)).mpr (by simpa using hy)
       refine ⟨Q.symm y, ?_⟩
-      rw [if_pos hx, Equiv.apply_symm_apply]
+      simp [hx]
     · refine ⟨P.symm y, ?_⟩
-      rw [if_neg hy, Equiv.apply_symm_apply]
+      simp [hy]
 
 -- Even arbitrary continuous schedules cannot avoid this necessary
 -- variation budget once their ordered hitting times are sampled.
