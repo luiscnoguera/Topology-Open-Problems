@@ -44,7 +44,11 @@ function audit(){
  }
  // At r=0, z=b, the vertical projector kills the zero gradient; spurious
  // critical root excluded by the band. This is an exact negative control.
- const spuriousCenter=true;
+ const centerH=[[R(-4n),R(0n),R(0n)],[R(0n),R(-4n),R(0n)],[R(0n),R(0n),R(2n)]];
+ const centerQ=[[R(0n),R(0n),R(0n)],[R(0n),R(0n),R(0n)],[R(0n),R(0n),R(1n)]];
+ const centerGrad=[R(0n),R(0n),mul(R(2n),add(R(1n,10n),R(-1n,10n)))];
+ const spuriousCenter=lt(centerH[0][0],R(1n))&&lt(centerH[1][1],R(1n))&&lt(R(1n),centerH[2][2])&&matVec(centerQ,centerGrad).every(v=>v[0]===0n)&&lt(R(1n,10n),R(1n));
+ if(!spuriousCenter)throw Error("missing spurious center outside annulus");
  // Quantitative composition identity for C1 budgets, exact rationals.
  let composition=0;for(let i=0n;i<=9n;i++)for(let j=0n;j<=9n;j++){let a=R(i,10n),b=R(j,10n);if(!eq(add(R(1n),add(add(a,b),mul(a,b))),mul(add(R(1n),a),add(R(1n),b))))throw Error("composition");composition++}
  return {kernelBounds:kernel,commonC:str(C),scaleCertificate:{h:str(h),delta:str(delta),gamma:str(gamma),passes:good.pass,coarsePasses:bad.pass},circleSpectralChecks:checks,rootsOnTestGrid:roots,spuriousCenter,compositionChecks:composition};
