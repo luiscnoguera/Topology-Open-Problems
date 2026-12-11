@@ -13273,7 +13273,7 @@ theorem direction_exists (a : Fin 3 → ℝ) :
   · let d : Fin 3 → ℝ := fun v => if v=0 then a 1-a 2 else if v=1 then a 2-a 0 else a 0-a 1
     refine ⟨d,?_,?_,?_⟩
     · simp [d,Fin.sum_univ_three]
-    · simp [d,mix,Fin.sum_univ_three] <;> ring
+    · simp [d,mix,Fin.sum_univ_three]; ring
     · by_cases h12 : a 1=a 2
       · have h01 : a 0≠a 1 := fun he => h ⟨he,h12⟩
         exact ⟨2,by simpa [d] using sub_ne_zero.mpr h01⟩
