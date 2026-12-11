@@ -26,11 +26,11 @@ theorem normalized_gap (a b e delta : ℝ)
   have hmul := mul_le_mul_of_nonneg_right h hp
   calc
     delta * (a * b) ≤ (3 * e / a + 3 * e / b) * (a * b) := hmul
-    _ = 3 * e * (a + b) := by field_simp; ring
+    _ = 3 * e * (a + b) := by field_simp [ha.ne', hb.ne'] <;> ring
 
 theorem derivative_forces_scale (u L : ℝ)
     (hu : 0 < u) (hu' : u ≤ 11 / 1000)
-    (h : (19 / 5 : ℝ) ≤ (2 * L + 4) * u) : 100 < L := by
+    (h : (7 / 2 : ℝ) ≤ (2 * L + 4) * u) : 100 < L := by
   by_contra hn
   have hL : L ≤ 100 := le_of_not_gt hn
   have h₁ : (2 * L + 4) * u ≤ 204 * u :=
@@ -38,12 +38,25 @@ theorem derivative_forces_scale (u L : ℝ)
   linarith
 
 theorem scaled_alternating_gap (e L u v : ℝ) (he : 0 < e)
-    (hL : 100 < L) (hgap : (27 / 10 : ℝ) * e < u - v) :
+    (hL : 100 < L) (hgap : (17 / 10 : ℝ) * e < u - v) :
     (11 / 5 : ℝ) * e < L * (u - v) := by
   have hp : 0 < u - v := by linarith
   have hm := mul_lt_mul_of_pos_right hL hp
   linarith
 
+theorem acquisition_budget (d v delta : ℝ)
+    (hv₁ : v ≤ d + delta / 4) (hv₂ : d ≤ v + delta / 4) :
+    (d ≤ delta / 4 → v ≤ delta / 2) ∧
+    (v ≤ delta / 2 → d ≤ 3 * delta / 4) := by
+  constructor <;> intro h <;> linarith
+
+theorem cluster_separation (gap delta : ℝ)
+    (h : 4 * delta < gap) :
+    2 * delta < gap - 2 * delta := by
+  linarith
+
+#print axioms acquisition_budget
+#print axioms cluster_separation
 #print axioms scale_squeeze
 #print axioms normalized_gap
 #print axioms derivative_forces_scale
