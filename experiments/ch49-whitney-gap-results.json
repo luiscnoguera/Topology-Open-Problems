@@ -50,5 +50,37 @@
     }
   ],
   "gramComparisons": 25,
+  "dilation": [
+    {
+      "R": 2,
+      "localHessianError": "1/8",
+      "tolerance": "1/2"
+    },
+    {
+      "R": 4,
+      "localHessianError": "1/32",
+      "tolerance": "1/4"
+    },
+    {
+      "R": 8,
+      "localHessianError": "1/128",
+      "tolerance": "1/8"
+    },
+    {
+      "R": 16,
+      "localHessianError": "1/512",
+      "tolerance": "1/16"
+    },
+    {
+      "R": 32,
+      "localHessianError": "1/2048",
+      "tolerance": "1/32"
+    },
+    {
+      "R": 64,
+      "localHessianError": "1/8192",
+      "tolerance": "1/64"
+    }
+  ],
   "claim": "local algebra only"
 }
