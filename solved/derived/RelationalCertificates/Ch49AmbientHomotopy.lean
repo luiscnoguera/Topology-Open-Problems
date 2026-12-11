@@ -408,10 +408,10 @@ theorem incompatible_pair {iso approx : X → X → Prop}
 /-- Direct pair witnesses on a nested candidate family, not composition
 of an approximate equivalence relation. -/
 theorem nested_outputs (C : ℕ → Set X) (approx : ℕ → X → X → Prop)
-    (hnest : ∀ i j, i≤j → C j⊆C i)
+    (hnest : ∀ i j, i ≤ j → C j⊆C i)
     (hpair : ∀ n a b, a∈C n → b∈C n → approx n a b)
     (out : ℕ → X) (hout : ∀ n,out n∈C n)
-    (n i j : ℕ) (hi : n≤i) (hj : n≤j) :
+    (n i j : ℕ) (hi : n ≤ i) (hj : n ≤ j) :
     approx n (out i) (out j) :=
   hpair n _ _ (hnest n i hi (hout i)) (hnest n j hj (hout j))
 
