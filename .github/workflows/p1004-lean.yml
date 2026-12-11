@@ -56,6 +56,7 @@ jobs:
           node experiments/ch49-implicit-selector.js | diff -u experiments/ch49-implicit-selector-results.json -
           node experiments/ch49-implicit-kkt.js | diff -u experiments/ch49-implicit-kkt-results.json -
           node experiments/ch49-implicit-radial.js | diff -u experiments/ch49-implicit-radial-results.json -
+          node experiments/ch49-implicit-sturm.js | diff -u experiments/ch49-implicit-sturm-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems

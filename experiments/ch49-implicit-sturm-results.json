@@ -1,0 +1,41 @@
+{
+  "cases": 1270,
+  "cellChecks": 12110,
+  "rootCountChecks": 952,
+  "empty": 1078,
+  "nonempty": 192,
+  "components": 192,
+  "examples": [
+    {
+      "kind": "quadratic",
+      "P": [
+        "-1",
+        "1"
+      ],
+      "delta": "1/10",
+      "feasible": [
+        [
+          "81/100",
+          "1"
+        ]
+      ],
+      "selected": "81/100"
+    },
+    {
+      "kind": "cubic",
+      "P": [
+        "-1",
+        "0",
+        "1"
+      ],
+      "delta": "1/10",
+      "feasible": [
+        [
+          "-99/1000",
+          "99/1000"
+        ]
+      ],
+      "selected": "-99/1000"
+    }
+  ]
+}
