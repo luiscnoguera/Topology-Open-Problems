@@ -1,0 +1,169 @@
+{
+  "table": [
+    {
+      "mask": 0,
+      "vertices": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "2",
+          "-1"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "pass": false,
+      "cost": 0
+    },
+    {
+      "mask": 1,
+      "vertices": [
+        [
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "-1"
+        ]
+      ],
+      "pass": true,
+      "cost": 3
+    },
+    {
+      "mask": 2,
+      "vertices": [
+        [
+          "2",
+          "-1"
+        ],
+        [
+          "2",
+          "-3/4"
+        ],
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "0",
+          "-3/4"
+        ]
+      ],
+      "pass": true,
+      "cost": 5
+    },
+    {
+      "mask": 3,
+      "vertices": [
+        [
+          "0",
+          "-1"
+        ],
+        [
+          "1/2",
+          "-3/4"
+        ]
+      ],
+      "pass": true,
+      "cost": 8
+    }
+  ],
+  "optimum": {
+    "cost": 3,
+    "reads": [
+      0
+    ],
+    "comparisons": 4
+  },
+  "rowChecks": 7776,
+  "rankDeficientAmbiguity": {
+    "vertices": [
+      [
+        "1",
+        "-1"
+      ],
+      [
+        "-1",
+        "1"
+      ]
+    ],
+    "oneSphere": [
+      1,
+      -1
+    ],
+    "empty": [
+      -1,
+      1
+    ]
+  },
+  "unisolvent": {
+    "vertices": [
+      [
+        "0",
+        "-1"
+      ],
+      [
+        "0",
+        "-9/10"
+      ],
+      [
+        "1/10",
+        "-1"
+      ]
+    ],
+    "widths": [
+      "1/10",
+      "1/10"
+    ]
+  },
+  "independentHullFails": true,
+  "simplex3Vertices": 4,
+  "geometry": {
+    "cusp": {
+      "scale": "5/4",
+      "mappedPoint": [
+        "45/64",
+        "27/64"
+      ],
+      "diameterBound": "1/4"
+    },
+    "crossingSphere": {
+      "radialLower": "7/16",
+      "gramLower": "28",
+      "tangentAmbiguity": [
+        "3/4",
+        "1",
+        "5/4"
+      ]
+    },
+    "mesh": {
+      "lipschitzUpper": "3/4",
+      "determinantRatios": [
+        "3/4",
+        "5/4",
+        "1",
+        "1"
+      ],
+      "degenerateRatios": [
+        "0",
+        "2",
+        "1",
+        "1"
+      ]
+    },
+    "hiddenComponent": {
+      "radius": "1/32",
+      "gap": "1/32",
+      "extraCloudDistanceBound": "3/32"
+    }
+  }
+}

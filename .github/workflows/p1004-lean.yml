@@ -45,6 +45,7 @@ jobs:
           node experiments/ch49-prism-certificates.js | diff -u experiments/ch49-prism-results.json -
           node experiments/ch49-unique-crossing.js | diff -u experiments/ch49-unique-crossing-results.json -
           node experiments/ch49-ambient-homotopy.js | diff -u experiments/ch49-ambient-homotopy-results.json -
+          node experiments/ch49-point-samples.js | diff -u experiments/ch49-point-samples-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems

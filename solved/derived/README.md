@@ -206,3 +206,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — ambient field homotopy without a known tube](RelationalCertificates/Ch49AmbientHomotopy.md): convex smooth families with box sign/derivative margins and boundary exclusion, exact fixed-test Bernstein coefficient inspection cost, mixed observables complete for uniform regularity, and conditional Whitney flow bounds. Partial reconstruction family.
 
 - [Chapter 49 Q5.3 — exact unique crossing without monotonicity](RelationalCertificates/Ch49UniqueCrossing.md): edge and adjacent-layer reduction, optimal weighted coverage; partial family.
+
+- [Chapter 49 Q5.3 — compatible prototypes and certified persistence](RelationalCertificates/Ch49CompatiblePrototypes.md): robust reformulation, correlated measurement LP, simultaneous transport and finite ambient semialgebraic catalogue; partial constructive coverage.
