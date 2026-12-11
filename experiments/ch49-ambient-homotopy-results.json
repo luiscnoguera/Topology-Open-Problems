@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "name": "perturbed spheres",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 4,
+      "comparisons": 16,
+      "valid": 16,
+      "cost": 0,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": true
+    },
+    {
+      "name": "ambiguity resolved",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 1,
+      "comparisons": 2,
+      "valid": 1,
+      "cost": 4,
+      "reads": [
+        3
+      ],
+      "visited": 3,
+      "boundaryBefore": true
+    },
+    {
+      "name": "singular actual",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 1,
+      "comparisons": 2,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 3,
+      "boundaryBefore": true
+    },
+    {
+      "name": "restricted offer",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 0,
+      "comparisons": 1,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": true
+    },
+    {
+      "name": "two required coefficients",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 2,
+      "comparisons": 4,
+      "valid": 1,
+      "cost": 11,
+      "reads": [
+        3,
+        4
+      ],
+      "visited": 7,
+      "boundaryBefore": false
+    },
+    {
+      "name": "wide three coefficients",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 3,
+      "comparisons": 8,
+      "valid": 1,
+      "cost": 13,
+      "reads": [
+        3,
+        4,
+        5
+      ],
+      "visited": 15,
+      "boundaryBefore": false
+    },
+    {
+      "name": "boundary intersection",
+      "boxes": 125,
+      "boundaryPatches": 150,
+      "offered": 0,
+      "comparisons": 1,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 1,
+      "boundaryBefore": false
+    }
+  ],
+  "comparisons": 34,
+  "minimumComparisons": 7,
+  "cornerIdentities": 72800,
+  "correlatedRejected": true
+}
