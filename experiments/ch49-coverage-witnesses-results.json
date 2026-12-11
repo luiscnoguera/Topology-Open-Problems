@@ -1,0 +1,26 @@
+{
+  "normalCrossings": {
+    "scaledGramDeterminants": [
+      960,
+      1980,
+      3072,
+      3900,
+      4032
+    ],
+    "scale": 256,
+    "uniformLowerBound": "7/4",
+    "tangency": 0,
+    "disjointCenterDistance": "5/2"
+  },
+  "pointCloud": {
+    "sampleSize": 6,
+    "coverRadius": 1,
+    "hiddenSphereCenter": "6/5",
+    "radius": "1/10",
+    "maxDistanceToSample": "3/10"
+  },
+  "powerTests": 7,
+  "stableSelectorStages": 8,
+  "finiteNestedStages": 8,
+  "PLdisplacementSlopeBound": "1/4"
+}

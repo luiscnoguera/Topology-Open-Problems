@@ -186,3 +186,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Chapter 49 Q5.3 — exact unique crossing without monotonicity](Ch49UniqueCrossing.md): edge and adjacent-layer reduction, optimal weighted coverage; partial family.
 
 - [Chapter 49 Q5.3 — compatible prototypes and certified persistence](Ch49CompatiblePrototypes.md): robust reformulation, correlated measurement LP, simultaneous transport and finite ambient semialgebraic catalogue; partial constructive coverage.
+
+- [Chapter 49 Q5.3 — complementary coverage and smooth cloud renderer](Ch49Coverage.md): common C^0 offset renderer for reach-bounded connected hypersurfaces; theoretical finite-k smoothing and quantitative Whitney transfer with signed-distance bounds; independent correlated LP oracle. Conditional constructive coverage.

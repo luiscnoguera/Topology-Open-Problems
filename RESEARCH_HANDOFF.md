@@ -737,3 +737,30 @@ Archive supersedes pending checkpoint: integral [48707153308](https://github.com
 
 - Archive commit `a51171f6bd3223f64d9a71ac172518acc8123ce3`: exact tree readback confirmed the audited Lean blob `f7c87d181443101f536bc389e78dd51acd150bb1`, experiment `6ffd826e1ccbea911dc88b21e4197c26b5e2743a`, JSON `0bae4b9fd2fb7e69612e841ed13b0ac9fcaf56d2`, proof `d7fe3f96c8714295b1cb24d8905a719823a936b1`. Prior unique-crossing Lean and P1144 unchanged.
 - Full source audit 48707153308 succeeded; final candidate 48707601755 passed specific Lean and all experiment/oracle stages, aggregate recheck still running at last observation. Main aggregate [48708256666](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48708256666) (job 149724786327): archive identity, extracted lemmas/axioms and finite regression/exhaustive abstraction stages succeeded; archived solved/derived theorem recheck in progress at last observation. Do not label the new main aggregate green before completion.
+
+
+### Complementary Q5.3 coverage and common cloud renderer — independent cycle
+
+Concurrent main archive Ch49CompatiblePrototypes.md and PointSamples Lean were discovered after the independent branch was developed; preserve them verbatim. Do not replace canonical Ch49AmbientHomotopy.lean with older-prefix source. Independent branch ch49-coverage-and-samples, exact integrated code commit 5e368a11e3b5b0cd7a826b12e772f4258979461b, full [48707956332](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48707956332) SUCCESS, job149723776097. Nine SamplePolytope declarations audited (twice): polytopeMinimum_spec, eval_segment, observed_convex, vertex_iff, vertex_alternatives, coefficient_width, incompatible_pair, nested_outputs, nested_truth. Only propext/Classical.choice/Quot.sound or no axioms, no sorryAx. Initial parser failures repaired. Exact supplemental Lean blob a695e34522aafbfdb0a077a0ead9ba17fddf5e56 retained on that audited branch, NOT copied over main f7c87d181443101f536bc389e78dd51acd150bb1: the latter contains the separately verified overlapping PointSamples namespace. Avoid duplication; if integrating supplemental Lean later append only its nonoverlapping declarations and audit the combined file first. Main keeps its verified core. Previous aggregate 48705478606 SUCCESS; concurrent main aggregate 48708256666 still running at last check.
+
+Archive exact experiment blobs from successful integrated run: ch49-sample-polytope.js ab4a349a4ad1ec049007c08020be356a5afeef1f, JSON afdf1c6c60a1ec73d3ec6eff7581e2323d463bf2; ch49-coverage-witnesses.js 22a977d70baa9a68675ba44c5a0599b1b8f9460d, JSON 92d5ad50cfc8b26bd324a836a2b3705b2e78c87c. Exact rational LP via active set vertices checked by independent Fourier–Motzkin feasibility of bad rows; 7 instances, 10 certificate comparisons, 6 optimum comparisons, 250 affine-row comparisons; same marginal widths but correlated sample cost2 and margin1/16 across 1215 boxes/patches, noisy width1/16 and1/32, margin1/32. Inconsistent distinguished. Witness regression Gram determinants, hidden sphere, power zero identities, nested selector, PL contraction. These are algebraic tests, not executed continuum rendering. Reuse prior ambient Bernstein code.
+
+Written complementary [Ch49Coverage.md](solved/derived/RelationalCertificates/Ch49Coverage.md), exact doc blob 0af09f7fdacd79ea88dcaeb928943808f3fde878 at 2508b32780d22f402c86b08c7aa08ff5e5f92241. Section 6 describes supplemental branch Lean, not an assertion that its namespace is present in main. Source text pp507–512 accessible preprint, author PDF direct retrieval and chapter page screenshot unavailable. Chazal–Lieutier Thm4.1 primary PDF/figure examined, outer-offset renderer is imported theorem + uniform-family and tolerance transfer. New conditional smooth renderer proof: unsigned cloud distance convolved with compact nonnegative C^(k+1) piecewise polynomial kernel, approximate by certified rational Riemann sums. Two normal roots at level 4h, choose outer component in known containing volume; ambient cutoff extension and differentiated root equation give finite-order Whitney bounds if signed-distance derivatives through k+1 bounded, delta/h^k ->0, h,gamma ->0. k=1 Hessian bound follows from reach. No implementation of convolution/semialgebraic component extraction, no formal analytic Lean claim. Keep actual samples, known field evaluations and prior constraints distinct; use direct ordered pair maps for (iii)' with budgeted constants.
+
+Coverage reconciliation (main ledger in PROBLEMS.md; full hypotheses in both notes):
+
+| Family | Guarantee | Gap |
+|---|---|---|
+| Exact admissible representation | identity | different output class |
+| Global polynomial field, partial values | correlated LP, minimum fixed finite test cost, unisolvent derivative diameter | regularity, exterior, degree/basis |
+| Local smooth fields | cooriented gluing + flow | overlap compatibility |
+| PL/mesh and parametrizations | common ambient displacement/embedding path | unknown recognition, seams and smooth bounds |
+| Persistence inputs | intrinsic certificate | not full ambient type |
+| Point cloud without reach | nonisomorphic hidden sphere compatible | scale/coverage |
+| Reach-bounded connected hypersurfaces | common C^0 offset, theoretical finite-k smooth renderer | k>=2 derivative bounds and implementation |
+| Singular powers | known root transfer | unknown regular replacement, even branches |
+| Transverse arrangements/solids | simultaneous sign-preserving flow | non-normal singularities |
+| Semialgebraic families | existing ambient Hardt catalogue in main | cross-piece equivalence, higher k |
+| Noncompact, arbitrary strata, k=infinity | robust formulation/obstructions | global enclosure and quantitative stratified control |
+
+Q5.3 proposed general reformulation established as proposal, constructive coverage partial; no full resolution claim. Next target precise: infer signed-distance higher derivative modulus from specified finite data or extend common renderer to disconnected/higher codimension. P1144 untouched. New main aggregate must be checked.
