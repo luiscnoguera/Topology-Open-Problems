@@ -18,6 +18,7 @@ noncomputable def adverse (w l u : I → ℝ) (i : I) : ℝ :=
 noncomputable def lowerRow (w l u : I → ℝ) : ℝ :=
   eval w (adverse w l u)
 
+omit [Fintype I] in
 theorem adverse_box (w l u : I → ℝ) (h : ∀ i, l i ≤ u i) :
     Box l u (adverse w l u) := by
   intro i
@@ -45,6 +46,7 @@ theorem strict_row_iff (w l u : I → ℝ) (h : ∀ i, l i ≤ u i) :
 def low (l f : I → ℝ) (r : I → Bool) (i : I) : ℝ := if r i then f i else l i
 def high (u f : I → ℝ) (r : I → Bool) (i : I) : ℝ := if r i then f i else u i
 
+omit [Fintype I] in
 theorem tighten (l u f g : I → ℝ) (r : I → Bool) (hf : Box l u f) :
     Box (low l f r) (high u f r) g ↔
       Box l u g ∧ ∀ i, r i=true → g i=f i := by
@@ -154,7 +156,8 @@ theorem within_scan (good : Finset Q → Prop) [DecidablePred good] (cost : Q �
         rcases hS with rfl | hS
         · exact Or.inl hc
         · exact Or.inr ⟨S,hS,hg,hc⟩
-    · simp only [if_neg h,Within,Option.noConfusion,false_and,exists_false, false_or]
+    · have hn : ¬ Within none budget := by simp [Within]
+      simp only [if_neg h,hn,false_or]
       constructor
       · rintro ⟨S,hS,hg,hc⟩
         exact ⟨S,Or.inr hS,hg,hc⟩
@@ -165,39 +168,102 @@ theorem within_scan (good : Finset Q → Prop) [DecidablePred good] (cost : Q �
 
 variable [DecidableEq Q]
 
+/-- Executable list enumeration of all subsets of the offered items. -/
+def subsets : List Q → List (Finset Q)
+  | [] => [∅]
+  | q::qs => let ss := subsets qs; ss ++ ss.map (insert q)
+
+theorem mem_subsets (items : List Q) (R : Finset Q) :
+    R∈subsets items ↔ R⊆items.toFinset := by
+  induction items generalizing R with
+  | nil => simp [subsets,Finset.subset_empty]
+  | cons q qs ih =>
+    simp only [subsets,List.mem_append,List.mem_map,ih,List.toFinset_cons]
+    constructor
+    · rintro (h | ⟨S,hS,rfl⟩)
+      · intro x hx
+        exact Finset.mem_insert_of_mem (h hx)
+      · intro x hx
+        rcases Finset.mem_insert.mp hx with rfl | hx
+        · exact Finset.mem_insert_self _ _
+        · exact Finset.mem_insert_of_mem (hS hx)
+    · intro h
+      by_cases hq : q∈R
+      · right
+        refine ⟨R.erase q,?_,Finset.insert_erase hq⟩
+        intro x hx
+        have hx' := h (Finset.mem_of_mem_erase hx)
+        exact (Finset.mem_insert.mp hx').resolve_left (Finset.ne_of_mem_erase hx)
+      · left
+        intro x hx
+        exact (Finset.mem_insert.mp (h hx)).resolve_left (fun he => hq (he ▸ hx))
+
 def optimize (good : Finset Q → Prop) [DecidablePred good] (cost : Q → ℕ)
-    (offered : Finset Q) : Option ℕ := scan good cost offered.powerset.toList
+    (offered : List Q) : Option ℕ := scan good cost (subsets offered)
 
 theorem optimum (good : Finset Q → Prop) [DecidablePred good] (cost : Q → ℕ)
-    (offered : Finset Q) (budget : ℕ) :
+    (offered : List Q) (budget : ℕ) :
     Within (optimize good cost offered) budget ↔
-      ∃ R : Finset Q, R⊆offered ∧ good R ∧ (∑ q∈R,cost q)≤budget := by
+      ∃ R : Finset Q, R⊆offered.toFinset ∧ good R ∧ (∑ q∈R,cost q)≤budget := by
   rw [optimize,within_scan]
-  simp only [Finset.mem_toList,Finset.mem_powerset]
+  simp only [mem_subsets]
 
 theorem impossible (good : Finset Q → Prop) [DecidablePred good] (cost : Q → ℕ)
-    (offered : Finset Q) (h : optimize good cost offered=none) :
-    ¬ ∃ R : Finset Q, R⊆offered ∧ good R := by
+    (offered : List Q) (h : optimize good cost offered=none) :
+    ¬ ∃ R : Finset Q, R⊆offered.toFinset ∧ good R := by
   rintro ⟨R,hR,hg⟩
   have hh := (optimum good cost offered (∑ q∈R,cost q)).mpr ⟨R,hR,hg,le_rfl⟩
-  simpa [h,Within] using hh
+  simp [h,Within] at hh
 
-/-- Both pruning rules are justified by nonnegative additive costs:
-a superset cannot improve the cost of a valid partial selection, nor
-beat an incumbent already no larger than the partial cost. -/
+omit [DecidableEq Q] in
 theorem cost_mono (cost : Q → ℕ) {R S : Finset Q} (h : R⊆S) :
     (∑ q∈R,cost q)≤∑ q∈S,cost q :=
   Finset.sum_le_sum_of_subset_of_nonneg h (fun _ _ _ => Nat.zero_le _)
 
 end Search
 
+
+section Integrated
+variable {I T A J : Type} [Fintype I] [DecidableEq I]
+
+noncomputable def minCertificate (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (l u f : I → ℝ) (cost : I → ℕ)
+    (offered : List I) : Option ℕ := by
+  classical
+  exact optimize (fun R => Good alts rows w
+    (low l f (fun i => decide (i∈R))) (high u f (fun i => decide (i∈R)))) cost offered
+
+theorem minCertificate_spec (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (l u f : I → ℝ) (hf : Box l u f)
+    (cost : I → ℕ) (offered : List I) (budget : ℕ) :
+    Within (minCertificate alts rows w l u f cost offered) budget ↔
+    ∃ R : Finset I, R⊆offered.toFinset ∧
+      (∀ t, ∃ a, alts t a ∧ ∀ j, rows t a j →
+        ∀ g, Box l u g → (∀ i∈R, g i=f i) → 0 < eval (w t a j) g) ∧
+      (∑ q∈R,cost q)≤budget := by
+  classical
+  unfold minCertificate
+  rw [optimum]
+  constructor
+  · rintro ⟨R,hR,hgood,hcost⟩
+    refine ⟨R,hR,?_,hcost⟩
+    have h := (finite_criterion alts rows w l u f (fun i => decide (i∈R)) hf).mp hgood
+    simpa only [decide_eq_true_eq] using h
+  · rintro ⟨R,hR,hgood,hcost⟩
+    refine ⟨R,hR,?_,hcost⟩
+    apply (finite_criterion alts rows w l u f (fun i => decide (i∈R)) hf).mpr
+    simpa only [decide_eq_true_eq] using hgood
+end Integrated
+#print axioms mem_subsets
+#print axioms minCertificate_spec
+
 namespace Tests
 def w (i : Fin 2) : ℕ := if i=0 then 4 else 7
 def both (R : Finset (Fin 2)) : Prop := 0∈R ∧ 1∈R
 instance (R : Finset (Fin 2)) : Decidable (both R) := inferInstanceAs (Decidable (0∈R ∧ 1∈R))
-theorem cost_eleven : optimize both w {0,1} = some 11 := by decide
-theorem restricted : optimize both w {0} = none := by decide
-theorem cost_zero : optimize (fun _ : Finset (Fin 2) => True) w {0,1} = some 0 := by decide
+theorem cost_eleven : optimize both w [0,1] = some 11 := by decide
+theorem restricted : optimize both w [0] = none := by decide
+theorem cost_zero : optimize (fun _ : Finset (Fin 2) => True) w [0,1] = some 0 := by decide
 end Tests
 
 #print axioms strict_row_iff
