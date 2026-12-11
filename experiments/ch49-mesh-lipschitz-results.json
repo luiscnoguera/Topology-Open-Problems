@@ -1,0 +1,42 @@
+{
+  "quadraticComparisons": 729,
+  "cases": [
+    {
+      "name": "parallel edges minimum",
+      "comparisons": 16,
+      "valid": 9,
+      "cost": 3,
+      "reads": [
+        1,
+        3
+      ],
+      "visited": 23
+    },
+    {
+      "name": "restricted readings",
+      "comparisons": 2,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 3
+    },
+    {
+      "name": "embedded but finite test fails",
+      "comparisons": 1,
+      "valid": 0,
+      "cost": null,
+      "reads": [],
+      "visited": 1
+    },
+    {
+      "name": "small uncertainty",
+      "comparisons": 16,
+      "valid": 16,
+      "cost": 0,
+      "reads": [],
+      "visited": 1
+    }
+  ],
+  "certificateComparisons": 35,
+  "scope": "exact finite object-only Lipschitz predicate, not all isotopy certificates"
+}
