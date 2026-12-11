@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main, ch49-disconnected-renderer]
+    branches: [p1004-lean-verification, main, ch49-disconnected-renderer, ch49-certified-jet-moduli]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -52,6 +52,7 @@ jobs:
           node experiments/ch49-ideal-transport.js | diff -u experiments/ch49-ideal-transport-results.json -
           node experiments/ch49-noncompact.js | diff -u experiments/ch49-noncompact-results.json -
           node experiments/ch49-transport-budgets.js | diff -u experiments/ch49-transport-budgets-results.json -
+          node experiments/ch49-regular-implicit.js | diff -u experiments/ch49-regular-implicit-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
