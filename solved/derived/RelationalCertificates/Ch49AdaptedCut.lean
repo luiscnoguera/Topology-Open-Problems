@@ -60,3 +60,77 @@ theorem isotopy_slope (R h r t : ℝ) (hh : 0 < h) (hr : |r-R| ≤ h/2)
 #print axioms root_comparison
 #print axioms isotopy_slope
 end AdaptedCut
+
+open Filter
+open scoped NNReal Topology
+
+namespace PlaqueTransport
+variable {P E : Type*} [TopologicalSpace P] [NormedAddCommGroup E] [CompleteSpace E]
+    {q : ℝ≥0}
+
+/-- A uniform contraction requires continuity in the parameter only with
+the spatial argument held fixed. -/
+theorem continuous_solution (F : P → E → E)
+    (hc : ∀ x, Continuous (fun p => F p x))
+    (h : ∀ p, ContractingWith q (F p)) :
+    Continuous (fun p => ContractingWith.fixedPoint (F p) (h p)) := by
+  let x (p : P) := ContractingWith.fixedPoint (F p) (h p)
+  apply continuous_iff_continuousAt.mpr
+  intro p
+  apply Metric.tendsto_nhds.mpr
+  intro ε hε
+  have hq : 0 < 1 - (q : ℝ) := (h p).one_sub_K_pos
+  have ht : Tendsto (fun z => F z (x p)) (𝓝 p) (𝓝 (x p)) := by
+    have he : F p (x p) = x p := (h p).fixedPoint_isFixedPt
+    have ht' : Tendsto (fun z => F z (x p)) (𝓝 p) (𝓝 (F p (x p))) := (hc (x p)).continuousAt
+    rw [he] at ht'
+    exact ht'
+  filter_upwards [Metric.tendsto_nhds.mp ht (ε * (1 - (q : ℝ))) (mul_pos hε hq)] with z hz
+  change dist (x z) (x p) < ε
+  rw [dist_comm]
+  apply lt_of_le_of_lt ((h z).dist_fixedPoint_le (x p))
+  rw [dist_comm (x p)]
+  exact (div_lt_iff₀ hq).mpr hz
+
+/-- Solve x + D(p,x) = b(p), with a continuous solution and pointwise
+uniqueness. Parameters can include the transverse label and isotopy time. -/
+theorem plaque_inverse (D : P → E → E) (b : P → E) (hb : Continuous b)
+    (hc : ∀ x, Continuous (fun p => D p x))
+    (hq : q < 1) (hd : ∀ p, LipschitzWith q (D p)) :
+    ∃ g : P → E, Continuous g ∧ ∀ p x, x + D p x = b p ↔ x = g p := by
+  let F (p : P) (x : E) := b p - D p x
+  have hf (p : P) : ContractingWith q (F p) := by
+    refine ⟨hq,LipschitzWith.of_dist_le_mul ?_⟩
+    intro x y
+    have he : dist (F p x) (F p y) = dist (D p y) (D p x) := by
+      rw [dist_eq_norm,dist_eq_norm]
+      congr 1
+      unfold F
+      abel
+    rw [he,dist_comm (D p y)]
+    exact (hd p).dist_le_mul x y
+  refine ⟨_,continuous_solution F (fun x => hb.sub (hc x)) hf,?_⟩
+  intro p x
+  constructor
+  · intro hx
+    apply (hf p).fixedPoint_unique
+    exact sub_eq_iff_eq_add.mpr hx.symm
+  · intro hx
+    have he : F p x = x := by rw [hx]; exact (hf p).fixedPoint_isFixedPt
+    exact (sub_eq_iff_eq_add.mp he).symm
+
+/-- Transport between maps is the identity at every point where their
+values already agree. This is the support control for successive patches. -/
+theorem relative_transport (D : P → E → E) (a b : P → E)
+    (hb : Continuous b)
+    (hc : ∀ x, Continuous (fun p => D p x))
+    (hq : q < 1) (hd : ∀ p, LipschitzWith q (D p)) :
+    ∃ g : P → E, Continuous g ∧ (∀ p, g p + D p (g p) = b p) ∧
+      ∀ p, a p + D p (a p) = b p → g p = a p := by
+  obtain ⟨g,hg,he⟩ := plaque_inverse D b hb hc hq hd
+  exact ⟨g,hg,fun p => (he p _).mpr rfl,fun p hp => ((he p _).mp hp).symm⟩
+
+#print axioms continuous_solution
+#print axioms plaque_inverse
+#print axioms relative_transport
+end PlaqueTransport

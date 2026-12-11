@@ -27,9 +27,9 @@ theorem finite_union {J : Type*} [Finite J] (W : J → ℕ → X → X → Prop)
   intro i hi a b x y ha hb hw
   choose label hl using hw
   obtain ⟨j,hj⟩ : ∃ j, ∃ᶠ n in atTop, label n = j := by
-    by_contra! hn
+    by_contra hn
     have he : ∀ᶠ n in atTop, ∀ j, label n ≠ j :=
-      eventually_all.mpr hn
+      eventually_all.mpr (fun j => not_frequently.mp (fun hj => hn ⟨j,hj⟩))
     obtain ⟨n,hm⟩ := he.exists
     exact hm (label n) rfl
   obtain ⟨u,hu,he⟩ := extraction_of_frequently_atTop hj
