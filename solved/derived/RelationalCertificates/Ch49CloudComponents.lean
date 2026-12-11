@@ -46,4 +46,21 @@ theorem no_cross_edge (gap d1 d2 edgeLen T : ℝ)
 #print axioms common_partition
 #print axioms threshold_gap
 #print axioms no_cross_edge
+theorem angle_bound (s : ℝ) (hs : 0 ≤ s) (hs' : s ≤ 1/10) :
+    3*s + 2*s^2 + 2*s^3 ≤ (161:ℝ)/500 := by
+  have h2 : s^2 ≤ (1:ℝ)/100 := by nlinarith [mul_nonneg hs (sub_nonneg.mpr hs')]
+  have h3 : s^3 ≤ (1:ℝ)/1000 := by
+    calc
+      s^3 = s^2*s := by ring
+      _ ≤ (1:ℝ)/100*s := mul_le_mul_of_nonneg_right h2 hs
+      _ ≤ (1:ℝ)/1000 := by linarith
+  linarith
+
+theorem short_chord_impossible (w t n : ℝ)
+    (hw : 0 < w) (hp : w^2 = t^2+n^2)
+    (ht : t^2 ≤ w^2/4) (hn : n^2 ≤ w^2/10000) : False := by
+  nlinarith [sq_pos_of_pos hw]
+
+#print axioms angle_bound
+#print axioms short_chord_impossible
 end CloudComponents
