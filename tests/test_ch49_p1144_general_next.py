@@ -93,8 +93,9 @@ class NextGeneral(unittest.TestCase):
         R=F(1);count=0
         for k in range(2,42):
             s=F(1,10*k);d=s*s
-            self.assertNotEqual((R+d,s,F(0)),(R-d,s,F(0)))
-            self.assertEqual((s,F(0)),(s,F(0)))  # same angular cut projection
+            p=(R+d,s,F(0)); q=(R-d,s,F(0))
+            self.assertNotEqual(p,q)
+            self.assertEqual(p[1:],q[1:])  # same angular cut projection
             for t in [R-d,R,R+d,R+2*d]:
                 upper=s*s*(t-d-R)**2
                 lower=-s*s*(t+d-R)**2
