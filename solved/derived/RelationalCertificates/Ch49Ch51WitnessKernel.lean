@@ -4,7 +4,6 @@ namespace WitnessKernel
 
 theorem three_gap (u v : ℝ)
     (hu : u < 120 / 1000) (hv : 218 / 1000 < v)
-    (hg : v - u < 27 / 100)
     (hgap : v - u - 62 / 1000 < (2 / 100) * (1 + (v - u))) :
     False := by
   linarith
