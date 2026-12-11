@@ -278,3 +278,161 @@ end Tests
 #print axioms Tests.restricted
 #print axioms Tests.cost_zero
 end AmbientHomotopyCertificate
+
+
+namespace AmbientHomotopyCertificate
+namespace PointSamples
+open scoped BigOperators
+set_option autoImplicit false
+set_option warningAsError true
+
+section Vertices
+variable {I V : Type} [Fintype I] [Fintype V]
+
+def Hull (P : (I → ℝ) → Prop) (v : V → I → ℝ) : Prop :=
+  ∀ g, P g → ∃ t : V → ℝ, (∀ j, 0 ≤ t j) ∧ (∑ j,t j)=1 ∧
+    ∀ i, g i=∑ j,t j*v j i
+
+theorem eval_combo (w : I → ℝ) (v : V → I → ℝ) (t : V → ℝ) :
+    eval w (fun i => ∑ j,t j*v j i) = eval t (fun j => eval w (v j)) := by
+  unfold eval
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
+
+/-- Exact row test when the input list really generates the feasible
+polytope and its vertices are feasible. Vertex extraction is separate. -/
+theorem vertex_row_iff [Nonempty V] (P : (I → ℝ) → Prop) (v : V → I → ℝ)
+    (hv : ∀ j, P (v j)) (hh : Hull P v) (w : I → ℝ) :
+    (∀ j, 0 < eval w (v j)) ↔ ∀ g, P g → 0 < eval w g := by
+  classical
+  constructor
+  · intro h g hg
+    obtain ⟨t,ht,hs,he⟩ := hh g hg
+    obtain ⟨j,_,hm⟩ := Finset.exists_min_image (Finset.univ : Finset V)
+      (fun j => eval w (v j)) Finset.univ_nonempty
+    have hcomb : g = fun i => ∑ j,t j*v j i := funext he
+    rw [hcomb,eval_combo]
+    exact (h j).trans_le (convex_margin t (fun j => eval w (v j)) _ ht hs
+      (fun j' => hm j' (Finset.mem_univ j')))
+  · intro h j
+    exact h _ (hv j)
+
+theorem vertex_finite_criterion [Nonempty V] {T A J : Type}
+    (alts : T → A → Prop) (rows : T → A → J → Prop)
+    (w : T → A → J → I → ℝ) (P : (I → ℝ) → Prop)
+    (v : V → I → ℝ) (hv : ∀ j, P (v j)) (hh : Hull P v) :
+    (∀ t, ∃ a, alts t a ∧ ∀ j, rows t a j → ∀ z, 0 < eval (w t a j) (v z)) ↔
+    (∀ t, ∃ a, alts t a ∧ ∀ j, rows t a j → ∀ g, P g → 0 < eval (w t a j) g) := by
+  constructor
+  · intro h t
+    obtain ⟨a,ha,hr⟩ := h t
+    exact ⟨a,ha,fun j hj => (vertex_row_iff P v hv hh _).mp (hr j hj)⟩
+  · intro h t
+    obtain ⟨a,ha,hr⟩ := h t
+    exact ⟨a,ha,fun j hj => (vertex_row_iff P v hv hh _).mpr (hr j hj)⟩
+end Vertices
+
+section Measurement
+variable {I J : Type} [Fintype J]
+
+/-- Difference of two measurements in the same error band. -/
+theorem measurement_difference (x y m e : ℝ)
+    (hx : |x-m|≤e) (hy : |y-m|≤e) : |x-y|≤2*e := by
+  rw [abs_le] at hx hy ⊢
+  constructor <;> linarith
+
+omit [Fintype J] in
+theorem term_bound (a b e : ℝ) (h : |b|≤e) :
+    |a*b|≤|a|*e := by
+  rw [abs_mul]
+  exact mul_le_mul_of_nonneg_left h (abs_nonneg a)
+
+theorem inverse_bound (B : I → J → ℝ) (d : I → ℝ) (m e : J → ℝ)
+    (hinv : ∀ i, d i=∑ j,B i j*m j)
+    (hm : ∀ j, |m j|≤e j) (i : I) :
+    |d i|≤∑ j, |B i j|*e j := by
+  rw [hinv,abs_le]
+  constructor
+  · have h := Finset.sum_le_sum (s := (Finset.univ : Finset J))
+      (fun j _ => (abs_le.mp (term_bound (B i j) (m j) (e j) (hm j))).1)
+    rw [← Finset.sum_neg_distrib] at h
+    exact h
+  · exact Finset.sum_le_sum
+      (fun j _ => (abs_le.mp (term_bound (B i j) (m j) (e j) (hm j))).2)
+end Measurement
+
+section Robust
+variable {X E : Type}
+def Common (near : E → X → X → Prop) (e : E) (C : Set X) (v : X) : Prop :=
+  ∀ x∈C, near e v x
+def Pairwise (near : E → X → X → Prop) (e : E) (C : Set X) : Prop :=
+  ∀ x∈C, ∀ y∈C, near e x y
+
+theorem robust_obstruction (near : E → X → X → Prop) (iso : X → X → Prop)
+    (symm : ∀ x y, iso x y → iso y x) (trans : ∀ x y z, iso x y → iso y z → iso x z)
+    (sound : ∀ e x y, near e x y → iso x y)
+    (e : E) (C : Set X) (x y : X) (hx : x∈C) (hy : y∈C) (hne : ¬iso x y) :
+    ¬∃ v, Common near e C v := by
+  rintro ⟨v,hv⟩
+  exact hne (trans x v y (symm v x (sound e v x (hv x hx))) (sound e v y (hv y hy)))
+
+theorem common_type_iff (iso : X → X → Prop)
+    (symm : ∀ x y, iso x y → iso y x) (trans : ∀ x y z, iso x y → iso y z → iso x z)
+    (C : Set X) (hn : C.Nonempty) :
+    (∃ v, ∀ x∈C, iso v x) ↔ ∀ x∈C, ∀ y∈C, iso x y := by
+  constructor
+  · rintro ⟨v,hv⟩ x hx y hy
+    exact trans x v y (symm v x (hv x hx)) (hv y hy)
+  · intro h
+    obtain ⟨v,hv⟩ := hn
+    exact ⟨v,h v hv⟩
+
+theorem refinement_common (near : E → X → X → Prop) (e : E)
+    (C D : Set X) (h : D⊆C) (v : X) :
+    Common near e C v → Common near e D v := by
+  intro hc x hx
+  exact hc x (h hx)
+
+theorem nested_persistence [LT E] (near : E → X → X → Prop)
+    (C : E → Set X) (out : E → X)
+    (nested : ∀ e' e, e'<e → C e'⊆C e) (compatible : ∀ e, out e∈C e)
+    (e : E) (h : Pairwise near e (C e)) :
+    ∀ e₁ e₂, e₁<e → e₂<e → near e (out e₁) (out e₂) := by
+  intro e₁ e₂ h₁ h₂
+  exact h _ (nested _ _ h₁ (compatible _)) _ (nested _ _ h₂ (compatible _))
+
+theorem odd_cube_zero (x : ℝ) : x^3=0 ↔ x=0 := by
+  constructor
+  · intro h
+    by_contra hn
+    exact (pow_ne_zero 3 hn) h
+  · rintro rfl
+    norm_num
+end Robust
+
+namespace Tests
+theorem correlated_row (a b : ℝ) (h : a=2*b+2) : 0 < a/2-b := by linarith
+theorem marginal_row_fails : ¬ (0 : ℝ) < 0/2-0 := by norm_num
+theorem rank_deficient : (1 : ℝ) + 1 + (-1)=1 ∧
+    (1 : ℝ) + (-1) + 1=1 := by norm_num
+end Tests
+
+#print axioms vertex_row_iff
+#print axioms vertex_finite_criterion
+#print axioms measurement_difference
+#print axioms inverse_bound
+#print axioms robust_obstruction
+#print axioms common_type_iff
+#print axioms refinement_common
+#print axioms nested_persistence
+#print axioms odd_cube_zero
+#print axioms Tests.correlated_row
+#print axioms Tests.marginal_row_fails
+#print axioms Tests.rank_deficient
+end PointSamples
+end AmbientHomotopyCertificate

@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main]
+    branches: [p1004-lean-verification, main, ch49-compatible-prototypes]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -21,6 +21,11 @@ jobs:
           lean --version
           lake update
           lake exe cache get
+      - name: Audit point sample certificate first
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true solved/derived/RelationalCertificates/Ch49AmbientHomotopy.lean | tee point-audit.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' point-audit.txt; then exit 1; fi
       - name: Verify archived source matches canonical module
         run: |
           cmp P1004.lean solved/P1004/P1004.lean
@@ -45,6 +50,7 @@ jobs:
           node experiments/ch49-prism-certificates.js | diff -u experiments/ch49-prism-results.json -
           node experiments/ch49-unique-crossing.js | diff -u experiments/ch49-unique-crossing-results.json -
           node experiments/ch49-ambient-homotopy.js | diff -u experiments/ch49-ambient-homotopy-results.json -
+          node experiments/ch49-point-samples.js | diff -u experiments/ch49-point-samples-results.json -
           python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
