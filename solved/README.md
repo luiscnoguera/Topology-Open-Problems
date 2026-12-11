@@ -20,6 +20,7 @@ The project developed and verified the Lean proofs for P1004, P1012, P19, and P1
 | [P62–P63 — consonance detectors](P62-P63/README.md) | Characterization for domains with no separation assumptions | [Equivalence verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669); the nonconsonance of ℚ is taken from the literature |
 | [P27 — small diagonal](P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |
 | [P35 — pseudocompact groups](P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact | [Main theorem verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106); application uses two published results |
+| [Ch. 49, Q5.3](Ch49-Q5.3/README.md) | Complete reformulation of fidelity and persistence under incomplete prototype information | [Proof materials](Ch49-Q5.3/README.md#8-proof-materials) |
 
 ### Solutions from the literature
 

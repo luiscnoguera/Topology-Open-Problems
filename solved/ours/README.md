@@ -14,6 +14,7 @@
 | [P26](../P26/README.md) | Heredity of weak perfection in GO-spaces | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | [P29](../P29/README.md) | Characterization of representations by countable trees | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732) |
 | [P20](../P20/README.md) | Affirmative in ZFC, combining two published results | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| [Ch. 49, Q5.3](../Ch49-Q5.3/README.md) | Complete reformulation of fidelity and persistence under incomplete prototype information | [Proof materials](../Ch49-Q5.3/README.md#8-proof-materials) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 

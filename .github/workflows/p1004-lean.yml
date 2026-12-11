@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration]
+    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration, ch49-q53-final-integration]
   pull_request:
   workflow_dispatch:
 permissions:

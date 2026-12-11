@@ -69,7 +69,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 5 | 46 | 463 | Tilings | UNEXAMINED — full printed chapter required |
 | 5 | 47 | 469 | Complex dynamics | UNEXAMINED — full printed chapter required |
 | 5 | 48 | 479 | Flows | UNEXAMINED — full printed chapter required |
-| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 preprint p.512: complete proposed reformulation under explicit observation semantics; conditional constructive coverage, other chapter statements not audited |
+| 6 | 49 | 493 | Computational topology | PARTIAL CHAPTER — Q5.3 answered as the numbered reformulation of (iii); constructive identification/classification conditional; other chapter statements not audited |
 | 7 | 50 | 549 | Nonsmooth analysis | UNEXAMINED — full printed chapter required |
 | 7 | 51 | 561 | ODEs | PARTIAL — P1144/Q4 preprint p.562, compatible approximation; final question page and remaining statements not audited |
 | 7 | 52 | 567 | C(K) theory | UNEXAMINED — full printed chapter required |
@@ -393,7 +393,7 @@ P64 negative in published Jordan 2012 (T0 quotient must be a subspace of Sierpin
 
 | Problem | Source and page | Exact scope | Status |
 |---|---|---|---|
-| C49-Q5.3 | Blackmore–Peters, author PDF p.513; preprint p.512 | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | PARTIAL — exact arbitrary fixed-cycle independence by augmented rank; minimum complete abstract H1 module certificate via penultimate arrival with guaranteed 1-skeleton, arbitrary simplex offers reduce to faces. Written all-degree F2 extension and ambient embedding obstruction. Independent interval model only. [One cycle](solved/derived/RelationalCertificates/Ch49RobustPersistence.md), [two cycles](solved/derived/RelationalCertificates/Ch49JointPersistence.md), [arbitrary cycles](solved/derived/RelationalCertificates/Ch49RankPersistence.md), [full H1 module](solved/derived/RelationalCertificates/Ch49ModulePersistence.md). [Geometric prism certificate](solved/derived/RelationalCertificates/Ch49PrismGeometry.md): robust ambient isotopy with a known reference tube and exterior exclusion; exact minimum independent-box cost for signs and strict vertical order; conditional finite-order Whitney control. [No-tube ambient homotopy](solved/derived/RelationalCertificates/Ch49AmbientHomotopy.md): convex smooth implicit families, uniform local value/gradient and boundary margins; optimal fixed finite Bernstein test cost, mixed-jet completeness for uniform regularity and conditional quantitative Whitney flow estimates. General data-to-field representation, global enclosure and singular/other prototypes remain open. [Exact unique-crossing certificate without monotonicity](solved/derived/RelationalCertificates/Ch49UniqueCrossing.md): exact edge/adjacent-layer test and minimum weighted cover; normal graph isotopy with known tube. [Compatible prototypes and coverage](solved/derived/RelationalCertificates/Ch49CompatiblePrototypes.md): proposed general reformulation with correlated sample LP, simultaneous transverse flow, PL and semialgebraic ambient catalogue; full constructive coverage partial.  [Complementary coverage and cloud renderer](solved/derived/RelationalCertificates/Ch49Coverage.md): common C⁰ offset output and theoretical finite-k smoothed distance renderer for connected compact hypersurfaces with certified reach, two-sided Hausdorff error and uniform signed-distance derivative bounds (reach suffices for k=1 derivative bound). |
+| C49-Q5.3 | Blackmore–Peters, preprint p.512 (page image checked) | Reformulate identification/classification (iii) for incomplete knowledge of prototype isomorphism type | SOLVED — complete mathematical answer to the requested reformulation, [proof and materials](solved/Ch49-Q5.3/README.md). Exact equivalence to original observable fidelity, sound type reports and persistence, full-tail constructive theorems under stated data models, exact fixed-data compact similarity characterization and unrestricted nested positive-order obstruction. Not a universal reconstruction or optimization theorem. |
 | P1144 | Filippov ch.51 Q4, preprint p.562; final printed question page not verified | Local closure of R_ceu(V) in R_c(V) implies global closure? | PARTIAL — compatible local approximants glue; compatible intersections of local compact convex velocity sets also suffice; global affirmative family for locally bounded USC nonempty compact convex-valued inclusions; scalar counterexample to naive interpolation, not to P1144. [Proof](research/P1144-compatible-approximation.md). General compatibility problem unresolved. |
 
 These are two examined statements, not complete coverage of either chapter. Q5.3 has no marginal number visible in consulted text; do not invent P-number. Chapter 49 author and preprint text available; final page image for Q5.3 and P1144 unavailable. For P1144 the number is verified in preprint as 1144, source of the user's ID. No other statements counted.
@@ -401,7 +401,7 @@ These are two examined statements, not complete coverage of either chapter. Q5.3
 
 ### Chapter 49 Q5.3 — coverage by original input and prototype class
 
-General reformulation and conditional constructive coverage in [Ch49CompatiblePrototypes.md](solved/derived/RelationalCertificates/Ch49CompatiblePrototypes.md). Q5.3 is a request to reformulate (iii), not the full universal identification/complexity problem. Proposed robust common-output and persistence conditions are stated; constructive coverage is partial. Finite vertex and minimum-cost transfer and the logical robustness lemmas accompany the written proofs; see the handoff for audit scope.
+The complete numbered reformulation and its proof are in [Ch49-Q5.3](solved/Ch49-Q5.3/README.md). The tables below describe additional constructive coverage, not a claim that all identification/classification instances are solvable.
 
 | Original data / prototype class | Proved guarantee or obstruction | Remaining condition / limit |
 |---|---|---|
@@ -431,7 +431,7 @@ Complementary coverage proof and independent LP oracle: [Ch49Coverage.md](solved
 | Singular zero sets with persistent nontransverse strata | [Logarithmic transport](solved/derived/RelationalCertificates/Ch49IdealTransport.md): smooth lifting identity; exact finite-degree coefficient search | Sufficient, not necessary; failed lift search is not ambiguity |
 | Reach plus finite point/jet data | [Counterexample](research/Ch49-reach-derivative-obstruction.md) to uniform third signed-distance derivative bounds | Does not refute every Whitney shape renderer |
 
-General Q5.3 constructive coverage remains partial. Earlier connectedness limitation is removed for the componentwise renderer under union reach; arbitrary codimension now has direct transport. Audit status in RESEARCH_HANDOFF.md.
+General constructive reconstruction remains conditional. Earlier connectedness limitation is removed for the componentwise renderer under union reach; arbitrary codimension now has direct transport. Audit status in RESEARCH_HANDOFF.md.
 
 ### Q5.3 — regular algebraic implicit-output case
 
@@ -442,3 +442,8 @@ General Q5.3 constructive coverage remains partial. Earlier connectedness limita
 ### Q5.3 — faithful and persistent joint choice
 
 [Unified answer](research/Ch49-persistent-choice.md): complete proposed reformulation of (iii) under explicit observation semantics, retains literal (iii)' and nonvacuous full tail, distinguishes exact type and partial information; actual finite obstructions and strict-margin repair in [Ch49-finite-obstructions.md](research/Ch49-finite-obstructions.md). Exact compact joint feasibility criterion for controlled continuous defects, discrete-to-full-tail selection, constructive order-zero normalization for compact prototypes and similarity-invariant formats (or bounded output diameter), finite-order direct comparison with controlled local ambient jets, regular effective-incidence acquisition schedule. No universal reconstruction theorem or assertion of accepted historical solution. Arbitrary finite-order strata require controlled jets or closed compact witness constraints; k=infinity and general noncompact/output-specific constructive cases remain outside these sufficient results. Other chapter problems not covered.
+
+
+### Q5.3 — complete reformulation
+
+[Solution and proof materials](solved/Ch49-Q5.3/README.md). Includes the observable-equivalence theorem, exact persistence of finite type information under closed-fiber refinement, fixed-data similarity characterization and compact restricted formats, noncompact scale counterexample, joint compact/finite-catalog selection and its computability limits, actual acquisition and incidence/interval/point reconstruction, representation repair, and all-output nested counterexample. This resolves the numbered reformulation, not (iv) or unrestricted identification/classification.
