@@ -1,16 +1,16 @@
-# Soluciones anteriores y resultados de independencia
+# Solutions from the literature and independence results
 
-| Problema | Autoría anterior | Reconstrucción propia |
+| Problem | Published source | Project reconstruction |
 |---|---|---|
-| [P1003](../P1003/README.md) | Bell–Nagórko (2018), antecedentes de Satkiewicz | Lean completa |
-| [P1006](../P1006/README.md) | Higes–Mitra (2008), numeración impresa pendiente | Lean completa |
-| [P1007](../P1007/README.md) | Sawicki (2013), remetrización gruesa y topológica | Caracterización entera gruesa alternativa, Lean completa |
-| [P1002](../P1002/README.md) | Wu–Zhu–Radul (2022) | Pendiente |
-| [P995](../P995/README.md) | van Mill (2009) | Pendiente |
-| [P1009](../P1009/README.md) | Repovš–Zarichnyi (2012) | Pendiente |
-| [Malykhin](../C23-MALYKHIN/README.md) | Hrušák–Ramos-García (2014), independencia | Pendiente |
+| [P1003](../P1003/README.md) | Bell–Nagórko (2018), earlier work by Satkiewicz | Complete Lean reconstruction |
+| [P1006](../P1006/README.md) | Higes–Mitra (2008), printed problem number not yet confirmed | Complete Lean reconstruction |
+| [P1007](../P1007/README.md) | Sawicki (2013), coarse and topological remetrization | Alternative coarse integer-valued characterization, Complete Lean reconstruction |
+| [P1002](../P1002/README.md) | Wu–Zhu–Radul (2022) | Pending |
+| [P995](../P995/README.md) | van Mill (2009) | Pending |
+| [P1009](../P1009/README.md) | Repovš–Zarichnyi (2012) | Pending |
+| [Malykhin](../C23-MALYKHIN/README.md) | Hrušák–Ramos-García (2014), independence | Pending |
 
-No se atribuyen al proyecto las soluciones publicadas anteriormente.
+Previously published solutions are credited to their authors.
 
 ## Early chapter: published solutions
 

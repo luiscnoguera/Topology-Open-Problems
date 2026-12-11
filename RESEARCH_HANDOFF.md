@@ -1,8 +1,8 @@
 # Research handoff — 2026-12-09
 
-## Qué publicar en el README principal
+## What belongs in the main README
 
-El README de `main` es un índice de resultados matemáticos terminados. Pon las soluciones completas del proyecto en «Nuestras soluciones» y los resultados de alcance parcial en su propia sección, con una frase de alcance y un enlace a la prueba. Mantén aquí el seguimiento de certificados, estados de Lean, corridas, reparaciones y tareas pendientes; no dupliques ese seguimiento en el README. Conserva las citas y los límites de cada resultado.
+The README on `main` is an index of completed mathematical results. List the project’s complete solutions under “Our solutions” and partial results in a separate section, with a short statement of scope and a proof link. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.
 
 ## Current certified status — 2026-12-10
 

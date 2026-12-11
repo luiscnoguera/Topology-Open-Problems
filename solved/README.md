@@ -1,44 +1,44 @@
 # Problem archive
 
-La independencia se distingue de una resolución en ZFC.
+Independence results are listed separately from answers in ZFC.
 
-### Nuestras soluciones — contribuciones del proyecto
+### Our solutions
 
-Las pruebas de P1004, P1012, P19 y P18 se desarrollaron en este proyecto y pasaron Lean. P20 es una reconstrucción completa a partir de ingredientes publicados.
+The project developed and verified the Lean proofs for P1004, P1012, P19, and P18. P20 is a complete reconstruction from published results.
 
-| Problema | Resultado | Estado Lean |
+| Problem | Result | Lean status |
 |---|---|---|
-| [P1004](P1004/README.md) — productos de dimensión transfinita | Cota ordinal uniforme explícita | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); revisión independiente pendiente |
-| [P1012](P1012/README.md) — WAC no AC | Contraejemplo ordinal numerablemente compacto | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
-| [P19](P19/README.md) — espacios de Souslin | Negativo, cortes numerables fuera de la diagonal | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
-| [P18](P18/README.md) — separabilidad fuera de la diagonal | Contraejemplo compacto lexicográfico | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
-| [P20](P20/README.md) — cubierta rectangular fuera de la diagonal | Afirmativo en ZFC; combinación de ingredientes publicados | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
-| [P26](P26/README.md) — herencia de perfección débil | Afirmativo en ZFC | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
-| [P29](P29/README.md) — árboles numerables | Caracterización Gδ más excepciones numerables | [Verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732), no vacío |
-| [P1011](P1011/README.md) — semigrupos inversos compactos | (a) no; [(b)](P1011/P1011b.md) sí, sin Lawson ni metrizabilidad de los grupos maximales; [(c)](P1011/P1011c-hereditary.md) no, incluso en la variante hereditaria; [(d)](P1011/P1011d.md) no para las seis clases | Lean: [(a) y (c) ordinaria](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490684882), [(b)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), [(c) hereditaria](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240). En [(d)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082), núcleo verificado y algunos pasos de clasificación solo por escrito. |
-| [P31 — árboles de Aronszajn](P31/README.md) | Subárbol de Souslin por poda de conos con interior | [Núcleo verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48450199318); identificación con el enunciado original por escrito |
-| [P62–P63 — detectores de consonancia](P62-P63/README.md) | Caracterización para dominios sin restricciones de separación | [Equivalencia verificada](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669); la no consonancia de ℚ se toma de la literatura |
-| [P27 — diagonal pequeña](P27/README.md) | Respuesta afirmativa por transporte a la topología de orden | [Puente verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrización mediante resultados publicados |
-| [P35 — grupos pseudocompactos](P35/README.md) | Todo grupo pseudocompacto Hausdorff es 2-starcompact | [Teorema central verificado](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106); aplicación con dos resultados publicados |
+| [P1004](P1004/README.md) — products and transfinite dimension | An explicit uniform ordinal bound | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); independent review pending |
+| [P1012](P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
+| [P19](P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
+| [P18](P18/README.md) — off-diagonal separability | A compact lexicographic counterexample | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
+| [P20](P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| [P26](P26/README.md) — heredity of weak perfection | Affirmative in ZFC | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
+| [P29](P29/README.md) — countable trees | Characterization by a Gδ set and countably many exceptions | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732), for nonempty sets |
+| [P1011](P1011/README.md) — compact inverse semigroups | (a) no; [(b)](P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](P1011/P1011d.md) no for all six classes | Lean: [(a) and ordinary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490684882), [(b)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), [hereditary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240). For [(d)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082), the core is verified, and some classification steps have written proofs only. |
+| [P31 — Aronszajn trees](P31/README.md) | A Souslin subtree obtained by pruning to cones with interior | [Core proof verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48450199318); correspondence with the original statement proved in writing |
+| [P62–P63 — consonance detectors](P62-P63/README.md) | Characterization for domains with no separation assumptions | [Equivalence verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48608685669); the nonconsonance of ℚ is taken from the literature |
+| [P27 — small diagonal](P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |
+| [P35 — pseudocompact groups](P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact | [Main theorem verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106); application uses two published results |
 
-### Soluciones anteriores — resultados de la literatura
+### Solutions from the literature
 
-Las reconstrucciones en Lean de resultados conocidos son aportaciones de formalización del proyecto, no nuevas soluciones del problema original.
+Lean reconstructions of known results are formalization contributions, not new solutions to the original questions.
 
-| Problema | Resultado | Estado Lean |
+| Problem | Result | Lean status |
 |---|---|---|
-| [P1003](P1003/README.md) — propiedad C asintótica | Afirmativo, Bell–Nagórko (2018) | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
-| [P1006](P1006/README.md) — métrica propia de Nagata | Afirmativo, Higes–Mitra (2008); numeración de versión Lviv | [Reconstruido en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
-| [P1007](P1007/README.md) — caracterización métrica de asdim | Sawicki (2013), resultado anterior; caracterización entera alternativa | [Verificado en Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882) |
-| [P1002](P1002/README.md) — realización de ordinales | Afirmativo, Wu–Zhu–Radul (2022) | Reconstrucción pendiente |
-| [P995](P995/README.md) — compactificaciones equivariantes | Negativo, van Mill (2009) | Reconstrucción pendiente |
-| [C23-MALYKHIN](C23-MALYKHIN/README.md) — grupos Fréchet | Independencia de ZFC, no afirmación en ZFC | No formalizado |
-| [P1009](P1009/README.md) — extensión de pseudométricas Lipschitz | Negativo, Repovš–Zarichnyi (2012) | Reconstrucción pendiente |
-| [P15](P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) | Reconstrucción pendiente |
-| [P16](P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
-| [P17](P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstrucción pendiente |
+| [P1003](P1003/README.md) — asymptotic property C | Affirmative, Bell–Nagórko (2018) | [Reconstructed in Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48375985110) |
+| [P1006](P1006/README.md) — proper Nagata metric | Affirmative, Higes–Mitra (2008); Lviv problem numbering | [Reconstructed in Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
+| [P1007](P1007/README.md) — metric characterization of asdim | Sawicki (2013), earlier result; alternative integer-valued characterization | [Verified in Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882) |
+| [P1002](P1002/README.md) — realization of ordinals | Affirmative, Wu–Zhu–Radul (2022) | Reconstruction pending |
+| [P995](P995/README.md) — equivariant compactifications | Negative, van Mill (2009) | Reconstruction pending |
+| [C23-MALYKHIN](C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative answer in ZFC | Not formalized |
+| [P1009](P1009/README.md) — extension of Lipschitz pseudometrics | Negative, Repovš–Zarichnyi (2012) | Reconstruction pending |
+| [P15](P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) | Reconstruction pending |
+| [P16](P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstruction pending |
+| [P17](P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) | Reconstruction pending |
 
-[Índice de nuestras soluciones](ours/README.md) · [Índice de soluciones anteriores](previous/README.md).
+[Index of our solutions](ours/README.md) · [Index of solutions from the literature](previous/README.md).
 
 
 [Verified derived results](derived/README.md) are not additional solved book problems. Published proofs are linked in each external problem's source guide, and missing formalizations are explicitly marked. Related unclassified results and preliminary announcements remain in [the registry](../PROBLEMS.md) and [literature](../literature/REFERENCES.md).
