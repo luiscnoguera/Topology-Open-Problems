@@ -1,0 +1,17 @@
+{
+  "polynomialAndExponentIdentities": 162,
+  "fiberInverseChecks": 540,
+  "displacementChecks": 540,
+  "firstLastRatio": [
+    {
+      "n": 2,
+      "x": "16/25",
+      "gapRatio": "16/25"
+    },
+    {
+      "n": 256,
+      "x": "262144/4295098369",
+      "gapRatio": "262144/4295098369"
+    }
+  ]
+}
