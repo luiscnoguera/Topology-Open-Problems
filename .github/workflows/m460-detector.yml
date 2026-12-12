@@ -4,7 +4,7 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460ExternalBridgeGoals.lean'
+      - 'research/M460ExternalBridgeObligations.lean'
       - 'research/M460ExternalControl.json'
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'disjoint open set closure other set' 'closure subset closed disjoint prefix tail' 'countable complete filter positive restriction' 'countable union small ideal open cover' 'Disjoint.mono' 'closure_minimal' 'IsOpen.disjoint_closure'; do
+          for q in 'closure_minimal' 'Disjoint.mono' 'Disjoint.closure_right' 'Set.disjoint_left' 'countable intersection positive closed trace'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
@@ -47,7 +47,7 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460ExternalBridgeGoals.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460ExternalBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
