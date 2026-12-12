@@ -104,9 +104,9 @@ theorem residual_surviving_sequence (B : CountableWeakBase X)
   rw [← hxy]
   exact hlim
 
+omit [RegularSpace Y] [T2Space Y] [TopologicalSpace Y] in
 /-- Closed envelopes from arbitrary variable-rank assignments are admissible.
 The proof uses actual sequential neighborhoods at each center. -/
-omit [RegularSpace Y] [T2Space Y] in
 theorem rank_family_admissible (B : CountableWeakBase X) (f : X → Y)
     (y : Y) (r : ℕ → X → ℕ) :
     Admissible f y (fun n => closure (SourceRanks B (f ⁻¹' {y}) (r n))) := by
