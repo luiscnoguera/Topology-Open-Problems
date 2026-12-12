@@ -109,14 +109,16 @@ theorem compact_relative_lift (f : X → Y) (hf : Continuous f)
     have he : C n ∈ map h atTop := by
       change ∀ᶠ k in atTop, h k ∈ C n
       exact eventually_atTop.mpr ⟨n,fun k hk => hanti hk (hh k)⟩
-    have hzcl := hz.clusterPt.mem_closure_of_mem he
-    rwa [(hc n).closure_eq] at hzcl
-  apply hiso z ?_ hzC
-  by_contra hn
-  have hcl : ClusterPt (f z) (𝓝 (f x)) :=
-    (hz.continuousAt_comp hf.continuousAt).clusterPt.mono hfg
-  have hd : Disjoint (𝓝 (f z)) (𝓝 (f x)) := disjoint_nhds_nhds.mpr hn
-  exact hcl.ne (disjoint_iff.mp hd)
+    have hzcl : z ∈ closure (C n) := hz.clusterPt.mem_closure_of_mem (C n) he
+    simpa only [(hc n).closure_eq] using hzcl
+  have heq : f z = f x := by
+    by_cases hn : f z = f x
+    · exact hn
+    · have hcl : ClusterPt (f z) (𝓝 (f x)) :=
+        (hz.continuousAt_comp hf.continuousAt).clusterPt.mono hfg
+      have hd : Disjoint (𝓝 (f z)) (𝓝 (f x)) := disjoint_nhds_nhds.mpr hn
+      exact False.elim (hcl.ne (disjoint_iff.mp hd))
+  exact hiso z heq hzC
 
 variable [T2Space X] in
 theorem compact_relative_weak_base (B : CountableWeakBase X)
@@ -151,6 +153,7 @@ theorem binary_extent_code {I : Type u} {X : Type v}
   intro i j he
   by_contra hn
   obtain ⟨n,hC,hD⟩ := hhit i j hn
+  change ({k | s k ∈ D i} : Set ℕ) = {k | s k ∈ D j} at he
   have hDi : s n ∈ D i := by
     change n ∈ ({k | s k ∈ D i} : Set ℕ)
     rw [he]
