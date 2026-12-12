@@ -1,0 +1,63 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "a",
+    "b",
+    "c"
+  ],
+  "rows": [
+    {
+      "id": "g",
+      "actual": [
+        "a"
+      ],
+      "proxy": [
+        "a",
+        "c"
+      ],
+      "steps": [
+        {
+          "id": "n1",
+          "hits": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "n2",
+          "hits": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "actual": [
+        "b"
+      ],
+      "proxy": [
+        "b",
+        "c"
+      ],
+      "steps": [
+        {
+          "id": "n1",
+          "hits": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "n2",
+          "hits": [
+            "b",
+            "c"
+          ]
+        }
+      ]
+    }
+  ]
+}

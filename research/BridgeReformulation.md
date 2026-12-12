@@ -53,3 +53,5 @@ Base: `8cfa48125b75a6ddf1d4eb98d6adde04cbb05b75`. Node v24.24.0. Before/after SH
 | `node research/BridgeProIntake.mjs` (354,347 output bytes) | `b9f5ab130fd94b128567ea2fe701c8fd733397946696fc1fd80bdfc2c3d3d5ad` |
 
 All four named Lean statements compiled with warnings as errors in Lean 4.19.0 with mathlib `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Printed dependencies were subsets of `propext`, `Classical.choice` and `Quot.sound`.
+
+For finite transversals, proxy incidences, and joint observation tests, see the optional [BridgeIncidence audit](BridgeIncidence.md).
