@@ -9,6 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - file: CompactParameterRecovery
+            count: 3
           - file: ClassRecovery
             count: 8
           - file: SelectorRecovery
@@ -46,7 +48,7 @@ jobs:
           lake update
           lake exe cache get
           mkdir -p .lake/build/lib/lean
-          if [ "${{ matrix.file }}" = ClassRecovery ] || [ "${{ matrix.file }}" = TargetRecovery ]; then
+          if [ "${{ matrix.file }}" = ClassRecovery ] || [ "${{ matrix.file }}" = TargetRecovery ] || [ "${{ matrix.file }}" = CompactParameterRecovery ]; then
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean
           fi
           if [ "${{ matrix.file }}" = IsolatedLiftRecovery ] || [ "${{ matrix.file }}" = CompactWeakBaseRecovery ]; then
