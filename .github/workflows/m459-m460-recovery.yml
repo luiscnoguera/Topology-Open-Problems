@@ -67,7 +67,7 @@ jobs:
           python3 - <<'PY'
           import re
           log = open('cover-audit.log').read()
-          names = ['complement_negative','hit_closed','residual_closed','covered_prefix_no_collision','closure_in_residual','joint_test']
+          names = ['complement_negative','hit_closed','residual_closed','covered_prefix_no_collision','closure_in_residual','joint_test','compact_finite_negative','recover_negative_cuts']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name in names:
               pattern = r"'M460Cover\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -75,5 +75,5 @@ jobs:
               assert len(matches) == 1, (name, log)
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
-          print('All six Cover declaration audits passed')
+          print('All eight Cover declaration audits passed')
           PY
