@@ -18,6 +18,9 @@ jobs:
           - file: P48BranchSelectors
             ns: BranchSelectors
             names: selector_to_delta para_to_delta delta_to_selector delta_to_para branch_equivalence
+          - file: P82P83NetworkCompression
+            ns: NetworkCompression
+            names: finite_often closure_network closed_network_csStar closure_compression compact_label_codes code_unique
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
