@@ -1,0 +1,30 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "carrier_a",
+    "carrier_b",
+    "carrier_cross"
+  ],
+  "rows": [
+    {
+      "id": "contained_left",
+      "actual": [
+        "carrier_a"
+      ],
+      "proxy": [
+        "carrier_a",
+        "carrier_cross"
+      ]
+    },
+    {
+      "id": "contained_right",
+      "actual": [
+        "carrier_b"
+      ],
+      "proxy": [
+        "carrier_b",
+        "carrier_cross"
+      ]
+    }
+  ]
+}
