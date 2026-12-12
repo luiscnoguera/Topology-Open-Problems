@@ -35,6 +35,13 @@ jobs:
               python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 6 "$q"
             done
           done | tee ../evidence/cozero-search.txt
+          for q in 'IsCompact.elim_finite_subcover' 'compact open cover clopen ideal finite union' 'closed kernel intersection compact set nonempty' 'Set.countable_iUnion' 'countable pseudocharacter singleton code cardinal' 'closed subset hit compact upper semicontinuous'; do
+            echo "FOLLOWUP: $q"
+            python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
+            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 5 "$q"
+            python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local --limit 5 "$q"
+          done | tee ../evidence/anchor-followup.txt
+          node research/BridgeProIntake.mjs ../investigation/research/M460IncidenceAnchor.json | tee ../evidence/anchor-control.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
