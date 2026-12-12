@@ -17,7 +17,7 @@ jobs:
           path: investigation
       - uses: actions/checkout@v4
         with:
-          ref: 80f4b809d73e0301768cc7b2772ff6bfe61c3199
+          ref: 4be300d2da129fbe94db4cf3f7caf4461adc18f9
           path: detector
       - name: Run exact reader and catalogue queries
         working-directory: detector
@@ -27,24 +27,14 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          python3 research/BookTheoremLibrary/catalog.py --kind transfer_card 'm460 cover compact Stone countable' | tee ../evidence/transfer.txt
-          python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local 'm460 residual closure joint test' | tee ../evidence/kernel.txt
-          i=0
-          for q in 'relative pseudocharacter of a closed subset in a compact space' 'finite intersection compact family has empty intersection' 'countable tightness complete accumulation free sequence' 'clopen traces compact separation Boolean algebra cofinality' 'compact closed map projection closed graph upper semicontinuous' 'compact decreasing intersection finite subcover' 'closed compact set disjoint clopen separation'; do
-            i=$((i+1))
-            echo "QUERY $i: $q"
-            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 8 "$q" | tee "../evidence/mathlib-$i.txt"
-            python3 research/BookTheoremLibrary/catalog.py --limit 8 "$q" | tee "../evidence/all-$i.txt"
-          done
-          for i in 1 2; do
-            node research/BridgeProIntake.mjs "../investigation/research/M460Incidence$i.json" | tee "../evidence/incidence-$i.json"
-          done
-          for q in 'discrete free sequence prefix closure open cover' 'closure_union' 'isClosedMap_fst_of_compactSpace' 'exists_subset_nhds_of_compactSpace' 'countable_iUnion' 'closed subset of compact clopen separation'; do
-            echo "FOLLOWUP QUERY: $q"
-            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 5 "$q"
-            python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
-          done | tee ../evidence/followup.txt
-          node research/BridgeCompositional.mjs 'If a countably tight Hausdorff omega-1-Lindelof space has an open cover with no countable subcover, then some countable discrete subset has closure with no countable subcover from that cover.' | tee ../evidence/followup-reader.json
+          for q in 'm460 free sequence tail core negative cover rank' 'occupied support cozero separation sigma compact intermediary' 'clopen separating compact sets zero set Stone space' 'increasing open cover omega one Lindelof compact stages'; do
+            echo "QUERY: $q"
+            python3 research/BookTheoremLibrary/catalog.py --limit 6 "$q"
+            for kind in project_statement kernel_replayed_local mathlib; do
+              echo "KIND: $kind"
+              python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 6 "$q"
+            done
+          done | tee ../evidence/cozero-search.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
