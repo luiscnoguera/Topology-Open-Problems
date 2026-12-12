@@ -1,0 +1,31 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "V-left",
+    "V-right"
+  ],
+  "rows": [
+    {
+      "id": "one-cozero-for-two-patches",
+      "actual": [],
+      "proxy": [
+        "V-left",
+        "V-right"
+      ],
+      "steps": [
+        {
+          "id": "contains-left",
+          "hits": [
+            "V-left"
+          ]
+        },
+        {
+          "id": "contains-right",
+          "hits": [
+            "V-right"
+          ]
+        }
+      ]
+    }
+  ]
+}

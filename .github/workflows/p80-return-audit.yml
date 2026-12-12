@@ -1,0 +1,68 @@
+name: P80 return-patch verification
+on:
+  push:
+    branches: [research-function-space-transfers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2143b1201108b4ce030368843a685f49de327736
+          path: detector-checkout
+      - name: Install pinned Lean and mathlib
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+          git rev-parse HEAD
+          git -C detector-checkout rev-parse HEAD
+      - name: Compile exact project topology bridge
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean > p80-dependency.log
+      - name: Compile and audit P80 with independent terms
+        run: |
+          set -euo pipefail
+          git hash-object research/P80ReturnPatches.lean
+          lake env lean -DwarningAsError=true research/P80ReturnPatches.lean | tee p80-axioms.log
+          python - <<'PY'
+          import re
+          s = open('p80-axioms.log').read()
+          for n in ['returnCover_iff_image_compact','qreturn_iff_local','finite_patch_recovery','generators_of_qreturn','qreturn_of_clopen_lifts','discrete_source','generators_iff_presentation','cozero_saturated','cozero_preimage','cozero_cutoff','positive_threshold','generators_of_compresses','compresses_of_generators','P80_book']:
+              m = re.search(r"'P80Return\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
+      - name: Real detector catalogue and trusted goals
+        if: always()
+        run: |
+          set -euo pipefail
+          for q in "real reflection cozero continuous maps" "cozero preimage open real distance complement" "compact image continuous map finite union" "discrete topology regular locally compact source sum" "Scott topology compact family directed union" "ultrafilter compactness finite subcover"; do
+            echo "QUERY: $q"
+            python3 detector-checkout/research/BookTheoremLibrary/catalog.py --limit 5 -- "$q"
+          done | tee p80-catalogue.log
+          for f in research/P80Return*Goal.lean; do
+            echo "GOAL: $f" | tee -a p80-detector.log
+            set +e
+            node detector-checkout/research/BridgeProIntake.mjs --lean-goal "$f" 2>&1 | tee -a p80-detector.log
+            code=${PIPESTATUS[0]}
+            set -e
+            echo "EXIT: $code" | tee -a p80-detector.log
+          done
+          node detector-checkout/research/BridgeIncidence.mjs research/P80ReturnIncidence.json | tee p80-incidence.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p80-return-research-logs
+          path: p80-*.log
