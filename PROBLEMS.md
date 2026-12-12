@@ -134,6 +134,13 @@ P8 and P9 general characterization clauses have no separate marginal ID; track t
 
 ---
 
+## Chapter 4 — Liu–Tanaka: special networks
+
+| Repo ID | Printed location | Exact scope | Status |
+|---|---|---|---|
+| P82 | p.24, Problem 1, margin 82 | Compact-covering s-representation of a Fréchet quotient s-image of a metric space | SOLVED IN ZFC — affirmative by [essential covers](solved/P82-P83/P82-ESSENTIAL.md); written proof, Lean core |
+| P83 | p.24, Problem 2, margin 83 | Point-countable cs* from a point-countable k-network and absence of a closed uncountable sequential fan in a Fréchet space | SOLVED IN ZFC — [column counterexample](solved/P82-P83/P83-COLUMNS.md); written proof, Lean core |
+
 # Problem registry — initial literature audit
 
 Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](https://www.sciencedirect.com/book/9780444522085/open-problems-in-topology-ii). Descriptions are short original paraphrases, not transcriptions. IDs beginning P are book-wide numbers where verified. Chapter-qualified labels are local registry IDs, not asserted book numbers.

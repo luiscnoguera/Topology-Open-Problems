@@ -4,7 +4,7 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 25 project resolutions, 23 external decisions, and 1,565 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 27 project resolutions, 23 external decisions, and 1,563 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -35,6 +35,8 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
 | [P72](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — point-countable type | Affirmative in ZFC: the sequential fan is real-harmonic but not of point-countable type. |
 | [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
+| [P82](solved/P82-P83/P82-ESSENTIAL.md) — compact-covering s-images | Affirmative in ZFC via essential finite neighborhood covers. |
+| [P83](solved/P82-P83/P83-COLUMNS.md) — point-countable cs*-networks | Negative in ZFC: a Fréchet column space without the uncountable fan. |
 
 ## Solutions from the literature
 

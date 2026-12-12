@@ -25,6 +25,8 @@
 | [P49 — restricted Niemytzki planes](../P49/README.md) | Property (a) iff the real boundary is a Δ-set; complete written proof in ZFC | [Seven tangent-score and recovery declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947639865) |
 | [P72 — point-countable type](../P72-P73/README.md) | ZFC witness: the real-harmonic sequential fan has no compact neighborhood carrier of countable outer character at its vertex | Written proof; [Lean core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48995246123) |
 | [P73 — q-spaces](../P72-P73/README.md) | ZFC witness: the same fan is not a q-space | Written proof; [Lean core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48995246123) |
+| [P82 — compact-covering s-images](../P82-P83/P82-ESSENTIAL.md) | Affirmative in ZFC through point-countable essential covers and compact refinement | Complete written proof; [Lean core and independent review](../P82-P83/README.md) |
+| [P83 — point-countable cs*-networks](../P82-P83/P83-COLUMNS.md) | Negative in ZFC via a Fréchet column space without any uncountable sequential fan subspace | Complete written proof; [Lean core and independent review](../P82-P83/README.md) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
