@@ -24,6 +24,8 @@ We study the problems in *Open Problems in Topology II* (edited by Elliott Pearl
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
+| [P56](solved/P56/README.md) — given-class test spaces | Exact characterization by mutual saturation and cofinal bad profiles, for both splitting and admissibility. Arbitrary fixed Y,Z; Lean book-level equivalence. |
+| [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. |
 
 ### Solutions from the literature
 

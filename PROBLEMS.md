@@ -103,8 +103,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P53 | 16 | 1 | Natural topology description | EXAMINED — literature lead 2008; characterization not established |
 | P54 | 16 | 2 regular | Natural regularity | EXAMINED — unknown |
 | P55 | 16 | 2 Tychonoff | Natural complete regularity + T1 | EXAMINED — unknown |
-| P56 | 16 | 3 | Single test space vs given class | EXAMINED — unknown |
-| P57 | 17 | 4 | Single test space vs all spaces | EXAMINED — unknown |
+| P56 | 16 | 3 | Single test space vs given class | COMPLETE CERTIFICATE CHARACTERIZATION — mutual saturation and cofinal bad profiles; Lean P56_book; arbitrary fixed Y,Z, both predicates, no separation assumptions. [Proof](solved/P56/README.md), [candidate CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); independent review pending |
+| P57 | 17 | 4 | Single test space vs all spaces | COMPLETE CERTIFICATE CHARACTERIZATION — rectangular FIP saturation and centered-filter witnesses; Lean P57_book; arbitrary fixed Y,Z, both predicates, no separation assumptions. [Proof](solved/P57/README.md), [candidate CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); independent review pending |
 | P58 | 17 | 5 | Class membership of greatest splitting space | EXAMINED — unknown |
 | P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
 | P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |

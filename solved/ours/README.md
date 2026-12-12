@@ -16,6 +16,8 @@
 | [P20](../P20/README.md) | Affirmative in ZFC, combining two published results | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | [Ch. 49, Q5.3](../Ch49-Q5.3/README.md) | Complete reformulation of fidelity and persistence under incomplete prototype information | [Proof materials](../Ch49-Q5.3/README.md#8-proof-materials) |
 | [Ch. 49, Q5.5](../Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius and effective branch certificates; sharp adaptive reconstruction example | Written proof and Lean core; [materials](../Ch49-Q5.5/README.md#appendix) |
+| [P56 — given-class test spaces](../P56/README.md) | Necessary and sufficient certificate characterization, both splitting and admissibility | [Lean P56_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
+| [P57 — universal test spaces](../P57/README.md) | Necessary and sufficient rectangle and centered-filter characterization | [Lean P57_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
