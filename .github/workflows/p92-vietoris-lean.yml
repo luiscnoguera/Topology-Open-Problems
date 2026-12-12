@@ -1,0 +1,41 @@
+name: P92 Vietoris fiber recovery
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/VietorisFiberRecovery.lean','.github/workflows/p92-vietoris-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact source and named axiom audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/VietorisFiberRecovery.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity BaireIncidenceRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/VietorisFiberRecovery.lean | tee audit.log
+          python - <<'PY'
+          import re
+          expected=set("fiber_vietoris_open fiber_contained_closed weak_compact_seqcompact stationary_upper_eventual saturated_stationary_core transport_window_hit transport_stationary_envelopes".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open("audit.log").read())
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"VietorisFiberRecovery."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print(n,a)
+          print("EXACT VIETORIS AUDIT PASSED",len(rows))
+          PY
