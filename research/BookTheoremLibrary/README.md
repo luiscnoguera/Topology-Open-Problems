@@ -116,3 +116,37 @@ negative-cover and rank modules. Those formal signatures are searchable
 with `--kind kernel_replayed_local`. To attach such a replay in a later
 build, pass `--formal-replay /path/to/verified.json`; the packer checks each
 source blob against its recorded Git revision.
+
+## OpenAI Math: December 12, 2026
+
+The published external research layer comes from the
+[pinned December 12 release](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026).
+It includes all 12 new preprints across families 382 (transcendence),
+383 (Diophantine problems) and 384 (Dedekind zeta functions).
+Each article card records a paraphrased mathematical statement, the official
+PDF proof and theorem/page locator, and a scoped list of official Lean
+material when the publisher identifies any for that claim. The external layer
+does not redistribute the manuscripts or import them as detector axioms.
+
+- \`openai_preprint_claim\`: a statement as reported in an OpenAI preprint.
+- \`openai_comparator_statement\`: a linked challenge statement or range, not the Lean proof.
+- \`openai_proof_artifact\`: a source declaration linked to the matching
+  Comparator configuration by OpenAI's formalization catalogue. An axiom
+  allowance in the configuration is not an audit outcome.
+
+The [family comparison notes and article index](OpenAI-December-2026.md)
+record coverage limits. Neither these claims nor the external Lean proofs
+were independently checked in this project. Source hashes in the
+[structured catalogue](openai-dec2026.json.gz) identify retrieved PDFs and
+proof files at the pinned revision.
+
+\`\`\`sh
+python3 research/BookTheoremLibrary/catalog.py --kind openai_math 'effective abc'
+python3 research/BookTheoremLibrary/catalog.py --kind openai_preprint_claim 'Dedekind zeta critical line'
+python3 research/BookTheoremLibrary/catalog.py --kind openai_proof_artifact 'Schanuel'
+\`\`\`
+
+The external records are available automatically to the existing detector
+search. They remain lexical leads, not executable premises. To reproduce
+ingestion, run \`build_openai_dec2026.py --cache <directory>\` with Python
+and PyYAML. Search uses the checked-in catalogue without a network request.

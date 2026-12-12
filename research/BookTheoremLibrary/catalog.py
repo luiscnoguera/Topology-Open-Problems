@@ -208,6 +208,10 @@ def library_entries(index):
         yield from load(e["name"] for e in manifest["files"])
         if formal:=manifest.get("formal_replay"):
             yield from readjson(index/formal["name"])
+    oai=index/"openai-dec2026.json.gz"
+    if oai.exists():
+        with gzip.open(oai,"rt",encoding="utf8") as stream: yield from json.load(stream)["records"]
+
 
 
 
@@ -232,20 +236,26 @@ def search_many(index,queries,kind=None,chapter=None,limit=12):
     priority={"kernel_replayed_local":0,"kernel_audit_matched":0,
               "project_archived_answer":1,"project_reviewed_partial_statement":1,
               "project_reviewed_derived_characterization":1,"mathlib_imported_theorem":2,
-              "project_open_statement":4}
+              "openai_preprint_claim":2,"openai_comparator_statement":3,
+              "openai_proof_artifact":4,"project_open_statement":4}
     for e in library_entries(index):
         if kind and kind not in (e["k"], e.get("status")):continue
         if chapter and e.get("ch")!=chapter:continue
         h=e.get("n",e.get("label","")); htok=tokens(h)
-        fields=tokens(" ".join([h,e.get("s",""),e.get("f",""),e.get("title","")," ".join(e.get("p",[]))]))
+        fields=tokens(" ".join([h,e.get("s",""),e.get("f",""),e.get("title","")," ".join(e.get("p",[])),
+                               e.get("publisher",""),e.get("keywords",""), e.get("artifact","")]))
         scores={i:1 for i in empty}
         for t in fields:
             for i in query_postings.get(t,()):
                 scores[i]=scores.get(i,0)+1+3*(t in htok)
         if scores:
-            src=e.get("repo",REPO)+"/blob/"+e["r"]+"/"+e["f"]+"#L"+str(e["l"]) if "r" in e else "draft PDF p. "+str(e["pdf_page"])
-            if e.get("end",0)>e.get("l",0) and "r" in e:
-                src += "-L"+str(e["end"])
+            if "source_url" in e:
+                src=e["source_url"]
+            elif "r" in e:
+                src=e.get("repo",REPO)+"/blob/"+e["r"]+"/"+e["f"]+"#L"+str(e["l"])
+                if e.get("end",0)>e.get("l",0): src += "-L"+str(e["end"])
+            else:
+                src="draft PDF p. "+str(e["pdf_page"])
             lab=e.get('status',e['k'])
             for i,score in scores.items():
                 found[i].append((-score,priority.get(lab,2),h,src,lab,

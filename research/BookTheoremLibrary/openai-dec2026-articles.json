@@ -1,0 +1,164 @@
+[
+  {
+    "family": 382,
+    "slug": "Arithmetic-tensor-geometry",
+    "title": "Arithmetic tensor geometry",
+    "paper_locator": "Theorem 1.1 and Corollary 1.2",
+    "pdf_page": 2,
+    "statement": "For distributed planar tensors, a spectral-functional lower bound controls the cost of approximating tensor powers. Under the paper's Euclidean and divisibility error hypotheses, some local-map wire summand has cost at least n times the target cost minus o(n).",
+    "keywords": "Strassen spectrum; planar cut ranks; dyadic precision; Euclidean norm; distributed communication",
+    "formal_scope": "The family documentation explicitly excludes general tensor bounds from Comparator coverage.",
+    "challenge_names": []
+  },
+  {
+    "family": 382,
+    "slug": "Adelic-comparison-for-tensors-and-Hodge-filtrations",
+    "title": "Adelic comparison for tensors and Hodge filtrations",
+    "paper_locator": "Theorem A.1; Hodge comparison under §H1",
+    "pdf_page": 6,
+    "statement": "For a totally imaginary number field the paper relates local tensor functionals to a global additive functional, with a height bound for the weighted expected discrepancy. Under the Hodge comparison hypotheses, one pair of embeddings at each scale works simultaneously for a bounded test list.",
+    "keywords": "product formula; tensor functionals; logarithmic height; polarized weight-zero variations; nonprincipal ultrafilter",
+    "formal_scope": "The family documentation does not include the general adelic tensor or Hodge comparison results in Comparator.",
+    "challenge_names": []
+  },
+  {
+    "family": 382,
+    "slug": "Monodromy-and-algebraic-relations-among-periods",
+    "title": "Monodromy and algebraic relations among periods",
+    "paper_locator": "Introduction: orbit bound and elliptic-curve application",
+    "pdf_page": 1,
+    "statement": "For compatible period systems built from smooth quasi-projective cohomology and Tate lines, the paper claims polynomial relations over the algebraic numbers persist on the connected 2-adic monodromy orbit in Betti coordinates. It gives a transcendence-degree bound and claims independence of the two periods and two quasiperiods of an elliptic curve with no geometric CM.",
+    "keywords": "Betti de Rham comparison; period matrices; orbit dimension; compatible relative cohomology; elliptic curves",
+    "formal_scope": "The family documentation explicitly excludes the monodromy theorem from Comparator coverage.",
+    "challenge_names": []
+  },
+  {
+    "family": 382,
+    "slug": "Schanuels-conjecture",
+    "title": "Schanuel's conjecture",
+    "paper_locator": "Theorem 1.1; Corollaries 1.2–1.4",
+    "pdf_page": 1,
+    "statement": "For z₁,…,zₙ in ℂ, the transcendence degree over ℚ of ℚ(z₁,…,zₙ,exp z₁,…,exp zₙ) is at least the rank of their ℚ-span. The paper draws consequences for constants, four exponentials, and decidability of the real exponential field.",
+    "keywords": "algebraic independence; exponential differentials; logarithms; periods; Macintyre Wilkie; Tarski",
+    "formal_scope": "The linked Comparator targets include complex Schanuel and selected consequences. The family documentation explicitly excludes decidability of the real exponential field.",
+    "challenge_names": [
+      "Schanuel",
+      "SchanuelDiscrepancies",
+      "AlgebraicIndependenceEPi",
+      "AlgebraicIndependenceExpPi",
+      "FourExponentials",
+      "ComplexFourExponentials",
+      "ComplexLogarithms"
+    ]
+  },
+  {
+    "family": 382,
+    "slug": "The-Mumford-Tate-conjecture-for-abelian-varieties",
+    "title": "The Mumford–Tate conjecture for abelian varieties",
+    "paper_locator": "Theorems 1.1–1.2",
+    "pdf_page": 1,
+    "statement": "For abelian varieties over number fields the manuscript asserts the identity component of ℓ-adic algebraic monodromy is the ℚℓ form of the Mumford–Tate group, for every ℓ. It also gives a period-transcendence claim and a 1-motive extension.",
+    "keywords": "abelian variety; Hodge classes; monodromy; Mumford Tate groups; periods; 1-motives",
+    "formal_scope": "The family documentation explicitly excludes the abelian-variety Mumford–Tate conjecture from Comparator coverage.",
+    "challenge_names": []
+  },
+  {
+    "family": 382,
+    "slug": "Algebraic-independence-of-odd-zeta-values",
+    "title": "Algebraic independence of odd zeta values",
+    "paper_locator": "Theorems 1.1–1.2",
+    "pdf_page": 1,
+    "statement": "The manuscript asserts joint algebraic independence of π and ζ(2k+1) for all k≥1 over the algebraic numbers. It also asserts the Hoffman words in 2 and 3 form a basis of the multiple-zeta algebra over ℚ and its algebraic closure, giving Zagier's weight dimensions.",
+    "keywords": "Hoffman basis; multiple zeta values; Zagier dimension; iterated integrals; mixed Tate",
+    "formal_scope": "Comparator lists the independence, Hoffman basis and Zagier-dimension statements.",
+    "challenge_names": [
+      "HoffmanBasis",
+      "ZagierMZV",
+      "RiemannZetaValues"
+    ]
+  },
+  {
+    "family": 382,
+    "slug": "The-conjectures-of-Leopoldt-and-Gross-Kuzmin",
+    "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+    "paper_locator": "Theorems 1.1–1.2; Corollary 1.3",
+    "pdf_page": 1,
+    "statement": "The manuscript asserts algebraic independence of ℚ-linearly independent normalized p-adic logarithms of algebraic numbers and gives the regulator-rank consequences of Leopoldt and Gross–Kuz’min for all number fields and primes.",
+    "keywords": "local norm logarithms; S-units; p-adic four exponentials; Gross leading term; Artin representations",
+    "formal_scope": "The family documentation lists the logarithm and rank claims but explicitly excludes Gross's leading-term formula from Comparator coverage.",
+    "challenge_names": [
+      "PadicLogarithms"
+    ]
+  },
+  {
+    "family": 382,
+    "slug": "The-p-adic-Schanuel-conjecture",
+    "title": "The p-adic Schanuel conjecture",
+    "paper_locator": "Theorems A and B",
+    "pdf_page": 1,
+    "statement": "For every prime p, a tuple in the open convergence disc of expₚ has transcendence degree, together with its expₚ values, at least its ℚ-linear rank. A separate paper result relates actual degree to the local dimension of an exponential-graph intersection.",
+    "keywords": "Cp; p-adic exponential; rational rank; local analytic dimension",
+    "formal_scope": "The p-adic rank claim is linked; the family documentation explicitly excludes the local-dimension formula from Comparator coverage.",
+    "challenge_names": [
+      "PadicSchanuel"
+    ]
+  },
+  {
+    "family": 383,
+    "slug": "The-abc-conjecture",
+    "title": "The abc conjecture",
+    "paper_locator": "Theorem A; Theorems B–D",
+    "pdf_page": 1,
+    "statement": "For coprime positive a+b=c and each ε>0, Theorem A gives c≤max(tow₆(10¹⁵(1+⌈1/ε⌉)),rad(abc)^(1+ε)), where tow₀(t)=t and towⱼ₊₁(t)=2^towⱼ(t). For rational ε>0 the least uniform multiplier of rad(abc)^(1+ε) is claimed computable. The manuscript also gives bounds over fixed number fields.",
+    "keywords": "Masser Oesterle; explicit abc bound; primitive recursive; effective threshold; root discriminant; radical",
+    "formal_scope": "The configured challenge records are external evidence; no local compilation, axiom audit, or equivalence check to the PDF was performed.",
+    "challenge_names": [
+      "ClassicalABC",
+      "EffectiveABC",
+      "SharpHigherABC",
+      "MinimalFourTermException"
+    ]
+  },
+  {
+    "family": 383,
+    "slug": "Vojtas-conjecture-and-strong-Bombieri-Lang",
+    "title": "Vojta's conjecture and strong Bombieri–Lang",
+    "paper_locator": "Theorems A–C",
+    "pdf_page": 2,
+    "statement": "For bounded-degree points on smooth proper integral varieties over number fields with normal-crossings boundary, the manuscript gives an effective truncated height inequality outside a computed proper closed exceptional locus. It claims geometric Lang and strong Bombieri–Lang over finitely generated characteristic-zero fields, and finiteness of integral sections outside the exceptional locus.",
+    "keywords": "truncated counting; logarithmic root discriminant; log general type; ample height; rational points; exceptional set",
+    "formal_scope": "The family documentation notes that its formal finiteness statement does not give a bound for curves depending only on genus and the number field.",
+    "challenge_names": [
+      "TruncatedVojta",
+      "EffectiveVojta",
+      "UnboundedVojta"
+    ]
+  },
+  {
+    "family": 383,
+    "slug": "Effective-Zilber-Pink-for-mixed-Shimura-varieties",
+    "title": "Effective Zilber–Pink for mixed Shimura varieties",
+    "paper_locator": "Theorems 1.1–1.2",
+    "pdf_page": 1,
+    "statement": "For a fixed projective immersion of a complex mixed Shimura variety, the total degree of all optimal subvarieties of an irreducible locally closed Y is asserted to admit a recursive bound in deg Y. For algebraic input on a connected canonical model at congruence level, the paper gives a procedure listing optima, defects and special closures, including reducible input.",
+    "keywords": "unlikely intersections; mixed Shimura; optimal subvarieties; defect; degree; effective enumeration",
+    "formal_scope": "Two Comparator statements address the total degree bound and listing problem.",
+    "challenge_names": [
+      "EffectiveZilberPink"
+    ]
+  },
+  {
+    "family": 384,
+    "slug": "The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions",
+    "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+    "paper_locator": "Theorem 1.1 and Corollary 1.2",
+    "pdf_page": 1,
+    "statement": "For every number field K, any zero of the analytic continuation of ζ_K(s) with 0<Re(s)<1 has Re(s)=1/2. For finite-order Hecke characters, strip zeros lie on the line, and for Artin L-functions the asserted strip statement concerns locations of both zeros and poles, not unconditional holomorphy of every Artin L-function.",
+    "keywords": "Riemann hypothesis; GRH; critical line; primitive Dirichlet characters; number field; analytic continuation",
+    "formal_scope": "Linked external formal claims include the Dedekind and classical cases, Dirichlet GRH, and Hecke/Artin strip statements.",
+    "challenge_names": [
+      "ExtendedRiemannHypothesis",
+      "HeckeArtin"
+    ]
+  }
+]
