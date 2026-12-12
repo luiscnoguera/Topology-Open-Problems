@@ -35,7 +35,7 @@ const controls = [
  ['If K is S-harmonic and completelyRegularT1Reflection(K) and S has a path with observable endpoints, must K be consonant?', 'conditional'],
  ['If K is S-harmonic and completelyRegularT1Reflection(S) and S has a path with observable endpoints, must K be consonant?', 'open-premises'],
  ['Does every k-semi-stratifiable space have a sigma-closure-preserving k-network?', 'no-catalogue-route'],
- ['Is a k-space with a sigma-HCP k-network exactly a closed image of a g-metrizable space?', 'no-catalogue-route','no-catalogue-route','no-catalogue-route'],
+ ['Is a k-space with a sigma-HCP k-network exactly a closed image of a g-metrizable space?', 'no-catalogue-route','conditional','conditional'],
  ['If owns(BridgeWitness1,A), then hasPointCountableCsStarNetwork(BridgeWitness1).', 'unsupported-intake'],
  ['Let W be an open and closed image of a weakly first-countable space N; also consider the case where W is compact. Must W be weakly first-countable?', 'unsupported-intake'],
  ['For arbitrary U and regular V, must the Isbell topology on C(U,V) be regular?', 'open-premises'],

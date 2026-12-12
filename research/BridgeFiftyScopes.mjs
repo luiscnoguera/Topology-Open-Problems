@@ -30,6 +30,8 @@ export const cards = [
   card('P68.genericPoint',['T1(Z)','publishedBaireNonconcordance(Examples)'],'notUniversalConcordanceDetector(Z)','written and audited transfer; the published premise is explicit',relational+'P68GenericPoint.md'),
   card('P77.realMetric',['metrizable(X)','concordantFor(X,Real)','jordanMetricImplication(Real)'],'concordant(X)','audited transfer with published premise explicit',relational+'P77MetricConcordance.md'),
   card('P4.cozero',['separatesByCountableCozeroFamilies(X)'],'cleavableOverSeparableMetric(X)','published criterion, Bennett–Byerly–Lutzer Prop. 4.1','https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf'),
+  card('P88.paracompact',['paracompact(X)','sigmaLocallyCountableKNetwork(X)'],'alephSpace(X)','published sufficient case stated immediately before Problem 7','https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=39'),
+  card('P89.locallyFinite',['kSpace(X)','noClosedCountableSequentialFan(X)','sigmaLocallyFiniteKNetwork(X)'],'sigmaLocallyCountableWeakBase(X)','published sufficient case stated immediately after Problem 8(1)','https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=39'),
   prose('P60.pairShrink',['regularTarget(Z)','localScottPairShrink(X)'],'isbellRegular(X,Z)'),
   prose('P74.observablePath',['harmonicFor(Y,Z)','completelyRegularT1Reflection(Y)','pathWithObservableEndpoints(Z)'],'consonant(Y)'),
   prose('P91.compactRecovery',['allCompactHausdorffWFCFirstCountable(Spaces)'],'allHausdorffWFCWeakBasesAreKNetworks(Spaces)'),
@@ -56,6 +58,8 @@ const table = {
   P85:[network('HCP layer toward Lasnev','hcp(A)',['frechet(X)','M3(X)','hasPointCountableKNetwork(X)'],'An HCP family is only one component; still need the appropriate closed k-network and the Lasnev criterion.')],
   P86:[network('compact-finite to HCP component','hcp(A)',['kClosedTest(X)','hasSigmaHCPKNetwork(X)'],'Stronger construction hypothesis for a specific family. Does not give either whole implication of the equivalence.')],
   P87:[network('closure-preserving layer','closurePreserving(A)',['kSemiStratifiable(X)'],'A single layer, not a sigma-closure-preserving k-network.')],
+  P88:[C('paracompact supplement','special-case','alephSpace(X)',['kSpace(X)','kSemiStratifiable(X)','sigmaLocallyCountableKNetwork(X)'],['paracompact(X)'],'The chapter states this sufficient condition. Do not infer paracompactness from k-semistratifiability.')],
+  P89:[C('sigma-locally finite supplement','special-case','sigmaLocallyCountableWeakBase(X)',['kSpace(X)','sigmaLocallyCountableKNetwork(X)','noClosedCountableSequentialFan(X)'],['sigmaLocallyFiniteKNetwork(X)'],'The chapter states this positive subcase. The original question assumes only sigma-local countability.')],
   P90:[
     C('weak-base layer','component','closurePreserving(B)',['kClosedTest(X)','alephSpace(X)'],['ownedFamily(B,X)','closedMembers(B)','compactFinite(B)'],'B must come from the weak-base construction. The rule does not turn a k-network into a weak base.')
   ],

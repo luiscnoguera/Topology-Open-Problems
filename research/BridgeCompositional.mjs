@@ -32,7 +32,7 @@ const vocabulary = {
   completelyMetrizable:['space'], pointCountableType:['space'], qSpace:['space'],
   cozeroSeparates:['space'], cleavableOverSeparableMetric:['space'], GOspace:['space'],
   countableNetwork:['space'], sigmaLocallyCountableKNetwork:['space'], sigmaLocallyCountableWeakBase:['space'],
-  sigmaHCPKNetwork:['space'], closedGMetrizableImage:['space'], kSemiStratifiable:['space'],
+  sequential:['space'], sigmaHCPKNetwork:['space'], closedGMetrizableImage:['space'], kSemiStratifiable:['space'],
   sigmaClosurePreservingKNetwork:['space'], sigmaClosurePreservingWeakBase:['space'], alephSpace:['space'],
   noClosedCountableSequentialFan:['space']
 };
@@ -221,6 +221,10 @@ const BUILTIN = [
   ['same-family.closed-k-network',['closedMembers($p)','kNetwork($p)'],'closedKNetwork($p)','definition'],
   ['compact-finite.hcp',['owns($x,$a)','kClosedTest($x)','closedMembers($a)','compactFinite($a)'],'hcp($a)','Network.compactFinite'],
   ['hcp.closure-preserving',['hcp($a)'],'closurePreserving($a)','Network.closurePreserving'],
+  ['lasnev.foged',['frechet($x)','sigmaHCPKNetwork($x)'],'lasnev($x)','Foged.printed'],
+  ['closed-gmetrizable-image.network',['closedGMetrizableImage($x)'],'sigmaHCPKNetwork($x)','Tanaka.printed'],
+  ['closed-gmetrizable-image.sequential',['closedGMetrizableImage($x)'],'sequential($x)','ClosedGMetrizable.sequential'],
+  ['sequential.k-space',['sequential($x)'],'kSpace($x)','Sequential.kspace'],
   ['network.k-space-test',['kSpace($x)'],'kClosedTest($x)','definition'],
   ['open-quotient',['openClosedSurjection($f,$x,$y)'],'quotient($f,$x,$y)','definition'],
   ['quotient.finite-boundary',['quotient($f,$x,$y)','weakFirstCountable($x)','T1($y)','finiteFiberBoundaries($f)'],'weakFirstCountable($y)','P92.boundaries'],
@@ -235,8 +239,14 @@ const BUILTIN = [
 export async function defaultKnowledge(){
   const {cards}=await import('./BridgeFiftyScopes.mjs');
   const def={source:'BridgeCompositional.md#elementary-rules',evidence:'elementary mathematical unpacking; no Lean replay'};
-  return {vocabulary,derivedOnly:['closedKNetwork','quotient','kClosedTest'],templates:BUILTIN.map(([id,hyps,out,origin])=>{
-    const ref=origin==='definition'?def:cards.find(c=>c.id===origin);
+  const newRefs={
+    'Foged.printed':{source:'https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=38',evidence:'Foged characterization as stated on printed p.25; not a new Lean replay'},
+    'Tanaka.printed':{source:'https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=39',evidence:'Tanaka [71] closed-image implication as stated on printed p.26; not a new Lean replay'},
+    'ClosedGMetrizable.sequential':{source:'BridgeProIntake.md#p86-reverse-direction',evidence:'written argument using the chapter definitions; not a Lean certificate'},
+    'Sequential.kspace':{source:'BridgeProIntake.md#p86-reverse-direction',evidence:'elementary compact sequence test; not a Lean certificate'},
+  };
+  return {vocabulary,frontierPredicates:['sigmaHCPKNetwork'],derivedOnly:['closedKNetwork','quotient','kClosedTest'],templates:BUILTIN.map(([id,hyps,out,origin])=>{
+    const ref=origin==='definition'?def:(newRefs[origin]??cards.find(c=>c.id===origin));
     if(!ref) throw Error('Missing source: '+origin);
     const anchors=id.startsWith('quotient.') ? [{premise:0,alternates:['openClosedSurjection']}] :
       ['closed-network.tail','compact-finite.hcp'].includes(id) ? [{premise:0,alternates:[]}] : [];
@@ -269,7 +279,7 @@ function templatesChecked(templates,vocab){
 
 class ScopeError extends Error {}
 
-export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[]}){
+export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],frontierPredicates=[]}){
   if(!Array.isArray(cases)||!cases.length||cases.length>12)throw Error('Invalid case count');
   const rules=templatesChecked(templates,vocab);
   return cases.map(({goal,premises,direction='forward',alternative=1})=>{
@@ -333,7 +343,7 @@ export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[]}){
       }
     }
     const outs=new Set([...instantiated.values()].map(r=>r.out));
-    const askable=[...visited.keys()].filter(a=>a!==goal.repr&&!known.has(a)&&!denied.has(a)&&!outs.has(a)&&!derivedOnly.includes(visited.get(a).pred));
+    const askable=[...visited.keys()].filter(a=>a!==goal.repr&&!known.has(a)&&!denied.has(a)&&(!outs.has(a)||frontierPredicates.includes(visited.get(a).pred))&&!derivedOnly.includes(visited.get(a).pred));
     if(askable.length>12) return {direction,alternative,state:'search-limit',reason:'open-premise limit',goal:goal.repr};
     const facts=premises.map(p=>({atom:p.repr,status:p.negative?'refuted':'assumed',source:'Parsed input clause'}));
     const [result]=runScoped({cases:[{label:direction+' '+alternative,scope:'original-implication',goal:goal.repr,facts,askable}]},[...instantiated.values()]);
