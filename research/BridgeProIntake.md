@@ -55,3 +55,63 @@ The standard catalogue also searches the pinned Mathlib and project supplement
 described in [BookTheoremLibrary](BookTheoremLibrary/README.md). The runner
 batches both directions for every row into one catalogue process; entries and
 theorem types retrieved from it remain lexical suggestions.
+
+## Goal-directed Lean proof search
+
+The original intake and `--summary` are unchanged. When a subgoal has been
+written as a Lean type, the same entry point can search for a proof:
+
+```sh
+# Run from a Lake workspace with cached Mathlib for Lean 4.19.0.
+node /path/to/Topology-Open-Problems/research/BridgeProIntake.mjs \
+  --lean-goal /path/to/trusted-goals.lean
+```
+
+Use only trusted local Lean files: this command compiles Lean code and must
+not feed manuscripts, retrieved records or arbitrary remote text to Lean.
+The file is appended to the built-in Mathlib imports. Give the exact
+hypotheses and the conclusion, then use `by show_term bridge_search`:
+
+```lean
+open Set
+theorem connected_image {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    {f : X → Y} {s : Set X} (hs : IsConnected s) (hc : Continuous f) :
+    IsConnected (f '' s) := by show_term bridge_search
+#print axioms connected_image
+```
+
+The search reads the actual elaborated conclusion and considers imported
+theorems from selected Mathlib topology, analysis, order, set and logic
+modules. It ranks theorems with the same result head using overlap of result
+constants and the heads of the local hypotheses. Rank is a heuristic; Lean
+must actually match the spaces, maps and sets and discharge every premise.
+It first tries a single theorem and the local hypotheses. It then tries
+short compositions with a small reviewed set of general premise adapters,
+such as global continuity implying continuity on a set. The search has a
+candidate and depth budget. It invents neither new hypotheses nor types.
+
+Successful proof terms must not contain unresolved metavariables or use
+axioms outside `propext`, `Classical.choice`, and `Quot.sound`. A failed
+search can report an actual obligation left by a Lean application; that is
+only one possible next step and not a claim that the statement is false.
+This mode deliberately requires a typed goal: it does not translate an
+open problem from prose into Lean, and it does not import external preprint
+claims into the trusted theorem environment.
+
+[Trusted replay cases](BridgeGoalReplay.lean) include classical statements
+and controls with missing assumptions or assumptions on the wrong object.
+
+On the same seven typed classical goals used in the lexical pilot, the
+first five lexical hits gave two direct proofs. Conclusion-directed search
+found six proofs: five used a single theorem and one composed
+`IsConnected.image` with `Continuous.continuousOn`. In all six cases the
+main theorem was ranked first. Two additional positive controls (density
+under enlargement and compactness of a product) also passed, as did the
+four negative controls. No claim of a solved open problem is made.
+
+The generated [explicit proof terms](BridgeGoalProofTerms.lean) can be
+compiled on their own with warnings as errors, without the search tactic:
+
+```sh
+lake env lean -DwarningAsError=true /path/to/research/BridgeGoalProofTerms.lean
+```

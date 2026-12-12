@@ -112,13 +112,22 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),brief=args.includes('--summary');
-  const file=args.find(a=>a!=='--summary')??new URL('./BridgeProRegister.json',import.meta.url);
-  const input=read(file);
-  if(input?.schema==='bridge-incidence.v1'){
-    if(brief) throw Error('--summary applies only to the fifty-question cohort');
-    console.log(JSON.stringify(auditIncidence(input),null,2));
+  if(args[0]==='--lean-goal'){
+    if(args.length!==2) throw Error('Usage: BridgeProIntake.mjs --lean-goal path/to/trusted-goals.lean');
+    const {runBridgeGoalFile}=await import('./BridgeGoalSearch.mjs');
+    const r=runBridgeGoalFile(args[1]);
+    process.stdout.write(r.stdout);
+    process.stderr.write(r.stderr);
+    process.exitCode=r.status;
   }else{
-    const run=await runProCohort(input);
-    console.log(JSON.stringify(brief?run.summary:run,null,2));
+    const file=args.find(a=>a!=='--summary')??new URL('./BridgeProRegister.json',import.meta.url);
+    const input=read(file);
+    if(input?.schema==='bridge-incidence.v1'){
+      if(brief) throw Error('--summary applies only to the fifty-question cohort');
+      console.log(JSON.stringify(auditIncidence(input),null,2));
+    }else{
+      const run=await runProCohort(input);
+      console.log(JSON.stringify(brief?run.summary:run,null,2));
+    }
   }
 }
