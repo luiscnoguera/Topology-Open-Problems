@@ -15,6 +15,12 @@ jobs:
             count: 2
           - file: NetworkRecovery
             count: 2
+          - file: FiberRecovery
+            count: 2
+          - file: SeparatorRecovery
+            count: 2
+          - file: IsbellRecovery
+            count: 3
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,7 +43,7 @@ jobs:
           python - "${{ matrix.count }}" <<'PY'
           import re,sys
           s=open('audit.txt').read()
-          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s) + [""]*s.count("does not depend on any axioms")
           assert len(rows)==int(sys.argv[1]), (len(rows),sys.argv[1])
           for row in rows:
               assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, row
