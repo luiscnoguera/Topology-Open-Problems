@@ -23,6 +23,10 @@ jobs:
             count: 3
           - file: TargetRecovery
             count: 4
+          - file: IsolatedLiftRecovery
+            count: 2
+          - file: BoundaryKernel
+            count: 2
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,6 +44,10 @@ jobs:
           mkdir -p .lake/build/lib/lean
           if [ "${{ matrix.file }}" = ClassRecovery ] || [ "${{ matrix.file }}" = TargetRecovery ]; then
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean
+          fi
+          if [ "${{ matrix.file }}" = IsolatedLiftRecovery ]; then
+            lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P91P92WeakBases.olean research/P91P92WeakBases.lean
+            lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P92FiniteLiftCompression.olean research/P92FiniteLiftCompression.lean
           fi
           lake env lean -DwarningAsError=true research/${{ matrix.file }}.lean | tee audit.txt
           python - "${{ matrix.count }}" <<'PY'
