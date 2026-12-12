@@ -1,0 +1,36 @@
+name: P92 closed selection and local transport
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/SliceSelection.lean','research/ClosedSliceRecovery.lean','.github/workflows/p92-slice-selection.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/SliceSelection.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity BaireIncidenceRecovery VietorisFiberRecovery UpperRankRecovery ClosedSliceRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/SliceSelection.lean | tee audit.log
+          python - <<'PY'
+          import re
+          expected=set("closed_full_selection local_transport_hits local_transport_envelopes".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open("audit.log").read())
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"SliceSelection."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+          print("EXACT SELECTION AUDIT PASSED",len(rows))
+          PY
