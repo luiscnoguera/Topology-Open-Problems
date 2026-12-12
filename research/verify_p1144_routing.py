@@ -55,5 +55,73 @@ class Routing(unittest.TestCase):
             self.assertEqual(wave(F(1,2*n)),1)
 
 
+
+# A closed obstacle cell is represented by its incident mesh vertices.
+# Duplicate indices give distinct pieces at the same level.
+def dual(blocks, inside, seeds, lows):
+    forced = set(seeds)
+    while True:
+        more = {b for b, (j, w) in enumerate(blocks)
+                if any(inside(blocks[a][0], j) and blocks[a][1] & w
+                       for a in forced)}
+        if more <= forced:
+            break
+        forced |= more
+    if forced & lows:
+        return "pin"
+    for a, b in product(forced, repeat=2):
+        i, v = blocks[a]
+        j, w = blocks[b]
+        if v & w and not (inside(i, j) or inside(j, i)):
+            return "fork"
+    return "clear"
+
+
+def column(rows, mask):
+    # Levels 0,1,... from bottom to top. Column strictly inside laterally.
+    blocks = [(i, {y, y+1}) for i, y in mask]
+    return dual(blocks, lambda i,j: i >= j,
+                {k for k, (_, v) in enumerate(blocks) if rows in v},
+                {k for k, (_, v) in enumerate(blocks) if 0 in v})
+
+
+class ObstructionSearch(unittest.TestCase):
+    def test_minimal_three_level_chain(self):
+        from itertools import combinations
+        cells = list(product(range(3), repeat=2))
+        bad = []
+        for size in range(1, 4):
+            for mask in combinations(cells, size):
+                if column(3, mask) == "clear":
+                    continue
+                if all(column(3, [z for z in mask if z[0] != i]) == "clear"
+                       for i in range(3)):
+                    bad.append(mask)
+        print("pairwise feasible minimal chains", bad)
+        self.assertEqual(bad, [((0, 0), (1, 1), (2, 2))])
+
+    def test_shared_neck(self):
+        self.assertEqual(column(2, [(0, 0), (1, 1)]), "pin")
+        self.assertEqual(column(2, [(0, 1), (1, 0)]), "clear")
+        self.assertEqual(column(2, [(0, 0)]), "clear")
+        self.assertEqual(column(2, [(1, 1)]), "clear")
+
+    def test_incomparable_fork(self):
+        self.assertEqual(dual([(0,{0,1}), (1,{1,2})],
+                              lambda i,j: i == j, {0,1}, set()), "fork")
+
+    def test_exhaustive_against_vertex_bits(self):
+        # All two-level masks on a column of four cells. Vertex height
+        # is the number of high bits, inner high implies outer high.
+        cells = list(product(range(2), range(4)))
+        for flags in product([0, 1], repeat=len(cells)):
+            mask = [c for c, flag in zip(cells, flags) if flag]
+            def feasible(mid):
+                h = (0,) + mid + (2,)
+                return all((h[y] > i) == (h[y+1] > i) for i,y in mask)
+            self.assertEqual(column(4, mask) == "clear",
+                             any(map(feasible, product(range(3), repeat=3))))
+
+
 if __name__ == "__main__":
     unittest.main()
