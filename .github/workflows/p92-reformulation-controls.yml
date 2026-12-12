@@ -1,0 +1,28 @@
+name: P92 scoped reformulation controls
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/P92-ReformulationPacket.json','.github/workflows/p92-reformulation-controls.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: c7091ec8b7937f80004d00e555ef52e1e5433f69
+          path: reformulation
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C reformulation rev-parse HEAD
+          node --test reformulation/research/BridgeReformulation.test.mjs
+          node reformulation/research/BridgeReformulation.mjs research/P92-ReformulationPacket.json | tee trace.json
+          node --input-type=module -e 'import fs from "node:fs"; const t=JSON.parse(fs.readFileSync("trace.json","utf8")); if(t.cases.slice(0,3).some(x=>x.status!=="recovered-after-repair")) throw Error("expected collision repaired"); if(t.cases[3].status!=="suggestions") throw Error("expected suggestions");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p92-reformulation-trace
+          path: trace.json

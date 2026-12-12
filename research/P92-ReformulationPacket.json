@@ -1,0 +1,135 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id": "P92-actual-vs-closure",
+      "mode": "quotient",
+      "objective": "decision",
+      "keep": [
+        "closure_member"
+      ],
+      "candidates": [
+        {
+          "feature": "actual_member",
+          "cost": 1
+        }
+      ],
+      "rows": [
+        {
+          "id": "even-p",
+          "decision": false,
+          "values": {
+            "closure_member": true,
+            "actual_member": false
+          }
+        },
+        {
+          "id": "odd-p",
+          "decision": true,
+          "values": {
+            "closure_member": true,
+            "actual_member": true
+          }
+        },
+        {
+          "id": "even-a",
+          "decision": true,
+          "values": {
+            "closure_member": true,
+            "actual_member": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "P92-row-vs-uniform-singleton",
+      "mode": "quotient",
+      "objective": "decision",
+      "keep": [
+        "row_nonempty",
+        "rank_nonempty"
+      ],
+      "candidates": [
+        {
+          "feature": "common_column",
+          "cost": 1
+        }
+      ],
+      "rows": [
+        {
+          "id": "aligned",
+          "decision": true,
+          "values": {
+            "row_nonempty": true,
+            "rank_nonempty": true,
+            "common_column": true
+          }
+        },
+        {
+          "id": "crossed",
+          "decision": false,
+          "values": {
+            "row_nonempty": true,
+            "rank_nonempty": true,
+            "common_column": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "P92-rankwise-vs-finite-budget",
+      "mode": "quotient",
+      "objective": "decision",
+      "keep": [
+        "all_rows_nonempty"
+      ],
+      "candidates": [
+        {
+          "feature": "minimum_transversal",
+          "cost": 1
+        }
+      ],
+      "rows": [
+        {
+          "id": "three-identical-singletons",
+          "decision": true,
+          "values": {
+            "all_rows_nonempty": true,
+            "minimum_transversal": 1
+          }
+        },
+        {
+          "id": "three-disjoint-singletons",
+          "decision": false,
+          "values": {
+            "all_rows_nonempty": true,
+            "minimum_transversal": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "P92-reviewed-obligation",
+      "mode": "suggest",
+      "statement": "For a fixed open closed continuous surjection and y, find a fixed finite family of centers meeting the lift-limit sets of all sequences converging to y, or recover the countable weak-base criterion without it.",
+      "signals": [
+        {
+          "tag": "projection",
+          "source": "P92-sharp-incidence.md section 1: lift limits are retained as a subset of a single fiber."
+        },
+        {
+          "tag": "indistinguishable-witnesses",
+          "source": "section 2: same map, even and odd lift-limit sets have identical closures but differ at p."
+        },
+        {
+          "tag": "universal-test",
+          "source": "Every convergent sequence at y must pass the eventual rank membership test."
+        },
+        {
+          "tag": "local-witnesses",
+          "source": "A finite family of weak neighborhoods in one fiber suffices, if uniform."
+        }
+      ]
+    }
+  ]
+}
