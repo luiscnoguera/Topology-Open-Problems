@@ -505,9 +505,15 @@
     "statement": "If a compact Hausdorff space is cleavable over an infinite homogeneous LOTS L, must it embed in that same L?",
     "premiseQuery": "compact cleavable infinite homogeneous LOTS",
     "goalQuery": "embedding same target",
-    "status": "statement-indexed",
-    "route": "Manual simultaneous cleavage route",
-    "firstMissing": "Recover a single injection into L; nonhomogeneous targets do not refute."
+    "status": "partial",
+    "route": "Batch05: Metric homogeneous target recovery including countable targets; connected and collision regimes",
+    "firstMissing": "Recover same nonmetric target or low-incidence collision witnesses",
+    "continuation": {
+      "batch": 5,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch05.md",
+      "formal": "written; new module audit separate"
+    }
   },
   {
     "id": "P21",
@@ -515,9 +521,15 @@
     "statement": "Does a first-countable LOTS X whose square off the diagonal is hereditarily paracompact have a point-countable base?",
     "premiseQuery": "first countable LOTS off diagonal hereditary paracompact",
     "goalQuery": "point countable base",
-    "status": "statement-indexed",
-    "route": "Manual cover of ordered pairs",
-    "firstMissing": "Extract one countable local incidence family at each point."
+    "status": "partial",
+    "route": "Batch05: Hereditarily paracompact and perfect; local Lindelof subclass and compact metrizability; projection incidence failure",
+    "firstMissing": "Extract a point-countable separating family without local Lindelofness",
+    "continuation": {
+      "batch": 5,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch05.md",
+      "formal": "written; new module audit separate"
+    }
   },
   {
     "id": "P34",
@@ -525,9 +537,15 @@
     "statement": "Is there a ccc pseudocompact Tychonoff space which is not 2-starcompact?",
     "premiseQuery": "ccc pseudocompact Tychonoff",
     "goalQuery": "not two starcompact",
-    "status": "statement-indexed",
-    "route": "Manual star obstruction",
-    "firstMissing": "Preserve ccc while constructing a cover with no finite two-step stars."
+    "status": "partial",
+    "route": "Batch05: Finite star budget compression; CCC gives 3 stars; dense countably compact carrier; greedy and extension obstruction",
+    "firstMissing": "Construct cover defeating all finite repair centers or prove uniform two-star domination",
+    "continuation": {
+      "batch": 5,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch05.md",
+      "formal": "written; new module audit separate"
+    }
   },
   {
     "id": "P33",
@@ -535,9 +553,15 @@
     "statement": "Is every 1.5-starcompact Moore space compact?",
     "premiseQuery": "Moore space one and half starcompact",
     "goalQuery": "compact",
-    "status": "statement-indexed",
-    "route": "Book records affirmative under b=c",
-    "firstMissing": "Determine ZFC status rather than count conditional theorem."
+    "status": "partial",
+    "route": "Batch05: Countable development intersection and locally separable regimes; all infinite Psi spaces refuted; b-bound and paracompact regime",
+    "firstMissing": "ZFC control of half-star development witnesses outside these regimes",
+    "continuation": {
+      "batch": 5,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch05.md",
+      "formal": "written; new module audit separate"
+    }
   },
   {
     "id": "P36",
@@ -545,9 +569,15 @@
     "statement": "Can a normal star-Lindelof space have uncountable extent in ZFC; in particular can it have extent c?",
     "premiseQuery": "normal star Lindelof",
     "goalQuery": "uncountable extent continuum",
-    "status": "statement-indexed",
-    "route": "Levy Matveev conditional lead",
-    "firstMissing": "Separate extent supremum from existence of large closed discrete subspace."
+    "status": "partial",
+    "route": "Batch05: Separated discrete and localized character bounds; countable domination; consistent Q-set and supremum-c examples",
+    "firstMissing": "ZFC existence or prohibition outside bounded-character/first-countable regimes",
+    "continuation": {
+      "batch": 5,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch05.md",
+      "formal": "written; new module audit separate"
+    }
   },
   {
     "id": "P37",

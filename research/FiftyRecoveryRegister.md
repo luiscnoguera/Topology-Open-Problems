@@ -60,11 +60,11 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P6 | 4 Q5 | partial | Batch04: exact zero-dimensional repeated-component capacity; countable connected interval sum criterion via BBL; ordinal and monotonicity obstructions | Coordinate connected/disconnected pieces and profiles in arbitrary GO-space |
 | P7 | 4 Q6 | partial | Batch04: finite-component and metric-target transfers; singleton fiber character; lex-order failure; diagonal collision criterion | Resolve low-incidence fibers/component quotient without imposing extra side data |
 | P8 | 4 Q6 zero-dimensional case | partial | Batch04: exact Boolean-chain orderability criterion; countable refinement; clopen cleavage loss; cube counterexample; marked two-fiber cuts | Produce coherent clopen chain from arbitrary cleavage |
-| P9 | 4 Q7 | statement-indexed | Manual simultaneous cleavage route | Recover a single injection into L; nonhomogeneous targets do not refute. |
-| P21 | 5 Q13 | statement-indexed | Manual cover of ordered pairs | Extract one countable local incidence family at each point. |
-| P34 | 9 Q2 | statement-indexed | Manual star obstruction | Preserve ccc while constructing a cover with no finite two-step stars. |
-| P33 | 9 Q1 | statement-indexed | Book records affirmative under b=c | Determine ZFC status rather than count conditional theorem. |
-| P36 | 10 Q4(1) | statement-indexed | Levy Matveev conditional lead | Separate extent supremum from existence of large closed discrete subspace. |
+| P9 | 4 Q7 | partial | Batch05: Metric homogeneous target recovery including countable targets; connected and collision regimes | Recover same nonmetric target or low-incidence collision witnesses |
+| P21 | 5 Q13 | partial | Batch05: Hereditarily paracompact and perfect; local Lindelof subclass and compact metrizability; projection incidence failure | Extract a point-countable separating family without local Lindelofness |
+| P34 | 9 Q2 | partial | Batch05: Finite star budget compression; CCC gives 3 stars; dense countably compact carrier; greedy and extension obstruction | Construct cover defeating all finite repair centers or prove uniform two-star domination |
+| P33 | 9 Q1 | partial | Batch05: Countable development intersection and locally separable regimes; all infinite Psi spaces refuted; b-bound and paracompact regime | ZFC control of half-star development witnesses outside these regimes |
+| P36 | 10 Q4(1) | partial | Batch05: Separated discrete and localized character bounds; countable domination; consistent Q-set and supremum-c examples | ZFC existence or prohibition outside bounded-character/first-countable regimes |
 | P37 | 10 Q4(2) | statement-indexed | Manual consistency route | Verify exact hypotheses and whether cardinal c is attained. |
 | P38 | 10 Q5 | statement-indexed | Song 2003 linked-Lindelof extension lead | Check necessity and sufficiency, not merely construction under stronger premise. |
 | P39 | 10 Q5 normal case | statement-indexed | Manual extension route | Ensure normality of the ambient construction. |
@@ -94,3 +94,7 @@ See [FiftyBatch04.md](FiftyBatch04.md). P3/P5/P6/P7/P8: five routes each, exact 
 ## Exact continuation checkpoint
 
 The initial failed-module report above is historical. The repaired 11-job run and final 13-job run are documented in [RESEARCH_HANDOFF.md](../RESEARCH_HANDOFF.md); 35 clean reports at exact SHA 9c92922f. See [scope](FiftyContinuationScope.json), [scoped traces](FiftyScopedTraces.md). 20/31 previously indexed rows worked (100 mathematical routes), 11 remain. No main or denominator update.
+
+## Continuation batch 05
+
+[FiftyBatch05.md](FiftyBatch05.md): P9/P21/P34/P33/P36 five routes each; all partial, conditional results distinguished. 25/31 of initially indexed entries attacked. Next P37. P82/P83 delegated, not reworked.
