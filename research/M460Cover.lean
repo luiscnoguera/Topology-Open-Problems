@@ -80,11 +80,70 @@ theorem joint_test (K : X → Set Y) {B : Set X} {p : X}
   refine ⟨q, hq.2, hq.1.1, ?_⟩
   simpa [W] using hq.1.2
 
+section CompactRecovery
+
+variable [TopologicalSpace Y] {J : Type*}
+
+/-- Compactness turns failure of a joint hit into a finite
+    negative witness. The index family can be uncountable. -/
+theorem compact_finite_negative {L : Set Y} (hL : IsCompact L)
+    (C : I → Set Y) (hC : ∀ i, IsClosed (C i))
+    (hn : ¬ ∃ z ∈ L, ∀ i, z ∈ C i) :
+    ∃ t : Finset I, ¬ ∃ z ∈ L, ∀ i ∈ t, z ∈ C i := by
+  classical
+  have hsub : L ⊆ ⋃ i, (C i)ᶜ := by
+    intro z hz
+    by_contra h
+    apply hn
+    refine ⟨z, hz, ?_⟩
+    intro i
+    by_contra hzC
+    exact h (Set.mem_iUnion.mpr ⟨i, hzC⟩)
+  obtain ⟨t, ht⟩ := hL.elim_finite_subcover (fun i => (C i)ᶜ)
+    (fun i => (hC i).isOpen_compl) hsub
+  refine ⟨t, ?_⟩
+  rintro ⟨z, hz, hall⟩
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (ht hz)
+  obtain ⟨hit, hout⟩ := Set.mem_iUnion.mp hi
+  exact hout (hall i hit)
+
+/-- Recover negative witnesses for the original fibers from a cover of
+    the truncated hitting residual. All original cuts remain eligible;
+    the cardinal count of finite subsets is separate. -/
+theorem recover_negative_cuts (K : X → Set Y) (C : I → Set Y)
+    (D : J → Set Y) (hK : ∀ q, IsCompact (K q))
+    (hC : ∀ i, IsClosed (C i)) (hD : ∀ j, IsClosed (D j))
+    (S : Set X)
+    (hcover : ∀ q ∈ S, (∃ z ∈ K q, ∀ i, z ∈ C i) →
+      ∃ j, ¬ ∃ z ∈ K q, z ∈ D j ∧ ∀ i, z ∈ C i) :
+    ∀ q ∈ S,
+      (∃ t : Finset I, ¬ ∃ z ∈ K q, ∀ i ∈ t, z ∈ C i) ∨
+      (∃ (j : J) (t : Finset I), ¬ ∃ z ∈ K q,
+        z ∈ D j ∧ ∀ i ∈ t, z ∈ C i) := by
+  classical
+  intro q hq
+  by_cases h : ∃ z ∈ K q, ∀ i, z ∈ C i
+  · obtain ⟨j, hj⟩ := hcover q hq h
+    have hn : ¬ ∃ z ∈ K q ∩ D j, ∀ i, z ∈ C i := by
+      rintro ⟨z, hz, hall⟩
+      exact hj ⟨z, hz.1, hz.2, hall⟩
+    obtain ⟨t, ht⟩ := compact_finite_negative
+      ((hK q).inter_right (hD j)) C hC hn
+    refine Or.inr ⟨j, t, ?_⟩
+    rintro ⟨z, hz, hd, hall⟩
+    exact ht ⟨z, ⟨hz, hd⟩, hall⟩
+  · exact Or.inl (compact_finite_negative (hK q) C hC h)
+
+end CompactRecovery
+
 #print axioms complement_negative
 #print axioms hit_closed
 #print axioms residual_closed
 #print axioms covered_prefix_no_collision
 #print axioms closure_in_residual
 #print axioms joint_test
+
+#print axioms compact_finite_negative
+#print axioms recover_negative_cuts
 
 end M460Cover
