@@ -32,8 +32,8 @@ theorem many_open (f : X → Y) (ho : IsOpenMap f) (n : ℕ) :
     (show e j ∈ range e from ⟨j,rfl⟩) (fun h => hn (he h))
   exact (Set.disjoint_left.mp dis) (hd i) (by rwa [hij])
 
-/-- All finite contact levels together detect exactly the infinite fibers. -/
 omit [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] in
+/-- All finite contact levels together detect exactly the infinite fibers. -/
 theorem infinite_iff_many (f : X → Y) (y : Y) :
     (f ⁻¹' {y}).Infinite ↔ ∀ n, y ∈ Many f n := by
   classical

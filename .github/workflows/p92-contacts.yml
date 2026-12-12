@@ -23,6 +23,7 @@ jobs:
           for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity; do
             lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
           done
+          lake env lean -DwarningAsError=true research/P92SliceGuidedTerms.lean | tee guided-replay.log
           lake env lean -DwarningAsError=true research/FiberContactRecovery.lean | tee audit.log
           python - <<'PY'
           import re
@@ -34,4 +35,7 @@ jobs:
               assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
               print(n,a)
           print("EXACT CONTACT AUDIT PASSED",len(rows))
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open('guided-replay.log').read())
+          assert {n for n,a in rows}=={'SliceGuidedTerms.slice_image_compact','SliceGuidedTerms.slice_image_closed_from_compact'},rows
+          assert len(rows)==2 and all(set(x.strip() for x in a.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'} for n,a in rows),rows
           PY
