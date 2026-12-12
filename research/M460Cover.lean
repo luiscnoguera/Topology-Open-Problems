@@ -6,7 +6,7 @@ open Set
 
 namespace M460Cover
 
-variable {X Y I : Type*} [TopologicalSpace X]
+variable {X Y I : Type*}
 
 def upper (K : X → Set Y) (C : Set Y) : Set X :=
   {q | K q ⊆ C}
@@ -29,6 +29,8 @@ theorem complement_negative (K : X → Set Y) (C : Set Y) :
     exact hn ⟨y, hy, hc⟩
   · rintro ⟨y, hy, hc⟩ h
     exact h hy hc
+
+variable [TopologicalSpace X]
 
 theorem hit_closed (K : X → Set Y) (C : Set Y)
     (ho : IsOpen (upper K Cᶜ)) : IsClosed (hit K C) := by
@@ -62,16 +64,21 @@ theorem closure_in_residual (K : X → Set Y) (C : I → Set Y)
     exact hB q hq i
   · exact isClosed_iInter fun i => hit_closed K (C i) (ho i)
 
-/-- A cover whose countable unions are small in the relevant sense
-    localizes failure on the closure of a countable prefix, whenever
-    prefix/late closure collision is supplied. No free-sequence
-    conclusion is assumed from mere distinctness of the terms. -/
-theorem obstruction_at_prefix {A B : Set X} {p : X}
-    (hp : p ∈ closure A) (hq : p ∈ closure B)
-    (hopen : ∀ U : Set X, IsOpen U → closure A ⊆ U → B ⊆ Uᶜ → False) :
-    ¬ ∃ U : Set X, IsOpen U ∧ closure A ⊆ U ∧ B ⊆ Uᶜ := by
-  rintro ⟨U, hU, ha, hb⟩
-  exact hopen U hU ha hb
+/-- All finite open tests are checked jointly, including observations
+    chosen for labels other than the candidate p. -/
+theorem joint_test (K : X → Set Y) {B : Set X} {p : X}
+    (hp : p ∈ closure B) (C : Set Y) (P : Finset (Set X))
+    (hC : IsOpen (upper K C)) (hpC : p ∈ upper K C)
+    (hP : ∀ U ∈ P, IsOpen U) (hpP : ∀ U ∈ P, p ∈ U) :
+    ∃ q ∈ B, q ∈ upper K C ∧ ∀ U ∈ P, q ∈ U := by
+  classical
+  let W : Set X := ⋂ U ∈ P, U
+  have hW : IsOpen W := isOpen_biInter_finset hP
+  have hpW : p ∈ W := by simpa [W] using hpP
+  obtain ⟨q, hq⟩ := mem_closure_iff.mp hp (upper K C ∩ W)
+    (hC.inter hW) ⟨hpC, hpW⟩
+  refine ⟨q, hq.2, hq.1.1, ?_⟩
+  simpa [W] using hq.1.2
 
 #print axioms complement_negative
 #print axioms hit_closed
