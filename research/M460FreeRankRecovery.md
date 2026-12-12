@@ -34,6 +34,14 @@ Every proper initial closure of the sequence is countably covered. No hypothesis
 
 For completeness, for a prescribed Y of rank mu with cf(mu)>omega, one may instead stop when a prefix first has rank mu, allowing every earlier prefix a cover of size <mu. The countable union of earlier covers still has size <mu. The same proof gives a free sequence with L and Z of rank exactly mu. If cf(mu)=omega, this particular variable-budget argument fails; the minimal-rank formulation above is valid without that assumption. No assertion that arbitrary prescribed singular-rank Y has a core of that rank is needed.
 
+## 3a. Remove all prefix layers by one countable Stone cut
+
+In the minimal-rank normal form choose countably many eligible clopens C_n containing K_p whose negative observations cover L minus Z. Set W=intersection_n C_n. The label set L_W={q in L: K_q meets W} is a closed subset of Z: any q in a removed layer has its whole carrier outside at least one C_n. For q in L_W replace its carrier by K_q intersect W. By the previously proved bounded-cut recovery, this countable truncation retains the exact rank mu>aleph_1. Thus we may remove the countable dense discrete sequence and all its countably covered prefix layers simultaneously, not merely remove their selected points.
+
+This does not show L_W empty. In particular, even though the dense sequence has no carrier meeting W, the condition "K_q does not meet W" is open in the label space, not closed. It need not contain the closure of the dense sequence. The detector's mixed-incidence warning applies here: disjointness of the dense carriers from W cannot be transferred to disjointness of all core carriers. Nor can the relative clopen layers of L be identified with Stone clopens without a new extension argument.
+
+The next possible cut must therefore remove actual points of the occupied truncated core support while preserving a small family of negative observations. The omega-one rank-continuity theorem applies to any decreasing chain of such closed cuts. No sequence of rank-preserving cuts with empty occupied limit has been constructed.
+
 ## 4. Exact next target and recovery of the original conclusion
 
 It now suffices to rule out the rank-minimal normal form for all but <=c exceptional labels p in a hypothetical >c-label counterexample, for Y initially closed inside the complement of an original pseudobase neighborhood of p. Equivalently, by M460RankRecovery.md, prove that the occupied support of Z is contained in a sigma-compact subset of H minus K_p, or construct a continuous scalar on H zero on K_p and strictly positive on EVERY point of EVERY K_q for q in Z. The relative clopen layers in L are not automatically clopens of H; transferring them is the remaining obstacle, and is not asserted here. The counterexample to the stronger relative pseudocharacter condition in the rank manuscript remains applicable.
