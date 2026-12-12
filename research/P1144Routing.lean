@@ -123,3 +123,55 @@ theorem disk_bits_iff
 
 #print axioms disk_bits_iff
 end P1144Disk
+
+/- A token is a window index paired with a physical observation.
+   Same-window tokens must be compatible.  Base includes protected data.
+   Cuts can include pins, chain supports and both arms of a fork. -/
+namespace P1144Repair
+
+variable {A T : Type} (base : T → Prop) (needs : A → T → Prop)
+    (ok : T → T → Prop) (cut : (A → Prop) → Prop)
+
+def Valid (W : T → Prop) : Prop :=
+  (∀ t, base t → W t) ∧ (∀ s t, W s → W t → ok s t)
+
+def Opens (W : T → Prop) (C : A → Prop) : Prop :=
+  ∃ a, C a ∧ ∀ t, needs a t → W t
+
+def Together (P Q : T → Prop) : Prop :=
+  ∀ s t, P s → Q t → ok s t
+
+def Selection (S : A → Prop) : Prop :=
+  (∀ C, cut C → ∃ a, C a ∧ S a) ∧
+  Together ok base base ∧
+  (∀ a, S a → Together ok base (needs a)) ∧
+  (∀ a, S a → Together ok (needs a) base) ∧
+  (∀ a b, S a → S b → Together ok (needs a) (needs b))
+
+theorem joint_window_iff :
+    (∃ W, Valid base ok W ∧ ∀ C, cut C → Opens needs W C) ↔
+      ∃ S, Selection base needs ok cut S := by
+  constructor
+  · rintro ⟨W, ⟨keep, pair⟩, clear⟩
+    refine ⟨fun a => ∀ t, needs a t → W t, clear, ?_, ?_, ?_, ?_⟩
+    · exact fun s t hs ht => pair s t (keep s hs) (keep t ht)
+    · exact fun a ha s t hs ht => pair s t (keep s hs) (ha t ht)
+    · exact fun a ha s t hs ht => pair s t (ha s hs) (keep t ht)
+    · exact fun a b ha hb s t hs ht => pair s t (ha s hs) (hb t ht)
+  · rintro ⟨S, hit, bb, ba, ab, aa⟩
+    refine ⟨fun t => base t ∨ ∃ a, S a ∧ needs a t,
+      ⟨fun _ h => Or.inl h, ?_⟩, ?_⟩
+    · intro s t hs ht
+      rcases hs with h | ⟨a, ha, h⟩
+      · rcases ht with k | ⟨b, hb, k⟩
+        · exact bb s t h k
+        · exact ba b hb s t h k
+      · rcases ht with k | ⟨b, hb, k⟩
+        · exact ab a ha s t h k
+        · exact aa a b ha hb s t h k
+    · intro C hC
+      obtain ⟨a, h, ha⟩ := hit C hC
+      exact ⟨a, h, fun t ht => Or.inr ⟨a, ha, ht⟩⟩
+
+#print axioms joint_window_iff
+end P1144Repair

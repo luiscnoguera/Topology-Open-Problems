@@ -123,5 +123,53 @@ class ObstructionSearch(unittest.TestCase):
                              any(map(feasible, product(range(3), repeat=3))))
 
 
+
+def hit(cuts, selected):
+    return all(set(c) & selected for c in cuts)
+
+
+def span(values):
+    return max(values)-min(values)
+
+
+class WindowRepair(unittest.TestCase):
+    def test_joint_window_exhaustive(self):
+        # Two variable windows. Mandatory token 0 in each, diameter <= 2.
+        # Each atom requires both of its observations. Test all families
+        # of nonempty supports on three atoms, including empty family.
+        atoms = [(-2, 0), (1, -1), (0, 2)]
+        subsets = [{i for i in range(3) if bits >> i & 1} for bits in range(8)]
+        windows = [set(range(a, a+3)) for a in (-2,-1,0)]
+        for flags in product((0, 1), repeat=7):
+            cuts = [c for c, f in zip(subsets[1:], flags) if f]
+            direct = any(hit(cuts, {i for i,(x,y) in enumerate(atoms)
+                                    if x in w and y in v})
+                         for w,v in product(windows, repeat=2))
+            via_hits = any(hit(cuts, s) and all(
+                span([0]+[atoms[i][j] for i in s]) <= 2 for j in range(2))
+                for s in subsets)
+            self.assertEqual(direct, via_hits)
+
+    def test_minimal_chain_repair(self):
+        mask = [(0,0), (1,1), (2,2)]
+        self.assertEqual(column(3, mask), "pin")
+        self.assertEqual(column(3, [mask[0],mask[2]]), "clear")
+        # Two separated columns in one tile. Opposite mandatory
+        # choices: either repair alone fits, the union does not.
+        self.assertTrue(all(span([0,u]) < 10 for u in (-6,6)))
+        self.assertGreaterEqual(span([-6,0,6]), 10)
+
+    def test_pairwise_window_hits_do_not_compose(self):
+        # Three cuts, each allows two colors, no color in all three.
+        colors = [{0,1}, {1,2}, {0,2}]
+        self.assertTrue(all(a & b for a,b in product(colors,repeat=2)))
+        self.assertFalse(set.intersection(*colors))
+
+    def test_fork_survives_wrong_change(self):
+        blocks = [(0,{0,1}), (1,{1,2}), (2,{3})]
+        for bs in (blocks, blocks[:2]):
+            self.assertEqual(dual(bs, lambda i,j: i==j, {0,1}, set()), "fork")
+
+
 if __name__ == "__main__":
     unittest.main()
