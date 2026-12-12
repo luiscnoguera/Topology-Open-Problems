@@ -1,0 +1,38 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id":"m460-positive-versus-entirely-contained",
+      "mode":"quotient",
+      "objective":"decision",
+      "keep":["intersects-A"],
+      "candidates":[{"feature":"intersects-complement-A","cost":1}],
+      "rows":[
+        {"id":"carrier-inside-A","values":{"intersects-A":true,"intersects-complement-A":false},"decision":true},
+        {"id":"carrier-crosses-A","values":{"intersects-A":true,"intersects-complement-A":true},"decision":false},
+        {"id":"carrier-outside-A","values":{"intersects-A":false,"intersects-complement-A":true},"decision":false}
+      ]
+    },
+    {
+      "id":"m460-weak-versus-strong-exclusion",
+      "mode":"quotient",
+      "objective":"decision",
+      "keep":["not-contained-in-A"],
+      "candidates":[{"feature":"intersects-A","cost":1}],
+      "rows":[
+        {"id":"carrier-inside-A","values":{"not-contained-in-A":false,"intersects-A":true},"decision":false},
+        {"id":"carrier-crosses-A","values":{"not-contained-in-A":true,"intersects-A":true},"decision":false},
+        {"id":"carrier-outside-A","values":{"not-contained-in-A":true,"intersects-A":false},"decision":true}
+      ]
+    },
+    {
+      "id":"m460-trace-kernel-cues",
+      "mode":"suggest",
+      "statement":"Separate the point whose filter contains all selected traces from another point whose carrier also remains wholly inside their common clopen intersection.",
+      "signals":[
+        {"tag":"projection","source":"Keep only a chosen family of upper-containment trace tests."},
+        {"tag":"indistinguishable-witnesses","source":"Two disjoint carriers can both lie inside every retained trace; separation in the original topology does not imply trace separation."}
+      ]
+    }
+  ]
+}
