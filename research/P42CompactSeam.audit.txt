@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+fc0a7960a19251ed6d90a44d6c91c895f4784621baea4e918b67b70d185f96d7  research/P42CompactSeam.lean
+lake env lean -DwarningAsError=true research/P42CompactSeam.lean
+'P42CompactSeam.compact_seam_collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactSeam.normal_locally_finite_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactSeam.walk_guard' depends on axioms: [propext, Quot.sound]
+'P42CompactSeam.iter_iff_walk' depends on axioms: [propext]
+'P42CompactSeam.point_star_fenced' depends on axioms: [propext, Quot.sound]
+'P42CompactSeam.member_star_fenced' depends on axioms: [propext, Quot.sound]

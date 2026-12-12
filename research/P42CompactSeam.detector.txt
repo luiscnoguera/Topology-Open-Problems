@@ -1,0 +1,12 @@
+Detector 2143b1201108b4ce030368843a685f49de327736
+Use the detector CLI --lean-goal from the pinned Lean/Mathlib Lake workspace.
+--- First invocation: compact collar search failed; normal shrinking passed ---
+research/P42CompactSeamBridgeGoal.lean:5:66: error: bridge_search: no proof in the allotted heartbeat budget
+bridge_search: verified 2-rule proof: exists_iUnion_eq_closure_subset → LocallyFinite.point_finite
+Try this: exact exists_iUnion_eq_closure_subset ho (fun x => LocallyFinite.point_finite hlf x) hc
+'compact_seam_collar' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'normal_locally_finite_shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- Follow-up invocation: compact collar with explicit neighborhood premise passed ---
+bridge_search: verified direct candidate IsCompact.exists_isOpen_closure_subset (rank 1)
+Try this: exact IsCompact.exists_isOpen_closure_subset hK hU
+'collar_from_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]

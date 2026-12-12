@@ -794,6 +794,11 @@
       "file": "research/P42-compact-attachment.md",
       "formal": "research/P42CompactAttachment.lean",
       "status": "partial; all levels invariant under compact Hausdorff attachments and more generally paracompact Hausdorff attachments along closed maps; finite simultaneous swelling audited"
+    },
+    "compactSeams": {
+      "file": "research/P42-compact-seams.md",
+      "formal": "research/P42CompactSeam.lean",
+      "status": "partial; compact seams and point wedges preserve common sr levels without paracompactness of attachments"
     }
   },
   {

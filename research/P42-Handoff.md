@@ -54,3 +54,16 @@ Use paracompactness of the seam image, locally finite simultaneous
 swelling, and exact trace shrinking. Remaining possible directions
 include nonclosed nonmetrizable gluing without a boundary selector,
 or a nonparacompact attachment.
+
+## Compact seams with nonparacompact attachments
+
+P42-compact-seams.md upgrades the upward theorem: the attachment
+need only have the given sr level, not be paracompact, when the
+seam is compact. The same holds for a disjoint sum of compact seams
+with ambiently bounded image in the base. Two-way compact gluing
+preserves the common level; arbitrary wedges at points do too.
+A 2m/2m+1 fence isolates every retained star from the artificial
+seam label and keeps the original iteration count. The paper also
+gives upward transfer for normal base/attachment with a locally
+finite swelling property at noncompact seams, without closedness
+of the attaching map. The general 3 versus 5/2 jump is still open.
