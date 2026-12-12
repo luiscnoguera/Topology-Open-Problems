@@ -1,0 +1,42 @@
+name: P92 Baire incidence recovery
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/BaireIncidenceRecovery.lean','.github/workflows/p92-baire-incidence.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact source and named axiom reports
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/BaireIncidenceRecovery.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/BaireIncidenceRecovery.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          expected=set("every_hit_eventual countable_observations_weak_base open_local_range_hit open_incidence_closed_good baire_rank_cofinal baire_open_fiber_weak_base".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"BaireIncidenceRecovery."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print(n,a)
+          print("EXACT BAIRE INCIDENCE AUDIT PASSED",len(rows))
+          PY
