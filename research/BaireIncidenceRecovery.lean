@@ -108,6 +108,7 @@ def Good (B : CountableWeakBase X) (f : X → Y) (y : Y)
     (U : Set Y) (n : ℕ) : Set (Fiber f y) :=
   {x | f '' B.sets x.val n ⊆ U}
 
+omit [TopologicalSpace Y] in
 /-- Real rank incidences, open as a function of the center in its fiber,
 make the rank-good sets closed. This is an additional structural hypothesis,
 NOT inferred from an arbitrary weak base. -/
