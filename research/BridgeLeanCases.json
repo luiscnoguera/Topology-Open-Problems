@@ -1,0 +1,48 @@
+{
+ "modules": [
+  {"file":"P82P83NetworkCompression.lean","blob":"41936a3a3cb5e6d06b024dc1dd1cc18cbdec09a4"},
+  {"file":"P91P92WeakBases.lean","blob":"3d1a8e8a286ccf0f0015847ef95806b450397bfb"}
+ ],
+ "cases": [
+  {
+    "id": "P83_closure",
+    "accepted": true,
+    "rules": [
+      "NetworkCompression.closure_compression"
+    ],
+    "signature": "{X : Type} [TopologicalSpace X]\n    (P : Set (Set X)) (hP : NetworkCompression.KNetwork P)\n    (shrink : ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →\n      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U)\n    (hc : ∀ x : X, {A ∈ closure '' P | x ∈ A}.Countable) :\n    ∃ Q : Set (Set X), NetworkCompression.CSStar Q ∧ ∀ x : X, {A ∈ Q | x ∈ A}.Countable"
+  },
+  {
+    "id": "P83_wrong_countability",
+    "accepted": false,
+    "rules": [
+      "NetworkCompression.closure_compression"
+    ],
+    "signature": "{X : Type} [TopologicalSpace X]\n    (P : Set (Set X)) (hP : NetworkCompression.KNetwork P)\n    (shrink : ∀ (x : X) (U : Set X), IsOpen U → x ∈ U →\n      ∃ V : Set X, IsOpen V ∧ x ∈ V ∧ closure V ⊆ U)\n    (hc : ∀ x : X, {A ∈ P | x ∈ A}.Countable) :\n    ∃ Q : Set (Set X), NetworkCompression.CSStar Q ∧ ∀ x : X, {A ∈ Q | x ∈ A}.Countable"
+  },
+  {
+    "id": "P92_direct",
+    "accepted": true,
+    "rules": [
+      "WeakBaseTransfer.quotientWeakBase"
+    ],
+    "signature": "{X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]\n    (B : WeakBaseTransfer.CountableWeakBase X) (f : X → Y)\n    (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U))\n    (hf : ∀ y, (WeakBaseTransfer.boundaryFiber f y).Finite) :\n    WeakBaseTransfer.CountableWeakBase Y"
+  },
+  {
+    "id": "P92_two_steps",
+    "accepted": true,
+    "rules": [
+      "WeakBaseTransfer.quotientWeakBase"
+    ],
+    "signature": "{X Y Z : Type} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]\n    (B : WeakBaseTransfer.CountableWeakBase X) (f : X → Y) (g : Y → Z)\n    (hfq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U))\n    (hgq : ∀ U : Set Z, IsOpen U ↔ IsOpen (g ⁻¹' U))\n    (hf : ∀ y, (WeakBaseTransfer.boundaryFiber f y).Finite)\n    (hg : ∀ z, (WeakBaseTransfer.boundaryFiber g z).Finite) :\n    WeakBaseTransfer.CountableWeakBase Z"
+  },
+  {
+    "id": "P92_wrong_map",
+    "accepted": false,
+    "rules": [
+      "WeakBaseTransfer.quotientWeakBase"
+    ],
+    "signature": "{X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]\n    (B : WeakBaseTransfer.CountableWeakBase X) (f g : X → Y)\n    (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U))\n    (hf : ∀ y, (WeakBaseTransfer.boundaryFiber g y).Finite) :\n    WeakBaseTransfer.CountableWeakBase Y"
+  }
+]
+}
