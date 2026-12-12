@@ -1,0 +1,60 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "inside",
+    "crossing",
+    "outside"
+  ],
+  "rows": [
+    {
+      "id": "whole_inside",
+      "actual": [
+        "inside"
+      ],
+      "proxy": [
+        "inside",
+        "crossing"
+      ],
+      "steps": [
+        {
+          "id": "hits_C",
+          "hits": [
+            "inside",
+            "crossing"
+          ]
+        },
+        {
+          "id": "misses_complement",
+          "hits": [
+            "inside"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole_outside",
+      "actual": [
+        "outside"
+      ],
+      "proxy": [
+        "crossing",
+        "outside"
+      ],
+      "steps": [
+        {
+          "id": "hits_complement",
+          "hits": [
+            "crossing",
+            "outside"
+          ]
+        },
+        {
+          "id": "misses_C",
+          "hits": [
+            "outside"
+          ]
+        }
+      ]
+    }
+  ]
+}
