@@ -20,7 +20,9 @@ theorem every_hit_eventual (y : Y) (W : Set Y)
   have hmt : Tendsto m atTop atTop := tendsto_atTop.mpr fun n =>
     eventually_atTop.mpr ⟨n,fun k hk => hk.trans (hm k)⟩
   obtain ⟨z,hz,⟨i,hi⟩⟩ := hh (g ∘ m) (hg.comp hmt)
-  exact hbad i (hi.symm ▸ hz)
+  apply hbad i
+  change (g ∘ m) i ∈ W
+  rwa [hi]
 
 /-- Countably many locally cofinal observations need not themselves be
 nested. Finite intersections preserve the universal sequence test. -/
@@ -100,7 +102,7 @@ theorem open_local_range_hit (B : CountableWeakBase X) (f : X → Y)
   exact ⟨z,⟨he,hCs hzC⟩,h,hlim,fun n => (hh n).2⟩
 end LocalLift
 
-def Fiber (f : X → Y) (y : Y) := {x : X // f x = y}
+abbrev Fiber (f : X → Y) (y : Y) := {x : X // f x = y}
 
 def Good (B : CountableWeakBase X) (f : X → Y) (y : Y)
     (U : Set Y) (n : ℕ) : Set (Fiber f y) :=
@@ -122,8 +124,8 @@ theorem open_incidence_closed_good (B : CountableWeakBase X) (f : X → Y)
       obtain ⟨z,hz⟩ := mem_iUnion.mp hx'
       exact z.property (hx hz)
     · intro hx z hz
-      by_contra hn
-      exact hx (mem_iUnion.mpr ⟨⟨z,hn⟩,hz⟩)
+      by_contra hnot
+      exact hx (mem_iUnion.mpr ⟨⟨z,hnot⟩,hz⟩)
   rw [he]
   exact (isOpen_iUnion fun z : {z : Y // z ∉ U} => ho z.val).isClosed_compl
 
