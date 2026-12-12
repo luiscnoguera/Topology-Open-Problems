@@ -589,14 +589,69 @@ theorem concrete_RC_iff (s : Labelled C(Y,Z)) :
     rintro ⟨x,y⟩ hxy
     let i : (Concrete Y Z).Test (s.label x) := ⟨(y,W),hW,hxy⟩
     obtain ⟨R,⟨V,hV,hy,rfl⟩,U,hU,hx,hs⟩ := h x i
-    exact ⟨U ×ˢ V,hU.prod hV,⟨hx,hy⟩,fun p hp => hs hp.1 p.2 hp.2⟩
+    have hu : IsOpen U := hU
+    exact ⟨U ×ˢ V,hu.prod hV,⟨hx,hy⟩,fun p hp => hs hp.1 p.2 hp.2⟩
   · intro h x i
     have ho : IsOpen ((fun p : s.carrier × Y => s.label p.1 p.2) ⁻¹' i.1.2) :=
       h.isOpen_preimage _ i.2.1
     obtain ⟨U,V,hU,hV,hx,hy,hsub⟩ :=
       isOpen_prod_iff.mp ho x i.1.1 i.2.2
     exact ⟨Rect Y Z V i.1.2,⟨V,hV,hy,rfl⟩,U,hU,hx,
-      fun z hz y hy' => hsub ⟨hz,hy'⟩⟩
+      ?_⟩
+    intro z hz y hy'
+    have hp : (z,y) ∈ U ×ˢ V := ⟨hz,hy'⟩
+    exact hsub hp
+
+/-- A fixed space contributes all its continuous-map labels, not just
+one chosen label. A general class contributes the union of these families. -/
+def LabelsOn (X : Type u) (t : TopologicalSpace X) : Set (Labelled C(Y,Z)) :=
+  Set.range (fun g : X → C(Y,Z) => (⟨X,t,g⟩ : Labelled C(Y,Z)))
+
+def BookSplits (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) : Prop :=
+  ∀ s ∈ F, Joint Y Z s → @Continuous s.carrier C(Y,Z) s.topology t s.label
+
+def BookAdmits (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) : Prop :=
+  ∀ s ∈ F, @Continuous s.carrier C(Y,Z) s.topology t s.label → Joint Y Z s
+
+theorem book_splits_iff (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) :
+    BookSplits Y Z F t ↔ Splits (Concrete Y Z) F t := by
+  constructor
+  · intro h s hs hr
+    exact continuous_def.mp (h s hs ((concrete_RC_iff Y Z s).mp hr))
+  · intro h s hs hj
+    exact continuous_def.mpr (h s hs ((concrete_RC_iff Y Z s).mpr hj))
+
+theorem book_admits_iff (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) :
+    BookAdmits Y Z F t ↔ Admits (Concrete Y Z) F t := by
+  constructor
+  · intro h s hs hc
+    exact (concrete_RC_iff Y Z s).mpr (h s hs (continuous_def.mpr hc))
+  · intro h s hs hc
+    exact (concrete_RC_iff Y Z s).mp (h s hs (continuous_def.mp hc))
+
+def BookEquivalent (F G : Set (Labelled C(Y,Z))) : Prop :=
+  ∀ t : TopologicalSpace C(Y,Z),
+    (BookSplits Y Z F t ↔ BookSplits Y Z G t) ∧
+    (BookAdmits Y Z F t ↔ BookAdmits Y Z G t)
+
+theorem book_equiv_iff (F G : Set (Labelled C(Y,Z))) :
+    BookEquivalent Y Z F G ↔ Equivalent (Concrete Y Z) F G := by
+  unfold BookEquivalent Equivalent
+  simp only [book_splits_iff,book_admits_iff]
+
+theorem P56_book (X : Type u) (tX : TopologicalSpace X) (G : Set (Labelled C(Y,Z))) :
+    BookEquivalent Y Z (LabelsOn Y Z X tX) G ↔
+      (∀ B, Step (Concrete Y Z) (LabelsOn Y Z X tX) B ⊆ Sat (Step (Concrete Y Z) G) B ∧
+        Step (Concrete Y Z) G B ⊆ Sat (Step (Concrete Y Z) (LabelsOn Y Z X tX)) B) ∧
+      (Cofinal (Concrete Y Z) (LabelsOn Y Z X tX) G ∧
+        Cofinal (Concrete Y Z) G (LabelsOn Y Z X tX)) :=
+  (book_equiv_iff Y Z _ _).trans (P56 (Concrete Y Z) _ _)
+
+theorem P57_book (X : Type u) (tX : TopologicalSpace X) :
+    BookEquivalent Y Z (LabelsOn Y Z X tX) (univ : Set (Labelled C(Y,Z))) ↔
+      (∀ B, D (Concrete Y Z) B ⊆ Sat (Step (Concrete Y Z) (LabelsOn Y Z X tX)) B) ∧
+      Detect (Concrete Y Z) (LabelsOn Y Z X tX) :=
+  (book_equiv_iff Y Z _ _).trans (P57 (Concrete Y Z) _)
 
 end Concrete
 
@@ -618,4 +673,9 @@ end Concrete
 #print axioms universal_splits_iff
 #print axioms P57
 #print axioms concrete_RC_iff
+#print axioms book_splits_iff
+#print axioms book_admits_iff
+#print axioms book_equiv_iff
+#print axioms P56_book
+#print axioms P57_book
 end TestSpaceCertificates
