@@ -817,6 +817,11 @@
       "file": "research/P42-strict-three.md",
       "formal": "research/P42StrictThree.lean",
       "status": "ZFC YES at level 3: 3-sr and not 5/2-sr; complete written proof, Lean kernels; wider classification remains partial"
+    },
+    "strictThreeExtrapolation": {
+      "file": "research/P42-extrapolation-seven-halves.md",
+      "formal": "research/P42LiftRecovery.lean",
+      "status": "all compact products, open perfect preimages and countable powers remain strict at level 3; bounded closed core with open 3-sr complement gives a 7/2 upper construction; strict 7/2 unresolved"
     }
   },
   {

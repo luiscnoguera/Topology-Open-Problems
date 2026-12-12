@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+b15076abb64170b297482220753d065dabb19e9d50e0c77052baaec84afc1c18  research/P42LiftRecovery.lean
+lake env lean -DwarningAsError=true research/P42LiftRecovery.lean
+'P42LiftRecovery.compact_projection_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42LiftRecovery.closed_buffer_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42LiftRecovery.clipped_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42LiftRecovery.closedDiscrete_image' depends on axioms: [propext, Quot.sound]
+'P42LiftRecovery.closedDiscrete_preimage_subtype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42LiftRecovery.countable_closedDiscrete_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42LiftRecovery.buffer_cut_locallyFinite' depends on axioms: [propext, Classical.choice, Quot.sound]

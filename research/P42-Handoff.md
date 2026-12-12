@@ -109,3 +109,15 @@ two exact intersection-path constraints. This decides the
 first higher jump 5/2 to 3. The full Ponomarev question about
 all adjacent levels is not yet solved; levels 7/2 and above
 remain separate. Do not report this as a full P42 classification.
+
+## Extrapolation beyond the strict level-3 witness
+
+P42-extrapolation-seven-halves.md: suitable closed lifts with
+countable-extent fibers transfer the dense restricted counting
+condition and give 3-sr. All nonempty compact products, open
+perfect preimages and nonzero countable powers of the witness
+remain strict at 3. For an alternative 7/2 construction, a closed
+ambiently bounded core with 3-sr open complement suffices for
+7/2 by clipping refiners outside a finite star buffer. Normal
+ambient spaces and countably compact cores do not produce the
+jump by this recipe. No strict 7/2 example yet.

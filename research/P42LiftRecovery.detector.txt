@@ -1,0 +1,30 @@
+Detector: 2143b1201108b4ce030368843a685f49de327736
+Trusted local input via BridgeProIntake.mjs --lean-goal from pinned Lake.
+--- Exact queries ---
+open Set Filter Topology
+
+theorem closed_buffer_intersection {X : Type} [TopologicalSpace X]
+    {G R : Set X} (hR : IsOpen R) :
+    IsOpen (R ∩ (closure G)ᶜ) := by show_term bridge_search
+
+theorem compact_projection_closed {X K : Type}
+    [TopologicalSpace X] [TopologicalSpace K] [CompactSpace K] :
+    IsClosedMap (Prod.fst : X × K → X) := by show_term bridge_search
+
+theorem clipped_family {X I : Type} [TopologicalSpace X]
+    {F : I → Set X} (hf : LocallyFinite F) (G : Set X) :
+    LocallyFinite (fun i => F i ∩ (closure G)ᶜ) := by show_term bridge_search
+
+#print axioms closed_buffer_intersection
+#print axioms compact_projection_closed
+#print axioms clipped_family
+--- Actual output ---
+bridge_search: verified 2-rule proof: IsOpen.sdiff → isClosed_closure
+Try this: exact IsOpen.sdiff hR isClosed_closure
+bridge_search: verified direct candidate isClosedMap_fst_of_compactSpace (rank 1)
+Try this: exact isClosedMap_fst_of_compactSpace
+bridge_search: verified 2-rule proof: LocallyFinite.subset → Set.inter_subset_left
+Try this: exact LocallyFinite.subset hf fun i => inter_subset_left
+'closed_buffer_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compact_projection_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clipped_family' depends on axioms: [propext, Classical.choice, Quot.sound]
