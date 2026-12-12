@@ -133,7 +133,7 @@ jobs:
           python3 - <<'PY'
           import re
           log = open('point-audit.log').read()
-          names = ['compact_occupied','closed_hit','closure_hits_support','nested_support_hit','p_point_countable_support']
+          names = ['compact_occupied','closed_hit','closure_hits_support','nested_support_hit','p_point_countable_support','block_support_free']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name in names:
               pattern = r"'M460Point\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -141,5 +141,5 @@ jobs:
               assert len(matches) == 1, (name, log)
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
-          print('All five Point declaration audits passed')
+          print('All six Point declaration audits passed')
           PY
