@@ -111,3 +111,42 @@ The existing legacy detector's finite-boundary rule is not applicable to arbitra
 No unrestricted ZFC answer to P92 yet. Compact variant: affirmative under PFA via Dow plus the earlier audited relative-mark theorem; no unrestricted proof. General variant: exact arbitrary-rank equivalence; dominated countable support and Baire-window sufficient criteria; same-map realization and counterexamples to shortcuts. New written arguments in sections B–D are not automatically formalized in full. Audit results for VariableRankRecovery and BaireIncidenceRecovery are recorded separately on their exact SHAs.
 
 Next precise P92 target: derive a countably cofinal collection of rank assignments using map closedness and Baire/compact incidence, or exhibit an actual fiber and countable family of dense sets with no finite sequential-closure transversal. Return to the original open-set criterion after any such gain. Do not mistake the latter obstruction with metrizable target for a negative answer to the book.
+
+
+## G. Return from the P86 reserve: compact-source stationarity is an exact alternative to finite transversals
+
+The primary article Arhangel'skii–Buzyakova (2007), pp.420–421, defines a closed set C stationary at a closed subset F of a compactum X if C meets every noncompact set relatively closed in X minus F. The weak character of F in X is the least size of a family of closed stationary sets whose intersection is F. Their Theorem 1.1 concerns points; it does not assert that arbitrary closed subsets of WFC compacta have countable weak character. We use the published definition and prove the following map-specific transfer directly.
+
+**Stationarity lemma.** Let X be compact Hausdorff sequential and F closed, with F⊂C. The following are equivalent:
+
+(i) C meets every noncompact relatively closed subset of X minus F;
+
+(ii) C hits the range of every sequence converging to any point of F;
+
+(iii) every such sequence is eventually in C.
+
+For (i)→(ii), a sequence outside C converging to x∈F also lies outside F; its range is closed in X minus F since its union with x is compact closed. Its range is noncompact, otherwise it would be closed in X despite omitting its limit. This violates (i). For (ii)→(i), a noncompact relatively closed set A⊂X minus F is not closed in X (compactness). Sequentiality yields a sequence in A converging outside A. Since A is relatively closed off F, the limit is in F, so (ii) yields the required hit. (ii) and (iii) are equivalent by the subsequence test. No ordinary neighborhood or closedness of the set of possible lift limits is assumed. For the definition of weak character, require C itself closed as well.
+
+**Exact compact-source theorem.** Let X be a compact Hausdorff WFC space and let f:X→Y be a continuous closed surjection onto a Hausdorff space (in particular this includes P92's open/closed maps). Then
+
+    Y is WFC  iff  every fiber F_y has countable weak character IN X.
+
+Forward: choose a decreasing countable weak base D_n(y) on Y. Since Y is regular (compact Hausdorff), its closed enlargements cl(D_n(y)) still refine all open neighborhoods: first take an ordinary open shrink, then use the weak-base local test. Their intersection is {y}. Put C_n=f^{-1}(cl(D_n(y))). These are decreasing closed sets, contain F_y and intersect exactly in F_y. By continuity, every sequence in X converging into F_y has images converging to y and is eventually in C_n. The stationarity lemma gives stationarity.
+
+Reverse: let C_n(y) be closed stationary sets with intersection F_y, made decreasing by finite intersections. Each such intersection is still stationary, since every stationary set containing F_y eventually absorbs all sequences converging into F_y. Let W_n(y)=f[C_n(y)]. They are decreasing and contain y. Every open U containing y has some C_n(y) contained in f^{-1}(U): otherwise the decreasing nonempty closed subsets C_n(y) minus f^{-1}(U) of compact X have a common point, contradicting the intersection F_y. Hence W_n(y) refine every U. For any sequence g tending to y, closedness and sequentiality of X give a range lift at some point of F_y (section B), and that lift is eventually in C_n(y). Thus W_n(y) hits every g, hence is a sequential neighborhood. The quotient Y is sequential; these countable decreasing sets give the full weak-base open-set criterion. No fixed finite set of lift centers is used. In fact the proof does not need openness in this equivalence; openness is part of the original problem and may be essential to prove its fiber premise.
+
+**Equivalent closed rank-envelope form.** In the same compact-source case, the fiber condition is equivalent to existence of pointwise nondecreasing rank assignments r_n:F_y→N with
+
+    intersection_n cl_X( union_{x in F_y} B_{r_n(x)}(x) ) = F_y.
+
+Every such closed rank envelope contains F_y and eventually absorbs sequences converging to any x of F_y, since it contains that x's marked rank. Hence it is stationary. Conversely, a closed stationary C_n containing F_y contains some B_k(x) for every x∈F_y, by the no-sequence test. Choose k separately for each x and n, then take finite pointwise maxima to make the rank assignments nondecreasing. Their closed rank envelopes lie in the corresponding C_n, and contain F_y, giving the intersection identity. Equivalently it is enough to exclude each point of X minus F_y from some closed rank envelope. Compactness then supplies the uniform containment for whole open sets. This is a source-only point-separation target, not the original finite-transversal quantifier.
+
+The distinction from the earlier closure failure is crucial: here taking the closure of an actual union of weak sets can only ADD sequential hits already certified at actual centers; countable intersection and compactness provide the required smallness. We do not replace real membership in L(g) by membership in its closure.
+
+There is a real obstacle to asserting this condition for arbitrary closed subsets: Arhangel'skii–Buzyakova Theorem 2.2 (pp.423–424) proves that a sequential compactum in which every closed subset has countable weak character is perfect. In a compact Hausdorff space perfection makes every singleton G_delta, hence first-countable. Under b=c the published Jakovlev compacta are WFC and not first-countable, so in those models some closed subsets necessarily lack countable weak character. This refutes the naive arbitrary-closed-subset lemma conditionally; it says nothing yet about which subsets can occur as fibers of OPEN maps to Hausdorff spaces. Primary full text checked; screenshot of that source failed as stated above.
+
+A more concrete test of the open-map condition: collapsing any closed F to a point gives a closed quotient in the compact Hausdorff case, but is generally NOT open. Indeed if F has at least two points, one of which is a boundary point, choose an open neighborhood of another point with closure missing that boundary point; its saturation contains F but is not a neighborhood of that boundary point, since outside-F points near the boundary point were not in the original open. Thus the arbitrary closed-subset obstruction cannot just be turned into an open-and-closed P92 counterexample by collapse. This is precisely where the map structure must enter.
+
+New Lean target CompactFiberStationarity.lean proves the actual subsequence recovery lemma (section A's range/subsequence distinction when the limit is absent), stationary_iff_hit, compact_closed_nested_cofinal and compact_fiber_weak_character_iff with the actual weak-base definition and compactness. The rank-envelope equivalence and published obstruction above are written. The latter is conditional, not a ZFC counterexample.
+
+**Updated first missing compact lemma:** prove that a fiber of an open continuous surjection from a compact Hausdorff WFC space has countable weak character in the ambient source; equivalently construct countably many variable-rank closed envelopes whose intersection is exactly the fiber. If this fails, an actual compact open/closed map with such a fiber is a counterexample to P92, by the exact theorem. This is now an alternative to attempting a fixed finite transversal or a relative G_delta point.
