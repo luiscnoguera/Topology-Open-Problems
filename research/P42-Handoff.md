@@ -94,3 +94,7 @@ block and club arguments identify upper mechanisms to avoid. All GO spaces are 1
 one-star cofinal tails. Stationary ladder spaces fail metacompactness
 but pressing down prevents the naive nonstationary-target lower
 obstruction. The general 3 versus 5/2 jump is still open.
+
+For the ladder deletion route the club obstruction is stronger:
+if stationarily many countable limits have only countably many
+deleted ladders cofinal there, the space is already 2-sr.

@@ -161,6 +161,31 @@ Its closure is finitely covered at point radius 2. The remainder
 is in the closure of a countable initial segment, so the same
 closed-region shells as in §2a finish the 2-sr proof.
 
+The same proof rules out even deleting one ladder at *every*
+countable limit, or countably many there. More precisely it
+suffices that the set of delta where only countably many removed
+ladders have supremum delta is stationary. In the contradiction
+argument put D_F=D minus the first stars of F. By hypothesis each
+D_F is unbounded. Replace the club closure operation d(F,alpha)
+by one picking beta(F,alpha)>alpha which is a limit point of
+D_F; such beta exist by uncountable regularity of omega_1.
+Choose delta in the resulting club with only countably many
+deleted ladders cofinal there and enumerate those ladders.
+At stage n, choose d_n in D_F between alpha_n and
+beta(F,alpha_n)<delta, avoiding the first n listed ladders.
+There are infinitely many options because beta is a limit
+point, and the first n ladders cofinal in delta have only
+finitely many points below beta. Keep alpha_n cofinal in delta
+and at least as large as the previous d_n. This sequence is
+orthogonal to all deleted ladders: for those at delta it avoids
+each eventually, and for those with other suprema strict
+cofinality still gives finite intersection. The same maximality
+contradiction and countable initial-segment shells give 2-sr.
+Consequently a strict witness via deleting ladders from a MAD
+on omega_1 must remove uncountably many ladders at each limit
+in some club, not just delete one at each of stationarily many
+limits.
+
 This rules out that stationary/costationary deletion route too.
 For a positive construction in the automatic-3 class, it remains
 to find a generalized Psi with only countable orthogonal ground
