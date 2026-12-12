@@ -43,8 +43,22 @@ jobs:
           python - <<'PY'
           import re
           s=open('p81-transport.log').read()
-          for n in ['decode_encode','encode_decode','cutEquiv','ray_open','cutRay_eq','cell_iff','common_label_transport']:
+          for n in ['decode_encode','encode_decode','cutEquiv','ray_open','cutRay_eq','cell_iff','common_label_transport','cut_extensional','pullback_injective','source_cut_injective','rational_interval_inside','patch_inter','cutStep_iff_patchStep','stable_iff','rangeExpr_open','cutExpr_eq','rational_range_refine','cutPass_packet','refine_packet','separates_iff','QCut_iff_QRect','P81_cut_book']:
               m=re.search(r"'P81CutTransport\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m,n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - name: Audit independent structural obstruction
+        if: always()
+        run: |
+          set -euo pipefail
+          git hash-object research/P81StructuralDescent.lean
+          lake env lean -DwarningAsError=true research/P81StructuralDescent.lean | tee p81-descent.log
+          python - <<'PY'
+          import re
+          s=open('p81-descent.log').read()
+          for n in ['precomp_co_cont','lifted_co_le','lifted_eval_source','descent_eval','descent_forces_consonance','descent_forces_concordance','finiteClosedFiber_forces_localCompact']:
+              m=re.search(r"'P81Descent\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m,n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
           PY
