@@ -65,11 +65,11 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P34 | 9 Q2 | partial | Batch05: Finite star budget compression; CCC gives 3 stars; dense countably compact carrier; greedy and extension obstruction | Construct cover defeating all finite repair centers or prove uniform two-star domination |
 | P33 | 9 Q1 | partial | Batch05: Countable development intersection and locally separable regimes; all infinite Psi spaces refuted; b-bound and paracompact regime | ZFC control of half-star development witnesses outside these regimes |
 | P36 | 10 Q4(1) | partial | Batch05: Separated discrete and localized character bounds; countable domination; consistent Q-set and supremum-c examples | ZFC existence or prohibition outside bounded-character/first-countable regimes |
-| P37 | 10 Q4(2) | statement-indexed | Manual consistency route | Verify exact hypotheses and whether cardinal c is attained. |
-| P38 | 10 Q5 | statement-indexed | Song 2003 linked-Lindelof extension lead | Check necessity and sufficiency, not merely construction under stronger premise. |
-| P39 | 10 Q5 normal case | statement-indexed | Manual extension route | Ensure normality of the ambient construction. |
-| P40 | 10 Q6 | statement-indexed | Matveev conditional example and normal star-Lindelof bound lead | Prove exact bound and check sharpness. |
-| P41 | 10 Q6 ZFC case | statement-indexed | Matveev conditional example lead | Remove extra axioms or show independence. |
+| P37 | 10 Q4(2) | partial | Batch06: Kernel-container diagonal; pointwise high character necessity; pseudocharacter countertest; relative-normality and cardinal sum failure | Normal host with c high-character discrete points escaping small kernel containers, or impossibility |
+| P38 | 10 Q5 | partial | Batch06: Exact separable-host subclass; l(X)<=c sufficient via finite cylinder supports; linked and locally compact routes; carrier-choice counterexample | Intrinsic carrier existence criterion outside proven classes |
+| P39 | 10 Q5 normal case | partial | Batch06: Exact separable-normal-host subclass; canonical real observations; normal tower iff local eventual expansion; deleted plank failure | Construct a carrier with both relative-star and normal expansion or another normal host |
+| P40 | 10 Q6 | partial | Batch06: Published upper bound c with binary-code recovery; conditional lower bounds at all kappa<c under Q-set hypothesis; nonnormal punctured cube and countable extent endpoint | Optimal ZFC range and attainment at c for normal discrete-kernel class |
+| P41 | 10 Q6 ZFC case | partial | Batch06: Conditional Q-set normal branch Psi transfer; exact countable-exception selector; MAD obstruction; high-character gate in CH | ZFC non-Psi construction with high-character discrete points or general prohibition |
 | P42 | 11 Q7 | statement-indexed | Manual cover iteration route | Construct each required level with matching lower-level obstruction. |
 | P1001 | Ch60 Q1.1 author version | partial | SeparatorRecovery exact base audit | Construct compatible separators of bounded dimension; gluing alone does not control dimension. |
 
@@ -98,3 +98,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Continuation batch 05
 
 [FiftyBatch05.md](FiftyBatch05.md): P9/P21/P34/P33/P36 five routes each; all partial, conditional results distinguished. 25/31 of initially indexed entries attacked. Next P37. P82/P83 delegated, not reworked.
+
+## Continuation batch 06
+
+[FiftyBatch06.md](FiftyBatch06.md): P37/P38/P39/P40/P41, five routes each; exact normal compact-row tower expansion criterion, l(X)<=c carrier sufficient condition, and Psi countable-exception selector. All partial for full original questions. 30/31 previously indexed attacked. Next P42.

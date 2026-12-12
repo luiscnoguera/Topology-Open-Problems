@@ -585,9 +585,15 @@
     "statement": "Can a normal star-Lindelof space contain a closed discrete subset of size c in ZFC or consistently?",
     "premiseQuery": "normal star Lindelof",
     "goalQuery": "closed discrete continuum consistency",
-    "status": "statement-indexed",
-    "route": "Manual consistency route",
-    "firstMissing": "Verify exact hypotheses and whether cardinal c is attained."
+    "status": "partial",
+    "route": "Batch06: Kernel-container diagonal; pointwise high character necessity; pseudocharacter countertest; relative-normality and cardinal sum failure",
+    "firstMissing": "Normal host with c high-character discrete points escaping small kernel containers, or impossibility",
+    "continuation": {
+      "batch": 6,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch06.md",
+      "formal": "written; primary literature transfer and new cores distinguished"
+    }
   },
   {
     "id": "P38",
@@ -595,9 +601,15 @@
     "statement": "Characterize Tychonoff spaces admitting a closed embedding into a Tychonoff star-Lindelof space.",
     "premiseQuery": "Tychonoff closed embedding",
     "goalQuery": "star Lindelof extension characterization",
-    "status": "statement-indexed",
-    "route": "Song 2003 linked-Lindelof extension lead",
-    "firstMissing": "Check necessity and sufficiency, not merely construction under stronger premise."
+    "status": "partial",
+    "route": "Batch06: Exact separable-host subclass; l(X)<=c sufficient via finite cylinder supports; linked and locally compact routes; carrier-choice counterexample",
+    "firstMissing": "Intrinsic carrier existence criterion outside proven classes",
+    "continuation": {
+      "batch": 6,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch06.md",
+      "formal": "written; primary literature transfer and new cores distinguished"
+    }
   },
   {
     "id": "P39",
@@ -605,9 +617,15 @@
     "statement": "Characterize normal spaces admitting a closed embedding into a normal star-Lindelof space.",
     "premiseQuery": "normal closed embedding",
     "goalQuery": "normal star Lindelof extension",
-    "status": "statement-indexed",
-    "route": "Manual extension route",
-    "firstMissing": "Ensure normality of the ambient construction."
+    "status": "partial",
+    "route": "Batch06: Exact separable-normal-host subclass; canonical real observations; normal tower iff local eventual expansion; deleted plank failure",
+    "firstMissing": "Construct a carrier with both relative-star and normal expansion or another normal host",
+    "continuation": {
+      "batch": 6,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch06.md",
+      "formal": "written; primary literature transfer and new cores distinguished"
+    }
   },
   {
     "id": "P40",
@@ -615,9 +633,15 @@
     "statement": "What bounds on extent hold for normal discretely star-Lindelof spaces?",
     "premiseQuery": "normal discretely star Lindelof",
     "goalQuery": "extent upper bound",
-    "status": "statement-indexed",
-    "route": "Matveev conditional example and normal star-Lindelof bound lead",
-    "firstMissing": "Prove exact bound and check sharpness."
+    "status": "partial",
+    "route": "Batch06: Published upper bound c with binary-code recovery; conditional lower bounds at all kappa<c under Q-set hypothesis; nonnormal punctured cube and countable extent endpoint",
+    "firstMissing": "Optimal ZFC range and attainment at c for normal discrete-kernel class",
+    "continuation": {
+      "batch": 6,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch06.md",
+      "formal": "written; primary literature transfer and new cores distinguished"
+    }
   },
   {
     "id": "P41",
@@ -625,9 +649,15 @@
     "statement": "Can a normal discretely star-Lindelof space have uncountable extent in ZFC?",
     "premiseQuery": "normal discretely star Lindelof",
     "goalQuery": "uncountable extent ZFC",
-    "status": "statement-indexed",
-    "route": "Matveev conditional example lead",
-    "firstMissing": "Remove extra axioms or show independence."
+    "status": "partial",
+    "route": "Batch06: Conditional Q-set normal branch Psi transfer; exact countable-exception selector; MAD obstruction; high-character gate in CH",
+    "firstMissing": "ZFC non-Psi construction with high-character discrete points or general prohibition",
+    "continuation": {
+      "batch": 6,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch06.md",
+      "formal": "written; primary literature transfer and new cores distinguished"
+    }
   },
   {
     "id": "P42",
