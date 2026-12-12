@@ -109,7 +109,10 @@ def closed_subtype_weak_base (B : CountableWeakBase X) (S : Set X) (hS : IsClose
     constructor
     · intro hU p hp
       obtain ⟨V,hV,he⟩ := isOpen_induced_iff.mp hU
-      have hpV : p.val ∈ V := by rw [← he]; exact hp
+      have hpV : p.val ∈ V := by
+        change p ∈ Subtype.val ⁻¹' V
+        rw [he]
+        exact hp
       obtain ⟨n,hn⟩ := (B.open_iff V).mp hV p.val hpV
       refine ⟨n,?_⟩
       intro q hq
@@ -120,8 +123,8 @@ def closed_subtype_weak_base (B : CountableWeakBase X) (S : Set X) (hS : IsClose
     · intro hU
       let A : Set X := Subtype.val '' (Uᶜ)
       have hA : IsClosed A := by
-        classical
-        by_contra hc
+        apply Classical.byContradiction
+        intro hc
         obtain ⟨x,hx,g,hg,hl⟩ := IsolatedLiftRecovery.nonclosed_sequence B A hc
         have hxS : x ∈ S := hS.mem_of_tendsto hl
           (Eventually.of_forall fun n => by
@@ -129,7 +132,8 @@ def closed_subtype_weak_base (B : CountableWeakBase X) (S : Set X) (hS : IsClose
             exact hp ▸ p.property)
         let p : S := ⟨x,hxS⟩
         have hp : p ∈ U := by
-          by_contra hn
+          apply Classical.byContradiction
+          intro hn
           exact hx ⟨p,hn,rfl⟩
         obtain ⟨n,hn⟩ := hU p hp
         obtain ⟨N,hN⟩ := eventually_atTop.mp
@@ -146,8 +150,8 @@ def closed_subtype_weak_base (B : CountableWeakBase X) (S : Set X) (hS : IsClose
           rintro ⟨q,hq,hqp⟩
           exact hq (Subtype.ext hqp ▸ hp)
         · intro hp
-          classical
-          by_contra hn
+          apply Classical.byContradiction
+          intro hn
           exact hp ⟨p,hn,rfl⟩
       rw [he]
       exact hA.isOpen_compl.preimage continuous_subtype_val
