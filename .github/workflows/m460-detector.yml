@@ -39,6 +39,12 @@ jobs:
           for i in 1 2; do
             node research/BridgeProIntake.mjs "../investigation/research/M460Incidence$i.json" | tee "../evidence/incidence-$i.json"
           done
+          for q in 'discrete free sequence prefix closure open cover' 'closure_union' 'isClosedMap_fst_of_compactSpace' 'exists_subset_nhds_of_compactSpace' 'countable_iUnion' 'closed subset of compact clopen separation'; do
+            echo "FOLLOWUP QUERY: $q"
+            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 5 "$q"
+            python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
+          done | tee ../evidence/followup.txt
+          node research/BridgeCompositional.mjs 'If a countably tight Hausdorff omega-1-Lindelof space has an open cover with no countable subcover, then some countable discrete subset has closure with no countable subcover from that cover.' | tee ../evidence/followup-reader.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
