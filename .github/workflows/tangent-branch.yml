@@ -14,7 +14,7 @@ jobs:
         include:
           - file: P49TangentCompression
             ns: TangentCompression
-            names: small_score hit_score avoid_score local_floor ranked_floor closed_strata
+            names: small_score hit_score avoid_score local_floor ranked_floor closed_strata perturb_score
           - file: P48BranchSelectors
             ns: BranchSelectors
             names: selector_to_delta para_to_delta delta_to_selector delta_to_para branch_equivalence

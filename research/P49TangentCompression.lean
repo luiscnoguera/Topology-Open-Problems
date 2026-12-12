@@ -2,7 +2,7 @@ import Mathlib
 
 namespace TangentCompression
 open Set
-def score (x u v : ℝ) : ℝ := ((u-x)^2+v^2)/(2*v)
+noncomputable def score (x u v : ℝ) : ℝ := ((u-x)^2+v^2)/(2*v)
 
 theorem small_score (x u v e : ℝ) (hv : 0 < v) (he : 0 < e)
     (hs : score x u v < e) : v < 2*e ∧ |u-x| < e := by
@@ -22,7 +22,7 @@ theorem small_score (x u v e : ℝ) (hv : 0 < v) (he : 0 < e)
       push_neg at hn
       nlinarith [mul_nonneg (sub_nonneg.mpr hn) (show 0 ≤ u-x+e by linarith)]
 
-theorem sq_of_abs_le {a b : ℝ} (hb : 0 ≤ b) (h : |a| ≤ b) : a^2 ≤ b^2 := by
+theorem sq_of_abs_le {a b : ℝ} (_hb : 0 ≤ b) (h : |a| ≤ b) : a^2 ≤ b^2 := by
   obtain ⟨hl,hr⟩ := abs_le.mp h
   nlinarith [mul_nonneg (sub_nonneg.mpr hr) (show 0 ≤ b+a by linarith)]
 
@@ -100,7 +100,7 @@ theorem ranked_floor {I : Type*} (r : I → ℕ) (s : I → ℝ) (N : ℕ)
 radius yield closed increasing strata on the ordinary real subspace. -/
 theorem closed_strata {X : Type*} [TopologicalSpace X] (a : X → ℝ)
     (ha : Continuous a) (R : X → ℝ)
-    {I : Type*} (u v : I → ℝ) (hv : ∀ i, 0 < v i)
+    {I : Type*} (u v : I → ℝ) (_hv : ∀ i, 0 < v i)
     (floor : ∀ x, ∃ e > 0, ∀ i, e ≤ score (a x) (u i) (v i))
     (hit : ∀ x, ∃ i, score (a x) (u i) (v i) < R x) :
     ∃ F : ℕ → Set X, (∀ n, IsClosed (F n)) ∧ Monotone F ∧
@@ -136,6 +136,24 @@ theorem closed_strata {X : Type*} [TopologicalSpace X] (a : X → ℝ)
     obtain ⟨i,hi⟩ := hit x
     exact (hx i).trans_lt hi
 
+/-- Relative perturbations preserve avoidance of the bottom boundary. -/
+theorem perturb_score (y x u h v : ℝ) (hh : 0 < h)
+    (hl : h/2 ≤ v) (hu : v ≤ 2*h) (hp : |u-x| ≤ h/2) :
+    score y x h ≤ 12 * score y u v := by
+  have hv : 0 < v := by linarith
+  have hs := sq_of_abs_le (by positivity : 0 ≤ h/2) hp
+  have hh2 : h^2 ≤ 4*v^2 := by
+    nlinarith [mul_nonneg (show 0 ≤ 2*v-h by linarith) (show 0 ≤ 2*v+h by positivity)]
+  have hnum : (x-y)^2+h^2 ≤ 6*((u-y)^2+v^2) := by
+    nlinarith [sq_nonneg ((u-y)+(u-x)),sq_nonneg (u-y)]
+  calc
+    score y x h ≤ (6*((u-y)^2+v^2))/(2*h) :=
+      div_le_div_of_nonneg_right hnum (by positivity)
+    _ ≤ (6*((u-y)^2+v^2))/v :=
+      div_le_div_of_nonneg_left (by positivity) hv (by linarith)
+    _ = 12*score y u v := by unfold score; ring
+
+#print axioms perturb_score
 #print axioms small_score
 #print axioms hit_score
 #print axioms avoid_score
