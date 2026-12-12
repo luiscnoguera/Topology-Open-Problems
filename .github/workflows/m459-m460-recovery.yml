@@ -11,6 +11,7 @@ on:
       - 'research/M460Cozero.lean'
       - 'research/M460Point.lean'
       - 'research/M460SmallCode.lean'
+      - 'research/M460FixedCore.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -158,4 +159,19 @@ jobs:
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
           print('All twelve SmallCode declaration audits passed')
+          PY
+          git hash-object research/M460FixedCore.lean
+          lake env lean -DwarningAsError=true research/M460FixedCore.lean | tee fixed-core-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('fixed-core-audit.log').read()
+          names = ['omegaClosed_iInter','omegaClosed_inter_closed','omegaClosed_hit_closed','omegaClosed_nested_hits','hit_truncate','whole_code_avoids','closure_finer_subset']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460FixedCore\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All seven FixedCore declaration audits passed')
           PY
