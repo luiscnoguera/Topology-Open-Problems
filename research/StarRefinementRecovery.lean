@@ -68,6 +68,7 @@ def iterStar (U : Set (Set X)) : ℕ → Set X → Set X
   | 0, A => A
   | n+1, A => star U (iterStar U n A)
 
+omit [TopologicalSpace X] in
 theorem iterStar_sUnion (U : Set (Set X)) (n : ℕ) (A : Set (Set X)) (x : X) :
     x ∈ iterStar U n (⋃₀ A) ↔ ∃ B ∈ A, x ∈ iterStar U n B := by
   induction n generalizing x with

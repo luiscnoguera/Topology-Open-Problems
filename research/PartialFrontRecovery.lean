@@ -61,8 +61,9 @@ theorem support_filter_no_finite_star {X : Type u} {K : Type v} {I : Type w}
   constructor
   · rintro ⟨x,z⟩
     by_cases hz : z = p
-    · obtain ⟨i,hi⟩ := hcover x
-      exact ⟨A i ×ˢ V i,Or.inr ⟨i,rfl⟩,hi,hz ▸ hp i⟩
+    · subst z
+      obtain ⟨i,hi⟩ := hcover x
+      exact ⟨A i ×ˢ V i,Or.inr ⟨i,rfl⟩,hi,hp i⟩
     · exact ⟨univ ×ˢ ({p} : Set K)ᶜ,Or.inl rfl,mem_univ _,hz⟩
   · obtain ⟨x,hx⟩ := hdir (F.image Prod.snd)
     refine ⟨x,?_⟩
@@ -106,6 +107,7 @@ theorem compact_relative_lift (f : X → Y) (hf : Continuous f)
   have hzC : ∀ n, z ∈ C n := by
     intro n
     have he : C n ∈ map h atTop := by
+      change ∀ᶠ k in atTop, h k ∈ C n
       exact eventually_atTop.mpr ⟨n,fun k hk => hanti hk (hh k)⟩
     have hzcl := hz.clusterPt.mem_closure_of_mem he
     rwa [(hc n).closure_eq] at hzcl

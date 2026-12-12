@@ -253,19 +253,91 @@
       "id": "P8",
       "routes": 5,
       "batch": 4
+    },
+    {
+      "id": "P9",
+      "routes": 5,
+      "batch": 5
+    },
+    {
+      "id": "P21",
+      "routes": 5,
+      "batch": 5
+    },
+    {
+      "id": "P34",
+      "routes": 5,
+      "batch": 5
+    },
+    {
+      "id": "P33",
+      "routes": 5,
+      "batch": 5
+    },
+    {
+      "id": "P36",
+      "routes": 5,
+      "batch": 5
+    },
+    {
+      "id": "P37",
+      "routes": 5,
+      "batch": 6
+    },
+    {
+      "id": "P38",
+      "routes": 5,
+      "batch": 6
+    },
+    {
+      "id": "P39",
+      "routes": 5,
+      "batch": 6
+    },
+    {
+      "id": "P40",
+      "routes": 5,
+      "batch": 6
+    },
+    {
+      "id": "P41",
+      "routes": 5,
+      "batch": 6
+    },
+    {
+      "id": "P42",
+      "routes": 5,
+      "batch": 7
     }
   ],
-  "remainingIndexed": [
-    "P9",
-    "P21",
-    "P34",
-    "P33",
-    "P36",
-    "P37",
-    "P38",
-    "P39",
-    "P40",
-    "P41",
-    "P42"
+  "remainingIndexed": [],
+  "followupWorked": [
+    {
+      "id": "P48",
+      "batch": 8
+    },
+    {
+      "id": "P50",
+      "batch": 8
+    },
+    {
+      "id": "P51",
+      "batch": 8
+    },
+    {
+      "id": "P92",
+      "batch": 8
+    },
+    {
+      "id": "P60",
+      "batch": 8
+    },
+    {
+      "id": "P42"
+    }
+  ],
+  "delegated": [
+    "P82",
+    "P83"
   ]
 }

@@ -2,7 +2,12 @@ name: Fifty recovery triangles
 on:
   push:
     branches: [research-fifty-recovery-triangles]
-    paths: ['research/**/*.lean', '.github/workflows/fifty-recovery.yml']
+    paths-ignore:
+      - '**.md'
+      - '**.json'
+      - 'research/StarRefinementRecovery.lean'
+      - 'research/PartialFrontRecovery.lean'
+      - '.github/workflows/fifty-new-cores.yml'
   workflow_dispatch:
 jobs:
   verify:

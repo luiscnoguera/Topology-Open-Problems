@@ -1,0 +1,51 @@
+name: Exact new core audit
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths:
+      - 'research/StarRefinementRecovery.lean'
+      - 'research/PartialFrontRecovery.lean'
+      - '.github/workflows/fifty-new-cores.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-new-cores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact revision and audit only new declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P91P92WeakBases.olean research/P91P92WeakBases.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P92FiniteLiftCompression.olean research/P92FiniteLiftCompression.lean
+          for file in StarRefinementRecovery PartialFrontRecovery; do
+            lake env lean -DwarningAsError=true "research/$file.lean" | tee "$file.audit.txt"
+          done
+          python - <<'PY'
+          import re
+          expected = {
+            'StarRefinementRecovery': ['locallyFinite_family_finite','finite_refinement_iff','iterStar_sUnion','star_refinement_budget_iff','compactFiber_closedMap_locallyFinite_image'],
+            'PartialFrontRecovery': ['repair_countable_exceptions','support_filter_no_finite_star','compact_relative_lift','compact_relative_weak_base','binary_extent_code'],
+          }
+          allow = {'propext','Classical.choice','Quot.sound'}
+          for mod,names in expected.items():
+              s=open(mod+'.audit.txt').read()
+              rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert len(rows)==len(names), (mod,len(rows),rows)
+              assert {name for name,_ in rows} == {mod+'.'+name for name in names}, rows
+              for name,axioms in rows:
+                  assert set(a.strip() for a in axioms.split(',') if a.strip()) <= allow, (name,axioms)
+                  print(name, axioms or 'no axioms')
+              print('EXACT NEW CORE AUDIT PASSED',mod,len(rows))
+          PY
