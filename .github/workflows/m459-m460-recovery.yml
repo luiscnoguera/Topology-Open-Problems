@@ -13,6 +13,7 @@ on:
       - 'research/M460SmallCode.lean'
       - 'research/M460FixedCore.lean'
       - 'research/M460External.lean'
+      - 'research/M460Compression.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -190,4 +191,19 @@ jobs:
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
           print('All eight External declaration audits passed')
+          PY
+          git hash-object research/M460Compression.lean
+          lake env lean -DwarningAsError=true research/M460Compression.lean | tee compression-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('compression-audit.log').read()
+          names = ['cover_complement','common_closed_hit','countable_code','closed_tail','common_generator','simultaneous_collision_removal','common_kernel']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Compression\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All seven Compression declaration audits passed')
           PY
