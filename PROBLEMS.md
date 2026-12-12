@@ -470,3 +470,10 @@ The fixed-link intrinsic derivative inheritance lemma is false, not a remaining 
 
 ## P23 — 2026-12-12
 Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all dense Euclidean G-delta subsets of R with lower-limit topology. [Proof and audit](solved/P23/README.md), [exact candidate 4602b11](https://github.com/luiscnoguera/Topology-Open-Problems/commit/4602b114d5f021d6b2c3e72e8e104d123b14340b), [CI 48940947955](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955). Five real-coordinate theorems audited, standard axioms only; Cantor grids, compact split intervals, continuity and homeomorphism written. No priority or independent review claim. P24–P25 not resolved by this result.
+
+
+### Research-branch checkpoint (not new main solutions)
+
+- P24: conditional affirmative if compact-interval equivalence classes are locally countable as a family; convex closed classes locally metrizable. [Proof](research/P24-compact-classes.md). Exact uncountable-class gluing gap remains.
+- P53: direct finite-rectangle open-set test and saturation closure formula, an extracted corollary of P57; [proof](research/P53-direct-splitting.md), Lean candidate 8aef6621cc8a762cec6878427f916dda05c3b353, [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942188023). Pending verification at this checkpoint.
+- P74: universal target condition iff Sierpinski subspace, sharp for unrestricted domains, not full individual-pair classification. [Written proof](research/P74-universal-harmonic-detectors.md).
