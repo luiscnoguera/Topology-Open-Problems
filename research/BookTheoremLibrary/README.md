@@ -28,3 +28,47 @@ The search is lexical; the compressed JSONL shards and manifest can be consumed 
 ## Rebuild and provenance
 
 The [manifest](manifest.json) fixes both the origin refs examined and the generated shards. Fetch the repository heads, then invoke `catalog.py --build --pdf /path/to/open2.pdf` for a fresh snapshot. Rebuilding the same snapshot requires the recorded Git refs and the identified draft, not merely a new copy of each moving branch. The tool checks the PDF SHA-256, uses its table of contents and records physical PDF pages separately from printed draft pages. The PDF and theorem prose from it are **not** redistributed. Repository problem IDs are not assumed to be the draft marginal numbering; use the existing [statement crosswalk](../PROGRESS-DENOMINATOR.md).
+
+## Live supplement in the main detector
+
+Starting with this release the same search command also uses the supplement,
+without a flag. See [the supplement manifest](supplement.json) for counts,
+pinned snapshots, declaration status, and compressed shard digests. Exact
+names and types come from Lean's imported Mathlib environment, not a
+regular-expression scan of Mathlib source. Source ranges point to the pinned
+upstream repository. The subset covers topology, topological/normed analysis,
+order, sets, cardinals, logic and dynamics; it does not claim to index the
+whole of Mathlib.
+
+- `mathlib_imported_theorem` means a named theorem in the pinned Mathlib
+  environment, with its elaborated type and source line. It does not mean the
+  declaration was individually replayed or that it applies to a book target.
+- `kernel_replayed_local` means the exact project source was recompiled with
+  warnings as errors and the exported named declaration's axiom list checked.
+  This may cover only a supporting lemma of the written result.
+- Other project records retain their original source-only or literature
+  status. The [supplemental transfer cards](transfer-supplement.json) list
+  explicit hypotheses, conclusions and limits separately. They are searchable
+  writing, not proof-engine axioms.
+
+```sh
+python3 research/BookTheoremLibrary/catalog.py --kind mathlib 'isCompact image'
+python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local 'm460 closure'
+python3 research/BookTheoremLibrary/catalog.py --kind transfer_card 'P92 lift limits'
+```
+
+The fifty-question runner still issues the same 100 logical searches in the
+same order. It batches them into one catalogue process, avoiding re-reading
+all the shards 100 times. The JSON shapes and mathematical route accounting
+remain the same; lexical matches can change as the corpus grows.
+
+To rebuild the supplement, run [ExportMathlib.lean](ExportMathlib.lean) in
+the pinned Mathlib environment, with Lean 4.19.0, then use
+`build_supplement.py --mathlib <checkout> --mathlib-export <jsonl>`.
+To restore the independently replayed project layer, run
+`replay_project.py --out <directory>` against the recorded project refs
+with `BRIDGE_LEAN` and `LEAN_PATH` pointing to that environment, and pass
+its `verified.json` as `--project-audit`. Mathlib is distributed under
+[Apache 2.0](LICENSE-Mathlib); theorem names and types in the generated
+shards are derived from the Mathlib contributors' work at the stated
+revision, with attribution retained at their source links.

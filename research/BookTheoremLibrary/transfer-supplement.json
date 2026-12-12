@@ -1,0 +1,197 @@
+[
+  {
+    "k": "transfer_card",
+    "n": "P92.relative-fiber-point",
+    "p": [
+      "P92"
+    ],
+    "r": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "f": "research/P92-sharp-incidence.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "regular Hausdorff weakly first-countable source; continuous open closed surjection; each fiber has a point of countable relative pseudocharacter",
+    "gives": "the image is weakly first-countable; countable fibers suffice under the other assumptions",
+    "limit": "The original unrestricted problem stays open.",
+    "s": "Requires: regular Hausdorff weakly first-countable source; continuous open closed surjection; each fiber has a point of countable relative pseudocharacter. Gives: the image is weakly first-countable; countable fibers suffice under the other assumptions. Limit: The original unrestricted problem stays open."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P92.actual-lift-incidence",
+    "p": [
+      "P92"
+    ],
+    "r": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "f": "research/P92-sharp-incidence.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "one fixed finite subset of a fiber; weak-base ranks",
+    "gives": "meeting every actual set of lift limits is equivalent to hitting the range of each target sequence at every rank with the fixed subset",
+    "limit": "No substitution of the closures of lift-limit sets or interchange of the sequence and witness quantifiers.",
+    "s": "Requires: one fixed finite subset of a fiber; weak-base ranks. Gives: meeting every actual set of lift limits is equivalent to hitting the range of each target sequence at every rank with the fixed subset. Limit: No substitution of the closures of lift-limit sets or interchange of the sequence and witness quantifiers."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P42.metacompact-half-step",
+    "p": [
+      "P42"
+    ],
+    "r": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "f": "research/P42-sharp-shells.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "metacompact space and m-sr-paracompactness for an integer m ≥ 2",
+    "gives": "(m−1/2)-sr-paracompactness by finite splitting on a point-finite refinement",
+    "limit": "Does not show the implication without metacompactness.",
+    "s": "Requires: metacompact space and m-sr-paracompactness for an integer m ≥ 2. Gives: (m−1/2)-sr-paracompactness by finite splitting on a point-finite refinement. Limit: Does not show the implication without metacompactness."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P42.weak-Lindelof-shells",
+    "p": [
+      "P42"
+    ],
+    "r": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "f": "research/P42-sharp-shells.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "weakly Lindelof space and an arbitrary open cover",
+    "gives": "(5/2)-sr-paracompactness by locally finite open layers",
+    "limit": "Not a separation example for higher levels.",
+    "s": "Requires: weakly Lindelof space and an arbitrary open cover. Gives: (5/2)-sr-paracompactness by locally finite open layers. Limit: Not a separation example for higher levels."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P86.punctured-incidence",
+    "p": [
+      "P86"
+    ],
+    "r": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "f": "research/P86-punctured-incidence.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "one hereditarily closure-preserving layer of closed sets",
+    "gives": "its infinite-incidence locus is closed discrete; puncturing it gives compact-finite sets",
+    "limit": "The recovered k-network bridge is attributed to Liu; closed punctured layers or the required map do not follow.",
+    "s": "Requires: one hereditarily closure-preserving layer of closed sets. Gives: its infinite-incidence locus is closed discrete; puncturing it gives compact-finite sets. Limit: The recovered k-network bridge is attributed to Liu; closed punctured layers or the required map do not follow."
+  },
+  {
+    "k": "transfer_card",
+    "n": "m459.free-closure-collision",
+    "p": [
+      "m459"
+    ],
+    "r": "f8b356c87a35620662e5aabcf9985820f9a69a83",
+    "f": "research/M459M460Recovery.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "uncountable injective sequence, countable tightness, complete accumulation point",
+    "gives": "some initial segment and its tail have intersecting closures",
+    "limit": "Limits the free-sequence route but does not itself bound the cardinality of the original space.",
+    "s": "Requires: uncountable injective sequence, countable tightness, complete accumulation point. Gives: some initial segment and its tail have intersecting closures. Limit: Limits the free-sequence route but does not itself bound the cardinality of the original space."
+  },
+  {
+    "k": "transfer_card",
+    "n": "m460.trace-filters",
+    "p": [
+      "m460"
+    ],
+    "r": "f8b356c87a35620662e5aabcf9985820f9a69a83",
+    "f": "research/M460FilterExtension.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "countable dense isolated trace and filters of traces of neighborhoods",
+    "gives": "recover the full extension topology from the closed remainder and its filter assignment",
+    "limit": "Retain all hypotheses, including countable pseudocharacter and omega-one Lindelofness.",
+    "s": "Requires: countable dense isolated trace and filters of traces of neighborhoods. Gives: recover the full extension topology from the closed remainder and its filter assignment. Limit: Retain all hypotheses, including countable pseudocharacter and omega-one Lindelofness."
+  },
+  {
+    "k": "transfer_card",
+    "n": "m460.Stone-whole-carrier",
+    "p": [
+      "m460"
+    ],
+    "r": "f8b356c87a35620662e5aabcf9985820f9a69a83",
+    "f": "research/M460StoneRecovery.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "proper free filter on the integers",
+    "gives": "nonempty compact carrier in beta N minus N; membership becomes whole-carrier containment in a clopen",
+    "limit": "Intersection is not containment; pairwise incompatible filters yield disjoint carriers.",
+    "s": "Requires: proper free filter on the integers. Gives: nonempty compact carrier in beta N minus N; membership becomes whole-carrier containment in a clopen. Limit: Intersection is not containment; pairwise incompatible filters yield disjoint carriers."
+  },
+  {
+    "k": "transfer_card",
+    "n": "m460.countable-blocks",
+    "p": [
+      "m460"
+    ],
+    "r": "f8b356c87a35620662e5aabcf9985820f9a69a83",
+    "f": "research/M460StoneRecovery.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "Hausdorff countably tight refinement of whole-carrier observations with omega-one Lindelofness",
+    "gives": "disjoint countable witness blocks; conversely a canonical countably tight refinement from that condition",
+    "limit": "Countable pseudocharacter is not recovered automatically.",
+    "s": "Requires: Hausdorff countably tight refinement of whole-carrier observations with omega-one Lindelofness. Gives: disjoint countable witness blocks; conversely a canonical countably tight refinement from that condition. Limit: Countable pseudocharacter is not recovered automatically."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P1144.shear-balance",
+    "p": [
+      "P1144"
+    ],
+    "r": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "f": "research/P1144/BalancedShears.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "local shear perturbations, invariant transverse coordinate, time-dependent saturated cover",
+    "gives": "finite vector moment balance gives compatible shear approximation and graph convergence",
+    "limit": "The general Filippov problem allows local maps outside this restricted class.",
+    "s": "Requires: local shear perturbations, invariant transverse coordinate, time-dependent saturated cover. Gives: finite vector moment balance gives compatible shear approximation and graph convergence. Limit: The general Filippov problem allows local maps outside this restricted class."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P1144.second-level-area",
+    "p": [
+      "P1144"
+    ],
+    "r": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "f": "research/P1144/YoungAreaRecovery.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "two-step group fibers and uniform Hölder exponent strictly above one-half",
+    "gives": "a central signed-area term complements horizontal endpoint data",
+    "limit": "The 1/2-Hölder obstruction applies to the first-level argument, not to the original problem.",
+    "s": "Requires: two-step group fibers and uniform Hölder exponent strictly above one-half. Gives: a central signed-area term complements horizontal endpoint data. Limit: The 1/2-Hölder obstruction applies to the first-level argument, not to the original problem."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P82.essential-points",
+    "p": [
+      "P82"
+    ],
+    "r": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "f": "solved/P82-P83/P82-ESSENTIAL.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "Fréchet metric quotient s-image in the stated book setting; finite minimal label covers",
+    "gives": "add only indispensable points, keep point-countability and build the compact-covering metric s-presentation",
+    "limit": "The full result is a written solution; Lean coverage concerns core lemmas.",
+    "s": "Requires: Fréchet metric quotient s-image in the stated book setting; finite minimal label covers. Gives: add only indispensable points, keep point-countability and build the compact-covering metric s-presentation. Limit: The full result is a written solution; Lean coverage concerns core lemmas."
+  },
+  {
+    "k": "transfer_card",
+    "n": "P83.Bernstein-columns",
+    "p": [
+      "P83"
+    ],
+    "r": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "f": "solved/P82-P83/P83-COLUMNS.md",
+    "l": 1,
+    "status": "written_transfer_contract",
+    "requires": "column construction over a Bernstein set in ZFC",
+    "gives": "regular Fréchet counterexample with point-countable k-network, no uncountable sequential fan and no point-countable cs-star network",
+    "limit": "The full result is written; the formal audit covers core lemmas.",
+    "s": "Requires: column construction over a Bernstein set in ZFC. Gives: regular Fréchet counterexample with point-countable k-network, no uncountable sequential fan and no point-countable cs-star network. Limit: The full result is written; the formal audit covers core lemmas."
+  }
+]

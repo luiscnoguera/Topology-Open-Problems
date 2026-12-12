@@ -179,29 +179,82 @@ def collect(out,pdf):
 def tokens(s):
     s=re.sub(r"([a-z])([A-Z])",r"\1 \2",s)
     return set(re.findall(r"[a-z0-9]+",unicodedata.normalize("NFKD",s.lower()).encode("ascii","ignore").decode()))
+def library_entries(index):
+    primary=readjson(index/"manifest.json")
+    supplemental=index/"supplement.json"
+    shards=[e["name"] for e in readjson(supplemental)["shards"]] if supplemental.exists() else []
+    def load(names):
+        for name in names:
+            with gzip.open(index/name,"rt",encoding="utf8") as stream:
+                yield from map(json.loads,stream)
+
+    def declaration_key(e):
+        return (e["f"], e["n"].split(".")[-1], e["s"])
+
+    upgraded=set()
+    for e in load(n for n in shards if n.startswith("supplement-project-")):
+        if e["status"]=="kernel_replayed_local":
+            upgraded.add(declaration_key(e))
+        yield e
+    for e in load(primary["shards"]):
+        if not (e["k"]=="lean" and e["status"]=="lean_source_unverified" and declaration_key(e) in upgraded):
+            yield e
+    yield from load(n for n in shards if not n.startswith("supplement-project-"))
+    cards=index/"transfer-supplement.json"
+    if cards.exists(): yield from readjson(cards)
+
+
+def search_many(index,queries,kind=None,chapter=None,limit=12):
+    from heapq import nsmallest
+    if not isinstance(queries,list) or len(queries)>256 or not all(
+            isinstance(q,str) and len(q)<=4096 for q in queries):
+        raise ValueError("Expected up to 256 search strings of at most 4096 characters")
+    if not 0<=limit<=500: raise ValueError("Expected a result limit from 0 to 500")
+    if not queries: return []
+    query_postings=defaultdict(list)
+    empty=[]
+    for i,q in enumerate(queries):
+        qtok=tokens(q)
+        for a,b in {"numerable":"countable","compacto":"compact","clausura":"closure",
+                    "cociente":"quotient","fibras":"fiber","debil":"weak","dimension":"dim",
+                    "separable":"separable","abierto":"open","cerrado":"closed"}.items():
+            if a in qtok: qtok.add(b)
+        for term in qtok: query_postings[term].append(i)
+        if not q: empty.append(i)
+    found=[[] for _ in queries]
+    priority={"kernel_replayed_local":0,"kernel_audit_matched":0,
+              "mathlib_imported_theorem":1}
+    for e in library_entries(index):
+        if kind and kind not in (e["k"], e.get("status")):continue
+        if chapter and e.get("ch")!=chapter:continue
+        h=e.get("n",e.get("label","")); htok=tokens(h)
+        fields=tokens(" ".join([h,e.get("s",""),e.get("f",""),e.get("title","")," ".join(e.get("p",[]))]))
+        scores={i:1 for i in empty}
+        for t in fields:
+            for i in query_postings.get(t,()):
+                scores[i]=scores.get(i,0)+1+3*(t in htok)
+        if scores:
+            src=e.get("repo",REPO)+"/blob/"+e["r"]+"/"+e["f"]+"#L"+str(e["l"]) if "r" in e else "draft PDF p. "+str(e["pdf_page"])
+            lab=e.get('status',e['k'])
+            for i,score in scores.items():
+                found[i].append((-score,priority.get(lab,2),h,src,lab,
+                                 f"{lab} | {h or e.get('title')} | {e.get('s','')} | {src}"))
+    return [[hit[-1] for hit in nsmallest(limit,results)] for results in found]
+
+
 def search(index,q,kind,chapter,limit):
-    m=readjson(index/"manifest.json"); qtok=tokens(q)
-    for a,b in {"numerable":"countable","compacto":"compact","clausura":"closure","cociente":"quotient","fibras":"fiber","debil":"weak","dimension":"dim"}.items():
-        if a in qtok:qtok.add(b)
-    found=[]
-    for name in m["shards"]:
-        for line in gzip.decompress((index/name).read_bytes()).decode().splitlines():
-            e=json.loads(line)
-            if kind and kind not in (e["k"], e.get("status")):continue
-            if chapter and e.get("ch")!=chapter:continue
-            h=e.get("n",e.get("label","")); htok=tokens(h)
-            fields=tokens(" ".join([h,e.get("s",""),e.get("f",""),e.get("title","")," ".join(e.get("p",[]))]))
-            score=3*len(qtok&htok)+len(qtok&fields) if q else 1
-            if score:
-                src=REPO+"/blob/"+e["r"]+"/"+e["f"]+"#L"+str(e["l"]) if "r" in e else "draft PDF p. "+str(e["pdf_page"])
-                found.append((score,h,e,src))
-    for _,h,e,src in sorted(found,key=lambda r:(-r[0],r[1],r[3]))[:limit]:
-        print(f"{e.get('status',e['k'])} | {h or e.get('title')} | {e.get('s','')} | {src}")
+    for line in search_many(index,[q],kind,chapter,limit)[0]:
+        print(line)
+
 
 if __name__=="__main__":
     root=Path(__file__).resolve().parent
     p=argparse.ArgumentParser(); p.add_argument("--pdf",type=Path);p.add_argument("--build",action="store_true");p.add_argument("--kind")
     p.add_argument("--chapter",type=int);p.add_argument("--limit",type=int,default=12);p.add_argument("query",nargs="?",default="")
+    p.add_argument("--batch",action="store_true",help="Read a JSON list of queries from stdin; output a JSON list of hit lists")
     a=p.parse_args()
     if a.build:collect(root,a.pdf)
+    elif a.batch:
+        import sys
+        print(jsonline(search_many(root,json.load(sys.stdin),a.kind,a.chapter,a.limit)))
     else: search(root,a.query,a.kind,a.chapter,a.limit)

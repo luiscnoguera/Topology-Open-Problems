@@ -1,0 +1,292 @@
+{
+  "schema": 1,
+  "coverage": {
+    "mathlib_theorems": 52395,
+    "mathlib_modules": 1299,
+    "project_supplement_records": 180,
+    "local_replay_records": 84,
+    "new_local_audit_names_vs_original": 84
+  },
+  "mathlib": {
+    "source": "https://github.com/leanprover-community/mathlib4",
+    "revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "license": "Apache-2.0",
+    "type_source": "Lean imported theorem environment"
+  },
+  "repository_refs": {
+    "main": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "research-bridge-detector": "9ca8d004409921f70c37ca28f565431af1ef030a",
+    "origin": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "bernstein-existence": "32f40e27e3a730d6fb987d278eb2bf7a91c263b5",
+    "ch49-ambient-homotopy": "f2de73fa7292a727da9a70373ef23b202887b88a",
+    "ch49-certified-jet-moduli": "ac80142b0e59f3e39b414f5df6b31ec94fbd663a",
+    "ch49-compatible-prototypes": "8c8159c61bb7b0d4dea71fb73b813947d980c226",
+    "ch49-coverage-and-samples": "ef4fdd509d5a9632f6983c0e829135d639cbd74e",
+    "ch49-disconnected-renderer": "6aace62e759b628450fbd5abef8a04f128660618",
+    "ch49-fixed-data-integration": "89f14498c7e8f311b8feef46d2f0466e6effff8c",
+    "ch49-joint-certificates": "d201df5e82f4206d6acb747e54e8a1b157c48525",
+    "ch49-module-certificates": "73242f3891935450518441fa7af0f829173e1b57",
+    "ch49-p1144-general-next": "3fc53c182ef54d451a5fd7f4f6ed94eaeeb74b54",
+    "ch49-persistent-choice-integration": "af775228dcea272573f91e1b82353fe7d431d4af",
+    "ch49-prism-certificates": "0f632f3b16a9f2c461d5dca8817f5a728682ddc0",
+    "ch49-q53-final-integration": "d9d163bcbaf38b6c6edad49d8de7588d3c1c577f",
+    "ch49-rank-certificates": "7f052b5045f09186dc827ef39d1419b86b114f77",
+    "ch49-regular-implicit-integration": "6613a619118131d42b05d1cd315a5d59faff1156",
+    "ch49-sipkp-checkpoint": "3df847083fa30b07d46ca34b925bcd0d9a1347da",
+    "ch49-sipkp-research": "d771b0b3b9cca2b0c60ab3741629b6e811ce4693",
+    "ch49-stability-next-checkpoint": "aa0d819d88088bdda400ad761e2573d957c48f70",
+    "ch49-stability-sipkp-next": "4ceefef5294759a16af0c0f43a42a1f7738a2b2d",
+    "ch49-unified-audit": "f2164a8ebdab2bf28572b717cef0f1e945e78c75",
+    "ch49-unique-crossing": "543409fea13310d4121bc11fca0eba5d1158088d",
+    "ch49-whitney-obstruction": "4c2fc2c0c25419f3f8655c5f3a7413d81e41b63b",
+    "chapter2-relational-certificates": "c08e058a0532e7d90fe174949e0fe47afef35d20",
+    "chapter9-selection-matrices": "18ff79a1dd0fff0d27291e74f3a875d57dc271d0",
+    "coarse-rank-invariance": "bb5eaf50985fd82c958ca0f05d7e5644734d415c",
+    "common-observation-topology": "db3b29f929ad1d8724925c0b83a4324c6a3d4ec4",
+    "common-ranked-inference": "bd81bf06bf9bfead6449f0532a6d61a27d616505",
+    "dspace-disjoint-traces": "97573535e9921ca7065a65e888f91342e27fbcee",
+    "early-p18-lex-triple": "ac93f15a78218ef40d8855fda8285af2a2cd1f85",
+    "early-p18-p19-ordered-cuts": "1f6453c925f9398688b20acb303648be82b07044",
+    "early-p20-compact-network": "2c7647afc005987551a875566f455282a839e13b",
+    "efimov-ultrafilter-bridge": "e78693fd674eaba8a09f2611f9487582d777a806",
+    "higson-cut-converse": "9fabf368e6d0e281a001770337a9234fb0b37535",
+    "higson-separator-certificates": "354020a4f3b9ad6910f1a903e90481370fa793e3",
+    "higson-zero-chain-obstruction": "65f4875aea04d573230ffce089818b1bd71aa95f",
+    "linear-nagata-characterization": "f6aaa04fd0ba9e534ac5ac63a20ee67a8ef98f4d",
+    "lip-extension-retracts": "6850e9339b53e00edf4dedba97aa612667d38d30",
+    "nagata-laminar-certificates": "94cd939f990cd5bd7c731c80774fa9e3af1c06a4",
+    "omega-union-bounded-first-certificate": "049de10484e1dd9c4f45ed19671c517e81053dbd",
+    "ordered-metric-extension": "cd13fcbb0f61cd51535df6bff8963a320ba587df",
+    "ordinal-union-fibering": "2d43cf74bcee0df0170b46f202e73f5873243622",
+    "p1004-lean-verification": "15f5e734931b50c98cd8fb8ec5e41e7dc19f7f77",
+    "p1008-free-norm-obstruction": "2a939f50c52fb60bddd6f665602d2838e88f67fa",
+    "p1008-left-word-cost": "0139a98f4f31317fa95192a56774610f0a91645c",
+    "p1008-seven-metric-obstruction": "83bcab1f1f153d33884b9a65439b5014c4f76064",
+    "p1010-cut-basis-transfer": "0539bbcaac87ab78e115a1f4c20b3c18b9aee5a8",
+    "p1010-finite-ambient-compactness": "e474293cb0893237f96c989c37358b34d41bda1f",
+    "p1010-simplex-counterexample": "08ae4449faf86397c2235f9a5bc487a2d5e5b94e",
+    "p1010-simplex-exact-value": "9bdbfcc9871a5a5b57ecb668466743992d12daa0",
+    "p1010-stretched-cut-basis": "ae4f3cfedf7e0cb7f23403fd8752db005b0069a3",
+    "p1010-three-terminal-transfer": "c75c22b6ad1b07cf2128941d5010d0c64b5f44bc",
+    "p1011-countable-fiber-transfer": "e8aeab6fbae1dcf7f891ac869cc146c82cc20873",
+    "p1012-compact-closure-operator": "8da1b88f8f2f77234965fa0efb9c56864502e6d5",
+    "p1012-ordinal-plank": "facc1575e33ebc5b1164f06871b73f18ed30e711",
+    "p1144-path-space-splicing": "bcc43c920c0e449e820eb08a179b42915e17c66e",
+    "p1144-planar-cells": "ed2f6bf1bd90b10c00da5f5effc100553d88a205",
+    "p1144-planar-checkpoint": "67b03383e7fc43742d1d77055e9a84554da3ca9a",
+    "p1144-relative-collars": "8c558263a14706614d0f1c63bb0bd1baa9e880f3",
+    "p20-bernstein-fibers": "ffd47a39a1278da5260b77118baa66e3c4158507",
+    "p20-convex-separation-core": "699ef82bf2a5fedd39e2876ab8d2fef59afbe666",
+    "p32-separating-parameters": "521043f618b6fbdc8f5f472f20257a89bf446a81",
+    "p56-p57-integration-ready": "4b21c9f03e41743160661295ff0b5b1c59d7188a",
+    "property-c-rank-bridge": "543f021b5ad9904871e1048491fec3c0642f2b70",
+    "quantitative-fibering": "44ace75b8c75ee22992c76e350e29de10f01adc6",
+    "research-bridge-reformulation": "2e35eca46cab1a29ebcdf7ef67d843b28c3b48f5",
+    "research-direct-splitting-p24": "39f284cbadf887ba615f722480768aad51f9ead5",
+    "research-fifty-recovery-triangles": "db08f769dbab5bffbf1aa5791beacc12a3fa8ef4",
+    "research-geometric-network-reductions": "50d66010603fe8ce186bd499e02a1a3994cb21dc",
+    "research-m459-m460-recovery": "f8b356c87a35620662e5aabcf9985820f9a69a83",
+    "research-m460-trace-kernels": "ef7bc24c45d85b6cd36fb394f7cde7bd3c89af45",
+    "research-orbit-metrics-null-fragmentation": "582c53d31b2b1240e01de9179a061c09a3cc60b7",
+    "research-p1144-matched-anchor": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "research-p1144-sipkp-refinement-germs": "0729814b2dc7414255e57e39cf3034dde0886153",
+    "research-ranked-split-domains": "d9709c571b846f55adc35ac0adeb072befc390f7",
+    "research-recovery-contract-pilot": "cac166c0d89e39c6038b8ec675a207b5d791d933",
+    "research-sequential-harmonic-transfer": "25b2e7121bce9b493eb9383b8e5aa9c322972edb",
+    "research-tangent-network-compression": "bd56016c46950bacfb9826685fb9ff7fe51f5c3f",
+    "research-test-space-certificates": "e1c9462bd7786cf35ee5ddf2b9097ca89c8cdf84",
+    "transfer-topology-lemmas": "7747e368d53b1cfcbf169072f825ab712f85a794",
+    "unified-ordered-witnesses": "00a6763253cce1c448909a983d6f4b74af3d9123",
+    "zero-dimensional-union": "a2a491c3ee06f825ef09f319000cc3e6bfa00508"
+  },
+  "supplement_base_sha256": "623958adbf322d2b4fecfc30fd2c39157c17efa4ef0571bc76951b389f8793bd",
+  "project_by_kind": {
+    "result": 4,
+    "written_heading": 1,
+    "lean": 175
+  },
+  "project_by_status": {
+    "project_result_index": 4,
+    "written_source_review_needed": 1,
+    "lean_source_unverified": 91,
+    "kernel_replayed_local": 84
+  },
+  "shards": [
+    {
+      "name": "supplement-project-00.jsonl.gz",
+      "entries": 180,
+      "sha256": "d8207cc9db371be0fc4f0cf2a08a72ebe6b1d780f4a5f541f5be092e07e0ad11"
+    },
+    {
+      "name": "supplement-mathlib-00.jsonl.gz",
+      "entries": 1376,
+      "sha256": "77334b71d879cd0396f4cd6223a1c8f44b4ebd231b9abd7832aa258e14bafe54"
+    },
+    {
+      "name": "supplement-mathlib-01.jsonl.gz",
+      "entries": 1643,
+      "sha256": "af3c6e184207c6cb665ab32cafcdf284d88fdfff0660b214e1988454076413c3"
+    },
+    {
+      "name": "supplement-mathlib-02.jsonl.gz",
+      "entries": 1574,
+      "sha256": "0b3f4054b5dbe1b8f3b4e9aefcb1224c9c8630b93b15107069baef68bf026783"
+    },
+    {
+      "name": "supplement-mathlib-03.jsonl.gz",
+      "entries": 1089,
+      "sha256": "9fdfe8adc14ca5525c50b95a1dbefbe67dabfbcb3f97d20a81e26b49c0fffd68"
+    },
+    {
+      "name": "supplement-mathlib-04.jsonl.gz",
+      "entries": 1264,
+      "sha256": "95a6903a6124dab2af4e79d2d0eaa8fdd6c2c629e2aa83b418b423083e747b81"
+    },
+    {
+      "name": "supplement-mathlib-05.jsonl.gz",
+      "entries": 1595,
+      "sha256": "782550f92adc025802b1d2711a3267bc8fe2ff761a346a7d99c515db908194b5"
+    },
+    {
+      "name": "supplement-mathlib-06.jsonl.gz",
+      "entries": 1559,
+      "sha256": "2a97cf4de66c38898fa2e849a741ca6e4a78a4fa60b85fed83ede6361f09846f"
+    },
+    {
+      "name": "supplement-mathlib-07.jsonl.gz",
+      "entries": 1652,
+      "sha256": "a8147cd0349d04d924ec18795d71255d30a5cc1ea3116ad27676c948bc9caaec"
+    },
+    {
+      "name": "supplement-mathlib-08.jsonl.gz",
+      "entries": 1611,
+      "sha256": "fc0c5987d8a6728fae49ab0b8c89eb8f4e6826c050fce8d077d6ef78f0968e41"
+    },
+    {
+      "name": "supplement-mathlib-09.jsonl.gz",
+      "entries": 1564,
+      "sha256": "a810c28d359857b1e6c6a06ecca4526dafcbd230e69377c67abb2fdb0078288c"
+    },
+    {
+      "name": "supplement-mathlib-10.jsonl.gz",
+      "entries": 1615,
+      "sha256": "55a3d8fd1bfa0efbf7ce8979a0c501f6bdf541629504b610a864b24ab47eee6f"
+    },
+    {
+      "name": "supplement-mathlib-11.jsonl.gz",
+      "entries": 1545,
+      "sha256": "a830dce816807518078b75cdb172f709a4395cbe184f62d5f6c34448bd9fa7c8"
+    },
+    {
+      "name": "supplement-mathlib-12.jsonl.gz",
+      "entries": 1450,
+      "sha256": "5245a8f3867615124b23df03648f2e21ba966e583a77269fe109d98f89426714"
+    },
+    {
+      "name": "supplement-mathlib-13.jsonl.gz",
+      "entries": 1517,
+      "sha256": "d2f9ee536d71cab08989a07010d973d59a68e512a54dce48510ff10ab326042d"
+    },
+    {
+      "name": "supplement-mathlib-14.jsonl.gz",
+      "entries": 1599,
+      "sha256": "4612b662ba84494df43d19adfdcf15f789f04e6ad0d50edde6b582b3be0eaf69"
+    },
+    {
+      "name": "supplement-mathlib-15.jsonl.gz",
+      "entries": 1654,
+      "sha256": "3fe535570ca2074a13d05a1f7d18d7ca33ac304b7fe4866fd98b711ca2558dc2"
+    },
+    {
+      "name": "supplement-mathlib-16.jsonl.gz",
+      "entries": 1788,
+      "sha256": "54b244c1b5f3f8fa8eb86c6c7678b467e8f57426f6fd6e628737a10e174a39f6"
+    },
+    {
+      "name": "supplement-mathlib-17.jsonl.gz",
+      "entries": 1492,
+      "sha256": "c001ed34394c8a7370196e00a0256a21e073e2714cd702bcbb8cb66bfb5f9f57"
+    },
+    {
+      "name": "supplement-mathlib-18.jsonl.gz",
+      "entries": 1567,
+      "sha256": "04632ea1069b96545319e4129e17bc453745e53dd47662e10ee24bb5c91e264f"
+    },
+    {
+      "name": "supplement-mathlib-19.jsonl.gz",
+      "entries": 1710,
+      "sha256": "38d03948afa5038173bde496a248886858a72f88419927985d0933778d73c696"
+    },
+    {
+      "name": "supplement-mathlib-20.jsonl.gz",
+      "entries": 1820,
+      "sha256": "b533689ed44a33019aac55e506a11ed7541beb22cf7a0eeb38ce5b943ce399d8"
+    },
+    {
+      "name": "supplement-mathlib-21.jsonl.gz",
+      "entries": 1826,
+      "sha256": "6ab071285efbe613bda3c3a937c338514c210375189721717dafb19ff9097cc7"
+    },
+    {
+      "name": "supplement-mathlib-22.jsonl.gz",
+      "entries": 1465,
+      "sha256": "a2a2fed037ef57db63b19afe36e19a50a91e81d1c0e91c5fdc0b42ef182825e0"
+    },
+    {
+      "name": "supplement-mathlib-23.jsonl.gz",
+      "entries": 1398,
+      "sha256": "afde609769eb4d7b40ab794611bc7ae9b4ef4be8800024888d0ab6220b3829fe"
+    },
+    {
+      "name": "supplement-mathlib-24.jsonl.gz",
+      "entries": 1431,
+      "sha256": "fc37ca712b44d4212f2e48474910d206ec615523ad097170f030ebd1cbc6d953"
+    },
+    {
+      "name": "supplement-mathlib-25.jsonl.gz",
+      "entries": 1672,
+      "sha256": "e730e3a6ae9d8ade7ca93cbd62cedbd9799df0bcb083e7b161de93c097ea2fea"
+    },
+    {
+      "name": "supplement-mathlib-26.jsonl.gz",
+      "entries": 1570,
+      "sha256": "c647881e1a31fd60bec9456067d1b1011a01ca0c0fadb95e8632211d2577224b"
+    },
+    {
+      "name": "supplement-mathlib-27.jsonl.gz",
+      "entries": 1609,
+      "sha256": "9d6214da474ea867b57297a9dd46ed450ee86c0b5849e0bd2a19acf18661b344"
+    },
+    {
+      "name": "supplement-mathlib-28.jsonl.gz",
+      "entries": 1674,
+      "sha256": "b47681fccf1abac62a309893e2e6bcd09d093f859cbab315af90e743bb33eb7d"
+    },
+    {
+      "name": "supplement-mathlib-29.jsonl.gz",
+      "entries": 1633,
+      "sha256": "12045033de594adedea609164a9f157846d4a416fab1e2f640a00e5b4fb38e80"
+    },
+    {
+      "name": "supplement-mathlib-30.jsonl.gz",
+      "entries": 1623,
+      "sha256": "f388f01d14bf0bf57b41401e1bf0c43bf478d56d2d035b9b312efaae34ae1814"
+    },
+    {
+      "name": "supplement-mathlib-31.jsonl.gz",
+      "entries": 1646,
+      "sha256": "46f693af992fea21bd417756de4a16c871b275b58fbeb425d562317142b532d5"
+    },
+    {
+      "name": "supplement-mathlib-32.jsonl.gz",
+      "entries": 1536,
+      "sha256": "c3ee8b9755397855bb7ef51a8766d513c9b85b279eac1aea37fbf8dc4cb09853"
+    },
+    {
+      "name": "supplement-mathlib-33.jsonl.gz",
+      "entries": 628,
+      "sha256": "eeb313be04f52007c34f110bed985d8715048edb9ffdc11c85b0ea77e5dda96a"
+    }
+  ]
+}

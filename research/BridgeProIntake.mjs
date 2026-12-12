@@ -38,6 +38,17 @@ export function catalogueSearch(query){
   if(r.status!==0) throw Error('Catalogue request failed: '+(r.stderr||String(r.error)));
   return r.stdout.trim().split('\n').filter(Boolean);
 }
+export function catalogueSearchBatch(queries){
+  const r=spawnSync('python3',[cataloguePath,'--limit','5','--batch'],{
+    input:JSON.stringify(queries),encoding:'utf8',maxBuffer:2**23,timeout:20000
+  });
+  if(r.status!==0) throw Error('Catalogue batch failed: '+(r.stderr||String(r.error)));
+  const result=JSON.parse(r.stdout);
+  if(!Array.isArray(result)||result.length!==queries.length||
+     result.some(hits=>!Array.isArray(hits)||!hits.every(h=>typeof h==='string')))
+    throw Error('Invalid catalogue batch response');
+  return result;
+}
 const showsRoute=cases=>Array.isArray(cases)&&cases.some(c=>c.candidates?.length);
 const evidence=note=>({
   state:'prior-evidence-not-replayed',
@@ -53,6 +64,7 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
   validateCohort(rows);
   knowledge??=await defaultKnowledge();
   const manual=runRegister(rows,scopes,cards);
+  const batch=search===catalogueSearch?catalogueSearchBatch(rows.flatMap(r=>[r.premiseQuery,r.goalQuery])):null;
   const output=rows.map((r,i)=>{
     const {incidenceAudit:proseIncidence,...auto}=analyze(r.statement,knowledge);
     const autoRoute=showsRoute(auto.cases);
@@ -71,8 +83,8 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
       priorEvidence:known[r.id]??null,
       lexicalRetrieval:{
         state:'search-hits-not-proof-evidence',
-        premise:{query:r.premiseQuery,hits:search(r.premiseQuery)},
-        goal:{query:r.goalQuery,hits:search(r.goalQuery)}
+        premise:{query:r.premiseQuery,hits:batch?.[2*i]??search(r.premiseQuery)},
+        goal:{query:r.goalQuery,hits:batch?.[2*i+1]??search(r.goalQuery)}
       },
       proHandoff:r.firstMissing?{state:'prior research note, not inferred by this run',next:r.firstMissing}:null,
       flags:predicates,

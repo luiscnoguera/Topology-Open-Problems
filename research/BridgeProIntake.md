@@ -50,3 +50,8 @@ node research/BridgeProIntake.mjs research/BridgeIncidenceExamples/P92.json
 A validated cohort row can also carry an `incidence` packet; results are
 reported separately as `providedIncidenceAudit`. Neither finite layer
 discharges a topological premise.
+
+The standard catalogue also searches the pinned Mathlib and project supplement
+described in [BookTheoremLibrary](BookTheoremLibrary/README.md). The runner
+batches both directions for every row into one catalogue process; entries and
+theorem types retrieved from it remain lexical suggestions.
