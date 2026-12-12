@@ -1,0 +1,102 @@
+{
+  "schema": "bridge-explanation.v1",
+  "original": "abcMultiplier(Q)",
+  "cases": [
+    {
+      "goal": {
+        "pred": "abcMultiplier",
+        "args": [
+          "Q"
+        ],
+        "sorts": [
+          "field"
+        ],
+        "repr": "abcMultiplier(Q)"
+      },
+      "premises": [],
+      "direction": "forward",
+      "alternative": 1,
+      "routes": [
+        {
+          "classification": "research-hypothesis",
+          "score": 1001,
+          "steps": [
+            {
+              "id": "OpenAIABCPilot.multiplier_from_three_marked_line@[[\"$field\",\"Q\"]]",
+              "hyps": [
+                "threeMarkedLineThreshold(Q)"
+              ],
+              "out": "abcMultiplier(Q)",
+              "source": "research/openai-abc/Threshold.lean",
+              "evidence": "Local Lean replay of the conditional implication. Q labels the fixed rational-integer setting; this is not a theorem for all number fields.",
+              "declaration": "OpenAIABCPilot.multiplier_from_three_marked_line",
+              "revision": null,
+              "parameters": {
+                "$field": "field"
+              },
+              "signature": {
+                "inputs": [
+                  "threeMarkedLineThreshold($field)"
+                ],
+                "output": "abcMultiplier($field)"
+              },
+              "substitution": {
+                "$field": "Q"
+              }
+            }
+          ],
+          "discharged": [],
+          "pending": [
+            {
+              "atom": "threeMarkedLineThreshold(Q)",
+              "pred": "threeMarkedLineThreshold",
+              "objects": [
+                {
+                  "name": "Q",
+                  "sort": "field"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            }
+          ],
+          "first": {
+            "atom": "threeMarkedLineThreshold(Q)",
+            "pred": "threeMarkedLineThreshold",
+            "objects": [
+              {
+                "name": "Q",
+                "sort": "field"
+              }
+            ],
+            "quantification": "ground in original context",
+            "requires": []
+          },
+          "afterFirst": [
+            "abcMultiplier(Q)"
+          ],
+          "remaining": [],
+          "returnsTo": "abcMultiplier(Q)",
+          "repairs": []
+        }
+      ],
+      "observations": [],
+      "classification": "research-hypothesis",
+      "reason": null,
+      "metrics": {
+        "expansions": 3,
+        "examined": 1,
+        "limit": 512,
+        "edges": 1,
+        "derived": 0,
+        "forwardMs": 0.00781700000000285,
+        "searchMs": 0.7914279999999962,
+        "firstMs": 0.7245980000000003,
+        "rss": 40308736
+      },
+      "extra": []
+    }
+  ],
+  "parseMs": 0.17340599999999995,
+  "totalMs": 2.7365410000000026
+}

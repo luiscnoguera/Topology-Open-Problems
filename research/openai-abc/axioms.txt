@@ -1,0 +1,7 @@
+'OpenAIABCPilot.one_le_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.tower_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.one_le_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.max_to_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.appendix_exponent_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.multiplier_from_three_marked_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCPilot.missing_lower_bound_control' depends on axioms: [propext, Classical.choice, Quot.sound]

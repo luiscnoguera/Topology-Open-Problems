@@ -1,0 +1,66 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 22514.947205,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : LinearOrder α] {a b c : α}, a ≤ c → b ≤ c → max a b ≤ c",
+          "rule": "max_le",
+          "module": "(some Mathlib.Order.Defs.LinearOrder)",
+          "conclusion": "max s r ≤ s * r",
+          "arguments": [
+            "ℝ",
+            "Real.linearOrder",
+            "s",
+            "r",
+            "s * r",
+            "hs",
+            "hr"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "max s r ≤ s * r",
+      "first": null,
+      "context": [
+        {
+          "type": "ℝ",
+          "name": "s"
+        },
+        {
+          "type": "ℝ",
+          "name": "r"
+        },
+        {
+          "type": "s ≤ s * r",
+          "name": "hs"
+        },
+        {
+          "type": "r ≤ s * r",
+          "name": "hr"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 8,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "seminormFromBounded_ge: tactic 'apply' failed, failed to unify\n  ?f ?x ≤ ?f 1 * seminormFromBounded' ?f ?x\nwith\n  max s r ≤ s * r\ns r : ℝ\nhs : s ≤ s * r\nhr : r ≤ s * r\n⊢ max s r ≤ s * r"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "max s r ≤ s * r"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u_1} [inst : LinearOrder α] {a b c : α}, a ≤ c → b ≤ c → max a b ≤ c\",\"rule\":\"max_le\",\"module\":\"(some Mathlib.Order.Defs.LinearOrder)\",\"conclusion\":\"max s r ≤ s * r\",\"arguments\":[\"ℝ\",\"Real.linearOrder\",\"s\",\"r\",\"s * r\",\"hs\",\"hr\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"max s r ≤ s * r\",\"first\":null,\"context\":[{\"type\":\"ℝ\",\"name\":\"s\"},{\"type\":\"ℝ\",\"name\":\"r\"},{\"type\":\"s ≤ s * r\",\"name\":\"hs\"},{\"type\":\"r ≤ s * r\",\"name\":\"hr\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":8,\"applicationDiagnostics\":[\"seminormFromBounded_ge: tactic 'apply' failed, failed to unify\\n  ?f ?x ≤ ?f 1 * seminormFromBounded' ?f ?x\\nwith\\n  max s r ≤ s * r\\ns r : ℝ\\nhs : s ≤ s * r\\nhr : r ≤ s * r\\n⊢ max s r ≤ s * r\"]}\nTry this: exact max_le hs hr\n'combineFactorBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}

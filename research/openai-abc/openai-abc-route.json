@@ -1,0 +1,16 @@
+{
+  "schema":"bridge-request.v1",
+  "goal":"abcMultiplier(Q)",
+  "premises":[],
+  "knowledge":{
+    "vocabulary":{"threeMarkedLineThreshold":["field"],"abcMultiplier":["field"]},
+    "templates":[{
+      "id":"OpenAIABCPilot.multiplier_from_three_marked_line",
+      "hyps":["threeMarkedLineThreshold($field)"],
+      "out":"abcMultiplier($field)",
+      "anchors":[],
+      "source":"research/openai-abc/Threshold.lean",
+      "evidence":"Local Lean replay of the conditional implication. Q labels the fixed rational-integer setting; this is not a theorem for all number fields."
+    }]
+  }
+}
