@@ -8,6 +8,29 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
+## Mathematical Bridge Detector
+
+The detector searches the project library and Mathlib for proof steps, reports the exact premises still missing on a candidate route, and can replay completed terms in Lean. It can also flag information lost in a reformulation, such as replacing one shared witness with separate witnesses, or replacing membership with membership in a closure.
+
+[Full guide and examples](https://github.com/luiscnoguera/Topology-Open-Problems/blob/a1a94704f1b3f78534aab8c6dbad459e67eb1e5e/research/next/README.md) · [Detector branch](https://github.com/luiscnoguera/Topology-Open-Problems/tree/research-astra-bridge-next)
+
+Run these commands from the repository root. The detector is on its own branch; the first command pins this documented version. Use the repository’s pinned Lean/Lake and Mathlib for Lean commands, and run only reviewed local Lean files.
+
+```sh
+git fetch origin research-astra-bridge-next
+git switch --detach a1a94704f1b3f78534aab8c6dbad459e67eb1e5e
+node research/BridgeProIntake.mjs --explain research/next/network.json
+node research/BridgeProIntake.mjs --lean-frontier research/next/Combined.lean
+node research/BridgeProIntake.mjs --frontier-report research/next/Missing.lean
+```
+
+- `--explain`: explains candidate bridges, missing premises and repairs for a typed request.
+- `--lean-frontier`: attempts a proof and reports partial routes when it cannot close the goal.
+- `--frontier-report`: emits the structured Lean report, preserving the exit code. `Missing.lean` intentionally exits with code 1; read the reported obligation.
+- In a goal run with the new detector, `by show_term bridge_both` tries the focused search and then the original broader search. The previous commands remain unchanged.
+
+**Example (m460):** the detector replayed a proof separating the closures of a prefix and a tail once the prefix closure was known to lie in the chosen region. With only pointwise containment it suggested closedness of the region as a sufficient repair, not a necessary one. It did not construct the region or solve m460. A partial route or a finite incidence check is not a Lean proof of the original theorem.
+
 ## Our solutions
 
 | Problem | Result |
