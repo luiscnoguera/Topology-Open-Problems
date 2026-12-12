@@ -1,0 +1,314 @@
+Run 49032076984, job 150818187292, detector 2143b1201108b4ce030368843a685f49de327736. Actual transcript.
+
+QUERY: Set.compl_iInter
+mathlib_imported_theorem | Set.compl_iInter | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), (⋂ i, s i)ᶜ = ⋃ i, (s i)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L301
+mathlib_imported_theorem | Set.iInter_eq_compl_iUnion_compl | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), ⋂ i, s i = (⋃ i, (s i)ᶜ)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L313
+mathlib_imported_theorem | Set.iUnion_eq_compl_iInter_compl | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), ⋃ i, s i = (⋂ i, (s i)ᶜ)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L309
+mathlib_imported_theorem | LocallyFinite.iInter_compl_mem_nhds | ∀ {ι : Type u_1} {X : Type u_4} [inst : TopologicalSpace X] {f : ι → Set X}, LocallyFinite f → (∀ (i : ι), IsClosed (f i)) → ∀ (x : X), ⋂ i, ⋂ (_ : x ∉ f i), (f i)ᶜ ∈ nhds x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/LocallyFinite.lean#L120
+mathlib_imported_theorem | Set.pi_inter_compl | ∀ {ι : Type u_1} {α : ι → Type u_2} {t : (i : ι) → Set (α i)} (s : Set ι), s.pi t ∩ sᶜ.pi t = Set.univ.pi t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Prod.lean#L754
+KIND: project_statement
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/39f284cbadf887ba615f722480768aad51f9ead5/research/P53-direct-splitting.md#L13
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P53/README.md#L13
+project_written_statement | 1. Common collision lemma | Let t(X) <= omega. For an injective f:omega1 -> X let A_i = {f(j):j<i} and B_i = {f(j):i<=j<omega1}. If p is a CAP of range(f), then p belongs to closure(B_i) for all i, since A_i is countable. Also p belongs to closure of a countable subset of range(f), by tightness; its index set is bounded in omega1, so p belongs to closure(A_i) for some i. Thus closure(A_i) intersects closure(B_i), witnessed by p. In particular an omega1-L countably tight space has no free omega1 sequence. A left-separated or even discrete enumeration is not necessarily free. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M459M460Recovery.md#L11-L13
+project_written_statement | 1. Polynomial-size rank criterion | Let T:F2^k→H1(K;F2) map alpha to the class of sum alpha_i z_i. Let E=ker T, r=dim E. Every coefficient vector outside E is globally nonbounding and therefore cannot bound in any subcomplex. Choose a basis beta_j of E and one global 2-chain x_j with boundary(x_j)=sum_i beta_ji z_i. For every face F set s(F)=(x_1(F),...,x_r(F)). Define A_R={F:L_R(F)>b}. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/derived/RelationalCertificates/Ch49RankPersistence.md#L11-L13
+project_written_statement | 10. Exact memoized recurrence and integrated budget theorem | For offered readings q_0,...,q_(m-1) and remaining obligations R, let H_i be the obligations covered by q_i. Define d(m,R)=0 if R is empty, infinity otherwise; d(i,R)=min(d(i+1,R),c(q_i)+d(i+1,R minus H_i)). A certificate omits or includes q_i, with the other readings covering R minus H_i in the latter case; conversely either valid branch yields a cover. Induction proves the minimum. Even if the list repeats a coordinate, the set version remains exact for nonnegative costs: insertion of an already chosen coordinate costs no more than the branch's proposed cost; removal of a chosen coordinate reduces the cost by precisely its weight. With memoization there are at most (m+1)*2^r states for r obligations, O(m 2^r) abstract mask transitions, r<=6 for the guaranteed-birth case. Birth and late obligations may be minimized separately, as in §5; a single combined mask works too. Empty candidate set means infeasibility; if each candidate set is nonempty, choosing all offered coordinates suffices. The proof applies to real positive weights, the executable and Lean use natural/integer weights. Rational weights may be scaled. No adaptive optimization is claimed. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/derived/RelationalCertificates/Ch49JointPersistence.md#L85-L87
+KIND: kernel_replayed_local
+kernel_replayed_local | M460TraceKernels.upperObs_empty_inter | theorem upperObs_empty_inter (K : X → Set Y) (C : Set Y) (hne : ∀ x, (K x).Nonempty) : upperObs K C ∩ upperObs K Cᶜ = ∅ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/ef7bc24c45d85b6cd36fb394f7cde7bd3c89af45/research/M460TraceKernels.lean#L10
+kernel_replayed_local | BridgeReformulationCertificate.refinement_hits_disagreements | theorem refinement_hits_disagreements {A : Type u} {S : Type v} {D : Type w} {I : Type i} {V : Type j} (encode : A → S) (answer : A → D) (feature : I → A → V) (chosen : Set I) : (∀ a b, encode a = encode b → (∀ k ∈ chosen, feature k a = feature k b) → answer a = answer b) ↔ (∀ a b, encode a = encode b → answer a ≠ answer b → ∃ k ∈ chosen, feature k a ≠ feature k b) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2e35eca46cab1a29ebcdf7ef67d843b28c3b48f5/research/BridgeReformulationCertificate.lean#L28
+kernel_replayed_local | FanRecovery.isolated | theorem isolated (i j : ℕ) : IsOpen ({pt i j} : Set Fan) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L25
+kernel_replayed_local | FanRecovery.tail | theorem tail (U : Set Fan) (hU : IsOpen U) (hv : (none : Fan) ∈ U) (i : ℕ) : ∃ N : ℕ, ∀ j ≥ N, pt i j ∈ U | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L29
+kernel_replayed_local | FanRecovery.transversal_closed | theorem transversal_closed (I : Set ℕ) (g : ℕ → ℕ) : IsClosed (transversal I g) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L34
+KIND: mathlib
+mathlib_imported_theorem | Set.compl_iInter | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), (⋂ i, s i)ᶜ = ⋃ i, (s i)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L301
+mathlib_imported_theorem | Set.iInter_eq_compl_iUnion_compl | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), ⋂ i, s i = (⋃ i, (s i)ᶜ)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L313
+mathlib_imported_theorem | Set.iUnion_eq_compl_iInter_compl | ∀ {β : Type u_2} {ι : Sort u_5} (s : ι → Set β), ⋃ i, s i = (⋂ i, (s i)ᶜ)ᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L309
+mathlib_imported_theorem | LocallyFinite.iInter_compl_mem_nhds | ∀ {ι : Type u_1} {X : Type u_4} [inst : TopologicalSpace X] {f : ι → Set X}, LocallyFinite f → (∀ (i : ι), IsClosed (f i)) → ∀ (x : X), ⋂ i, ⋂ (_ : x ∉ f i), (f i)ᶜ ∈ nhds x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/LocallyFinite.lean#L120
+mathlib_imported_theorem | Set.pi_inter_compl | ∀ {ι : Type u_1} {α : ι → Type u_2} {t : (i : ι) → Set (α i)} (s : Set ι), s.pi t ∩ sᶜ.pi t = Set.univ.pi t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Prod.lean#L754
+QUERY: Set.mem_iUnion
+mathlib_imported_theorem | Set.einfsep_iUnion_mem_option | ∀ {α : Type u_1} [inst : EDist α] {ι : Type u_3} (o : Option ι) (s : ι → Set α), (⋃ i ∈ o, s i).einfsep = ⨅ i ∈ o, (s i).einfsep | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/Infsep.lean#L112
+mathlib_imported_theorem | Set.iUnionLift_of_mem | ∀ {α : Type u_1} {ι : Sort u_3} {β : Sort u_2} {S : ι → Set α} {f : (i : ι) → ↑(S i) → β} {hf : ∀ (i j : ι) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), f i ⟨x, hxi⟩ = f j ⟨x, hxj⟩} {T : Set α} {hT : T ⊆ Set.iUnion S} (x : ↑T) {i : ι} (hx : ↑x ∈ S i), Set.iUnionLift S f hf T hT x = f i ⟨↑x, hx⟩ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/UnionLift.lean#L69
+mathlib_imported_theorem | Set.mem_iUnion | ∀ {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α}, x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/SetNotation.lean#L242
+mathlib_imported_theorem | Set.mem_iUnion_of_mem | ∀ {α : Type u_1} {ι : Sort u_5} {s : ι → Set α} {a : α} (i : ι), a ∈ s i → a ∈ ⋃ i, s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L60
+mathlib_imported_theorem | EMetric.diam_iUnion_mem_option | ∀ {α : Type u_1} [inst : PseudoEMetricSpace α] {ι : Type u_3} (o : Option ι) (s : ι → Set α), EMetric.diam (⋃ i ∈ o, s i) = ⨆ i ∈ o, EMetric.diam (s i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/EMetricSpace/Diam.lean#L70
+KIND: project_statement
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/39f284cbadf887ba615f722480768aad51f9ead5/research/P53-direct-splitting.md#L13
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P53/README.md#L13
+project_reviewed_derived_characterization | P59: exact interval classification by joint evaluation | **P59 classification.** Range over t satisfying I_t. The complete family of classes is simply the union of the intervals {(M,t)}⊆A⊆S_t. There is no extra hitting constraint. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/FiftyRecoveryProofs.md#L20
+project_reviewed_partial_statement | m460: compression equivalence under a closed clopen-cut truncation | Let Y be closed in F and omit p. Let W=intersection_{i in I} C_i, where each C_i is clopen containing K_p and |I|<=omega1. Put R=Y intersect hit(W), which is closed in F. On R union {p} define K'_r=K_r intersect W, including K'_p=K_p. All are nonempty pairwise disjoint compact sets, and all new upper observations are open by the truncation argument in section 4. The inherited topology has every original index-space property: R union {p} is closed in F, and p is isolated in this subspace since R is closed. In particular R is omega1-Lindelof. Do not assert its cardinal exceeds c. **Bounded-truncation compression equivalence.** The original canonical negative cover of Y at p has a subcover of size <=omega1 iff the truncated canonical negative cover of R at p has such a subcover. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M460NegativeCoverRecovery.md#L70-L72
+project_reviewed_partial_statement | m460: exact intermediate-cover criterion on occupied Stone support | **Exact intermediate-cover criterion.** For every infinite cardinal kappa the following are equivalent: (i) rho(p,Y)<=kappa; (ii) S_Y is contained in a union of <=kappa clopens of H disjoint from K_p; (iii) S_Y is contained in a union of <=kappa compact subsets of H minus K_p. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M460RankRecovery.md#L13-L16
+KIND: kernel_replayed_local
+kernel_replayed_local | M460Stone.cHull_union | theorem cHull_union (s t : Set X) : cHull (s ∪ t) = cHull s ∪ cHull t | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L57
+kernel_replayed_local | BridgeReformulationCertificate.refinement_hits_disagreements | theorem refinement_hits_disagreements {A : Type u} {S : Type v} {D : Type w} {I : Type i} {V : Type j} (encode : A → S) (answer : A → D) (feature : I → A → V) (chosen : Set I) : (∀ a b, encode a = encode b → (∀ k ∈ chosen, feature k a = feature k b) → answer a = answer b) ↔ (∀ a b, encode a = encode b → answer a ≠ answer b → ∃ k ∈ chosen, feature k a ≠ feature k b) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2e35eca46cab1a29ebcdf7ef67d843b28c3b48f5/research/BridgeReformulationCertificate.lean#L28
+kernel_replayed_local | FanRecovery.isolated | theorem isolated (i j : ℕ) : IsOpen ({pt i j} : Set Fan) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L25
+kernel_replayed_local | FanRecovery.tail | theorem tail (U : Set Fan) (hU : IsOpen U) (hv : (none : Fan) ∈ U) (i : ℕ) : ∃ N : ℕ, ∀ j ≥ N, pt i j ∈ U | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L29
+kernel_replayed_local | FanRecovery.transversal_closed | theorem transversal_closed (I : Set ℕ) (g : ℕ → ℕ) : IsClosed (transversal I g) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L34
+KIND: mathlib
+mathlib_imported_theorem | Set.einfsep_iUnion_mem_option | ∀ {α : Type u_1} [inst : EDist α] {ι : Type u_3} (o : Option ι) (s : ι → Set α), (⋃ i ∈ o, s i).einfsep = ⨅ i ∈ o, (s i).einfsep | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/Infsep.lean#L112
+mathlib_imported_theorem | Set.iUnionLift_of_mem | ∀ {α : Type u_1} {ι : Sort u_3} {β : Sort u_2} {S : ι → Set α} {f : (i : ι) → ↑(S i) → β} {hf : ∀ (i j : ι) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), f i ⟨x, hxi⟩ = f j ⟨x, hxj⟩} {T : Set α} {hT : T ⊆ Set.iUnion S} (x : ↑T) {i : ι} (hx : ↑x ∈ S i), Set.iUnionLift S f hf T hT x = f i ⟨↑x, hx⟩ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/UnionLift.lean#L69
+mathlib_imported_theorem | Set.mem_iUnion | ∀ {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α}, x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/SetNotation.lean#L242
+mathlib_imported_theorem | Set.mem_iUnion_of_mem | ∀ {α : Type u_1} {ι : Sort u_5} {s : ι → Set α} {a : α} (i : ι), a ∈ s i → a ∈ ⋃ i, s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L60
+mathlib_imported_theorem | EMetric.diam_iUnion_mem_option | ∀ {α : Type u_1} [inst : PseudoEMetricSpace α] {ι : Type u_3} (o : Option ι) (s : ι → Set α), EMetric.diam (⋃ i ∈ o, s i) = ⨆ i ∈ o, EMetric.diam (s i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/EMetricSpace/Diam.lean#L70
+QUERY: Set.mem_iInter
+mathlib_imported_theorem | Set.mem_iInter | ∀ {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α}, x ∈ ⋂ i, s i ↔ ∀ (i : ι), x ∈ s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/SetNotation.lean#L247
+mathlib_imported_theorem | Set.mem_iInter_of_mem | ∀ {α : Type u_1} {ι : Sort u_5} {s : ι → Set α} {a : α}, (∀ (i : ι), a ∈ s i) → a ∈ ⋂ i, s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L67
+mathlib_imported_theorem | Filter.cardinal_iInter_mem | ∀ {ι α : Type u} {c : Cardinal.{u}} {l : Filter α} [inst : CardinalInterFilter l c] {s : ι → Set α}, Cardinal.mk ι < c → (⋂ i, s i ∈ l ↔ ∀ (i : ι), s i ∈ l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CardinalInter.lean#L91
+mathlib_imported_theorem | Filter.exists_iInter_of_mem_iInf | ∀ {ι : Sort u_2} {α : Type u_3} {f : ι → Filter α} {s : Set α}, s ∈ ⨅ i, f i → ∃ t, (∀ (i : ι), t i ∈ f i) ∧ s = ⋂ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/Finite.lean#L118
+mathlib_imported_theorem | Filter.iInter_mem | ∀ {α : Type u} {f : Filter α} {β : Sort v} {s : β → Set α} [inst : Finite β], ⋂ i, s i ∈ f ↔ ∀ (i : β), s i ∈ f | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/Finite.lean#L43
+KIND: project_statement
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/39f284cbadf887ba615f722480768aad51f9ead5/research/P53-direct-splitting.md#L13
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P53/README.md#L13
+project_written_statement | 1. Common collision lemma | Let t(X) <= omega. For an injective f:omega1 -> X let A_i = {f(j):j<i} and B_i = {f(j):i<=j<omega1}. If p is a CAP of range(f), then p belongs to closure(B_i) for all i, since A_i is countable. Also p belongs to closure of a countable subset of range(f), by tightness; its index set is bounded in omega1, so p belongs to closure(A_i) for some i. Thus closure(A_i) intersects closure(B_i), witnessed by p. In particular an omega1-L countably tight space has no free omega1 sequence. A left-separated or even discrete enumeration is not necessarily free. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M459M460Recovery.md#L11-L13
+project_written_statement | 1. Polynomial-size rank criterion | Let T:F2^k→H1(K;F2) map alpha to the class of sum alpha_i z_i. Let E=ker T, r=dim E. Every coefficient vector outside E is globally nonbounding and therefore cannot bound in any subcomplex. Choose a basis beta_j of E and one global 2-chain x_j with boundary(x_j)=sum_i beta_ji z_i. For every face F set s(F)=(x_1(F),...,x_r(F)). Define A_R={F:L_R(F)>b}. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/derived/RelationalCertificates/Ch49RankPersistence.md#L11-L13
+project_written_statement | 10. Exact memoized recurrence and integrated budget theorem | For offered readings q_0,...,q_(m-1) and remaining obligations R, let H_i be the obligations covered by q_i. Define d(m,R)=0 if R is empty, infinity otherwise; d(i,R)=min(d(i+1,R),c(q_i)+d(i+1,R minus H_i)). A certificate omits or includes q_i, with the other readings covering R minus H_i in the latter case; conversely either valid branch yields a cover. Induction proves the minimum. Even if the list repeats a coordinate, the set version remains exact for nonnegative costs: insertion of an already chosen coordinate costs no more than the branch's proposed cost; removal of a chosen coordinate reduces the cost by precisely its weight. With memoization there are at most (m+1)*2^r states for r obligations, O(m 2^r) abstract mask transitions, r<=6 for the guaranteed-birth case. Birth and late obligations may be minimized separately, as in §5; a single combined mask works too. Empty candidate set means infeasibility; if each candidate set is nonempty, choosing all offered coordinates suffices. The proof applies to real positive weights, the executable and Lean use natural/integer weights. Rational weights may be scaled. No adaptive optimization is claimed. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/derived/RelationalCertificates/Ch49JointPersistence.md#L85-L87
+KIND: kernel_replayed_local
+kernel_replayed_local | M460TraceKernels.upperObs_empty_inter | theorem upperObs_empty_inter (K : X → Set Y) (C : Set Y) (hne : ∀ x, (K x).Nonempty) : upperObs K C ∩ upperObs K Cᶜ = ∅ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/ef7bc24c45d85b6cd36fb394f7cde7bd3c89af45/research/M460TraceKernels.lean#L10
+kernel_replayed_local | BridgeReformulationCertificate.refinement_hits_disagreements | theorem refinement_hits_disagreements {A : Type u} {S : Type v} {D : Type w} {I : Type i} {V : Type j} (encode : A → S) (answer : A → D) (feature : I → A → V) (chosen : Set I) : (∀ a b, encode a = encode b → (∀ k ∈ chosen, feature k a = feature k b) → answer a = answer b) ↔ (∀ a b, encode a = encode b → answer a ≠ answer b → ∃ k ∈ chosen, feature k a ≠ feature k b) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2e35eca46cab1a29ebcdf7ef67d843b28c3b48f5/research/BridgeReformulationCertificate.lean#L28
+kernel_replayed_local | FanRecovery.isolated | theorem isolated (i j : ℕ) : IsOpen ({pt i j} : Set Fan) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L25
+kernel_replayed_local | FanRecovery.tail | theorem tail (U : Set Fan) (hU : IsOpen U) (hv : (none : Fan) ∈ U) (i : ℕ) : ∃ N : ℕ, ∀ j ≥ N, pt i j ∈ U | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L29
+kernel_replayed_local | FanRecovery.transversal_closed | theorem transversal_closed (I : Set ℕ) (g : ℕ → ℕ) : IsClosed (transversal I g) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L34
+KIND: mathlib
+mathlib_imported_theorem | Set.mem_iInter | ∀ {α : Type u} {ι : Sort v} {x : α} {s : ι → Set α}, x ∈ ⋂ i, s i ↔ ∀ (i : ι), x ∈ s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/SetNotation.lean#L247
+mathlib_imported_theorem | Set.mem_iInter_of_mem | ∀ {α : Type u_1} {ι : Sort u_5} {s : ι → Set α} {a : α}, (∀ (i : ι), a ∈ s i) → a ∈ ⋂ i, s i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Lattice.lean#L67
+mathlib_imported_theorem | Filter.cardinal_iInter_mem | ∀ {ι α : Type u} {c : Cardinal.{u}} {l : Filter α} [inst : CardinalInterFilter l c] {s : ι → Set α}, Cardinal.mk ι < c → (⋂ i, s i ∈ l ↔ ∀ (i : ι), s i ∈ l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CardinalInter.lean#L91
+mathlib_imported_theorem | Filter.exists_iInter_of_mem_iInf | ∀ {ι : Sort u_2} {α : Type u_3} {f : ι → Filter α} {s : Set α}, s ∈ ⨅ i, f i → ∃ t, (∀ (i : ι), t i ∈ f i) ∧ s = ⋂ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/Finite.lean#L118
+mathlib_imported_theorem | Filter.iInter_mem | ∀ {α : Type u} {f : Filter α} {β : Sort v} {s : β → Set α} [inst : Finite β], ⋂ i, s i ∈ f ↔ ∀ (i : β), s i ∈ f | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/Finite.lean#L43
+QUERY: Set.disjoint_left
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L219
+mathlib_imported_theorem | IsLindelof.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X} [inst_1 : CountableInterFilter l], IsLindelof s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Lindelof.lean#L193
+mathlib_imported_theorem | IsLowerSet.disjoint_upperClosure_left | ∀ {α : Type u_1} [inst : Preorder α] {s t : Set α}, IsLowerSet t → (Disjoint (↑(upperClosure s)) t ↔ Disjoint s t) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/UpperLower/Closure.lean#L240
+mathlib_imported_theorem | IsUpperSet.disjoint_lowerClosure_left | ∀ {α : Type u_1} [inst : Preorder α] {s t : Set α}, IsUpperSet t → (Disjoint (↑(lowerClosure s)) t ↔ Disjoint s t) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/UpperLower/Closure.lean#L250
+mathlib_imported_theorem | Set.Disjoint.set_prod_left | ∀ {α : Type u_1} {β : Type u_2} {s₁ s₂ : Set α}, Disjoint s₁ s₂ → ∀ (t₁ t₂ : Set β), Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Prod.lean#L146
+KIND: project_statement
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/39f284cbadf887ba615f722480768aad51f9ead5/research/P53-direct-splitting.md#L13
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P53/README.md#L13
+project_written_statement | 1. Common collision lemma | Let t(X) <= omega. For an injective f:omega1 -> X let A_i = {f(j):j<i} and B_i = {f(j):i<=j<omega1}. If p is a CAP of range(f), then p belongs to closure(B_i) for all i, since A_i is countable. Also p belongs to closure of a countable subset of range(f), by tightness; its index set is bounded in omega1, so p belongs to closure(A_i) for some i. Thus closure(A_i) intersects closure(B_i), witnessed by p. In particular an omega1-L countably tight space has no free omega1 sequence. A left-separated or even discrete enumeration is not necessarily free. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M459M460Recovery.md#L11-L13
+project_written_statement | Attempt 2 — compactification transfer. | If X is locally compact Tychonoff and X×beta X has (a), then X×K has (a) for every Hausdorff compactification K of X. Let q:beta X→K be the continuous extension of the identity. The product map id×q is closed: for a closed A and a point (x,k) outside its image, the compact fiber {x}×q^{-1}(k) is disjoint from A; the finite tube argument gives a product neighborhood O×V with q^{-1}(V) disjoint from the bad slice over O (q is closed). More explicitly, finitely many open rectangles in the complement cover {x}×q^{-1}(k); intersect their horizontal sets, take union of vertical sets W, and use V=K\q[beta X\W]. Thus id×q is continuous closed surjective. Locally compact X is open in K and beta X. For any dense D in X×K, D∩(X×X) is dense in X×X and in X×K. Its inverse image is dense in X×beta X since the identity on the common open dense subspace X×X maps it identically. Pull back the arbitrary open cover, select a closed discrete subset of this dense inverse image, then map it forward. A closed map sends every subset of a closed discrete set to a closed set, so the image is closed discrete (and belongs to D). The star test transports point by point. The same argument for arbitrary X works for the specific D=X×X, without local compactness, but not for every D: q need not lift arbitrary dense sets to dense sets. Example of failure for a general closed surjection: collapse an open subinterval to a point of a compact interval; the dense complement of that point has preimage missing an open interval. This is why the dense-subspace test is essential. First missing lemma: derive finite horizontal selection budgets or another method handling arbitrary D from the original product hypotheses, not from metacompactness and isolated points. No full characterization. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/FiftyFollowupB.md#L21
+project_written_statement | Second, independent support-filter criterion | , which is weaker than requiring all bad sets to have closure missing p. Suppose there are clopen A_i⊂X covering X, whose complements have the finite intersection property, and for every finite B⊂X there is x∈X such that for every i, x∈A_i implies B⊆A_i. Let K=beta X. Extend each binary characteristic function to K (its continuous extension into compact discrete 2 exists by Stone–Cech, or a real extension has range 2 by density); denote its 1-set by C_i. Compactness of K gives p in the intersection of all K minus C_i, by FIP. Since A_i cover X, p∉X. Put U_i=A_i and V_i=K minus C_i. For any finite E⊂X×X, use the support condition on its second-coordinate set B. A rectangle containing (x,p) then has its second-coordinate open V_i disjoint from B, so misses E. This proves the same ACC obstruction, and property(a) obstruction when X countably compact. The finite-center recovery is formalized independently of the Stone–Cech existence argument. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/FiftyBatch08.md#L21-L23
+KIND: kernel_replayed_local
+kernel_replayed_local | IsbellRecovery.separated_tests | theorem separated_tests (A B : Set (Set X)) (H : Set X) (V W : Set Z) (hpair : ∀ U ∈ B, ∀ T ∈ B, U ∩ T ∈ A) (hhit : ∀ U ∈ A, (U ∩ H).Nonempty) (hv : Disjoint V W) : Disjoint (Test B V) (Test (Restrict B H) W) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/IsbellRecovery.lean#L42
+kernel_replayed_local | BaireIncidenceRecovery.baire_open_fiber_weak_base | theorem baire_open_fiber_weak_base [RegularSpace X] [T2Space X] [T2Space Y] (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hop : IsOpenMap f) (hs : Function.Surjective f) (hB : ∀ y, BaireSpace (Fiber f y)) (O : Y → ℕ → Set X) (ho : ∀ y k, IsOpen (O y k)) (hne : ∀ y k, ((f ⁻¹' {y}) ∩ O y k).Nonempty) (hpi : ∀ y (P : Set (Fiber f y)), IsOpen P → P.Nonempty → ∃ k, ∀ x : Fiber f y, x.val ∈ O y k → x ∈ P) (hc : ∀ y U n, IsOpen U → IsClosed (Good B f y U n)) : Nonempty (CountableWeakBase Y) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/BaireIncidenceRecovery.lean#L166
+kernel_replayed_local | BaireIncidenceRecovery.baire_rank_cofinal | theorem baire_rank_cofinal (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (y : Y) [BaireSpace (Fiber f y)] [Nonempty (Fiber f y)] (O : ℕ → Set X) (hpi : ∀ P : Set (Fiber f y), IsOpen P → P.Nonempty → ∃ k, ∀ x : Fiber f y, x.val ∈ O k → x ∈ P) (U : Set Y) (hU : IsOpen U) (hy : y ∈ U) (hc : ∀ n, IsClosed (Good B f y U n)) : ∃ n k, RankImage B f ((f ⁻¹' {y}) ∩ O k) (fun _ => n) ⊆ U | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/BaireIncidenceRecovery.lean#L135
+kernel_replayed_local | BaireIncidenceRecovery.countable_observations_weak_base | theorem countable_observations_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (W : Y → ℕ → Set Y) (hc : ∀ y n, y ∈ W y n) (hlocal : ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ n, W y n ⊆ U) (hhit : ∀ y n (g : ℕ → Y), Tendsto g atTop (𝓝 y) → (W y n ∩ range g).Nonempty) : Nonempty (CountableWeakBase Y) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/BaireIncidenceRecovery.lean#L29
+kernel_replayed_local | BaireIncidenceRecovery.every_hit_eventual | theorem every_hit_eventual (y : Y) (W : Set Y) (hh : ∀ g : ℕ → Y, Tendsto g atTop (𝓝 y) → (W ∩ range g).Nonempty) (g : ℕ → Y) (hg : Tendsto g atTop (𝓝 y)) : ∀ᶠ k in atTop, g k ∈ W | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/BaireIncidenceRecovery.lean#L12
+KIND: mathlib
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L219
+mathlib_imported_theorem | IsLindelof.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X} [inst_1 : CountableInterFilter l], IsLindelof s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Lindelof.lean#L193
+mathlib_imported_theorem | IsLowerSet.disjoint_upperClosure_left | ∀ {α : Type u_1} [inst : Preorder α] {s t : Set α}, IsLowerSet t → (Disjoint (↑(upperClosure s)) t ↔ Disjoint s t) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/UpperLower/Closure.lean#L240
+mathlib_imported_theorem | IsUpperSet.disjoint_lowerClosure_left | ∀ {α : Type u_1} [inst : Preorder α] {s t : Set α}, IsUpperSet t → (Disjoint (↑(lowerClosure s)) t ↔ Disjoint s t) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/UpperLower/Closure.lean#L250
+mathlib_imported_theorem | Set.Disjoint.set_prod_left | ∀ {α : Type u_1} {β : Type u_2} {s₁ s₂ : Set α}, Disjoint s₁ s₂ → ∀ (t₁ t₂ : Set β), Disjoint (s₁ ×ˢ t₁) (s₂ ×ˢ t₂) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Prod.lean#L146
+QUERY: Set.Countable.iUnion
+mathlib_imported_theorem | Set.countable_iUnion | ∀ {α : Type u} {ι : Sort x} {t : ι → Set α} [inst : Countable ι], (∀ (i : ι), (t i).Countable) → (⋃ i, t i).Countable | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Countable.lean#L201
+mathlib_imported_theorem | Set.countable_iUnion_iff | ∀ {α : Type u} {ι : Sort x} [inst : Countable ι] {t : ι → Set α}, (⋃ i, t i).Countable ↔ ∀ (i : ι), (t i).Countable | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Countable.lean#L207
+mathlib_imported_theorem | BaireMeasurableSet.iUnion | ∀ {α : Type u_1} [inst : TopologicalSpace α] {ι : Sort u_3} [inst_1 : Countable ι] {s : ι → Set α}, (∀ (i : ι), BaireMeasurableSet (s i)) → BaireMeasurableSet (⋃ i, s i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/BaireMeasurable.lean#L86
+mathlib_imported_theorem | EventuallyEq.countable_iUnion | ∀ {ι : Sort u_1} {α : Type u_2} {l : Filter α} [inst : CountableInterFilter l] [inst : Countable ι] {s t : ι → Set α}, (∀ (i : ι), s i =ᶠ[l] t i) → ⋃ i, s i =ᶠ[l] ⋃ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CountableInter.lean#L74
+mathlib_imported_theorem | EventuallyLE.countable_iUnion | ∀ {ι : Sort u_1} {α : Type u_2} {l : Filter α} [inst : CountableInterFilter l] [inst : Countable ι] {s t : ι → Set α}, (∀ (i : ι), s i ≤ᶠ[l] t i) → ⋃ i, s i ≤ᶠ[l] ⋃ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CountableInter.lean#L70
+KIND: project_statement
+project_reviewed_partial_statement | P92: countable cofinality of arbitrary fiber rank assignments | Every continuous CLOSED surjection from a WFC source to a Hausdorff Y has H=F_y hitting every L_r(g). If y occurs in range(g), constant lift suffices. Otherwise f^{-1}(range(g)) is nonclosed, because its image is precisely range(g), nonclosed by convergence to y outside it. Sequentiality gives a sequence in the preimage converging outside it. Continuity and the fact that range(g) union {y} is compact closed force its limit to lie over y. In particular every arbitrary-rank union on the whole fiber is a sequential neighborhood of y: it hits each convergent sequence, and applying the same hit test to a subsequence wholly outside proves eventual membership. **Exact characterization.** Under these closed-map hypotheses, Y is WFC iff there exist, for each y, countably many rank assignments r_{y,n}:F_y→N, which may be taken pointwise nondecreasing, such that for every open U containing y some W(F_y,r_{y,n}) is contained in U. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/P92-variable-rank-incidence.md#L37-L39
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/39f284cbadf887ba615f722480768aad51f9ead5/research/P53-direct-splitting.md#L13
+project_written_statement | Open-set characterization. | A subset U of M is open in the greatest splitting topology if and only if for every f in U and EVERY choice at f there is a finite list L of indices with intersection of the R_i for i in L contained in U. The empty list has intersection M. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P53/README.md#L13
+project_written_statement | Proposition — P83: an exact closed-fan test on point-countable k-networks | In a regular Fréchet space X with a point-countable k-network, the following are equivalent: 1. X contains no closed copy of the uncountable sequential fan S_omega1. 2. For **every** point-countable k-network P of X, every x, and every open U containing x, some countable subfamily of P consisting of sets contained in U has a union that is a neighborhood of x. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/80f4b809d73e0301768cc7b2772ff6bfe61c3199/research/P82P83-local/README.md#L13-L16
+project_reviewed_partial_statement | P92: countable relative fiber pseudocharacter yields a weak base | **Theorem (ZFC).** Let X be regular Hausdorff and weakly first-countable, and let f:X→Y be continuous, open, closed and onto a Hausdorff space. Assume that each nonempty fiber contains at least one point of countable pseudocharacter relative to that fiber. Then Y is weakly first-countable. In particular, this holds when all fibers are countable, without assuming X compact or finite boundaries. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/P92-sharp-incidence.md#L64
+KIND: kernel_replayed_local
+kernel_replayed_local | BaireIncidenceRecovery.countable_observations_weak_base | theorem countable_observations_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (W : Y → ℕ → Set Y) (hc : ∀ y n, y ∈ W y n) (hlocal : ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ n, W y n ⊆ U) (hhit : ∀ y n (g : ℕ → Y), Tendsto g atTop (𝓝 y) → (W y n ∩ range g).Nonempty) : Nonempty (CountableWeakBase Y) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/8fbd77a93be864a72cbda091fe129f4f1ecca092/research/BaireIncidenceRecovery.lean#L29
+kernel_replayed_local | FanRecovery.no_countable_character | theorem no_countable_character (K : Set Fan) (hK : IsCompact K) (hv : (none : Fan) ∈ K) (U : ℕ → Set Fan) (hU : ∀ n, IsOpen (U n)) (hKU : ∀ n, K ⊆ U n) : ∃ V : Set Fan, IsOpen V ∧ K ⊆ V ∧ ∀ n, ¬ U n ⊆ V | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/FanRecovery.lean#L103
+kernel_replayed_local | M460Stone.cHull_countable | theorem cHull_countable (s : Set X) (hs : s.Countable) : cHull s = closure s | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L24
+kernel_replayed_local | M460Stone.cHull_union | theorem cHull_union (s t : Set X) : cHull (s ∪ t) = cHull s ∪ cHull t | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L57
+kernel_replayed_local | M460Stone.no_countable_escape | theorem no_countable_escape (K : X → Set Y) (p : X) (tight : ∀ s : Set X, p ∈ closure s → ∃ a : Set X, a.Countable ∧ a ⊆ s ∧ p ∈ closure a) (sep : ∀ a : Set X, a.Countable → p ∉ a → ∃ C : Set Y, IsOpen {q | K q ⊆ C} ∧ K p ⊆ C ∧ ∀ q ∈ a, ¬ K q ⊆ C) : p ∉ closure ({p}ᶜ : Set X) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L92
+KIND: mathlib
+mathlib_imported_theorem | Set.countable_iUnion | ∀ {α : Type u} {ι : Sort x} {t : ι → Set α} [inst : Countable ι], (∀ (i : ι), (t i).Countable) → (⋃ i, t i).Countable | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Countable.lean#L201
+mathlib_imported_theorem | Set.countable_iUnion_iff | ∀ {α : Type u} {ι : Sort x} [inst : Countable ι] {t : ι → Set α}, (⋃ i, t i).Countable ↔ ∀ (i : ι), (t i).Countable | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Countable.lean#L207
+mathlib_imported_theorem | BaireMeasurableSet.iUnion | ∀ {α : Type u_1} [inst : TopologicalSpace α] {ι : Sort u_3} [inst_1 : Countable ι] {s : ι → Set α}, (∀ (i : ι), BaireMeasurableSet (s i)) → BaireMeasurableSet (⋃ i, s i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/BaireMeasurable.lean#L86
+mathlib_imported_theorem | EventuallyEq.countable_iUnion | ∀ {ι : Sort u_1} {α : Type u_2} {l : Filter α} [inst : CountableInterFilter l] [inst : Countable ι] {s t : ι → Set α}, (∀ (i : ι), s i =ᶠ[l] t i) → ⋃ i, s i =ᶠ[l] ⋃ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CountableInter.lean#L74
+mathlib_imported_theorem | EventuallyLE.countable_iUnion | ∀ {ι : Sort u_1} {α : Type u_2} {l : Filter α} [inst : CountableInterFilter l] [inst : Countable ι] {s t : ι → Set α}, (∀ (i : ι), s i ≤ᶠ[l] t i) → ⋃ i, s i ≤ᶠ[l] ⋃ i, t i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Filter/CountableInter.lean#L70
+{
+  "schema": "bridge-incidence-result.v1",
+  "scope": "finite-input-only",
+  "actual": {
+    "status": "optimal",
+    "witness": [
+      "same_p_cut_a",
+      "same_p_cut_b"
+    ],
+    "minimumSize": 2,
+    "states": 2
+  },
+  "proxy": {
+    "status": "optimal",
+    "witness": [
+      "wrong_anchor_cut"
+    ],
+    "minimumSize": 1,
+    "states": 2
+  },
+  "proxyWitnessMissesActual": [
+    "omit_p_on_prefix",
+    "retain_p_on_tail"
+  ],
+  "sampled": null,
+  "sampledWitnessMissesActual": null,
+  "consistentWitnessMissesActual": null,
+  "rows": [
+    {
+      "id": "omit_p_on_prefix",
+      "proxyOnly": [
+        "wrong_anchor_cut"
+      ],
+      "stepIntersection": null,
+      "firstNonNestedPair": null,
+      "sampledOnly": null,
+      "actualOutsideSamples": null
+    },
+    {
+      "id": "retain_p_on_tail",
+      "proxyOnly": [
+        "wrong_anchor_cut"
+      ],
+      "stepIntersection": null,
+      "firstNonNestedPair": null,
+      "sampledOnly": null,
+      "actualOutsideSamples": null
+    }
+  ]
+}
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcurl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+[36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+[36;1mlean --version[0m
+[36;1mlake update[0m
+[36;1mlake exe cache get[0m
+[36;1mnode ../detector/research/BridgeProIntake.mjs --lean-goal research/M460CompressionBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+info: downloading installer
+info: downloading https://releases.lean-lang.org/lean4/v4.19.0/lean-4.19.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.19.0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+info: topology_open_problems: no previous manifest, creating one from scratch
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
+info: toolchain not updated; already up-to-date
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '77e08eddc486491d7b9e470926b3dbe50319451a'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '25078369972d295301f5a1e53c3e5850cf6d9d4c'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'c4919189477c3221e6a204008998b0d724f49904'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '5d50b08dedd7d69b3d9b3176e0d58a23af228884'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f5d04a9c4973d401c8c92500711518f7c656f034'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '02dbd02bc00ec4916e99b04b2245b30200e200d0'
+info: mathlib: running post-update hooks
+✔ [2/12] Built Cache.Lean
+✔ [3/12] Built Cache.Lean:c.o
+✔ [4/12] Built Cache.IO
+✔ [5/12] Built Cache.Hashing
+✔ [6/12] Built Cache.Requests
+✔ [7/12] Built Cache.Hashing:c.o
+✔ [8/12] Built Cache.Main
+✔ [9/12] Built Cache.IO:c.o
+✔ [10/12] Built Cache.Requests:c.o
+✔ [11/12] Built Cache.Main:c.o
+✔ [12/12] Built cache
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  1.04M 100  1.04M   0      0  3.18M      0                              0
+100  1.04M 100  1.04M   0      0  3.18M      0                              0
+100  1.04M 100  1.04M   0      0  3.18M      0                              0
+
+installing leantar 0.1.15
+Attempting to download 6641 file(s)
+
+Downloaded: 1 file(s) [attempted 1/6641 = 0%]
+Downloaded: 62 file(s) [attempted 62/6641 = 0%]
+Downloaded: 164 file(s) [attempted 164/6641 = 2%]
+Downloaded: 273 file(s) [attempted 273/6641 = 4%]
+Downloaded: 381 file(s) [attempted 381/6641 = 5%]
+Downloaded: 499 file(s) [attempted 499/6641 = 7%]
+Downloaded: 613 file(s) [attempted 613/6641 = 9%]
+Downloaded: 720 file(s) [attempted 720/6641 = 10%]
+Downloaded: 833 file(s) [attempted 833/6641 = 12%]
+Downloaded: 943 file(s) [attempted 943/6641 = 14%]
+Downloaded: 1065 file(s) [attempted 1065/6641 = 16%]
+Downloaded: 1176 file(s) [attempted 1176/6641 = 17%]
+Downloaded: 1282 file(s) [attempted 1282/6641 = 19%]
+Downloaded: 1392 file(s) [attempted 1392/6641 = 20%]
+Downloaded: 1510 file(s) [attempted 1510/6641 = 22%]
+Downloaded: 1618 file(s) [attempted 1618/6641 = 24%]
+Downloaded: 1728 file(s) [attempted 1728/6641 = 26%]
+Downloaded: 1841 file(s) [attempted 1841/6641 = 27%]
+Downloaded: 1952 file(s) [attempted 1952/6641 = 29%]
+Downloaded: 2060 file(s) [attempted 2060/6641 = 31%]
+Downloaded: 2173 file(s) [attempted 2173/6641 = 32%]
+Downloaded: 2281 file(s) [attempted 2281/6641 = 34%]
+Downloaded: 2389 file(s) [attempted 2389/6641 = 35%]
+Downloaded: 2501 file(s) [attempted 2501/6641 = 37%]
+Downloaded: 2606 file(s) [attempted 2606/6641 = 39%]
+Downloaded: 2719 file(s) [attempted 2719/6641 = 40%]
+Downloaded: 2827 file(s) [attempted 2827/6641 = 42%]
+Downloaded: 2937 file(s) [attempted 2937/6641 = 44%]
+Downloaded: 3046 file(s) [attempted 3046/6641 = 45%]
+Downloaded: 3159 file(s) [attempted 3159/6641 = 47%]
+Downloaded: 3262 file(s) [attempted 3262/6641 = 49%]
+Downloaded: 3372 file(s) [attempted 3372/6641 = 50%]
+Downloaded: 3479 file(s) [attempted 3479/6641 = 52%]
+Downloaded: 3587 file(s) [attempted 3587/6641 = 54%]
+Downloaded: 3693 file(s) [attempted 3693/6641 = 55%]
+Downloaded: 3804 file(s) [attempted 3804/6641 = 57%]
+Downloaded: 3914 file(s) [attempted 3914/6641 = 58%]
+Downloaded: 4016 file(s) [attempted 4016/6641 = 60%]
+Downloaded: 4131 file(s) [attempted 4131/6641 = 62%]
+Downloaded: 4243 file(s) [attempted 4243/6641 = 63%]
+Downloaded: 4347 file(s) [attempted 4347/6641 = 65%]
+Downloaded: 4455 file(s) [attempted 4455/6641 = 67%]
+Downloaded: 4555 file(s) [attempted 4555/6641 = 68%]
+Downloaded: 4656 file(s) [attempted 4656/6641 = 70%]
+Downloaded: 4767 file(s) [attempted 4767/6641 = 71%]
+Downloaded: 4870 file(s) [attempted 4870/6641 = 73%]
+Downloaded: 4970 file(s) [attempted 4970/6641 = 74%]
+Downloaded: 5073 file(s) [attempted 5073/6641 = 76%]
+Downloaded: 5175 file(s) [attempted 5175/6641 = 77%]
+Downloaded: 5272 file(s) [attempted 5272/6641 = 79%]
+Downloaded: 5380 file(s) [attempted 5380/6641 = 81%]
+Downloaded: 5484 file(s) [attempted 5484/6641 = 82%]
+Downloaded: 5583 file(s) [attempted 5583/6641 = 84%]
+Downloaded: 5689 file(s) [attempted 5689/6641 = 85%]
+Downloaded: 5788 file(s) [attempted 5788/6641 = 87%]
+Downloaded: 5890 file(s) [attempted 5890/6641 = 88%]
+Downloaded: 5991 file(s) [attempted 5991/6641 = 90%]
+Downloaded: 6091 file(s) [attempted 6091/6641 = 91%]
+Downloaded: 6192 file(s) [attempted 6192/6641 = 93%]
+Downloaded: 6300 file(s) [attempted 6300/6641 = 94%]
+Downloaded: 6406 file(s) [attempted 6406/6641 = 96%]
+Downloaded: 6506 file(s) [attempted 6506/6641 = 97%]
+Downloaded: 6612 file(s) [attempted 6612/6641 = 99%]
+Downloaded: 6634 file(s) [attempted 6634/6641 = 99%]
+Downloaded: 6637 file(s) [attempted 6637/6641 = 99%]
+Downloaded: 6641 file(s) [attempted 6641/6641 = 100%] (100% success)
+Decompressing 6641 file(s)
+Unpacked in 15071 ms
+Completed successfully!
+No files to download
+Decompressing 6641 file(s)
+Unpacked in 91 ms
+Completed successfully!
+bridge_search: verified direct candidate Set.compl_iInter (rank 1)
+Try this: exact compl_iInter D
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460CompressionBridgeObligations.lean:10:12: error: bridge_search: no proof in budget among 18 conclusion-matched candidates
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460CompressionBridgeObligations.lean:14:12: error: bridge_search: no proof in budget among 18 conclusion-matched candidates
+'m460_compl_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'m460_union_witness' depends on axioms: [sorryAx]
+'m460_inter_witness' depends on axioms: [sorryAx]
+##[error]Process completed with exit code 1.
