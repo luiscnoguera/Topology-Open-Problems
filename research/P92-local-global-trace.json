@@ -1,0 +1,111 @@
+{
+  "schema": "bridge-incidence-result.v1",
+  "scope": "finite-input-only",
+  "actual": {
+    "status": "optimal",
+    "witness": [
+      "V0",
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "minimumSize": 6,
+    "states": 6
+  },
+  "proxy": null,
+  "proxyWitnessMissesActual": null,
+  "sampled": {
+    "perStep": {
+      "status": "optimal",
+      "witness": [
+        "V0",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "minimumSize": 6,
+      "states": 6
+    },
+    "consistentWithinRow": {
+      "status": "optimal",
+      "witness": [
+        "V0",
+        "V1",
+        "V2",
+        "V3",
+        "V4",
+        "V5"
+      ],
+      "minimumSize": 6,
+      "states": 6
+    }
+  },
+  "sampledWitnessMissesActual": [],
+  "consistentWitnessMissesActual": [],
+  "rows": [
+    {
+      "id": "outside-0",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V0"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "outside-1",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V1"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "outside-2",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V2"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "outside-3",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V3"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "outside-4",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V4"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "outside-5",
+      "proxyOnly": null,
+      "stepIntersection": [
+        "V5"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    }
+  ]
+}

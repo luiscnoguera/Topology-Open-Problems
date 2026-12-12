@@ -1,0 +1,136 @@
+{
+  "state": "scoped-search",
+  "cases": [
+    {
+      "direction": "forward",
+      "alternative": 1,
+      "label": "forward 1",
+      "scope": "original-implication",
+      "state": "open-premises",
+      "goal": "weakFirstCountable(Y)",
+      "note": null,
+      "conflicts": [],
+      "candidates": [
+        {
+          "missing": [
+            "T1(Y)",
+            "finiteFiberBoundaries(BridgeWitness1)"
+          ],
+          "assumptions": [
+            "openClosedSurjection(BridgeWitness1,X,Y)",
+            "weakFirstCountable(X)"
+          ],
+          "proof": {
+            "atom": "weakFirstCountable(Y)",
+            "theorem": "quotient.finite-boundary@[[\"$f\",\"BridgeWitness1\"],[\"$x\",\"X\"],[\"$y\",\"Y\"]]",
+            "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P92-finite-lifting.md",
+            "children": [
+              {
+                "atom": "quotient(BridgeWitness1,X,Y)",
+                "theorem": "open-quotient@[[\"$f\",\"BridgeWitness1\"],[\"$x\",\"X\"],[\"$y\",\"Y\"]]",
+                "source": "BridgeCompositional.md#elementary-rules",
+                "children": [
+                  {
+                    "atom": "openClosedSurjection(BridgeWitness1,X,Y)",
+                    "status": "assumed",
+                    "source": "Parsed input clause"
+                  }
+                ],
+                "evidence": "elementary mathematical unpacking; no Lean replay"
+              },
+              {
+                "atom": "weakFirstCountable(X)",
+                "status": "assumed",
+                "source": "Parsed input clause"
+              },
+              {
+                "atom": "T1(Y)",
+                "status": "unestablished",
+                "source": null
+              },
+              {
+                "atom": "finiteFiberBoundaries(BridgeWitness1)",
+                "status": "unestablished",
+                "source": null
+              }
+            ],
+            "evidence": "previous project bridge; search trace, not a fresh Lean replay"
+          }
+        },
+        {
+          "missing": [
+            "hausdorff(X)",
+            "onePointLiftsEverySequence(BridgeWitness1)"
+          ],
+          "assumptions": [
+            "openClosedSurjection(BridgeWitness1,X,Y)",
+            "weakFirstCountable(X)"
+          ],
+          "proof": {
+            "atom": "weakFirstCountable(Y)",
+            "theorem": "quotient.uniform-lift@[[\"$f\",\"BridgeWitness1\"],[\"$x\",\"X\"],[\"$y\",\"Y\"]]",
+            "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P92-finite-lifting.md",
+            "children": [
+              {
+                "atom": "quotient(BridgeWitness1,X,Y)",
+                "theorem": "open-quotient@[[\"$f\",\"BridgeWitness1\"],[\"$x\",\"X\"],[\"$y\",\"Y\"]]",
+                "source": "BridgeCompositional.md#elementary-rules",
+                "children": [
+                  {
+                    "atom": "openClosedSurjection(BridgeWitness1,X,Y)",
+                    "status": "assumed",
+                    "source": "Parsed input clause"
+                  }
+                ],
+                "evidence": "elementary mathematical unpacking; no Lean replay"
+              },
+              {
+                "atom": "weakFirstCountable(X)",
+                "status": "assumed",
+                "source": "Parsed input clause"
+              },
+              {
+                "atom": "hausdorff(X)",
+                "status": "unestablished",
+                "source": null
+              },
+              {
+                "atom": "onePointLiftsEverySequence(BridgeWitness1)",
+                "status": "unestablished",
+                "source": null
+              }
+            ],
+            "evidence": "previous project bridge; search trace, not a fresh Lean replay"
+          }
+        }
+      ]
+    }
+  ],
+  "incidenceAudit": {
+    "state": "finite-control-only",
+    "pattern": "P92",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/8188fbc8566b8e5951fa469341b4036f9acb3d11/research/P92-sharp-incidence.md",
+    "next": "On the same map and fiber, find one finite set meeting all actual lift-limit sets. Do not substitute closures or finite-rank samples for actual incidence.",
+    "control": {
+      "fixture": "research/BridgeIncidenceExamples/P92.json",
+      "actual": {
+        "status": "optimal",
+        "minimumSize": 2
+      },
+      "proxy": {
+        "status": "optimal",
+        "minimumSize": 1,
+        "missesActual": [
+          "g",
+          "h"
+        ]
+      },
+      "eachSample": "optimal",
+      "sameWitnessInRow": "optimal",
+      "sampledWitnessMissesActual": [
+        "g",
+        "h"
+      ]
+    }
+  }
+}
