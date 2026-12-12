@@ -1,0 +1,38 @@
+name: P23 ranked endpoint verification
+on:
+  push:
+    branches: [research-ranked-split-domains]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Verify exact SHA and audit new endpoint theorem
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/P23RankedSplit.lean
+          lake env lean -DwarningAsError=true research/P23RankedSplit.lean | tee p23-axioms.txt
+          python - <<'PY'
+          import re
+          text = open("p23-axioms.txt").read()
+          for name in "near_some_level retained_rank unbounded_rank reciprocal_budget ranked_intersection".split():
+              m = re.search(r"'RankedSplitDomains\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+              assert m, name
+              assert set((m.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}, m.group(0)
+          print("Five exact named endpoint reports pass standard axiom allowlist.")
+          PY
