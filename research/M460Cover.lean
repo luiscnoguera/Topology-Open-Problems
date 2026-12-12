@@ -107,6 +107,7 @@ theorem compact_finite_negative {L : Set Y} (hL : IsCompact L)
   obtain ⟨hit, hout⟩ := Set.mem_iUnion.mp hi
   exact hout (hall i hit)
 
+omit [TopologicalSpace X] in
 /-- Recover negative witnesses for the original fibers from a cover of
     the truncated hitting residual. All original cuts remain eligible;
     the cardinal count of finite subsets is separate. -/
