@@ -32,12 +32,14 @@ def transportedWeakBase (B : CountableWeakBase X) (a : X → X)
       rintro ⟨g,hg,hl⟩
       have hlim : Tendsto ((e x).symm ∘ g) atTop (𝓝 (a x)) := by
         have hh := (e x).symm.continuous.continuousAt.tendsto.comp hl
-        have eq : (e x).symm x = a x := by rw [← he x]; exact (e x).symm_apply_apply _
+        have eq : (e x).symm x = a x :=
+          (congrArg (e x).symm (he x)).symm.trans ((e x).symm_apply_apply _)
         rwa [eq] at hh
       obtain ⟨N,hN⟩ := eventually_atTop.mp
         (weakset_sequential B.toWeakBase (a x) _ ⟨n,rfl⟩ _ hlim)
       exact hg N (hn ⟨(e x).symm (g N),hN N le_rfl,(e x).apply_symm_apply _⟩)
 
+omit [TopologicalSpace Y] in
 /-- Orbitwise choice of representatives makes the ACTUAL rank images
 identical at all centers in the same fiber. -/
 theorem transported_rank_images (B : CountableWeakBase X)
@@ -63,9 +65,10 @@ theorem transitive_fiber_quotient (B : CountableWeakBase X) (f : X → Y)
     (hfib : ∀ x z, f (e x z) = f z) :
     Nonempty (CountableWeakBase Y) := by
   let D := transportedWeakBase B (a ∘ f) e he
-  refine ⟨{sets := fun y n => f '' B.sets (a y) n,
-    center := fun y n => ⟨a y,B.center _ _,ha y⟩,
-    mono := fun y n m hnm => image_mono (B.mono _ hnm), open_iff := ?_}⟩
+  refine ⟨{ sets := (fun y n => f '' B.sets (a y) n)
+            center := (fun y n => ⟨a y,B.center _ _,ha y⟩)
+            mono := (fun y n m hnm => image_mono (B.mono _ hnm))
+            open_iff := ?_ }⟩
   intro U
   constructor
   · intro hU y hy
