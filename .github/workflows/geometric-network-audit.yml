@@ -1,0 +1,51 @@
+name: Geometric and network reduction audits
+on:
+  push:
+    branches: [research-geometric-network-reductions]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - file: P48PsiCompression
+            ns: PsiCompression
+            names: "psiTopology closedDiscrete_iff dense_nat propertyA_iff_tail"
+          - file: P83P82NetworkCompression
+            ns: NetworkCompression
+            names: "closed_kNetwork_csStar closed_kNetwork_cfp closure_kNetwork closure_network_transfer"
+          - file: P49TangentCompression
+            ns: TangentCompression
+            names: "score_le transfer_safe_hit transfer_box_finite lattice_threshold_iff"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact SHA and check named axioms
+        env:
+          MODULE: ${{ matrix.file }}
+          NS: ${{ matrix.ns }}
+          NAMES: ${{ matrix.names }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          git hash-object "research/$MODULE.lean"
+          lake env lean -DwarningAsError=true "research/$MODULE.lean" | tee audit.log
+          python - <<'PY'
+          import os,re
+          s=open("audit.log").read()
+          for name in os.environ["NAMES"].split():
+              m=re.search(r"'"+os.environ["NS"]+r"\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m,name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
+          print("All named bridge declarations audited.")
+          PY
