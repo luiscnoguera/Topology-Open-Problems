@@ -80,3 +80,17 @@ It gives an exact remaining search condition in terms of grouped
 cofinite tails and joint local finiteness, and a MAD counterexample
 to retaining equivalence at an infinite pruning limit. The
 general P42 jump is still open.
+
+## Automatic 3-sr regime and ordered / block-MAD search
+
+P42-search-ordered-dense.md proves that dense isolated points plus
+feeble Lindelöfness suffice for 3-sr, via a maximal separated countable
+set and two-to-three star shells. For generalized Psi this is precisely
+the requirement that all orthogonal ground sets be countable. It is
+a concrete all-cover upper route, not a strict example. Three attempted MAD-deletion candidates (countably deleted arms,
+arbitrarily many disjoint blocks, and a stationary ladder deletion
+whose suprema avoid a stationary set) in fact satisfy 2-sr. The
+block and club arguments identify upper mechanisms to avoid. All GO spaces are 1-sr by convex chains and
+one-star cofinal tails. Stationary ladder spaces fail metacompactness
+but pressing down prevents the naive nonstationary-target lower
+obstruction. The general 3 versus 5/2 jump is still open.

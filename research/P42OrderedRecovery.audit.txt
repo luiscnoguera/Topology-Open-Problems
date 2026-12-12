@@ -1,0 +1,16 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+e1ba330bf5af29d5dc4e66dd63a98ad3f4c85ceb53b71dfcf3f87450a8953efb  research/P42OrderedRecovery.lean
+d902ac02f6dd79b610c201ffd23e2052e62c5c2049c9977d5e3f27425ae366c4  research/P42DenseShells.lean
+Each module passed: lake env lean -DwarningAsError=true <file>
+'P42OrderedRecovery.open_order_band_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42OrderedRecovery.finite_contact_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42OrderedRecovery.interval_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42OrderedRecovery.cofinal_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42OrderedRecovery.one_star_captures_ray' depends on axioms: [propext]
+'P42OrderedRecovery.restored_band_cover' depends on axioms: [propext, Quot.sound]
+'P42OrderedRecovery.locallyFinite_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42DenseShells.closure_into_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42DenseShells.dense_to_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42DenseShells.separated_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42DenseShells.shells_on_closed_region' depends on axioms: [propext, Classical.choice, Quot.sound]

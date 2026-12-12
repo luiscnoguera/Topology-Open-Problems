@@ -1,0 +1,30 @@
+Detector: 2143b1201108b4ce030368843a685f49de327736
+Trusted local input via BridgeProIntake.mjs --lean-goal in the pinned Lake workspace
+--- exact input ---
+open Set Filter Topology
+
+theorem interval_through_common_point {X : Type} [LinearOrder X]
+    {V W : Set X} (hV : V.OrdConnected) (hW : W.OrdConnected)
+    {a b c : X} (ha : a ∈ V) (hbV : b ∈ V) (hbW : b ∈ W) (hc : c ∈ W) :
+    uIcc a c ⊆ V ∪ W := by show_term bridge_search
+
+theorem open_order_band_preimage {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [LinearOrder Y] [OrderClosedTopology Y] {f : X → Y} (hf : Continuous f) (a b : Y) :
+    IsOpen (f ⁻¹' Ioo a b) := by show_term bridge_search
+
+theorem finite_contact_subfamily {X I : Type} [TopologicalSpace X]
+    {F : I → Set X} (h : LocallyFinite F) {K : Set X} (hk : IsCompact K) :
+    {i | (F i ∩ K).Nonempty}.Finite := by show_term bridge_search
+
+#print axioms interval_through_common_point
+#print axioms open_order_band_preimage
+#print axioms finite_contact_subfamily
+--- exact output, paths normalized (failed declaration is not proof evidence) ---
+research/P42OrderedBridgeGoals.lean:6:37: error: bridge_search: no proof in budget. Candidate Set.OrdConnected.uIcc_subset leaves an obligation: (V ∪ W).OrdConnected
+bridge_search: verified 2-rule proof: IsOpen.preimage → isOpen_Ioo
+Try this: exact IsOpen.preimage hf isOpen_Ioo
+bridge_search: verified direct candidate LocallyFinite.finite_nonempty_inter_compact (rank 1)
+Try this: exact LocallyFinite.finite_nonempty_inter_compact h hk
+'interval_through_common_point' depends on axioms: [propext, sorryAx]
+'open_order_band_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_contact_subfamily' depends on axioms: [propext, Classical.choice, Quot.sound]

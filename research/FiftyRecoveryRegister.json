@@ -804,6 +804,14 @@
       "file": "research/P42-psi-core.md",
       "formal": "research/P42PsiCore.lean",
       "status": "partial; pruning point-countable incidence preserves all levels in countable-arm Psi spaces; countable high-incidence cores already 5/2"
+    },
+    "orderedDenseSearch": {
+      "file": "research/P42-search-ordered-dense.md",
+      "formal": [
+        "research/P42DenseShells.lean",
+        "research/P42OrderedRecovery.lean"
+      ],
+      "status": "partial; feebly Lindelof with dense isolated points implies 3-sr; three MAD deletion constructions are already 2-sr; every GO space is 1-sr"
     }
   },
   {
