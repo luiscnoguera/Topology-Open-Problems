@@ -80,6 +80,7 @@ theorem finite_threshold {I : Type u} (N : I → ℕ) (L : List I) :
     · exact le_max_left _ _
     · exact (hm j hj).trans (le_max_right _ _)
 
+omit [DiscreteTopology Z] in
 theorem seq_to_rectangular (B : Set C(Y,Z)) (f : C(Y,Z))
     (g : ℕ → C(Y,Z)) (hg : ∀ n, g n ∈ B) (hl : LocalSeq f g) :
     f ∈ D (Concrete Y Z) B := by
@@ -118,6 +119,7 @@ theorem natural_closed_iff_local_sequences (base : ℕ → Set Y)
     exact h f g hg hl
 
 /-- Local eventual constancy implies actual compact-open convergence. -/
+omit [DiscreteTopology Z] in
 theorem local_to_compact (f : C(Y,Z)) (g : ℕ → C(Y,Z))
     (hl : LocalSeq f g) : Tendsto g atTop (𝓝 f) := by
   classical
@@ -170,9 +172,9 @@ theorem compact_to_local (f : C(Y,Z)) (g : ℕ → C(Y,Z))
 theorem natural_closed_iff_compact_sequences (base : ℕ → Set Y)
     (ho : ∀ n, IsOpen (base n))
     (hb : ∀ y V, IsOpen V → y ∈ V → ∃ n, y ∈ base n ∧ base n ⊆ V)
-    (local : Y → ℕ → Set Y) (hlo : ∀ y n, IsOpen (local y n))
-    (hly : ∀ y n, y ∈ local y n) (hlm : ∀ y, Antitone (local y))
-    (hlb : ∀ y V, IsOpen V → y ∈ V → ∃ n, local y n ⊆ V)
+    (localBase : Y → ℕ → Set Y) (hlo : ∀ y n, IsOpen (localBase y n))
+    (hly : ∀ y n, y ∈ localBase y n) (hlm : ∀ y, Antitone (localBase y))
+    (hlb : ∀ y V, IsOpen V → y ∈ V → ∃ n, localBase y n ⊆ V)
     (B : Set C(Y,Z)) :
     (Natural (Concrete Y Z)).IsOpen Bᶜ ↔
       ∀ f : C(Y,Z), ∀ g : ℕ → C(Y,Z),
@@ -180,7 +182,7 @@ theorem natural_closed_iff_compact_sequences (base : ℕ → Set Y)
   rw [natural_closed_iff_local_sequences base ho hb]
   constructor
   · intro h f g hg hc
-    exact h f g hg (compact_to_local f g local hlo hly hlm hlb hc)
+    exact h f g hg (compact_to_local f g localBase hlo hly hlm hlb hc)
   · intro h f g hg hl
     exact h f g hg (local_to_compact f g hl)
 
