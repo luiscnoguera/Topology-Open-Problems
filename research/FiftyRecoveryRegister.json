@@ -16,8 +16,8 @@
     "premiseQuery": "Tychonoff Stone Cech product compact",
     "goalQuery": "property a closed discrete dense selector",
     "status": "partial",
-    "route": "FiberRecovery: product to base via finite fibers over compact factor",
-    "firstMissing": "Find sufficient intrinsic condition giving simultaneous vertical hits in every dense subset."
+    "route": "FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X",
+    "firstMissing": "Characterize general X and compact remainder without chain premise"
   },
   {
     "id": "P51",
@@ -26,8 +26,8 @@
     "premiseQuery": "Tychonoff Stone Cech compact product",
     "goalQuery": "absolute countable compact finite star selection",
     "status": "partial",
-    "route": "FiberRecovery and projection necessity",
-    "firstMissing": "For arbitrary dense D in product, lift finite star coverage without assuming D contains a product."
+    "route": "Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity",
+    "firstMissing": "Remove special remainder-chain condition or give characterization"
   },
   {
     "id": "P83",
@@ -56,8 +56,8 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Prior finite-boundary and finite-lift transfer; IsolatedLiftRecovery and BoundaryKernel not compiled at base",
-    "firstMissing": "Show suitable finite/countable boundary or uniform local lift control from actual hypotheses."
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction",
+    "firstMissing": "Obtain uniform lifts for arbitrary open closed maps or different counterexample architecture"
   },
   {
     "id": "P85",
@@ -136,8 +136,8 @@
     "premiseQuery": "weak first countable weak base",
     "goalQuery": "k network compact subsets",
     "status": "partial",
-    "route": "Prior conditional CH counterexample report; no primary full text verified here",
-    "firstMissing": "Verify primary result and its set-theoretic scope; seek ZFC answer."
+    "route": "Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; CH-negative transfer",
+    "firstMissing": "ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by CH example"
   },
   {
     "id": "P58",

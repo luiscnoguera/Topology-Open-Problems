@@ -10,11 +10,12 @@ The JSON register is the canonical single row per candidate. Statements are math
 
 ## Detector protocol
 
-FiftyDetectorRun.mjs loads the actual frozen text and rule detectors, runs the real compressed library catalogue in both lexical directions for all 50 rows, and retains raw hits and source locations. The frozen rule grammar can express only a few targets; unsupported goals remain unsupported. Even a proposed result requires manual verification of the object, quantifiers and hypothesis scope. The typed backward/forward rule search is not a universal theorem prover; lexical search is not implication search. The CI artifact records all 50 attempts; until the workflow succeeds, no execution claim is made. The research proof notes record actual manual chains, separate from machine retrieval.
+FiftyDetectorRun.mjs loads the actual frozen text and rule detectors, runs the real compressed library catalogue in both lexical directions for all 50 rows, and retains raw hits and source locations. The frozen rule grammar can express only a few targets; unsupported goals remain unsupported. Even a proposed result requires manual verification of the object, quantifiers and hypothesis scope. The typed backward/forward rule search is not a universal theorem prover; lexical search is not implication search. The CI artifact records all 50 attempts; until the workflow succeeds, no execution claim is made. The research proof notes record actual manual chains, separate from machine retrieval. Runs 48989878966 and 48990285801 succeeded; 50 traces checked in the former. Run 48990285740 verified 20 declarations, including new LayerRecovery and repaired IsbellRecovery. Three modules failed at that revision; repairs in the next commit require a new audit.
 
 ## Next tasks
 
 P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: simultaneous star coverage of compact fibers from arbitrary dense sets; P82/P83: derive compact refinements/point-countable closed network; P92: repair failed files, then force uniform lift or boundary control; P85–P91: obtain exact literature and derive the needed network layers, not assume them; P60: remove local pair shrink; P68/P69/P70/P72/P73/P74/P77–P81: distinguish the three topologies and build noncircular map certificates; P1–P9/P21/P24/P25: ordered construction and exact consistency principles; P33/P34/P36–P42: review original conditional examples and sharpness; P1001: compatible separators with controlled inductive dimension. P1144/Q5.6 untouched.
+
 
 
 ## Individual register (see JSON for machine queries)
@@ -22,11 +23,11 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | ID | Printed location | Status | Recovery route | First missing step |
 |---|---|---|---|---|
 | P48 | 12 Q11 | partial | SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md | For each closed trace Psi-family obtain one transversal meeting every arm in a nonempty finite set; CP alone not yet sufficient by proof. |
-| P50 | 12 Q13(a) | partial | FiberRecovery: product to base via finite fibers over compact factor | Find sufficient intrinsic condition giving simultaneous vertical hits in every dense subset. |
-| P51 | 12 Q13(b) | partial | FiberRecovery and projection necessity | For arbitrary dense D in product, lift finite star coverage without assuming D contains a product. |
+| P50 | 12 Q13(a) | partial | FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X | Characterize general X and compact remainder without chain premise |
+| P51 | 12 Q13(b) | partial | Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity | Remove special remainder-chain condition or give characterization |
 | P83 | 24 Q2 | partial | P82-P83 audited closed-network tail transfer | Construct a single closed point-countable k-network or a direct cs-star network; closure alone does not preserve countability. |
 | P82 | 24 Q1 | partial | P82 finite labelled closed compact refinements certificate | Derive the refinements from the quotient and Frechet assumptions, without imposing extra separability. |
-| P92 | 26 Q10 | partial | Prior finite-boundary and finite-lift transfer; IsolatedLiftRecovery and BoundaryKernel not compiled at base | Show suitable finite/countable boundary or uniform local lift control from actual hypotheses. |
+| P92 | 26 Q10 | partial | Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction | Obtain uniform lifts for arbitrary open closed maps or different counterexample architecture |
 | P85 | 25 Q4 | partial | NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion | Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable. |
 | P84 | 25 Q3 | statement-indexed | Manual candidate: countable boundary kernel | Show a closed metric preimage with countable fibers preserving the closed map. |
 | P86 | 26 Q5 | partial | NetworkRecovery supplies HCP for compact-finite families, conditional | Prove both implications with the exact definition of g-metrizable. |
@@ -34,7 +35,7 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P88 | 26 Q7 | statement-indexed | Manual refinement route | Replace locally countable families by locally finite ones using both hypotheses. |
 | P89 | 26 Q8(1) | statement-indexed | Manual fan obstruction route | Build a weak base retaining the network countability. |
 | P90 | 26 Q8(2) | partial | NetworkRecovery preserves closure under its compact-finite premise | Convert k-network layers to weak bases before applying preservation. |
-| P91 | 26 Q9 | partial | Prior conditional CH counterexample report; no primary full text verified here | Verify primary result and its set-theoretic scope; seek ZFC answer. |
+| P91 | 26 Q9 | partial | Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; CH-negative transfer | ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by CH example |
 | P58 | 17 Q5 | complete-derived | ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md | Both directions recovered; novelty and usefulness review pending, not promoted. |
 | P59 | 17 Q6 | complete-derived | ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md | Both directions recovered; book observation acknowledged; no promotion. |
 | P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md | Remove local pair-shrink condition or produce counterexample with a regular target. |

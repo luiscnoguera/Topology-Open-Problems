@@ -4,6 +4,7 @@ universe u v
 namespace IsolatedLiftRecovery
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
+omit [T2Space X] in
 theorem nonclosed_sequence (B : CountableWeakBase X) (A : Set X)
     (h : ¬ IsClosed A) : ∃ z ∉ A, ∃ g : ℕ → X,
       (∀ n, g n ∈ A) ∧ Tendsto g atTop (𝓝 z) := by
@@ -38,7 +39,7 @@ theorem isolated_fiber_lift (B : CountableWeakBase X) (f : X → Y)
   have hn : ¬ IsClosed A := fun h => he ((h.closure_eq ▸ hcl).2)
   obtain ⟨z,hz,h,hh,hlim⟩ := nonclosed_sequence B A hn
   have hzC : z ∈ C := hc.mem_of_tendsto hlim (Eventually.of_forall fun n => (hh n).1)
-  have hr : IsClosed (insert (f x) (range g)) := (isCompact_insert_range_of_tendsto hg).isClosed
+  have hr : IsClosed (insert (f x) (range g)) := hg.isCompact_insert_range.isClosed
   have hzy : f z ∈ insert (f x) (range g) := hr.mem_of_tendsto
     (hf.continuousAt.tendsto.comp hlim) (Eventually.of_forall fun n => Or.inr (hh n).2)
   have heq : f z = f x := by

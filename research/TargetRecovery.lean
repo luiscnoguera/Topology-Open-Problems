@@ -28,35 +28,36 @@ theorem natural_post_pullback (q : C(Z,W)) (V : Set C(Y,W))
   let b := PostLabel q a
   have hj : Joint Y Z a := (concrete_RC_iff Y Z a).mp hr
   have hb : RC (Concrete Y W) b := (concrete_RC_iff Y W b).mpr (by
-    letI : TopologicalSpace a.carrier := a.topology
+    letI : TopologicalSpace b.carrier := b.topology
+    change Continuous (fun p : b.carrier × Y => q (a.label p.1 p.2))
     exact q.continuous.comp hj)
   exact hV b (mem_univ _) hb
 theorem natural_saturated (q : C(Z,W))
     (ho : ∀ U : Set Z, IsOpen U → ∃ V : Set W, IsOpen V ∧ U = q ⁻¹' V)
     (U : Set C(Y,Z)) (hU : (NatTop Y Z).IsOpen U)
     (f g : C(Y,Z)) (he : q.comp f = q.comp g) (hf : f ∈ U) : g ∈ U := by
-  let a : Labelled C(Y,Z) := ⟨Bool,⊤,fun b => if b then f else g⟩
+  let a : Labelled C(Y,Z) := ⟨ULift.{u} Bool,⊤,fun b => if b.down then f else g⟩
   have hj : Joint Y W (PostLabel q a) := by
-    letI : TopologicalSpace Bool := ⊤
-    change Continuous (fun p : Bool × Y => q ((if p.1 then f else g) p.2))
-    have hh : (fun p : Bool × Y => q ((if p.1 then f else g) p.2)) =
-      (fun p : Bool × Y => q (f p.2)) := by
+    letI : TopologicalSpace (ULift.{u} Bool) := ⊤
+    change Continuous (fun p : ULift.{u} Bool × Y => q ((if p.1.down then f else g) p.2))
+    have hh : (fun p : ULift.{u} Bool × Y => q ((if p.1.down then f else g) p.2)) =
+      (fun p : ULift.{u} Bool × Y => q (f p.2)) := by
       funext p
-      cases hp : p.1
-      · simp only [hp,Bool.false_eq_true,if_false]
-        exact (congrArg (fun k : C(Y,W) => k p.2) he).symm
+      by_cases hp : p.1.down = true
       · simp [hp]
+      · simp only [if_neg hp]
+        exact (congrArg (fun k : C(Y,W) => k p.2) he).symm
     rw [hh]
     exact q.continuous.comp (f.continuous.comp continuous_snd)
   have hr := (concrete_RC_iff Y Z a).mpr ((joint_observation q ho a).mpr hj)
   have hopen := hU a (mem_univ _) hr
-  change (⊤ : TopologicalSpace Bool).IsOpen (a.label ⁻¹' U) at hopen
+  change (⊤ : TopologicalSpace (ULift.{u} Bool)).IsOpen (a.label ⁻¹' U) at hopen
   change a.label ⁻¹' U = ∅ ∨ a.label ⁻¹' U = univ at hopen
   rcases hopen with h|h
-  · have ht : true ∈ a.label ⁻¹' U := by simpa [a] using hf
+  · have ht : (⟨true⟩ : ULift.{u} Bool) ∈ a.label ⁻¹' U := by simpa [a] using hf
     rw [h] at ht
     exact False.elim ht
-  · have ht : false ∈ a.label ⁻¹' U := by rw [h]; trivial
+  · have ht : (⟨false⟩ : ULift.{u} Bool) ∈ a.label ⁻¹' U := by rw [h]; trivial
     simpa [a] using ht
 theorem natural_quotient (q : C(Z,W)) (r : C(W,Z))
     (ho : ∀ U : Set Z, IsOpen U → ∃ V : Set W, IsOpen V ∧ U = q ⁻¹' V)
