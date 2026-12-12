@@ -20,6 +20,8 @@
 | [P57 — universal test spaces](../P57/README.md) | Necessary and sufficient rectangle and centered-filter characterization | [Lean P57_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
 | [P23 — Scott domain for irrational Sorgenfrey line](../P23/README.md) | Affirmative in ZFC by ranked split intervals; complete written construction | [Endpoint-retention core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955) |
 | [P53 — direct greatest splitting topology](../P53/README.md) | Complete description by finite centered rectangles and saturation closure; extracted corollary of P57/classical convergence | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896) |
+| [P54 — greatest splitting regularity](../P54-P55/README.md) | Negative in ZFC by the project's sequentialization bridge to Schröder's published counterexample (2009) | [Lean bridge audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
+| [P55 — greatest splitting Tychonoffness](../P54-P55/README.md) | Negative in ZFC by the same transfer with a discrete target | [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
