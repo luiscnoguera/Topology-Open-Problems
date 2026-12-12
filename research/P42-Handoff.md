@@ -35,3 +35,22 @@ Lean verifies the fence recovery and the closed-contact buffer, not the
 whole quotient argument. This blocks metric-cell gluing as a way to
 manufacture the 3 versus 5/2 gap over a 5/2-sr base. Try constructions
 with a nonparacompact attachment or without a boundary-continuous selector.
+
+## Compact attachments, no selector hypothesis
+
+See P42-compact-attachment.md. The finite nerve swelling replaces the
+boundary selector for downward transfer when the glued image is compact.
+The upward transfer for paracompact attachments only needs a closed
+attaching map with countably compact fibers; no selector is needed.
+In particular every level is invariant under compact Hausdorff
+attachments to a regular Hausdorff base, including nonmetrizable ones.
+The beta-N seam shows the previous selector hypothesis can genuinely fail.
+The unrestricted 3 versus 5/2 question remains open.
+
+The same manuscript also proves the stronger all-level equivalence
+for any paracompact Hausdorff attachment along a continuous **closed**
+map into a Hausdorff base, without assuming compact image or fibers.
+Use paracompactness of the seam image, locally finite simultaneous
+swelling, and exact trace shrinking. Remaining possible directions
+include nonclosed nonmetrizable gluing without a boundary selector,
+or a nonparacompact attachment.

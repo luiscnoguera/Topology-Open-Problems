@@ -789,6 +789,11 @@
       "file": "research/P42-metrizable-adjunction.md",
       "formal": "research/P42MetrizableAdjunction.lean",
       "status": "partial; every finite sr level invariant under metrizable adjunctions, including non-retracts; the first higher strict step remains undecided"
+    },
+    "compactAttachment": {
+      "file": "research/P42-compact-attachment.md",
+      "formal": "research/P42CompactAttachment.lean",
+      "status": "partial; all levels invariant under compact Hausdorff attachments and more generally paracompact Hausdorff attachments along closed maps; finite simultaneous swelling audited"
     }
   },
   {

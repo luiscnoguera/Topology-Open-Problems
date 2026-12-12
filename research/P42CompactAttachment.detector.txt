@@ -1,0 +1,16 @@
+Detector: dd9b452a46879e386812957fa04b52b9cfdd921f
+From pinned Lean/Mathlib Lake workspace: node BridgeProIntake.mjs --lean-goal P42SwellingGoal.lean
+--- P42SwellingGoal.lean ---
+open Set
+
+theorem close_finite_swelling_complement {X I : Type} [TopologicalSpace X]
+    [NormalSpace X] {U : I → Set X} (ho : ∀ i, IsOpen (U i))
+    (hf : ∀ x, {i | x ∈ U i}.Finite) (hc : ⋃ i, U i = univ) :
+    ∃ V : I → Set X, iUnion V = univ ∧ (∀ i, IsClosed (V i)) ∧ ∀ i, V i ⊆ U i :=
+  by show_term bridge_search
+
+#print axioms close_finite_swelling_complement
+--- actual output ---
+bridge_search: verified direct candidate exists_iUnion_eq_closed_subset (rank 1)
+Try this: exact exists_iUnion_eq_closed_subset ho hf hc
+'close_finite_swelling_complement' depends on axioms: [propext, Classical.choice, Quot.sound]

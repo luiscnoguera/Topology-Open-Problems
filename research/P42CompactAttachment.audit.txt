@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+7cc3722f78c896cc850b7d109ada529f0bae23300dc45248f87f271af283a5af  research/P42CompactAttachment.lean
+lean -DwarningAsError=true research/P42CompactAttachment.lean
+'P42CompactAttachment.finite_nerve_swelling' depends on axioms: [propext, Classical.choice, Quot.sound]
