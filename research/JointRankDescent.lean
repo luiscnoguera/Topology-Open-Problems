@@ -8,6 +8,7 @@ variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
 variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
 variable {P : Type w} [TopologicalSpace P] [CompactSpace P] [T2Space P]
 
+omit [CompactSpace X] [T2Space X] in
 /-- The same target sequence is used for every witness. A sequential
 neighborhood of the whole q-fiber gives one on the whole f-fiber,
 even before closure. -/
