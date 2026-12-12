@@ -1,7 +1,7 @@
 name: P1004 Lean verification
 on:
   push:
-    branches: [p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration, ch49-q53-final-integration, ch49-sipkp-research, ch49-stability-sipkp-next, ch49-p1144-general-next]
+    branches: [research-test-space-certificates, p1004-lean-verification, main, ch49-regular-implicit-integration, ch49-persistent-choice-integration, ch49-q53-final-integration, ch49-sipkp-research, ch49-stability-sipkp-next, ch49-p1144-general-next]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -32,6 +32,24 @@ jobs:
           set -o pipefail
           lake env lean -DwarningAsError=true P1004.lean | tee lean-verification.txt
           if grep -E 'sorryAx|declaration uses .sorry.' lean-verification.txt; then exit 1; fi
+      - name: Certify P56 and P57 on the checked-out SHA
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/P56P57Certificates.lean
+          lake env lean -DwarningAsError=true research/P56P57Certificates.lean | tee p56-p57-axioms.txt
+          python - <<'PY'
+          import re
+          text = open("p56-p57-axioms.txt").read()
+          names = "saturation_mutual_iff step_closed_iff splits_equiv_fixed not_admits_iff admits_equiv_profiles P56 step_le_D prime_RC prime_hits universal_step_eq_D center_neigh universal_admits_iff identity_bad_iff bad_cont_witness universal_admits_detect universal_splits_iff P57 concrete_RC_iff".split()
+          for name in names:
+              match = re.search(r"'TestSpaceCertificates\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+              assert match, f"Missing axiom report for {name}"
+              assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}, match.group(0)
+          print("P56/P57: all 18 named axiom reports checked against the standard allowlist")
+          PY
+          python research/P56-P57-finite-audit.py
       - name: Finite regression tests and exhaustive abstraction audits
         run: |
           python -m unittest discover -s tests -v
