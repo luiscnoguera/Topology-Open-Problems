@@ -6,7 +6,7 @@ The JSON register is the canonical single row per candidate. Statements are math
 
 ## Exact base audit
 
-[Run 48952021108](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48952021108), at 9f564e73568a810d4906ad7fbcdb8831bef71083. Job logs inspected: ClassRecovery 150561251530 (8), SelectorRecovery 150561251157 (2), NetworkRecovery 150561251513 (2), FiberRecovery 150561251579 (2), SeparatorRecovery 150561251583 (2): all pass, standard axioms only. IsbellRecovery 150561251576 (unused/omitted referenced instance), TargetRecovery 150561251388 (elaboration and universe/type mismatch), IsolatedLiftRecovery 150561251438 (unused instance, unavailable compactness identifier), BoundaryKernel 150561251516 (API and type errors) fail. Do not use the failed files as certified theorems. This commit attempts only the straightforward Isbell repair plus a new layer lemma; the other errors remain explicitly open.
+[Run 48952021108](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48952021108), at 9f564e73568a810d4906ad7fbcdb8831bef71083. Job logs inspected: ClassRecovery 150561251530 (8), SelectorRecovery 150561251157 (2), NetworkRecovery 150561251513 (2), FiberRecovery 150561251579 (2), SeparatorRecovery 150561251583 (2): all pass, standard axioms only. IsbellRecovery 150561251576 (unused/omitted referenced instance), TargetRecovery 150561251388 (elaboration and universe/type mismatch), IsolatedLiftRecovery 150561251438 (unused instance, unavailable compactness identifier), BoundaryKernel 150561251516 (API and type errors) fail. Do not use the failed files as certified theorems. This commit includes only the straightforward Isbell repair plus a new layer lemma; the other errors remain explicitly open.
 
 ## Detector protocol
 
@@ -15,6 +15,7 @@ FiftyDetectorRun.mjs loads the actual frozen text and rule detectors, runs the r
 ## Next tasks
 
 P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: simultaneous star coverage of compact fibers from arbitrary dense sets; P82/P83: derive compact refinements/point-countable closed network; P92: repair failed files, then force uniform lift or boundary control; P85–P91: obtain exact literature and derive the needed network layers, not assume them; P60: remove local pair shrink; P68/P69/P70/P72/P73/P74/P77–P81: distinguish the three topologies and build noncircular map certificates; P1–P9/P21/P24/P25: ordered construction and exact consistency principles; P33/P34/P36–P42: review original conditional examples and sharpness; P1001: compatible separators with controlled inductive dimension. P1144/Q5.6 untouched.
+
 
 ## Individual register (see JSON for machine queries)
 
@@ -37,13 +38,13 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P58 | 17 Q5 | complete-derived | ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md | Both directions recovered; novelty and usefulness review pending, not promoted. |
 | P59 | 17 Q6 | complete-derived | ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md | Both directions recovered; book observation acknowledged; no promotion. |
 | P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md | Remove local pair-shrink condition or produce counterexample with a regular target. |
-| P68 | 19 Q10 | statement-indexed | Manual target recovery route | Produce a universal target or obstruct every target; distinguish concordance from harmonicity. |
+| P68 | 19 Q10 | partial | Prior P68GenericPoint.md excludes all T1 targets; P68-totally-disconnected.md excludes totally disconnected targets; target T0 observation in new written proof | Decide existence among remaining non-T1 targets; no universal conclusion |
 | P69 | 19 Q11 | statement-indexed | Bouziad conditional lead only | Find ZFC construction or theorem, not just conditional examples. |
 | P70 | 20 Q12 | statement-indexed | Manual compare three topologies | Separate the three conclusions and assess nontriviality against known sufficient conditions. |
 | P72 | 20 Q13 | statement-indexed | Manual construction search | Find example preserving harmonicity while violating point-countable type. |
 | P73 | 20 Q13 | statement-indexed | Manual construction search | Find example with failure of q-space condition. |
 | P74 | 20 Q14 | partial | Prior distinguishable-path detector; split-surjection card; extension via T0 quotients in FiftyRecoveryProofs.md | Assess original open-ended sufficient-conditions request; characterize remaining domain/target regimes. |
-| P77 | 20 Q16(2) | statement-indexed | TargetRecovery candidate not compiled | Establish comparison using greatest splitting topology, not just compact-open and Isbell. |
+| P77 | 20 Q16(2) | partial | Prior P77MetricConcordance.md: metric-domain real-target transfer using Jordan 2010 abstract and explicit external premise | Extend beyond metrizable domains and targets retracting onto R; check exact literature hypotheses |
 | P78 | 20 Q16(3) | statement-indexed | TargetRecovery candidate not compiled | Recover equality involving greatest splitting for arbitrary targets, not merely consonance. |
 | P79 | 20 Q17 | statement-indexed | Manual quotient representation | Identify intrinsic map condition without defining it by the desired conclusion. |
 | P80 | 20 Q17 | statement-indexed | Manual compact-covering route | Construct map with necessary and sufficient intrinsic property, not a circular condition. |

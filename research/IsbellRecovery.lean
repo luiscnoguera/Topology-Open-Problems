@@ -39,7 +39,6 @@ theorem closed_restriction (A : Set (Set X)) (H : Set X)
     obtain ⟨_,⟨U,hU,rfl⟩,hUA⟩ := hA.directed E he hed heo (hs.symm ▸ hmem.2)
     exact ⟨U,hU,ho U hU,hUA⟩
 def Test (A : Set (Set X)) (V : Set Z) : Set (X → Z) := {f | f ⁻¹' V ∈ A}
-omit [TopologicalSpace X] in
 theorem separated_tests (A B : Set (Set X)) (H : Set X) (V W : Set Z)
     (hpair : ∀ U ∈ B, ∀ T ∈ B, U ∩ T ∈ A)
     (hhit : ∀ U ∈ A, (U ∩ H).Nonempty)

@@ -175,9 +175,9 @@
     "statement": "Does there exist a target Z such that Z-concordance of any Y implies concordance of Y?",
     "premiseQuery": "Z concordance target arbitrary domain",
     "goalQuery": "concordance universal detector",
-    "status": "statement-indexed",
-    "route": "Manual target recovery route",
-    "firstMissing": "Produce a universal target or obstruct every target; distinguish concordance from harmonicity."
+    "status": "partial",
+    "route": "Prior P68GenericPoint.md excludes all T1 targets; P68-totally-disconnected.md excludes totally disconnected targets; target T0 observation in new written proof",
+    "firstMissing": "Decide existence among remaining non-T1 targets; no universal conclusion"
   },
   {
     "id": "P69",
@@ -235,9 +235,9 @@
     "statement": "For a given Z, find conditions on Y under which Z-concordance implies concordance.",
     "premiseQuery": "Z concordance given target",
     "goalQuery": "concordance domain conditions",
-    "status": "statement-indexed",
-    "route": "TargetRecovery candidate not compiled",
-    "firstMissing": "Establish comparison using greatest splitting topology, not just compact-open and Isbell."
+    "status": "partial",
+    "route": "Prior P77MetricConcordance.md: metric-domain real-target transfer using Jordan 2010 abstract and explicit external premise",
+    "firstMissing": "Extend beyond metrizable domains and targets retracting onto R; check exact literature hypotheses"
   },
   {
     "id": "P78",

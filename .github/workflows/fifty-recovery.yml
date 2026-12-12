@@ -19,6 +19,8 @@ jobs:
             count: 2
           - file: SeparatorRecovery
             count: 2
+          - file: LayerRecovery
+            count: 1
           - file: IsbellRecovery
             count: 3
           - file: TargetRecovery
