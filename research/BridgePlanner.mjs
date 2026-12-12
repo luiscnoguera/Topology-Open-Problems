@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 // Auditable bridge planner over an explicit finite grounding.
 // Run: node research/BridgePlanner.mjs
 // An established input is trusted upstream (its provenance is retained), not
@@ -143,6 +144,7 @@ export function plan(goal, inputs, askable, instances){
     candidates.length?"open-premises":"no-catalogue-route";
   return {goal,state,candidates};
 }
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const fact=(atom,status="established")=>({atom,status,source:"fixture: "+status});
 const assert=(ok,label)=>{if(!ok)throw Error(label);};
 let runs=0;
@@ -218,3 +220,4 @@ for(let trial=0;trial<256;trial++){
   runs++;
 }
 console.log(JSON.stringify({checks:runs,Q8:g.candidates.map(c=>c.missing),P92:out.candidates.map(c=>c.missing)},null,2));
+}
