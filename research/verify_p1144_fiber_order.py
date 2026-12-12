@@ -47,6 +47,19 @@ class FiberOrderTests(unittest.TestCase):
                 for z in range(-5,6):
                     self.assertEqual(min(min(x,y),z),min(x,min(y,z)))
 
+    def test_periodic_min_lift(self):
+        def phase(s):
+            u=s-s//1
+            return min(u,1-u)
+        f=lambda s:s+phase(s)/4
+        g=lambda s:s-phase(s)/3+Q(1,10)
+        L=lambda s:min(f(s),g(s))
+        grid=[Q(i,200) for i in range(201)]
+        self.assertTrue(all(L(x)<L(y) for x,y in zip(grid,grid[1:])))
+        self.assertTrue(all(L(x+1)==L(x)+1 for x in grid))
+        images=[L(x)-L(x)//1 for x in grid[:-1]]
+        self.assertEqual(len(set(images)),len(images))
+
     def test_incidence_requires_shared_preimage(self):
         C=[{0,1},{1,2}]
         good={0:4,1:5,2:6}

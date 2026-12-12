@@ -8,6 +8,7 @@ namespace P1144FiberOrder
 theorem strict_min {f g : ℝ → ℝ} (hf : StrictMono f) (hg : StrictMono g) :
     StrictMono (fun x => min (f x) (g x)) := by
   intro x y hxy
+  change min (f x) (g x) < min (f y) (g y)
   by_cases h : f y ≤ g y
   · rw [min_eq_left h]
     exact (min_le_left (f x) (g x)).trans_lt (hf hxy)
@@ -101,6 +102,7 @@ theorem inactive_gate (x beta active inactive : ℝ)
 theorem interval_interpolation_strict (a b : ℝ) (h : a < b) :
     StrictMono (fun t : ℝ => (1-t)*a+t*b) := by
   intro x y hxy
+  change (1-x)*a+x*b < (1-y)*a+y*b
   have hp := mul_pos (sub_pos.mpr hxy) (sub_pos.mpr h)
   nlinarith
 
@@ -144,3 +146,94 @@ theorem cell_observation_budget {X : Type*} [PseudoMetricSpace X]
 #print axioms glued_injective
 #print axioms cell_observation_budget
 end P1144MarkedCells
+
+
+/-! Continuous reversible minima and the orbit-lift algebra.
+The joint continuity of flow-root choices is proved in the manuscript. -/
+namespace P1144FlowOrder
+
+open P1144FiberOrder
+
+def minHomeomorph (f g : ℝ ≃ₜ ℝ) (hf : StrictMono f) (hg : StrictMono g) :
+    ℝ ≃ₜ ℝ where
+  toEquiv := minEquiv f.toEquiv g.toEquiv hf hg
+  continuous_toFun := by
+    change Continuous (fun x => min (f x) (g x))
+    exact f.continuous.min g.continuous
+  continuous_invFun := by
+    change Continuous (fun y => max (f.symm y) (g.symm y))
+    exact f.symm.continuous.max g.symm.continuous
+
+theorem minHomeomorph_forward (f g : ℝ ≃ₜ ℝ) (hf : StrictMono f)
+    (hg : StrictMono g) (x : ℝ) :
+    minHomeomorph f g hf hg x = min (f x) (g x) := rfl
+
+theorem minHomeomorph_backward (f g : ℝ ≃ₜ ℝ) (hf : StrictMono f)
+    (hg : StrictMono g) (x : ℝ) :
+    (minHomeomorph f g hf hg).symm x = max (f.symm x) (g.symm x) := rfl
+
+/-- A jointly continuous family of scalar bijections with jointly
+continuous inverse is one actual homeomorphism of the product. -/
+def fiberHomeomorph {Y : Type*} [TopologicalSpace Y]
+    (F : Y → ℝ ≃ ℝ)
+    (hF : Continuous (fun p : Y × ℝ => F p.1 p.2))
+    (hInv : Continuous (fun p : Y × ℝ => (F p.1).symm p.2)) :
+    (Y × ℝ) ≃ₜ (Y × ℝ) where
+  toEquiv := fiberEquiv F
+  continuous_toFun := by
+    change Continuous (fun p : Y × ℝ => (p.1, F p.1 p.2))
+    exact continuous_fst.prodMk hF
+  continuous_invFun := by
+    change Continuous (fun p : Y × ℝ => (p.1, (F p.1).symm p.2))
+    exact continuous_fst.prodMk hInv
+
+theorem fiberHomeomorph_preserves {Y : Type*} [TopologicalSpace Y]
+    (F : Y → ℝ ≃ ℝ)
+    (hF : Continuous (fun p : Y × ℝ => F p.1 p.2))
+    (hInv : Continuous (fun p : Y × ℝ => (F p.1).symm p.2))
+    (p : Y × ℝ) : (fiberHomeomorph F hF hInv p).1 = p.1 := rfl
+
+/-- Strictly increasing real lifts give noncollision on the original
+space, even if an orbit is periodic or has nonclosed image. -/
+theorem orbit_map_injective {X : Type*} (φ : ℝ → X → X) (δ : X → ℝ)
+    (hZero : ∀ p, φ 0 p = p)
+    (hAdd : ∀ a b p, φ (a+b) p = φ a (φ b p))
+    (hMono : ∀ p, StrictMono (fun s => s + δ (φ s p))) :
+    Function.Injective (fun p => φ (δ p) p) := by
+  intro p q he
+  change φ (δ p) p = φ (δ q) q at he
+  let s := δ p - δ q
+  have hqp : q = φ s p := by
+    calc
+      q = φ (-δ q) (φ (δ q) q) := by rw [← hAdd, neg_add_cancel, hZero]
+      _ = φ (-δ q) (φ (δ p) p) := by rw [he]
+      _ = φ s p := by
+        rw [← hAdd]
+        congr 1
+        dsimp [s]
+        ring
+  have hlift : s + δ (φ s p) = 0 + δ (φ 0 p) := by
+    rw [← hqp, hZero]
+    dsimp [s]
+    ring
+  have hs : s = 0 := (hMono p).injective hlift
+  rw [hs, hZero] at hqp
+  exact hqp.symm
+
+theorem orbit_map_surjective {X : Type*} (φ : ℝ → X → X) (δ : X → ℝ)
+    (hZero : ∀ p, φ 0 p = p)
+    (hAdd : ∀ a b p, φ (a+b) p = φ a (φ b p))
+    (hRoot : ∀ p, ∃ s, s + δ (φ s p) = 0) :
+    Function.Surjective (fun p => φ (δ p) p) := by
+  intro p
+  obtain ⟨s, hs⟩ := hRoot p
+  refine ⟨φ s p, ?_⟩
+  change φ (δ (φ s p)) (φ s p) = p
+  rw [← hAdd, show δ (φ s p) + s = 0 by linarith, hZero]
+
+#print axioms minHomeomorph_forward
+#print axioms minHomeomorph_backward
+#print axioms fiberHomeomorph_preserves
+#print axioms orbit_map_injective
+#print axioms orbit_map_surjective
+end P1144FlowOrder
