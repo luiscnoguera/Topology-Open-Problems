@@ -22,7 +22,6 @@
 | [P53 — direct greatest splitting topology](../P53/README.md) | Complete description by finite centered rectangles and saturation closure; extracted corollary of P57/classical convergence | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896) |
 | [P54 — greatest splitting regularity](../P54-P55/README.md) | Negative in ZFC by the project's sequentialization bridge to Schröder's published counterexample (2009) | [Lean bridge audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
 | [P55 — greatest splitting Tychonoffness](../P54-P55/README.md) | Negative in ZFC by the same transfer with a discrete target | [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
-
 | [P49 — restricted Niemytzki planes](../P49/README.md) | Property (a) iff the real boundary is a Δ-set; complete written proof in ZFC | [Seven tangent-score and recovery declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947639865) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
