@@ -136,7 +136,9 @@ theorem relative_Gdelta_weak_base [RegularSpace X]
           exact ha
         · intro hy
           obtain ⟨a,ha⟩ := hsurj y
-          exact ⟨a,ha ▸ hy,ha⟩
+          refine ⟨a,?_,ha⟩
+          change f a ∈ V
+          rwa [ha]
       rw [← eq]
       exact hop _ h
   refine ⟨finiteLiftWeakBase B f hf hq (fun y => {x y}) ?_ ?_⟩
@@ -158,25 +160,31 @@ theorem countable_fiber_weak_base [RegularSpace X]
     (hcount : ∀ y, {z : X | f z = y}.Countable) :
     Nonempty (CountableWeakBase Y) := by
   classical
-  choose x hx using hsurj
+  have hex : ∀ y : Y, ∃ z, f z = y := hsurj
+  choose x hx using hex
   have he : ∀ y, ∃ g : ℕ → X, {z : X | f z = y} = range g :=
     fun y => (hcount y).exists_eq_range ⟨x y,hx y⟩
   choose g hg using he
   let U (y : Y) (n : ℕ) : Set X :=
     if g y n = x y then univ else ({g y n} : Set X)ᶜ
-  apply relative_Gdelta_weak_base B f hf hop hclosed hsurj x hx U
+  refine relative_Gdelta_weak_base B f hf hop hclosed hsurj x hx U ?_ ?_ ?_
   · intro y n
     by_cases h : g y n = x y <;> simp [U,h,isOpen_compl_singleton]
   · intro y n
     by_cases h : g y n = x y
     · simp [U,h]
-    · simpa [U,h] using h.symm
+    · have hh : x y ≠ g y n := fun he => h he.symm
+      simp [U,h,hh]
   · intro y z hz hU
     by_contra hn
-    have hzR : z ∈ range (g y) := hg y ▸ hz
-    obtain ⟨n,rfl⟩ := hzR
+    have hzR : z ∈ range (g y) := by
+      rw [← hg y]
+      exact hz
+    obtain ⟨n,hn'⟩ := hzR
+    have hne : g y n ≠ x y := fun he => hn (hn'.symm.trans he)
     have hh := hU n
-    simp [U,hn] at hh
+    simp only [U,if_neg hne,mem_compl_iff,mem_singleton_iff] at hh
+    exact hh hn'.symm
 
 #print axioms closed_relative_lift
 #print axioms relative_Gdelta_lift

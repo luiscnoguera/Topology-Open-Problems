@@ -131,10 +131,10 @@ variable {Y : Type w} [TopologicalSpace Y]
 def LiftLimits (f : X → Y) (g : ℕ → Y) : Set X :=
   {x | ∃ h : ℕ → X, Tendsto h atTop (𝓝 x) ∧ ∀ n, f (h n) ∈ range g}
 
+omit [TopologicalSpace Y] in
 /-- The order of the finite-center and rank quantifiers can be exchanged
 exactly. The conclusion is a real convergent lift, not a cluster point.
 No compactness or map regularity is assumed in this equivalence. -/
-omit [TopologicalSpace Y] in
 theorem finite_rank_test_iff (B : CountableWeakBase X) (f : X → Y)
     (F : Finset X) (g : ℕ → Y) :
     (∃ x ∈ F, x ∈ LiftLimits f g) ↔
