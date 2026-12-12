@@ -65,6 +65,7 @@ theorem pair_domain_compact (f : X → Y) (hf : Continuous f) :
     ((isClosed_eq (hf.comp continuous_fst) (hf.comp continuous_snd)).isCompact :
       IsCompact {p : X × X | f p.1 = f p.2})
 
+omit [T2Space X] in
 theorem pair_map_closed (f : X → Y) (hf : Continuous f) :
     IsClosedMap (pairMap f) := by
   letI := pair_domain_compact f hf
