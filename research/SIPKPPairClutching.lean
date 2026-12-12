@@ -45,6 +45,47 @@ theorem complement_iff (mark : T → X ≃ₜ Y) (A : T → Set X) (B : T → Se
   · rintro h ⟨y,hy,he⟩
     exact h ((mark t).injective he ▸ hy)
 
+/-- The quotient by the seam identifications of a cut cylinder. -/
+inductive Seam {A I : Type*} (h : A ≃ A) (start stop : I) :
+    I × A → I × A → Prop
+  | glue (x : A) : Seam h start stop (stop,x) (start,h x)
+
+/-- Compatible markings induce inverse maps on the actual seam quotients.
+Topology on these quotients is handled by the written descent argument. -/
+def seamQuotientEquiv {A B I : Type*} (start stop : I) (source : A ≃ A) (target : B ≃ B)
+    (mark : I → A ≃ B) (h : ∀ x, target (mark stop x) = mark start (source x)) :
+    Quot (Seam source start stop) ≃ Quot (Seam target start stop) where
+  toFun := Quot.map (fun p => (p.1,mark p.1 p.2)) (by
+    intro x y he
+    cases he with
+    | glue x =>
+      change Seam target start stop (stop,mark stop x) (start,mark start (source x))
+      rw [← h x]
+      exact Seam.glue _)
+  invFun := Quot.map (fun p => (p.1,(mark p.1).symm p.2)) (by
+    intro x y he
+    cases he with
+    | glue y =>
+      change Seam source start stop (stop,(mark stop).symm y)
+        (start,(mark start).symm (target y))
+      have hh := congrArg (mark start).symm (h ((mark stop).symm y))
+      simp only [Equiv.apply_symm_apply,Equiv.symm_apply_apply] at hh
+      rw [hh]
+      exact Seam.glue _)
+  left_inv := by
+    intro z
+    induction z using Quot.inductionOn with
+    | _ p =>
+      change Quot.mk _ (p.1,(mark p.1).symm (mark p.1 p.2)) = Quot.mk _ p
+      rw [Equiv.symm_apply_apply]
+  right_inv := by
+    intro z
+    induction z using Quot.inductionOn with
+    | _ p =>
+      change Quot.mk _ (p.1,mark p.1 ((mark p.1).symm p.2)) = Quot.mk _ p
+      rw [Equiv.apply_symm_apply]
+
+#print axioms seamQuotientEquiv
 #print axioms normalized_clutch
 #print axioms inverse_clutch
 #print axioms complement_iff
