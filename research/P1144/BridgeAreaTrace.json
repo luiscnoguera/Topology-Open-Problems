@@ -1,0 +1,153 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id": "P1144-signed-area-loss",
+      "mode": "quotient",
+      "scope": "finite-input-only",
+      "objective": "decision",
+      "observations": [
+        "horizontal-end-x",
+        "horizontal-end-y",
+        "central-driver"
+      ],
+      "checkedRows": 3,
+      "collisionCount": 3,
+      "firstCollision": {
+        "witnesses": [
+          "stationary",
+          "positive-unit-square"
+        ],
+        "sameObservations": [
+          [
+            "horizontal-end-x",
+            0
+          ],
+          [
+            "horizontal-end-y",
+            0
+          ],
+          [
+            "central-driver",
+            0
+          ]
+        ],
+        "incompatibleOutcomes": [
+          0,
+          -1
+        ],
+        "distinguishableBy": [
+          "twice-oriented-area"
+        ]
+      },
+      "remainingObligation": "Prove the finite encoding covers all allowed original witnesses, and give a lifting or reconstruction argument in the stated direction. No such transfer is inferred here.",
+      "status": "recovered-after-repair",
+      "repair": {
+        "addObservations": [
+          "twice-oriented-area"
+        ],
+        "cost": 1,
+        "minimalAmongSuppliedObservations": true,
+        "masksExamined": 2
+      },
+      "recoveryTable": [
+        {
+          "observations": [
+            [
+              "horizontal-end-x",
+              0
+            ],
+            [
+              "horizontal-end-y",
+              0
+            ],
+            [
+              "central-driver",
+              0
+            ],
+            [
+              "twice-oriented-area",
+              0
+            ]
+          ],
+          "outcome": 0
+        },
+        {
+          "observations": [
+            [
+              "horizontal-end-x",
+              0
+            ],
+            [
+              "horizontal-end-y",
+              0
+            ],
+            [
+              "central-driver",
+              0
+            ],
+            [
+              "twice-oriented-area",
+              2
+            ]
+          ],
+          "outcome": -1
+        },
+        {
+          "observations": [
+            [
+              "horizontal-end-x",
+              0
+            ],
+            [
+              "horizontal-end-y",
+              0
+            ],
+            [
+              "central-driver",
+              0
+            ],
+            [
+              "twice-oriented-area",
+              -2
+            ]
+          ],
+          "outcome": 1
+        }
+      ]
+    },
+    {
+      "id": "P1144-group-transport-recovery",
+      "mode": "suggest",
+      "scope": "research-suggestions-only",
+      "status": "suggestions",
+      "statement": "For noncommuting 2-step fiber translations, recover the final transport from an additive driver and its signed area, testing paths with the same additive endpoint.",
+      "suggestions": [
+        {
+          "id": "refine-fibers",
+          "change": "Keep the quotient and add observations only inside collisions with conflicting outcomes.",
+          "preserves": "The original quotient observations; a successful repair must also retain the decision.",
+          "obligation": "Show the added fiber labels distinguish every relevant witness pair without violating countability or continuity.",
+          "recovery": "Factor the decision through the refined observations, or exhibit two admissible witnesses that still collide.",
+          "direction": "recovery-to-original-or-refutation-of-proposed-encoding",
+          "check": "quotient",
+          "matchedSignals": [
+            {
+              "tag": "projection",
+              "source": "Reviewed candidate: record only the terminal additive driver coordinates."
+            },
+            {
+              "tag": "indistinguishable-witnesses",
+              "source": "Stationary and opposite oriented square loops have identical additive endpoints but different central transports."
+            }
+          ],
+          "precedents": [
+            "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P20/README.md",
+            "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P82-P83/P83-COLUMNS.md"
+          ],
+          "status": "proposed-not-proved"
+        }
+      ]
+    }
+  ]
+}

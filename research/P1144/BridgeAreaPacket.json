@@ -1,0 +1,26 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id":"P1144-signed-area-loss",
+      "mode":"quotient",
+      "objective":"decision",
+      "keep":["horizontal-end-x","horizontal-end-y","central-driver"],
+      "candidates":[{"feature":"twice-oriented-area","cost":1}],
+      "rows":[
+        {"id":"stationary","values":{"horizontal-end-x":0,"horizontal-end-y":0,"central-driver":0,"twice-oriented-area":0},"decision":0},
+        {"id":"positive-unit-square","values":{"horizontal-end-x":0,"horizontal-end-y":0,"central-driver":0,"twice-oriented-area":2},"decision":-1},
+        {"id":"negative-unit-square","values":{"horizontal-end-x":0,"horizontal-end-y":0,"central-driver":0,"twice-oriented-area":-2},"decision":1}
+      ]
+    },
+    {
+      "id":"P1144-group-transport-recovery",
+      "mode":"suggest",
+      "statement":"For noncommuting 2-step fiber translations, recover the final transport from an additive driver and its signed area, testing paths with the same additive endpoint.",
+      "signals":[
+        {"tag":"projection","source":"Reviewed candidate: record only the terminal additive driver coordinates."},
+        {"tag":"indistinguishable-witnesses","source":"Stationary and opposite oriented square loops have identical additive endpoints but different central transports."}
+      ]
+    }
+  ]
+}

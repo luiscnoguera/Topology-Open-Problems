@@ -20,6 +20,8 @@
 
 **New positive branch:** [Balanced translation-fiber splices](BalancedShears.md) proves local-to-global upper convergence for saturated, possibly time-dependent covers with local shear approximants in arbitrary finite fiber dimension. A [reformulation trace](BridgeShearTrace.json) distinguishes observation balance from duration balance. Arbitrary transverse motion and nonsaturated covers are still outside the proof.
 
+**Noncommuting refinement:** [Young area recovery](YoungAreaRecovery.md) proves gluing for saturated two-step group fibers with uniform time Hölder control above 1/2. The [finite trace](BridgeAreaTrace.json) detects the signed-area loss, and shrinking loops show why the first level alone fails at exponent 1/2.
+
 ## Composition register
 
 | Output | Input actually needed next | Result |
