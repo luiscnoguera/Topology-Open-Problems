@@ -1,0 +1,39 @@
+name: Bridge frontier
+on:
+  push:
+    branches: [research-astra-bridge-next]
+permissions:
+  contents: read
+concurrency:
+  group: bridge-next
+  cancel-in-progress: true
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test research/Bridge*.test.mjs
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake update && lake exe cache get
+      - name: Check conditional repairs and stored proof terms
+        run: |
+          set -eo pipefail
+          for file in Repair Replay; do
+            lake env lean -DwarningAsError=true research/next/$file.lean | tee "$file.log"
+            ! grep -q sorryAx "$file.log" || exit 1
+          done
+      - run: node research/next/bench.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bridge-data
+          path: |
+            research/next/lean-results.json
+            *.log
