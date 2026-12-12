@@ -12,7 +12,8 @@
         "left"
       ],
       "proxy": [
-        "left"
+        "left",
+        "boundary"
       ]
     },
     {
@@ -21,16 +22,8 @@
         "right"
       ],
       "proxy": [
-        "right"
-      ]
-    },
-    {
-      "id": "closure_overlap",
-      "actual": [
+        "right",
         "boundary"
-      ],
-      "proxy": [
-        "left"
       ]
     }
   ]
