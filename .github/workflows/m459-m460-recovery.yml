@@ -149,7 +149,7 @@ jobs:
           python3 - <<'PY'
           import re
           log = open('small-code-audit.log').read()
-          names = ['one_stage','common_tail','closed_label_recovery','common_code_rows','common_code_countable_rows','cut_free']
+          names = ['one_stage','common_tail','closed_label_recovery','common_code_rows','common_code_countable_rows','cut_free','tailBad_mono','tailBad_union','tailBad_finite','tailGood_of_not_bad','good_cell_minus_bad','constraints_upper_open']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name in names:
               pattern = r"'M460SmallCode\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -157,5 +157,5 @@ jobs:
               assert len(matches) == 1, (name, log)
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
-          print('All six SmallCode declaration audits passed')
+          print('All twelve SmallCode declaration audits passed')
           PY
