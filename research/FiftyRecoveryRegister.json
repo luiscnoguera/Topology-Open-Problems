@@ -1,0 +1,502 @@
+[
+  {
+    "id": "P48",
+    "location": "12 Q11",
+    "statement": "Let A be an almost-disjoint family on a countable set. If its Psi-space is normal or countably paracompact, must it have property (a)?",
+    "premiseQuery": "almost disjoint countably paracompact normal Psi",
+    "goalQuery": "property a transversal selector",
+    "status": "partial",
+    "route": "SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md",
+    "firstMissing": "For each closed trace Psi-family obtain one transversal meeting every arm in a nonempty finite set; CP alone not yet sufficient by proof."
+  },
+  {
+    "id": "P50",
+    "location": "12 Q13(a)",
+    "statement": "Characterize Tychonoff X for which X times beta X has property (a).",
+    "premiseQuery": "Tychonoff Stone Cech product compact",
+    "goalQuery": "property a closed discrete dense selector",
+    "status": "partial",
+    "route": "FiberRecovery: product to base via finite fibers over compact factor",
+    "firstMissing": "Find sufficient intrinsic condition giving simultaneous vertical hits in every dense subset."
+  },
+  {
+    "id": "P51",
+    "location": "12 Q13(b)",
+    "statement": "Characterize Tychonoff X for which X times beta X is absolutely countably compact.",
+    "premiseQuery": "Tychonoff Stone Cech compact product",
+    "goalQuery": "absolute countable compact finite star selection",
+    "status": "partial",
+    "route": "FiberRecovery and projection necessity",
+    "firstMissing": "For arbitrary dense D in product, lift finite star coverage without assuming D contains a product."
+  },
+  {
+    "id": "P83",
+    "location": "24 Q2",
+    "statement": "Let X be a Frechet space with a point-countable k-network and no closed copy of the uncountable sequential fan. Must X have a point-countable cs*-network?",
+    "premiseQuery": "Frechet point countable k network closed sequential fan",
+    "goalQuery": "point countable cs star network",
+    "status": "partial",
+    "route": "P82-P83 audited closed-network tail transfer",
+    "firstMissing": "Construct a single closed point-countable k-network or a direct cs-star network; closure alone does not preserve countability."
+  },
+  {
+    "id": "P82",
+    "location": "24 Q1",
+    "statement": "Let X be a Frechet quotient s-image of a metric space. Must X be a compact-covering s-image of a metric space?",
+    "premiseQuery": "Frechet quotient separable fibers metric",
+    "goalQuery": "compact covering s image",
+    "status": "partial",
+    "route": "P82 finite labelled closed compact refinements certificate",
+    "firstMissing": "Derive the refinements from the quotient and Frechet assumptions, without imposing extra separability."
+  },
+  {
+    "id": "P92",
+    "location": "26 Q10",
+    "statement": "Let Y be an open and closed image of a weakly first-countable space X; also consider the case where X is compact. Must Y be weakly first-countable?",
+    "premiseQuery": "open closed surjection weak first countable source compact",
+    "goalQuery": "weak first countable image",
+    "status": "partial",
+    "route": "Prior finite-boundary and finite-lift transfer; IsolatedLiftRecovery and BoundaryKernel not compiled at base",
+    "firstMissing": "Show suitable finite/countable boundary or uniform local lift control from actual hypotheses."
+  },
+  {
+    "id": "P85",
+    "location": "25 Q4",
+    "statement": "Must a Frechet M3-space with a point-countable k-network be Lasnev?",
+    "premiseQuery": "Frechet stratifiable M3 point countable k network",
+    "goalQuery": "Lasnev closed metric image",
+    "status": "partial",
+    "route": "NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion",
+    "firstMissing": "Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable."
+  },
+  {
+    "id": "P84",
+    "location": "25 Q3",
+    "statement": "Must a Frechet space with a sigma-locally finite aleph-zero-weak base be a closed countable-to-one image of a metric space? Equivalent formulation asks about closed sigma-compact images of metric spaces.",
+    "premiseQuery": "Frechet weak base locally finite sigma compact closed image",
+    "goalQuery": "closed countable to one metric image",
+    "status": "statement-indexed",
+    "route": "Manual candidate: countable boundary kernel",
+    "firstMissing": "Show a closed metric preimage with countable fibers preserving the closed map."
+  },
+  {
+    "id": "P86",
+    "location": "26 Q5",
+    "statement": "Is a k-space with a sigma-HCP k-network exactly a closed image of a g-metrizable space?",
+    "premiseQuery": "k space sigma HCP k network",
+    "goalQuery": "closed g metrizable image",
+    "status": "partial",
+    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional",
+    "firstMissing": "Prove both implications with the exact definition of g-metrizable."
+  },
+  {
+    "id": "P87",
+    "location": "26 Q6",
+    "statement": "Does every k-semi-stratifiable space have a sigma-closure-preserving k-network?",
+    "premiseQuery": "k semi stratifiable",
+    "goalQuery": "sigma closure preserving k network",
+    "status": "partial",
+    "route": "NetworkRecovery conditional HCP lemma",
+    "firstMissing": "Extract compact-finite layers from the given stratification."
+  },
+  {
+    "id": "P88",
+    "location": "26 Q7",
+    "statement": "Is a k-space that is k-semi-stratifiable with a sigma-locally countable k-network an aleph-space?",
+    "premiseQuery": "k semi stratifiable locally countable k network",
+    "goalQuery": "aleph space locally finite network",
+    "status": "statement-indexed",
+    "route": "Manual refinement route",
+    "firstMissing": "Replace locally countable families by locally finite ones using both hypotheses."
+  },
+  {
+    "id": "P89",
+    "location": "26 Q8(1)",
+    "statement": "Does a k-space with a sigma-locally countable k-network and no closed S_omega have a sigma-locally countable weak base?",
+    "premiseQuery": "k space locally countable k network no sequential fan",
+    "goalQuery": "locally countable weak base",
+    "status": "statement-indexed",
+    "route": "Manual fan obstruction route",
+    "firstMissing": "Build a weak base retaining the network countability."
+  },
+  {
+    "id": "P90",
+    "location": "26 Q8(2)",
+    "statement": "Does every k-space which is an aleph-space have a sigma-closure-preserving weak base?",
+    "premiseQuery": "k space aleph space",
+    "goalQuery": "closure preserving weak base",
+    "status": "partial",
+    "route": "NetworkRecovery preserves closure under its compact-finite premise",
+    "firstMissing": "Convert k-network layers to weak bases before applying preservation."
+  },
+  {
+    "id": "P91",
+    "location": "26 Q9",
+    "statement": "Is every weak base of a weakly first-countable space a k-network?",
+    "premiseQuery": "weak first countable weak base",
+    "goalQuery": "k network compact subsets",
+    "status": "partial",
+    "route": "Prior conditional CH counterexample report; no primary full text verified here",
+    "firstMissing": "Verify primary result and its set-theoretic scope; seek ZFC answer."
+  },
+  {
+    "id": "P58",
+    "location": "17 Q5",
+    "statement": "For fixed arbitrary spaces Y and Z, characterize the classes A of spaces for which C(Y,Z) with its greatest A-splitting topology belongs to A.",
+    "premiseQuery": "greatest splitting topology class continuous maps",
+    "goalQuery": "class membership safe profile witnesses",
+    "status": "complete-derived",
+    "route": "ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md",
+    "firstMissing": "Both directions recovered; novelty and usefulness review pending, not promoted."
+  },
+  {
+    "id": "P59",
+    "location": "17 Q6",
+    "statement": "For fixed arbitrary Y and Z, characterize classes A for which the greatest A-splitting topology is A-admissible and the resulting function space belongs to A.",
+    "premiseQuery": "greatest splitting admissible evaluation class",
+    "goalQuery": "class interval identity evaluation",
+    "status": "complete-derived",
+    "route": "ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md",
+    "firstMissing": "Both directions recovered; book observation acknowledged; no promotion."
+  },
+  {
+    "id": "P60",
+    "location": "17 Q7",
+    "statement": "For arbitrary Y and regular Z, must the Isbell topology on C(Y,Z) be regular?",
+    "premiseQuery": "regular target Isbell topology",
+    "goalQuery": "regular function space Scott compact family",
+    "status": "partial",
+    "route": "IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md",
+    "firstMissing": "Remove local pair-shrink condition or produce counterexample with a regular target."
+  },
+  {
+    "id": "P68",
+    "location": "19 Q10",
+    "statement": "Does there exist a target Z such that Z-concordance of any Y implies concordance of Y?",
+    "premiseQuery": "Z concordance target arbitrary domain",
+    "goalQuery": "concordance universal detector",
+    "status": "statement-indexed",
+    "route": "Manual target recovery route",
+    "firstMissing": "Produce a universal target or obstruct every target; distinguish concordance from harmonicity."
+  },
+  {
+    "id": "P69",
+    "location": "19 Q11",
+    "statement": "In ZFC, is there a metrizable consonant space that is not completely metrizable?",
+    "premiseQuery": "metrizable consonant",
+    "goalQuery": "not completely metrizable ZFC example",
+    "status": "statement-indexed",
+    "route": "Bouziad conditional lead only",
+    "firstMissing": "Find ZFC construction or theorem, not just conditional examples."
+  },
+  {
+    "id": "P70",
+    "location": "20 Q12",
+    "statement": "Give sufficient conditions on Y for real-valued harmonicity, consonance, and concordance, separately.",
+    "premiseQuery": "real harmonic consonant concordant",
+    "goalQuery": "sufficient conditions function topology",
+    "status": "statement-indexed",
+    "route": "Manual compare three topologies",
+    "firstMissing": "Separate the three conclusions and assess nontriviality against known sufficient conditions."
+  },
+  {
+    "id": "P72",
+    "location": "20 Q13",
+    "statement": "Is there a completely regular real-harmonic space not of point-countable type?",
+    "premiseQuery": "completely regular real harmonic",
+    "goalQuery": "not point countable type",
+    "status": "statement-indexed",
+    "route": "Manual construction search",
+    "firstMissing": "Find example preserving harmonicity while violating point-countable type."
+  },
+  {
+    "id": "P73",
+    "location": "20 Q13",
+    "statement": "Is there a completely regular real-harmonic space which is not a q-space?",
+    "premiseQuery": "completely regular real harmonic",
+    "goalQuery": "not q space",
+    "status": "statement-indexed",
+    "route": "Manual construction search",
+    "firstMissing": "Find example with failure of q-space condition."
+  },
+  {
+    "id": "P74",
+    "location": "20 Q14",
+    "statement": "Find conditions on Y and Z under which Z-harmonicity of Y implies consonance of Y.",
+    "premiseQuery": "Z harmonicity path target",
+    "goalQuery": "consonance domain",
+    "status": "partial",
+    "route": "Prior distinguishable-path detector; split-surjection card; extension via T0 quotients in FiftyRecoveryProofs.md",
+    "firstMissing": "Assess original open-ended sufficient-conditions request; characterize remaining domain/target regimes."
+  },
+  {
+    "id": "P77",
+    "location": "20 Q16(2)",
+    "statement": "For a given Z, find conditions on Y under which Z-concordance implies concordance.",
+    "premiseQuery": "Z concordance given target",
+    "goalQuery": "concordance domain conditions",
+    "status": "statement-indexed",
+    "route": "TargetRecovery candidate not compiled",
+    "firstMissing": "Establish comparison using greatest splitting topology, not just compact-open and Isbell."
+  },
+  {
+    "id": "P78",
+    "location": "20 Q16(3)",
+    "statement": "For a given Z, find conditions on Y under which Z-harmonicity implies harmonicity.",
+    "premiseQuery": "Z harmonicity given target",
+    "goalQuery": "harmonicity domain conditions",
+    "status": "statement-indexed",
+    "route": "TargetRecovery candidate not compiled",
+    "firstMissing": "Recover equality involving greatest splitting for arbitrary targets, not merely consonance."
+  },
+  {
+    "id": "P79",
+    "location": "20 Q17",
+    "statement": "Find a class Q of maps characterizing real-harmonic X by existence of a map Z to X in Q from a regular locally compact Z.",
+    "premiseQuery": "regular locally compact source map",
+    "goalQuery": "real harmonic quotient characterization",
+    "status": "statement-indexed",
+    "route": "Manual quotient representation",
+    "firstMissing": "Identify intrinsic map condition without defining it by the desired conclusion."
+  },
+  {
+    "id": "P80",
+    "location": "20 Q17",
+    "statement": "Find a class Q of maps characterizing real-consonant X by existence of a map Z to X in Q from a regular locally compact Z.",
+    "premiseQuery": "regular locally compact source map",
+    "goalQuery": "real consonant quotient characterization",
+    "status": "statement-indexed",
+    "route": "Manual compact-covering route",
+    "firstMissing": "Construct map with necessary and sufficient intrinsic property, not a circular condition."
+  },
+  {
+    "id": "P81",
+    "location": "20 Q17",
+    "statement": "Find a class Q of maps characterizing real-concordant X by existence of a map Z to X in Q from a regular locally compact Z.",
+    "premiseQuery": "regular locally compact source map",
+    "goalQuery": "real concordant quotient characterization",
+    "status": "statement-indexed",
+    "route": "Manual quotient representation",
+    "firstMissing": "Handle both splitting and admissibility/topology comparisons as required."
+  },
+  {
+    "id": "P24",
+    "location": "5 Q15",
+    "statement": "Must a noncompact countably compact GO-space all of whose compact subsets are metrizable G_delta sets have a base of countable order?",
+    "premiseQuery": "countably compact noncompact GO metrizable Gdelta compact",
+    "goalQuery": "base countable order",
+    "status": "statement-indexed",
+    "route": "Manual local order route",
+    "firstMissing": "Use compact subsets to control local base order without assuming first countability globally."
+  },
+  {
+    "id": "P25",
+    "location": "5 Q16",
+    "statement": "Give an elementary-submodel proof of the generalized Hahn-Mazurkiewicz theorem: continuous images of compact connected LOTS are exactly compact connected locally connected monotonically normal spaces.",
+    "premiseQuery": "elementary submodels monotone normal compact connected locally connected",
+    "goalQuery": "ordered continuum surjection Hahn Mazurkiewicz",
+    "status": "statement-indexed",
+    "route": "Known theorem not the requested proof",
+    "firstMissing": "Construct elementary-submodel inverse system and compatible ordered surjections."
+  },
+  {
+    "id": "P1",
+    "location": "3 Q1(1)",
+    "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that every perfect GO-space of local density at most kappa has a sigma-closed-discrete dense subset? Equivalent formulation: every perfect non-Archimedean space of local density at most kappa is metrizable.",
+    "premiseQuery": "perfect GO local density cardinal non Archimedean",
+    "goalQuery": "consistent sigma closed discrete dense metrizable",
+    "status": "statement-indexed",
+    "route": "Manual consistency route",
+    "firstMissing": "Identify forcing principle covering all spaces at fixed kappa."
+  },
+  {
+    "id": "P2",
+    "location": "3 Q1(2)",
+    "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that every perfect GO-space of local density at most kappa with a point-countable base is metrizable?",
+    "premiseQuery": "perfect GO local density point countable base",
+    "goalQuery": "consistent metrizability",
+    "status": "statement-indexed",
+    "route": "Manual consistency route",
+    "firstMissing": "Find principle giving metrization without dropping cardinal bound."
+  },
+  {
+    "id": "P3",
+    "location": "3 Q2",
+    "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that each perfect GO-space of local density at most kappa embeds in a perfect LOTS? Embedding need not be monotone, open, closed, or dense.",
+    "premiseQuery": "perfect GO local density cardinal",
+    "goalQuery": "consistent embedding perfect LOTS",
+    "status": "statement-indexed",
+    "route": "Manual ordered extension route",
+    "firstMissing": "Build perfect ordered ambient space or obtain consistency obstruction."
+  },
+  {
+    "id": "P4",
+    "location": "4 Q3",
+    "statement": "Characterize GO-spaces cleavable over the class of separable metric spaces, without extra bounds on cardinal functions.",
+    "premiseQuery": "GO cleavable separable metric",
+    "goalQuery": "order theoretic characterization",
+    "status": "partial",
+    "route": "Bennett Byerly Lutzer 2001 Prop 4.1 cozero divisibility; generic equivalence not full answer",
+    "firstMissing": "Exploit GO order to improve on known cozero formulation."
+  },
+  {
+    "id": "P5",
+    "location": "4 Q4",
+    "statement": "Characterize GO-spaces divisible by open sets: for every subset A, countably many open sets separate each x in A from each y outside A by containing x but not y.",
+    "premiseQuery": "GO space divisible open sets",
+    "goalQuery": "characterization countable open separation",
+    "status": "statement-indexed",
+    "route": "Manual incidence separation route",
+    "firstMissing": "Derive noncircular order condition."
+  },
+  {
+    "id": "P6",
+    "location": "4 Q5",
+    "statement": "Characterize GO-spaces cleavable over the real line.",
+    "premiseQuery": "GO cleavability",
+    "goalQuery": "real line characterization",
+    "status": "statement-indexed",
+    "route": "Manual real-valued separating maps",
+    "firstMissing": "Find intrinsic order criterion stronger than the definition."
+  },
+  {
+    "id": "P7",
+    "location": "4 Q6",
+    "statement": "Must a compact Hausdorff space cleavable over some LOTS (or GO-space) itself be a LOTS?",
+    "premiseQuery": "compact Hausdorff cleavable LOTS GO",
+    "goalQuery": "linearly ordered topological space",
+    "status": "statement-indexed",
+    "route": "Levine separable/scattered-noninjectivity lead",
+    "firstMissing": "Check arbitrary ordered target, not only separable."
+  },
+  {
+    "id": "P8",
+    "location": "4 Q6 zero-dimensional case",
+    "statement": "Must a zero-dimensional compact Hausdorff space cleavable over some LOTS (or GO-space) itself be a LOTS?",
+    "premiseQuery": "zero dimensional compact cleavable LOTS",
+    "goalQuery": "linearly ordered topological space",
+    "status": "statement-indexed",
+    "route": "Manual clopen partition route",
+    "firstMissing": "Use clopens to assemble one compatible order."
+  },
+  {
+    "id": "P9",
+    "location": "4 Q7",
+    "statement": "If a compact Hausdorff space is cleavable over an infinite homogeneous LOTS L, must it embed in that same L?",
+    "premiseQuery": "compact cleavable infinite homogeneous LOTS",
+    "goalQuery": "embedding same target",
+    "status": "statement-indexed",
+    "route": "Manual simultaneous cleavage route",
+    "firstMissing": "Recover a single injection into L; nonhomogeneous targets do not refute."
+  },
+  {
+    "id": "P21",
+    "location": "5 Q13",
+    "statement": "Does a first-countable LOTS X whose square off the diagonal is hereditarily paracompact have a point-countable base?",
+    "premiseQuery": "first countable LOTS off diagonal hereditary paracompact",
+    "goalQuery": "point countable base",
+    "status": "statement-indexed",
+    "route": "Manual cover of ordered pairs",
+    "firstMissing": "Extract one countable local incidence family at each point."
+  },
+  {
+    "id": "P34",
+    "location": "9 Q2",
+    "statement": "Is there a ccc pseudocompact Tychonoff space which is not 2-starcompact?",
+    "premiseQuery": "ccc pseudocompact Tychonoff",
+    "goalQuery": "not two starcompact",
+    "status": "statement-indexed",
+    "route": "Manual star obstruction",
+    "firstMissing": "Preserve ccc while constructing a cover with no finite two-step stars."
+  },
+  {
+    "id": "P33",
+    "location": "9 Q1",
+    "statement": "Is every 1.5-starcompact Moore space compact?",
+    "premiseQuery": "Moore space one and half starcompact",
+    "goalQuery": "compact",
+    "status": "statement-indexed",
+    "route": "Book records affirmative under b=c",
+    "firstMissing": "Determine ZFC status rather than count conditional theorem."
+  },
+  {
+    "id": "P36",
+    "location": "10 Q4(1)",
+    "statement": "Can a normal star-Lindelof space have uncountable extent in ZFC; in particular can it have extent c?",
+    "premiseQuery": "normal star Lindelof",
+    "goalQuery": "uncountable extent continuum",
+    "status": "statement-indexed",
+    "route": "Levy Matveev conditional lead",
+    "firstMissing": "Separate extent supremum from existence of large closed discrete subspace."
+  },
+  {
+    "id": "P37",
+    "location": "10 Q4(2)",
+    "statement": "Can a normal star-Lindelof space contain a closed discrete subset of size c in ZFC or consistently?",
+    "premiseQuery": "normal star Lindelof",
+    "goalQuery": "closed discrete continuum consistency",
+    "status": "statement-indexed",
+    "route": "Manual consistency route",
+    "firstMissing": "Verify exact hypotheses and whether cardinal c is attained."
+  },
+  {
+    "id": "P38",
+    "location": "10 Q5",
+    "statement": "Characterize Tychonoff spaces admitting a closed embedding into a Tychonoff star-Lindelof space.",
+    "premiseQuery": "Tychonoff closed embedding",
+    "goalQuery": "star Lindelof extension characterization",
+    "status": "statement-indexed",
+    "route": "Song 2003 linked-Lindelof extension lead",
+    "firstMissing": "Check necessity and sufficiency, not merely construction under stronger premise."
+  },
+  {
+    "id": "P39",
+    "location": "10 Q5 normal case",
+    "statement": "Characterize normal spaces admitting a closed embedding into a normal star-Lindelof space.",
+    "premiseQuery": "normal closed embedding",
+    "goalQuery": "normal star Lindelof extension",
+    "status": "statement-indexed",
+    "route": "Manual extension route",
+    "firstMissing": "Ensure normality of the ambient construction."
+  },
+  {
+    "id": "P40",
+    "location": "10 Q6",
+    "statement": "What bounds on extent hold for normal discretely star-Lindelof spaces?",
+    "premiseQuery": "normal discretely star Lindelof",
+    "goalQuery": "extent upper bound",
+    "status": "statement-indexed",
+    "route": "Matveev conditional example and normal star-Lindelof bound lead",
+    "firstMissing": "Prove exact bound and check sharpness."
+  },
+  {
+    "id": "P41",
+    "location": "10 Q6 ZFC case",
+    "statement": "Can a normal discretely star-Lindelof space have uncountable extent in ZFC?",
+    "premiseQuery": "normal discretely star Lindelof",
+    "goalQuery": "uncountable extent ZFC",
+    "status": "statement-indexed",
+    "route": "Matveev conditional example lead",
+    "firstMissing": "Remove extra axioms or show independence."
+  },
+  {
+    "id": "P42",
+    "location": "11 Q7",
+    "statement": "For which n (integer at least 2 or half-integer m+1/2 with m at least 1) does there exist a Tychonoff n-sr-paracompact space not (n-1/2)-sr-paracompact?",
+    "premiseQuery": "Tychonoff star refinement sr paracompact",
+    "goalQuery": "strict half step hierarchy",
+    "status": "statement-indexed",
+    "route": "Manual cover iteration route",
+    "firstMissing": "Construct each required level with matching lower-level obstruction."
+  },
+  {
+    "id": "P1001",
+    "location": "Ch60 Q1.1 author version",
+    "statement": "For a proper metric space X=Y union Z, is asInd X at most max(asInd Y, asInd Z)?",
+    "premiseQuery": "proper metric asymptotic inductive dimension union",
+    "goalQuery": "asInd maximum union inequality",
+    "status": "partial",
+    "route": "SeparatorRecovery exact base audit",
+    "firstMissing": "Construct compatible separators of bounded dimension; gluing alone does not control dimension."
+  }
+]
