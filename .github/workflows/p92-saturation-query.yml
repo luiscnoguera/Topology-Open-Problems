@@ -1,0 +1,23 @@
+name: P92 precise saturation sublemma catalogue
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['.github/workflows/p92-saturation-query.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 4be300d2da129fbe94db4cf3f7caf4461adc18f9
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          for q in 'SeqCompactSpace tendsto_subseq' 'IsOpenMap preimage_closure_eq_closure_preimage' 'IsLindelof elim_countable_subfamily_closed' 'IsOpenMap image preimage interior closure'; do
+            echo "QUERY: $q"
+            python3 research/BookTheoremLibrary/catalog.py --kind mathlib_imported_theorem --limit 4 "$q"
+          done
+          python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local --limit 3 'open_local_range_hit'
