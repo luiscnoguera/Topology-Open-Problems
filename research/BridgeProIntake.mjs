@@ -116,10 +116,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     if(args.length!==2) throw Error('Expected one bridge-request.v1 file');
     const {explain}=await import('./next/explain.mjs');
     console.log(JSON.stringify(await explain(read(args[1])),null,2));
-  }else if(args[0]==='--lean-goal'){
+  }else if(args[0]==='--lean-goal'||args[0]==='--lean-frontier'){
     if(args.length!==2) throw Error('Usage: BridgeProIntake.mjs --lean-goal path/to/trusted-goals.lean');
     const {runBridgeGoalFile}=await import('./BridgeGoalSearch.mjs');
-    const r=runBridgeGoalFile(args[1]);
+    const r=runBridgeGoalFile(args[1],{frontier:args[0]==='--lean-frontier'});
     process.stdout.write(r.stdout);
     process.stderr.write(r.stderr);
     process.exitCode=r.status;

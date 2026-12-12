@@ -10,7 +10,7 @@ const settings={encoding:'utf8',maxBuffer:4*1024*1024};
  * Execute a trusted local Lean source file in the user's Lake workspace.
  * Never pass remote manuscripts, chat inputs, or catalogue hits as Lean code.
  */
-export function runBridgeGoalFile(file,{cwd=process.cwd()}={}){
+export function runBridgeGoalFile(file,{cwd=process.cwd(),frontier=false}={}){
   if(typeof file!=='string'||!file.endsWith('.lean')) throw Error('Expected a trusted local .lean file');
   const absolute=resolve(cwd,file);
   const info=statSync(absolute);
@@ -24,7 +24,8 @@ export function runBridgeGoalFile(file,{cwd=process.cwd()}={}){
   const body=readFileSync(absolute,'utf8').replace(/^import Mathlib[ \t]*\r?\n/,'');
   if(/^[ \t]*import\b/m.test(body))
     throw Error('Goal file is appended to an existing Mathlib module; omit additional imports');
-  const prefix=readFileSync(new URL('./BridgeGoalKernel.lean',import.meta.url),'utf8');
+  const prefix=readFileSync(new URL('./BridgeGoalKernel.lean',import.meta.url),'utf8')+
+    (frontier?'\n'+readFileSync(new URL('./next/Frontier.lean',import.meta.url),'utf8'):'');
   const dir=mkdtempSync(join(tmpdir(),'bridge-goal-'));
   try{
     const combined=join(dir,'BridgeGoalRun.lean');
