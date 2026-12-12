@@ -128,6 +128,62 @@ theorem boundary_repair_iff {X : Type*} (G : Set (Set X)) (K D : Set X)
   · rintro ⟨E,hE,_,he⟩
     exact ⟨E,hE,he.mono inter_subset_left le_rfl⟩
 
+/-- The closed-test hull commutes with countable UNIONS of arbitrary
+    subsets. No model membership of the subsets is needed. -/
+theorem hull_countable_union {X : Type*} (G : Set (Set X))
+    (A : ℕ → Set X)
+    (hcount : ∀ D : ℕ → Set X, (∀ n, D n ∈ G) → (⋂ n, D n) ∈ G) :
+    TestHull G (⋃ n, A n) = ⋃ n, TestHull G (A n) := by
+  classical
+  ext p
+  constructor
+  · intro hp
+    by_contra hn
+    have hw : ∀ n, ∃ D ∈ G, p ∈ D ∧ ¬ (A n ∩ D).Nonempty := by
+      intro n
+      have hnot : p ∉ TestHull G (A n) :=
+        fun h => hn (mem_iUnion.mpr ⟨n,h⟩)
+      by_contra hnone
+      apply hnot
+      intro D hD hpD
+      by_contra hne
+      exact hnone ⟨D,hD,hpD,hne⟩
+    choose D hD hpD hne using hw
+    obtain ⟨x,hx⟩ := hp (⋂ n, D n) (hcount D hD)
+      (mem_iInter.mpr hpD)
+    obtain ⟨n,hxn⟩ := mem_iUnion.mp hx.1
+    exact hne n ⟨x,hxn,mem_iInter.mp hx.2 n⟩
+  · intro hp
+    obtain ⟨n,hn⟩ := mem_iUnion.mp hp
+    intro D hD hpD
+    obtain ⟨x,hx⟩ := hn D hD hpD
+    exact ⟨x,mem_iUnion.mpr ⟨n,hx.1⟩,hx.2⟩
+
+/-- A model-set parameter allows recovery of a model point for each
+    closed-test witness. We assume the explicit reflecting property,
+    not elementarity of arbitrary external sets. -/
+theorem hull_reflected_trace {X : Type*} (G : Set (Set X))
+    (A Y : Set X)
+    (hreflect : ∀ D ∈ G, (A ∩ D).Nonempty →
+      ((A ∩ Y) ∩ D).Nonempty) :
+    TestHull G A = TestHull G (A ∩ Y) := by
+  ext p
+  constructor
+  · intro hp D hD hpd
+    exact hreflect D hD (hp D hD hpd)
+  · intro hp D hD hpd
+    obtain ⟨x,hx⟩ := hp D hD hpd
+    exact ⟨x,hx.1.1,hx.2⟩
+
+/-- A retained closed test cannot meet the hull of an excluded piece. -/
+theorem hull_avoids_test {X : Type*} (G : Set (Set X))
+    (A D : Set X) (hD : D ∈ G) (h : Disjoint A D) :
+    Disjoint (TestHull G A) D := by
+  apply Set.disjoint_left.mpr
+  intro p hp hpd
+  obtain ⟨x,hx⟩ := hp D hD hpd
+  exact Set.disjoint_left.mp h hx.1 hx.2
+
 end M460Limit
 #print axioms M460Limit.successor_cut
 #print axioms M460Limit.old_prefixes_avoid
@@ -138,3 +194,7 @@ end M460Limit
 #print axioms M460Limit.hull_countable_cut_exact
 #print axioms M460Limit.dense_removed_closure
 #print axioms M460Limit.boundary_repair_iff
+
+#print axioms M460Limit.hull_countable_union
+#print axioms M460Limit.hull_reflected_trace
+#print axioms M460Limit.hull_avoids_test
