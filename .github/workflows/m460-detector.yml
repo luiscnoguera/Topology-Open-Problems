@@ -1,0 +1,46 @@
+name: M460 detector replay
+on:
+  push:
+    branches: [research-m459-m460-recovery]
+    paths:
+      - '.github/workflows/m460-detector.yml'
+      - 'research/M460Incidence*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: investigation
+      - uses: actions/checkout@v4
+        with:
+          ref: 80f4b809d73e0301768cc7b2772ff6bfe61c3199
+          path: detector
+      - name: Run exact reader and catalogue queries
+        working-directory: detector
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          mkdir -p ../evidence
+          node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
+          python3 research/BookTheoremLibrary/catalog.py --kind transfer_card 'm460 cover compact Stone countable' | tee ../evidence/transfer.txt
+          python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local 'm460 residual closure joint test' | tee ../evidence/kernel.txt
+          i=0
+          for q in 'relative pseudocharacter of a closed subset in a compact space' 'finite intersection compact family has empty intersection' 'countable tightness complete accumulation free sequence' 'clopen traces compact separation Boolean algebra cofinality' 'compact closed map projection closed graph upper semicontinuous' 'compact decreasing intersection finite subcover' 'closed compact set disjoint clopen separation'; do
+            i=$((i+1))
+            echo "QUERY $i: $q"
+            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 8 "$q" | tee "../evidence/mathlib-$i.txt"
+            python3 research/BookTheoremLibrary/catalog.py --limit 8 "$q" | tee "../evidence/all-$i.txt"
+          done
+          for i in 1 2; do
+            node research/BridgeProIntake.mjs "../investigation/research/M460Incidence$i.json" | tee "../evidence/incidence-$i.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m460-detector-evidence
+          path: evidence/
