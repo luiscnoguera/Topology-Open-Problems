@@ -15,6 +15,7 @@ on:
       - 'research/M460External.lean'
       - 'research/M460Compression.lean'
       - 'research/M460Direct.lean'
+      - 'research/M460Limit.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -222,4 +223,19 @@ jobs:
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
           print('All nine Direct declaration audits passed')
+          PY
+          git hash-object research/M460Limit.lean
+          lake env lean -DwarningAsError=true research/M460Limit.lean | tee limit-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('limit-audit.log').read()
+          names = ['successor_cut','old_prefixes_avoid','exact_tail_trace','exact_limit_collision','repair_collision','hull_cut_exact','hull_countable_cut_exact','dense_removed_closure','boundary_repair_iff']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Limit\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All nine Limit declaration audits passed')
           PY
