@@ -1,0 +1,31 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "u_a",
+    "u_b",
+    "u_c"
+  ],
+  "rows": [
+    {
+      "id": "D_0",
+      "actual": [
+        "u_a",
+        "u_b"
+      ]
+    },
+    {
+      "id": "D_1",
+      "actual": [
+        "u_b",
+        "u_c"
+      ]
+    },
+    {
+      "id": "D_2",
+      "actual": [
+        "u_a",
+        "u_c"
+      ]
+    }
+  ]
+}
