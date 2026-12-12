@@ -1,38 +1,8 @@
 # Topology Open Problems: A Research Program
 
-We study the problems in *Open Problems in Topology II* (edited by Elliott Pearl, 2007) and reuse ideas from one proof to tackle other questions.
+We solve problems from *Open Problems in Topology II* and reuse proof tools across the book.
 
-[Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md)
-
-## Reusable proof tools
-
-### Saturation and obstruction witnesses
-
-For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of a test space represents a family of functions. For open $V\subseteq Y$ and $W\subseteq Z$, put $R(V,W)=\{f\in M:f[V]\subseteq W\}$. Joint continuity is an exact local test: at a point labelled by $f$, for each $y$ and each open $W$ containing $f(y)$, some open neighbourhood $V$ of $y$ has the point in the interior of the union of the cells with labels in $R(V,W)$.
-
-- **Splitting: saturate a one-step rule.** For a class $\mathcal A$ of test spaces, let $D_{\mathcal A}(B)$ add to $B\subseteq M$ the labels of points in the closure of the cells labelled from $B$, using jointly continuous families in $\mathcal A$. The closed sets of the greatest $\mathcal A$-splitting topology are exactly the fixed sets of this rule. Iterate until stable, taking unions at limit stages. Compare the resulting closures, not the first steps: mutual containment of each first step in the other saturation is enough and is necessary.
-- **Admissibility: preserve witnesses of failure.** For a labelled partition, its open profile is the topology of sets of labels whose cell unions are open. If the partition fails the local rectangle test, it witnesses failure for every topology contained in its profile. Equality of the failure tests is therefore equivalent to mutual cofinality, under inclusion, of the two collections of bad profiles. Equality of the splitting closures does not by itself establish this.
-
-| Where it was used | What the tool recovers |
-|---|---|
-| [P56: a given class](solved/P56/README.md) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
-| [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
-| [P57 → P53: direct greatest splitting topology](solved/P53/README.md) | For arbitrary spaces $Y,Z$, a set $U$ is open exactly when every centered simultaneous rectangular choice at every $f\in U$ has a finite block intersection contained in $U$. Closure is the saturation of the rectangular step. [Lean proof](solved/P53/P53RectangularClosure.lean); this is a corollary of the certified P57 lemma and classical continuous convergence, not a basis of open rectangles or a claim of admissibility. |
-| [P53 → P54–P55: countable compression](solved/P54-P55/README.md) | For a countably based domain and discrete target, compress centered rectangular FIP to a sequence of actual maps by selecting one witness per basis element. Local eventual constancy equals compact-open sequential convergence; saturating this step gives the sequentialization. [Lean](solved/P54-P55/P54SequentialTransfer.lean). Applies Schröder's published nonregularity example; not a claim of arbitrary sequentialization or regularity. |
-
-The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
-
-### Ranked endpoint retention in ordered compact carriers
-
-**Operation.** Keep compact intervals in a split linear order with one endpoint constrained to a right-closed, right-interpolating set at a chosen precision level. Require the whole real projection to lie in a decreasing open stage, with a strict width budget tending to zero. For a centered nonempty family, unbounded levels force a zero-width intersection in the target; bounded levels retain one level arbitrarily near the endpoint infimum, preserving its containment and budget. This returns a legal interval, not just a point in an ambient completion. Interior enlargement and compactness then provide the separate way-below approximation.
-
-| Transfer | Output and limitation |
-|---|---|
-| [P29: nested closed-cell containment](solved/P29/README.md) and [P18: split-order witnesses](solved/P18/README.md), together with Duke–Lutzer's published compact interval model → [P23](solved/P23/README.md) | A Scott domain for any dense Euclidean Gδ subset of the real line in the lower-limit topology. The rank-retention bridge is [verified in Lean](solved/P23/P23RankedSplit.lean). The construction of right-interpolating endpoint sets and the Scott topology bridge are written proofs. It does not imply arbitrary Gδ heredity of Scott-domain representability. |
-
-## Solved or decided problems
-
-### Our solutions
+## Our solutions
 
 | Problem | Result |
 |---|---|
@@ -57,7 +27,7 @@ The proof reuses the distinction between one step and full closure illustrated b
 | [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. |
 | [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. |
 
-### Solutions from the literature
+## Solutions from the literature
 
 
 | Problem | Result |
@@ -85,6 +55,34 @@ The proof reuses the distinction between one step and full closure illustrated b
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).
 
 The remaining questions are not necessarily open: their status still needs review. Malykhin's independence result is listed separately from affirmative or negative answers in ZFC.
+
+## Reusable proof tools
+
+### Saturation and obstruction witnesses
+
+For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of a test space represents a family of functions. For open $V\subseteq Y$ and $W\subseteq Z$, put $R(V,W)=\{f\in M:f[V]\subseteq W\}$. Joint continuity is an exact local test: at a point labelled by $f$, for each $y$ and each open $W$ containing $f(y)$, some open neighbourhood $V$ of $y$ has the point in the interior of the union of the cells with labels in $R(V,W)$.
+
+- **Splitting: saturate a one-step rule.** For a class $\mathcal A$ of test spaces, let $D_{\mathcal A}(B)$ add to $B\subseteq M$ the labels of points in the closure of the cells labelled from $B$, using jointly continuous families in $\mathcal A$. The closed sets of the greatest $\mathcal A$-splitting topology are exactly the fixed sets of this rule. Iterate until stable, taking unions at limit stages. Compare the resulting closures, not the first steps: mutual containment of each first step in the other saturation is enough and is necessary.
+- **Admissibility: preserve witnesses of failure.** For a labelled partition, its open profile is the topology of sets of labels whose cell unions are open. If the partition fails the local rectangle test, it witnesses failure for every topology contained in its profile. Equality of the failure tests is therefore equivalent to mutual cofinality, under inclusion, of the two collections of bad profiles. Equality of the splitting closures does not by itself establish this.
+
+| Where it was used | What the tool recovers |
+|---|---|
+| [P56: a given class](solved/P56/README.md) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
+| [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
+| [P57 → P53: direct greatest splitting topology](solved/P53/README.md) | For arbitrary spaces $Y,Z$, a set $U$ is open exactly when every centered simultaneous rectangular choice at every $f\in U$ has a finite block intersection contained in $U$. Closure is the saturation of the rectangular step. [Lean proof](solved/P53/P53RectangularClosure.lean); this is a corollary of the certified P57 lemma and classical continuous convergence, not a basis of open rectangles or a claim of admissibility. |
+| [P53 → P54–P55: countable compression](solved/P54-P55/README.md) | For a countably based domain and discrete target, compress centered rectangular FIP to a sequence of actual maps by selecting one witness per basis element. Local eventual constancy equals compact-open sequential convergence; saturating this step gives the sequentialization. [Lean](solved/P54-P55/P54SequentialTransfer.lean). Applies Schröder's published nonregularity example; not a claim of arbitrary sequentialization or regularity. |
+
+The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
+
+### Ranked endpoint retention in ordered compact carriers
+
+**Operation.** Keep compact intervals in a split linear order with one endpoint constrained to a right-closed, right-interpolating set at a chosen precision level. Require the whole real projection to lie in a decreasing open stage, with a strict width budget tending to zero. For a centered nonempty family, unbounded levels force a zero-width intersection in the target; bounded levels retain one level arbitrarily near the endpoint infimum, preserving its containment and budget. This returns a legal interval, not just a point in an ambient completion. Interior enlargement and compactness then provide the separate way-below approximation.
+
+| Transfer | Output and limitation |
+|---|---|
+| [P29: nested closed-cell containment](solved/P29/README.md) and [P18: split-order witnesses](solved/P18/README.md), together with Duke–Lutzer's published compact interval model → [P23](solved/P23/README.md) | A Scott domain for any dense Euclidean Gδ subset of the real line in the lower-limit topology. The rank-retention bridge is [verified in Lean](solved/P23/P23RankedSplit.lean). The construction of right-interpolating endpoint sets and the Scott topology bridge are written proofs. It does not imply arbitrary Gδ heredity of Scott-domain representability. |
+
+[Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md)
 
 ## Partial results
 
