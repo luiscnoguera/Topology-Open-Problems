@@ -2,7 +2,7 @@ name: P92 Baire incidence recovery
 on:
   push:
     branches: [research-fifty-recovery-triangles]
-    paths: ['research/BaireIncidenceRecovery.lean','.github/workflows/p92-baire-incidence.yml']
+    paths: ['research/VariableRankRecovery.lean','research/BaireIncidenceRecovery.lean','.github/workflows/p92-baire-incidence.yml']
   workflow_dispatch:
 permissions:
   contents: read

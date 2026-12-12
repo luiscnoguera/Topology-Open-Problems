@@ -179,6 +179,7 @@ theorem closed_rank_characterization (B : CountableWeakBase X) (f : X → Y)
     · intro y n g hg
       exact rank_image_hits B f _ _ g (closed_range_lift B f hf hcl hs y g hg)
 
+omit [T2Space Y] in
 /-- A countable (or even arbitrary) fixed support need not be finite.
 If its rank demands are eventually dominated after enumeration, the
 countable functions d+n recover the local weak base directly. The
