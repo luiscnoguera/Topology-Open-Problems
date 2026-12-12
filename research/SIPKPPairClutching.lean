@@ -154,3 +154,34 @@ theorem nontrivial_center_iff {G H : Type*} [Group G] [Group H]
 #print axioms nontrivial_center_map
 #print axioms nontrivial_center_iff
 end SIPKPCollapsingMonodromy
+
+/-! Scalar radial and relative collar kernels for localized SIPKP.
+The controlled ambient-pair transport is a written argument. -/
+namespace SIPKPLocalized
+
+theorem radial_margin (a b ε : ℝ)
+    (ha : 1/2 ≤ a) (herr : |b-a| ≤ 5*ε)
+    (he : ε < 1/20) : 1/4 < b := by
+  have hl := neg_le_of_abs_le herr
+  linarith
+
+theorem radial_interpolation (r R t : ℝ)
+    (hr : r ≤ R) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    r ≤ (1-t)*R+t*r ∧ (1-t)*R+t*r ≤ R := by
+  constructor
+  · nlinarith [mul_nonneg (sub_nonneg.mpr ht') (sub_nonneg.mpr hr)]
+  · nlinarith [mul_nonneg ht (sub_nonneg.mpr hr)]
+
+theorem collar_stationary {A : Type*} (P Q : ℝ → A ≃ A)
+    (r R t r0 : ℝ) (hr : r ≤ R) (hr0 : r0 ≤ r)
+    (ht : 0 ≤ t) (ht' : t ≤ 1)
+    (same : ∀ s, r0 ≤ s → s ≤ R → P s = Q s) (x : A) :
+    Q ((1-t)*R+t*r) ((P ((1-t)*R+t*r)).symm x) = x := by
+  obtain ⟨hlo,hhi⟩ := radial_interpolation r R t hr ht ht'
+  rw [← same _ (hr0.trans hlo) hhi]
+  exact Equiv.apply_symm_apply _ _
+
+#print axioms radial_margin
+#print axioms radial_interpolation
+#print axioms collar_stationary
+end SIPKPLocalized

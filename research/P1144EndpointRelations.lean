@@ -204,3 +204,49 @@ theorem unique_limit_arrival {X : Type*} [MetricSpace X]
 #print axioms vanishing_through_modulus
 #print axioms unique_limit_arrival
 end P1144Refinement
+
+/-! Stagewise transported budgets. The continuum gluing is written. -/
+namespace P1144TransportBudget
+
+theorem finite_label_budget {X : Type*} [PseudoMetricSpace X]
+    (x : ℕ → X) (e : ℕ → ℝ)
+    (h : ∀ k, dist (x k) (x (k+1)) ≤ 2 * e k) (n : ℕ) :
+    dist (x 0) (x n) ≤ 2 * ∑ k ∈ Finset.range n, e k := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ]
+    have ht := dist_triangle (x 0) (x n) (x (n+1))
+    linarith [h n]
+
+theorem same_step_budget {X : Type*} [PseudoMetricSpace X]
+    (a b c : X) (e : ℝ)
+    (ha : dist a c ≤ e) (hb : dist b c ≤ e) :
+    dist a b ≤ 2 * e := by
+  have ht := dist_triangle a c b
+  rw [dist_comm c b] at ht
+  linarith
+
+theorem coarse_dependence_budget {X : Type*} [PseudoMetricSpace X]
+    (x y x' y' : X) (a ε : ℝ)
+    (hx : dist x x' ≤ a) (hy : dist y y' ≤ a)
+    (hstart : dist x y < ε / 2) (hsmall : 4*a < ε) :
+    dist x' y' < ε := by
+  have h1 := dist_triangle x' x y'
+  rw [dist_comm x' x] at h1
+  have h2 := dist_triangle x y y'
+  linarith
+
+theorem opposite_translation_budget (s t displacement ep em : ℝ)
+    (hp : |displacement - (t-s)| ≤ ep)
+    (hm : |displacement + (t-s)| ≤ em) :
+    2*(t-s) ≤ ep+em := by
+  have h1 := neg_le_of_abs_le hp
+  have h2 := le_of_abs_le hm
+  linarith
+
+#print axioms finite_label_budget
+#print axioms same_step_budget
+#print axioms coarse_dependence_budget
+#print axioms opposite_translation_budget
+end P1144TransportBudget
