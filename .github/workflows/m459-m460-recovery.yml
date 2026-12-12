@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/M459M460Recovery.lean'
       - 'research/M460Stone.lean'
+      - 'research/M460Cover.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -60,4 +61,19 @@ jobs:
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
           print('All seven Stone declaration audits passed')
+          PY
+          git hash-object research/M460Cover.lean
+          lake env lean -DwarningAsError=true research/M460Cover.lean | tee cover-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('cover-audit.log').read()
+          names = ['complement_negative','hit_closed','residual_closed','covered_prefix_no_collision','closure_in_residual','joint_test']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Cover\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All six Cover declaration audits passed')
           PY
