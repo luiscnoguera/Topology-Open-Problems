@@ -1,0 +1,55 @@
+name: Function-space transfer research audit
+on:
+  push:
+    branches: [research-function-space-transfers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2143b1201108b4ce030368843a685f49de327736
+          path: detector-checkout
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Audit independent core terms
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git hash-object research/FunctionSpaceTransfers.lean
+          lake env lean -DwarningAsError=true research/FunctionSpaceTransfers.lean | tee function-space-axioms.log
+          python - <<'PY'
+          import re
+          s = open('function-space-axioms.log').read()
+          for name in ['activation_mono','activation_directed_union','closed_slice_open','compact_closed_restriction','compact_union_restriction','cutoff_preserves_observations']:
+              m = re.search(r"'FunctionSpaceTransfers\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
+      - name: Scoped detector searches and independent checkout
+        if: always()
+        run: |
+          set -euo pipefail
+          git -C detector-checkout rev-parse HEAD
+          for query in "Scott topology directed union compact family" "closed subspace greatest splitting topology" "compact closed intersection finite union" "continuous compact parameter uniform convergence"; do
+            echo "QUERY: $query"
+            python3 detector-checkout/research/BookTheoremLibrary/catalog.py --limit 5 -- "$query"
+          done | tee function-space-catalogue.log
+          node detector-checkout/research/BridgeProIntake.mjs --lean-goal research/FunctionSpaceTransferGoal.lean 2>&1 | tee function-space-detector.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: function-space-research-logs
+          path: function-space-*.log
