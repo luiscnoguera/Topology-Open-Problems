@@ -84,4 +84,23 @@ theorem P59 (A : SpaceClass.{u}) :
 #print axioms P58
 #print axioms identity_forces_greatest
 #print axioms P59
+section ConcreteBook
+variable (Y Z : Type u) [TopologicalSpace Y] [TopologicalSpace Z]
+theorem P58_book (A : SpaceClass.{u}) :
+    A C(Y,Z) (Greatest (Concrete Y Z) (Labels A)) ↔
+      ∃ t : TopologicalSpace C(Y,Z), A C(Y,Z) t ∧
+        (∀ X q, A X q → Safe (Concrete Y Z) t X q) ∧
+        (∀ U, ¬ t.IsOpen U → ∃ X q, A X q ∧ Witness (Concrete Y Z) U X q) :=
+  P58 (Concrete Y Z) A
+theorem P59_book (A : SpaceClass.{u}) :
+    (A C(Y,Z) (Greatest (Concrete Y Z) (Labels A)) ∧
+      BookAdmits Y Z (Labels A) (Greatest (Concrete Y Z) (Labels A))) ↔
+      ∃ t : TopologicalSpace C(Y,Z), A C(Y,Z) t ∧
+        Joint Y Z (IdentityLabel t) ∧ (∀ X q, A X q → Safe (Concrete Y Z) t X q) := by
+  rw [book_admits_iff]
+  exact (P59 (Concrete Y Z) A).trans (by
+    simp only [concrete_RC_iff])
+#print axioms P58_book
+#print axioms P59_book
+end ConcreteBook
 end ClassRecovery

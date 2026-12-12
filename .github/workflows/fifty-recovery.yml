@@ -10,7 +10,7 @@ jobs:
       matrix:
         include:
           - file: ClassRecovery
-            count: 6
+            count: 8
           - file: SelectorRecovery
             count: 2
           - file: NetworkRecovery
@@ -21,6 +21,8 @@ jobs:
             count: 2
           - file: IsbellRecovery
             count: 3
+          - file: TargetRecovery
+            count: 4
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +38,7 @@ jobs:
           lake update
           lake exe cache get
           mkdir -p .lake/build/lib/lean
-          if [ "${{ matrix.file }}" = ClassRecovery ]; then
+          if [ "${{ matrix.file }}" = ClassRecovery ] || [ "${{ matrix.file }}" = TargetRecovery ]; then
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean
           fi
           lake env lean -DwarningAsError=true research/${{ matrix.file }}.lean | tee audit.txt

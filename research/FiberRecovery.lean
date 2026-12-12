@@ -44,7 +44,7 @@ theorem fiber_decomposition_forward [CompactSpace K] (E : Set (X × K))
       have he : j ⁻¹' (j '' B) = B := by
         ext k
         simp [j]
-      have hc : Continuous j := continuous_const.prod_mk continuous_id
+      have hc : Continuous j := continuous_const.prodMk continuous_id
       rw [← he]
       exact (h _ (by rintro p ⟨k,hk,rfl⟩; exact hB hk)).preimage hc
     exact compact_hereditary_closed_finite _ (hh _ subset_rfl).isCompact hh

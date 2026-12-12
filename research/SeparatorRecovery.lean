@@ -16,7 +16,7 @@ theorem glue_partition (A B C D L R M N : Set X)
     simp only [mem_union]
     tauto
   · ext x
-    rw [← hc,← hd] at *
+    rw [← hc,← hd] at hcross1 hcross2 ⊢
     constructor
     · rintro ⟨hx,hy⟩
       rcases hx with hx|hx <;> rcases hy with hy|hy
