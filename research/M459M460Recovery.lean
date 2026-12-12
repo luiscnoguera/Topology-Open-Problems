@@ -8,7 +8,7 @@ namespace M459M460Recovery
 
 variable {X I : Type*} [TopologicalSpace X] [LT I]
 
-def prefix (f : I → X) (i : I) : Set X :=
+def initialSeg (f : I → X) (i : I) : Set X :=
   {x | ∃ j, j < i ∧ f j = x}
 
 def tail (f : I → X) (i : I) : Set X :=
@@ -20,24 +20,24 @@ theorem bounded_closure (f : I → X)
     (tight : ∀ (s : Set X) (p : X), p ∈ closure s →
       ∃ a : Set X, a.Countable ∧ a ⊆ s ∧ p ∈ closure a)
     (bounded : ∀ a : Set X, a.Countable → a ⊆ range f →
-      ∃ i : I, a ⊆ prefix f i)
+      ∃ i : I, a ⊆ initialSeg f i)
     (p : X) (hp : p ∈ closure (range f)) :
-    ∃ i : I, p ∈ closure (prefix f i) := by
+    ∃ i : I, p ∈ closure (initialSeg f i) := by
   obtain ⟨a, ha, has, hap⟩ := tight (range f) p hp
   obtain ⟨i, hi⟩ := bounded a ha has
   exact ⟨i, closure_mono hi hap⟩
 
 /-- A point adhering to all tails must witness a failure of freedom. -/
 theorem closure_collision (f : I → X) (p : X)
-    (hprefix : ∃ i : I, p ∈ closure (prefix f i))
+    (hprefix : ∃ i : I, p ∈ closure (initialSeg f i))
     (htail : ∀ i : I, p ∈ closure (tail f i)) :
-    ∃ i : I, p ∈ closure (prefix f i) ∩ closure (tail f i) := by
+    ∃ i : I, p ∈ closure (initialSeg f i) ∩ closure (tail f i) := by
   obtain ⟨i, hi⟩ := hprefix
   exact ⟨i, hi, htail i⟩
 
 theorem no_free_tail_point (f : I → X) (p : X)
-    (hfree : ∀ i : I, Disjoint (closure (prefix f i)) (closure (tail f i)))
-    (hprefix : ∃ i : I, p ∈ closure (prefix f i))
+    (hfree : ∀ i : I, Disjoint (closure (initialSeg f i)) (closure (tail f i)))
+    (hprefix : ∃ i : I, p ∈ closure (initialSeg f i))
     (htail : ∀ i : I, p ∈ closure (tail f i)) : False := by
   obtain ⟨i, hi⟩ := closure_collision f p hprefix htail
   exact (Set.disjoint_left.mp (hfree i)) hi.1 hi.2
