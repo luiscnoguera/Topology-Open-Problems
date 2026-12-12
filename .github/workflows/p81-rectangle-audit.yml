@@ -1,0 +1,70 @@
+name: P81 rectangle transfer verification
+on:
+  push:
+    branches: [research-function-space-transfers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2143b1201108b4ce030368843a685f49de327736
+          path: detector-checkout
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+          git rev-parse HEAD
+          git -C detector-checkout rev-parse HEAD
+      - name: Compile exact P53 P56-P57 and Isbell dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > p81-p56.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P53RectangularClosure.olean solved/P53/P53RectangularClosure.lean > p81-p53.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean > p81-isbell.log
+      - name: Compile and audit P81
+        run: |
+          set -euo pipefail
+          git hash-object research/P81RectangleTransfers.lean
+          lake env lean -DwarningAsError=true research/P81RectangleTransfers.lean | tee p81-axioms.log
+          python - <<'PY'
+          import re
+          s=open('p81-axioms.log').read()
+          for n in ['source_rect_eq','patch_step_mono','patch_step_sound','patch_step_complete','patch_step_discrete','patch_saturation_sound','isbell_open_certificate','isbell_open_iff_separates','natural_le_isbell','concordance_of_qrect','qrect_of_discrete','P81_book','joint_pullback','closed_image_hull','same_label_combine']:
+              m=re.search(r"'P81Rect\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
+      - name: Real detector catalogue and trusted goals
+        if: always()
+        run: |
+          set -euo pipefail
+          for q in "greatest splitting topology rectangular closure saturation" "Scott compact family Isbell finite subbase" "continuous product rectangle evaluation precomposition" "closure image closed subset real reflection" "quotient compact covering product continuity"; do
+            echo "QUERY: $q"
+            python3 detector-checkout/research/BookTheoremLibrary/catalog.py --limit 5 -- "$q"
+          done | tee p81-catalogue.log
+          for f in research/P81*Goal.lean; do
+            echo "GOAL: $f" | tee -a p81-detector.log
+            set +e
+            node detector-checkout/research/BridgeProIntake.mjs --lean-goal "$f" 2>&1 | tee -a p81-detector.log
+            code=${PIPESTATUS[0]}
+            set -e
+            echo "EXIT: $code" | tee -a p81-detector.log
+          done
+          node detector-checkout/research/BridgeIncidence.mjs research/P81RectangleIncidence.json | tee p81-incidence.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p81-rectangle-research-logs
+          path: p81-*.log

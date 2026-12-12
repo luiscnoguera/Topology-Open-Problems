@@ -1,0 +1,31 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "left-label",
+    "right-label"
+  ],
+  "rows": [
+    {
+      "id": "same-label-both-rectangles",
+      "actual": [],
+      "proxy": [
+        "left-label",
+        "right-label"
+      ],
+      "steps": [
+        {
+          "id": "rectangle-A",
+          "hits": [
+            "left-label"
+          ]
+        },
+        {
+          "id": "rectangle-B",
+          "hits": [
+            "right-label"
+          ]
+        }
+      ]
+    }
+  ]
+}
