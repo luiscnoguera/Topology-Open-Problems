@@ -1,0 +1,20 @@
+name: P1144 seam audit
+on:
+  push:
+    branches: [ch49-p1144-general-next]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify P1144 temporal seams
+        run: |
+          lake update
+          lake exe cache get
+          set -o pipefail
+          lake env lean -DwarningAsError=true research/P1144TimeSeams.lean | tee seam.log
+          if grep -E 'sorryAx|declaration uses .sorry.' seam.log; then exit 1; fi
