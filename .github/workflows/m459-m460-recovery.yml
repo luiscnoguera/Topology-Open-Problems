@@ -165,7 +165,7 @@ jobs:
           python3 - <<'PY'
           import re
           log = open('fixed-core-audit.log').read()
-          names = ['omegaClosed_iInter','omegaClosed_inter_closed','omegaClosed_hit_closed','omegaClosed_nested_hits','hit_truncate','whole_code_avoids','closure_finer_subset']
+          names = ['omegaClosed_iInter','omegaClosed_inter_closed','omegaClosed_hit_closed','omegaClosed_nested_hits','hit_truncate','whole_code_avoids','closure_finer_subset','binary_split','compact_projection_map']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name in names:
               pattern = r"'M460FixedCore\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -173,5 +173,5 @@ jobs:
               assert len(matches) == 1, (name, log)
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
-          print('All seven FixedCore declaration audits passed')
+          print('All nine FixedCore declaration audits passed')
           PY
