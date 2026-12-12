@@ -136,8 +136,8 @@
     "premiseQuery": "weak first countable weak base",
     "goalQuery": "k network compact subsets",
     "status": "partial",
-    "route": "Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; CH-negative transfer",
-    "firstMissing": "ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by CH example"
+    "route": "Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; b=c-negative transfer (Abraham–Gorelic–Juhász, Lemma 1.4 / Theorem 1.5)",
+    "firstMissing": "ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by conditional examples"
   },
   {
     "id": "P58",

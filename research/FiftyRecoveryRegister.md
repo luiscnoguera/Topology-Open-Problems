@@ -35,7 +35,7 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P88 | 26 Q7 | statement-indexed | Manual refinement route | Replace locally countable families by locally finite ones using both hypotheses. |
 | P89 | 26 Q8(1) | statement-indexed | Manual fan obstruction route | Build a weak base retaining the network countability. |
 | P90 | 26 Q8(2) | partial | NetworkRecovery preserves closure under its compact-finite premise | Convert k-network layers to weak bases before applying preservation. |
-| P91 | 26 Q9 | partial | Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; CH-negative transfer | ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by CH example |
+| P91 | 26 Q9 | partial | Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; b=c-negative transfer (Abraham–Gorelic–Juhász, Lemma 1.4 / Theorem 1.5) | ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by conditional examples |
 | P58 | 17 Q5 | complete-derived | ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md | Both directions recovered; novelty and usefulness review pending, not promoted. |
 | P59 | 17 Q6 | complete-derived | ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md | Both directions recovered; book observation acknowledged; no promotion. |
 | P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md | Remove local pair-shrink condition or produce counterexample with a regular target. |
@@ -72,3 +72,5 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P41 | 10 Q6 ZFC case | statement-indexed | Matveev conditional example lead | Remove extra axioms or show independence. |
 | P42 | 11 Q7 | statement-indexed | Manual cover iteration route | Construct each required level with matching lower-level obstruction. |
 | P1001 | Ch60 Q1.1 author version | partial | SeparatorRecovery exact base audit | Construct compatible separators of bounded dimension; gluing alone does not control dimension. |
+
+Final source audit: [48991014102](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48991014102), SHA `2a6c20e3ac11fbdf1d3c6b386d16fc48048d15fb`: 9/11 jobs successful, 23 named audit declarations; TargetRecovery and IsolatedLiftRecovery remain failed. See FiftyRecoveryProofs.md for exact errors and remaining tasks. No counter change.
