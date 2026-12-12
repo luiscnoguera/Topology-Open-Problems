@@ -1,7 +1,5 @@
 name: Fifty detector and library
 on:
-  push:
-    branches: [research-fifty-recovery-triangles]
   workflow_dispatch:
 permissions:
   contents: read
