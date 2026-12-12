@@ -1,0 +1,77 @@
+Detector 2143b1201108b4ce030368843a685f49de327736
+Ran each trusted source with BridgeProIntake.mjs --lean-goal in pinned Lake.
+Only the two successful bridge declarations below are credited to the detector.
+
+--- P42PsiBridgeGoals.lean (query source) ---
+open Set Filter Topology
+
+theorem countable_arm_neighbors {D I : Type}
+    {T : Set D} {Incident : D → Set I} (hT : T.Countable)
+    (hIncident : ∀ x ∈ T, (Incident x).Countable) :
+    (⋃ x ∈ T, Incident x).Countable := by show_term bridge_search
+
+theorem finite_arm_loss {D I : Type}
+    {T : Set D} {S : I → Set D} {P : Set I} (hP : P.Finite)
+    (hinter : ∀ i ∈ P, (T ∩ S i).Finite) :
+    (⋃ i ∈ P, (T ∩ S i)).Finite := by show_term bridge_search
+
+-- Equality/transport and injection are not supplied as separate lemmas.
+theorem finite_predecessor_ranks {I : Type}
+    {P : Set I} {rank : I → ℕ} {n : ℕ}
+    (hinj : Set.InjOn rank P) (hbound : ∀ a ∈ P, rank a < n) :
+    P.Finite := by show_term bridge_search
+
+#print axioms countable_arm_neighbors
+#print axioms finite_arm_loss
+#print axioms finite_predecessor_ranks
+--- Actual output (aborted declarations are NOT certificates) ---
+bridge_search: verified direct candidate Set.Countable.biUnion (rank 1)
+Try this: exact Countable.biUnion hT hIncident
+bridge_search: verified direct candidate Set.Finite.biUnion (rank 1)
+Try this: exact Finite.biUnion hP hinter
+research/P42PsiBridgeGoals.lean:17:29: error: bridge_search: no proof in budget. Candidate Set.Finite.of_diff leaves an obligation: (P \ P).Finite
+'countable_arm_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_arm_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_predecessor_ranks' depends on axioms: [sorryAx]
+
+--- P42PsiBridgeLift.lean (query source) ---
+open Set Filter Topology
+
+theorem locally_finite_intersected_pullback {X Y I : Type}
+    [TopologicalSpace X] [TopologicalSpace Y] {r : X → Y}
+    {P : I → Set Y} {U : I → Set X} (hr : Continuous r) (hf : LocallyFinite P) :
+    LocallyFinite (fun i => (r ⁻¹' P i) ∩ U i) := by show_term bridge_search
+
+#print axioms locally_finite_intersected_pullback
+--- Actual output (aborted declarations are NOT certificates) ---
+research/P42PsiBridgeLift.lean:6:63: error: bridge_search: no proof in the allotted heartbeat budget
+'locally_finite_intersected_pullback' depends on axioms: [propext, sorryAx, Quot.sound]
+
+--- P42PsiBridgeLayers.lean (query source) ---
+open Set Filter Topology
+
+theorem countable_union_of_countable_neighborhoods {D I : Type}
+    {R : ℕ → Set I} {N : I → Set D}
+    (hR : ∀ n, (R n).Countable) (hN : ∀ j, (N j).Countable) :
+    (⋃ n, ⋃ j ∈ R n, N j).Countable := by show_term bridge_search
+
+#print axioms countable_union_of_countable_neighborhoods
+--- Actual output (aborted declarations are NOT certificates) ---
+research/P42PsiBridgeLayers.lean:6:52: error: bridge_search: no proof in the allotted heartbeat budget
+'countable_union_of_countable_neighborhoods' depends on axioms: [sorryAx]
+
+--- P42PsiBridgeClosure.lean (query source) ---
+open Set Filter Topology
+
+theorem locally_finite_closed_pullback {X Y I : Type}
+    [TopologicalSpace X] [TopologicalSpace Y] {r : X → Y}
+    {P : I → Set Y} (hr : Continuous r) (hf : LocallyFinite P) :
+    LocallyFinite (fun i => closure (r ⁻¹' P i)) := by show_term bridge_search
+
+#print axioms locally_finite_closed_pullback
+--- Actual output (aborted declarations are NOT certificates) ---
+research/P42PsiBridgeClosure.lean:6:65: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+Use `set_option maxHeartbeats <num>` to set the limit.
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'locally_finite_closed_pullback' depends on axioms: [propext, sorryAx, Quot.sound]

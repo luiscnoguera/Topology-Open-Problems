@@ -799,6 +799,11 @@
       "file": "research/P42-compact-seams.md",
       "formal": "research/P42CompactSeam.lean",
       "status": "partial; compact seams and point wedges preserve common sr levels without paracompactness of attachments"
+    },
+    "psiCore": {
+      "file": "research/P42-psi-core.md",
+      "formal": "research/P42PsiCore.lean",
+      "status": "partial; pruning point-countable incidence preserves all levels in countable-arm Psi spaces; countable high-incidence cores already 5/2"
     }
   },
   {

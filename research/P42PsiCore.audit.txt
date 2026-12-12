@@ -1,0 +1,11 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+cf8340328179a3e1d80f0f87b06143198197aee51def4101188c385aac488478  research/P42PsiCore.lean
+lake env lean -DwarningAsError=true research/P42PsiCore.lean
+'P42PsiCore.countable_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.finite_of_injective_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.privateTail_finite_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.privateTail_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.locally_finite_intersected_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.singleton_supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42PsiCore.lift_and_complete' depends on axioms: [propext, Classical.choice, Quot.sound]

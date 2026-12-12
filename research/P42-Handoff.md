@@ -67,3 +67,16 @@ seam label and keeps the original iteration count. The paper also
 gives upward transfer for normal base/attachment with a locally
 finite swelling property at noncompact seams, without closedness
 of the attaching map. The general 3 versus 5/2 jump is still open.
+
+## High-incidence reduction for generalized Psi spaces
+
+P42-psi-core.md proves that deleting an arbitrary set of ground
+nodes with point-countable arm incidence preserves every level.
+Countable overlap components permit finite deletions to disjoint
+private tails; the retained core is a retract with isolated
+remainder. This excludes all countable-arm Psi candidates with
+only countably many uncountable-incidence nodes (already 5/2).
+It gives an exact remaining search condition in terms of grouped
+cofinite tails and joint local finiteness, and a MAD counterexample
+to retaining equivalence at an infinite pruning limit. The
+general P42 jump is still open.
