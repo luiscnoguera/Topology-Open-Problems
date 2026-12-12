@@ -784,6 +784,11 @@
       "file": "research/P42-compact-product.md",
       "formal": "research/P42CompactProduct.lean",
       "status": "partial; half-level invariance under compact products and open perfect maps; integer separation still open"
+    },
+    "metrizableAdjunction": {
+      "file": "research/P42-metrizable-adjunction.md",
+      "formal": "research/P42MetrizableAdjunction.lean",
+      "status": "partial; every finite sr level invariant under metrizable adjunctions, including non-retracts; the first higher strict step remains undecided"
     }
   },
   {

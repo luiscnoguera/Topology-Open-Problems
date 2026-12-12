@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+891d2e6038876819f3f616a0df71e2c0a4aff5a1ef1d967b512141932a875221  research/P42MetrizableAdjunction.lean
+lean -DwarningAsError=true research/P42MetrizableAdjunction.lean
+'P42MetrizableAdjunction.fenced_iter' depends on axioms: [propext, Quot.sound]
+'P42MetrizableAdjunction.iter_mono' does not depend on any axioms
+'P42MetrizableAdjunction.fenced_point' depends on axioms: [propext, Quot.sound]
+'P42MetrizableAdjunction.fenced_member' depends on axioms: [propext, Quot.sound]
+'P42MetrizableAdjunction.avoid_all_closed_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]

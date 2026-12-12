@@ -1,0 +1,22 @@
+Detector: dd9b452a46879e386812957fa04b52b9cfdd921f
+From pinned Lean/Mathlib Lake workspace: node BridgeProIntake.mjs --lean-goal P42SeamGoals.lean
+--- P42SeamGoals.lean ---
+open Set Filter Topology
+
+theorem seam_family_closures {X I : Type} [TopologicalSpace X]
+    {A : I → Set X} (h : LocallyFinite A) :
+    LocallyFinite (fun i => closure (A i)) := by show_term bridge_search
+
+theorem seam_closed_buffer {X I : Type} [TopologicalSpace X]
+    {C : I → Set X} (h : LocallyFinite C) (hc : ∀ i, IsClosed (C i)) :
+    IsClosed (⋃ i, C i) := by show_term bridge_search
+
+#print axioms seam_family_closures
+#print axioms seam_closed_buffer
+--- actual output ---
+bridge_search: verified direct candidate LocallyFinite.closure (rank 1)
+Try this: exact LocallyFinite.closure h
+bridge_search: verified direct candidate LocallyFinite.isClosed_iUnion (rank 1)
+Try this: exact LocallyFinite.isClosed_iUnion h hc
+'seam_family_closures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'seam_closed_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]

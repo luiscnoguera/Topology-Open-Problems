@@ -20,3 +20,18 @@ A fixed horizontal integer star need not lift to any nonempty
 open vertical patch at the same level. This fixed-cover obstruction
 is not a space-level strict example. The witness at 3 versus 5/2
 must still be constructed or ruled out without additional hypotheses.
+
+## Metrizable adjunctions (no open map or retraction needed)
+
+See P42-metrizable-adjunction.md. Both directions preserve **every** level
+when a metrizable space is attached along a closed subset to the base.
+The general condition is a paracompact Hausdorff attachment with a
+set-theoretic selector continuous at every attaching point. Downward:
+a finite fence controls all star paths at the original depth and preserves
+point versus member centres; upward: exact open trace extensions and
+a closed-contact buffer allow local finiteness across the entire seam.
+Upward also iterates in the final topology along arbitrary ordinal chains.
+Lean verifies the fence recovery and the closed-contact buffer, not the
+whole quotient argument. This blocks metric-cell gluing as a way to
+manufacture the 3 versus 5/2 gap over a 5/2-sr base. Try constructions
+with a nonparacompact attachment or without a boundary-continuous selector.
