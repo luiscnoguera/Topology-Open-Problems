@@ -1,0 +1,46 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id": "P20-finite-fiber-shape",
+      "mode": "quotient",
+      "objective": "separate",
+      "keep": ["real-coordinate"],
+      "candidates": [{"feature":"integer-level","cost":1},{"feature":"color","cost":2}],
+      "rows":[
+        {"id":"x0","values":{"real-coordinate":"x","integer-level":0,"color":"red"}},
+        {"id":"x1","values":{"real-coordinate":"x","integer-level":1,"color":"blue"}},
+        {"id":"y0","values":{"real-coordinate":"y","integer-level":0,"color":"red"}},
+        {"id":"z0","values":{"real-coordinate":"z","integer-level":0,"color":"red"}}
+      ]
+    },
+    {
+      "id":"P1012-finite-iteration-shape",
+      "mode":"saturation",
+      "initial":["starting set"],
+      "goals":["top row is reached","corner is reached"],
+      "rules":[
+        {"name":"vertical compact tests","if":["starting set"],"then":"top row is reached"},
+        {"name":"top-row compact test","if":["top row is reached"],"then":"corner is reached"}
+      ]
+    },
+    {
+      "id":"P82-reformulation-cues",
+      "mode":"suggest",
+      "statement":"Given a point-countable network, find finite closed refinements for compact tests without losing point-countability of the assembled network.",
+      "signals":[
+        {"tag":"finite-covers","source":"Reviewed subgoal: finite closed refinement for each compact test"},
+        {"tag":"point-countability","source":"Reviewed subgoal: one fixed point-countable family for all tests"}
+      ]
+    },
+    {
+      "id":"P83-counterexample-cues",
+      "mode":"suggest",
+      "statement":"Test a candidate counterexample to the assertion that a Fréchet space with a point-countable k-network and no closed uncountable sequential fan admits a point-countable cs* network.",
+      "signals":[
+        {"tag":"universal-claim","source":"P83, Liu–Tanaka Problem 2"},
+        {"tag":"counterexample-target","source":"Reviewed attack direction: preserve both hypotheses and negate cs* network existence"}
+      ]
+    }
+  ]
+}
