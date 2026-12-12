@@ -1,0 +1,1150 @@
+{
+  "schema": "bridge-explanation.v1",
+  "original": "commonWitness(A,B)",
+  "cases": [
+    {
+      "goal": {
+        "pred": "commonWitness",
+        "args": [
+          "A",
+          "B"
+        ],
+        "sorts": [
+          "set",
+          "set"
+        ],
+        "repr": "commonWitness(A,B)"
+      },
+      "premises": [
+        {
+          "pred": "eachWitness",
+          "args": [
+            "A",
+            "B"
+          ],
+          "sorts": [
+            "set",
+            "set"
+          ],
+          "repr": "eachWitness(A,B)",
+          "negative": false
+        }
+      ],
+      "direction": "forward",
+      "alternative": 1,
+      "routes": [
+        {
+          "classification": "research-hypothesis",
+          "score": 997,
+          "steps": [
+            {
+              "id": "recoverPair@[[\"$a\",\"A\"],[\"$b\",\"B\"]]",
+              "hyps": [
+                "eachWitness(A,B)",
+                "subset(A,B)"
+              ],
+              "out": "commonWitness(A,B)",
+              "source": "research/next/Repair.lean#recoverPair",
+              "evidence": "explicit conditional lemma; replay separately",
+              "declaration": "recoverPair",
+              "revision": null,
+              "parameters": {
+                "$a": "set",
+                "$b": "set"
+              },
+              "signature": {
+                "inputs": [
+                  "eachWitness($a,$b)",
+                  "subset($a,$b)"
+                ],
+                "output": "commonWitness($a,$b)"
+              },
+              "substitution": {
+                "$a": "A",
+                "$b": "B"
+              }
+            }
+          ],
+          "discharged": [
+            {
+              "atom": "eachWitness(A,B)",
+              "pred": "eachWitness",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                },
+                {
+                  "name": "B",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            }
+          ],
+          "pending": [
+            {
+              "atom": "subset(A,B)",
+              "pred": "subset",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                },
+                {
+                  "name": "B",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            }
+          ],
+          "first": {
+            "atom": "subset(A,B)",
+            "pred": "subset",
+            "objects": [
+              {
+                "name": "A",
+                "sort": "set"
+              },
+              {
+                "name": "B",
+                "sort": "set"
+              }
+            ],
+            "quantification": "ground in original context",
+            "requires": []
+          },
+          "afterFirst": [
+            "commonWitness(A,B)"
+          ],
+          "remaining": [],
+          "returnsTo": "commonWitness(A,B)",
+          "repairs": [
+            {
+              "available": "eachWitness(A,B)",
+              "needed": "commonWitness(A,B)",
+              "kind": "common",
+              "lost": "uniform witness",
+              "add": "intersect the admissible witness sets before choosing",
+              "recover": "apply both tests to the selected witness",
+              "classification": "research-hypothesis",
+              "scope": "finite incidence only",
+              "limit": 2,
+              "universe": "two unary predicates A,B",
+              "status": "checked",
+              "packet": {
+                "schema": "bridge-incidence.v1",
+                "points": [
+                  "0",
+                  "1"
+                ],
+                "rows": [
+                  {
+                    "id": "A",
+                    "actual": [
+                      "0"
+                    ]
+                  },
+                  {
+                    "id": "B",
+                    "actual": [
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              "minimumUniverse": 2
+            }
+          ]
+        },
+        {
+          "classification": "research-hypothesis",
+          "score": 2001,
+          "steps": [
+            {
+              "id": "recoverCommon@[[\"$a\",\"A\"],[\"$b\",\"B\"]]",
+              "hyps": [
+                "nonempty(A)",
+                "subset(A,B)"
+              ],
+              "out": "commonWitness(A,B)",
+              "source": "research/next/Repair.lean#recoverCommon",
+              "evidence": "explicit conditional lemma; replay separately",
+              "declaration": "recoverCommon",
+              "revision": null,
+              "parameters": {
+                "$a": "set",
+                "$b": "set"
+              },
+              "signature": {
+                "inputs": [
+                  "nonempty($a)",
+                  "subset($a,$b)"
+                ],
+                "output": "commonWitness($a,$b)"
+              },
+              "substitution": {
+                "$a": "A",
+                "$b": "B"
+              }
+            }
+          ],
+          "discharged": [],
+          "pending": [
+            {
+              "atom": "nonempty(A)",
+              "pred": "nonempty",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            },
+            {
+              "atom": "subset(A,B)",
+              "pred": "subset",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                },
+                {
+                  "name": "B",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            }
+          ],
+          "first": {
+            "atom": "nonempty(A)",
+            "pred": "nonempty",
+            "objects": [
+              {
+                "name": "A",
+                "sort": "set"
+              }
+            ],
+            "quantification": "ground in original context",
+            "requires": []
+          },
+          "afterFirst": [],
+          "remaining": [
+            {
+              "atom": "subset(A,B)",
+              "pred": "subset",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                },
+                {
+                  "name": "B",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            }
+          ],
+          "returnsTo": "commonWitness(A,B)",
+          "repairs": [
+            {
+              "available": "eachWitness(A,B)",
+              "needed": "commonWitness(A,B)",
+              "kind": "common",
+              "lost": "uniform witness",
+              "add": "intersect the admissible witness sets before choosing",
+              "recover": "apply both tests to the selected witness",
+              "classification": "research-hypothesis",
+              "scope": "finite incidence only",
+              "limit": 2,
+              "universe": "two unary predicates A,B",
+              "status": "checked",
+              "packet": {
+                "schema": "bridge-incidence.v1",
+                "points": [
+                  "0",
+                  "1"
+                ],
+                "rows": [
+                  {
+                    "id": "A",
+                    "actual": [
+                      "0"
+                    ]
+                  },
+                  {
+                    "id": "B",
+                    "actual": [
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              "minimumUniverse": 2
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "available": "eachWitness(A,B)",
+          "needed": "commonWitness(A,B)",
+          "kind": "common",
+          "lost": "uniform witness",
+          "add": "intersect the admissible witness sets before choosing",
+          "recover": "apply both tests to the selected witness",
+          "classification": "research-hypothesis",
+          "scope": "finite incidence only",
+          "limit": 2,
+          "universe": "two unary predicates A,B",
+          "status": "checked",
+          "packet": {
+            "schema": "bridge-incidence.v1",
+            "points": [
+              "0",
+              "1"
+            ],
+            "rows": [
+              {
+                "id": "A",
+                "actual": [
+                  "0"
+                ]
+              },
+              {
+                "id": "B",
+                "actual": [
+                  "1"
+                ]
+              }
+            ]
+          },
+          "minimumUniverse": 2
+        }
+      ],
+      "classification": "research-hypothesis",
+      "reason": null,
+      "metrics": {
+        "expansions": 7,
+        "examined": 2,
+        "limit": 512,
+        "edges": 2,
+        "derived": 0,
+        "forwardMs": 0.01843100000002096,
+        "searchMs": 1.825963999999999,
+        "firstMs": 1.4902990000000216,
+        "rss": 52834304
+      },
+      "extra": []
+    }
+  ],
+  "parseMs": 0.8875969999999995,
+  "totalMs": 4.6850259999999935
+}
+{
+  "schema": "bridge-explanation.v1",
+  "original": "avoidsClosure(x,C)",
+  "cases": [
+    {
+      "goal": {
+        "pred": "avoidsClosure",
+        "args": [
+          "x",
+          "C"
+        ],
+        "sorts": [
+          "object",
+          "context"
+        ],
+        "repr": "avoidsClosure(x,C)"
+      },
+      "premises": [
+        {
+          "pred": "avoidsPoints",
+          "args": [
+            "x",
+            "C"
+          ],
+          "sorts": [
+            "object",
+            "context"
+          ],
+          "repr": "avoidsPoints(x,C)",
+          "negative": false
+        }
+      ],
+      "direction": "forward",
+      "alternative": 1,
+      "routes": [],
+      "observations": [
+        {
+          "available": "avoidsPoints(x,C)",
+          "needed": "avoidsClosure(x,C)",
+          "kind": "avoid",
+          "lost": "avoidance of all limit points",
+          "add": "prove a closed separator containing the prefix and missing the test point",
+          "recover": "use minimality of closure inside the separator",
+          "classification": "research-hypothesis",
+          "scope": "finite incidence only",
+          "limit": 2,
+          "universe": "indiscrete, distinguished point 0",
+          "status": "checked",
+          "packet": {
+            "schema": "bridge-incidence.v1",
+            "points": [
+              "0",
+              "1"
+            ],
+            "rows": [
+              {
+                "id": "A",
+                "actual": [
+                  "1"
+                ]
+              },
+              {
+                "id": "B",
+                "actual": []
+              }
+            ]
+          },
+          "minimumUniverse": 2
+        }
+      ],
+      "classification": "abstention",
+      "reason": "no grounded route",
+      "metrics": {
+        "expansions": 1,
+        "examined": 0,
+        "limit": 512,
+        "edges": 0,
+        "derived": 0,
+        "forwardMs": 0.011337000000004593,
+        "searchMs": 0.8907969999999992,
+        "firstMs": null,
+        "rss": 53702656
+      },
+      "extra": []
+    }
+  ],
+  "parseMs": 0.6758590000000027,
+  "totalMs": 2.954712999999998
+}
+QUERY: closure insert singleton T1
+mathlib_imported_theorem | Filter.closure_singleton | ∀ {α : Type u_2} (l : Filter α), closure {l} = Set.Ici l | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Filter.lean#L153
+mathlib_imported_theorem | FiniteInter.finiteInterClosure_insert | ∀ {α : Type u_1} {S : Set (Set α)} {A : Set α}, FiniteInter S → ∀ P ∈ FiniteInter.finiteInterClosure (Insert.insert A S), P ∈ S ∨ ∃ Q ∈ S, P = A ∩ Q | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Constructions.lean#L60
+mathlib_imported_theorem | IsCompact.closure_eq_biUnion_closure_singleton | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : R1Space X] {K : Set X}, IsCompact K → closure K = ⋃ x ∈ K, closure {x} | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Basic.lean#L899
+mathlib_imported_theorem | Set.insert_diff_eq_singleton | ∀ {α : Type u} {a : α} {s : Set α}, a ∉ s → Insert.insert a s \ s = {a} | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Insert.lean#L409
+mathlib_imported_theorem | Set.insert_diff_singleton | ∀ {α : Type u} {a : α} {s : Set α}, Insert.insert a (s \ {a}) = Insert.insert a s | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Insert.lean#L438
+QUERY: closure countable union closed prefix
+mathlib_imported_theorem | exists_countable_union_perfect_of_isClosed | ∀ {α : Type u_1} [inst : TopologicalSpace α] {C : Set α} [inst_1 : SecondCountableTopology α], IsClosed C → ∃ V D, V.Countable ∧ Perfect D ∧ C = V ∪ D | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Perfect.lean#L195
+mathlib_imported_theorem | EMetric.subset_countable_closure_of_almost_dense_set | ∀ {α : Type u} [inst : PseudoEMetricSpace α] (s : Set α), (∀ ε > 0, ∃ t, t.Countable ∧ s ⊆ ⋃ x ∈ t, EMetric.closedBall x ε) → ∃ t ⊆ s, t.Countable ∧ s ⊆ closure t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/EMetricSpace/Defs.lean#L508
+mathlib_imported_theorem | IsGδ.dense_biUnion_interior_of_closed | ∀ {X : Type u_1} {α : Type u_2} [inst : TopologicalSpace X] [inst_1 : BaireSpace X] {t : Set α} {s : Set X}, IsGδ s → Dense s → t.Countable → ∀ {f : α → Set X}, (∀ i ∈ t, IsClosed (f i)) → s ⊆ ⋃ i ∈ t, f i → Dense (⋃ i ∈ t, interior (f i)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/Lemmas.lean#L130
+mathlib_imported_theorem | IsGδ.dense_iUnion_interior_of_closed | ∀ {X : Type u_1} {ι : Sort u_3} [inst : TopologicalSpace X] [inst_1 : BaireSpace X] [inst_2 : Countable ι] {s : Set X}, IsGδ s → Dense s → ∀ {f : ι → Set X}, (∀ (i : ι), IsClosed (f i)) → s ⊆ ⋃ i, f i → Dense (⋃ i, interior (f i)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/Lemmas.lean#L113
+mathlib_imported_theorem | IsGδ.dense_sUnion_interior_of_closed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : BaireSpace X] {T : Set (Set X)} {s : Set X}, IsGδ s → Dense s → T.Countable → (∀ t ∈ T, IsClosed t) → s ⊆ ⋃₀ T → Dense (⋃ t ∈ T, interior t) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/Lemmas.lean#L139
+QUERY: closure_iUnion
+mathlib_imported_theorem | LocallyFinite.closure_iUnion | ∀ {ι : Type u_1} {X : Type u_4} [inst : TopologicalSpace X] {f : ι → Set X}, LocallyFinite f → closure (⋃ i, f i) = ⋃ i, closure (f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/LocallyFinite.lean#L112
+mathlib_imported_theorem | LowerAdjoint.closure_iUnion_closure | ∀ {α : Type u_1} {ι : Sort u_2} {β : Type u_4} [inst : SetLike α β] (l : LowerAdjoint SetLike.coe) (f : ι → α), l.toFun (⋃ i, ↑(l.toFun ↑(f i))) = l.toFun (⋃ i, ↑(f i)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Closure.lean#L481
+mathlib_imported_theorem | closure_iUnion | ∀ {ι : Sort u_1} {α : Type u_3} [inst : TopologicalSpace α] [inst_1 : AlexandrovDiscrete α] (f : ι → Set α), closure (⋃ i, f i) = ⋃ i, closure (f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/AlexandrovDiscrete.lean#L107
+mathlib_imported_theorem | closure_iUnion_of_finite | ∀ {X : Type u} [inst : TopologicalSpace X] {ι : Sort v} [inst_1 : Finite ι] (f : ι → Set X), closure (⋃ i, f i) = ⋃ i, closure (f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Closure.lean#L262
+mathlib_imported_theorem | exists_iUnion_eq_closure_subset | ∀ {ι : Type u_1} {X : Type u_2} [inst : TopologicalSpace X] {u : ι → Set X} [inst_1 : NormalSpace X], (∀ (i : ι), IsOpen (u i)) → (∀ (x : X), {i | x ∈ u i}.Finite) → ⋃ i, u i = Set.univ → ∃ v, Set.iUnion v = Set.univ ∧ (∀ (i : ι), IsOpen (v i)) ∧ ∀ (i : ι), closure (v i) ⊆ u i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/ShrinkingLemma.lean#L237
+QUERY: closure_insert
+mathlib_imported_theorem | FiniteInter.finiteInterClosure_insert | ∀ {α : Type u_1} {S : Set (Set α)} {A : Set α}, FiniteInter S → ∀ P ∈ FiniteInter.finiteInterClosure (Insert.insert A S), P ∈ S ∨ ∃ Q ∈ S, P = A ∩ Q | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Constructions.lean#L60
+kernel_audit_matched | DirectSplitting.closure_formula | theorem closure_formula (B : Set M) : @closure M (Natural S) B = Sat (D S) B | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P53/P53RectangularClosure.lean#L45
+kernel_replayed_local | M459M460Recovery.bounded_closure | theorem bounded_closure (f : I → X) (tight : ∀ (s : Set X) (p : X), p ∈ closure s → ∃ a : Set X, a.Countable ∧ a ⊆ s ∧ p ∈ closure a) (bounded : ∀ a : Set X, a.Countable → a ⊆ range f → ∃ i : I, a ⊆ initialSeg f i) (p : X) (hp : p ∈ closure (range f)) : ∃ i : I, p ∈ closure (initialSeg f i) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L19
+kernel_replayed_local | M459M460Recovery.closure_collision | theorem closure_collision (f : I → X) (p : X) (hprefix : ∃ i : I, p ∈ closure (initialSeg f i)) (htail : ∀ i : I, p ∈ closure (tail f i)) : ∃ i : I, p ∈ closure (initialSeg f i) ∩ closure (tail f i) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L31
+kernel_replayed_local | M459M460Recovery.same_closure_boundary | theorem same_closure_boundary {U V : Set X} {p : X} (h : closure U = closure V) (hp : p ∈ V) (hn : p ∉ U) : p ∈ closure U ∩ Uᶜ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L55
+QUERY: IsClosed.iUnion
+mathlib_imported_theorem | IsGδ.dense_iUnion_interior_of_closed | ∀ {X : Type u_1} {ι : Sort u_3} [inst : TopologicalSpace X] [inst_1 : BaireSpace X] [inst_2 : Countable ι] {s : Set X}, IsGδ s → Dense s → ∀ {f : ι → Set X}, (∀ (i : ι), IsClosed (f i)) → s ⊆ ⋃ i, f i → Dense (⋃ i, interior (f i)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Baire/Lemmas.lean#L113
+mathlib_imported_theorem | IsOpen.exists_iUnion_isClosed | ∀ {α : Type u} [inst : PseudoEMetricSpace α] {U : Set α}, IsOpen U → ∃ F, (∀ (n : ℕ), IsClosed (F n)) ∧ (∀ (n : ℕ), F n ⊆ U) ∧ ⋃ n, F n = U ∧ Monotone F | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/HausdorffDistance.lean#L200
+mathlib_imported_theorem | LocallyFinite.isClosed_iUnion | ∀ {ι : Type u_1} {X : Type u_4} [inst : TopologicalSpace X] {f : ι → Set X}, LocallyFinite f → (∀ (i : ι), IsClosed (f i)) → IsClosed (⋃ i, f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/LocallyFinite.lean#L116
+mathlib_imported_theorem | isClosed_iUnion | ∀ {ι : Sort u_1} {α : Type u_3} [inst : TopologicalSpace α] [inst_1 : AlexandrovDiscrete α] {f : ι → Set α}, (∀ (i : ι), IsClosed (f i)) → IsClosed (⋃ i, f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/AlexandrovDiscrete.lean#L73
+mathlib_imported_theorem | isClosed_iUnion_of_finite | ∀ {X : Type u} {ι : Sort v} [inst : TopologicalSpace X] [inst_1 : Finite ι] {s : ι → Set X}, (∀ (i : ι), IsClosed (s i)) → IsClosed (⋃ i, s i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Basic.lean#L176
+QUERY: Disjoint.mono
+mathlib_imported_theorem | Disjoint.mono | ∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α}, a ≤ b → c ≤ d → Disjoint b d → Disjoint a c | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Disjoint.lean#L63
+mathlib_imported_theorem | Disjoint.mono_left | ∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c : α}, a ≤ b → Disjoint b c → Disjoint a c | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Disjoint.lean#L66
+mathlib_imported_theorem | Disjoint.mono_right | ∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c : α}, b ≤ c → Disjoint a c → Disjoint a b | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Disjoint.lean#L69
+mathlib_imported_theorem | Set.PairwiseDisjoint.mono | ∀ {α : Type u_1} {ι : Type u_4} [inst : PartialOrder α] [inst_1 : OrderBot α] {s : Set ι} {f g : ι → α}, s.PairwiseDisjoint f → g ≤ f → s.PairwiseDisjoint g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Pairwise/Basic.lean#L234
+mathlib_imported_theorem | Set.PairwiseDisjoint.mono_on | ∀ {α : Type u_1} {ι : Type u_4} [inst : PartialOrder α] [inst_1 : OrderBot α] {s : Set ι} {f g : ι → α}, s.PairwiseDisjoint f → (∀ ⦃i : ι⦄, i ∈ s → g i ≤ f i) → s.PairwiseDisjoint g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Data/Set/Pairwise/Basic.lean#L231
+QUERY: closure_minimal
+mathlib_imported_theorem | AddSubgroup.topologicalClosure_minimal | ∀ {G : Type w} [inst : TopologicalSpace G] [inst_1 : AddGroup G] [inst_2 : IsTopologicalAddGroup G] (s : AddSubgroup G) {t : AddSubgroup G}, s ≤ t → IsClosed ↑t → s.topologicalClosure ≤ t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/Group/Basic.lean#L619
+mathlib_imported_theorem | AddSubmonoid.topologicalClosure_minimal | ∀ {M : Type u_3} [inst : TopologicalSpace M] [inst_1 : AddMonoid M] [inst_2 : ContinuousAdd M] (s : AddSubmonoid M) {t : AddSubmonoid M}, s ≤ t → IsClosed ↑t → s.topologicalClosure ≤ t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/Monoid.lean#L624
+mathlib_imported_theorem | AddSubsemigroup.topologicalClosure_minimal | ∀ {M : Type u_3} [inst : TopologicalSpace M] [inst_1 : AddSemigroup M] [inst_2 : ContinuousAdd M] (s : AddSubsemigroup M) {t : AddSubsemigroup M}, s ≤ t → IsClosed ↑t → s.topologicalClosure ≤ t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/Monoid.lean#L560
+mathlib_imported_theorem | IsAntichain.minimal_mem_upperClosure_iff_mem | ∀ {α : Type u_1} [inst : PartialOrder α] {s : Set α} {x : α}, IsAntichain (fun x1 x2 => x1 ≤ x2) s → (Minimal (fun x => x ∈ upperClosure s) x ↔ x ∈ s) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/UpperLower/Closure.lean#L269
+mathlib_imported_theorem | NonUnitalStarSubalgebra.topologicalClosure_minimal | ∀ {R : Type u_1} {A : Type u_2} [inst : CommSemiring R] [inst_1 : TopologicalSpace A] [inst_2 : Star A] [inst_3 : NonUnitalSemiring A] [inst_4 : Module R A] [inst_5 : IsTopologicalSemiring A] [inst_6 : ContinuousStar A] [inst_7 : ContinuousConstSMul R A] (s : NonUnitalStarSubalgebra R A) {t : NonUnitalStarSubalgebra R A}, s ≤ t → IsClosed ↑t → s.topologicalClosure ≤ t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.lean#L49
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mcurl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+[36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+[36;1mlean --version[0m
+[36;1mlake update[0m
+[36;1mlake exe cache get[0m
+[36;1mnode research/next/shared.mjs[0m
+[36;1mcat research/next/shared-results.json | tee ../evidence/shared.json[0m
+[36;1mset +e[0m
+[36;1mnode research/BridgeProIntake.mjs --frontier-report ../investigation/research/M460LimitFrontier.lean | tee ../evidence/frontier.json[0m
+[36;1mecho "FRONTIER_EXIT=${PIPESTATUS[0]}"[0m
+[36;1mnode research/BridgeProIntake.mjs --lean-frontier ../investigation/research/M460LimitFrontier.lean 2>&1 | tee ../evidence/frontier.txt[0m
+[36;1mecho "LEAN_FRONTIER_EXIT=${PIPESTATUS[0]}"[0m
+[36;1mnode research/BridgeProIntake.mjs --lean-goal ../investigation/research/M460LimitBoth.lean 2>&1 | tee ../evidence/both.txt[0m
+[36;1mecho "BOTH_EXIT=${PIPESTATUS[0]}"[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+info: downloading installer
+info: downloading https://releases.lean-lang.org/lean4/v4.19.0/lean-4.19.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.19.0
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+info: topology_open_problems: no previous manifest, creating one from scratch
+info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+info: mathlib: checking out revision 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
+info: toolchain not updated; already up-to-date
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '77e08eddc486491d7b9e470926b3dbe50319451a'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '25078369972d295301f5a1e53c3e5850cf6d9d4c'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+info: proofwidgets: checking out revision 'c4919189477c3221e6a204008998b0d724f49904'
+info: aesop: cloning https://github.com/leanprover-community/aesop
+info: aesop: checking out revision '5d50b08dedd7d69b3d9b3176e0d58a23af228884'
+info: Qq: cloning https://github.com/leanprover-community/quote4
+info: Qq: checking out revision 'fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02'
+info: batteries: cloning https://github.com/leanprover-community/batteries
+info: batteries: checking out revision 'f5d04a9c4973d401c8c92500711518f7c656f034'
+info: Cli: cloning https://github.com/leanprover/lean4-cli
+info: Cli: checking out revision '02dbd02bc00ec4916e99b04b2245b30200e200d0'
+info: mathlib: running post-update hooks
+✔ [2/12] Built Cache.Lean
+✔ [3/12] Built Cache.Lean:c.o
+✔ [4/12] Built Cache.IO
+✔ [5/12] Built Cache.Hashing
+✔ [6/12] Built Cache.Requests
+✔ [7/12] Built Cache.Hashing:c.o
+✔ [8/12] Built Cache.Main
+✔ [9/12] Built Cache.IO:c.o
+✔ [10/12] Built Cache.Requests:c.o
+✔ [11/12] Built Cache.Main:c.o
+✔ [12/12] Built cache
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  1.04M 100  1.04M   0      0  5.07M      0                              0
+100  1.04M 100  1.04M   0      0  5.07M      0                              0
+100  1.04M 100  1.04M   0      0  5.07M      0                              0
+
+installing leantar 0.1.15
+Attempting to download 6641 file(s)
+
+Downloaded: 1 file(s) [attempted 1/6641 = 0%]
+Downloaded: 134 file(s) [attempted 134/6641 = 2%]
+Downloaded: 318 file(s) [attempted 318/6641 = 4%]
+Downloaded: 501 file(s) [attempted 501/6641 = 7%]
+Downloaded: 686 file(s) [attempted 686/6641 = 10%]
+Downloaded: 872 file(s) [attempted 872/6641 = 13%]
+Downloaded: 1058 file(s) [attempted 1058/6641 = 15%]
+Downloaded: 1252 file(s) [attempted 1252/6641 = 18%]
+Downloaded: 1437 file(s) [attempted 1437/6641 = 21%]
+Downloaded: 1624 file(s) [attempted 1624/6641 = 24%]
+Downloaded: 1820 file(s) [attempted 1820/6641 = 27%]
+Downloaded: 2011 file(s) [attempted 2011/6641 = 30%]
+Downloaded: 2194 file(s) [attempted 2194/6641 = 33%]
+Downloaded: 2385 file(s) [attempted 2385/6641 = 35%]
+Downloaded: 2578 file(s) [attempted 2578/6641 = 38%]
+Downloaded: 2756 file(s) [attempted 2756/6641 = 41%]
+Downloaded: 2926 file(s) [attempted 2926/6641 = 44%]
+Downloaded: 3094 file(s) [attempted 3094/6641 = 46%]
+Downloaded: 3253 file(s) [attempted 3253/6641 = 48%]
+Downloaded: 3434 file(s) [attempted 3434/6641 = 51%]
+Downloaded: 3627 file(s) [attempted 3627/6641 = 54%]
+Downloaded: 3812 file(s) [attempted 3812/6641 = 57%]
+Downloaded: 3999 file(s) [attempted 3999/6641 = 60%]
+Downloaded: 4191 file(s) [attempted 4191/6641 = 63%]
+Downloaded: 4371 file(s) [attempted 4371/6641 = 65%]
+Downloaded: 4561 file(s) [attempted 4561/6641 = 68%]
+Downloaded: 4752 file(s) [attempted 4752/6641 = 71%]
+Downloaded: 4933 file(s) [attempted 4933/6641 = 74%]
+Downloaded: 5120 file(s) [attempted 5120/6641 = 77%]
+Downloaded: 5307 file(s) [attempted 5307/6641 = 79%]
+Downloaded: 5489 file(s) [attempted 5489/6641 = 82%]
+Downloaded: 5672 file(s) [attempted 5672/6641 = 85%]
+Downloaded: 5861 file(s) [attempted 5861/6641 = 88%]
+Downloaded: 6048 file(s) [attempted 6048/6641 = 91%]
+Downloaded: 6231 file(s) [attempted 6231/6641 = 93%]
+Downloaded: 6413 file(s) [attempted 6413/6641 = 96%]
+Downloaded: 6601 file(s) [attempted 6601/6641 = 99%]
+Downloaded: 6639 file(s) [attempted 6639/6641 = 99%]
+Downloaded: 6641 file(s) [attempted 6641/6641 = 100%] (100% success)
+Decompressing 6641 file(s)
+Unpacked in 20451 ms
+Completed successfully!
+No files to download
+Decompressing 6641 file(s)
+Unpacked in 150 ms
+Completed successfully!
+{
+  "Shared": {
+    "status": 0,
+    "route": {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+          "rule": "Disjoint.mono",
+          "module": "(some Mathlib.Order.Disjoint)",
+          "conclusion": "Disjoint (closure A) (closure B)",
+          "arguments": [
+            "Set X",
+            "CompletePartialOrder.toPartialOrder",
+            "HeytingAlgebra.toOrderBot",
+            "closure A",
+            "U",
+            "closure B",
+            "D",
+            "hp",
+            "closure_minimal ht hD",
+            "hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure B ≤ D",
+          "arguments": [
+            "X",
+            "inst✝",
+            "B",
+            "D",
+            "ht",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 4,
+      "goal": "Disjoint (closure A) (closure B)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.11244"
+        },
+        {
+          "type": "Set X",
+          "name": "A"
+        },
+        {
+          "type": "Set X",
+          "name": "B"
+        },
+        {
+          "type": "Set X",
+          "name": "U"
+        },
+        {
+          "type": "Set X",
+          "name": "D"
+        },
+        {
+          "type": "IsOpen U",
+          "name": "_hU"
+        },
+        {
+          "type": "IsClosed D",
+          "name": "hD"
+        },
+        {
+          "type": "closure A ⊆ U",
+          "name": "hp"
+        },
+        {
+          "type": "B ⊆ D",
+          "name": "ht"
+        },
+        {
+          "type": "Disjoint U D",
+          "name": "hd"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 14,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure B ≤ D\ncase h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nhp : closure A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ closure B ≤ D"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "Disjoint (closure A) (closure B)"
+    },
+    "elapsedMs": 7515.518394
+  },
+  "Missing": {
+    "status": 1,
+    "route": {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+          "rule": "Disjoint.mono",
+          "module": "(some Mathlib.Order.Disjoint)",
+          "conclusion": "Disjoint (closure A) (closure B)",
+          "arguments": [
+            "Set X",
+            "CompletePartialOrder.toPartialOrder",
+            "HeytingAlgebra.toOrderBot",
+            "closure A",
+            "U",
+            "closure B",
+            "D",
+            "?m.91446 _example A B U D _hU hD ht hd",
+            "closure_minimal ht hD",
+            "hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure B ≤ D",
+          "arguments": [
+            "X",
+            "inst✝",
+            "B",
+            "D",
+            "ht",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "closure A ≤ U"
+      ],
+      "localUses": 3,
+      "goal": "Disjoint (closure A) (closure B)",
+      "first": "closure A ≤ U",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.11244"
+        },
+        {
+          "type": "Set X",
+          "name": "A"
+        },
+        {
+          "type": "Set X",
+          "name": "B"
+        },
+        {
+          "type": "Set X",
+          "name": "U"
+        },
+        {
+          "type": "Set X",
+          "name": "D"
+        },
+        {
+          "type": "IsOpen U",
+          "name": "_hU"
+        },
+        {
+          "type": "IsClosed D",
+          "name": "hD"
+        },
+        {
+          "type": "B ⊆ D",
+          "name": "ht"
+        },
+        {
+          "type": "Disjoint U D",
+          "name": "hd"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": false,
+      "attempts": 272,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure A ≤ U\ncase h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ closure A ≤ U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  A ⊆ U\ncase h₁.h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ A ⊆ U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed (LE.le A)\ncase h₁.h₁.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed (LE.le A)"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₁.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed IsClosed"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₁.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed IsClosed"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?c → ?x ≤ ⊥\nwith\n  Set (Set (Set X) → Prop)\ncase h₁.h₁.h₂.h₂.s\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ Set (Set (Set X) → Prop)"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "Disjoint (closure A) (closure B)"
+    },
+    "elapsedMs": 7622.137547
+  },
+  "Weak": {
+    "status": 1,
+    "route": {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+          "rule": "Disjoint.mono",
+          "module": "(some Mathlib.Order.Disjoint)",
+          "conclusion": "Disjoint (closure A) (closure B)",
+          "arguments": [
+            "Set X",
+            "CompletePartialOrder.toPartialOrder",
+            "HeytingAlgebra.toOrderBot",
+            "closure A",
+            "U",
+            "closure B",
+            "D",
+            "closure_minimal _ha (?m.86420 _example A B U D _hU hD _ha ht hd)",
+            "closure_minimal ht hD",
+            "hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure A ≤ U",
+          "arguments": [
+            "X",
+            "inst✝",
+            "A",
+            "U",
+            "_ha",
+            "?m.86420 _example A B U D _hU hD _ha ht hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure B ≤ D",
+          "arguments": [
+            "X",
+            "inst✝",
+            "B",
+            "D",
+            "ht",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "IsClosed U"
+      ],
+      "localUses": 4,
+      "goal": "Disjoint (closure A) (closure B)",
+      "first": "IsClosed U",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.11244"
+        },
+        {
+          "type": "Set X",
+          "name": "A"
+        },
+        {
+          "type": "Set X",
+          "name": "B"
+        },
+        {
+          "type": "Set X",
+          "name": "U"
+        },
+        {
+          "type": "Set X",
+          "name": "D"
+        },
+        {
+          "type": "IsOpen U",
+          "name": "_hU"
+        },
+        {
+          "type": "IsClosed D",
+          "name": "hD"
+        },
+        {
+          "type": "A ⊆ U",
+          "name": "_ha"
+        },
+        {
+          "type": "B ⊆ D",
+          "name": "ht"
+        },
+        {
+          "type": "Disjoint U D",
+          "name": "hd"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": false,
+      "attempts": 379,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure A ≤ U\ncase h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ closure A ≤ U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed U\ncase h₁.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed IsClosed"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed IsClosed"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsClosed IsClosed"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?c → ?x ≤ ⊥\nwith\n  Set (Set (Set X) → Prop)\ncase h₁.h₂.h₂.h₂.s\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\n_ha : A ⊆ U\nht : B ⊆ D\nhd : Disjoint U D\n⊢ Set (Set (Set X) → Prop)"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "Disjoint (closure A) (closure B)"
+    },
+    "elapsedMs": 7720.71169
+  },
+  "replay": "'separatedTails' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 7818.7717809999995,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+          "rule": "Disjoint.mono",
+          "module": "(some Mathlib.Order.Disjoint)",
+          "conclusion": "Disjoint (closure (⋃ n, A n)) (closure T)",
+          "arguments": [
+            "Set X",
+            "CompletePartialOrder.toPartialOrder",
+            "HeytingAlgebra.toOrderBot",
+            "closure (⋃ n, A n)",
+            "U",
+            "closure T",
+            "⋂ n, D n",
+            "closure_minimal hpoints (?m.89289 limitCut A D T U hcut hD hT hpoints hd)",
+            "closure_minimal hT hD",
+            "hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure (⋃ n, A n) ≤ U",
+          "arguments": [
+            "X",
+            "inst✝",
+            "⋃ n, A n",
+            "U",
+            "hpoints",
+            "?m.89289 limitCut A D T U hcut hD hT hpoints hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure T ≤ ⋂ n, D n",
+          "arguments": [
+            "X",
+            "inst✝",
+            "T",
+            "⋂ n, D n",
+            "hT",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "IsClosed U"
+      ],
+      "localUses": 4,
+      "goal": "Disjoint (closure (⋃ n, A n)) (closure T)",
+      "first": "IsClosed U",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.11309"
+        },
+        {
+          "type": "ℕ → Set X",
+          "name": "A"
+        },
+        {
+          "type": "ℕ → Set X",
+          "name": "D"
+        },
+        {
+          "type": "Set X",
+          "name": "T"
+        },
+        {
+          "type": "Set X",
+          "name": "U"
+        },
+        {
+          "type": "∀ (n : ℕ), Disjoint (closure (A n)) (D n)",
+          "name": "hcut"
+        },
+        {
+          "type": "IsClosed (⋂ n, D n)",
+          "name": "hD"
+        },
+        {
+          "type": "T ⊆ ⋂ n, D n",
+          "name": "hT"
+        },
+        {
+          "type": "⋃ n, A n ⊆ U",
+          "name": "hpoints"
+        },
+        {
+          "type": "Disjoint U (⋂ n, D n)",
+          "name": "hd"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": false,
+      "attempts": 379,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure (⋃ n, A n) ≤ U\ncase h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoi"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed U\ncase h₁.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ IsClosed U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ I"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D "
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?c → ?x ≤ ⊥\nwith\n  Set (Set (Set X) → Prop)\ncase h₁.h₂.h₂.h₂.s\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Dis"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "Disjoint (closure (⋃ n, A n)) (closure T)"
+    }
+  ],
+  "diagnostics": [
+    {
+      "category": "elaboration",
+      "message": "/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:8:12: error: frontier abstained; budget=false; diagnostics=[]"
+    }
+  ],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:8:12: error: frontier abstained; budget=false; diagnostics=[]\n/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:17:12: error: BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c\",\"rule\":\"Disjoint.mono\",\"module\":\"(some Mathlib.Order.Disjoint)\",\"conclusion\":\"Disjoint (closure (⋃ n, A n)) (closure T)\",\"arguments\":[\"Set X\",\"CompletePartialOrder.toPartialOrder\",\"HeytingAlgebra.toOrderBot\",\"closure (⋃ n, A n)\",\"U\",\"closure T\",\"⋂ n, D n\",\"closure_minimal hpoints (?m.89289 limitCut A D T U hcut hD hT hpoints hd)\",\"closure_minimal hT hD\",\"hd\"]},{\"signature\":\"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t\",\"rule\":\"closure_minimal\",\"module\":\"(some Mathlib.Topology.Closure)\",\"conclusion\":\"closure (⋃ n, A n) ≤ U\",\"arguments\":[\"X\",\"inst✝\",\"⋃ n, A n\",\"U\",\"hpoints\",\"?m.89289 limitCut A D T U hcut hD hT hpoints hd\"]},{\"signature\":\"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t\",\"rule\":\"closure_minimal\",\"module\":\"(some Mathlib.Topology.Closure)\",\"conclusion\":\"closure T ≤ ⋂ n, D n\",\"arguments\":[\"X\",\"inst✝\",\"T\",\"⋂ n, D n\",\"hT\",\"hD\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[\"IsClosed U\"],\"localUses\":4,\"goal\":\"Disjoint (closure (⋃ n, A n)) (closure T)\",\"first\":\"IsClosed U\",\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.11309\"},{\"type\":\"ℕ → Set X\",\"name\":\"A\"},{\"type\":\"ℕ → Set X\",\"name\":\"D\"},{\"type\":\"Set X\",\"name\":\"T\"},{\"type\":\"Set X\",\"name\":\"U\"},{\"type\":\"∀ (n : ℕ), Disjoint (closure (A n)) (D n)\",\"name\":\"hcut\"},{\"type\":\"IsClosed (⋂ n, D n)\",\"name\":\"hD\"},{\"type\":\"T ⊆ ⋂ n, D n\",\"name\":\"hT\"},{\"type\":\"⋃ n, A n ⊆ U\",\"name\":\"hpoints\"},{\"type\":\"Disjoint U (⋂ n, D n)\",\"name\":\"hd\"}],\"classification\":\"research-hypothesis\",\"budgetReached\":false,\"attempts\":379,\"applicationDiagnostics\":[\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\\nwith\\n  closure (⋃ n, A n) ≤ U\\ncase h₁\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoi\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed U\\ncase h₁.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n⊢ IsClosed U\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n⊢ I\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D \",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ?c → ?x ≤ ⊥\\nwith\\n  Set (Set (Set X) → Prop)\\ncase h₁.h₂.h₂.h₂.s\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Dis\"]}\n'successorCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'limitCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}
+FRONTIER_EXIT=1
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:8:12: error: frontier abstained; budget=false; diagnostics=[]
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:17:12: error: BRIDGE_JSON {"steps":[{"signature":"∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c","rule":"Disjoint.mono","module":"(some Mathlib.Order.Disjoint)","conclusion":"Disjoint (closure (⋃ n, A n)) (closure T)","arguments":["Set X","CompletePartialOrder.toPartialOrder","HeytingAlgebra.toOrderBot","closure (⋃ n, A n)","U","closure T","⋂ n, D n","closure_minimal hpoints (?m.89289 limitCut A D T U hcut hD hT hpoints hd)","closure_minimal hT hD","hd"]},{"signature":"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t","rule":"closure_minimal","module":"(some Mathlib.Topology.Closure)","conclusion":"closure (⋃ n, A n) ≤ U","arguments":["X","inst✝","⋃ n, A n","U","hpoints","?m.89289 limitCut A D T U hcut hD hT hpoints hd"]},{"signature":"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t","rule":"closure_minimal","module":"(some Mathlib.Topology.Closure)","conclusion":"closure T ≤ ⋂ n, D n","arguments":["X","inst✝","T","⋂ n, D n","hT","hD"]}],"schema":"lean-frontier.v1","pending":["IsClosed U"],"localUses":4,"goal":"Disjoint (closure (⋃ n, A n)) (closure T)","first":"IsClosed U","context":[{"type":"Type u_1","name":"X"},{"type":"TopologicalSpace X","name":"inst._@._stdin._hyg.11309"},{"type":"ℕ → Set X","name":"A"},{"type":"ℕ → Set X","name":"D"},{"type":"Set X","name":"T"},{"type":"Set X","name":"U"},{"type":"∀ (n : ℕ), Disjoint (closure (A n)) (D n)","name":"hcut"},{"type":"IsClosed (⋂ n, D n)","name":"hD"},{"type":"T ⊆ ⋂ n, D n","name":"hT"},{"type":"⋃ n, A n ⊆ U","name":"hpoints"},{"type":"Disjoint U (⋂ n, D n)","name":"hd"}],"classification":"research-hypothesis","budgetReached":false,"attempts":379,"applicationDiagnostics":["Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure (⋃ n, A n) ≤ U\ncase h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoi","Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed U\ncase h₁.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ IsClosed U","Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ I","Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n","Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D ","Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?c → ?x ≤ ⊥\nwith\n  Set (Set (Set X) → Prop)\ncase h₁.h₂.h₂.h₂.s\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Dis"]}
+'successorCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'limitCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+LEAN_FRONTIER_EXIT=1
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:8:13: error: unknown tactic
+Try this: refine ?_
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:7:47: error: unsolved goals
+X : Type u_1
+inst✝¹ : TopologicalSpace X
+inst✝ : T1Space X
+A D U : Set X
+x p : X
+hprev : Disjoint (closure A) D
+hD : IsClosed D
+hU : IsOpen U
+hx : x ∈ U
+hp : p ∈ D
+hpu : p ∉ U
+⊢ Disjoint (closure (insert x A)) (D \ U)
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:17:13: error: unknown tactic
+Try this: refine ?_
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:16:49: error: unsolved goals
+X : Type u_1
+inst✝ : TopologicalSpace X
+A D : ℕ → Set X
+T U : Set X
+hcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)
+hD : IsClosed (⋂ n, D n)
+hT : T ⊆ ⋂ n, D n
+hpoints : ⋃ n, A n ⊆ U
+hd : Disjoint U (⋂ n, D n)
+⊢ Disjoint (closure (⋃ n, A n)) (closure T)
+'successorCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'limitCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+BOTH_EXIT=1
