@@ -89,9 +89,35 @@
     },
     "variableRankContinuation": {
       "file": "research/P92-variable-rank-incidence.md",
-      "status": "partial; exact and conditional written theorems; Lean audits pending",
+      "status": "partial; 15 new named Lean reports pass; exact general rank and compact ambient weak-character equivalences; compact answer conditional under PFA",
       "toolTrace": "research/P92-ReformulationTrace.json",
-      "toolRun": 49009521140
+      "toolRun": 49009521140,
+      "audit": [
+        {
+          "module": "VariableRankRecovery",
+          "sha": "678c57806a756cc0419eb224ae27445b6bd91920",
+          "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+          "run": 49011350779,
+          "job": 150751170090,
+          "count": 5
+        },
+        {
+          "module": "CompactFiberStationarity",
+          "sha": "d27eddfa03bcb13835c71d0a3ab57be5feb023a9",
+          "blob": "35a3de50513596e41d7976cfe92ed342bae463f1",
+          "run": 49012201880,
+          "job": 150753912401,
+          "count": 4
+        },
+        {
+          "module": "BaireIncidenceRecovery",
+          "sha": "e2140b7784ad25c7d0d9f8671067a347e54fe788",
+          "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+          "run": 49012254640,
+          "job": 150754087204,
+          "count": 6
+        }
+      ]
     }
   },
   {

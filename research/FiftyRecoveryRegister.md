@@ -132,3 +132,7 @@ P42 [shell and incidence](P42-sharp-shells.md), P92 [finite rank and compact obs
 [New proofs and conditional PFA compact answer](P92-variable-rank-incidence.md); [actual opt-in finite controls](P92-ReformulationTrace.json). [P86 reserve trajectory proof](P86-trajectory-codes.md). Both remain partial at the original scope. Exact new Lean audits pending; no main or counter update.
 
 The compact-source route now also has an exact ambient weak-character criterion in section G, not just a relative point mark. Its dedicated Lean audit is pending at the time of this entry.
+
+### Verified P92 continuation audits
+
+All 15 named reports passed (5 variable ranks, 6 Baire incidence, 4 compact stationarity); exact source SHAs and blob hashes in [section H](P92-variable-rank-incidence.md#h-exact-audit-evidence-completed). P92 and P86 remain partial. No main/counter changes.

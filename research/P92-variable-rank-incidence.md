@@ -150,3 +150,16 @@ A more concrete test of the open-map condition: collapsing any closed F to a poi
 New Lean target CompactFiberStationarity.lean proves the actual subsequence recovery lemma (section A's range/subsequence distinction when the limit is absent), stationary_iff_hit, compact_closed_nested_cofinal and compact_fiber_weak_character_iff with the actual weak-base definition and compactness. The rank-envelope equivalence and published obstruction above are written. The latter is conditional, not a ZFC counterexample.
 
 **Updated first missing compact lemma:** prove that a fiber of an open continuous surjection from a compact Hausdorff WFC space has countable weak character in the ambient source; equivalently construct countably many variable-rank closed envelopes whose intersection is exactly the fiber. If this fails, an actual compact open/closed map with such a fiber is a counterexample to P92, by the exact theorem. This is now an alternative to attempting a fixed finite transversal or a relative G_delta point.
+
+
+## H. Exact audit evidence (completed)
+
+All 15 named declarations across the three new modules passed the pinned Lean/mathlib compiler with warnings as errors and exact named axiom allowlists. Only propext, Classical.choice and Quot.sound occur. The initial failed runs were elaboration or strict linter errors; no mathematical premise was added or audit weakened in the fixes. The source blobs below were verified unchanged at the current checkpoint.
+
+| Module | Exact source SHA | Source blob | Named reports | Exact audit |
+|---|---|---|---:|---|
+| VariableRankRecovery | `678c57806a756cc0419eb224ae27445b6bd91920` | `6ea0fe4b958da46f93198e83a062cd51612ce7ff` | 5 | [49011350779](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49011350779/job/150751170090) |
+| CompactFiberStationarity | `d27eddfa03bcb13835c71d0a3ab57be5feb023a9` | `35a3de50513596e41d7976cfe92ed342bae463f1` | 4 | [49012201880](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49012201880/job/150753912401) |
+| BaireIncidenceRecovery | `e2140b7784ad25c7d0d9f8671067a347e54fe788` | `7956f1c0bd307931357f6040d4f8774cee506375` | 6 | [49012254640](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49012254640/job/150754087204) |
+
+VariableRankRecovery certifies actual arbitrary-rank incidence, closed range lifts, the entire weak-base open-set recovery, both directions of the countably cofinal rank characterization, and the dominated-support theorem. BaireIncidenceRecovery certifies all six declarations including the actual open-map localized lift, Baire local cofinality and full conditional weak-base conclusion. CompactFiberStationarity certifies actual subsequence recovery, both directions of stationarity versus sequence hits, compact closed-set cofinality and both directions of the compact-source fiber weak-character characterization. The written PFA transfer, category-generalization, compact rank-envelope equivalence, same-map realization, and counterexamples are not claimed wholly formalized. P86 reserve is written only. No new original-scope ZFC closure; no main promotion.
