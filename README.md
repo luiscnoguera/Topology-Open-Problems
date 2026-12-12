@@ -2,11 +2,11 @@
 
 We solve problems from *Open Problems in Topology II* and reuse proof tools across the book.
 
-**Book-wide progress · census in progress**
+**Volume II progress · 1,613 numbered items in the complete prepublication**
 
-🟩 **22** project resolutions recorded · 🟪 **23** additional external decisions recorded · 🟦 **Pending**: full question and status census
+![Progress: 23 project resolutions, 23 external decisions, and 1,567 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
-<sub>These counts are documented in the two solution indexes, with shared entries counted once. Book-wide percentages will be reported only after the [complete question inventory and status audit](PROBLEMS.md).</sub>
+<sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
 ## Our solutions
 
