@@ -62,4 +62,4 @@ jobs:
           while IFS= read -r -d '' file; do
             lake env lean -DwarningAsError=true "$file" | tee derived-audit.txt
             if grep -E 'sorryAx|declaration uses .sorry.' derived-audit.txt; then exit 1; fi
-          done < <(find solved -name '*.lean' ! -path 'solved/P1004/P1004.lean' -print0)
+          done < <(find solved research/P1144TimeSeams.lean -name '*.lean' ! -path 'solved/P1004/P1004.lean' -print0)
