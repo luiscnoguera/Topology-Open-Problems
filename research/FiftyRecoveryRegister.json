@@ -156,7 +156,7 @@
     },
     "closedSliceContinuation": {
       "file": "research/P92-closed-slice-recovery.md",
-      "status": "partial; five reports passed, selection and contact audits pending",
+      "status": "partial; 12 new named mathematical Lean declarations and 2 independent guided term replays pass; no general ZFC closure",
       "detectorSHA": "dd9b452a46879e386812957fa04b52b9cfdd921f",
       "detectorRuns": [
         49016683160,
@@ -166,9 +166,34 @@
         {
           "module": "ClosedSliceRecovery",
           "sha": "86d11d61ebdb8f66ec5dc8e5a286f909f9659849",
+          "blob": "9aaab6e56ae167e8623158f3424e757e6545ba41",
           "run": 49017316616,
           "job": 150770390647,
           "count": 5
+        },
+        {
+          "module": "SliceSelection",
+          "sha": "cbfc06046a876e9ab576d78c929ccdfc919a4fbd",
+          "blob": "fb34ebe1967f8abe9ba8e381b5381b6083cb35a2",
+          "run": 49017685391,
+          "job": 150771584338,
+          "count": 3
+        },
+        {
+          "module": "FiberContactRecovery",
+          "sha": "c40b2b4cd5cc113eb2fc99cd2143fe93066a3225",
+          "blob": "a2af9086bec4251abc8a69a9c1fb9d3b8ae03dc7",
+          "run": 49018264953,
+          "job": 150773461899,
+          "count": 4
+        },
+        {
+          "module": "P92SliceGuidedTerms",
+          "sha": "c40b2b4cd5cc113eb2fc99cd2143fe93066a3225",
+          "blob": "bfc355325ee4a24890bc86efdb29da895262412a",
+          "run": 49018264953,
+          "job": 150773461899,
+          "count": 2
         }
       ]
     }

@@ -143,4 +143,4 @@ All 15 named reports passed (5 variable ranks, 6 Baire incidence, 4 compact stat
 
 ## P92 closed-slice continuation
 
-[New proofs, counterexamples, and detector evidence](P92-closed-slice-recovery.md). Compact variant remains partial. No promotion. Five named declarations passed; selection/contact modules under audit.
+[New proofs, counterexamples, and detector evidence](P92-closed-slice-recovery.md). Compact variant remains partial. No promotion. All 12 mathematical declarations passed; 2 guided terms independently replayed. See exact completed audits in manuscript.
