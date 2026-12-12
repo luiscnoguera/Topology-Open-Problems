@@ -27,6 +27,8 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. |
 | [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. |
 
+| [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
+
 ## Solutions from the literature
 
 
@@ -81,6 +83,12 @@ The proof reuses the distinction between one step and full closure illustrated b
 | Transfer | Output and limitation |
 |---|---|
 | [P29: nested closed-cell containment](solved/P29/README.md) and [P18: split-order witnesses](solved/P18/README.md), together with Duke–Lutzer's published compact interval model → [P23](solved/P23/README.md) | A Scott domain for any dense Euclidean Gδ subset of the real line in the lower-limit topology. The rank-retention bridge is [verified in Lean](solved/P23/P23RankedSplit.lean). The construction of right-interpolating endpoint sets and the Scott topology bridge are written proofs. It does not imply arbitrary Gδ heredity of Scott-domain representability. |
+
+### Ranked closed strata and tangent-score recovery
+
+For a boundary coordinate $y$ and an upper-half-plane point $(u,v)$, use the score $s_y=((u-y)^2+v^2)/(2v)$. The tangent neighborhood test is $s_y<r$. Increasing closed strata subordinate to arbitrary positive radii are exactly the Δ-set property. A square-distance height budget excludes earlier strata, a stagewise local height floor prevents boundary accumulation, and finitely many exceptional stages can be combined with a uniform tail bound. Dyadic bins ensure interior local finiteness; controlled relative perturbation preserves boundary avoidance when selecting from an arbitrary dense set.
+
+[P23 ranked separation and P54–P55 countable compression → P49](solved/P49/README.md): [seven verified score and recovery lemmas](solved/P49/P49TangentCompression.lean); the full geometric reconstruction is written. The branch-cylinder analogue for almost-disjoint families is not a solution of the general Ψ-space question.
 
 [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md)
 

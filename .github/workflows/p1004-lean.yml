@@ -84,6 +84,22 @@ jobs:
               assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
           print("All seven sequential-transfer declarations audited.")
           PY
+      - name: Certify P49 tangent-score recovery on checked-out SHA
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object solved/P49/P49TangentCompression.lean
+          lake env lean -DwarningAsError=true solved/P49/P49TangentCompression.lean | tee p49-audit.log
+          python - <<'PY'
+          import re
+          s=open('p49-audit.log').read()
+          for name in "small_score hit_score avoid_score local_floor ranked_floor closed_strata perturb_score".split():
+              m=re.search(r"'TangentCompression\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
+          print("All seven P49 bridge declarations audited.")
+          PY
       - name: Finite regression tests and exhaustive abstraction audits
         run: |
           python -m unittest discover -s tests -v

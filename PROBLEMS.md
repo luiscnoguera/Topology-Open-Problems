@@ -216,6 +216,7 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 |---|---|---|
 | P34 | CCC pseudocompact space failing 2-starcompactness | [Dense countably compact subspaces excluded in Lean](solved/derived/RelationalCertificates/README.md); general status unverified |
 | P35 | Pseudocompact group failing 2-starcompactness | Same obstruction; general status unverified |
+| P49 | Chapter 2, printed p. 12, Q12: characterize restricted Niemytzki (a)-spaces | ZFC CHARACTERIZATION — precisely the Δ-set boundaries; [complete written proof and audited tangent-score bridge](solved/P49/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947639865). Priority and independent review pending |
 
 P20: CCC counterexamples excluded in Lean; complete affirmative construction now archived in [P20](solved/P20/README.md).
 
