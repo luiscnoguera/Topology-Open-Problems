@@ -66,6 +66,8 @@
 4. **C4 · Simplicial time allocation (S for parameter coherence only).** Give reference i a consecutive interval of length its barycentric weight times slab length. Zero length deletes a transport and adjacent endpoints compose. This fills parameter faces and preserves common tracks [by bounded splicing](../P1144-splice-continuum.md). At label-dependent weights the resulting map can reverse order.
 5. **C5 · Directed patch selection (S).** Keep an acyclic order and separated incoming supports. Choose caps backwards, extend forwards and use a labelwise path. [Theorem 2](Routing.md) gives actual shared marks. Distinct incoming supports need not be available. Pairwise feasible menus can have empty triple intersection, for example {1,2}, {2,3}, {1,3}.
 
+6. **C6 · Prefix physical transport (S).** Retain one common physical map at the receiving time. Under the singleton-component hypothesis of Theorem 2b, uniform closeness of pivot states forces full-track closeness on late tails. Use backward geometric caps and recursively tighter mismatch goals. This feeds B even on triple intersections. Vertical Lipschitz fibers are connected and large, so the uniform implication cannot hold for arbitrary tails there.
+
 ## D. Whole-image control
 
 1. **D1 · Full-dimensional support functions (= for diameter of filled embedded disks).** Keep observed boundaries. Every directional maximum occurs there by openness. Taking convex hulls gives the same union diameter. Feed the entire cell to C. A bent arc in the plane can leave the hull of its endpoints.
@@ -106,7 +108,7 @@ The entries below apply to **every numbered attempt in the row** at its stated i
 | H1–H5 | I | L | U | L | S | G |
 | I1–I5 | I | L | U | L | S | G |
 | N1–N5 | I | L | U | L | S | G |
-| C1–C3, C5 | I | L | U | L | S | G |
+| C1–C3, C5–C6 | I | L | U | L | S | G |
 | C4 | T | M | U | M | S | G |
 | D1–D6 | I | L | U | L | S | G |
 | E1–E4 | I | M | U | M | S | G |
