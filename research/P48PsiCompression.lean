@@ -29,9 +29,7 @@ def psiTopology : TopologicalSpace (Sum ℕ A) where
     obtain ⟨n,hn⟩ := hF U hU a haU
     exact ⟨n,fun x hx => mem_sUnion.mpr ⟨U,hU,hn hx⟩⟩
 
-local instance : TopologicalSpace (Sum ℕ A) := psiTopology arm
-
-theorem tail_open (a : A) (n : ℕ) : IsOpen (tail arm a n) := by
+theorem tail_open (a : A) (n : ℕ) : @IsOpen (Sum ℕ A) (psiTopology arm) (tail arm a n) := by
   change ∀ b : A, Sum.inr b ∈ tail arm a n → ∃ m, tail arm b m ⊆ tail arm a n
   intro b hb
   rcases hb with hb | ⟨k,_,hk⟩
@@ -40,7 +38,7 @@ theorem tail_open (a : A) (n : ℕ) : IsOpen (tail arm a n) := by
     exact ⟨n,Subset.rfl⟩
   · cases hk
 
-theorem nat_open (k : ℕ) : IsOpen ({Sum.inl k} : Set (Sum ℕ A)) := by
+theorem nat_open (k : ℕ) : @IsOpen (Sum ℕ A) (psiTopology arm) ({Sum.inl k} : Set (Sum ℕ A)) := by
   change ∀ a : A, Sum.inr a ∈ ({Sum.inl k} : Set (Sum ℕ A)) → ∃ n, _
   intro a h
   cases h
@@ -61,8 +59,9 @@ def TailCriterion : Prop :=
     ∀ a, ∃ n, ∀ k ∈ E, k ∈ arm a → k < n
 
 theorem closedDiscrete_iff (E : Set ℕ) :
-    ClosedDiscrete (Sum.inl '' E : Set (Sum ℕ A)) ↔
+    @ClosedDiscrete (Sum ℕ A) (psiTopology arm) (Sum.inl '' E) ↔
     ∀ a, ∃ n, ∀ k ∈ E, k ∈ arm a → k < n := by
+  letI : TopologicalSpace (Sum ℕ A) := psiTopology arm
   constructor
   · intro h a
     obtain ⟨V,hV,ha,hsub⟩ := h (Sum.inr a)
@@ -88,7 +87,8 @@ theorem closedDiscrete_iff (E : Set ℕ) :
         exact False.elim ((not_lt_of_ge hln) (hn k hk hl))
 
 theorem dense_nat (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
-    Dense (range (Sum.inl : ℕ → Sum ℕ A)) := by
+    @Dense (Sum ℕ A) (psiTopology arm) (range (Sum.inl : ℕ → Sum ℕ A)) := by
+  letI : TopologicalSpace (Sum ℕ A) := psiTopology arm
   intro x
   apply mem_closure_iff.mpr
   intro U hU hx
@@ -100,8 +100,9 @@ theorem dense_nat (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
     obtain ⟨k,hk,hkn⟩ := hinf a n
     exact ⟨Sum.inl k,hn (Or.inr ⟨k,⟨hk,hkn⟩,rfl⟩),⟨k,rfl⟩⟩
 
-theorem dense_contains_nat (D : Set (Sum ℕ A)) (hD : Dense D) (k : ℕ) :
+theorem dense_contains_nat (D : Set (Sum ℕ A)) (hD : @Dense (Sum ℕ A) (psiTopology arm) D) (k : ℕ) :
     Sum.inl k ∈ D := by
+  letI : TopologicalSpace (Sum ℕ A) := psiTopology arm
   have h := mem_closure_iff.mp (hD (Sum.inl k)) _ (nat_open arm k) rfl
   obtain ⟨x,hx,hxD⟩ := h
   have he : x = Sum.inl k := hx
@@ -112,6 +113,7 @@ uncovered isolated points. Almost disjointness is needed for Hausdorffness,
 not for the equivalence. -/
 theorem propertyA_iff_tail (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
     @PropertyA (Sum ℕ A) (psiTopology arm) ↔ TailCriterion arm := by
+  letI : TopologicalSpace (Sum ℕ A) := psiTopology arm
   classical
   constructor
   · intro h cut
@@ -137,7 +139,7 @@ theorem propertyA_iff_tail (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
       · intro hx
         obtain ⟨k,rfl⟩ := hF hx
         exact ⟨k,hx,rfl⟩
-    refine ⟨E,?_,(closedDiscrete_iff arm E).mp (he ▸ hcd)⟩
+    refine ⟨E,?_,(closedDiscrete_iff arm E).mp (by rw [he]; exact hcd)⟩
     intro a
     obtain ⟨V,hV,ha,⟨x,hx,hxF⟩⟩ := hstar (Sum.inr a)
     rcases hV with ⟨b,rfl⟩ | ⟨k,rfl⟩
@@ -161,6 +163,7 @@ theorem propertyA_iff_tail (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
     have hcut : ∀ a, ∃ n, tail arm a n ⊆ V a := by
       intro a
       have hv := ho (V a) (hVU a)
+      change ∀ b : A, Sum.inr b ∈ V a → ∃ n, tail arm b n ⊆ V a at hv
       exact hv a (haV a)
     choose cut hcut using hcut
     obtain ⟨E,hhit,hfin⟩ := h cut

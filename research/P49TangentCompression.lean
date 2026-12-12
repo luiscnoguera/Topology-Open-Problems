@@ -4,7 +4,7 @@ namespace TangentCompression
 open Set
 abbrev Point := ℝ × ℝ
 
-def score (x : ℝ) (p : Point) : ℝ :=
+noncomputable def score (x : ℝ) (p : Point) : ℝ :=
   ((p.1 - x)^2 + p.2^2) / (2*p.2)
 
 def Near (p q : Point) : Prop :=
@@ -85,11 +85,11 @@ theorem transfer_box_finite (E : Set Point) (f : Point → Point)
       exact div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
     linarith
   have hpx : |p.1| ≤ 3*m := by
-    have hh : |p.1| ≤ |q.1|+|p.1-q.1| := by
+    have hh : |p.1| ≤ |(f p).1|+|p.1-(f p).1| := by
       calc
-        |p.1| = |q.1+(p.1-q.1)| := by ring_nf
+        |p.1| = |(f p).1+(p.1-(f p).1)| := by rw [add_sub_cancel_left]
         _ ≤ _ := abs_add_le _ _
-    have hsym : |p.1-q.1| = |q.1-p.1| := abs_sub_comm _ _
+    have hsym : |p.1-(f p).1| = |(f p).1-p.1| := abs_sub_comm _ _
     rw [hsym] at hh
     linarith
   exact ⟨hpx,hpl,by linarith⟩

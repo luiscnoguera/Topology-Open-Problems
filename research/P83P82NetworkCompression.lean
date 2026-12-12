@@ -55,10 +55,11 @@ theorem closed_kNetwork_csStar (P : Set (Set X)) (hP : KNetwork P)
   obtain ⟨V,hVF,hfreq⟩ := hfreq
   have hxV : x ∈ V := by
     by_contra hxV
-    have hev := tendsto_nhds.mp ha Vᶜ (hc V (hF V hVF)).isOpen_compl hxV
-    exact hfreq (hev.mono fun _ h => h)
+    have hev : ∀ᶠ n in atTop, a n ∉ V := tendsto_nhds.mp ha Vᶜ (hc V (hF V hVF)).isOpen_compl hxV
+    exact hfreq hev
   refine ⟨V,hF V hVF,hxV,hFU V hVF,?_⟩
-  by_contra hf
+  apply Classical.byContradiction
+  intro hf
   obtain ⟨m,hm⟩ := eventually_atTop.mp (not_frequently.mp hf)
   exact hfreq (eventually_atTop.mpr ⟨m,fun n hn => hm _ (by omega)⟩)
 
