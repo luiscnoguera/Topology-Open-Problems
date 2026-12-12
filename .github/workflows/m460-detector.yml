@@ -4,7 +4,8 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460Incidence*.json'
+      - 'research/M460PointBridgeGoal.lean'
+      - 'research/M460IncidenceSamePoint.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,9 +18,9 @@ jobs:
           path: investigation
       - uses: actions/checkout@v4
         with:
-          ref: 4be300d2da129fbe94db4cf3f7caf4461adc18f9
+          ref: dd9b452a46879e386812957fa04b52b9cfdd921f
           path: detector
-      - name: Run exact reader and catalogue queries
+      - name: Run directed searches and same-anchor incidence
         working-directory: detector
         shell: bash
         run: |
@@ -27,23 +28,28 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'm460 free sequence tail core negative cover rank' 'occupied support cozero separation sigma compact intermediary' 'clopen separating compact sets zero set Stone space' 'increasing open cover omega one Lindelof compact stages'; do
+          for q in 'cozero separate point from occupied support' 'upper semicontinuous compact valued map compact union' 'decreasing clopen neighborhoods compact carrier finite intersection' 'omega one Lindelof directed open cover uniform stage' 'weak P point ultrafilter closure countable set compact fibers' 'IsCompact.elim_finite_subfamily_closed' 'IsCompact.elim_finite_subcover'; do
             echo "QUERY: $q"
-            python3 research/BookTheoremLibrary/catalog.py --limit 6 "$q"
+            python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
               echo "KIND: $kind"
-              python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 6 "$q"
+              python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 5 "$q"
             done
-          done | tee ../evidence/cozero-search.txt
-          for q in 'IsCompact.elim_finite_subcover' 'compact open cover clopen ideal finite union' 'closed kernel intersection compact set nonempty' 'Set.countable_iUnion' 'countable pseudocharacter singleton code cardinal' 'closed subset hit compact upper semicontinuous'; do
-            echo "FOLLOWUP: $q"
-            python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
-            python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 5 "$q"
-            python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local --limit 5 "$q"
-          done | tee ../evidence/anchor-followup.txt
-          node research/BridgeProIntake.mjs ../investigation/research/M460IncidenceAnchor.json | tee ../evidence/anchor-control.json
+          done | tee ../evidence/point-search.txt
+          node research/BridgeProIntake.mjs ../investigation/research/M460IncidenceSamePoint.json | tee ../evidence/same-point.json
+      - name: Execute trusted local Lean goal
+        working-directory: investigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460PointBridgeGoal.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m460-detector-evidence
+          name: m460-point-detector-evidence
           path: evidence/
