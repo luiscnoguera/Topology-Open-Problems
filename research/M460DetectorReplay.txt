@@ -1,0 +1,339 @@
+Detector run 49010677231, job 150748844515; detector checkout 80f4b809d73e0301768cc7b2772ff6bfe61c3199.
+Timestamp prefixes removed; command/output text retained.
+
+##[group]Run set -euo pipefail
+[36;1mset -euo pipefail[0m
+[36;1mgit rev-parse HEAD[0m
+[36;1mmkdir -p ../evidence[0m
+[36;1mnode research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json[0m
+[36;1mpython3 research/BookTheoremLibrary/catalog.py --kind transfer_card 'm460 cover compact Stone countable' | tee ../evidence/transfer.txt[0m
+[36;1mpython3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local 'm460 residual closure joint test' | tee ../evidence/kernel.txt[0m
+[36;1mi=0[0m
+[36;1mfor q in 'relative pseudocharacter of a closed subset in a compact space' 'finite intersection compact family has empty intersection' 'countable tightness complete accumulation free sequence' 'clopen traces compact separation Boolean algebra cofinality' 'compact closed map projection closed graph upper semicontinuous' 'compact decreasing intersection finite subcover' 'closed compact set disjoint clopen separation'; do[0m
+[36;1m  i=$((i+1))[0m
+[36;1m  echo "QUERY $i: $q"[0m
+[36;1m  python3 research/BookTheoremLibrary/catalog.py --kind mathlib --limit 8 "$q" | tee "../evidence/mathlib-$i.txt"[0m
+[36;1m  python3 research/BookTheoremLibrary/catalog.py --limit 8 "$q" | tee "../evidence/all-$i.txt"[0m
+[36;1mdone[0m
+[36;1mfor i in 1 2; do[0m
+[36;1m  node research/BridgeProIntake.mjs "../investigation/research/M460Incidence$i.json" | tee "../evidence/incidence-$i.json"[0m
+[36;1mdone[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+80f4b809d73e0301768cc7b2772ff6bfe61c3199
+{
+  "state": "unsupported-intake",
+  "reason": "Expected an implication or equivalence; no partial parse",
+  "incidenceAudit": {
+    "state": "finite-control-only",
+    "pattern": "m460",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/84a8ec212de1faa0018f9039da3f214156549f76/research/M460StoneRecovery.md",
+    "next": "In each countable block, require the same label to satisfy every observation in a given finite conjunction of whole-carrier containment and pseudoneighborhood tests.",
+    "control": {
+      "fixture": "research/BridgeIncidenceExamples/M460.json",
+      "actual": {
+        "status": "impossible",
+        "minimumSize": null
+      },
+      "proxy": null,
+      "eachSample": "optimal",
+      "sameWitnessInRow": "impossible",
+      "sampledWitnessMissesActual": [
+        "block-with-two-labels"
+      ]
+    }
+  }
+}
+written_transfer_contract | m460.Stone-whole-carrier | Requires: proper free filter on the integers. Gives: nonempty compact carrier in beta N minus N; membership becomes whole-carrier containment in a clopen. Limit: Intersection is not containment; pairwise incompatible filters yield disjoint carriers. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460StoneRecovery.md#L1
+written_transfer_contract | m460.countable-blocks | Requires: Hausdorff countably tight refinement of whole-carrier observations with omega-one Lindelofness. Gives: disjoint countable witness blocks; conversely a canonical countably tight refinement from that condition. Limit: Countable pseudocharacter is not recovered automatically. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460StoneRecovery.md#L1
+written_transfer_contract | m460.trace-filters | Requires: countable dense isolated trace and filters of traces of neighborhoods. Gives: recover the full extension topology from the closed remainder and its filter assignment. Limit: Retain all hypotheses, including countable pseudocharacter and omega-one Lindelofness. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460FilterExtension.md#L1
+written_transfer_contract | P1144.shear-balance | Requires: local shear perturbations, invariant transverse coordinate, time-dependent saturated cover. Gives: finite vector moment balance gives compatible shear approximation and graph convergence. Limit: The general Filippov problem allows local maps outside this restricted class. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/086cee764c6c015e4e5730769a8c63cb83039146/research/P1144/BalancedShears.md#L1
+written_transfer_contract | P42.weak-Lindelof-shells | Requires: weakly Lindelof space and an arbitrary open cover. Gives: (5/2)-sr-paracompactness by locally finite open layers. Limit: Not a separation example for higher levels. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/P42-sharp-shells.md#L1
+written_transfer_contract | P82.essential-points | Requires: Fréchet metric quotient s-image in the stated book setting; finite minimal label covers. Gives: add only indispensable points, keep point-countability and build the compact-covering metric s-presentation. Limit: The full result is a written solution; Lean coverage concerns core lemmas. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P82-P83/P82-ESSENTIAL.md#L1
+written_transfer_contract | P83.Bernstein-columns | Requires: column construction over a Bernstein set in ZFC. Gives: regular Fréchet counterexample with point-countable k-network, no uncountable sequential fan and no point-countable cs-star network. Limit: The full result is written; the formal audit covers core lemmas. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P82-P83/P83-COLUMNS.md#L1
+written_transfer_contract | P86.punctured-incidence | Requires: one hereditarily closure-preserving layer of closed sets. Gives: its infinite-incidence locus is closed discrete; puncturing it gives compact-finite sets. Limit: The recovered k-network bridge is attributed to Liu; closed punctured layers or the required map do not follow. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/P86-punctured-incidence.md#L1
+written_transfer_contract | P92.relative-fiber-point | Requires: regular Hausdorff weakly first-countable source; continuous open closed surjection; each fiber has a point of countable relative pseudocharacter. Gives: the image is weakly first-countable; countable fibers suffice under the other assumptions. Limit: The original unrestricted problem stays open. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/P92-sharp-incidence.md#L1
+written_transfer_contract | m459.free-closure-collision | Requires: uncountable injective sequence, countable tightness, complete accumulation point. Gives: some initial segment and its tail have intersecting closures. Limit: Limits the free-sequence route but does not itself bound the cardinality of the original space. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.md#L1
+kernel_replayed_local | M459M460Recovery.bounded_closure | theorem bounded_closure (f : I → X) (tight : ∀ (s : Set X) (p : X), p ∈ closure s → ∃ a : Set X, a.Countable ∧ a ⊆ s ∧ p ∈ closure a) (bounded : ∀ a : Set X, a.Countable → a ⊆ range f → ∃ i : I, a ⊆ initialSeg f i) (p : X) (hp : p ∈ closure (range f)) : ∃ i : I, p ∈ closure (initialSeg f i) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L19
+kernel_replayed_local | M459M460Recovery.closure_collision | theorem closure_collision (f : I → X) (p : X) (hprefix : ∃ i : I, p ∈ closure (initialSeg f i)) (htail : ∀ i : I, p ∈ closure (tail f i)) : ∃ i : I, p ∈ closure (initialSeg f i) ∩ closure (tail f i) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L31
+kernel_replayed_local | M459M460Recovery.same_closure_boundary | theorem same_closure_boundary {U V : Set X} {p : X} (h : closure U = closure V) (hp : p ∈ V) (hn : p ∉ U) : p ∈ closure U ∩ Uᶜ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L55
+kernel_replayed_local | M460Stone.whole_fiber_closure | theorem whole_fiber_closure (K : X → Set Y) (s : Set X) (p : X) (hp : p ∈ closure s) (C : Set Y) (hopen : IsOpen {q | K q ⊆ C}) (hC : K p ⊆ C) : ∃ q ∈ s, K q ⊆ C | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L82
+kernel_replayed_local | BridgeIncidence.pointwise_not_joint | theorem pointwise_not_joint : (∀ i : Bool, ∃ p : Bool, p = i) ∧ ¬ (∃ p : Bool, ∀ i : Bool, p = i) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/9ca8d004409921f70c37ca28f565431af1ef030a/research/BridgeIncidenceCertificate.lean#L31
+kernel_replayed_local | IsbellRecovery.outside_test_hits | theorem outside_test_hits (A : Set (Set X)) (hA : ScottFamily A) (g : X → Z) (O : Set Z) (ho : IsOpen (g ⁻¹' O)) (hg : g ∉ Test A O) : ∀ U ∈ A, (U ∩ (g ⁻¹' O)ᶜ).Nonempty | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/IsbellRecovery.lean#L52
+kernel_replayed_local | P1144Repair.joint_window_iff | theorem joint_window_iff : (∃ W, Valid base ok W ∧ ∀ C, cut C → Opens needs W C) ↔ ∃ S, Selection base needs ok cut S | https://github.com/luiscnoguera/Topology-Open-Problems/blob/086cee764c6c015e4e5730769a8c63cb83039146/research/P1144Routing.lean#L151
+kernel_replayed_local | SharpRecovery.closure_subset_star | theorem closure_subset_star (U : Set (Set X)) (ho : ∀ O ∈ U, IsOpen O) (hcov : Covers U) (A : Set X) : closure A ⊆ star U A | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/SharpRecovery.lean#L42
+kernel_replayed_local | SharpRecovery.finite_rank_test_iff | theorem finite_rank_test_iff (B : CountableWeakBase X) (f : X → Y) (F : Finset X) (g : ℕ → Y) : (∃ x ∈ F, x ∈ LiftLimits f g) ↔ ∀ n, ∃ x ∈ F, (f '' B.sets x n ∩ range g).Nonempty | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/SharpRecovery.lean#L138
+kernel_replayed_local | SharpRecovery.finite_rank_test_weak_base | theorem finite_rank_test_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (F : Y → Finset X) (hF : ∀ y x, x ∈ F y → f x = y) (htest : ∀ y (g : ℕ → Y), Tendsto g atTop (𝓝 y) → ∀ n, ∃ x ∈ F y, (f '' B.sets x n ∩ range g).Nonempty) : Nonempty (CountableWeakBase Y) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/SharpRecovery.lean#L172
+kernel_replayed_local | M459M460Recovery.boundary_collision | theorem boundary_collision {A B U : Set X} {p : X} (hU : IsOpen U) (ha : A ⊆ U) (hb : B ⊆ Uᶜ) (hp : p ∈ closure A) (hq : p ∈ closure B) : p ∈ closure U ∩ Uᶜ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L47
+kernel_replayed_local | M459M460Recovery.no_free_tail_point | theorem no_free_tail_point (f : I → X) (p : X) (hfree : ∀ i : I, Disjoint (closure (initialSeg f i)) (closure (tail f i))) (hprefix : ∃ i : I, p ∈ closure (initialSeg f i)) (htail : ∀ i : I, p ∈ closure (tail f i)) : False | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.lean#L38
+QUERY 1: relative pseudocharacter of a closed subset in a compact space
+mathlib_imported_theorem | IsCompact.of_isClosed_subset | ∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, IsCompact s → IsClosed t → t ⊆ s → IsCompact t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L94
+mathlib_imported_theorem | IsSigmaCompact.of_isClosed_subset | ∀ {X : Type u_1} [inst : TopologicalSpace X] {s t : Set X}, IsSigmaCompact t → IsClosed s → s ⊆ t → IsSigmaCompact s | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/SigmaCompact.lean#L84
+mathlib_imported_theorem | exists_subset_nhds_of_compactSpace | ∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] [inst_1 : CompactSpace X] [inst_2 : Nonempty ι] {V : ι → Set X}, Directed (fun x1 x2 => x1 ⊇ x2) V → (∀ (i : ι), IsClosed (V i)) → ∀ {U : Set X}, (∀ x ∈ ⋂ i, V i, U ∈ nhds x) → ∃ i, V i ⊆ U | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L827
+mathlib_imported_theorem | ArzelaAscoli.compactSpace_of_closed_inducing' | ∀ {ι : Type u_1} {X : Type u_2} {α : Type u_3} [inst : TopologicalSpace X] [inst_1 : UniformSpace α] {F : ι → X → α} [inst_2 : TopologicalSpace ι] {𝔖 : Set (Set X)}, (∀ K ∈ 𝔖, IsCompact K) → Topology.IsInducing (⇑(UniformOnFun.ofFun 𝔖) ∘ F) → IsClosed (Set.range (⇑(UniformOnFun.ofFun 𝔖) ∘ F)) → (∀ K ∈ 𝔖, EquicontinuousOn F K) → (∀ K ∈ 𝔖, ∀ x ∈ K, ∃ Q, IsCompact Q ∧ ∀ (i : ι), F i x ∈ Q) → CompactSpace ι | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/UniformSpace/Ascoli.lean#L407
+mathlib_imported_theorem | ArzelaAscoli.compactSpace_of_isClosedEmbedding | ∀ {ι : Type u_1} {X : Type u_2} {α : Type u_3} [inst : TopologicalSpace X] [inst_1 : UniformSpace α] {F : ι → X → α} [inst_2 : TopologicalSpace ι] {𝔖 : Set (Set X)}, (∀ K ∈ 𝔖, IsCompact K) → Topology.IsClosedEmbedding (⇑(UniformOnFun.ofFun 𝔖) ∘ F) → (∀ K ∈ 𝔖, EquicontinuousOn F K) → (∀ K ∈ 𝔖, ∀ x ∈ K, ∃ Q, IsCompact Q ∧ ∀ (i : ι), F i x ∈ Q) → CompactSpace ι | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/UniformSpace/Ascoli.lean#L441
+mathlib_imported_theorem | ProperSpace.of_isCompact_closedBall_of_le | ∀ {α : Type u} [inst : PseudoMetricSpace α] (R : ℝ), (∀ (x : α) (r : ℝ), R ≤ r → IsCompact (Metric.closedBall x r)) → ProperSpace α | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/ProperSpace.lean#L64
+mathlib_imported_theorem | RegularSpace.of_exists_mem_nhds_isClosed_subset | ∀ {X : Type u_1} [inst : TopologicalSpace X], (∀ (x : X), ∀ s ∈ nhds x, ∃ t ∈ nhds x, IsClosed t ∧ t ⊆ s) → RegularSpace X | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Regular.lean#L123
+mathlib_imported_theorem | TopologicalSpace.exists_finite_open_cover_prod_subset_of_mem_nhds_diagonal_of_compact | ∀ {X : Type u_1} [inst : TopologicalSpace X] {S : Set (X × X)} [inst_1 : CompactSpace X], S ∈ nhdsSet (Set.diagonal X) → ∃ t U, TopologicalSpace.IsOpenCover U ∧ ∀ (i : { x // x ∈ t }), ↑(U i) ×ˢ ↑(U i) ⊆ S | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/DisjointCover.lean#L83
+mathlib_imported_theorem | IsCompact.of_isClosed_subset | ∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, IsCompact s → IsClosed t → t ⊆ s → IsCompact t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L94
+mathlib_imported_theorem | IsSigmaCompact.of_isClosed_subset | ∀ {X : Type u_1} [inst : TopologicalSpace X] {s t : Set X}, IsSigmaCompact t → IsClosed s → s ⊆ t → IsSigmaCompact s | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/SigmaCompact.lean#L84
+mathlib_imported_theorem | exists_subset_nhds_of_compactSpace | ∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] [inst_1 : CompactSpace X] [inst_2 : Nonempty ι] {V : ι → Set X}, Directed (fun x1 x2 => x1 ⊇ x2) V → (∀ (i : ι), IsClosed (V i)) → ∀ {U : Set X}, (∀ x ∈ ⋂ i, V i, U ∈ nhds x) → ∃ i, V i ⊆ U | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L827
+lean_source_unverified | CompactApprox.closed_of_step_subset | theorem closed_of_step_subset (h : WeakAC X) (A : Set X) (hA : Step A ⊆ A) : IsClosed A | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P1012/OrdinalPlank.lean#L34
+lean_source_unverified | CompactApprox.closed_of_step_subset | theorem closed_of_step_subset (h : WeakAC X) (A : Set X) (hA : Step A ⊆ A) : IsClosed A | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/CompactApprox/CompactApprox.lean#L34
+lean_source_unverified | CompactApprox.closed_of_step_subset | theorem closed_of_step_subset (h : WeakAC X) (A : Set X) (hA : Step A ⊆ A) : IsClosed A | https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/RankedRules/RankedRules.lean#L34
+mathlib_imported_theorem | ArzelaAscoli.compactSpace_of_closed_inducing' | ∀ {ι : Type u_1} {X : Type u_2} {α : Type u_3} [inst : TopologicalSpace X] [inst_1 : UniformSpace α] {F : ι → X → α} [inst_2 : TopologicalSpace ι] {𝔖 : Set (Set X)}, (∀ K ∈ 𝔖, IsCompact K) → Topology.IsInducing (⇑(UniformOnFun.ofFun 𝔖) ∘ F) → IsClosed (Set.range (⇑(UniformOnFun.ofFun 𝔖) ∘ F)) → (∀ K ∈ 𝔖, EquicontinuousOn F K) → (∀ K ∈ 𝔖, ∀ x ∈ K, ∃ Q, IsCompact Q ∧ ∀ (i : ι), F i x ∈ Q) → CompactSpace ι | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/UniformSpace/Ascoli.lean#L407
+mathlib_imported_theorem | ArzelaAscoli.compactSpace_of_isClosedEmbedding | ∀ {ι : Type u_1} {X : Type u_2} {α : Type u_3} [inst : TopologicalSpace X] [inst_1 : UniformSpace α] {F : ι → X → α} [inst_2 : TopologicalSpace ι] {𝔖 : Set (Set X)}, (∀ K ∈ 𝔖, IsCompact K) → Topology.IsClosedEmbedding (⇑(UniformOnFun.ofFun 𝔖) ∘ F) → (∀ K ∈ 𝔖, EquicontinuousOn F K) → (∀ K ∈ 𝔖, ∀ x ∈ K, ∃ Q, IsCompact Q ∧ ∀ (i : ι), F i x ∈ Q) → CompactSpace ι | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/UniformSpace/Ascoli.lean#L441
+QUERY 2: finite intersection compact family has empty intersection
+mathlib_imported_theorem | BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space | ∀ {ι : Type u} {X : Type v} [inst : TopologicalSpace X] {s : Set X} [inst_1 : LocallyCompactSpace X] [inst_2 : T2Space X], IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → LocallyFinite U → s ⊆ ⋃ i, U i → ∃ f, f.IsSubordinate U ∧ ∀ (i : ι), HasCompactSupport ⇑(f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/PartitionOfUnity.lean#L457
+mathlib_imported_theorem | HasCompactMulSupport.eq_one_or_finiteDimensional | ∀ (𝕜 : Type u) [inst : NontriviallyNormedField 𝕜] {E : Type v} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace 𝕜] {X : Type u_1} [inst_4 : TopologicalSpace X] [inst_5 : One X] [inst_6 : T1Space X] {f : E → X}, HasCompactMulSupport f → Continuous f → f = 1 ∨ FiniteDimensional 𝕜 E | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L469
+mathlib_imported_theorem | HasCompactSupport.eq_zero_or_finiteDimensional | ∀ (𝕜 : Type u) [inst : NontriviallyNormedField 𝕜] {E : Type v} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace 𝕜] {X : Type u_1} [inst_4 : TopologicalSpace X] [inst_5 : Zero X] [inst_6 : T1Space X] {f : E → X}, HasCompactSupport f → Continuous f → f = 0 ∨ FiniteDimensional 𝕜 E | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L460
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientOfContinuousAddOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : ContinuousAdd G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G), Finite (G ⧸ ↑U) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L316
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientSubtypeMemOpenAddSubgroupOfIsTopologicalAddGroupOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalAddGroup G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G) (K : OpenAddSubgroup ↥U), Finite (↥U ⧸ ↑K) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L328
+mathlib_imported_theorem | CompHaus.instHasExplicitFiniteCoproductsTrue | CompHausLike.HasExplicitFiniteCoproducts fun x => True | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Category/CompHaus/Limits.lean#L25
+mathlib_imported_theorem | CompHausLike.HasExplicitFiniteCoproducts.hasProp | ∀ {P : TopCat → Prop} [self : CompHausLike.HasExplicitFiniteCoproducts P] {α : Type w} [inst : Finite α] (X : α → CompHausLike P), CompHausLike.HasExplicitFiniteCoproduct X | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Category/CompHausLike/Limits.lean#L127
+mathlib_imported_theorem | CompHausLike.instHasColimitsOfShapeDiscreteOfHasExplicitFiniteCoproductsOfFinite | ∀ {P : TopCat → Prop} [inst : CompHausLike.HasExplicitFiniteCoproducts P] (α : Type w) [inst : Finite α], CategoryTheory.Limits.HasColimitsOfShape (CategoryTheory.Discrete α) (CompHausLike P) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Category/CompHausLike/Limits.lean#L138
+mathlib_imported_theorem | BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space | ∀ {ι : Type u} {X : Type v} [inst : TopologicalSpace X] {s : Set X} [inst_1 : LocallyCompactSpace X] [inst_2 : T2Space X], IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → LocallyFinite U → s ⊆ ⋃ i, U i → ∃ f, f.IsSubordinate U ∧ ∀ (i : ι), HasCompactSupport ⇑(f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/PartitionOfUnity.lean#L457
+mathlib_imported_theorem | HasCompactMulSupport.eq_one_or_finiteDimensional | ∀ (𝕜 : Type u) [inst : NontriviallyNormedField 𝕜] {E : Type v} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace 𝕜] {X : Type u_1} [inst_4 : TopologicalSpace X] [inst_5 : One X] [inst_6 : T1Space X] {f : E → X}, HasCompactMulSupport f → Continuous f → f = 1 ∨ FiniteDimensional 𝕜 E | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L469
+mathlib_imported_theorem | HasCompactSupport.eq_zero_or_finiteDimensional | ∀ (𝕜 : Type u) [inst : NontriviallyNormedField 𝕜] {E : Type v} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace 𝕜] {X : Type u_1} [inst_4 : TopologicalSpace X] [inst_5 : Zero X] [inst_6 : T1Space X] {f : E → X}, HasCompactSupport f → Continuous f → f = 0 ∨ FiniteDimensional 𝕜 E | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Module/FiniteDimension.lean#L460
+kernel_replayed_local | PuncturedHCPRecovery.high_finite_on_compact | theorem high_finite_on_compact (A : I → Set X) (hA : CompactIncidence A) (K : Set X) (hK : IsCompact K) : (K ∩ High A).Finite | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/PuncturedHCPRecovery.lean#L55
+kernel_replayed_local | PuncturedHCPRecovery.puncture_compact_finite | theorem puncture_compact_finite (A : I → Set X) (hA : CompactIncidence A) : CompactFinite (fun i => A i \ High A) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/PuncturedHCPRecovery.lean#L78
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientOfContinuousAddOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : ContinuousAdd G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G), Finite (G ⧸ ↑U) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L316
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientSubtypeMemOpenAddSubgroupOfIsTopologicalAddGroupOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalAddGroup G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G) (K : OpenAddSubgroup ↥U), Finite (↥U ⧸ ↑K) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L328
+mathlib_imported_theorem | CompHaus.instHasExplicitFiniteCoproductsTrue | CompHausLike.HasExplicitFiniteCoproducts fun x => True | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Category/CompHaus/Limits.lean#L25
+QUERY 3: countable tightness complete accumulation free sequence
+mathlib_imported_theorem | TopologicalSpace.Opens.CompleteCopy.instSecondCountableTopology | ∀ {α : Type u_1} [inst : MetricSpace α] {s : TopologicalSpace.Opens α} [inst_1 : SecondCountableTopology α], SecondCountableTopology s.CompleteCopy | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/Polish.lean#L183
+mathlib_imported_theorem | instCountableFreeAbelianGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeAbelianGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L56
+mathlib_imported_theorem | instCountableFreeAddGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeAddGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L53
+mathlib_imported_theorem | instCountableFreeAddMonoid | ∀ (α : Type u) [inst : Countable α], Countable (FreeAddMonoid α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L50
+mathlib_imported_theorem | instCountableFreeCommRing | ∀ (α : Type u) [inst : Countable α], Countable (FreeCommRing α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L60
+mathlib_imported_theorem | instCountableFreeGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L53
+mathlib_imported_theorem | instCountableFreeMonoid | ∀ (α : Type u) [inst : Countable α], Countable (FreeMonoid α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L50
+mathlib_imported_theorem | instCountableFreeRing | ∀ (α : Type u) [inst : Countable α], Countable (FreeRing α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L58
+written_transfer_contract | m459.free-closure-collision | Requires: uncountable injective sequence, countable tightness, complete accumulation point. Gives: some initial segment and its tail have intersecting closures. Limit: Limits the free-sequence route but does not itself bound the cardinality of the original space. | https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M459M460Recovery.md#L1
+kernel_audit_matched | WeakBaseTransfer.countable_test_of_no_sequence | theorem countable_test_of_no_sequence (B : CountableWeakBase X) (x : X) (A : Set X) (h : ¬ ∃ g : ℕ → X, (∀ n, g n ∈ A) ∧ Tendsto g atTop (𝓝 x)) : ∃ n, B.sets x n ⊆ Aᶜ | https://github.com/luiscnoguera/Topology-Open-Problems/blob/9f564e73568a810d4906ad7fbcdb8831bef71083/research/P91P92WeakBases.lean#L96
+mathlib_imported_theorem | TopologicalSpace.Opens.CompleteCopy.instSecondCountableTopology | ∀ {α : Type u_1} [inst : MetricSpace α] {s : TopologicalSpace.Opens α} [inst_1 : SecondCountableTopology α], SecondCountableTopology s.CompleteCopy | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/MetricSpace/Polish.lean#L183
+mathlib_imported_theorem | instCountableFreeAbelianGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeAbelianGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L56
+mathlib_imported_theorem | instCountableFreeAddGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeAddGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L53
+mathlib_imported_theorem | instCountableFreeAddMonoid | ∀ (α : Type u) [inst : Countable α], Countable (FreeAddMonoid α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L50
+mathlib_imported_theorem | instCountableFreeCommRing | ∀ (α : Type u) [inst : Countable α], Countable (FreeCommRing α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L60
+mathlib_imported_theorem | instCountableFreeGroup | ∀ (α : Type u) [inst : Countable α], Countable (FreeGroup α) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Free.lean#L53
+QUERY 4: clopen traces compact separation Boolean algebra cofinality
+mathlib_imported_theorem | compact_exists_isClopen_in_isOpen | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : TotallyDisconnectedSpace X] {x : X} {U : Set X}, IsOpen U → x ∈ U → ∃ V, IsClopen V ∧ x ∈ V ∧ V ⊆ U | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Profinite.lean#L64
+mathlib_imported_theorem | BooleanAlgebra.bot_le | ∀ {α : Type u} [self : BooleanAlgebra α] (a : α), ⊥ ≤ a | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L501
+mathlib_imported_theorem | BooleanAlgebra.eq_iff_atom_le_iff | ∀ {α : Type u_4} [inst : BooleanAlgebra α] [inst_1 : IsAtomic α] {x y : α}, x = y ↔ ∀ (a : α), IsAtom a → (a ≤ x ↔ a ≤ y) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Atoms.lean#L479
+mathlib_imported_theorem | BooleanAlgebra.himp_eq | ∀ {α : Type u} [self : BooleanAlgebra α] (x y : α), x ⇨ y = y ⊔ xᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L509
+mathlib_imported_theorem | BooleanAlgebra.inf_compl_le_bot | ∀ {α : Type u} [self : BooleanAlgebra α] (x : α), x ⊓ xᶜ ≤ ⊥ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L495
+mathlib_imported_theorem | BooleanAlgebra.le_iff_atom_le_imp | ∀ {α : Type u_4} [inst : BooleanAlgebra α] [inst_1 : IsAtomic α] {x y : α}, x ≤ y ↔ ∀ (a : α), IsAtom a → a ≤ x → a ≤ y | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Atoms.lean#L468
+mathlib_imported_theorem | BooleanAlgebra.le_top | ∀ {α : Type u} [self : BooleanAlgebra α] (a : α), a ≤ ⊤ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L499
+mathlib_imported_theorem | BooleanAlgebra.sdiff_eq | ∀ {α : Type u} [self : BooleanAlgebra α] (x y : α), x \ y = x ⊓ yᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L507
+mathlib_imported_theorem | compact_exists_isClopen_in_isOpen | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : CompactSpace X] [inst_3 : TotallyDisconnectedSpace X] {x : X} {U : Set X}, IsOpen U → x ∈ U → ∃ V, IsClopen V ∧ x ∈ V ∧ V ⊆ U | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Profinite.lean#L64
+mathlib_imported_theorem | BooleanAlgebra.bot_le | ∀ {α : Type u} [self : BooleanAlgebra α] (a : α), ⊥ ≤ a | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L501
+mathlib_imported_theorem | BooleanAlgebra.eq_iff_atom_le_iff | ∀ {α : Type u_4} [inst : BooleanAlgebra α] [inst_1 : IsAtomic α] {x y : α}, x = y ↔ ∀ (a : α), IsAtom a → (a ≤ x ↔ a ≤ y) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Atoms.lean#L479
+mathlib_imported_theorem | BooleanAlgebra.himp_eq | ∀ {α : Type u} [self : BooleanAlgebra α] (x y : α), x ⇨ y = y ⊔ xᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L509
+mathlib_imported_theorem | BooleanAlgebra.inf_compl_le_bot | ∀ {α : Type u} [self : BooleanAlgebra α] (x : α), x ⊓ xᶜ ≤ ⊥ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L495
+mathlib_imported_theorem | BooleanAlgebra.le_iff_atom_le_imp | ∀ {α : Type u_4} [inst : BooleanAlgebra α] [inst_1 : IsAtomic α] {x y : α}, x ≤ y ↔ ∀ (a : α), IsAtom a → a ≤ x → a ≤ y | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/Atoms.lean#L468
+mathlib_imported_theorem | BooleanAlgebra.le_top | ∀ {α : Type u} [self : BooleanAlgebra α] (a : α), a ≤ ⊤ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L499
+mathlib_imported_theorem | BooleanAlgebra.sdiff_eq | ∀ {α : Type u} [self : BooleanAlgebra α] (x y : α), x \ y = x ⊓ yᶜ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Order/BooleanAlgebra.lean#L507
+QUERY 5: compact closed map projection closed graph upper semicontinuous
+mathlib_imported_theorem | CocompactMap.isCompact_preimage_of_isClosed | ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : TopologicalSpace β] (f : CocompactMap α β) ⦃s : Set β⦄, IsCompact s → IsClosed s → IsCompact (⇑f ⁻¹' s) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/ContinuousMap/CocompactMap.lean#L165
+mathlib_imported_theorem | ContinuousLinearMap.coeFn_ofIsClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : IsClosed ↑g.graph), ⇑(ContinuousLinearMap.ofIsClosedGraph hg) = ⇑g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L547
+mathlib_imported_theorem | ContinuousLinearMap.coeFn_ofSeqClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : ∀ (u : ℕ → E) (x : E) (y : F), Filter.Tendsto u Filter.atTop (nhds x) → Filter.Tendsto (⇑g ∘ u) Filter.atTop (nhds y) → y = g x), ⇑(ContinuousLinearMap.ofSeqClosedGraph hg) = ⇑g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L565
+mathlib_imported_theorem | ContinuousLinearMap.coe_ofIsClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : IsClosed ↑g.graph), ↑(ContinuousLinearMap.ofIsClosedGraph hg) = g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L552
+mathlib_imported_theorem | ContinuousLinearMap.coe_ofSeqClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : ∀ (u : ℕ → E) (x : E) (y : F), Filter.Tendsto u Filter.atTop (nhds x) → Filter.Tendsto (⇑g ∘ u) Filter.atTop (nhds y) → y = g x), ↑(ContinuousLinearMap.ofSeqClosedGraph hg) = g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L571
+mathlib_imported_theorem | IsClosed.upperSemicontinuousAt_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {x : α} {s : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousAt (s.indicator fun _x => y) x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L751
+mathlib_imported_theorem | IsClosed.upperSemicontinuousOn_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {s t : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousOn (s.indicator fun _x => y) t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L747
+mathlib_imported_theorem | IsClosed.upperSemicontinuousWithinAt_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {x : α} {s t : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousWithinAt (s.indicator fun _x => y) t x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L755
+mathlib_imported_theorem | CocompactMap.isCompact_preimage_of_isClosed | ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α] [inst_1 : TopologicalSpace β] (f : CocompactMap α β) ⦃s : Set β⦄, IsCompact s → IsClosed s → IsCompact (⇑f ⁻¹' s) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/ContinuousMap/CocompactMap.lean#L165
+mathlib_imported_theorem | ContinuousLinearMap.coeFn_ofIsClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : IsClosed ↑g.graph), ⇑(ContinuousLinearMap.ofIsClosedGraph hg) = ⇑g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L547
+mathlib_imported_theorem | ContinuousLinearMap.coeFn_ofSeqClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : ∀ (u : ℕ → E) (x : E) (y : F), Filter.Tendsto u Filter.atTop (nhds x) → Filter.Tendsto (⇑g ∘ u) Filter.atTop (nhds y) → y = g x), ⇑(ContinuousLinearMap.ofSeqClosedGraph hg) = ⇑g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L565
+mathlib_imported_theorem | ContinuousLinearMap.coe_ofIsClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : IsClosed ↑g.graph), ↑(ContinuousLinearMap.ofIsClosedGraph hg) = g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L552
+mathlib_imported_theorem | ContinuousLinearMap.coe_ofSeqClosedGraph | ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_3} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : CompleteSpace E] {F : Type u_5} [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace 𝕜 F] [inst_6 : CompleteSpace F] {g : E →ₗ[𝕜] F} (hg : ∀ (u : ℕ → E) (x : E) (y : F), Filter.Tendsto u Filter.atTop (nhds x) → Filter.Tendsto (⇑g ∘ u) Filter.atTop (nhds y) → y = g x), ↑(ContinuousLinearMap.ofSeqClosedGraph hg) = g | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Banach.lean#L571
+mathlib_imported_theorem | IsClosed.upperSemicontinuousAt_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {x : α} {s : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousAt (s.indicator fun _x => y) x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L751
+mathlib_imported_theorem | IsClosed.upperSemicontinuousOn_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {s t : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousOn (s.indicator fun _x => y) t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L747
+mathlib_imported_theorem | IsClosed.upperSemicontinuousWithinAt_indicator | ∀ {α : Type u_1} [inst : TopologicalSpace α] {β : Type u_2} [inst_1 : Preorder β] {x : α} {s t : Set α} {y : β} [inst_2 : Zero β], IsClosed s → 0 ≤ y → UpperSemicontinuousWithinAt (s.indicator fun _x => y) t x | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Semicontinuous.lean#L755
+QUERY 6: compact decreasing intersection finite subcover
+mathlib_imported_theorem | IsCompact.elim_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {ι : Type v}, IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L172
+mathlib_imported_theorem | IsCompact.elim_finite_subcover_image | ∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] {s : Set X} {b : Set ι} {c : ι → Set X}, IsCompact s → (∀ i ∈ b, IsOpen (c i)) → s ⊆ ⋃ i ∈ b, c i → ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L309
+mathlib_imported_theorem | isCompact_iff_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, IsCompact s ↔ ∀ {ι : Type u} (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L347
+mathlib_imported_theorem | isCompact_of_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, (∀ {ι : Type u} (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i) → IsCompact s | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L319
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientOfContinuousAddOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : ContinuousAdd G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G), Finite (G ⧸ ↑U) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L316
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientSubtypeMemOpenAddSubgroupOfIsTopologicalAddGroupOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalAddGroup G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G) (K : OpenAddSubgroup ↥U), Finite (↥U ⧸ ↑K) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L328
+mathlib_imported_theorem | BumpCovering.exists_isSubordinate_hasCompactSupport_of_locallyFinite_t2space | ∀ {ι : Type u} {X : Type v} [inst : TopologicalSpace X] {s : Set X} [inst_1 : LocallyCompactSpace X] [inst_2 : T2Space X], IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → LocallyFinite U → s ⊆ ⋃ i, U i → ∃ f, f.IsSubordinate U ∧ ∀ (i : ι), HasCompactSupport ⇑(f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/PartitionOfUnity.lean#L457
+mathlib_imported_theorem | CompactSpace.elim_nhds_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] [inst_1 : CompactSpace X] (U : X → Set X), (∀ (x : X), U x ∈ nhds x) → ∃ t, ⋃ x ∈ t, U x = ⊤ | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L685
+mathlib_imported_theorem | IsCompact.elim_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {ι : Type v}, IsCompact s → ∀ (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L172
+mathlib_imported_theorem | IsCompact.elim_finite_subcover_image | ∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] {s : Set X} {b : Set ι} {c : ι → Set X}, IsCompact s → (∀ i ∈ b, IsOpen (c i)) → s ⊆ ⋃ i ∈ b, c i → ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L309
+mathlib_imported_theorem | isCompact_iff_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, IsCompact s ↔ ∀ {ι : Type u} (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L347
+mathlib_imported_theorem | isCompact_of_finite_subcover | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X}, (∀ {ι : Type u} (U : ι → Set X), (∀ (i : ι), IsOpen (U i)) → s ⊆ ⋃ i, U i → ∃ t, s ⊆ ⋃ i ∈ t, U i) → IsCompact s | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L319
+kernel_replayed_local | PuncturedHCPRecovery.high_finite_on_compact | theorem high_finite_on_compact (A : I → Set X) (hA : CompactIncidence A) (K : Set X) (hK : IsCompact K) : (K ∩ High A).Finite | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/PuncturedHCPRecovery.lean#L55
+kernel_replayed_local | PuncturedHCPRecovery.puncture_compact_finite | theorem puncture_compact_finite (A : I → Set X) (hA : CompactIncidence A) : CompactFinite (fun i => A i \ High A) | https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/PuncturedHCPRecovery.lean#L78
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientOfContinuousAddOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : ContinuousAdd G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G), Finite (G ⧸ ↑U) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L316
+mathlib_imported_theorem | AddSubgroup.instFiniteQuotientSubtypeMemOpenAddSubgroupOfIsTopologicalAddGroupOfCompactSpace | ∀ {G : Type u_1} [inst : AddGroup G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalAddGroup G] [inst_3 : CompactSpace G] (U : OpenAddSubgroup G) (K : OpenAddSubgroup ↥U), Finite (↥U ⧸ ↑K) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L328
+QUERY 7: closed compact set disjoint clopen separation
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_nhds | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {x : X} {t : Set X}, IsCompact t → x ∉ t → Disjoint (nhdsSet t) (nhds x) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Hausdorff.lean#L203
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L219
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_right | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint l (nhdsSet s) ↔ ∀ x ∈ s, Disjoint l (nhds x)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L232
+mathlib_imported_theorem | isClosed_setOf_isCompactOperator | ∀ {𝕜₁ : Type u_1} {𝕜₂ : Type u_2} [inst : NontriviallyNormedField 𝕜₁] [inst_1 : NormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ : Type u_3} {M₂ : Type u_4} [inst_2 : SeminormedAddCommGroup M₁] [inst_3 : AddCommGroup M₂] [inst_4 : NormedSpace 𝕜₁ M₁] [inst_5 : Module 𝕜₂ M₂] [inst_6 : UniformSpace M₂] [inst_7 : IsUniformAddGroup M₂] [inst_8 : ContinuousConstSMul 𝕜₂ M₂] [inst_9 : T2Space M₂] [inst_10 : CompleteSpace M₂], IsClosed {f | IsCompactOperator ⇑f} | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Compact.lean#L359
+mathlib_imported_theorem | ContinuousMap.exists_disjoint_nonempty_clopen_cover_of_mem_nhds_diagonal | ∀ {X : Type u_1} {V : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace V] [inst_2 : TotallyDisconnectedSpace X] [inst_3 : T2Space X] [inst_4 : CompactSpace X] {S : Set (V × V)} (f : C(X, V)), S ∈ nhdsSet (Set.diagonal V) → ∃ n D, (∀ (i : Fin n), D i ≠ ⊥) ∧ (∀ (i : Fin n), ∀ y ∈ D i, ∀ z ∈ D i, (f y, f z) ∈ S) ∧ Set.univ ⊆ ⋃ i, ↑(D i) ∧ Pairwise (Function.onFun Disjoint D) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/DisjointCover.lean#L118
+mathlib_imported_theorem | SeparatedNhds.of_isClosed_isCompact_closure_compl_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s t : Set X}, IsClosed s → IsCompact (closure sᶜ) → IsClosed t → Disjoint s t → SeparatedNhds s t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Hausdorff.lean#L539
+mathlib_imported_theorem | SeparatedNhds.of_isCompact_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : RegularSpace X] {s t : Set X}, IsCompact s → IsClosed t → Disjoint s t → SeparatedNhds s t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Regular.lean#L236
+mathlib_imported_theorem | SeparatedNhds.of_isCompact_isCompact_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : R1Space X] {K L : Set X}, IsCompact K → IsCompact L → IsClosed L → Disjoint K L → SeparatedNhds K L | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Basic.lean#L927
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_nhds | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {x : X} {t : Set X}, IsCompact t → x ∉ t → Disjoint (nhdsSet t) (nhds x) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Hausdorff.lean#L203
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_left | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint (nhdsSet s) l ↔ ∀ x ∈ s, Disjoint (nhds x) l) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L219
+mathlib_imported_theorem | IsCompact.disjoint_nhdsSet_right | ∀ {X : Type u} [inst : TopologicalSpace X] {s : Set X} {l : Filter X}, IsCompact s → (Disjoint l (nhdsSet s) ↔ ∀ x ∈ s, Disjoint l (nhds x)) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/Compact.lean#L232
+mathlib_imported_theorem | isClosed_setOf_isCompactOperator | ∀ {𝕜₁ : Type u_1} {𝕜₂ : Type u_2} [inst : NontriviallyNormedField 𝕜₁] [inst_1 : NormedField 𝕜₂] {σ₁₂ : 𝕜₁ →+* 𝕜₂} {M₁ : Type u_3} {M₂ : Type u_4} [inst_2 : SeminormedAddCommGroup M₁] [inst_3 : AddCommGroup M₂] [inst_4 : NormedSpace 𝕜₁ M₁] [inst_5 : Module 𝕜₂ M₂] [inst_6 : UniformSpace M₂] [inst_7 : IsUniformAddGroup M₂] [inst_8 : ContinuousConstSMul 𝕜₂ M₂] [inst_9 : T2Space M₂] [inst_10 : CompleteSpace M₂], IsClosed {f | IsCompactOperator ⇑f} | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Operator/Compact.lean#L359
+mathlib_imported_theorem | ContinuousMap.exists_disjoint_nonempty_clopen_cover_of_mem_nhds_diagonal | ∀ {X : Type u_1} {V : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace V] [inst_2 : TotallyDisconnectedSpace X] [inst_3 : T2Space X] [inst_4 : CompactSpace X] {S : Set (V × V)} (f : C(X, V)), S ∈ nhdsSet (Set.diagonal V) → ∃ n D, (∀ (i : Fin n), D i ≠ ⊥) ∧ (∀ (i : Fin n), ∀ y ∈ D i, ∀ z ∈ D i, (f y, f z) ∈ S) ∧ Set.univ ⊆ ⋃ i, ↑(D i) ∧ Pairwise (Function.onFun Disjoint D) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/DisjointCover.lean#L118
+mathlib_imported_theorem | SeparatedNhds.of_isClosed_isCompact_closure_compl_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s t : Set X}, IsClosed s → IsCompact (closure sᶜ) → IsClosed t → Disjoint s t → SeparatedNhds s t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Hausdorff.lean#L539
+mathlib_imported_theorem | SeparatedNhds.of_isCompact_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : RegularSpace X] {s t : Set X}, IsCompact s → IsClosed t → Disjoint s t → SeparatedNhds s t | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Regular.lean#L236
+mathlib_imported_theorem | SeparatedNhds.of_isCompact_isCompact_isClosed | ∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : R1Space X] {K L : Set X}, IsCompact K → IsCompact L → IsClosed L → Disjoint K L → SeparatedNhds K L | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Separation/Basic.lean#L927
+{
+  "schema": "bridge-incidence-result.v1",
+  "scope": "finite-input-only",
+  "actual": {
+    "status": "optimal",
+    "witness": [
+      "inside",
+      "outside"
+    ],
+    "minimumSize": 2,
+    "states": 2
+  },
+  "proxy": {
+    "status": "optimal",
+    "witness": [
+      "crossing"
+    ],
+    "minimumSize": 1,
+    "states": 2
+  },
+  "proxyWitnessMissesActual": [
+    "whole_inside",
+    "whole_outside"
+  ],
+  "sampled": {
+    "perStep": {
+      "status": "optimal",
+      "witness": [
+        "inside",
+        "outside"
+      ],
+      "minimumSize": 2,
+      "states": 2
+    },
+    "consistentWithinRow": {
+      "status": "optimal",
+      "witness": [
+        "inside",
+        "outside"
+      ],
+      "minimumSize": 2,
+      "states": 2
+    }
+  },
+  "sampledWitnessMissesActual": [],
+  "consistentWitnessMissesActual": [],
+  "rows": [
+    {
+      "id": "whole_inside",
+      "proxyOnly": [
+        "crossing"
+      ],
+      "stepIntersection": [
+        "inside"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "whole_outside",
+      "proxyOnly": [
+        "crossing"
+      ],
+      "stepIntersection": [
+        "outside"
+      ],
+      "firstNonNestedPair": null,
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    }
+  ]
+}
+{
+  "schema": "bridge-incidence-result.v1",
+  "scope": "finite-input-only",
+  "actual": {
+    "status": "impossible",
+    "witness": null,
+    "minimumSize": null,
+    "emptyConstraint": "mixed_joint_block",
+    "states": 0
+  },
+  "proxy": {
+    "status": "optimal",
+    "witness": [
+      "a"
+    ],
+    "minimumSize": 1,
+    "states": 1
+  },
+  "proxyWitnessMissesActual": [
+    "mixed_joint_block",
+    "mixed_joint_positive_control"
+  ],
+  "sampled": {
+    "perStep": {
+      "status": "optimal",
+      "witness": [
+        "a",
+        "b"
+      ],
+      "minimumSize": 2,
+      "states": 3
+    },
+    "consistentWithinRow": {
+      "status": "impossible",
+      "witness": null,
+      "minimumSize": null,
+      "emptyConstraint": "mixed_joint_block",
+      "states": 0
+    }
+  },
+  "sampledWitnessMissesActual": [
+    "mixed_joint_block"
+  ],
+  "consistentWitnessMissesActual": null,
+  "rows": [
+    {
+      "id": "mixed_joint_block",
+      "proxyOnly": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "stepIntersection": [],
+      "firstNonNestedPair": [
+        "whole_containment",
+        "P_candidate_0"
+      ],
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    },
+    {
+      "id": "mixed_joint_positive_control",
+      "proxyOnly": [
+        "a",
+        "c"
+      ],
+      "stepIntersection": [
+        "b"
+      ],
+      "firstNonNestedPair": [
+        "whole_containment",
+        "P_candidate_0"
+      ],
+      "sampledOnly": [],
+      "actualOutsideSamples": []
+    }
+  ]
+}
