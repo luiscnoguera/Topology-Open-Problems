@@ -1,0 +1,72 @@
+name: P81 cut transport verification
+on:
+  push:
+    branches: [research-function-space-transfers]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2143b1201108b4ce030368843a685f49de327736
+          path: detector-checkout
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+          git rev-parse HEAD
+          git -C detector-checkout rev-parse HEAD
+      - name: Compile exact P53 P56-P57 and Isbell dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > p81-p56.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P53RectangularClosure.olean solved/P53/P53RectangularClosure.lean > p81-p53.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean > p81-isbell.log
+      - name: Build audited imports and compile new transport
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P81RectangleTransfers.olean research/P81RectangleTransfers.lean > p81-rect-import.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P81CutCore.olean research/P81CutCore.lean > p81-cut-import.log
+          git hash-object research/P81CutTransport.lean
+          lake env lean -DwarningAsError=true research/P81CutTransport.lean | tee p81-transport.log
+          python - <<'PY'
+          import re
+          s=open('p81-transport.log').read()
+          for n in ['decode_encode','encode_decode','cutEquiv','ray_open','cutRay_eq','cell_iff','common_label_transport']:
+              m=re.search(r"'P81CutTransport\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m,n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - name: Real detector catalogue and trusted goals
+        if: always()
+        run: |
+          set -euo pipefail
+          for q in "rational interval basis real open set" "finite family common witness image equivalence" "compact neighborhood locally compact closed image fiber"; do
+            echo "QUERY: $q"
+            python3 detector-checkout/research/BookTheoremLibrary/catalog.py --limit 5 -- "$q"
+          done | tee p81-catalogue.log
+          for f in research/P81Transport*Goal.lean; do
+            echo "GOAL: $f" | tee -a p81-detector.log
+            set +e
+            node detector-checkout/research/BridgeProIntake.mjs --lean-goal "$f" 2>&1 | tee -a p81-detector.log
+            code=${PIPESTATUS[0]}
+            set -e
+            echo "EXIT: $code" | tee -a p81-detector.log
+          done
+          node detector-checkout/research/BridgeIncidence.mjs research/P81RectangleIncidence.json | tee p81-incidence.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p81-cut-transport-logs
+          path: p81-*.log
