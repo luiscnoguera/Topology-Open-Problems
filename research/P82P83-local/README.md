@@ -6,6 +6,8 @@ This pass is separate from the P50/P51, P84/P92 and P86 audit. It uses the exact
 
 [Next pass: group equal closures and repair uncountable overlap loci locally](LOCALIZED-CLOSURE-REPAIR.md).
 
+[Compact recovery without a globally closed envelope; two real-line controls](FINITE-LOSS-REPAIR.md).
+
 ## P83: an exact closed-fan test on point-countable k-networks
 
 **Proposition.** In a regular Fréchet space X with a point-countable k-network, the following are equivalent:
