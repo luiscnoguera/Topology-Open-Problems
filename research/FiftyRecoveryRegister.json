@@ -71,8 +71,8 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.",
-    "firstMissing": "Derive one relative G_delta mark or a finite rank transversal in every fiber. Compact counterexample would require a WFC compactum with no point of countable character (Arhangel'skii–Buzyakova Q2.17); general countable fibers now covered.",
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.; Variable-rank source representation exact; dominated countable support and Baire pi-window incidence sufficient; same-map realization of one-step sequential closure families; compact variant affirmative under PFA by Dow 6.3(iii).",
+    "firstMissing": "Derive countably cofinal rank assignments, or Baire-regular actual rank incidence with countably adequate windows, from the original assumptions; alternatively realize a compact WFC fiber with no finite actual lift transversal. Conditional PFA compact answer is not ZFC.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 2,
@@ -86,6 +86,12 @@
         49007449364,
         49007449400
       ]
+    },
+    "variableRankContinuation": {
+      "file": "research/P92-variable-rank-incidence.md",
+      "status": "partial; exact and conditional written theorems; Lean audits pending",
+      "toolTrace": "research/P92-ReformulationTrace.json",
+      "toolRun": 49009521140
     }
   },
   {
@@ -126,8 +132,8 @@
     "premiseQuery": "k space sigma HCP k network",
     "goalQuery": "closed g metrizable image",
     "status": "partial",
-    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces; Punctured repeated-label defect: high incidence D_n closed discrete, delete it to recover sigma-compact-finite network with singleton repairs.; closure of HCP proved, actual rank-splitting counterexample and S_omega1 obstruction to closed compact-finite replacement.",
-    "firstMissing": "Construct a closed g-metrizable presentation allowing nontrivial copies at high-incidence points; universal closed compact-finite replacement is false.",
+    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces; Punctured repeated-label defect: high incidence D_n closed discrete, delete it to recover sigma-compact-finite network with singleton repairs.; closure of HCP proved, actual rank-splitting counterexample and S_omega1 obstruction to closed compact-finite replacement.; Persistent labels along compact trajectories give countable cofinal tail networks; closed T1 WFC trajectory presentation with explicit failure of Hausdorff separation.",
+    "firstMissing": "Retain additional label information in lifts so limiting trajectory codes remain valid and incompatible copies have disjoint open neighborhoods; unlabelled all-lifts trajectory codes force non-Hausdorffness or collapse to one code per y.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 1,
@@ -140,6 +146,10 @@
       "auditRuns": [
         49007449400
       ]
+    },
+    "trajectoryContinuation": {
+      "file": "research/P86-trajectory-codes.md",
+      "status": "partial, written; closed T1 WFC presentation, not Hausdorff/g-metrizable"
     }
   },
   {
