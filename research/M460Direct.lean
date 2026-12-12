@@ -25,7 +25,7 @@ theorem cut_countable {X I : Type*} (C : Set X) (D : I → Set X)
 
 theorem closure_boundary {X : Type*} [TopologicalSpace X]
     (U : Set X) (hU : IsOpen U) : IsClosed (closure U \ U) :=
-  isClosed_closure.diff hU
+  IsClosed.sdiff isClosed_closure hU
 
 theorem prefix_tail_cut {X : Type*} [TopologicalSpace X]
     (A T U D : Set X) (hA : closure A ⊆ U) (hT : T ⊆ D)
@@ -61,14 +61,12 @@ theorem positive_boundary {X : Type*} [TopologicalSpace X]
 /-- The closure of witnesses in the complement of a closed core has
     no interior there relative to their own closure. -/
 theorem outside_dense_collision {X : Type*} [TopologicalSpace X]
-    (A L : Set X) (hA : Disjoint A L) :
-    interior (closure A ∩ L) ∩ closure A ⊆ (closure A \ closure A) := by
-  intro x hx
-  have hOpen : IsOpen (interior (closure A ∩ L)) := isOpen_interior
-  have hd : Disjoint (interior (closure A ∩ L)) A :=
-    Set.disjoint_left.mpr (fun _ hi ha =>
-      Set.disjoint_left.mp hA ha (interior_subset hi).2)
-  exact False.elim (Set.disjoint_left.mp (hd.closure_right hOpen) hx.1 hx.2)
+    (A L O : Set X) (hA : Disjoint A L) (hO : IsOpen O)
+    (hsub : O ∩ closure A ⊆ L) :
+    O ∩ closure A = ∅ := by
+  have hd : Disjoint O A := Set.disjoint_left.mpr (fun x ho ha =>
+    Set.disjoint_left.mp hA ha (hsub ⟨ho,subset_closure ha⟩))
+  exact (hd.closure_right hO).inter_eq
 
 /-- A closure of a bounded block reaching the common closed tail is
     the precise obstruction to calling a right-separated sequence free. -/
@@ -77,6 +75,36 @@ theorem bounded_collision {X I : Type*} [TopologicalSpace X]
     (hr : r ∈ closure A) (hd : r ∈ ⋂ i, D i) :
     ∀ i, (closure A ∩ D i).Nonempty :=
   fun i => ⟨r,hr,mem_iInter.mp hd i⟩
+
+/-- Compression on an actual family of closed envelopes recovers a
+    common point. No assertion of an uncountable intersection of the
+    original (nonclosed) reservoir sets is made. -/
+theorem envelope_common_hit {X I : Type*} [TopologicalSpace X]
+    (R : I → Set X) (D : Set X)
+    (hcompress : D ⊆ ⋃ i, (closure (R i))ᶜ →
+      ∃ s : Set I, s.Countable ∧ D ⊆ ⋃ i ∈ s, (closure (R i))ᶜ)
+    (hcount : ∀ s : Set I, s.Countable →
+      (D ∩ ⋂ i ∈ s, R i).Nonempty) :
+    (D ∩ ⋂ i, closure (R i)).Nonempty := by
+  classical
+  by_contra hn
+  have h := residual_cover D (∅ : Set X) (fun i => closure (R i))
+    (fun x hx => by
+      have hem := Set.not_nonempty_iff_eq_empty.mp hn
+      rw [hem] at hx
+      exact hx)
+  have hcov : D ⊆ ⋃ i, (closure (R i))ᶜ := by
+    intro x hx
+    exact h ⟨hx,by simp⟩
+  obtain ⟨s,hs,hcover⟩ := hcompress hcov
+  obtain ⟨x,hx,hall⟩ := hcount s hs
+  have hclosed : x ∈ ⋂ i ∈ s, closure (R i) :=
+    mem_iInter.mpr (fun i => mem_iInter.mpr (fun hi =>
+      subset_closure (mem_iInter.mp (mem_iInter.mp hall i) hi)))
+  have hem := cut_countable D (fun i => closure (R i)) s hcover
+  have hmem : x ∈ D ∩ (⋂ i ∈ s, closure (R i)) := ⟨hx,hclosed⟩
+  rw [hem] at hmem
+  exact hmem
 
 end M460Direct
 #print axioms M460Direct.residual_cover
@@ -87,3 +115,5 @@ end M460Direct
 #print axioms M460Direct.positive_boundary
 #print axioms M460Direct.outside_dense_collision
 #print axioms M460Direct.bounded_collision
+
+#print axioms M460Direct.envelope_common_hit
