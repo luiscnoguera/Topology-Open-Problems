@@ -144,7 +144,7 @@ theorem swap_no_injective_refinement :
       (∀ a, g (f a) = !a) := by
   rintro ⟨f,g,hinj,hf,hg,hcomp⟩
   have h0 := first_injective_forces_identity f hinj hf false
-  have hc : g false = true := by simpa only [h0, Bool.not_false] using hcomp false
+  have hc : g false = true := by simpa [h0] using hcomp false
   have hs := hg false
   rw [hc] at hs
   simp [SecondStep] at hs
