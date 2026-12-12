@@ -1,0 +1,37 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "left",
+    "right",
+    "boundary"
+  ],
+  "rows": [
+    {
+      "id": "open_left",
+      "actual": [
+        "left"
+      ],
+      "proxy": [
+        "left"
+      ]
+    },
+    {
+      "id": "open_right",
+      "actual": [
+        "right"
+      ],
+      "proxy": [
+        "right"
+      ]
+    },
+    {
+      "id": "closure_overlap",
+      "actual": [
+        "boundary"
+      ],
+      "proxy": [
+        "left"
+      ]
+    }
+  ]
+}
