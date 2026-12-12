@@ -2,6 +2,9 @@ name: M459 M460 recovery audit
 on:
   push:
     branches: [research-m459-m460-recovery]
+    paths:
+      - 'research/M459M460Recovery.lean'
+      - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,23 +13,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          use-mathlib-cache: true
-          build: false
-          test: false
+      - name: Install pinned toolchain and prepare mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cat lean-toolchain
+          lean --version
+          lake update
+          lake exe cache get
       - name: Check exact recovery source and axioms
         shell: bash
         run: |
           set -euo pipefail
+          git rev-parse HEAD
+          git hash-object research/M459M460Recovery.lean
           lake env lean -DwarningAsError=true research/M459M460Recovery.lean | tee recovery-audit.log
-          if grep -E 'sorryAx|depends on axioms:.*[^a-zA-Z](sorryAx)[^a-zA-Z]' recovery-audit.log; then exit 1; fi
           python3 - <<'PY'
           import re
           log = open('recovery-audit.log').read()
-          reports = re.findall(r'depends on axioms: \[([^\]]*)\]', log)
-          assert len(reports) == 5, reports
+          names = ['bounded_closure','closure_collision','no_free_tail_point','boundary_collision','same_closure_boundary']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          for report in reports:
+          for name in names:
+              pattern = r"'M459M460Recovery\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              report = matches[0].group(1) or ''
               assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
+          assert 'sorryAx' not in log
+          print('All five exact declaration audits passed')
           PY
