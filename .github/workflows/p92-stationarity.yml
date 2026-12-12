@@ -1,0 +1,42 @@
+name: P92 compact fiber stationarity
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/CompactFiberStationarity.lean','.github/workflows/p92-stationarity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact source and named axiom reports
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/CompactFiberStationarity.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/CompactFiberStationarity.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          expected=set("range_lift_subsequence stationary_iff_hit compact_closed_nested_cofinal compact_fiber_weak_character_iff".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"CompactFiberStationarity."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print(n,a)
+          print("EXACT STATIONARITY AUDIT PASSED",len(rows))
+          PY
