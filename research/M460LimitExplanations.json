@@ -1,0 +1,443 @@
+[
+  {
+    "schema": "bridge-explanation.v1",
+    "original": "commonWitness(A,B)",
+    "cases": [
+      {
+        "goal": {
+          "pred": "commonWitness",
+          "args": [
+            "A",
+            "B"
+          ],
+          "sorts": [
+            "set",
+            "set"
+          ],
+          "repr": "commonWitness(A,B)"
+        },
+        "premises": [
+          {
+            "pred": "eachWitness",
+            "args": [
+              "A",
+              "B"
+            ],
+            "sorts": [
+              "set",
+              "set"
+            ],
+            "repr": "eachWitness(A,B)",
+            "negative": false
+          }
+        ],
+        "direction": "forward",
+        "alternative": 1,
+        "routes": [
+          {
+            "classification": "research-hypothesis",
+            "score": 997,
+            "steps": [
+              {
+                "id": "recoverPair@[[\"$a\",\"A\"],[\"$b\",\"B\"]]",
+                "hyps": [
+                  "eachWitness(A,B)",
+                  "subset(A,B)"
+                ],
+                "out": "commonWitness(A,B)",
+                "source": "research/next/Repair.lean#recoverPair",
+                "evidence": "explicit conditional lemma; replay separately",
+                "declaration": "recoverPair",
+                "revision": null,
+                "parameters": {
+                  "$a": "set",
+                  "$b": "set"
+                },
+                "signature": {
+                  "inputs": [
+                    "eachWitness($a,$b)",
+                    "subset($a,$b)"
+                  ],
+                  "output": "commonWitness($a,$b)"
+                },
+                "substitution": {
+                  "$a": "A",
+                  "$b": "B"
+                }
+              }
+            ],
+            "discharged": [
+              {
+                "atom": "eachWitness(A,B)",
+                "pred": "eachWitness",
+                "objects": [
+                  {
+                    "name": "A",
+                    "sort": "set"
+                  },
+                  {
+                    "name": "B",
+                    "sort": "set"
+                  }
+                ],
+                "quantification": "ground in original context",
+                "requires": []
+              }
+            ],
+            "pending": [
+              {
+                "atom": "subset(A,B)",
+                "pred": "subset",
+                "objects": [
+                  {
+                    "name": "A",
+                    "sort": "set"
+                  },
+                  {
+                    "name": "B",
+                    "sort": "set"
+                  }
+                ],
+                "quantification": "ground in original context",
+                "requires": []
+              }
+            ],
+            "first": {
+              "atom": "subset(A,B)",
+              "pred": "subset",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                },
+                {
+                  "name": "B",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            },
+            "afterFirst": [
+              "commonWitness(A,B)"
+            ],
+            "remaining": [],
+            "returnsTo": "commonWitness(A,B)",
+            "repairs": [
+              {
+                "available": "eachWitness(A,B)",
+                "needed": "commonWitness(A,B)",
+                "kind": "common",
+                "lost": "uniform witness",
+                "add": "intersect the admissible witness sets before choosing",
+                "recover": "apply both tests to the selected witness",
+                "classification": "research-hypothesis",
+                "scope": "finite incidence only",
+                "limit": 2,
+                "universe": "two unary predicates A,B",
+                "status": "checked",
+                "packet": {
+                  "schema": "bridge-incidence.v1",
+                  "points": [
+                    "0",
+                    "1"
+                  ],
+                  "rows": [
+                    {
+                      "id": "A",
+                      "actual": [
+                        "0"
+                      ]
+                    },
+                    {
+                      "id": "B",
+                      "actual": [
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                "minimumUniverse": 2
+              }
+            ]
+          },
+          {
+            "classification": "research-hypothesis",
+            "score": 2001,
+            "steps": [
+              {
+                "id": "recoverCommon@[[\"$a\",\"A\"],[\"$b\",\"B\"]]",
+                "hyps": [
+                  "nonempty(A)",
+                  "subset(A,B)"
+                ],
+                "out": "commonWitness(A,B)",
+                "source": "research/next/Repair.lean#recoverCommon",
+                "evidence": "explicit conditional lemma; replay separately",
+                "declaration": "recoverCommon",
+                "revision": null,
+                "parameters": {
+                  "$a": "set",
+                  "$b": "set"
+                },
+                "signature": {
+                  "inputs": [
+                    "nonempty($a)",
+                    "subset($a,$b)"
+                  ],
+                  "output": "commonWitness($a,$b)"
+                },
+                "substitution": {
+                  "$a": "A",
+                  "$b": "B"
+                }
+              }
+            ],
+            "discharged": [],
+            "pending": [
+              {
+                "atom": "nonempty(A)",
+                "pred": "nonempty",
+                "objects": [
+                  {
+                    "name": "A",
+                    "sort": "set"
+                  }
+                ],
+                "quantification": "ground in original context",
+                "requires": []
+              },
+              {
+                "atom": "subset(A,B)",
+                "pred": "subset",
+                "objects": [
+                  {
+                    "name": "A",
+                    "sort": "set"
+                  },
+                  {
+                    "name": "B",
+                    "sort": "set"
+                  }
+                ],
+                "quantification": "ground in original context",
+                "requires": []
+              }
+            ],
+            "first": {
+              "atom": "nonempty(A)",
+              "pred": "nonempty",
+              "objects": [
+                {
+                  "name": "A",
+                  "sort": "set"
+                }
+              ],
+              "quantification": "ground in original context",
+              "requires": []
+            },
+            "afterFirst": [],
+            "remaining": [
+              {
+                "atom": "subset(A,B)",
+                "pred": "subset",
+                "objects": [
+                  {
+                    "name": "A",
+                    "sort": "set"
+                  },
+                  {
+                    "name": "B",
+                    "sort": "set"
+                  }
+                ],
+                "quantification": "ground in original context",
+                "requires": []
+              }
+            ],
+            "returnsTo": "commonWitness(A,B)",
+            "repairs": [
+              {
+                "available": "eachWitness(A,B)",
+                "needed": "commonWitness(A,B)",
+                "kind": "common",
+                "lost": "uniform witness",
+                "add": "intersect the admissible witness sets before choosing",
+                "recover": "apply both tests to the selected witness",
+                "classification": "research-hypothesis",
+                "scope": "finite incidence only",
+                "limit": 2,
+                "universe": "two unary predicates A,B",
+                "status": "checked",
+                "packet": {
+                  "schema": "bridge-incidence.v1",
+                  "points": [
+                    "0",
+                    "1"
+                  ],
+                  "rows": [
+                    {
+                      "id": "A",
+                      "actual": [
+                        "0"
+                      ]
+                    },
+                    {
+                      "id": "B",
+                      "actual": [
+                        "1"
+                      ]
+                    }
+                  ]
+                },
+                "minimumUniverse": 2
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "available": "eachWitness(A,B)",
+            "needed": "commonWitness(A,B)",
+            "kind": "common",
+            "lost": "uniform witness",
+            "add": "intersect the admissible witness sets before choosing",
+            "recover": "apply both tests to the selected witness",
+            "classification": "research-hypothesis",
+            "scope": "finite incidence only",
+            "limit": 2,
+            "universe": "two unary predicates A,B",
+            "status": "checked",
+            "packet": {
+              "schema": "bridge-incidence.v1",
+              "points": [
+                "0",
+                "1"
+              ],
+              "rows": [
+                {
+                  "id": "A",
+                  "actual": [
+                    "0"
+                  ]
+                },
+                {
+                  "id": "B",
+                  "actual": [
+                    "1"
+                  ]
+                }
+              ]
+            },
+            "minimumUniverse": 2
+          }
+        ],
+        "classification": "research-hypothesis",
+        "reason": null,
+        "metrics": {
+          "expansions": 7,
+          "examined": 2,
+          "limit": 512,
+          "edges": 2,
+          "derived": 0,
+          "forwardMs": 0.01843100000002096,
+          "searchMs": 1.825963999999999,
+          "firstMs": 1.4902990000000216,
+          "rss": 52834304
+        },
+        "extra": []
+      }
+    ],
+    "parseMs": 0.8875969999999995,
+    "totalMs": 4.6850259999999935
+  },
+  {
+    "schema": "bridge-explanation.v1",
+    "original": "avoidsClosure(x,C)",
+    "cases": [
+      {
+        "goal": {
+          "pred": "avoidsClosure",
+          "args": [
+            "x",
+            "C"
+          ],
+          "sorts": [
+            "object",
+            "context"
+          ],
+          "repr": "avoidsClosure(x,C)"
+        },
+        "premises": [
+          {
+            "pred": "avoidsPoints",
+            "args": [
+              "x",
+              "C"
+            ],
+            "sorts": [
+              "object",
+              "context"
+            ],
+            "repr": "avoidsPoints(x,C)",
+            "negative": false
+          }
+        ],
+        "direction": "forward",
+        "alternative": 1,
+        "routes": [],
+        "observations": [
+          {
+            "available": "avoidsPoints(x,C)",
+            "needed": "avoidsClosure(x,C)",
+            "kind": "avoid",
+            "lost": "avoidance of all limit points",
+            "add": "prove a closed separator containing the prefix and missing the test point",
+            "recover": "use minimality of closure inside the separator",
+            "classification": "research-hypothesis",
+            "scope": "finite incidence only",
+            "limit": 2,
+            "universe": "indiscrete, distinguished point 0",
+            "status": "checked",
+            "packet": {
+              "schema": "bridge-incidence.v1",
+              "points": [
+                "0",
+                "1"
+              ],
+              "rows": [
+                {
+                  "id": "A",
+                  "actual": [
+                    "1"
+                  ]
+                },
+                {
+                  "id": "B",
+                  "actual": []
+                }
+              ]
+            },
+            "minimumUniverse": 2
+          }
+        ],
+        "classification": "abstention",
+        "reason": "no grounded route",
+        "metrics": {
+          "expansions": 1,
+          "examined": 0,
+          "limit": 512,
+          "edges": 0,
+          "derived": 0,
+          "forwardMs": 0.011337000000004593,
+          "searchMs": 0.8907969999999992,
+          "firstMs": null,
+          "rss": 53702656
+        },
+        "extra": []
+      }
+    ],
+    "parseMs": 0.6758590000000027,
+    "totalMs": 2.954712999999998
+  }
+]
