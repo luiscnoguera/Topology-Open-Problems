@@ -98,3 +98,109 @@ theorem closure_chain {Y : Type*} [TopologicalSpace Y] (R : Y → Y → Prop)
 #print axioms reconstruct_interval
 #print axioms graph_fibers_unique
 end P1144Endpoints
+
+/-! Refinement and descent obstructions. See P1144-coherent-refinement.md.
+The continuum compactness/extension proof is written, not formalized here. -/
+namespace P1144Refinement
+
+def FirstStep (a b : Bool) : Prop :=
+  a = b ∨ a = false ∧ b = true
+
+def SecondStep (a b : Bool) : Prop :=
+  a = b ∨ a = true ∧ b = false
+
+/-- Every pair of coarse labels has an intermediate witness. -/
+theorem every_coarse_pair_factors (a b : Bool) :
+    ∃ m, FirstStep a m ∧ SecondStep m b := by
+  cases a <;> cases b <;> exact ⟨true, by simp [FirstStep], by simp [SecondStep]⟩
+
+/-- Both short relations have a simultaneous identity matching. -/
+theorem identity_matches_both (a : Bool) :
+    FirstStep a a ∧ SecondStep a a := ⟨Or.inl rfl, Or.inl rfl⟩
+
+theorem first_injective_forces_identity (f : Bool → Bool)
+    (hinj : Function.Injective f) (h : ∀ a, FirstStep a (f a)) :
+    ∀ a, f a = a := by
+  have ht : f true = true := by
+    rcases h true with he | he
+    · exact he.symm
+    · cases he.1
+  have hf : f false = false := by
+    cases hval : f false with
+    | false => rfl
+    | true =>
+      have he : false = true := hinj (hval.trans ht.symm)
+      cases he
+  intro a
+  cases a
+  · exact hf
+  · exact ht
+
+/-- The coarse swap is allowed, but does not refine to injective short
+choices. In fact injectivity of the FIRST short choice already fails. -/
+theorem swap_no_injective_refinement :
+    ¬ ∃ f g : Bool → Bool, Function.Injective f ∧
+      (∀ a, FirstStep a (f a)) ∧ (∀ a, SecondStep a (g a)) ∧
+      (∀ a, g (f a) = !a) := by
+  rintro ⟨f,g,hinj,hf,hg,hcomp⟩
+  have h0 := first_injective_forces_identity f hinj hf false
+  have hc : g false = true := by simpa only [h0, Bool.not_false] using hcomp false
+  have hs := hg false
+  rw [hc] at hs
+  simp [SecondStep] at hs
+
+/-- Pairwise menu compatibility need not admit one simultaneous choice. -/
+theorem pairwise_menu :
+    ∀ i j : Fin 3, ∃ x : Fin 3, x ≠ i ∧ x ≠ j := by decide
+
+theorem no_triple_menu :
+    ¬ ∃ x : Fin 3, ∀ i : Fin 3, x ≠ i := by
+  rintro ⟨x,hx⟩
+  exact hx x rfl
+
+/-- A common modulus transfers vanishing start error into vanishing
+endpoint error, along one fixed sequence. -/
+theorem vanishing_through_modulus (d e : ℕ → ℝ)
+    (hd : ∀ δ > 0, ∃ N : ℕ, ∀ n ≥ N, d n < δ)
+    (hm : ∀ ε > 0, ∃ δ > 0, ∀ n, d n < δ → e n < ε) :
+    ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, e n < ε := by
+  intro ε hε
+  obtain ⟨δ,hδ,hmod⟩ := hm ε hε
+  obtain ⟨N,hN⟩ := hd δ hδ
+  exact ⟨N, fun n hn => hmod n (hN n hn)⟩
+
+/-- The common-modulus bridge rules out two different limit arrivals.
+The three convergence hypotheses use explicit metric error budgets. -/
+theorem unique_limit_arrival {X : Type*} [MetricSpace X]
+    (a b : ℕ → X) (x y : X) (startError : ℕ → ℝ)
+    (ha : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, dist (a n) x < ε)
+    (hb : ∀ ε > 0, ∃ N : ℕ, ∀ n ≥ N, dist (b n) y < ε)
+    (hd : ∀ δ > 0, ∃ N : ℕ, ∀ n ≥ N, startError n < δ)
+    (hm : ∀ ε > 0, ∃ δ > 0, ∀ n,
+      startError n < δ → dist (a n) (b n) < ε) :
+    x = y := by
+  by_contra hxy
+  have hp : 0 < dist x y := dist_pos.mpr hxy
+  have he : 0 < dist x y / 3 := by linarith
+  obtain ⟨Na,hNa⟩ := ha (dist x y / 3) he
+  obtain ⟨Nb,hNb⟩ := hb (dist x y / 3) he
+  obtain ⟨Nc,hNc⟩ := vanishing_through_modulus startError
+    (fun n => dist (a n) (b n)) hd hm (dist x y / 3) he
+  let n := max Na (max Nb Nc)
+  have h1 := hNa n (le_max_left Na (max Nb Nc))
+  have h2 := hNb n (le_trans (le_max_left Nb Nc) (le_max_right Na (max Nb Nc)))
+  have h3 := hNc n (le_trans (le_max_right Nb Nc) (le_max_right Na (max Nb Nc)))
+  have ht := dist_triangle x (a n) y
+  rw [dist_comm x (a n)] at ht
+  have ht' := dist_triangle (a n) (b n) y
+  linarith
+
+#print axioms every_coarse_pair_factors
+#print axioms identity_matches_both
+#print axioms first_injective_forces_identity
+#print axioms swap_no_injective_refinement
+#print axioms pairwise_menu
+#print axioms no_triple_menu
+#print axioms vanishing_through_modulus
+#print axioms unique_limit_arrival
+end P1144Refinement
