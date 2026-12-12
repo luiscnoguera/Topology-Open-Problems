@@ -80,3 +80,23 @@ test('direction of topology comparison and use of same support',async()=>{
   const ok=await ask({goal:'commonWitness(A,B)',premises:['eachWitness(A,B)','subset(A,B)']});
   assert.equal(ok.routes[0].first,null);
 });
+test('500 seeded cyclic Horn graphs agree with independent least-model closure',async()=>{
+  let seed=959;
+  function int(n){seed=(seed*16807)%2147483647;return seed%n;}
+  const a=i=>'a'+i+'(X)';
+  const vocabulary=Object.fromEntries(Array.from({length:8},(_,i)=>['a'+i,['space']]));
+  for(let i=0;i<500;i++){
+    const templates=Array.from({length:10},(_,j)=>({id:'r'+j,source:'test',evidence:'synthetic',
+      hyps:Array.from({length:1+int(3)},()=>a(int(8))),out:a(int(8))}));
+    const premises=[a(int(7)),a(int(7))],goal=a(7);
+    function saturate(start){
+      const facts=new Set(start);
+      for(let k=0;k<8;k++)for(const r of templates)if(r.hyps.every(h=>facts.has(h)))facts.add(r.out);
+      return facts.has(goal);
+    }
+    const c=await ask({knowledge:{vocabulary,templates},goal,premises});
+    assert.notEqual(c.reason,'budget');
+    assert.equal(c.routes.some(r=>!r.first),saturate(premises));
+    for(const r of c.routes)assert(saturate([...premises,...r.pending.map(x=>x.atom)]));
+  }
+});

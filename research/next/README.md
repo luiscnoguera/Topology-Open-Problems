@@ -10,6 +10,7 @@ Use the pinned Lake project with the cached Mathlib release. Only run locally re
 lake update
 lake exe cache get
 node research/BridgeProIntake.mjs --lean-goal research/BridgeGoalChainReplay.lean
+node research/BridgeProIntake.mjs --lean-frontier research/next/Combined.lean
 node research/BridgeProIntake.mjs --lean-frontier research/next/Probe.lean
 node research/BridgeProIntake.mjs --frontier-report research/next/Negative.lean
 ```
@@ -21,6 +22,8 @@ The last command exits 1 **by design**. Read `routes[0].first` in its stdout. Le
 3. Apply `IsCompact.image_of_continuousOn` and then `IsCompact.isClosed`.
 
 This is one sufficient repair. The negative run used its 512 units, so there is no claim of minimality. The missing hypothesis matters. For instance take the identity maps on the reals, K = [0,1] and A = (0,1). The conclusion fails. [Probe](Probe.lean) adds the premise explicitly. [Replay](Replay.lean) contains the recovered proof and a harder composition through a union and a further continuous image. The latter required six rule applications. Neither result settles a book question.
+
+For proof completion, use `by show_term bridge_both` with the new runner. It tries the focused pool first and then the broad original tactic. In a cross-check on the six original chain targets, the narrow pool alone missed the locally finite union and the conjunction. The combined tactic closed all six. A failed first branch rolls back its trace. For diagnosis run the frontier directly.
 
 Use `by show_term bridge_frontier []` in a reviewed file. Empty brackets select a fixed pool of 15 general Mathlib rules for compactness, closedness, continuity, products, images and connectedness. Supply an explicit replacement pool such as `[IsCompact.isClosed, IsCompact.image]` for a targeted search. There is no automatic promotion of project or catalogue hits. For wider Mathlib retrieval try the original `bridge_search` as well.
 

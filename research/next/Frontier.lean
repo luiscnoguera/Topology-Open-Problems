@@ -126,3 +126,7 @@ elab "bridge_frontier" "[" ids:ident,* "]" : tactic => do
   logInfo m!"BRIDGE_JSON {report.compress}"
   replaceMainGoal []
 end BridgeGoal
+
+-- For closing goals, retain the broad legacy search as a fallback.
+-- Use bridge_frontier directly to inspect partial routes.
+macro "bridge_both" : tactic => `(tactic| first | bridge_frontier [] | bridge_search)

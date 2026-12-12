@@ -29,6 +29,14 @@ jobs:
             lake env lean -DwarningAsError=true research/next/$file.lean | tee "$file.log"
             ! grep -q sorryAx "$file.log" || exit 1
           done
+      - name: Check the combined tactic against all original chain goals
+        run: |
+          set -eo pipefail
+          diff <(tail -n +2 research/BridgeGoalChainReplay.lean | sed 's/show_term bridge_search/show_term bridge_both/') <(tail -n +2 research/next/Combined.lean)
+          node research/BridgeProIntake.mjs --lean-frontier research/next/Combined.lean | tee Combined.log
+          test "$(grep -c 'depends on axioms' Combined.log)" = 6
+          ! grep -q sorryAx Combined.log || exit 1
+          lake env lean -DwarningAsError=true research/BridgeGoalChainProofTerms.lean
       - run: node research/next/bench.mjs
       - uses: actions/upload-artifact@v4
         if: always()
