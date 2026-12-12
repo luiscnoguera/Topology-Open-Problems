@@ -29,19 +29,19 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P82 | 24 Q1 | partial | P82 finite labelled closed compact refinements certificate | Derive the refinements from the quotient and Frechet assumptions, without imposing extra separability. |
 | P92 | 26 Q10 | partial | Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction | Obtain uniform lifts for arbitrary open closed maps or different counterexample architecture |
 | P85 | 25 Q4 | partial | NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion | Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable. |
-| P84 | 25 Q3 | statement-indexed | Manual candidate: countable boundary kernel | Show a closed metric preimage with countable fibers preserving the closed map. |
+| P84 | 25 Q3 | partial | Batch01: closed boundary restriction, perfect kernel, first-countable test, failed dense sampling, exact sequence closedness criterion | Construct countable-fiber metric presentation preserving universal accumulation of lifts |
 | P86 | 26 Q5 | partial | NetworkRecovery supplies HCP for compact-finite families, conditional | Prove both implications with the exact definition of g-metrizable. |
 | P87 | 26 Q6 | partial | NetworkRecovery conditional HCP lemma | Extract compact-finite layers from the given stratification. |
-| P88 | 26 Q7 | statement-indexed | Manual refinement route | Replace locally countable families by locally finite ones using both hypotheses. |
-| P89 | 26 Q8(1) | statement-indexed | Manual fan obstruction route | Build a weak base retaining the network countability. |
+| P88 | 26 Q7 | partial | Batch01: closure preserves local countability; compact metrizability, Lindelof regime, compact-finite and stratification tests | Obtain coherent sigma-locally finite refinements from k-semi-stratification |
+| P89 | 26 Q8(1) | partial | Batch01: sequential reduction, closed cs-star family, conditional strong diagonal and countability tests | Derive finite-union sequential neighborhoods or closed fan; preserve local incidence |
 | P90 | 26 Q8(2) | partial | NetworkRecovery preserves closure under its compact-finite premise | Convert k-network layers to weak bases before applying preservation. |
 | P91 | 26 Q9 | partial | Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; b=c-negative transfer (Abraham–Gorelic–Juhász, Lemma 1.4 / Theorem 1.5) | ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by conditional examples |
 | P58 | 17 Q5 | complete-derived | ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md | Both directions recovered; novelty and usefulness review pending, not promoted. |
 | P59 | 17 Q6 | complete-derived | ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md | Both directions recovered; book observation acknowledged; no promotion. |
 | P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md | Remove local pair-shrink condition or produce counterexample with a regular target. |
 | P68 | 19 Q10 | partial | Prior P68GenericPoint.md excludes all T1 targets; P68-totally-disconnected.md excludes totally disconnected targets; target T0 observation in new written proof | Decide existence among remaining non-T1 targets; no universal conclusion |
-| P69 | 19 Q11 | statement-indexed | Bouziad conditional lead only | Find ZFC construction or theorem, not just conditional examples. |
-| P70 | 20 Q12 | statement-indexed | Manual compare three topologies | Separate the three conclusions and assess nontriviality against known sufficient conditions. |
+| P69 | 19 Q11 | partial | Batch01: completion, closed-Q obstruction, Cantor selectors, hyperspace equivalence, game complement route | Construct non-F_sigma complement with k-cover game property in ZFC |
+| P70 | 20 Q12 | partial | Batch01: new written k-space/compact-parameter sequential compression gives metric-range harmonicity for k_omega; independent consonance/concordance conditions | Formalize compact-parameter joint continuity and sequential-topology bridge; inspect exact literature and classify derived closure |
 | P72 | 20 Q13 | statement-indexed | Manual construction search | Find example preserving harmonicity while violating point-countable type. |
 | P73 | 20 Q13 | statement-indexed | Manual construction search | Find example with failure of q-space condition. |
 | P74 | 20 Q14 | partial | Prior distinguishable-path detector; split-surjection card; extension via T0 quotients in FiftyRecoveryProofs.md | Assess original open-ended sufficient-conditions request; characterize remaining domain/target regimes. |
@@ -74,3 +74,7 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P1001 | Ch60 Q1.1 author version | partial | SeparatorRecovery exact base audit | Construct compatible separators of bounded dimension; gluing alone does not control dimension. |
 
 Final source audit: [48991014102](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48991014102), SHA `2a6c20e3ac11fbdf1d3c6b386d16fc48048d15fb`: 9/11 jobs successful, 23 named audit declarations; TargetRecovery and IsolatedLiftRecovery remain failed. See FiftyRecoveryProofs.md for exact errors and remaining tasks. No counter change.
+
+## Continuation batch 01
+
+See [FiftyBatch01.md](FiftyBatch01.md). P84, P88, P89, P69, P70: five written routes each. P70 promising sufficient theorem; not yet promoted. Original cohort preserved separately in FiftyContinuationScope.json; P49 is control and P1001 additional. Exact repair audit b1415e11f582efe4d0b0eb9d482ac77165eb9add, run 48993128944, all 11 jobs successful (29 named reports), TargetRecovery job 150692039454, IsolatedLiftRecovery job 150692039383. Existing detector workflow triggered automatically on that initial repair push (48993128971); changed to manual dispatch before continuation to avoid repeating the 100 queries. No main changes.

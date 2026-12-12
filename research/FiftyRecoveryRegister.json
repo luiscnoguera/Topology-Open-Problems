@@ -75,9 +75,15 @@
     "statement": "Must a Frechet space with a sigma-locally finite aleph-zero-weak base be a closed countable-to-one image of a metric space? Equivalent formulation asks about closed sigma-compact images of metric spaces.",
     "premiseQuery": "Frechet weak base locally finite sigma compact closed image",
     "goalQuery": "closed countable to one metric image",
-    "status": "statement-indexed",
-    "route": "Manual candidate: countable boundary kernel",
-    "firstMissing": "Show a closed metric preimage with countable fibers preserving the closed map."
+    "status": "partial",
+    "route": "Batch01: closed boundary restriction, perfect kernel, first-countable test, failed dense sampling, exact sequence closedness criterion",
+    "firstMissing": "Construct countable-fiber metric presentation preserving universal accumulation of lifts",
+    "continuation": {
+      "batch": 1,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch01.md",
+      "formal": "written; no new Lean declaration yet"
+    }
   },
   {
     "id": "P86",
@@ -105,9 +111,15 @@
     "statement": "Is a k-space that is k-semi-stratifiable with a sigma-locally countable k-network an aleph-space?",
     "premiseQuery": "k semi stratifiable locally countable k network",
     "goalQuery": "aleph space locally finite network",
-    "status": "statement-indexed",
-    "route": "Manual refinement route",
-    "firstMissing": "Replace locally countable families by locally finite ones using both hypotheses."
+    "status": "partial",
+    "route": "Batch01: closure preserves local countability; compact metrizability, Lindelof regime, compact-finite and stratification tests",
+    "firstMissing": "Obtain coherent sigma-locally finite refinements from k-semi-stratification",
+    "continuation": {
+      "batch": 1,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch01.md",
+      "formal": "written; no new Lean declaration yet"
+    }
   },
   {
     "id": "P89",
@@ -115,9 +127,15 @@
     "statement": "Does a k-space with a sigma-locally countable k-network and no closed S_omega have a sigma-locally countable weak base?",
     "premiseQuery": "k space locally countable k network no sequential fan",
     "goalQuery": "locally countable weak base",
-    "status": "statement-indexed",
-    "route": "Manual fan obstruction route",
-    "firstMissing": "Build a weak base retaining the network countability."
+    "status": "partial",
+    "route": "Batch01: sequential reduction, closed cs-star family, conditional strong diagonal and countability tests",
+    "firstMissing": "Derive finite-union sequential neighborhoods or closed fan; preserve local incidence",
+    "continuation": {
+      "batch": 1,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch01.md",
+      "formal": "written; no new Lean declaration yet"
+    }
   },
   {
     "id": "P90",
@@ -185,9 +203,15 @@
     "statement": "In ZFC, is there a metrizable consonant space that is not completely metrizable?",
     "premiseQuery": "metrizable consonant",
     "goalQuery": "not completely metrizable ZFC example",
-    "status": "statement-indexed",
-    "route": "Bouziad conditional lead only",
-    "firstMissing": "Find ZFC construction or theorem, not just conditional examples."
+    "status": "partial",
+    "route": "Batch01: completion, closed-Q obstruction, Cantor selectors, hyperspace equivalence, game complement route",
+    "firstMissing": "Construct non-F_sigma complement with k-cover game property in ZFC",
+    "continuation": {
+      "batch": 1,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch01.md",
+      "formal": "written; no new Lean declaration yet"
+    }
   },
   {
     "id": "P70",
@@ -195,9 +219,15 @@
     "statement": "Give sufficient conditions on Y for real-valued harmonicity, consonance, and concordance, separately.",
     "premiseQuery": "real harmonic consonant concordant",
     "goalQuery": "sufficient conditions function topology",
-    "status": "statement-indexed",
-    "route": "Manual compare three topologies",
-    "firstMissing": "Separate the three conclusions and assess nontriviality against known sufficient conditions."
+    "status": "partial",
+    "route": "Batch01: new written k-space/compact-parameter sequential compression gives metric-range harmonicity for k_omega; independent consonance/concordance conditions",
+    "firstMissing": "Formalize compact-parameter joint continuity and sequential-topology bridge; inspect exact literature and classify derived closure",
+    "continuation": {
+      "batch": 1,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch01.md",
+      "formal": "written; no new Lean declaration yet"
+    }
   },
   {
     "id": "P72",
