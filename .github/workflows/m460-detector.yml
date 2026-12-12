@@ -4,7 +4,7 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460FixedCoreBridgeGoals.lean'
+      - 'research/M460FixedCoreBridgeObligations.lean'
       - 'research/M460FixedCoreControl.json'
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'closed projection compact graph closure label witnesses' 'same countable intersection incidence union inclusion' 'closure monotone topology coarser Hausdorff' 'countable tightness weak topology cardinal closure elementary model' 'isClosedMap_fst_of_compactSpace' 'closure_mono' 'closure_le'; do
+          for q in 'isClosedMap_fst_of_compactSpace' 'closure_minimal' 'mem_iInter' 'isClosed_of_closure_subset' 'Set.countable_range' 'IsCompact.elim_directed_family_closed' 'Antitone.directed_ge'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
@@ -47,7 +47,7 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460FixedCoreBridgeGoals.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460FixedCoreBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
