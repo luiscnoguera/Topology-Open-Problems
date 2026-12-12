@@ -7,6 +7,7 @@ on:
       - 'research/M460Stone.lean'
       - 'research/M460Cover.lean'
       - 'research/M460Rank.lean'
+      - 'research/M460FreeRank.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -92,4 +93,20 @@ jobs:
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
           print('All five Rank declaration audits passed')
+          PY
+          git hash-object research/M460FreeRank.lean
+          lake env lean -DwarningAsError=true research/M460FreeRank.lean | tee free-rank-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('free-rank-audit.log').read()
+          names = ['free_cut_partition','tail_core_decomposition','core_cover_recovers']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460FreeRank\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              report = matches[0].group(1) or ''
+              assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
+          assert 'sorryAx' not in log
+          print('All three FreeRank declaration audits passed')
           PY
