@@ -25,7 +25,7 @@ Source of locators: [Elsevier 2007 print-edition preview, contents pp. vii–xi]
 | 1 | 2 | 9 | Star covers | PARTIAL — P33–P52 historical rows; subinciso audit pending |
 | 1 | 3 | 15 | Function spaces | STATEMENTS INDEXED — P53–P81; 17 local entries, 29 marginal IDs; see below |
 | 1 | 4 | 23 | Special networks | UNEXAMINED — full printed chapter required |
-| 1 | 5 | 35 | Real function extensions | UNEXAMINED — full printed chapter required |
+| 1 | 5 | 35 | Real function extensions | PARTIAL — Q1–Q3 / draft marginal 108–110 audited; final printed ID crosswalk pending; see 2026-12-12 screening |
 | 1 | 6 | 47 | LΣ spaces | UNEXAMINED — full printed chapter required |
 | 1 | 7 | 51 | Resolvability | UNEXAMINED — full printed chapter required |
 | 1 | 8 | 61 | Games and Ramsey theory | UNEXAMINED — full printed chapter required |
@@ -103,8 +103,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P53 | 16 | 1 | Natural topology description | EXAMINED — literature lead 2008; characterization not established |
 | P54 | 16 | 2 regular | Natural regularity | EXAMINED — unknown |
 | P55 | 16 | 2 Tychonoff | Natural complete regularity + T1 | EXAMINED — unknown |
-| P56 | 16 | 3 | Single test space vs given class | EXAMINED — unknown |
-| P57 | 17 | 4 | Single test space vs all spaces | EXAMINED — unknown |
+| P56 | 16 | 3 | Single test space vs given class | RESEARCH — complete written certificate iff (mutual saturation and cofinal bad profiles); independent review / prior-art check pending, no new Lean compilation. [Manuscript](research/P56-P57-rectangular-certificates.md) |
+| P57 | 17 | 4 | Single test space vs all spaces | RESEARCH — complete written certificate iff (rectangular FIP saturation and centered-filter obstruction); independent review / prior-art check pending, no new Lean compilation. [Manuscript](research/P56-P57-rectangular-certificates.md) |
 | P58 | 17 | 5 | Class membership of greatest splitting space | EXAMINED — unknown |
 | P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
 | P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |
@@ -465,3 +465,16 @@ The fixed-link intrinsic derivative inheritance lemma is false, not a remaining 
 ### Moving sections and relative transports
 
 [P1144, Sections 2–5](research/P1144-moving-sections.md) gives arbitrary-dimensional closure for local sequences with bounded clock increments per cylinder. It also proves the proposed degree obstruction impossible under the original local hypothesis and gives a counterexample to a fixed interface for specified local witnesses. [Q5.6](research/Ch49-SIPKP-plaque-transport.md) gives a simultaneous base and radius correction on compact regular bands using horizontal plaques for smooth Whitney strata. The induced link homeomorphism still requires a relative ambient extension. Both entries remain partial.
+
+
+## Research branch checkpoint — 2026-12-12: alternate targets
+
+[Candidate triage](research/2026-12-12-candidate-triage.md): 19 previously unclosed-in-project IDs screened in chapters 2, 3 and 5. P1144, Q5.6, Q5.3, Q5.5 and closed problems excluded. P57 and P56 have exact written necessary-and-sufficient certificate characterizations covering both splitting and admissibility and arbitrary fixed Y,Z (including empty spaces), with no arbitrary topology on C(Y,Z) in the tests. These are research characterizations, not independently reviewed or asserted new solutions; a structural named-class taxonomy is not claimed. P53 closure algorithm is a supporting result, not counted separately. [Proof](research/P56-P57-rectangular-certificates.md), commit 8c0523e5d4261bc20d72bd256fcb9814be7d14f8; [finite checks](research/P56-P57-finite-audit.py), 1085 triples, 92680 topology comparisons, 6510 class comparisons, all passed. No Lean/Lake executable; zero new compiled Lean lemmas. No changes to solution indexes or main.
+
+| ID | Locator | Status and reference |
+|---|---|---|
+| P108 (draft) | Ch.5 Q1 p.35 | PUBLISHED RELATIVE INDEPENDENCE: Kulesza–Levy–Nyikos, Trans. AMS 324 (1991), 293–302, negative under b=s=c; Barman–Dow–Pichardo-Mendoza, Topology Appl. 158 (2011), 1795–1801, Thm 3.2, positive after supercompact many random reals ([preprint](https://webpages.charlotte.edu/~adow/randCohen.pdf)). Affirmative consistency uses supercompact assumption. Not a ZFC solution. |
+| P109 (draft) | Ch.5 Q2 p.36 | PUBLISHED PARTIAL — Karlova, Appl. Gen. Topol. 16 (2015), 65–74, [DOI](https://doi.org/10.4995/agt.2015.3161), antidiagonal characterization only; arbitrary subset not resolved here. |
+| P110 (draft) | Ch.5 Q3 p.36 | EXAMINED — absolute-space extension does not descend automatically; need complete separation of C*-embedded A from disjoint zero sets in Michael product, or a descended counterexample. Metric local majorants do not give global patch across irrational fibers. [Triage](research/2026-12-12-candidate-triage.md). |
+
+Chapter 5 locators verified in the author-collection draft, not final printed marginal page images. Chapter 5 is now partially investigated on this branch only; the historical coverage count above is retained as a dated main checkpoint.
