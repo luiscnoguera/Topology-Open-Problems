@@ -44,7 +44,7 @@ theorem closure_network (P : Set (Set X)) (hP : KNetwork P)
     exact mem_iUnion.mpr ⟨⟨x,hx⟩,hVm ⟨x,hx⟩⟩
   obtain ⟨F,hF⟩ := hK.elim_finite_subcover V hVo hcov
   let W := ⋃ i ∈ F, V i
-  have hWo : IsOpen W := isOpen_biUnion_finset fun i _ => hVo i
+  have hWo : IsOpen W := isOpen_iUnion fun i => isOpen_iUnion fun _ : i ∈ F => hVo i
   have hWc : closure W ⊆ U := by
     let C := ⋃ i ∈ F, closure (V i)
     have hC : IsClosed C := isClosed_biUnion_finset fun _ _ => isClosed_closure
@@ -145,7 +145,7 @@ theorem compact_label_codes {K : Type*} [TopologicalSpace K] [CompactSpace K]
 /-- A code with a common point and local shrinking labels determines a unique
 point in a Hausdorff space. -/
 theorem code_unique [T2Space X] {P : Type*} (label : P → Set X)
-    (s : ℕ → P) (x y : X) (hx : ∀ n, x ∈ label (s n))
+    (s : ℕ → P) (x y : X) (_hx : ∀ n, x ∈ label (s n))
     (hy : ∀ n, y ∈ label (s n))
     (hs : ∀ U : Set X, IsOpen U → x ∈ U → ∃ n, label (s n) ⊆ U) :
     x = y := by
