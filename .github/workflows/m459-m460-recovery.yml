@@ -9,6 +9,7 @@ on:
       - 'research/M460Rank.lean'
       - 'research/M460FreeRank.lean'
       - 'research/M460Cozero.lean'
+      - 'research/M460Point.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -126,4 +127,19 @@ jobs:
               assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
           assert 'sorryAx' not in log
           print('All eight Cozero declaration audits passed')
+          PY
+          git hash-object research/M460Point.lean
+          lake env lean -DwarningAsError=true research/M460Point.lean | tee point-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('point-audit.log').read()
+          names = ['compact_occupied','closed_hit','closure_hits_support','nested_support_hit','p_point_countable_support']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Point\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All five Point declaration audits passed')
           PY
