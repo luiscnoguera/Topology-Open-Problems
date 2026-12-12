@@ -14,6 +14,7 @@ private structure Search where
   names : Array Name
   fuel : IO.Ref Nat
   best : IO.Ref (Option Route)
+  explicitPool : Bool
   shallow : Bool
   failures : IO.Ref (Array String)
 
@@ -60,7 +61,7 @@ private partial def explore (s : Search) (todo : List Task) (gaps : List MVarId)
         if let some b ← s.best.get then
           if b.pending.isEmpty then return
         let h := head (← getConstInfo n).type
-        if !h.isAnonymous && !(head ty).isAnonymous && h != head ty then continue
+        if (!s.explicitPool || ty.hasExprMVar) && !h.isAnonymous && !(head ty).isAnonymous && h != head ty then continue
         s.fuel.modify (· - 1)
         let sub ← try
           pure (some (← g.applyConst n))
@@ -70,6 +71,14 @@ private partial def explore (s : Search) (todo : List Task) (gaps : List MVarId)
             s.failures.modify (·.push (toString n ++ ": " ++ msg.take 300))
           pure none
         if let some children := sub then
+          -- Bind shared parameters from a matching sibling before asking Lean
+          -- to compare ground propositions with different syntactic heads.
+          let children ← if s.explicitPool then do
+            let heads := (← getLCtx).foldl (fun acc d => head d.type :: acc) []
+            let (matched, other) ← children.partitionM fun c => do
+              return heads.contains (head (← c.getType))
+            pure (matched ++ other)
+          else pure children
           let more := children.map fun c => Task.mk c (task.depth-1) (ty :: task.ancestors)
           explore s (more ++ tail) gaps ((n,g)::steps) hits
         saved.restore
@@ -86,7 +95,7 @@ elab "bridge_frontier" "[" ids:ident,* "]" : tactic => do
       ``IsClosed.prod, ``IsClosed.inter, ``IsClosed.union, ``IsCompact.prod,
       ``Continuous.comp, ``IsConnected.image, ``Set.Finite.image]
     else names
-  let s : Search := ⟨root,names,← IO.mkRef 180,← IO.mkRef none,true,← IO.mkRef #[]⟩
+  let s : Search := ⟨root,names,← IO.mkRef 180,← IO.mkRef none,!ids.getElems.isEmpty,true,← IO.mkRef #[]⟩
   let initial ← Tactic.saveState
   explore s [⟨root,6,[]⟩] [] [] 0
   initial.restore

@@ -37,6 +37,7 @@ jobs:
           test "$(grep -c 'depends on axioms' Combined.log)" = 6
           ! grep -q sorryAx Combined.log || exit 1
           lake env lean -DwarningAsError=true research/BridgeGoalChainProofTerms.lean
+      - run: node research/next/shared.mjs
       - run: node research/next/bench.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -44,4 +45,5 @@ jobs:
           name: bridge-data
           path: |
             research/next/lean-results.json
+            research/next/shared-results.json
             *.log

@@ -27,9 +27,23 @@ For proof completion, use `by show_term bridge_both` with the new runner. It tri
 
 Use `by show_term bridge_frontier []` in a reviewed file. Empty brackets select a fixed pool of 15 general Mathlib rules for compactness, closedness, continuity, products, images and connectedness. Supply an explicit replacement pool such as `[IsCompact.isClosed, IsCompact.image]` for a targeted search. There is no automatic promotion of project or catalogue hits. For wider Mathlib retrieval try the original `bridge_search` as well.
 
-The Lean search tries local hypotheses and actual Lean applications with reversible metavariable assignments across siblings. It first avoids expanding unresolved object metavariables for up to 180 units, then releases this restriction with the remaining budget up to 512, depth six. A unit is a visited task or attempted application. It keeps the first full proof or favors fewer pending propositions and more uses of local facts. It skips head mismatches and cycles. This is incomplete, including for definitionally equal heads. Partial routes throw an error rather than adding a premise. Only the complete term goes through the existing axiom filter. Check the independent replay before claiming verification.
+The Lean search tries local hypotheses and actual Lean applications with reversible metavariable assignments across siblings. It first avoids expanding unresolved object metavariables for up to 180 units, then releases this restriction with the remaining budget up to 512, depth six. A unit is a visited task or attempted application. It keeps the first full proof or favors fewer pending propositions and more uses of local facts. It skips cycles. The default pool filters by syntactic head. For explicit pools, siblings matching local heads go first and ground goals can try rules with different heads using Lean unification. This is incomplete, including for definitionally equal heads. Partial routes throw an error rather than adding a premise. Only the complete term goes through the existing axiom filter. Check the independent replay before claiming verification.
 
 `--frontier-report` wraps stdout and stderr in `bridge-lean-run.v1` and preserves the Lean exit code. Each `lean-frontier.v1` record contains the local context, original goal, rule signatures, modules, positional arguments including implicit arguments, pending types, first obligation, remaining obligations and budget flag. The first six rejected applications are sampled. Error categories use Lean message text and can be incomplete. Timeouts, instance synthesis errors and failure to elaborate are not mathematical refutations. A printed term alone is never a replay certificate.
+
+## A shared-parameter regression from a research branch
+
+Run `node research/next/shared.mjs` to reproduce [the traces](shared-results.json). [Source by Luis Noguera's project](https://github.com/luiscnoguera/Topology-Open-Problems/blob/b5bcdd0fa6738e263c9dc0688f20b4df52f5a761/research/M460ExternalBridgeGoals.lean), declaration m460_prefix_tail. This is an existing auxiliary goal, not a new solution. The benchmark hides the original declaration and explicitly supplies only Disjoint.mono and closure_minimal.
+
+The old automatic search asked for disjointness of A and closure B. With the explicit pool, strict head filtering stopped at closure B ≤ D because closure_minimal concludes a subset relation. Matching the shared witness hd first binds both sets. Lean can then check the inclusion despite the difference in notation. [The independent replay](SharedReplay.lean) eliminates the unused openness assumption and keeps the essential prefix inclusion. The term is `Disjoint.mono hp (closure_minimal ht hD) hd`.
+
+| Input | First obligation on the selected route |
+| --- | --- |
+| [Full prefix inclusion](Shared.lean) | None, proof replayed without openness |
+| [No prefix information](Missing.lean) | closure A ≤ U |
+| [Only pointwise avoidance via A ⊆ U](Weak.lean) | IsClosed U, sufficient and stronger than needed |
+
+For the weak input take A = U = (0,1), B = D = {0} in the real line. The two closures intersect. A repair could preserve the original inclusion of the closure or establish closedness of U. Nothing in the run constructs such a separator for a general space.
 
 ## Typed requests and finite controls
 
