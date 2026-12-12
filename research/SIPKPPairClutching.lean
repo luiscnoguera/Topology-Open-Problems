@@ -92,3 +92,65 @@ def seamQuotientEquiv {A B I : Type*} (start stop : I) (source : A ≃ A) (targe
 #print axioms inverse_clutch
 #print axioms complement_iff
 end SIPKPPairClutching
+
+/-! Quantitative kernels for collapsing monodromy and the fixed-cut test.
+The tube geometry, Whitney regularity and complement group computations
+remain written in Ch49-SIPKP-collapsing-monodromy.md. -/
+namespace SIPKPCollapsingMonodromy
+
+/-- Uniform shrinking budgets for radial position and unit-tangent errors. -/
+theorem shrinking_budget (C r δ : ℝ) (hC : 0 ≤ C)
+    (hr0 : 0 ≤ r) (hr : r ≤ δ) :
+    C * r ≤ C * δ ∧ C * r ^ 2 ≤ C * δ ^ 2 := by
+  have hδ : 0 ≤ δ := hr0.trans hr
+  have hsq : r ^ 2 ≤ δ ^ 2 := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hr) (add_nonneg hδ hr0)]
+  exact ⟨mul_le_mul_of_nonneg_left hr hC, mul_le_mul_of_nonneg_left hsq hC⟩
+
+/-- Absolute shrinking need not decrease a normalized relative error. -/
+theorem relative_ratio (r d g : ℝ) (hr : 0 < r) (hd : 0 < d) :
+    (r ^ 2 * g) / (r ^ 2 * d) = g / d := by
+  have hne : r ^ 2 * d ≠ 0 :=
+    mul_ne_zero (pow_ne_zero _ (ne_of_gt hr)) (ne_of_gt hd)
+  apply (div_eq_div_iff hne (ne_of_gt hd)).2
+  ring
+
+/-- The fixed-cut separation condition excludes collisions of marked
+points under simultaneous small displacements. -/
+theorem separated_cut {E : Type*} [PseudoMetricSpace E]
+    (a b x y : E) (ε : ℝ) (h : 2 * ε < dist a b)
+    (hx : dist a x ≤ ε) (hy : dist b y ≤ ε) : x ≠ y := by
+  intro he
+  subst y
+  have ht := dist_triangle a x b
+  rw [dist_comm x b] at ht
+  linarith
+
+/-- The complement obstruction is invariant under any group isomorphism,
+even if the ambient pair map forgets the bundle projection. -/
+theorem nontrivial_center_map {G H : Type*} [Group G] [Group H]
+    (e : G ≃* H)
+    (h : ∃ z : G, z ≠ 1 ∧ ∀ x : G, z * x = x * z) :
+    ∃ z : H, z ≠ 1 ∧ ∀ x : H, z * x = x * z := by
+  obtain ⟨z,hz,hcomm⟩ := h
+  refine ⟨e z,?_,?_⟩
+  · intro he
+    apply hz
+    apply e.injective
+    simpa only [map_one] using he
+  · intro y
+    obtain ⟨x,rfl⟩ := e.surjective y
+    simpa only [map_mul] using congrArg e (hcomm x)
+
+theorem nontrivial_center_iff {G H : Type*} [Group G] [Group H]
+    (e : G ≃* H) :
+    (∃ z : G, z ≠ 1 ∧ ∀ x : G, z * x = x * z) ↔
+    (∃ z : H, z ≠ 1 ∧ ∀ x : H, z * x = x * z) :=
+  ⟨nontrivial_center_map e, nontrivial_center_map e.symm⟩
+
+#print axioms shrinking_budget
+#print axioms relative_ratio
+#print axioms separated_cut
+#print axioms nontrivial_center_map
+#print axioms nontrivial_center_iff
+end SIPKPCollapsingMonodromy
