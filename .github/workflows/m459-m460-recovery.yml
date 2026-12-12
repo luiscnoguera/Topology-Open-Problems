@@ -1,0 +1,32 @@
+name: M459 M460 recovery audit
+on:
+  push:
+    branches: [research-m459-m460-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: false
+          test: false
+      - name: Check exact recovery source and axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true research/M459M460Recovery.lean | tee recovery-audit.log
+          if grep -E 'sorryAx|depends on axioms:.*[^a-zA-Z](sorryAx)[^a-zA-Z]' recovery-audit.log; then exit 1; fi
+          python3 - <<'PY'
+          import re
+          log = open('recovery-audit.log').read()
+          reports = re.findall(r'depends on axioms: \[([^\]]*)\]', log)
+          assert len(reports) == 5, reports
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for report in reports:
+              assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
+          PY
