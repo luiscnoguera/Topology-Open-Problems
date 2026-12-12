@@ -4,8 +4,8 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460FixedCoreBridgeObligations.lean'
-      - 'research/M460FixedCoreControl.json'
+      - 'research/M460ExternalBridgeGoals.lean'
+      - 'research/M460ExternalControl.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'isClosedMap_fst_of_compactSpace' 'closure_minimal' 'mem_iInter' 'isClosed_of_closure_subset' 'Set.countable_range' 'IsCompact.elim_directed_family_closed' 'Antitone.directed_ge'; do
+          for q in 'disjoint open set closure other set' 'closure subset closed disjoint prefix tail' 'countable complete filter positive restriction' 'countable union small ideal open cover' 'Disjoint.mono' 'closure_minimal' 'IsOpen.disjoint_closure'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
@@ -36,7 +36,7 @@ jobs:
               python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 5 "$q"
             done
           done | tee ../evidence/point-search.txt
-          node research/BridgeProIntake.mjs ../investigation/research/M460FixedCoreControl.json | tee ../evidence/same-point.json
+          node research/BridgeProIntake.mjs ../investigation/research/M460ExternalControl.json | tee ../evidence/same-point.json
       - name: Execute trusted local Lean goal
         working-directory: investigation
         shell: bash
@@ -47,7 +47,7 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460FixedCoreBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460ExternalBridgeGoals.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
