@@ -1,0 +1,211 @@
+[
+  {
+    "steps": [
+      {
+        "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+        "rule": "Disjoint.mono",
+        "module": "(some Mathlib.Order.Disjoint)",
+        "conclusion": "Disjoint (closure A) (closure B)",
+        "arguments": [
+          "Set X",
+          "CompletePartialOrder.toPartialOrder",
+          "HeytingAlgebra.toOrderBot",
+          "closure A",
+          "U",
+          "closure B",
+          "D",
+          "hp",
+          "closure_minimal ht hD",
+          "hd"
+        ]
+      },
+      {
+        "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+        "rule": "closure_minimal",
+        "module": "(some Mathlib.Topology.Closure)",
+        "conclusion": "closure B ≤ D",
+        "arguments": [
+          "X",
+          "inst✝",
+          "B",
+          "D",
+          "ht",
+          "hD"
+        ]
+      }
+    ],
+    "schema": "lean-frontier.v1",
+    "pending": [],
+    "localUses": 4,
+    "goal": "Disjoint (closure A) (closure B)",
+    "first": null,
+    "context": [
+      {
+        "type": "Type u_1",
+        "name": "X"
+      },
+      {
+        "type": "TopologicalSpace X",
+        "name": "inst._@._stdin._hyg.12321"
+      },
+      {
+        "type": "Set X",
+        "name": "A"
+      },
+      {
+        "type": "Set X",
+        "name": "B"
+      },
+      {
+        "type": "Set X",
+        "name": "U"
+      },
+      {
+        "type": "Set X",
+        "name": "D"
+      },
+      {
+        "type": "IsOpen U",
+        "name": "_hU"
+      },
+      {
+        "type": "IsClosed D",
+        "name": "hD"
+      },
+      {
+        "type": "closure A ⊆ U",
+        "name": "hp"
+      },
+      {
+        "type": "B ⊆ D",
+        "name": "ht"
+      },
+      {
+        "type": "Disjoint U D",
+        "name": "hd"
+      }
+    ],
+    "classification": "term-awaiting-replay",
+    "budgetReached": false,
+    "attempts": 29,
+    "applicationDiagnostics": [],
+    "remaining": [],
+    "conditionalConclusion": "Disjoint (closure A) (closure B)"
+  },
+  {
+    "steps": [
+      {
+        "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+        "rule": "Disjoint.mono",
+        "module": "(some Mathlib.Order.Disjoint)",
+        "conclusion": "Disjoint (closure A) (closure B)",
+        "arguments": [
+          "Set X",
+          "CompletePartialOrder.toPartialOrder",
+          "HeytingAlgebra.toOrderBot",
+          "closure A",
+          "U",
+          "closure B",
+          "D",
+          "?m.102269 _example A B U D _hU hD ht hd",
+          "closure_minimal ht hD",
+          "hd"
+        ]
+      },
+      {
+        "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+        "rule": "closure_minimal",
+        "module": "(some Mathlib.Topology.Closure)",
+        "conclusion": "closure B ≤ D",
+        "arguments": [
+          "X",
+          "inst✝",
+          "B",
+          "D",
+          "ht",
+          "hD"
+        ]
+      }
+    ],
+    "schema": "lean-frontier.v1",
+    "pending": [
+      "closure A ≤ U"
+    ],
+    "localUses": 3,
+    "goal": "Disjoint (closure A) (closure B)",
+    "first": "closure A ≤ U",
+    "context": [
+      {
+        "type": "Type u_1",
+        "name": "X"
+      },
+      {
+        "type": "TopologicalSpace X",
+        "name": "inst._@._stdin._hyg.12321"
+      },
+      {
+        "type": "Set X",
+        "name": "A"
+      },
+      {
+        "type": "Set X",
+        "name": "B"
+      },
+      {
+        "type": "Set X",
+        "name": "U"
+      },
+      {
+        "type": "Set X",
+        "name": "D"
+      },
+      {
+        "type": "IsOpen U",
+        "name": "_hU"
+      },
+      {
+        "type": "IsClosed D",
+        "name": "hD"
+      },
+      {
+        "type": "B ⊆ D",
+        "name": "ht"
+      },
+      {
+        "type": "Disjoint U D",
+        "name": "hd"
+      }
+    ],
+    "classification": "research-hypothesis",
+    "budgetReached": true,
+    "attempts": 512,
+    "applicationDiagnostics": [
+      {
+        "category": "instance",
+        "message": "ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen: failed to synthesize\n  ExtremallyDisconnected X\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+      },
+      {
+        "category": "instance",
+        "message": "ExtremallyDisconnected.open_closure: failed to synthesize\n  ExtremallyDisconnected X\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+      },
+      {
+        "category": "elaboration",
+        "message": "Continuous.isOpen_preimage: tactic 'apply' failed, failed to unify\n  IsOpen (?f ⁻¹' ?s)\nwith\n  IsOpen (closure B)\ncase ht\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsOpen (closure B)"
+      },
+      {
+        "category": "elaboration",
+        "message": "PartialHomeomorph.isOpen_image_of_subset_source: tactic 'apply' failed, failed to unify\n  IsOpen (↑?e '' ?s)\nwith\n  IsOpen (closure B)\ncase ht\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsOpen (closure B)"
+      },
+      {
+        "category": "elaboration",
+        "message": "PartialHomeomorph.isOpen_image_symm_of_subset_target: tactic 'apply' failed, failed to unify\n  IsOpen (↑(PartialHomeomorph.symm ?e) '' ?t)\nwith\n  IsOpen (closure B)\ncase ht\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ IsOpen (closure B)"
+      },
+      {
+        "category": "elaboration",
+        "message": "ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen: tactic 'apply' failed, failed to unify\n  Disjoint (closure ?U₁) (closure ?U₂)\nwith\n  Disjoint A (closure B)\ncase hd\nX : Type u_1\ninst✝ : TopologicalSpace X\nA B U D : Set X\n_hU : IsOpen U\nhD : IsClosed D\nht : B ⊆ D\nhd : Disjoint U D\n⊢ Disjoint A (closure B)"
+      }
+    ],
+    "remaining": [],
+    "conditionalConclusion": "Disjoint (closure A) (closure B)"
+  }
+]

@@ -9,7 +9,63 @@ private structure Route where
   localCount : Nat
   score : Nat
 
+private def relationHead (n : Name) := if n == ``HasSubset.Subset then ``LE.le else n
+
+private partial def explicitInputs : Expr → List Name
+  | .forallE _ t b bi =>
+    let h := head t
+    if bi.isExplicit && !h.isAnonymous then relationHead h :: explicitInputs b
+    else explicitInputs b
+  | _ => []
+
+-- Count fresh argument slots in a same-relation premise. Bound indices
+-- shift once per binder between the premise and the conclusion.
+private partial def transportSlots (h : Name) (e : Expr) : Nat :=
+  match e with
+  | .forallE _ t b bi =>
+    let rest := transportSlots h b
+    if !bi.isExplicit || head t != h then rest else
+      let depth := e.getForallArity
+      let args := (conclusion e).getAppArgs
+      let fresh := (t.getAppArgs.toList.reverse.take 2).countP fun x =>
+        x.isBVar && !args.contains (mkBVar (x.bvarIdx! + depth))
+      max rest fresh
+  | _ => 0
+
+private def discover (idx : Index) (ty : Expr) : TacticM (Array Name) := do
+  let h := relationHead (head ty)
+  let pool := if h == ``LE.le && ty.getAppArgs[0]?.any (·.isAppOf ``Set) then
+      idx.getD ``HasSubset.Subset #[]
+    else if h == ``LE.le then
+      idx.getD ``HasSubset.Subset #[] ++ idx.getD ``LE.le #[]
+    else idx.getD h #[]
+  let hs := (← getLCtx).foldl (fun acc d =>
+    if d.isAuxDecl || d.isImplementationDetail then acc else relationHead (head d.type) :: acc) []
+  let ts := symbols ty
+  let shape := fun (e : Expr) => (e.getAppArgs.toList.reverse.take 2).map fun x => x.getAppFn.constName?
+  let wanted := shape ty
+  let hits := pool.map fun r =>
+    let ps := explicitInputs r.type
+    let body := symbols (conclusion r.type)
+    let unused := ps.foldl (fun acc n => acc.erase n) hs
+    let found := min 3 (hs.length - unused.length)
+    let fit := ((shape (conclusion r.type)).zip wanted).foldl (fun (acc : Int) pair =>
+      match pair with
+      | (some a, some b) => acc + (if a == b then 35 else -120)
+      | (some _, none) => acc - 90
+      | _ => acc) 0
+    let transfer := if hs.contains h then transportSlots h r.type else 0
+    let score := fit + 100 * Int.ofNat transfer + 150 * Int.ofNat found - 30 * Int.ofNat (ps.length - found) +
+      10 * Int.ofNat (body.countP ts.contains) - 7 * Int.ofNat (body.countP (!ts.contains ·)) +
+      (if hs.contains h && ps.contains h then 10 else 0) -
+      Int.ofNat (r.name.toString.length / 12)
+    (r.name, score)
+  let sorted := hits.qsort fun a b =>
+    if a.2 == b.2 then a.1.toString < b.1.toString else a.2 > b.2
+  return (sorted.extract 0 12).map (·.1)
+
 private structure Search where
+  index : Option Index
   root : MVarId
   names : Array Name
   fuel : IO.Ref Nat
@@ -56,7 +112,12 @@ private partial def explore (s : Search) (todo : List Task) (gaps : List MVarId)
       saved.restore
       return
     if !(s.shallow && ty.hasExprMVar) && task.depth > 0 && !task.ancestors.contains ty then
-      for n in s.names do
+      let pool ← match s.index with
+        | none => pure s.names
+        | some idx => discover idx ty
+      let pool := if s.index.isSome && s.shallow then pool.extract 0 5 else pool
+
+      for n in pool do
         if (← s.fuel.get) == 0 || !(← headroom) then return
         if let some b ← s.best.get then
           if b.pending.isEmpty then return
@@ -82,22 +143,24 @@ private partial def explore (s : Search) (todo : List Task) (gaps : List MVarId)
           let more := children.map fun c => Task.mk c (task.depth-1) (ty :: task.ancestors)
           explore s (more ++ tail) gaps ((n,g)::steps) hits
         saved.restore
+    if s.index.isSome && s.shallow && ty.hasExprMVar then return
     if !steps.isEmpty && (← isProp ty) then
       explore s tail (g::gaps) steps hits
 
-elab "bridge_frontier" "[" ids:ident,* "]" : tactic => do
+private def runFrontier (ids : Array Syntax) (auto : Bool) : TacticM Unit := withMainContext do
   let root ← getMainGoal
-  let names ← ids.getElems.mapM fun i => resolveGlobalConstNoOverload i
-  let names := if names.isEmpty then
+  let names ← ids.mapM fun i => resolveGlobalConstNoOverload i
+  let names := if !auto && names.isEmpty then
     #[``IsCompact.isClosed, ``IsCompact.union, ``IsCompact.image,
       ``IsCompact.image_of_continuousOn, ``IsCompact.of_isClosed_subset,
       ``ContinuousOn.mono, ``Continuous.continuousOn, ``Set.Finite.isCompact,
       ``IsClosed.prod, ``IsClosed.inter, ``IsClosed.union, ``IsCompact.prod,
       ``Continuous.comp, ``IsConnected.image, ``Set.Finite.image]
     else names
-  let s : Search := ⟨root,names,← IO.mkRef 180,← IO.mkRef none,!ids.getElems.isEmpty,true,← IO.mkRef #[]⟩
+  let idx ← if auto then some <$> makeIndex else pure none
+  let s : Search := ⟨idx,root,names,← IO.mkRef 180,← IO.mkRef none,auto || !ids.isEmpty,true,← IO.mkRef #[]⟩
   let initial ← Tactic.saveState
-  explore s [⟨root,6,[]⟩] [] [] 0
+  explore s [⟨root,if auto then 2 else 6,[]⟩] [] [] 0
   initial.restore
   s.fuel.modify (· + 332)
   if !(← s.best.get).any (·.pending.isEmpty) then
@@ -134,6 +197,10 @@ elab "bridge_frontier" "[" ids:ident,* "]" : tactic => do
     throwError "BRIDGE_JSON {report.compress}"
   logInfo m!"BRIDGE_JSON {report.compress}"
   replaceMainGoal []
+elab "bridge_frontier" "[" ids:ident,* "]" : tactic =>
+  runFrontier (ids.getElems.map (·.raw)) false
+
+elab "bridge_discover" : tactic => runFrontier #[] true
 end BridgeGoal
 
 -- For closing goals, retain the broad legacy search as a fallback.

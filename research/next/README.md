@@ -90,3 +90,16 @@ The benchmark rewrites local results and Replay.lean. Inspect changes before com
 | solve_by_elim, depth 6 | open | open | open | abstains | 56.53 s |
 
 [Symbolic ablation](ablation.json) covers two regressions and seven adversarial requests. All nine kept their first outcome with each switch off. Disabling the ground edge index increased inspected edges from 10 to 29. Forward propagation left 38 expansions unchanged. Disabling checks removed seven warnings. The tests also compare the complete register and summary hashes to 2143b12. Runtime and RSS fields are diagnostic only.
+
+## Automatic Mathlib selection
+
+Use `by show_term bridge_discover` in a trusted file with the frontier runner. No rule list is required.
+
+```sh
+node research/BridgeProIntake.mjs --frontier-report research/next/Discover.lean
+node research/next/discover.mjs
+```
+
+The tactic reuses the Mathlib index from the original search. It ranks explicit premise heads against the multiplicity of local facts, scores the shapes of the final two arguments and rewards same-relation premises that can bind fresh objects. For set order it also recognizes subset notation. Lean checks all applications. The first pass uses depth two and five candidates per task. The second uses depth six and twelve candidates. Both share a 512-unit budget. No fixed pool or answer theorem is passed to this mode.
+
+[Local traces](discovery-results.json) cover a development regression. On the full input the engine selected Disjoint.mono and closure_minimal in 29 units. The missing-prefix run spent all 512 units, returning closure A ≤ U as a sufficient obligation. This is a candidate, without a minimality claim. The regression checks the extracted term against the separately compiled SharedReplay proof. The two names appear in the test oracle only. Generalization beyond these inputs is unmeasured.
