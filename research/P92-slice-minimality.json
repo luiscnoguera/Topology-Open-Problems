@@ -1,0 +1,28 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "left",
+    "right"
+  ],
+  "rows": [
+    {
+      "id": "limit-fiber",
+      "actual": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "id": "even-levels-essential",
+      "actual": [
+        "left"
+      ]
+    },
+    {
+      "id": "odd-levels-essential",
+      "actual": [
+        "right"
+      ]
+    }
+  ]
+}
