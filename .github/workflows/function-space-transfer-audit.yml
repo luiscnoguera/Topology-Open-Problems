@@ -33,7 +33,7 @@ jobs:
           python - <<'PY'
           import re
           s = open('function-space-axioms.log').read()
-          for name in ['activation_mono','activation_directed_union','closed_slice_open','compact_closed_restriction','compact_union_restriction','cutoff_preserves_observations']:
+          for name in ['activation_mono','activation_directed_union','closed_slice_open','compact_closed_restriction','compact_union_restriction','cutoff_preserves_observations','compact_finite_union_restriction','recovered_meet_mono','recovered_meet_fixed']:
               m = re.search(r"'FunctionSpaceTransfers\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m, name
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)

@@ -54,6 +54,25 @@ theorem cutoff_preserves_observations {X I : Type*} (K : I → Set X)
   · rw [hb x ⟨Set.mem_iUnion.mpr ⟨i, hx⟩, hs⟩, one_mul]
   · rw [hf x hs, mul_zero]
 
+theorem compact_finite_union_restriction {X I : Type*} [TopologicalSpace X]
+    (F : Finset I) (K : I → Set X) (S : Set X)
+    (hK : ∀ i ∈ F, IsCompact (K i)) (hS : IsClosed S) :
+    IsCompact ((⋃ i ∈ F, K i) ∩ S) :=
+  (F.isCompact_biUnion hK).inter_right hS
+
+theorem recovered_meet_mono {Z : Type*} [Preorder Z] {z x y a b : Z}
+    (hxy : x ≤ y) (hax : a ≤ x) (haz : a ≤ z)
+    (hb : ∀ c, c ≤ y → c ≤ z → c ≤ b) : a ≤ b :=
+  hb a (hax.trans hxy) haz
+
+theorem recovered_meet_fixed {Z : Type*} [PartialOrder Z] {z x a : Z}
+    (hxz : x ≤ z) (hax : a ≤ x)
+    (ha : ∀ c, c ≤ x → c ≤ z → c ≤ a) : a = x :=
+  le_antisymm hax (ha x le_rfl hxz)
+
+#print axioms compact_finite_union_restriction
+#print axioms recovered_meet_mono
+#print axioms recovered_meet_fixed
 #print axioms activation_mono
 #print axioms activation_directed_union
 #print axioms closed_slice_open
