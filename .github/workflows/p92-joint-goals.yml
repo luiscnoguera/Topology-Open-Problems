@@ -1,0 +1,41 @@
+name: P92 joint test guided search
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/P92JointGoals/**','.github/workflows/p92-joint-goals.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guided:
+    strategy:
+      fail-fast: false
+      matrix:
+        goal: [PairLimit, PairExclusion, OpenDescent, Negative]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 2143b1201108b4ce030368843a685f49de327736
+          path: detector
+      - run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git -C detector rev-parse HEAD
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+          set +e
+          node "$PWD/detector/research/BridgeProIntake.mjs" --lean-goal "$PWD/research/P92JointGoals/${{ matrix.goal }}.lean" 2>&1 | tee goal.log
+          result=${PIPESTATUS[0]}
+          set -e
+          echo "GUIDED EXIT $result"
+          echo "$result" > exit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-${{ matrix.goal }}
+          path: |
+            goal.log
+            exit.txt
