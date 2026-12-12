@@ -60,7 +60,8 @@ def finiteLiftWeakBase (B : CountableWeakBase X) (f : X → Y)
       have hmem : f (h N) ∈ U :=
         hn (Or.inr (mem_iUnion.mpr ⟨⟨z,hz⟩,⟨h N,hN N le_rfl,rfl⟩⟩))
       obtain ⟨m,hm⟩ := hmap N
-      exact hg m (by change f (g m) ∈ U; exact hm ▸ hmem)
+      change f (h N) = f (g m) at hm
+      exact hg m (by change f (g m) ∈ U; rw [← hm]; exact hmem)
 
 #print axioms finiteLiftWeakBase
 end FiniteLiftCompression
