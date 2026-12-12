@@ -1,0 +1,6 @@
+Actual corrected bridge_both run 49039259611, job 150841479313
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:8:12: error: bridge_search: no proof in budget. Candidate Disjoint.closure_left leaves an obligation: Disjoint (insert x A) (D \ U)
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitBoth.lean:17:12: error: bridge_search: no proof in budget. Candidate Disjoint.closure_left leaves an obligation: Disjoint (⋃ n, A n) (closure T)
+'successorCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'limitCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+BOTH_EXIT=1
