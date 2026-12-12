@@ -75,7 +75,11 @@ theorem positive_closed_split_or_collision {X : Type*} [TopologicalSpace X]
       inter_subset_left,inter_subset_left,
       positive_inter_generator G hinter C D hpC hD,
       positive_inter_generator G hinter E D hpE hD,?_⟩
-    exact Set.disjoint_left.mpr (fun x hx hy => hd ⟨x,⟨hx.1,hy.1⟩,hx.2⟩)
+    apply Set.disjoint_left.mpr
+    intro x hx hy
+    have hmem : x ∈ (C ∩ E) ∩ D := ⟨⟨hx.1,hy.1⟩,hx.2⟩
+    rw [hd] at hmem
+    exact hmem
 
 theorem closed_code_collision {X Y : Type*} (G : Set (Set X))
     (hcount : ∀ D : ℕ → Set X, (∀ n, D n ∈ G) → (⋂ n, D n) ∈ G)
