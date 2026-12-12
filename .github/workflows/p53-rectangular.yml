@@ -1,0 +1,35 @@
+name: P53 exact rectangular closure
+on:
+  push:
+    branches: [research-direct-splitting-p24]
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact SHA and compile
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > dependency.log
+          lake env lean -DwarningAsError=true research/P53RectangularClosure.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          names=['closed_test','open_test','closure_formula','P53_book','P53_greatest']
+          for name in names:
+              m=re.search(r"'DirectSplitting\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              assert m, name
+              assert set(x.strip() for x in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}, m[0]
+          assert 'sorryAx' not in s
+          print('All 5 P53 declarations audited.')
+          PY
