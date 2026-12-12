@@ -4,6 +4,22 @@ We study the problems in *Open Problems in Topology II* (edited by Elliott Pearl
 
 [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md)
 
+## Reusable proof tools
+
+### Saturation and obstruction witnesses
+
+For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of a test space represents a family of functions. For open $V\subseteq Y$ and $W\subseteq Z$, put $R(V,W)=\{f\in M:f[V]\subseteq W\}$. Joint continuity is an exact local test: at a point labelled by $f$, for each $y$ and each open $W$ containing $f(y)$, some open neighbourhood $V$ of $y$ has the point in the interior of the union of the cells with labels in $R(V,W)$.
+
+- **Splitting: saturate a one-step rule.** For a class $\mathcal A$ of test spaces, let $D_{\mathcal A}(B)$ add to $B\subseteq M$ the labels of points in the closure of the cells labelled from $B$, using jointly continuous families in $\mathcal A$. The closed sets of the greatest $\mathcal A$-splitting topology are exactly the fixed sets of this rule. Iterate until stable, taking unions at limit stages. Compare the resulting closures, not the first steps: mutual containment of each first step in the other saturation is enough and is necessary.
+- **Admissibility: preserve witnesses of failure.** For a labelled partition, its open profile is the topology of sets of labels whose cell unions are open. If the partition fails the local rectangle test, it witnesses failure for every topology contained in its profile. Equality of the failure tests is therefore equivalent to mutual cofinality, under inclusion, of the two collections of bad profiles. Equality of the splitting closures does not by itself establish this.
+
+| Where it was used | What the tool recovers |
+|---|---|
+| [P56: a given class](solved/P56/README.md#5-p56-arbitrary-given-class) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
+| [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
+
+The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
+
 ## Solved or decided problems
 
 ### Our solutions
