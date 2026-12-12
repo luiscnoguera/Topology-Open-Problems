@@ -4,11 +4,11 @@ This is outside the latest reported function-space and network work. Scope: an e
 
 ## Source and witness
 
-[Gruenhage and Moore, Chapter 16, Question 8](https://pi.math.cornell.edu/~justin/Ftp/basisprob.pdf#page=3) ask whether a perfect compactum admitting a continuous map to a metric space with metrizable fibers must admit one with fibers of size at most two. Here "perfect" means all closed subsets are G_delta. The paragraph following the question already records Filippov's counterexample under CH. The result below explains the obstruction and also tells when the projection can be repaired.
+[Gruenhage and Moore, Chapter 16, Question 8](https://pi.math.cornell.edu/~justin/Ftp/basisprob.pdf#page=3) ask, under Woodin’s axiom (*), whether a perfect compactum admitting a continuous map to a metric space with metrizable fibers must admit one with fibers of size at most two. Here "perfect" means all closed subsets are G_delta. The chapter explains its starred consistency formulation on p. 2 of the author preprint. The paragraph following the question already records Filippov's counterexample under CH. The result below explains the obstruction and also tells when the projection can be repaired.
 
 Fix a compact Hausdorff X and a continuous surjection q:X→M to a compact metric space. Use ordered triples of distinct points in one q-fiber, denoted T(q). These are exactly the collisions that must be eliminated for a two-to-one bound. For f:X→[0,1] continuous let U_f be the relatively open set of triples in T(q) on which f is not constant.
 
-**Exact compression.** X admits a continuous at-most-two-to-one map into a metric space iff T(q) is covered by countably many U_f. If the cover exists then (q,f_1,f_2,...) is such a map: any three distinct points in one of its fibers would be an uncovered triple. Conversely any proposed map h can be replaced by (q,h); write the compact metric image of h using a countable point-separating family of continuous [0,1]-valued functions and pull them back along h. This proves both directions, without requiring h to factor through q. In particular, Lindelöfness of T(q) suffices, since Urysohn separation gives a cover by the full family {U_f}. Neither Lindelöfness nor countability of the base is claimed necessary.
+**Exact compression.** X admits a continuous at-most-two-to-one map into a metric space iff T(q) is covered by countably many U_f. If the cover exists then (q,f_1,f_2,...) is such a map: any three distinct points in one of its fibers would be an uncovered triple. Conversely any proposed map h can be replaced by (q,h); write the compact metric image of h using a countable point-separating family of continuous [0,1]-valued functions and pull them back along h. This proves both directions, without requiring h to factor through q. In particular, Lindelöfness of T(q) suffices, since Urysohn separation gives a cover by the full family {U_f}. Lindelöfness of the triple space is only sufficient here.
 
 ## Exact countability threshold when observations are sparse
 
@@ -27,4 +27,4 @@ A testable sufficient condition for the sparsity premise is an embedding over q 
 
 ## What the method did
 
-The full space was compressed to forbidden triples, then reconstructed by appending countably many observations. Sparse observations give a concrete obstruction to reconstruction and explain why replacing "metrizable fibers" by "two-point fibers" is not merely bookkeeping. This does not establish a ZFC counterexample satisfying perfectness or resolve the converse consistency direction.
+The full space was compressed to forbidden triples, then reconstructed by appending countably many observations. Sparse observations give a concrete obstruction to reconstruction and explain why replacing "metrizable fibers" by "two-point fibers" is not merely bookkeeping. This does not establish a ZFC counterexample satisfying perfectness or decide the actual implication under Woodin’s axiom (*).
