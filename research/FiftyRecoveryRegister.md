@@ -125,4 +125,4 @@ The initial failed-module report above is historical. The repaired 11-job run an
 
 ## Sharp continuation from 8554c5a
 
-P42 [shell and incidence](P42-sharp-shells.md), P92 [finite rank and compact obstruction](P92-sharp-incidence.md), P86 [punctured labels](P86-punctured-incidence.md). All three remain partial. No changes to P82/P83 or solved entries. Exact Lean audit to be recorded separately.
+P42 [shell and incidence](P42-sharp-shells.md), P92 [finite rank and compact obstruction](P92-sharp-incidence.md), P86 [punctured labels](P86-punctured-incidence.md). All three remain partial. No changes to P82/P83 or solved entries. Exact source SHA 1a11435eb1c48174ccffda556b2dc531217f70ad; 15 new named declarations pass in runs 49007449364 and 49007449400, existing 16-job aggregate 49007449467 also green.

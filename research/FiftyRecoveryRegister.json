@@ -80,7 +80,12 @@
     },
     "sharpContinuation": {
       "file": "research/P92-sharp-incidence.md",
-      "status": "partial, exact finite rank criterion and conditional method counterexample; audit pending"
+      "status": "partial; finite-rank and general relative-G_delta/countable-fiber theorems audited; conditional obstruction written",
+      "auditSHA": "1a11435eb1c48174ccffda556b2dc531217f70ad",
+      "auditRuns": [
+        49007449364,
+        49007449400
+      ]
     }
   },
   {
@@ -130,7 +135,11 @@
     },
     "sharpContinuation": {
       "file": "research/P86-punctured-incidence.md",
-      "status": "partial, written new compression"
+      "status": "partial; punctured-incidence reconstruction of known sigma-compact-finite implication audited; closed presentation unresolved",
+      "auditSHA": "1a11435eb1c48174ccffda556b2dc531217f70ad",
+      "auditRuns": [
+        49007449400
+      ]
     }
   },
   {
@@ -724,7 +733,11 @@
     },
     "sharpContinuation": {
       "file": "research/P42-sharp-shells.md",
-      "status": "partial, new exclusion theorems and construction failure; Lean audit pending"
+      "status": "partial; weak-Lindelof and finite-incidence theorems audited; higher strict levels undecided",
+      "auditSHA": "1a11435eb1c48174ccffda556b2dc531217f70ad",
+      "auditRuns": [
+        49007449364
+      ]
     }
   },
   {
