@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           lean --version
-          for f in research/P1144MatchedAnchor.lean research/P1144SpliceCore.lean; do
+          for f in research/P1144MatchedAnchor.lean research/P1144SpliceCore.lean research/P1144Routing.lean; do
             lean -DwarningAsError=true "$f" | tee core-audit.txt
             if grep -E 'sorryAx|declaration uses .sorry.' core-audit.txt; then exit 1; fi
           done
@@ -32,6 +32,7 @@ jobs:
           python research/verify_p1144_matched_anchor.py
           python research/verify_p1144_splice_selection.py
           python research/verify_p1144_fiber_order.py
+          python research/verify_p1144_routing.py
   metrics:
     runs-on: ubuntu-latest
     timeout-minutes: 25
