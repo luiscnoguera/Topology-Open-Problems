@@ -192,4 +192,29 @@ assert(out.state==="open-premises"&&out.candidates.length===2,"P92 exact alterna
 assert(plan(qgoal,[...qfacts,fact("finiteFiberBoundaries(g)")],[],p92).state==="no-catalogue-route","P92 wrong map");
 assert(plan(qgoal,[...qfacts,fact("onePointLiftsEverySequence(f)")],[],p92).state==="licensed","P92 second route");
 runs+=3;
+// Compare the anti-chain to brute force over subsets on 256 small Horn graphs.
+// These are generic solver tests, not topological examples.
+let seed=31097;
+const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n;};
+const a=["a","b","c","d"];
+for(let trial=0;trial<256;trial++){
+  const symbols=[...a,"x","y","z","goal"];
+  const rs=Array.from({length:10},(_,i)=>({
+    id:"oracle."+i,source:"synthetic",out:symbols[4+rand(4)],
+    hyps:Array.from({length:1+rand(3)},()=>symbols[rand(symbols.length)])
+  }));
+  const works=[];
+  for(let mask=0;mask<16;mask++){
+    const facts=new Set(a.filter((_,i)=>mask&(1<<i)));
+    for(let size=-1;size!==facts.size;){
+      size=facts.size;
+      for(const r of rs)if(r.hyps.every(x=>facts.has(x)))facts.add(r.out);
+    }
+    if(facts.has("goal"))works.push(mask);
+  }
+  const want=works.filter(m=>!works.some(n=>n!==m&&(n&m)===n)).sort((x,y)=>x-y);
+  const got=plan("goal",[],a,rs).candidates.map(r=>r.missing.reduce((mask,x)=>mask|(1<<a.indexOf(x)),0)).sort((x,y)=>x-y);
+  assert(want.join()===got.join(),"minimal premise oracle "+trial+": "+want+" versus "+got);
+  runs++;
+}
 console.log(JSON.stringify({checks:runs,Q8:g.candidates.map(c=>c.missing),P92:out.candidates.map(c=>c.missing)},null,2));
