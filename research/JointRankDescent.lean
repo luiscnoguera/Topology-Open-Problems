@@ -4,11 +4,10 @@ namespace JointRankDescent
 open Set Filter Topology WeakBaseTransfer CompactFiberStationarity
   VietorisFiberRecovery UpperRankRecovery
 universe u v w
-variable {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+variable {X : Type u} [TopologicalSpace X]
 variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
 variable {P : Type w} [TopologicalSpace P] [CompactSpace P] [T2Space P]
 
-omit [CompactSpace X] [T2Space X] in
 /-- The same target sequence is used for every witness. A sequential
 neighborhood of the whole q-fiber gives one on the whole f-fiber,
 even before closure. -/
@@ -85,7 +84,6 @@ theorem countable_joint_descent (B : CountableWeakBase X) (D : CountableWeakBase
   have hm := hk n (closure_mono hsub hx)
   exact hp (hm (hpz.trans hxz.symm))
 
-omit [CompactSpace X] [T2Space X] in
 /-- A paired defect with a closed margin and both lifts over one sequence
 cannot persist towards y unless its limit is still a pair in that fiber. -/
 theorem same_subsequence_pair_limit (f : X → Y) (hf : Continuous f)
