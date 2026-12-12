@@ -1,0 +1,57 @@
+name: Exact follow-up bridge audit
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths:
+      - 'research/FollowupRecovery.lean'
+      - 'research/StarFiberRefinement.lean'
+      - '.github/workflows/fifty-followup-cores.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [StarFiberRefinement, FollowupRecovery]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact SHA and named axiom reports
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object "research/$FILE.lean"
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          if [ "$FILE" = FollowupRecovery ]; then
+            for dep in FiberRecovery P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery; do
+              lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+            done
+          fi
+          lake env lean -DwarningAsError=true "research/$FILE.lean" | tee audit.log
+          python - <<'PY'
+          import re,os
+          expected = {
+            "StarFiberRefinement": ["closed_fiber_refinement","saturated_tube"],
+            "FollowupRecovery": ["countable_arm_separator","localized_fiber_lift","dense_isolated_slice","product_selector_recovery"],
+          }
+          mod=os.environ["FILE"]
+          s=open("audit.log").read()
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert len(rows)==len(expected[mod]),rows
+          assert {n for n,a in rows}=={mod+"."+n for n in expected[mod]},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"}, (n,a)
+              print(n,a)
+          print("EXACT FOLLOWUP AXIOM AUDIT PASSED",len(rows))
+          PY

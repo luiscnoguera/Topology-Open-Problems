@@ -7,6 +7,9 @@ on:
       - '**.json'
       - 'research/StarRefinementRecovery.lean'
       - 'research/PartialFrontRecovery.lean'
+      - 'research/FollowupRecovery.lean'
+      - 'research/StarFiberRefinement.lean'
+      - '.github/workflows/fifty-followup-cores.yml'
       - '.github/workflows/fifty-new-cores.yml'
   workflow_dispatch:
 jobs:
