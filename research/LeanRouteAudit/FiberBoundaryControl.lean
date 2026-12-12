@@ -22,18 +22,18 @@ automatically supply the boundary hypothesis used by P84/P92. -/
 theorem compact_fiber_unbounded_boundary :
     let f : ℝ × Cantor → ℝ := Prod.fst
     MetrizableSpace (ℝ × Cantor) ∧ Continuous f ∧ IsOpenMap f ∧ IsClosedMap f ∧ Function.Surjective f ∧
-    IsCompact (f ⁻¹' ({0} : Set ℝ)) ∧
+    (∀ y : ℝ, IsCompact (f ⁻¹' ({y} : Set ℝ))) ∧
     ¬ (WeakBaseTransfer.boundaryFiber f 0).Countable := by
   dsimp
-  have hfiber : (Prod.fst : ℝ × Cantor → ℝ) ⁻¹' ({0} : Set ℝ) =
-      ({0} : Set ℝ) ×ˢ (univ : Set Cantor) := by
+  have hfiber (y : ℝ) : (Prod.fst : ℝ × Cantor → ℝ) ⁻¹' ({y} : Set ℝ) =
+      ({y} : Set ℝ) ×ˢ (univ : Set Cantor) := by
     ext p
     simp
   have hInterior : interior ((Prod.fst : ℝ × Cantor → ℝ) ⁻¹' ({0} : Set ℝ)) = ∅ := by
-    rw [hfiber,interior_prod_eq,interior_singleton]
+    rw [hfiber 0,interior_prod_eq,interior_singleton]
     simp
-  have hCompact : IsCompact ((Prod.fst : ℝ × Cantor → ℝ) ⁻¹' ({0} : Set ℝ)) := by
-    rw [hfiber]
+  have hCompact (y : ℝ) : IsCompact ((Prod.fst : ℝ × Cantor → ℝ) ⁻¹' ({y} : Set ℝ)) := by
+    rw [hfiber y]
     exact isCompact_singleton.prod isCompact_univ
   have hsurj : Function.Surjective (Prod.fst : ℝ × Cantor → ℝ) :=
     fun x => ⟨(x,fun _ => false),rfl⟩
