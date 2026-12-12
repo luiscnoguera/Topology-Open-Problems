@@ -317,3 +317,18 @@ theorem exact_gap_drift (n : ℕ) :
 #print axioms shear_barrier
 #print axioms exact_gap_drift
 end P1144TrajectoryMetric
+
+namespace P1144PhysicalIncrement
+
+theorem physical_error_step {X : Type*} [PseudoMetricSpace X]
+    (B : X → X) (x y z : X) (L E eta : ℝ)
+    (hL : 0 ≤ L) (h : dist x y ≤ E)
+    (hB : dist (B x) (B y) ≤ (1+L)*dist x y)
+    (hstep : dist z (B x) ≤ eta) :
+    dist z (B y) ≤ (1+L)*E+eta := by
+  have hmul := mul_le_mul_of_nonneg_left h (show 0 ≤ 1+L by linarith)
+  have ht := dist_triangle z (B x) (B y)
+  linarith
+
+#print axioms physical_error_step
+end P1144PhysicalIncrement

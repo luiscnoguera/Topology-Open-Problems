@@ -273,3 +273,15 @@ theorem three_factor_sign (p h A B : ℝ)
 #print axioms color_gap_budget
 #print axioms three_factor_sign
 end SIPKPSecantRepair
+
+namespace SIPKPLocalLift
+
+theorem long_pair_positive (a E : ℝ) (ha : 0 < a)
+    (he : 0 ≤ E) (hsmall : E ≤ a/4) :
+    0 < a^2 - 2*E*a - E^2 := by
+  have h1 := mul_le_mul_of_nonneg_right hsmall (le_of_lt ha)
+  have h2 := mul_le_mul_of_nonneg_right hsmall he
+  nlinarith [sq_pos_of_pos ha]
+
+#print axioms long_pair_positive
+end SIPKPLocalLift
