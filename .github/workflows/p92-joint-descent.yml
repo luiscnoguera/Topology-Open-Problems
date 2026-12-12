@@ -1,0 +1,36 @@
+name: P92 joint rank descent
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/JointRankDescent.lean','research/P92ChainReplay.lean','.github/workflows/p92-joint-descent.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/JointRankDescent.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity BaireIncidenceRecovery VietorisFiberRecovery UpperRankRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/P92ChainReplay.lean | tee replay.log
+          lake env lean -DwarningAsError=true research/JointRankDescent.lean | tee audit.log
+          python - <<'PY'
+          import re
+          for file,expected in [('audit.log',{'JointRankDescent.'+n for n in 'upper_transfer_actual closed_test_descent countable_joint_descent same_subsequence_pair_limit'.split()}),('replay.log',{'closed_image_from_closed'})]:
+              rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open(file).read())
+              assert len(rows)==len(expected) and {n for n,a in rows}==expected,rows
+              for n,a in rows:
+                  assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print("EXACT AUDIT PASSED",file,len(rows))
+          PY
