@@ -79,7 +79,7 @@ theorem weakset_sequential [T2Space X] (B : WeakBase X) (x : X)
       let F : Set X := A ∩ ↑((Finset.range N).image g)
       have hFin : F.Finite :=
         (Finset.finite_toSet ((Finset.range N).image g)).subset inter_subset_right
-      have hVo : IsOpen (V \ F) := hV.diff hFin.isClosed
+      have hVo : IsOpen (V \ F) := hV.inter hFin.isClosed.isOpen_compl
       have hyVF : y ∈ V \ F := ⟨hyV,fun h => hy h.1⟩
       obtain ⟨R,hR,hRV⟩ := (B.open_iff _).mp hVo y hyVF
       refine ⟨R,hR,hRV.trans ?_⟩
@@ -91,8 +91,7 @@ theorem weakset_sequential [T2Space X] (B : WeakBase X) (x : X)
       · exact hz.2 ⟨⟨n,rfl,hnS⟩,Finset.mem_image.mpr
           ⟨n,Finset.mem_range.mpr (by omega),rfl⟩⟩
   filter_upwards [tendsto_nhds.mp hg Aᶜ hO hxA] with n hn
-  by_contra hnS
-  exact hn ⟨n,rfl,hnS⟩
+  exact Classical.byContradiction (fun hbad => hn ⟨n,rfl,hbad⟩)
 
 theorem countable_test_of_no_sequence (B : CountableWeakBase X) (x : X)
     (A : Set X) (h : ¬ ∃ g : ℕ → X, (∀ n, g n ∈ A) ∧ Tendsto g atTop (𝓝 x)) :
@@ -257,7 +256,8 @@ def quotientWeakBase {Y : Type v} [TopologicalSpace Y]
       · obtain ⟨n,hn⟩ := (B.open_iff _).mp isOpen_interior x hi
         refine ⟨n,?_⟩
         intro z hz
-        have he : f z = y := interior_subset (hn hz)
+        have hzF : z ∈ f ⁻¹' ({y} : Set Y) := interior_subset (hn hz)
+        have he : f z = y := hzF
         change f z ∈ U
         rw [he]
         exact hx
