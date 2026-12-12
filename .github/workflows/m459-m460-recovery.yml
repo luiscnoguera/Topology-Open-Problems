@@ -8,6 +8,7 @@ on:
       - 'research/M460Cover.lean'
       - 'research/M460Rank.lean'
       - 'research/M460FreeRank.lean'
+      - 'research/M460Cozero.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -109,4 +110,20 @@ jobs:
               assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
           assert 'sorryAx' not in log
           print('All three FreeRank declaration audits passed')
+          PY
+          git hash-object research/M460Cozero.lean
+          lake env lean -DwarningAsError=true research/M460Cozero.lean | tee cozero-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('cozero-audit.log').read()
+          names = ['coverable_mono','coverable_iUnion','concentration_closed','compact_piece_recovery','concentration_subset_anchor','concentration_nonempty','shrink_coverable_iff','hit_code_unique']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Cozero\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              report = matches[0].group(1) or ''
+              assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
+          assert 'sorryAx' not in log
+          print('All eight Cozero declaration audits passed')
           PY
