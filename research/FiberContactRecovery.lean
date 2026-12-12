@@ -30,7 +30,8 @@ theorem many_open (f : X → Y) (ho : IsOpenMap f) (n : ℕ) :
   by_contra hn
   have dis := hdis (show e i ∈ range e from ⟨i,rfl⟩)
     (show e j ∈ range e from ⟨j,rfl⟩) (fun h => hn (he h))
-  exact (Set.disjoint_left.mp dis) (hd i) (by rwa [hij])
+  have hmem : d i ∈ U (e j) := hij.symm ▸ hd j
+  exact (Set.disjoint_left.mp dis) (hd i) hmem
 
 omit [TopologicalSpace X] [T2Space X] [TopologicalSpace Y] in
 /-- All finite contact levels together detect exactly the infinite fibers. -/
