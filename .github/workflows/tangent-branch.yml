@@ -1,0 +1,48 @@
+name: Tangent and branch selector verification
+on:
+  push:
+    branches: [research-tangent-network-compression]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - file: P49TangentCompression
+            ns: TangentCompression
+            names: small_score hit_score avoid_score local_floor ranked_floor closed_strata
+          - file: P48BranchSelectors
+            ns: BranchSelectors
+            names: selector_to_delta para_to_delta delta_to_selector delta_to_para branch_equivalence
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact SHA and audit
+        env:
+          FILE: ${{ matrix.file }}
+          NS: ${{ matrix.ns }}
+          NAMES: ${{ matrix.names }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object "research/$FILE.lean"
+          lake update
+          lake exe cache get
+          lake env lean -DwarningAsError=true "research/$FILE.lean" | tee audit.log
+          python - <<'PY'
+          import os,re
+          s=open("audit.log").read()
+          for name in os.environ["NAMES"].split():
+              m=re.search(r"'"+os.environ["NS"]+r"\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"}, m[0]
+          print("All named reports passed.")
+          PY
