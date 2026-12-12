@@ -1,0 +1,45 @@
+name: Fifty recovery triangles
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+  workflow_dispatch:
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - file: ClassRecovery
+            count: 6
+          - file: SelectorRecovery
+            count: 2
+          - file: NetworkRecovery
+            count: 2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          if [ "${{ matrix.file }}" = ClassRecovery ]; then
+            lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean
+          fi
+          lake env lean -DwarningAsError=true research/${{ matrix.file }}.lean | tee audit.txt
+          python - "${{ matrix.count }}" <<'PY'
+          import re,sys
+          s=open('audit.txt').read()
+          rows=re.findall(r"depends on axioms: \[(.*?)\]",s)
+          assert len(rows)==int(sys.argv[1]), (len(rows),sys.argv[1])
+          for row in rows:
+              assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, row
+          print('EXACT AXIOM AUDIT PASSED',len(rows))
+          PY
