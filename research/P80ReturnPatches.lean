@@ -22,6 +22,7 @@ def ReturnCover (p : L → X) (D : Set L) : Prop :=
 def ReturnPatch (p : L → X) (D : Set L) : Prop :=
   IsOpen D ∧ IsClosed D ∧ ReturnCover p D
 
+omit [TopologicalSpace L] in
 theorem returnCover_iff_image_compact (p : L → X) (D : Set L) :
     ReturnCover p D ↔ IsCompact (p '' D) := by
   classical
@@ -147,7 +148,8 @@ theorem qreturn_of_clopen_lifts (p : L → X) (hp : Continuous p)
     (returnCover_iff_image_compact p D).mpr (hDK.symm ▸ hK)⟩
   refine ⟨{D},?_,?_⟩
   · intro E hE
-    rcases Finset.mem_singleton.mp hE with rfl
+    have he : E = D := Finset.mem_singleton.mp hE
+    subst E
     exact ⟨hret,fun x hx => hKU (hDK ▸ (show p x ∈ p '' D from ⟨x,hx,rfl⟩))⟩
   · intro V hV htest
     apply hgen V hV
@@ -192,6 +194,7 @@ theorem generators_iff_presentation : Generators X ↔ Nonempty (Presentation X)
     letI : TopologicalSpace P.source := P.topology
     exact generators_of_qreturn P.map P.good
 
+omit [TopologicalSpace L] in
 theorem cozero_saturated (r : X → L) (hr : ∀ f : X → ℝ, Continuous f →
     ∀ x y, r x = r y → f x = f y) {U : Set X} (hU : Cozero U)
     {K S : Set X} (hdom : r '' K ⊆ r '' S) (hS : S ⊆ U) : K ⊆ U := by
@@ -249,6 +252,7 @@ theorem cozero_cutoff {K V : Set X} (hK : IsCompact K) (hV : Cozero V)
       have hle : v y ≤ 0 := by
         rw [hVe] at hy
         exact le_of_not_gt hy
+      change min (1 : ℝ) (max 0 (v y / m)) = 0
       rw [max_eq_left (div_nonpos_of_nonpos_of_nonneg hle hm.le)]
       norm_num
   · refine ⟨fun _ => 0,continuous_const,?_,fun _ _ => rfl⟩
@@ -365,6 +369,32 @@ theorem P80_book :
   exact ⟨fun h => generators_iff_presentation.mp (generators_of_compresses h),
     fun h => compresses_of_generators (generators_iff_presentation.mpr h)⟩
 
+-- Independently recompiled exact terms for the trusted detector goals.
+theorem detector_image_union (p : L → X) (hp : Continuous p)
+    {K M : Set L} (hK : IsCompact K) (hM : IsCompact M) :
+    IsCompact (p '' (K ∪ M)) :=
+  (hK.union hM).image hp
+
+omit [TopologicalSpace L] in
+theorem detector_finite_union {I : Type*} (F : Finset I) (K : I → Set X)
+    (h : ∀ i ∈ F, IsCompact (K i)) :
+    IsCompact (⋃ i ∈ F, K i) :=
+  F.isCompact_biUnion h
+
+theorem detector_discrete_cont [DiscreteTopology L] (p : L → X) :
+    Continuous p :=
+  continuous_of_discreteTopology
+
+omit [TopologicalSpace X] [TopologicalSpace L] in
+theorem detector_saturation_manual (r : X → L) {K S : Set X}
+    (h : r '' K ⊆ r '' S) : K ⊆ r ⁻¹' (r '' S) := by
+  intro x hx
+  exact h ⟨x,hx,rfl⟩
+
+#print axioms detector_image_union
+#print axioms detector_finite_union
+#print axioms detector_discrete_cont
+#print axioms detector_saturation_manual
 #print axioms returnCover_iff_image_compact
 #print axioms qreturn_iff_local
 #print axioms finite_patch_recovery

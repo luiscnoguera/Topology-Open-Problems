@@ -39,11 +39,14 @@ jobs:
           python - <<'PY'
           import re
           s = open('p80-axioms.log').read()
-          for n in ['returnCover_iff_image_compact','qreturn_iff_local','finite_patch_recovery','generators_of_qreturn','qreturn_of_clopen_lifts','discrete_source','generators_iff_presentation','cozero_saturated','cozero_preimage','cozero_cutoff','positive_threshold','generators_of_compresses','compresses_of_generators','P80_book']:
+          for n in ['returnCover_iff_image_compact','qreturn_iff_local','finite_patch_recovery','generators_of_qreturn','qreturn_of_clopen_lifts','discrete_source','generators_iff_presentation','cozero_saturated','cozero_preimage','cozero_cutoff','positive_threshold','generators_of_compresses','compresses_of_generators','P80_book','detector_image_union','detector_finite_union','detector_discrete_cont','detector_saturation_manual']:
               m = re.search(r"'P80Return\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m, n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
           PY
+      - name: Independent finite controls
+        if: always()
+        run: python3 research/p80_return_finite.py
       - name: Real detector catalogue and trusted goals
         if: always()
         run: |
