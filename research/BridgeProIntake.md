@@ -85,13 +85,33 @@ theorems from selected Mathlib topology, analysis, order, set and logic
 modules. It ranks theorems with the same result head using overlap of result
 constants and the heads of the local hypotheses. Rank is a heuristic; Lean
 must actually match the spaces, maps and sets and discharge every premise.
-It first tries a single theorem and the local hypotheses. It then tries
-short compositions with a small reviewed set of general premise adapters,
-such as global continuity implying continuity on a set. The search has a
-candidate and depth budget. It invents neither new hypotheses nor types.
+It retains the single-theorem and reviewed-adapter fast paths. If they
+fail, it indexes eligible Mathlib theorem conclusions and searches
+backwards from **each newly generated premise**, not just the original
+goal. Lean applies a candidate in a saved proof state and keeps the
+remaining sibling goals on the same agenda. If choosing an intermediate
+set or map fails downstream, the state is restored and the search can
+try another choice. It can introduce binders, use local hypotheses, and
+synthesize ordinary typeclass instances. Rule count, depth, branch
+width and total attempts are bounded; a limit is not a mathematical
+obstruction.
+
+For example, the P42 subgoal
+
+```lean
+theorem seam_closed {X I : Type} [TopologicalSpace X] {A : I → Set X}
+    (h : LocallyFinite A) : IsClosed (⋃ i, closure (A i)) :=
+  by show_term bridge_search
+```
+
+can be solved in one invocation using `LocallyFinite.isClosed_iUnion`,
+`LocallyFinite.closure`, and `isClosed_closure`. This is a proof of
+the specified subgoal, not of P42. See the
+[multi-step replay](BridgeGoalChainReplay.lean) and the
+[scope/axiom controls](BridgeGoalChainControls.lean).
 
 Successful proof terms must not contain unresolved metavariables or use
-axioms outside `propext`, `Classical.choice`, and `Quot.sound`. A failed
+axioms (including those hidden in local let-values) outside `propext`, `Classical.choice`, and `Quot.sound`. A failed
 search can report an actual obligation left by a Lean application; that is
 only one possible next step and not a claim that the statement is false.
 This mode deliberately requires a typed goal: it does not translate an
@@ -101,7 +121,7 @@ claims into the trusted theorem environment.
 [Trusted replay cases](BridgeGoalReplay.lean) include classical statements
 and controls with missing assumptions or assumptions on the wrong object.
 
-On the same seven typed classical goals used in the lexical pilot, the
+For the preceding version, on the same seven typed classical goals used in the lexical pilot, the
 first five lexical hits gave two direct proofs. Conclusion-directed search
 found six proofs: five used a single theorem and one composed
 `IsConnected.image` with `Continuous.continuousOn`. In all six cases the
@@ -115,3 +135,20 @@ compiled on their own with warnings as errors, without the search tactic:
 ```sh
 lake env lean -DwarningAsError=true /path/to/research/BridgeGoalProofTerms.lean
 ```
+
+### Multi-step replay
+
+The previous revision left open premises on all six goals in
+`BridgeGoalChainReplay.lean`. The new search constructs full terms with
+2, 3, 3, 4, 5, and 5 theorem applications respectively (including the
+conjunction constructor when used). The
+[explicit proofs](BridgeGoalChainProofTerms.lean) can also be checked
+without the tactic. The controls cover a missing premise on one side of
+a conjunction, Hausdorffness on the wrong space, local finiteness of the
+wrong family, a disconnected inclusion chain, and a local value hiding
+a nonstandard axiom.
+
+These are engineering fixtures, not a held-out success rate. An extra
+true goal with three successive set inclusions and distractor inclusions
+still exhausted the bounded search. The proofs do not depend on a
+claim that the heuristic is complete.
