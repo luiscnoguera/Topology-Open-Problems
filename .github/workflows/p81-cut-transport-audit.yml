@@ -39,7 +39,7 @@ jobs:
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P81RectangleTransfers.olean research/P81RectangleTransfers.lean > p81-rect-import.log
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P81CutCore.olean research/P81CutCore.lean > p81-cut-import.log
           git hash-object research/P81CutTransport.lean
-          lake env lean -DwarningAsError=true research/P81CutTransport.lean | tee p81-transport.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P81CutTransport.olean research/P81CutTransport.lean | tee p81-transport.log
           python - <<'PY'
           import re
           s=open('p81-transport.log').read()
@@ -61,6 +61,23 @@ jobs:
               m=re.search(r"'P81Descent\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m,n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - name: Raw source coordinates and compact quotient descent
+        if: always()
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true research/P81SourceCutCoordinates.lean | tee p81-source-coordinates.log
+          lake env lean -DwarningAsError=true research/P81CompactDescent.lean | tee p81-compact-descent.log
+          python - <<'PY'
+          import re
+          for file,ns,names in [
+            ('p81-source-coordinates.log','P81SourceCoordinates',['source_cut_coordinates','sourceEncode_coordinates','sourceEncode_bijective','sourceCutEquiv']),
+            ('p81-compact-descent.log','P81CompactDescent',['quotient_compact_descent'])]:
+              s=open(file).read()
+              for n in names:
+                  m=re.search(r"'"+ns+r"\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+                  assert m,n
+                  assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
           PY
       - name: Real detector catalogue and trusted goals
         if: always()
