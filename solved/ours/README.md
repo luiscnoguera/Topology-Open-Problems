@@ -23,6 +23,8 @@
 | [P54 — greatest splitting regularity](../P54-P55/README.md) | Negative in ZFC by the project's sequentialization bridge to Schröder's published counterexample (2009) | [Lean bridge audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
 | [P55 — greatest splitting Tychonoffness](../P54-P55/README.md) | Negative in ZFC by the same transfer with a discrete target | [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378) |
 | [P49 — restricted Niemytzki planes](../P49/README.md) | Property (a) iff the real boundary is a Δ-set; complete written proof in ZFC | [Seven tangent-score and recovery declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947639865) |
+| [P72 — point-countable type](../P72-P73/README.md) | ZFC witness: the real-harmonic sequential fan has no compact neighborhood carrier of countable outer character at its vertex | Written proof; [Lean core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48995246123) |
+| [P73 — q-spaces](../P72-P73/README.md) | ZFC witness: the same fan is not a q-space | Written proof; [Lean core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48995246123) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 

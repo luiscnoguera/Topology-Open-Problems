@@ -1,5 +1,7 @@
 # Verified derived theorems
 
+[P70: sufficient conditions for real-harmonicity, real-consonance and real-concordance](../P72-P73/README.md#related-sufficient-conditions-p70). The compact-parameter core is verified in Lean, with no claim of a necessary-and-sufficient characterization or a separate numbered resolution.
+
 ## Current certified status — 2026-12-10
 
 P1011 has mathematical answers to all four lettered subquestions; this is ONE numbered problem, not four. Formal completeness differs by part. No claim of independent review.

@@ -23,8 +23,10 @@ The reduced classification below is based on the repository solution indexes, no
 
 | Category | Repository identifier → marginal number in the supplied draft | Count |
 |---|---|---:|
-| Project, including transfers | P18 → 17; P19 → 18; P20 → 19; P23 → 22; P26 → 25; P27 → 26; P29 → 28; P31 → 30; P35 → 34; P49 → 48; P53 → 52; P54 → 53; P55 → 54; P56 → 55; P57 → 56; P62 → 61; P63 → 62; P1004 → 1396; P1011 → 1403/1404/1405/1406; P1012 → 1410 | 23 |
+| Project, including transfers | P18 → 17; P19 → 18; P20 → 19; P23 → 22; P26 → 25; P27 → 26; P29 → 28; P31 → 30; P35 → 34; P49 → 48; P53 → 52; P54 → 53; P55 → 54; P56 → 55; P57 → 56; P62 → 61; P63 → 62; P72 → 71; P73 → 72; P1004 → 1396; P1011 → 1403/1404/1405/1406; P1012 → 1410 | 25 |
 | External, without project duplicates | P10 → 9; P11 → 10; P12 → 11; P13 → 12; P14 → 13; P15 → 14; P16 → 15; P17 → 16; P22 → 21; P30 → 29; P32 → 31; P52 → 51; P64 → 63; P65 → 64; P66 → 65; P67 → 66; Malykhin → 420; P995 → 970; P1002 → 1394; P1003 → 1395; P1006 → 1398; P1007 → 1399; P1009 → 1401 | 23 |
-| Not yet classified as resolved here | All remaining numbered items | 1567 |
+| Not yet classified as resolved here | All remaining numbered items | 1565 |
 
 Identifiers are matched by statement, not by number alone. For example, the Lviv product bound indexed in the repository as P1004 is chapter 60, Q1.4, marginal 1396 in this copy. The dimension-preserving equivariant-completion question answered by [van Mill](https://doi.org/10.1007/s00605-008-0024-8) and indexed as P995 corresponds to chapter 43, Q2.10, marginal 970 in this copy. The supplied copy's marginal 995 is a different question. Published conditional or independence results are recorded with their scope in the [external index](../solved/previous/README.md).
+
+The two real-harmonic fan answers match the second and third clauses of chapter 3, Q13 (draft marginals 71 and 72). The associated P70 sufficient-condition note is not counted here.

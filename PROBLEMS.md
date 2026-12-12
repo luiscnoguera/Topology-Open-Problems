@@ -117,10 +117,10 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P67 | 19 | 9 containing S | Universal target concordance | SOLVED NEGATIVE — common N+S target by exact retract transfer, prior general classification Jordan 2012 [P65–P67](solved/P65-P67/README.md) |
 | P68 | 19 | 10 | Single target detecting concordance | PARTIAL — all T1 targets (including R) excluded on unrestricted domains by generic-point lift; [proof](solved/derived/RelationalCertificates/P68GenericPoint.md); general non-T1 targets undecided |
 | P69 | 19 | 11 | Noncomplete metrizable consonant example in ZFC | EXAMINED — Bouziad 1999 analytic independence; 2024 game lead, full status unknown |
-| P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | EXAMINED — known local compact and corecompact cases; Jordan leads |
+| P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | DERIVED — [sufficient conditions and compact-parameter bridge](solved/P72-P73/README.md#related-sufficient-conditions-p70); not counted as a new numbered resolution |
 | P71 | 20 | 13 non-locally compact | Real-harmonic example, completely regular | PUBLISHED EXAMPLE LEAD — Jordan 2010; erratum must check |
-| P72 | 20 | 13 not point-countable type | Real-harmonic example | EXAMINED — unknown |
-| P73 | 20 | 13 not q-space | Real-harmonic example | EXAMINED — unknown |
+| P72 | 20 | 13 not point-countable type | Real-harmonic example | SOLVED IN ZFC — [countable sequential fan](solved/P72-P73/README.md); written proof and Lean core |
+| P73 | 20 | 13 not q-space | Real-harmonic example | SOLVED IN ZFC — [countable sequential fan](solved/P72-P73/README.md); written proof and Lean core |
 | P74 | 20 | 14 | Z-harmonic implies consonant | PARTIAL — real target with completely regular domain, Prop 2.4 |
 | P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
 | P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — complete clopen-basis-domain family, targets precisely nonindiscrete for universal detection (Q witness external); Sierpinski targets work for unrestricted domains, R for completely regular domains (published); [proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/P76Clopen.md), CI 48615372454 |

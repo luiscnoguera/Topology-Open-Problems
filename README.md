@@ -4,7 +4,7 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 23 project resolutions, 23 external decisions, and 1,567 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 25 project resolutions, 23 external decisions, and 1,565 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -33,6 +33,8 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. |
 | [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. |
 | [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
+| [P72](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — point-countable type | Affirmative in ZFC: the sequential fan is real-harmonic but not of point-countable type. |
+| [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
 
 ## Solutions from the literature
 
