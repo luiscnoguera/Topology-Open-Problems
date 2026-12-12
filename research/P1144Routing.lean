@@ -55,8 +55,8 @@ theorem walk_budget {R : I → I → Prop} (d : I → I → Nat)
     (b : Nat) (edge : ∀ i j, R i j → d i j ≤ b)
     {i k : I} {n : Nat} (w : Walk R i k n) : d i k ≤ n * b := by
   induction w with
-  | nil i => simp [zero]
-  | @step i j k n _ e ih =>
+  | nil => simp [zero]
+  | @step j k n _ e ih =>
     rw [Nat.succ_mul]
     exact Nat.le_trans (tri i j k) (Nat.add_le_add ih (edge j k e))
 
