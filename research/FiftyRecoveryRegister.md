@@ -90,3 +90,7 @@ See [FiftyBatch03.md](FiftyBatch03.md). Five routes each on P81/P24/P25/P1/P2; P
 ## Continuation batch 04
 
 See [FiftyBatch04.md](FiftyBatch04.md). P3/P5/P6/P7/P8: five routes each, exact subclass characterizations and failure tests; no full new closure. 20 of the original 31 indexed rows now mathematically attacked, 100 routes. No main change.
+
+## Exact continuation checkpoint
+
+The initial failed-module report above is historical. The repaired 11-job run and final 13-job run are documented in [RESEARCH_HANDOFF.md](../RESEARCH_HANDOFF.md); 35 clean reports at exact SHA 9c92922f. See [scope](FiftyContinuationScope.json), [scoped traces](FiftyScopedTraces.md). 20/31 previously indexed rows worked (100 mathematical routes), 11 remain. No main or denominator update.

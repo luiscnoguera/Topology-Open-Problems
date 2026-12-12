@@ -37,5 +37,235 @@
     "P40",
     "P41",
     "P42"
+  ],
+  "originalIds": [
+    "P48",
+    "P50",
+    "P51",
+    "P83",
+    "P82",
+    "P92",
+    "P85",
+    "P84",
+    "P86",
+    "P87",
+    "P88",
+    "P89",
+    "P90",
+    "P91",
+    "P58",
+    "P59",
+    "P60",
+    "P68",
+    "P69",
+    "P70",
+    "P72",
+    "P73",
+    "P74",
+    "P77",
+    "P78",
+    "P79",
+    "P80",
+    "P81",
+    "P24",
+    "P25",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P21",
+    "P34",
+    "P33",
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41",
+    "P42",
+    "P49"
+  ],
+  "currentRegisterIds": [
+    "P48",
+    "P50",
+    "P51",
+    "P83",
+    "P82",
+    "P92",
+    "P85",
+    "P84",
+    "P86",
+    "P87",
+    "P88",
+    "P89",
+    "P90",
+    "P91",
+    "P58",
+    "P59",
+    "P60",
+    "P68",
+    "P69",
+    "P70",
+    "P72",
+    "P73",
+    "P74",
+    "P77",
+    "P78",
+    "P79",
+    "P80",
+    "P81",
+    "P24",
+    "P25",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "P9",
+    "P21",
+    "P34",
+    "P33",
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41",
+    "P42",
+    "P1001"
+  ],
+  "controlRecord": {
+    "id": "P49",
+    "status": "already-solved-control",
+    "proof": "main/solved/P49/README.md",
+    "changed": false
+  },
+  "additionalRecord": {
+    "id": "P1001",
+    "status": "partial",
+    "changed": false
+  },
+  "workedThisContinuation": [
+    {
+      "id": "P84",
+      "routes": 5,
+      "batch": 1
+    },
+    {
+      "id": "P88",
+      "routes": 5,
+      "batch": 1
+    },
+    {
+      "id": "P89",
+      "routes": 5,
+      "batch": 1
+    },
+    {
+      "id": "P69",
+      "routes": 5,
+      "batch": 1
+    },
+    {
+      "id": "P70",
+      "routes": 5,
+      "batch": 1
+    },
+    {
+      "id": "P72",
+      "routes": 5,
+      "batch": 2
+    },
+    {
+      "id": "P73",
+      "routes": 5,
+      "batch": 2
+    },
+    {
+      "id": "P78",
+      "routes": 5,
+      "batch": 2
+    },
+    {
+      "id": "P79",
+      "routes": 5,
+      "batch": 2
+    },
+    {
+      "id": "P80",
+      "routes": 5,
+      "batch": 2
+    },
+    {
+      "id": "P81",
+      "routes": 5,
+      "batch": 3
+    },
+    {
+      "id": "P24",
+      "routes": 5,
+      "batch": 3
+    },
+    {
+      "id": "P25",
+      "routes": 5,
+      "batch": 3
+    },
+    {
+      "id": "P1",
+      "routes": 5,
+      "batch": 3
+    },
+    {
+      "id": "P2",
+      "routes": 5,
+      "batch": 3
+    },
+    {
+      "id": "P3",
+      "routes": 5,
+      "batch": 4
+    },
+    {
+      "id": "P5",
+      "routes": 5,
+      "batch": 4
+    },
+    {
+      "id": "P6",
+      "routes": 5,
+      "batch": 4
+    },
+    {
+      "id": "P7",
+      "routes": 5,
+      "batch": 4
+    },
+    {
+      "id": "P8",
+      "routes": 5,
+      "batch": 4
+    }
+  ],
+  "remainingIndexed": [
+    "P9",
+    "P21",
+    "P34",
+    "P33",
+    "P36",
+    "P37",
+    "P38",
+    "P39",
+    "P40",
+    "P41",
+    "P42"
   ]
 }
