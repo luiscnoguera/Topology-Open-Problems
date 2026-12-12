@@ -37,7 +37,9 @@ def encode (f : C(X,ℝ)) : Cut X where
     apply Set.disjoint_left.mpr
     intro x hx hy
     have hle : (r : ℝ) ≤ (q : ℝ) := by exact_mod_cast h
-    exact (not_lt_of_ge hle) (hy.trans hx)
+    change (q : ℝ) < f x at hx
+    change f x < (r : ℝ) at hy
+    exact (not_lt_of_ge hle) (hx.trans hy)
   cover := by
     intro q r h
     apply eq_univ_of_forall
@@ -330,9 +332,14 @@ def CutSeparates (B : Set (Cut X)) : Prop :=
   ∀ a ∉ B, ∃ F : CutPacket X, CutObservers F ∧ CutPass a F ∧
     ∀ b : Cut X, CutPass b F → b ∉ B
 
-theorem cutPass_packet (a : Cut X) (F : CutPacket X) :
-    CutPass a F ↔ Pass (decode a) (F.image (fun t => (t.1,rangeExpr t.2))) := by
+noncomputable def packetMap (F : CutPacket X) : Packet X := by
   classical
+  exact F.image (fun t => (t.1,rangeExpr t.2))
+
+theorem cutPass_packet (a : Cut X) (F : CutPacket X) :
+    CutPass a F ↔ Pass (decode a) (packetMap F) := by
+  classical
+  unfold packetMap
   constructor
   · intro h t ht
     obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp ht
@@ -381,9 +388,10 @@ theorem separates_iff (B : Set (Cut X)) :
     have he : decode a = g := decode_encode g
     have ha : a ∉ B := fun ha => hg ⟨a,ha,he⟩
     obtain ⟨F,hF,haf,hsep⟩ := h a ha
-    let G : Packet X := F.image (fun t => (t.1,rangeExpr t.2))
+    let G : Packet X := packetMap F
     refine ⟨G,?_,?_,?_⟩
     · intro t ht
+      change t ∈ F.image (fun s => (s.1,rangeExpr s.2)) at ht
       obtain ⟨s,hs,rfl⟩ := Finset.mem_image.mp ht
       exact ⟨hF s hs,rangeExpr_open s.2⟩
     · rw [← he]
@@ -462,4 +470,22 @@ theorem P81_cut_book : isTopology X ℝ = Natural (Concrete X ℝ) ↔
 #print axioms QCut_iff_QRect
 #print axioms P81_cut_book
 
+
+omit [TopologicalSpace L] [TopologicalSpace X] in
+theorem preimage_inter_replay (p : L → X) (U V : Set X) :
+    p ⁻¹' (U ∩ V) = p ⁻¹' U ∩ p ⁻¹' V :=
+  Set.preimage_inter
+
+theorem no_split_label :
+    (∀ i : Bool, ∃ g ∈ (univ : Set Bool), g ∈ ({i} : Set Bool)) ∧
+    ¬ FIP (univ : Set Bool) (fun i : Bool => ({i} : Set Bool)) := by
+  refine ⟨fun i => ⟨i,mem_univ _,mem_singleton i⟩,?_⟩
+  intro h
+  obtain ⟨g,_,hg⟩ := h [true,false]
+  have ht : g = true := mem_singleton_iff.mp (hg true (by simp))
+  have hf : g = false := mem_singleton_iff.mp (hg false (by simp))
+  exact Bool.noConfusion (ht.symm.trans hf)
+
+#print axioms preimage_inter_replay
+#print axioms no_split_label
 end P81CutTransport

@@ -87,7 +87,7 @@ theorem finiteClosedFiber_forces_localCompact [LocallyCompactSpace L] [T2Space X
   let K : L → Set L := fun l => if hl : p l = y then Classical.choose (hK l hl) else ∅
   have hk (l : L) (hl : p l = y) :
       IsCompact (K l) ∧ l ∈ interior (K l) ∧ K l ⊆ p ⁻¹' W := by
-    rw [K,dif_pos hl]
+    simp only [K,dif_pos hl]
     exact Classical.choose_spec (hK l hl)
   obtain ⟨F,hF,hyF⟩ := h y (fun l => interior (K l))
     (fun l hl => ⟨isOpen_interior,(hk l hl).2.1⟩)
@@ -114,4 +114,42 @@ theorem finiteClosedFiber_forces_localCompact [LocallyCompactSpace L] [T2Space X
 #print axioms descent_forces_consonance
 #print axioms descent_forces_concordance
 #print axioms finiteClosedFiber_forces_localCompact
+
+omit [TopologicalSpace L] in
+theorem initial_products_consonance {I : Type} {S : I → Type}
+    [∀ i, TopologicalSpace (S i)] (p : ∀ i, C(S i,X))
+    (h : isTopology X ℝ = ⨅ i, LiftedTopology (p i)) :
+    coTopology X ℝ = isTopology X ℝ := by
+  apply le_antisymm _ is_finer_co
+  rw [h]
+  exact le_iInf (fun i => lifted_co_le (p i))
+
+theorem closed_image_replay (p : C(L,X)) [T2Space X] {K : Set L}
+    (hK : IsCompact K) : IsClosed (p '' K) :=
+  (hK.image p.continuous).isClosed
+
+omit [TopologicalSpace L] in
+theorem closure_image_replay (p : L → X) {U K : Set L}
+    (h : U ⊆ K) (hK : IsClosed (p '' K)) : closure (p '' U) ⊆ p '' K :=
+  closure_minimal (image_mono h) hK
+
+theorem descent_counter_family [LocallyCompactSpace L] (p : C(L,X))
+    (h : coTopology X ℝ ≠ isTopology X ℝ) :
+    @Continuous (C(X,ℝ) × L) ℝ
+      (@instTopologicalSpaceProd _ _ (LiftedTopology p) inferInstance)
+      inferInstance (fun z => z.1 (p z.2)) ∧
+    ¬ @Continuous (C(X,ℝ) × X) ℝ
+      (@instTopologicalSpaceProd _ _ (LiftedTopology p) inferInstance)
+      inferInstance (fun z => z.1 z.2) := by
+  refine ⟨lifted_eval_source p,?_⟩
+  intro he
+  apply h
+  have h3 : coTopology X ℝ ≤ splitTopology X ℝ :=
+    (lifted_co_le p).trans (split_le_conjoining _ he)
+  exact le_antisymm (h3.trans (split_finest _ isbell_splitting)) is_finer_co
+
+#print axioms initial_products_consonance
+#print axioms closed_image_replay
+#print axioms closure_image_replay
+#print axioms descent_counter_family
 end P81Descent
