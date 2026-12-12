@@ -57,6 +57,7 @@ theorem rank_image_hits (B : CountableWeakBase X) (f : X → Y)
     (weakset_sequential B.toWeakBase x (B.sets x (r x)) ⟨r x,rfl⟩ h hl)
   exact ⟨f (h N),mem_iUnion₂.mpr ⟨x,hx,h N,hN N le_rfl,rfl⟩,hm N⟩
 
+omit [TopologicalSpace Y] [T2Space Y] in
 /-- Conversely, hitting the range at EVERY rank assignment implies one
 actual lift limit in the support, including infinite supports. Choice of
 a different rank at each point is indispensable in this statement. -/
@@ -90,6 +91,7 @@ theorem rank_image_mono (B : CountableWeakBase X) (f : X → Y)
   obtain ⟨x,hx,w,hw,rfl⟩ := mem_iUnion₂.mp hy
   exact mem_iUnion₂.mpr ⟨x,hx,w,B.mono x (hrs x hx) hw,rfl⟩
 
+omit [T2Space X] [T2Space Y] in
 /-- Variable support and variable rank observations recover a genuine weak
 base, provided they hit every convergent sequence and are locally cofinal.
 The open-set converse uses sequentiality of the source and the quotient test. -/
