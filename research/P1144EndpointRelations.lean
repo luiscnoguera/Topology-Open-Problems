@@ -250,3 +250,31 @@ theorem opposite_translation_budget (s t displacement ep em : ℝ)
 #print axioms coarse_dependence_budget
 #print axioms opposite_translation_budget
 end P1144TransportBudget
+
+/-! Finite cocycle correction: metric kernels only. -/
+namespace P1144CocycleCorrection
+
+theorem transition_budget {X : Type*} [PseudoMetricSpace X]
+    (T H : X → X) (x : X) (δ α : ℝ)
+    (ht : dist (T (H x)) (H x) ≤ δ)
+    (hh : dist (H x) x ≤ α) :
+    dist (T (H x)) x ≤ δ + α :=
+  (dist_triangle _ _ _).trans (add_le_add ht hh)
+
+theorem protected_transport_budget {X Y : Type*} [PseudoMetricSpace Y]
+    (P Q : X → Y) (F H : X → X) (x : X) (e : ℝ)
+    (hcomm : ∀ z, P (F z) = Q z)
+    (hshift : dist (Q (H x)) (Q x) ≤ e) :
+    dist (P (F (H x))) (Q x) ≤ e := by
+  rw [hcomm]
+  exact hshift
+
+theorem quadratic_not_cone (a c : ℝ) (ha : 0 < a) :
+    ¬ (a * (1/2 : ℝ)^2 = a*c*(1/2) ∧ a = a*c) := by
+  rintro ⟨h1,h2⟩
+  nlinarith
+
+#print axioms transition_budget
+#print axioms protected_transport_budget
+#print axioms quadratic_not_cone
+end P1144CocycleCorrection

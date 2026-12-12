@@ -185,3 +185,53 @@ theorem collar_stationary {A : Type*} (P Q : ℝ → A ≃ A)
 #print axioms radial_interpolation
 #print axioms collar_stationary
 end SIPKPLocalized
+
+/-! Strict secant and Whitney cutoff kernels. -/
+namespace SIPKPSecant
+
+theorem midpoint_square_sign (aa bb ab : ℝ) (h : 0 < ab) :
+    (aa + 2*ab + bb)/4 - (aa - 2*ab + bb)/4 > 0 := by
+  linarith
+
+theorem cutoff_secant_budget (a b d c L D : ℝ)
+    (ha : 0 ≤ a) (hc : c*a ≤ b)
+    (hd : -(L*D*a) ≤ d)
+    (hpos : 0 < min 1 c - L*D)
+    (ha' : 0 < a) (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1) :
+    0 < (1-t)*a + t*b + d := by
+  have h1 : min 1 c * a ≤ a := by
+    simpa using mul_le_mul_of_nonneg_right (min_le_left (1:ℝ) c) ha
+  have h2 : min 1 c * a ≤ b :=
+    (mul_le_mul_of_nonneg_right (min_le_right (1:ℝ) c) ha).trans hc
+  have h3 := mul_le_mul_of_nonneg_left h1 (sub_nonneg.mpr ht')
+  have h4 := mul_le_mul_of_nonneg_left h2 ht
+  have hp := mul_pos hpos ha'
+  nlinarith
+
+theorem halfway_slope_mismatch (e : ℝ) (he : 0 < e) (he' : e < 1) :
+    e / 2 ≠ e*(1-e)/(2-e) := by
+  intro h
+  have hn : 2-e ≠ 0 := by linarith
+  have hh := (eq_div_iff hn).mp h
+  nlinarith [sq_pos_of_pos he]
+
+theorem strict_short_injective {E : Type*} [NormedAddCommGroup E]
+    (Q : E → E)
+    (h : ∀ x y, x ≠ y → ‖Q x - Q y‖ < ‖x-y‖) :
+    Function.Injective (fun x => x + Q x) := by
+  intro x y he
+  by_contra hne
+  have hh : Q x - Q y = -(x-y) := by
+    change x + Q x = y + Q y at he
+    calc
+      Q x - Q y = (x + Q x) - (y + Q y) - (x-y) := by abel
+      _ = -(x-y) := by rw [he, sub_self, zero_sub]
+  have hc := h x y hne
+  rw [hh, norm_neg] at hc
+  exact (lt_irrefl _) hc
+
+#print axioms midpoint_square_sign
+#print axioms cutoff_secant_budget
+#print axioms halfway_slope_mismatch
+#print axioms strict_short_injective
+end SIPKPSecant
