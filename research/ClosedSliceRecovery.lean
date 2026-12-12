@@ -131,7 +131,9 @@ theorem finite_slice_envelopes [RegularSpace X]
       ∀ n, Stationary (f ⁻¹' {y}) (C n) := by
   apply nested_finite_slice_envelopes B f hf y (fun _ => T) (fun _ => hc)
     (fun _ _ _ => Subset.rfl) (fun _ => hcover)
-  simpa using hfin
+  apply hfin.subset
+  intro x hx
+  exact ⟨hx.1,mem_iInter.mp hx.2 0⟩
 
 /-- Simultaneous lifting in two windows, with a single subsequence of the
 image indices. No topological assumption on the fiber product is used. -/

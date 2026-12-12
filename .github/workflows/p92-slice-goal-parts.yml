@@ -1,0 +1,32 @@
+name: P92 decomposed typed goals
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/P92SliceGoalParts.lean','.github/workflows/p92-slice-goal-parts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guided:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: dd9b452a46879e386812957fa04b52b9cfdd921f
+          path: detector
+      - run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+          set +e
+          node "$PWD/detector/research/BridgeProIntake.mjs" --lean-goal "$PWD/research/P92SliceGoalParts.lean" 2>&1 | tee parts.log
+          result=${PIPESTATUS[0]}
+          set -e
+          echo "GUIDED EXIT $result"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slice-guided-parts
+          path: parts.log
