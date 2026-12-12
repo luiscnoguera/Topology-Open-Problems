@@ -1,0 +1,149 @@
+[
+  {
+    "id": "P83.closed-network",
+    "requires": [
+      "k-network P",
+      "every member of P closed",
+      "P point-countable"
+    ],
+    "gives": "a point-countable cs*-network, using the same P",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ea2428daad27199b3cdf7b96b009ecae39261ad2/research/P82P83NetworkCompression.lean",
+    "limit": "Do not mix closedness from one network with countability of another."
+  },
+  {
+    "id": "P83.closure-family",
+    "requires": [
+      "regular shrinking in X",
+      "k-network P",
+      "closure family of P is point-countable"
+    ],
+    "gives": "a point-countable cs*-network, using the closures",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ea2428daad27199b3cdf7b96b009ecae39261ad2/research/P82P83NetworkCompression.lean",
+    "limit": "Point-countability of P before closure is not the required premise."
+  },
+  {
+    "id": "P92.finite-fiber-boundary",
+    "requires": [
+      "countable weak base on source X",
+      "open-set quotient test for f",
+      "finite boundary of every f-fiber"
+    ],
+    "gives": "countable weak base on the image, from images of the weak-base sets",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/52eceb6945132bec7d39b3956848b655620067d2/research/P91P92WeakBases.lean",
+    "limit": "The finite-boundary hypothesis is about the chosen f."
+  },
+  {
+    "id": "P92.two-finite-boundary-quotients",
+    "requires": [
+      "countable weak base on X",
+      "quotient open-set tests for X→Y and Y→Z",
+      "finite fiber boundaries for both maps"
+    ],
+    "gives": "countable weak base on Z by composing two constructions",
+    "status": "kernel-replayed-export",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a9166dd1e604d510af06d5de84597b250aca56e/research/BridgeLeanSearch.md",
+    "limit": "No claims about the fiber boundary of the composite map."
+  },
+  {
+    "id": "P53.rectangular-closure",
+    "requires": [
+      "continuous convergence on C(Y,Z)",
+      "centered finite rectangular choices"
+    ],
+    "gives": "direct greatest splitting openness test and closure via saturation",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/e6982d4d195e45725567abe7ba60703779b9d303/solved/P53/README.md",
+    "limit": "Not a basis of open rectangles; does not imply admissibility."
+  },
+  {
+    "id": "P54-P55.countable-compression",
+    "requires": [
+      "second-countable domain",
+      "discrete target"
+    ],
+    "gives": "greatest splitting topology identified with compact-open sequentialization in the stated setting",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/4f841f5e024b6bede0cbc2a9a121b0a2b156078b/solved/P54-P55/README.md",
+    "limit": "Nonregularity counterexample is the published Schröder input."
+  },
+  {
+    "id": "P56.mutual-saturation",
+    "requires": [
+      "fixed domain and range parameters",
+      "singleton test space and comparison class"
+    ],
+    "gives": "necessary and sufficient rectangular saturation and cofinal bad-profile criteria for both predicates",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/8e3b7bafe11394007c76da50e9b9807493c49e34/solved/P56/README.md",
+    "limit": "Use stated universe and proof scope."
+  },
+  {
+    "id": "P57.centered-obstructions",
+    "requires": [
+      "fixed domain and range parameters",
+      "one designated test space"
+    ],
+    "gives": "all-space equivalence iff centered rectangular and filter conditions hold",
+    "status": "audited-lean-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/8e3b7bafe11394007c76da50e9b9807493c49e34/solved/P57/README.md",
+    "limit": "Does not assert splitting and admissibility are the same predicate."
+  },
+  {
+    "id": "P49.tangent-score",
+    "requires": [
+      "restricted Niemytzki plane with real boundary X"
+    ],
+    "gives": "property (a) iff X is a Δ-set",
+    "status": "written-with-audited-core",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/tree/9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71/solved/P49",
+    "limit": "Core geometric estimates in Lean; complete result is written."
+  },
+  {
+    "id": "P23.ranked-endpoints",
+    "requires": [
+      "dense Euclidean Gδ subset of the real line",
+      "lower-limit topology"
+    ],
+    "gives": "Scott-domain representation retaining endpoints by precision levels",
+    "status": "written-with-audited-core",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/tree/2a79b75983952700efb5341976ae50cdc461661d/solved/P23",
+    "limit": "Not arbitrary heredity of representability under Gδ subsets."
+  },
+  {
+    "id": "Ch16Q8.triple-recovery",
+    "requires": [
+      "compact Hausdorff X and a continuous metric projection q",
+      "countably many continuous observables separate all q-collapsed triples"
+    ],
+    "gives": "at-most-two-to-one metric image by adjoining the observables; reverse implication holds",
+    "status": "written-conditional-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/d514a69b3aa13fa3125a61fa357a0a845adba588/research/Ch16-Q8-FiberRecovery.md",
+    "limit": "Does not establish the starred Woodin question."
+  },
+  {
+    "id": "Ch16Q8.weight-reflection",
+    "requires": [
+      "perfect compact Hausdorff metrizably fibered counterexample",
+      "no metric map of degree at most two"
+    ],
+    "gives": "a counterexample quotient of weight ℵ₁ preserving the metric base and all required properties",
+    "status": "written-conditional-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/0868ce6f6dee7bc806204168c9af612b453137b3/research/Ch16-Q8-WeightReflection.md",
+    "limit": "Does not rule out this configuration under Woodin's axiom."
+  },
+  {
+    "id": "Splitting.split-surjection",
+    "requires": [
+      "continuous q:Y→X",
+      "continuous section s",
+      "given target Z"
+    ],
+    "gives": "the small greatest splitting function space is a retract of the larger one; isomorphism via pullback iff all maps are fiber-constant",
+    "status": "written-conditional-bridge",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/509f06e8dbf4b90dde1f35e106ce850b8f21e92f/research/BridgeDetectorRecoveryAudit.md",
+    "limit": "A retract suffices to transfer nonregularity; equality requires the stronger recovery."
+  }
+]

@@ -65,6 +65,8 @@ The remaining questions are not necessarily open: their status still needs revie
 
 ## Reusable proof tools
 
+[Search the Book Theorem Library](research/BookTheoremLibrary/README.md) for formal declarations, written results, published theorem locators, and reusable bridge contracts.
+
 ### Saturation and obstruction witnesses
 
 For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of a test space represents a family of functions. For open $V\subseteq Y$ and $W\subseteq Z$, put $R(V,W)=\{f\in M:f[V]\subseteq W\}$. Joint continuity is an exact local test: at a point labelled by $f$, for each $y$ and each open $W$ containing $f(y)$, some open neighbourhood $V$ of $y$ has the point in the interior of the union of the cells with labels in $R(V,W)$.

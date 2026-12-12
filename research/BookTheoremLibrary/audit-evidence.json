@@ -1,0 +1,730 @@
+{
+  "c97a3d1c5a74c7420433bf7d3e509a98311c733d": {
+    "closed_test": {
+      "name": "DirectSplitting.closed_test",
+      "revision": "bbb5ec4bd23cd8b388555fb3d1c2970f2ba495fa",
+      "path": "research/P53RectangularClosure.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896/job/150530192441"
+    },
+    "open_test": {
+      "name": "DirectSplitting.open_test",
+      "revision": "bbb5ec4bd23cd8b388555fb3d1c2970f2ba495fa",
+      "path": "research/P53RectangularClosure.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896/job/150530192441"
+    },
+    "closure_formula": {
+      "name": "DirectSplitting.closure_formula",
+      "revision": "bbb5ec4bd23cd8b388555fb3d1c2970f2ba495fa",
+      "path": "research/P53RectangularClosure.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896/job/150530192441"
+    },
+    "P53_book": {
+      "name": "DirectSplitting.P53_book",
+      "revision": "bbb5ec4bd23cd8b388555fb3d1c2970f2ba495fa",
+      "path": "research/P53RectangularClosure.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896/job/150530192441"
+    },
+    "P53_greatest": {
+      "name": "DirectSplitting.P53_greatest",
+      "revision": "bbb5ec4bd23cd8b388555fb3d1c2970f2ba495fa",
+      "path": "research/P53RectangularClosure.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896/job/150530192441"
+    }
+  },
+  "3d1a8e8a286ccf0f0015847ef95806b450397bfb": {
+    "weakset_sequential": {
+      "name": "WeakBaseTransfer.weakset_sequential",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    },
+    "countable_test_of_no_sequence": {
+      "name": "WeakBaseTransfer.countable_test_of_no_sequence",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    },
+    "compactFrechet_kNetwork": {
+      "name": "WeakBaseTransfer.compactFrechet_kNetwork",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    },
+    "nonFrechet_bad_base": {
+      "name": "WeakBaseTransfer.nonFrechet_bad_base",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    },
+    "all_weak_bases_iff_compactFrechet": {
+      "name": "WeakBaseTransfer.all_weak_bases_iff_compactFrechet",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    },
+    "quotientWeakBase": {
+      "name": "WeakBaseTransfer.quotientWeakBase",
+      "revision": "52eceb6945132bec7d39b3956848b655620067d2",
+      "path": "research/P91P92WeakBases.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48945378420/job/150539840218"
+    }
+  },
+  "179b03c4351a8aafc71b16b18bf9565b91a35e05": {
+    "selector_to_delta": {
+      "name": "BranchSelectors.selector_to_delta",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P48BranchSelectors.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013701"
+    },
+    "para_to_delta": {
+      "name": "BranchSelectors.para_to_delta",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P48BranchSelectors.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013701"
+    },
+    "delta_to_selector": {
+      "name": "BranchSelectors.delta_to_selector",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P48BranchSelectors.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013701"
+    },
+    "delta_to_para": {
+      "name": "BranchSelectors.delta_to_para",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P48BranchSelectors.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013701"
+    },
+    "branch_equivalence": {
+      "name": "BranchSelectors.branch_equivalence",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P48BranchSelectors.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013701"
+    }
+  },
+  "a343fd71f93478c772d49efbfa003d302fc0043a": {
+    "perturb_score": {
+      "name": "TangentCompression.perturb_score",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "small_score": {
+      "name": "TangentCompression.small_score",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "hit_score": {
+      "name": "TangentCompression.hit_score",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "avoid_score": {
+      "name": "TangentCompression.avoid_score",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "local_floor": {
+      "name": "TangentCompression.local_floor",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "ranked_floor": {
+      "name": "TangentCompression.ranked_floor",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    },
+    "closed_strata": {
+      "name": "TangentCompression.closed_strata",
+      "revision": "9cf9bbef1acb5539ea890e6cc5aa4e34cd889b71",
+      "path": "solved/P49/P49TangentCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948020768/job/150548361977"
+    }
+  },
+  "41936a3a3cb5e6d06b024dc1dd1cc18cbdec09a4": {
+    "finite_often": {
+      "name": "NetworkCompression.finite_often",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    },
+    "closure_network": {
+      "name": "NetworkCompression.closure_network",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    },
+    "closed_network_csStar": {
+      "name": "NetworkCompression.closed_network_csStar",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    },
+    "closure_compression": {
+      "name": "NetworkCompression.closure_compression",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    },
+    "compact_label_codes": {
+      "name": "NetworkCompression.compact_label_codes",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    },
+    "code_unique": {
+      "name": "NetworkCompression.code_unique",
+      "revision": "ea2428daad27199b3cdf7b96b009ecae39261ad2",
+      "path": "research/P82P83NetworkCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882"
+    }
+  },
+  "66ed51ec4b9e4da094d3d2a76e1aec05383047cb": {
+    "finiteLiftWeakBase": {
+      "name": "FiniteLiftCompression.finiteLiftWeakBase",
+      "revision": "201ca12c64395e79b7fa232d51165197038f0eb6",
+      "path": "research/P92FiniteLiftCompression.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48948656962/job/150550387814"
+    }
+  },
+  "27a13144d6d4f6370bff1120062cceaf0eddd1de": {
+    "saturation_mutual_iff": {
+      "name": "TestSpaceCertificates.saturation_mutual_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "step_closed_iff": {
+      "name": "TestSpaceCertificates.step_closed_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "splits_equiv_fixed": {
+      "name": "TestSpaceCertificates.splits_equiv_fixed",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "not_admits_iff": {
+      "name": "TestSpaceCertificates.not_admits_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "admits_equiv_profiles": {
+      "name": "TestSpaceCertificates.admits_equiv_profiles",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "P56": {
+      "name": "TestSpaceCertificates.P56",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "step_le_D": {
+      "name": "TestSpaceCertificates.step_le_D",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "prime_RC": {
+      "name": "TestSpaceCertificates.prime_RC",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "prime_hits": {
+      "name": "TestSpaceCertificates.prime_hits",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "universal_step_eq_D": {
+      "name": "TestSpaceCertificates.universal_step_eq_D",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "center_neigh": {
+      "name": "TestSpaceCertificates.center_neigh",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "universal_admits_iff": {
+      "name": "TestSpaceCertificates.universal_admits_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "identity_bad_iff": {
+      "name": "TestSpaceCertificates.identity_bad_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "bad_cont_witness": {
+      "name": "TestSpaceCertificates.bad_cont_witness",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "universal_admits_detect": {
+      "name": "TestSpaceCertificates.universal_admits_detect",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "universal_splits_iff": {
+      "name": "TestSpaceCertificates.universal_splits_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "P57": {
+      "name": "TestSpaceCertificates.P57",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "concrete_RC_iff": {
+      "name": "TestSpaceCertificates.concrete_RC_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "book_splits_iff": {
+      "name": "TestSpaceCertificates.book_splits_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "book_admits_iff": {
+      "name": "TestSpaceCertificates.book_admits_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "book_equiv_iff": {
+      "name": "TestSpaceCertificates.book_equiv_iff",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "P56_book": {
+      "name": "TestSpaceCertificates.P56_book",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    },
+    "P57_book": {
+      "name": "TestSpaceCertificates.P57_book",
+      "revision": "889911f386da78767ad47db69657d6b1d74f9b88",
+      "path": "research/P56P57Certificates.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429/job/150512913950"
+    }
+  },
+  "06f39664983ff9a1b82853efcff77e4db20cfd49": {
+    "countable_fip": {
+      "name": "SequentialTransfer.countable_fip",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "rectangular_to_seq": {
+      "name": "SequentialTransfer.rectangular_to_seq",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "seq_to_rectangular": {
+      "name": "SequentialTransfer.seq_to_rectangular",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "natural_closed_iff_local_sequences": {
+      "name": "SequentialTransfer.natural_closed_iff_local_sequences",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "local_to_compact": {
+      "name": "SequentialTransfer.local_to_compact",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "compact_to_local": {
+      "name": "SequentialTransfer.compact_to_local",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    },
+    "natural_closed_iff_compact_sequences": {
+      "name": "SequentialTransfer.natural_closed_iff_compact_sequences",
+      "revision": "4f841f5e024b6bede0cbc2a9a121b0a2b156078b",
+      "path": "solved/P54-P55/P54SequentialTransfer.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48944401378/job/150536704832"
+    }
+  },
+  "b0f91577aa43fe37ecadd36c55ca1557242f32b4": {
+    "near_some_level": {
+      "name": "RankedSplitDomains.near_some_level",
+      "revision": "2a79b75983952700efb5341976ae50cdc461661d",
+      "path": "solved/P23/P23RankedSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48941558276/job/150527511543"
+    },
+    "retained_rank": {
+      "name": "RankedSplitDomains.retained_rank",
+      "revision": "2a79b75983952700efb5341976ae50cdc461661d",
+      "path": "solved/P23/P23RankedSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48941558276/job/150527511543"
+    },
+    "unbounded_rank": {
+      "name": "RankedSplitDomains.unbounded_rank",
+      "revision": "2a79b75983952700efb5341976ae50cdc461661d",
+      "path": "solved/P23/P23RankedSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48941558276/job/150527511543"
+    },
+    "reciprocal_budget": {
+      "name": "RankedSplitDomains.reciprocal_budget",
+      "revision": "2a79b75983952700efb5341976ae50cdc461661d",
+      "path": "solved/P23/P23RankedSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48941558276/job/150527511543"
+    },
+    "ranked_intersection": {
+      "name": "RankedSplitDomains.ranked_intersection",
+      "revision": "2a79b75983952700efb5341976ae50cdc461661d",
+      "path": "solved/P23/P23RankedSplit.lean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "audit": "https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48941558276/job/150527511543"
+    }
+  }
+}
