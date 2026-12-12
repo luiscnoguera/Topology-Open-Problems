@@ -755,7 +755,7 @@
     "goalQuery": "strict half step hierarchy",
     "status": "partial",
     "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract; follow-up: closed pseudocompact-fiber maps onto paracompact bases give 2.5-sr; weakly Lindelof countably paracompact spaces give 1.5-sr; Sharp continuation: weakly Lindelof alone gives 2.5-sr, finite center incidence gives 3->2.5, deleted uncountable grid outside older regimes still 2.5; fixed-refinement finite-budget rule refuted.",
-    "firstMissing": "Choose an alternative 3-refinement carrying locally finite indispensable 2.5 labels for every U, or construct a strict example outside metacompact/weakly Lindelof and prior closed-fiber regimes.",
+    "firstMissing": "Decide unrestricted 3 versus 5/2. Any example must be outside the metacompact, weakly Lindelof and ambiently bounded closed-fiber regimes; the countably paracompact countable ambient-decomposition class is also excluded.",
     "continuation": {
       "batch": 7,
       "routesAttempted": 5,
@@ -774,6 +774,11 @@
       "auditRuns": [
         49007449364
       ]
+    },
+    "relativeFiniteness": {
+      "file": "research/P42-relative-finiteness.md",
+      "status": "partial; relative closed-fiber bound and quotient closure contacts; no new strict adjacent level",
+      "formal": "research/P42RelativeFiniteness.lean"
     }
   },
   {

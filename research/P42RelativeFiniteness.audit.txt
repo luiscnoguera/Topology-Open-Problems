@@ -1,0 +1,21 @@
+Lean 4.19.0; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Local replay: lean -DwarningAsError=true research/P42RelativeFiniteness.lean
+db4de80d89d4613bc3985f2dcd6d90633c1c6e56da0e0925b16d59cb10920585  research/P42RelativeFiniteness.lean
+'P42RelativeFiniteness.separated_labels_locallyFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42RelativeFiniteness.finite_doubleStar_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42RelativeFiniteness.finite_closure_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42RelativeFiniteness.closedMap_finiteContacts_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42RelativeFiniteness.closedMap_countableClusterFibers_image' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'P42RelativeFiniteness.closedMap_relativeFeebleFibers_twoHalf' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+Independent detector goals: bridge detector dd9b452a46879e386812957fa04b52b9cfdd921f
+bridge_search: verified direct candidate LocallyFinite.closure (rank 1)
+Try this: exact LocallyFinite.closure h
+bridge_search: verified direct candidate LocallyFinite.isClosed_iUnion (rank 1)
+Try this: exact LocallyFinite.isClosed_iUnion h hc
+'closure_local_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'closed_union' depends on axioms: [propext, Classical.choice, Quot.sound]
