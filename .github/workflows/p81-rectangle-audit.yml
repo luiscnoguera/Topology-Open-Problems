@@ -46,6 +46,20 @@ jobs:
               assert m, n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
           PY
+      - name: Audit rational-cut reconstruction
+        if: always()
+        run: |
+          set -euo pipefail
+          git hash-object research/P81CutCore.lean
+          lake env lean -DwarningAsError=true research/P81CutCore.lean | tee p81-cut-axioms.log
+          python - <<'PY'
+          import re
+          s=open('p81-cut-axioms.log').read()
+          for n in ['lower_nonempty','upper_bounds_lower','lower_bounded','lower_iff','upper_iff','value_continuous','cut_reconstruction','cut_unique','finite_range_refine']:
+              m=re.search(r"'P81Cut\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
       - name: Real detector catalogue and trusted goals
         if: always()
         run: |
