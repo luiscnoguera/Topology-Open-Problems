@@ -5,6 +5,8 @@ import { scope } from './BridgeCohortScopes.mjs';
 import { analyze,defaultKnowledge } from './BridgeCompositional.mjs';
 import { fingerprint,runRegister } from './BridgeScopedIntake.mjs';
 import { cards,scopes } from './BridgeFiftyScopes.mjs';
+import { auditIncidence } from './BridgeIncidence.mjs';
+import { incidenceGuidance } from './BridgeIncidenceIntake.mjs';
 
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const locks=read(new URL('./BridgeProRegisterLocks.json',import.meta.url));
@@ -52,7 +54,7 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
   knowledge??=await defaultKnowledge();
   const manual=runRegister(rows,scopes,cards);
   const output=rows.map((r,i)=>{
-    const auto=analyze(r.statement,knowledge);
+    const {incidenceAudit:proseIncidence,...auto}=analyze(r.statement,knowledge);
     const autoRoute=showsRoute(auto.cases);
     const reviewedRoute=showsRoute(manual[i].cases);
     const predicates={
@@ -73,7 +75,10 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
         goal:{query:r.goalQuery,hits:search(r.goalQuery)}
       },
       proHandoff:r.firstMissing?{state:'prior research note, not inferred by this run',next:r.firstMissing}:null,
-      flags:predicates
+      flags:predicates,
+      // The cohort's statement is validated against the exact lock above.
+      ...(r.id==='P92'?{incidenceAudit:proseIncidence??incidenceGuidance(r.id)}:{}),
+      ...(r.incidence===undefined?{}:{providedIncidenceAudit:auditIncidence(r.incidence)})
     };
   });
   return {
@@ -96,6 +101,12 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),brief=args.includes('--summary');
   const file=args.find(a=>a!=='--summary')??new URL('./BridgeProRegister.json',import.meta.url);
-  const run=await runProCohort(read(file));
-  console.log(JSON.stringify(brief?run.summary:run,null,2));
+  const input=read(file);
+  if(input?.schema==='bridge-incidence.v1'){
+    if(brief) throw Error('--summary applies only to the fifty-question cohort');
+    console.log(JSON.stringify(auditIncidence(input),null,2));
+  }else{
+    const run=await runProCohort(input);
+    console.log(JSON.stringify(brief?run.summary:run,null,2));
+  }
 }

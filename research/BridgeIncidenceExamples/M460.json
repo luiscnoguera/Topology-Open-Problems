@@ -1,0 +1,27 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "a",
+    "b"
+  ],
+  "rows": [
+    {
+      "id": "block-with-two-labels",
+      "actual": [],
+      "steps": [
+        {
+          "id": "whole-carrier-in-C",
+          "hits": [
+            "a"
+          ]
+        },
+        {
+          "id": "in-P-q-n",
+          "hits": [
+            "b"
+          ]
+        }
+      ]
+    }
+  ]
+}

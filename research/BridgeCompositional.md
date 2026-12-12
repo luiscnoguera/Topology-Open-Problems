@@ -44,3 +44,16 @@ Supply a trusted JSON file to `--knowledge FILE`. It has a `vocabulary` mapping 
 In the initial replay at commit 2d07c06, 9 of the frozen fifty raw statements parse without hand-chosen question IDs. P60, P82, P83 and P92 have open-premise routes. P85, P86, P87, P89 and P90 parse but lack a route to the whole query in this registry. The other 41 are unsupported here. The earlier 18 routes used manually reviewed translations, including partial targets, and are not comparable as automatic text coverage. This patch does not supersede those routes or add a numbered solution.
 
 The 37 new tests include different names, map and family mismatches, direction, unsupported logic, resource bounds, composition through two quotients and independent registries for divisibility and graph reachability. These are regression controls, not a blind research benchmark. For the integrated cohort and updated counts, see [Pro intake](BridgeProIntake.md). Broader quantifier alternation, existential conclusions, contextual axioms, and selecting independently validated theorem schemas from the entire catalogue are still outside the automated prose reader.
+
+## Incidence diagnostics in the ordinary reader
+
+The usual prose command returns a separate `incidenceAudit` when the typed
+P92 map, source and conclusion agree, or when it recognizes the m460
+question. This replays a reviewed finite control. It never adds a fact,
+licenses a route, or changes an unsupported intake into a parsed proof
+obligation. For m460 in particular the note is available even though the
+proof grammar does not cover the problem's cardinal and filter conditions.
+
+The same command also accepts a quoted JSON `bridge-incidence.v1` packet in
+place of the prose query. See [the incidence audit](BridgeIncidence.md) for
+the input contract and the distinction between model controls and proofs.

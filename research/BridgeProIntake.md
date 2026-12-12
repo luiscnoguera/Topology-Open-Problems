@@ -32,3 +32,21 @@ P58/P59's existing derived classifications are preserved as prior evidence, not 
 ## P86 reverse direction
 
 The implication from a closed image of a g-metrizable space to having a sigma-HCP k-network is attributed to Tanaka [71] by [Liu and Tanaka, printed p.26](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=39). To recover the other property of this direction, use the author's definition on printed p.25. In a g-metrizable source, the weak base is a countable union of locally finite families. Each point belongs to only countably many of these sets, so its assigned weak-base family, whose members contain the point, is countable. Thus the source is weakly first-countable and sequential: if a set fails the weak-base openness test at a point in it, choosing points outside that set in successively smaller finite intersections of the assigned sets gives a sequence converging to that point. A continuous closed surjection is quotient, and a quotient of a sequential space is sequential: the preimage of a sequentially closed set is sequentially closed, then closed, hence the target set is closed by the quotient property. A sequential space is a k-space because a convergent sequence together with its limit is compact. This recovers both conclusions of **one direction**, not the converse of P86. It is a written recovery with a cited prerequisite, not a new Lean certificate.
+
+## Integrated incidence diagnostics
+
+The ordinary full-cohort command replays the reviewed P92 finite control and
+adds an `incidenceAudit` to that row. It records which test is weakened and
+what remains to be proved. The JSON summary, catalogue requests, existing
+fields, route statuses and proof counts are unchanged. No flag is needed.
+
+Run the same command with a [finite incidence packet](BridgeIncidence.md) as
+its input file to analyze new incidence data directly:
+
+```sh
+node research/BridgeProIntake.mjs research/BridgeIncidenceExamples/P92.json
+```
+
+A validated cohort row can also carry an `incidence` packet; results are
+reported separately as `providedIncidenceAudit`. Neither finite layer
+discharges a topological premise.

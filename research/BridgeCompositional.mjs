@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { runScoped } from './BridgeScopedIntake.mjs';
+import { auditIncidence } from './BridgeIncidence.mjs';
+import { incidenceGuidance,matchP92,matchM460 } from './BridgeIncidenceIntake.mjs';
 
 const atomRE = /^([A-Za-z][A-Za-z0-9]*)\(\s*([^()]*)\s*\)$/;
 const nameRE = /^[A-Za-z][A-Za-z0-9_]*$/;
@@ -352,11 +354,21 @@ export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],fro
 }
 
 export function analyze(text,knowledge){
+  if(typeof text==='string' && text.trimStart().startsWith('{') && Buffer.byteLength(text)<=4*1024*1024){
+    let data;
+    try{ data=JSON.parse(text); } catch {}
+    if(data?.schema==='bridge-incidence.v1') return auditIncidence(data);
+  }
+  const m460=matchM460(text)?{incidenceAudit:incidenceGuidance('m460')}:{};
   let cases;
   try{cases=parseQuestion(text,knowledge.vocabulary);}
-  catch(e){return {state:'unsupported-intake',reason:e.message};}
-  try{return {state:'scoped-search',cases:searchCases(cases,knowledge)};}
-  catch(e){if(!(e instanceof ScopeError)) throw e;return {state:'unsupported-intake',reason:e.message};}
+  catch(e){return {state:'unsupported-intake',reason:e.message,...m460};}
+  try{
+    const results=searchCases(cases,knowledge);
+    const advisory=matchP92(cases,results)?{incidenceAudit:incidenceGuidance('P92')}:m460;
+    return {state:'scoped-search',cases:results,...advisory};
+  }
+  catch(e){if(!(e instanceof ScopeError)) throw e;return {state:'unsupported-intake',reason:e.message,...m460};}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const argv=process.argv.slice(2);
