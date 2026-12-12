@@ -415,9 +415,15 @@
     "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that each perfect GO-space of local density at most kappa embeds in a perfect LOTS? Embedding need not be monotone, open, closed, or dense.",
     "premiseQuery": "perfect GO local density cardinal",
     "goalQuery": "consistent embedding perfect LOTS",
-    "status": "statement-indexed",
-    "route": "Manual ordered extension route",
-    "firstMissing": "Build perfect ordered ambient space or obtain consistency obstruction."
+    "status": "partial",
+    "route": "Batch04: P1+Shi transfer; explicit closed split extension for sigma-CD exceptional sides; Sorgenfrey refutation; buffered clopen assembly; completion obstruction",
+    "firstMissing": "Consistency or extension outside sigma-CD dense/side premises",
+    "continuation": {
+      "batch": 4,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch04.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P4",
@@ -435,9 +441,15 @@
     "statement": "Characterize GO-spaces divisible by open sets: for every subset A, countably many open sets separate each x in A from each y outside A by containing x but not y.",
     "premiseQuery": "GO space divisible open sets",
     "goalQuery": "characterization countable open separation",
-    "status": "statement-indexed",
-    "route": "Manual incidence separation route",
-    "firstMissing": "Derive noncircular order condition."
+    "status": "partial",
+    "route": "Batch04: exact c(X)<=c sigma-disjoint separating-cover criterion; exact repeated second-countable sum capacity; interval incidence failure",
+    "firstMissing": "Intrinsic coherent signature criterion for unrestricted GO-spaces",
+    "continuation": {
+      "batch": 4,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch04.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P6",
@@ -445,9 +457,15 @@
     "statement": "Characterize GO-spaces cleavable over the real line.",
     "premiseQuery": "GO cleavability",
     "goalQuery": "real line characterization",
-    "status": "statement-indexed",
-    "route": "Manual real-valued separating maps",
-    "firstMissing": "Find intrinsic order criterion stronger than the definition."
+    "status": "partial",
+    "route": "Batch04: exact zero-dimensional repeated-component capacity; countable connected interval sum criterion via BBL; ordinal and monotonicity obstructions",
+    "firstMissing": "Coordinate connected/disconnected pieces and profiles in arbitrary GO-space",
+    "continuation": {
+      "batch": 4,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch04.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P7",
@@ -455,9 +473,15 @@
     "statement": "Must a compact Hausdorff space cleavable over some LOTS (or GO-space) itself be a LOTS?",
     "premiseQuery": "compact Hausdorff cleavable LOTS GO",
     "goalQuery": "linearly ordered topological space",
-    "status": "statement-indexed",
-    "route": "Levine separable/scattered-noninjectivity lead",
-    "firstMissing": "Check arbitrary ordered target, not only separable."
+    "status": "partial",
+    "route": "Batch04: finite-component and metric-target transfers; singleton fiber character; lex-order failure; diagonal collision criterion",
+    "firstMissing": "Resolve low-incidence fibers/component quotient without imposing extra side data",
+    "continuation": {
+      "batch": 4,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch04.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P8",
@@ -465,9 +489,15 @@
     "statement": "Must a zero-dimensional compact Hausdorff space cleavable over some LOTS (or GO-space) itself be a LOTS?",
     "premiseQuery": "zero dimensional compact cleavable LOTS",
     "goalQuery": "linearly ordered topological space",
-    "status": "statement-indexed",
-    "route": "Manual clopen partition route",
-    "firstMissing": "Use clopens to assemble one compatible order."
+    "status": "partial",
+    "route": "Batch04: exact Boolean-chain orderability criterion; countable refinement; clopen cleavage loss; cube counterexample; marked two-fiber cuts",
+    "firstMissing": "Produce coherent clopen chain from arbitrary cleavage",
+    "continuation": {
+      "batch": 4,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch04.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P9",

@@ -54,12 +54,12 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P25 | 5 Q16 | partial | Batch03: connected fibers of elementary-submodel quotient; separable case via Eisworth Thm2; directed monotone system, lexicographic failure | Construct coherent ordered continuum lifts at successor model stages |
 | P1 | 3 Q1(1) | partial | Batch03: exact local-to-global density reduction; cardinal size bound, separable-fiber criterion, Souslin and large archvillain obstructions | Consistency theorem eliminating relevant bounded-density generalized Souslin obstructions |
 | P2 | 3 Q1(2) | partial | Batch03: exact local-to-global and weight bound; P1 transfer, conditional tree specialization, Souslin obstruction | Consistency theorem eliminating nonmetric perfect GO-spaces with PC base of weight <=kappa |
-| P3 | 3 Q2 | statement-indexed | Manual ordered extension route | Build perfect ordered ambient space or obtain consistency obstruction. |
+| P3 | 3 Q2 | partial | Batch04: P1+Shi transfer; explicit closed split extension for sigma-CD exceptional sides; Sorgenfrey refutation; buffered clopen assembly; completion obstruction | Consistency or extension outside sigma-CD dense/side premises |
 | P4 | 4 Q3 | partial | Bennett Byerly Lutzer 2001 Prop 4.1 cozero divisibility; generic equivalence not full answer | Exploit GO order to improve on known cozero formulation. |
-| P5 | 4 Q4 | statement-indexed | Manual incidence separation route | Derive noncircular order condition. |
-| P6 | 4 Q5 | statement-indexed | Manual real-valued separating maps | Find intrinsic order criterion stronger than the definition. |
-| P7 | 4 Q6 | statement-indexed | Levine separable/scattered-noninjectivity lead | Check arbitrary ordered target, not only separable. |
-| P8 | 4 Q6 zero-dimensional case | statement-indexed | Manual clopen partition route | Use clopens to assemble one compatible order. |
+| P5 | 4 Q4 | partial | Batch04: exact c(X)<=c sigma-disjoint separating-cover criterion; exact repeated second-countable sum capacity; interval incidence failure | Intrinsic coherent signature criterion for unrestricted GO-spaces |
+| P6 | 4 Q5 | partial | Batch04: exact zero-dimensional repeated-component capacity; countable connected interval sum criterion via BBL; ordinal and monotonicity obstructions | Coordinate connected/disconnected pieces and profiles in arbitrary GO-space |
+| P7 | 4 Q6 | partial | Batch04: finite-component and metric-target transfers; singleton fiber character; lex-order failure; diagonal collision criterion | Resolve low-incidence fibers/component quotient without imposing extra side data |
+| P8 | 4 Q6 zero-dimensional case | partial | Batch04: exact Boolean-chain orderability criterion; countable refinement; clopen cleavage loss; cube counterexample; marked two-fiber cuts | Produce coherent clopen chain from arbitrary cleavage |
 | P9 | 4 Q7 | statement-indexed | Manual simultaneous cleavage route | Recover a single injection into L; nonhomogeneous targets do not refute. |
 | P21 | 5 Q13 | statement-indexed | Manual cover of ordered pairs | Extract one countable local incidence family at each point. |
 | P34 | 9 Q2 | statement-indexed | Manual star obstruction | Preserve ccc while constructing a cover with no finite two-step stars. |
@@ -86,3 +86,7 @@ See [FiftyBatch02.md](FiftyBatch02.md). P72/P73 complete written ZFC examples, e
 ## Continuation batch 03
 
 See [FiftyBatch03.md](FiftyBatch03.md). Five routes each on P81/P24/P25/P1/P2; P25 connected-model-fiber theorem and separable case proved, P1/P2 local-global compression exact but consistency open. P70 complete-derived sufficient criterion; P72/P73 complete written answers, substantive cores audited at 9c92922f, run 48995246123 all 13 jobs green. No main/counter change.
+
+## Continuation batch 04
+
+See [FiftyBatch04.md](FiftyBatch04.md). P3/P5/P6/P7/P8: five routes each, exact subclass characterizations and failure tests; no full new closure. 20 of the original 31 indexed rows now mathematically attacked, 100 routes. No main change.
