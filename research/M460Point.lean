@@ -111,6 +111,28 @@ theorem p_point_countable_support (u : H) (K : ℕ → Set H)
   have hclosed := closure_minimal hcov hD.2.isClosed_compl
   exact Set.disjoint_left.mpr (fun _ hx hy => hclosed hy hx)
 
+/-- Closure witnesses from blocks inherit a common clopen cut on each side.
+    This checks genuine freeness, not just pairwise distinct witnesses. -/
+theorem block_support_free {I : Type*} [LinearOrder I]
+    (B : I → Set H) (y : I → H) (hy : ∀ j, y j ∈ closure (B j))
+    (C : I → Set H) (hc : ∀ i, IsClopen (C i))
+    (hbefore : ∀ i j, j < i → B j ⊆ (C i)ᶜ)
+    (hafter : ∀ i j, i ≤ j → B j ⊆ C i) :
+    ∀ i, Disjoint (closure {z | ∃ j, j < i ∧ y j = z})
+      (closure {z | ∃ j, i ≤ j ∧ y j = z}) := by
+  intro i
+  have hl : closure {z | ∃ j, j < i ∧ y j = z} ⊆ (C i)ᶜ := by
+    apply closure_minimal
+    · rintro z ⟨j, hj, rfl⟩
+      exact closure_minimal (hbefore i j hj) (hc i).2.isClosed_compl (hy j)
+    · exact (hc i).2.isClosed_compl
+  have hr : closure {z | ∃ j, i ≤ j ∧ y j = z} ⊆ C i := by
+    apply closure_minimal
+    · rintro z ⟨j, hj, rfl⟩
+      exact closure_minimal (hafter i j hj) (hc i).1 (hy j)
+    · exact (hc i).1
+  exact Set.disjoint_left.mpr (fun _ hx hz => hl hx (hr hz))
+
 end M460Point
 
 #print axioms M460Point.compact_occupied
@@ -118,3 +140,5 @@ end M460Point
 #print axioms M460Point.closure_hits_support
 #print axioms M460Point.nested_support_hit
 #print axioms M460Point.p_point_countable_support
+
+#print axioms M460Point.block_support_free
