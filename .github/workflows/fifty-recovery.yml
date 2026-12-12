@@ -2,6 +2,7 @@ name: Fifty recovery triangles
 on:
   push:
     branches: [research-fifty-recovery-triangles]
+    paths: ['research/**/*.lean', '.github/workflows/fifty-recovery.yml']
   workflow_dispatch:
 jobs:
   verify:
@@ -9,6 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - file: PartialFrontRecovery
+            count: 5
           - file: StarRefinementRecovery
             count: 5
           - file: StarFiberRefinement
@@ -57,7 +60,7 @@ jobs:
           if [ "${{ matrix.file }}" = ClassRecovery ] || [ "${{ matrix.file }}" = TargetRecovery ] || [ "${{ matrix.file }}" = CompactParameterRecovery ]; then
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean
           fi
-          if [ "${{ matrix.file }}" = IsolatedLiftRecovery ] || [ "${{ matrix.file }}" = CompactWeakBaseRecovery ]; then
+          if [ "${{ matrix.file }}" = IsolatedLiftRecovery ] || [ "${{ matrix.file }}" = CompactWeakBaseRecovery ] || [ "${{ matrix.file }}" = PartialFrontRecovery ]; then
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P91P92WeakBases.olean research/P91P92WeakBases.lean
             lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P92FiniteLiftCompression.olean research/P92FiniteLiftCompression.lean
           fi
