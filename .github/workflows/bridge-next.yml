@@ -39,6 +39,7 @@ jobs:
           lake env lean -DwarningAsError=true research/BridgeGoalChainProofTerms.lean
       - run: node research/next/shared.mjs
       - run: node research/next/discover.mjs
+      - run: node research/next/holdout.mjs
       - run: node research/next/bench.mjs
       - uses: actions/upload-artifact@v4
         if: always()
