@@ -92,3 +92,25 @@ theorem common_clock {J : Type*} [Fintype J] (v : J → ℝ → ℝ)
 
 #print axioms common_clock
 end TransverseClocks
+
+namespace TransverseClocks
+
+/-- A common clock bounds arbitrary choices of endpoint movements on
+successive intervals. A gap between two intervals costs no movement. -/
+theorem disjoint_budget (v : ℝ → ℝ) (hv : Monotone v)
+    (s t w : ℕ → ℝ) (N : ℕ)
+    (hgap : ∀ k < N, t k ≤ s (k+1))
+    (hw : ∀ k < N, w k ≤ v (t k) - v (s k)) :
+    ∑ k ∈ Finset.range N, w k ≤ v (s N) - v (s 0) := by
+  induction N with
+  | zero => simp
+  | succ n ih =>
+    have hp := ih (fun k hk => hgap k (Nat.lt_succ_of_lt hk))
+      (fun k hk => hw k (Nat.lt_succ_of_lt hk))
+    have hlast := hw n (Nat.lt_succ_self n)
+    have hm := hv (hgap n (Nat.lt_succ_self n))
+    rw [Finset.sum_range_succ]
+    linarith
+
+#print axioms disjoint_budget
+end TransverseClocks

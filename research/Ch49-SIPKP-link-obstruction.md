@@ -94,3 +94,5 @@ Extend the root function continuously from the closed subset A of M to all of M,
 
 This repairs the cut placement at arbitrary depth and gives exact radial boundary compatibility; it requires no uniform transverse derivative of C. However it does NOT produce an ambient map of the source cut to the target cut extending f on the link. That extra extension must preserve the ambient link-pair invariant, not just the abstract link type. If f does not preserve the base, a separate target-base correction is also required. The example in Section 8 shows why the final induced fixed-link map cannot in general be expected to have small intrinsic derivatives. Thus the remaining problem is now the relative ambient extension of the correspondence on the adapted cut, with base compatibility, rather than existence of a root or topological collar. The entire argument is an analytic proof using the cited lifting theorem; it is not included in the Lean budget lemmas.
 
+
+**Follow-up.** [Relative plaque transport](Ch49-SIPKP-plaque-transport.md) treats the base and radius simultaneously for smooth Whitney strata on regular bands. Extension across ambient link pairs remains open.

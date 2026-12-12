@@ -192,3 +192,8 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Q5.3 Common cloud components](Ch49CloudComponents.md)
 - [Q5.3 Reach pair transport](Ch49ReachPairTransport.md)
 - [Q5.3 Singular ideal transport](Ch49IdealTransport.md)
+
+## Moving sections and adapted cuts
+
+* [BoundedSwitching](P1144BoundedSwitching.lean) transfers endpoint limit relations across finite unions and bounded concatenations, then excludes compact families of bad endpoint pairs. [TransverseClocks](P1144TransverseClocks.lean) checks clock control, single crossings and the variation obstruction for opposite translations. [Full written argument and assumptions](../../../research/P1144-moving-sections.md).
+* [AdaptedCut and PlaqueTransport](Ch49AdaptedCut.lean) prove continuous selection of moving roots, quantitative bounds and continuous inversion for a parameterized contraction, including fixed-data control. [Application to base and radius correction](../../../research/Ch49-SIPKP-plaque-transport.md) uses external controlled foliations and written ambient extension within each source box.
