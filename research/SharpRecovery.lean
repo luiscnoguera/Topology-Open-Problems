@@ -50,7 +50,7 @@ theorem closure_subset_star (U : Set (Set X))
 a locally finite open refinement by the actual second cover-member stars. -/
 theorem weakly_lindelof_two_half (U : Set (Set X))
     (ho : ∀ O ∈ U, IsOpen O) (hcov : Covers U)
-    (C : ℕ → Set X) (hC : ∀ n, C n ∈ U)
+    (C : ℕ → Set X) (_hC : ∀ n, C n ∈ U)
     (hD : Dense (⋃ n, C n)) :
     ∃ V : ℕ → Set X, (∀ n, IsOpen (V n)) ∧ LocallyFinite V ∧
       (∀ x : X, ∃ n, x ∈ V n) ∧ ∀ n, V n ⊆ iterStar U 2 (C n) := by
@@ -134,6 +134,7 @@ def LiftLimits (f : X → Y) (g : ℕ → Y) : Set X :=
 /-- The order of the finite-center and rank quantifiers can be exchanged
 exactly. The conclusion is a real convergent lift, not a cluster point.
 No compactness or map regularity is assumed in this equivalence. -/
+omit [TopologicalSpace Y] in
 theorem finite_rank_test_iff (B : CountableWeakBase X) (f : X → Y)
     (F : Finset X) (g : ℕ → Y) :
     (∃ x ∈ F, x ∈ LiftLimits f g) ↔

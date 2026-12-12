@@ -1,0 +1,58 @@
+name: Relative G-delta and punctured HCP recovery
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths:
+      - 'research/ClosedRelativeLift.lean'
+      - 'research/PuncturedHCPRecovery.lean'
+      - '.github/workflows/relative-hcp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [ClosedRelativeLift, PuncturedHCPRecovery]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Exact source and audit
+        env:
+          FILE: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object "research/$FILE.lean"
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          if [ "$FILE" = ClosedRelativeLift ]; then
+            for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery; do
+              lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+            done
+          else
+            lake env lean -DwarningAsError=true -o .lake/build/lib/lean/NetworkRecovery.olean research/NetworkRecovery.lean
+          fi
+          lake env lean -DwarningAsError=true "research/$FILE.lean" | tee audit.log
+          python - <<'PY'
+          import re,os
+          mod=os.environ["FILE"]
+          expected={
+              "ClosedRelativeLift": "closed_relative_lift relative_Gdelta_lift relative_Gdelta_weak_base countable_fiber_weak_base",
+              "PuncturedHCPRecovery": "hcp_closures high_finite_on_compact high_hereditary_closed puncture_compact_finite"
+          }[mod].split()
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open("audit.log").read())
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={mod+"."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print(n,a)
+          print("EXACT RELATIVE/HCP AXIOM AUDIT PASSED",len(rows))
+          PY
