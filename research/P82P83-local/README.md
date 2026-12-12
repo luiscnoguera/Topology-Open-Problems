@@ -2,6 +2,8 @@
 
 This pass is separate from the P50/P51, P84/P92 and P86 audit. It uses the exact questions on printed p.24 of [Liu–Tanaka, *Spaces and mappings: special networks*](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=37). No general answer or priority claim is made. P82 asks for a compact-covering s-image; P83 asks for a point-countable cs*-network. The two conclusions are different.
 
+[Follow-on: repair countably concentrated closure overlaps](EXCEPTIONAL-CLOSURES.md).
+
 ## P83: an exact closed-fan test on point-countable k-networks
 
 **Proposition.** In a regular Fréchet space X with a point-countable k-network, the following are equivalent:
