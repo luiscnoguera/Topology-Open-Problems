@@ -118,3 +118,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Follow-up B
 
 [FiftyFollowupB.md](FiftyFollowupB.md): exact finite matching characterization of hereditary closure preservation in regular k-spaces, including finite common point cores. P85/P86 remain partial; no new Lean declaration. First unworked existing partial after this follow-up: P87 (extract sigma-CP k-network from k-semi-stratification). P82/P83 delegated.
+
+## Follow-up B
+
+[P48/P50/P51/P92](FiftyFollowupB.md): two new attempts each, all partial (conditional/exact subclass results clearly scoped). New FollowupRecovery.lean targets countable arm separation, arbitrary dense product witness recovery, and localized sequence lifts. Audit pending.
