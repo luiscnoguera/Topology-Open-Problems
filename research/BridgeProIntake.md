@@ -152,3 +152,5 @@ These are engineering fixtures, not a held-out success rate. An extra
 true goal with three successive set inclusions and distractor inclusions
 still exhausted the bounded search. The proofs do not depend on a
 claim that the heuristic is complete.
+
+The optional [frontier modes](next/README.md) report missing obligations, diagnose object mismatches and replay reviewed compositions. The existing commands above are unchanged.

@@ -74,6 +74,7 @@ The remaining questions are not necessarily open: their status still needs revie
 ## Reusable proof tools
 
 [Search the Book Theorem Library](research/BookTheoremLibrary/README.md) for formal declarations, written results, published theorem locators, and reusable bridge contracts.
+See the [bridge frontier guide](research/next/README.md) for typed gaps, finite controls and independent Lean replays.
 
 ### Saturation and obstruction witnesses
 
