@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="86" viewBox="0 0 720 86" role="img" aria-labelledby="title desc">
+  <title id="title">Progress across 100 tracked problems</title>
+  <desc id="desc">55 unsolved or unverified; 23 external solutions; 22 project solutions. The scope is the currently tracked set, not the entire book.</desc>
+  <defs><clipPath id="track"><rect x="0" y="5" width="720" height="30" rx="8"/></clipPath></defs>
+  <g clip-path="url(#track)">
+    <rect x="0" y="5" width="396" height="30" fill="#2563eb"/>
+    <rect x="396" y="5" width="165.6" height="30" fill="#7c3aed"/>
+    <rect x="561.6" y="5" width="158.4" height="30" fill="#16803c"/>
+  </g>
+  <g fill="#fff" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="198" y="25">55%</text>
+    <text x="478.8" y="25">23%</text>
+    <text x="640.8000000000001" y="25">22%</text>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="14" font-weight="600">
+    <rect x="0" y="50" width="226" height="28" rx="7" fill="#2563eb"/>
+    <text x="113" y="69" text-anchor="middle" fill="#fff">Unsolved / unverified · 55% (55)</text>
+    <rect x="240" y="50" width="226" height="28" rx="7" fill="#7c3aed"/>
+    <text x="353" y="69" text-anchor="middle" fill="#fff">External solutions · 23% (23)</text>
+    <rect x="480" y="50" width="226" height="28" rx="7" fill="#16803c"/>
+    <text x="593" y="69" text-anchor="middle" fill="#fff">Our solutions · 22% (22)</text>
+  </g>
+</svg>
