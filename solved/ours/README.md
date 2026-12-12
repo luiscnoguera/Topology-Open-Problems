@@ -18,8 +18,8 @@
 | [Ch. 49, Q5.5](../Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius and effective branch certificates; sharp adaptive reconstruction example | Written proof and Lean core; [materials](../Ch49-Q5.5/README.md#appendix) |
 | [P56 — given-class test spaces](../P56/README.md) | Necessary and sufficient certificate characterization, both splitting and admissibility | [Lean P56_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
 | [P57 — universal test spaces](../P57/README.md) | Necessary and sufficient rectangle and centered-filter characterization | [Lean P57_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
-
 | [P23 — Scott domain for irrational Sorgenfrey line](../P23/README.md) | Affirmative in ZFC by ranked split intervals; complete written construction | [Endpoint-retention core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955) |
+| [P53 — direct greatest splitting topology](../P53/README.md) | Complete description by finite centered rectangles and saturation closure; extracted corollary of P57/classical convergence | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 

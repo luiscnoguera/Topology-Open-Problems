@@ -50,6 +50,24 @@ jobs:
           print("P56/P57: all 23 named axiom reports checked against the standard allowlist")
           PY
           python solved/P56/finite_audit.py
+      - name: Certify P53 on the checked-out SHA
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > p53-dependency.log
+          git rev-parse HEAD
+          git hash-object solved/P53/P53RectangularClosure.lean
+          lake env lean -DwarningAsError=true solved/P53/P53RectangularClosure.lean | tee p53-axioms.txt
+          python - <<'PY'
+          import re
+          text = open("p53-axioms.txt").read()
+          for name in ["closed_test", "open_test", "closure_formula", "P53_book", "P53_greatest"]:
+              match = re.search(r"'DirectSplitting\." + name + r"' depends on axioms: \[([^\]]*)\]", text)
+              assert match, name
+              assert set(x.strip() for x in match[1].split(",")) <= {"propext", "Classical.choice", "Quot.sound"}, match[0]
+          assert "sorryAx" not in text
+          print("All 5 P53 declarations audited.")
+          PY
       - name: Finite regression tests and exhaustive abstraction audits
         run: |
           python -m unittest discover -s tests -v
