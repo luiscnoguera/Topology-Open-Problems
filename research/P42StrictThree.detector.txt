@@ -1,0 +1,35 @@
+Detector: 2143b1201108b4ce030368843a685f49de327736
+Trusted local input via BridgeProIntake.mjs --lean-goal in pinned Lake.
+--- Exact queries ---
+open Set Filter Topology
+
+-- Baire step actually used for the countable family of locked-column classes.
+theorem some_lock_class_has_interior {D I : Type} [TopologicalSpace D] [BaireSpace D]
+    [Nonempty D] [Countable I] {S : I → Set D}
+    (hcov : ⋃ i, closure (S i) = univ) :
+    ∃ i, (interior (closure (S i))).Nonempty := by show_term bridge_search
+
+-- A row compactness component in the positive direction.
+theorem finite_open_family_contact {D I : Type} [TopologicalSpace D]
+    {P : I → Set D} (hlf : LocallyFinite P) {K : Set D} (hk : IsCompact K) :
+    {i | (P i ∩ K).Nonempty}.Finite := by show_term bridge_search
+
+-- The same Baire step with the cover stated before taking closures.
+theorem some_class_has_interior_from_raw_cover {D I : Type} [TopologicalSpace D]
+    [BaireSpace D] [Nonempty D] [Countable I] {S : I → Set D}
+    (hcov : ⋃ i, S i = univ) :
+    ∃ i, (interior (closure (S i))).Nonempty := by show_term bridge_search
+
+#print axioms some_lock_class_has_interior
+#print axioms finite_open_family_contact
+#print axioms some_class_has_interior_from_raw_cover
+--- Actual output, paths normalized ---
+bridge_search: verified 2-rule proof: nonempty_interior_of_iUnion_of_closed → isClosed_closure
+Try this: exact nonempty_interior_of_iUnion_of_closed (fun i => isClosed_closure) hcov
+bridge_search: verified direct candidate LocallyFinite.finite_nonempty_inter_compact (rank 1)
+Try this: exact LocallyFinite.finite_nonempty_inter_compact hlf hk
+research/P42StrictThreeBridgeGoals.lean:18:61: error: bridge_search: no proof in budget. Candidate nonempty_interior_of_iUnion_of_closed leaves an obligation: ∀ (i : I), IsClosed (closure (S i))
+'some_lock_class_has_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_open_family_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'some_class_has_interior_from_raw_cover' depends on axioms: [sorryAx]
+The raw-cover search failed and is not part of the audited proof.

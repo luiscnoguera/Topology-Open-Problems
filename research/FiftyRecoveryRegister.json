@@ -812,6 +812,11 @@
         "research/P42OrderedRecovery.lean"
       ],
       "status": "partial; feebly Lindelof with dense isolated points implies 3-sr; three MAD deletion constructions are already 2-sr; every GO space is 1-sr"
+    },
+    "strictThree": {
+      "file": "research/P42-strict-three.md",
+      "formal": "research/P42StrictThree.lean",
+      "status": "ZFC YES at level 3: 3-sr and not 5/2-sr; complete written proof, Lean kernels; wider classification remains partial"
     }
   },
   {

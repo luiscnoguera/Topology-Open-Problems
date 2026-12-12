@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+e85393944b7ec8a240b64cf3d025a7ebf25924506e3dff74c64c05ea9fdb64e4  research/P42StrictThree.lean
+lake env lean -DwarningAsError=true research/P42StrictThree.lean
+'P42StrictThree.column_two_steps_stay_in_block' does not depend on any axioms
+'P42StrictThree.across_rows_two_steps_need_shared_ground' does not depend on any axioms
+'P42StrictThree.no_two_steps_for_avoided_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42StrictThree.some_lock_class_has_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42StrictThree.baire_vertical_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42StrictThree.locked_arm_contradiction' depends on axioms: [propext, Quot.sound]

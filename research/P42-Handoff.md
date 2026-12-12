@@ -98,3 +98,14 @@ obstruction. The general 3 versus 5/2 jump is still open.
 For the ladder deletion route the club obstruction is stronger:
 if stationarily many countable limits have only countably many
 deleted ladders cofinal there, the space is already 2-sr.
+
+## Level 3: affirmative in ZFC
+
+See P42-strict-three.md. A stack of pseudocompact Cantor-coded
+Psi rows with vertical column limits is 3-sr for every cover,
+and a single canonical column/arm cover fails 5/2-sr. The
+lower proof uses a Baire lock on finitely many indices and
+two exact intersection-path constraints. This decides the
+first higher jump 5/2 to 3. The full Ponomarev question about
+all adjacent levels is not yet solved; levels 7/2 and above
+remain separate. Do not report this as a full P42 classification.
