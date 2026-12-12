@@ -219,14 +219,14 @@
     "statement": "Give sufficient conditions on Y for real-valued harmonicity, consonance, and concordance, separately.",
     "premiseQuery": "real harmonic consonant concordant",
     "goalQuery": "sufficient conditions function topology",
-    "status": "partial",
+    "status": "complete-derived",
     "route": "Batch01: new written k-space/compact-parameter sequential compression gives metric-range harmonicity for k_omega; independent consonance/concordance conditions",
-    "firstMissing": "Formalize compact-parameter joint continuity and sequential-topology bridge; inspect exact literature and classify derived closure",
+    "firstMissing": "No mathematical gap identified in written proof; independent review and exhaustive literature assessment pending",
     "continuation": {
       "batch": 1,
       "routesAttempted": 5,
       "evidence": "research/FiftyBatch01.md",
-      "formal": "written; no new Lean declaration yet"
+      "formal": "Exact SHA 9c92922fde5c150be1ea951538e8a533bd04b511, run 48995246123; compact parameter and fan obstructions certified, full constructions written"
     }
   },
   {
@@ -235,14 +235,14 @@
     "statement": "Is there a completely regular real-harmonic space not of point-countable type?",
     "premiseQuery": "completely regular real harmonic",
     "goalQuery": "not point countable type",
-    "status": "complete-written",
+    "status": "complete-written-audited-core",
     "route": "Batch02: explicit sequential fan and independent non-k countable-support example; k_omega, connected wedge, direct coordinate and compact-product routes",
-    "firstMissing": "Check exact FanRecovery audit and independent review; no priority claim",
+    "firstMissing": "No mathematical gap identified in written proof; independent review and exhaustive literature assessment pending",
     "continuation": {
       "batch": 2,
       "routesAttempted": 5,
       "evidence": "research/FiftyBatch02.md",
-      "formal": "complete written; exact new bridge audit pending"
+      "formal": "Exact SHA 9c92922fde5c150be1ea951538e8a533bd04b511, run 48995246123; compact parameter and fan obstructions certified, full constructions written"
     }
   },
   {
@@ -251,14 +251,14 @@
     "statement": "Is there a completely regular real-harmonic space which is not a q-space?",
     "premiseQuery": "completely regular real harmonic",
     "goalQuery": "not q space",
-    "status": "complete-written",
+    "status": "complete-written-audited-core",
     "route": "Batch02: same explicit ZFC witnesses, no q-point via closed discrete transversals",
-    "firstMissing": "Check exact FanRecovery audit and independent review; no priority claim",
+    "firstMissing": "No mathematical gap identified in written proof; independent review and exhaustive literature assessment pending",
     "continuation": {
       "batch": 2,
       "routesAttempted": 5,
       "evidence": "research/FiftyBatch02.md",
-      "formal": "complete written; exact new bridge audit pending"
+      "formal": "Exact SHA 9c92922fde5c150be1ea951538e8a533bd04b511, run 48995246123; compact parameter and fan obstructions certified, full constructions written"
     }
   },
   {
@@ -335,9 +335,15 @@
     "statement": "Find a class Q of maps characterizing real-concordant X by existence of a map Z to X in Q from a regular locally compact Z.",
     "premiseQuery": "regular locally compact source map",
     "goalQuery": "real concordant quotient characterization",
-    "status": "statement-indexed",
-    "route": "Manual quotient representation",
-    "firstMissing": "Handle both splitting and admissibility/topology comparisons as required."
+    "status": "partial",
+    "route": "Batch03: open real-reflection equivalence, saturated-open quotient tests, product-quotient and Q-covering sufficient conditions, obstructions",
+    "firstMissing": "Intrinsic map class for unrestricted non-k/nonregular concordant domains",
+    "continuation": {
+      "batch": 3,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch03.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P24",
@@ -345,9 +351,15 @@
     "statement": "Must a noncompact countably compact GO-space all of whose compact subsets are metrizable G_delta sets have a base of countable order?",
     "premiseQuery": "countably compact noncompact GO metrizable Gdelta compact",
     "goalQuery": "base countable order",
-    "status": "statement-indexed",
-    "route": "Manual local order route",
-    "firstMissing": "Use compact subsets to control local base order without assuming first countability globally."
+    "status": "partial",
+    "route": "Batch03: missing cut cofinality, ordinal stabilization, compact exceptional skeleton, countable complementary gap profiles, exhaustion obstruction",
+    "firstMissing": "Find local compact exceptional skeletons or finite-history strategy under original hypotheses",
+    "continuation": {
+      "batch": 3,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch03.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P25",
@@ -355,9 +367,15 @@
     "statement": "Give an elementary-submodel proof of the generalized Hahn-Mazurkiewicz theorem: continuous images of compact connected LOTS are exactly compact connected locally connected monotonically normal spaces.",
     "premiseQuery": "elementary submodels monotone normal compact connected locally connected",
     "goalQuery": "ordered continuum surjection Hahn Mazurkiewicz",
-    "status": "statement-indexed",
-    "route": "Known theorem not the requested proof",
-    "firstMissing": "Construct elementary-submodel inverse system and compatible ordered surjections."
+    "status": "partial",
+    "route": "Batch03: connected fibers of elementary-submodel quotient; separable case via Eisworth Thm2; directed monotone system, lexicographic failure",
+    "firstMissing": "Construct coherent ordered continuum lifts at successor model stages",
+    "continuation": {
+      "batch": 3,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch03.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P1",
@@ -365,9 +383,15 @@
     "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that every perfect GO-space of local density at most kappa has a sigma-closed-discrete dense subset? Equivalent formulation: every perfect non-Archimedean space of local density at most kappa is metrizable.",
     "premiseQuery": "perfect GO local density cardinal non Archimedean",
     "goalQuery": "consistent sigma closed discrete dense metrizable",
-    "status": "statement-indexed",
-    "route": "Manual consistency route",
-    "firstMissing": "Identify forcing principle covering all spaces at fixed kappa."
+    "status": "partial",
+    "route": "Batch03: exact local-to-global density reduction; cardinal size bound, separable-fiber criterion, Souslin and large archvillain obstructions",
+    "firstMissing": "Consistency theorem eliminating relevant bounded-density generalized Souslin obstructions",
+    "continuation": {
+      "batch": 3,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch03.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P2",
@@ -375,9 +399,15 @@
     "statement": "For fixed cardinal kappa greater than omega_1, is it consistent that every perfect GO-space of local density at most kappa with a point-countable base is metrizable?",
     "premiseQuery": "perfect GO local density point countable base",
     "goalQuery": "consistent metrizability",
-    "status": "statement-indexed",
-    "route": "Manual consistency route",
-    "firstMissing": "Find principle giving metrization without dropping cardinal bound."
+    "status": "partial",
+    "route": "Batch03: exact local-to-global and weight bound; P1 transfer, conditional tree specialization, Souslin obstruction",
+    "firstMissing": "Consistency theorem eliminating nonmetric perfect GO-spaces with PC base of weight <=kappa",
+    "continuation": {
+      "batch": 3,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch03.md",
+      "formal": "written only"
+    }
   },
   {
     "id": "P3",
