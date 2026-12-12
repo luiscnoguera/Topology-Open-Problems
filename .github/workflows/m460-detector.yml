@@ -1,11 +1,13 @@
-name: M460 detector replay
+name: M460 Astra limit frontier
 on:
   push:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460DirectBridgeObligations.lean'
-      - 'research/M460DirectControl.json'
+      - 'research/M460LimitFrontier.lean'
+      - 'research/M460LimitBoth.lean'
+      - 'research/M460LimitAnchor.json'
+      - 'research/M460LimitPrefix.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,27 +20,23 @@ jobs:
           path: investigation
       - uses: actions/checkout@v4
         with:
-          ref: 2143b1201108b4ce030368843a685f49de327736
+          ref: a1a94704f1b3f78534aab8c6dbad459e67eb1e5e
           path: detector
-      - name: Run directed searches and same-anchor incidence
+      - name: Typed requests and catalogue
         working-directory: detector
         shell: bash
         run: |
           set -euo pipefail
           git rev-parse HEAD
           mkdir -p ../evidence
-          node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'Set.compl_iInter' 'Set.disjoint_iff_inter_eq_empty' 'closure_minimal' 'Disjoint.closure_right' 'IsClosed.sdiff' 'Set.mem_iInter' 'Set.mem_iUnion'; do
+          node research/BridgeProIntake.mjs --explain ../investigation/research/M460LimitAnchor.json | tee ../evidence/anchor.json
+          node research/BridgeProIntake.mjs --explain ../investigation/research/M460LimitPrefix.json | tee ../evidence/prefix.json
+          for q in 'closure insert singleton T1' 'closure countable union closed prefix' 'closure_iUnion' 'closure_insert' 'IsClosed.iUnion' 'Disjoint.mono' 'closure_minimal'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
-            for kind in project_statement kernel_replayed_local mathlib; do
-              echo "KIND: $kind"
-              python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 5 "$q"
-            done
-          done | tee ../evidence/point-search.txt
-          node research/BridgeProIntake.mjs ../investigation/research/M460DirectControl.json | tee ../evidence/same-point.json
-      - name: Execute trusted local Lean goal
-        working-directory: investigation
+          done | tee ../evidence/catalog.txt
+      - name: Pinned toolchain and actual frontier runs
+        working-directory: detector
         shell: bash
         run: |
           set -euo pipefail
@@ -47,9 +45,17 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460DirectBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node research/next/shared.mjs
+          cat research/next/shared-results.json | tee ../evidence/shared.json
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report ../investigation/research/M460LimitFrontier.lean | tee ../evidence/frontier.json
+          echo "FRONTIER_EXIT=${PIPESTATUS[0]}"
+          node research/BridgeProIntake.mjs --lean-frontier ../investigation/research/M460LimitFrontier.lean 2>&1 | tee ../evidence/frontier.txt
+          echo "LEAN_FRONTIER_EXIT=${PIPESTATUS[0]}"
+          node research/BridgeProIntake.mjs --lean-goal ../investigation/research/M460LimitBoth.lean 2>&1 | tee ../evidence/both.txt
+          echo "BOTH_EXIT=${PIPESTATUS[0]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: m460-point-detector-evidence
+          name: m460-astra-limit-evidence
           path: evidence/
