@@ -38,9 +38,9 @@ theorem transversal_closed (I : Set ℕ) (g : ℕ → ℕ) : IsClosed (transvers
   intro j hj
   rintro ⟨k,_,hk⟩
   have he : (i,j) = (k,g k) := Option.some.inj hk
-  have hik := congrArg Prod.fst he
+  have hik : i = k := congrArg Prod.fst he
   subst k
-  have he' := congrArg Prod.snd he
+  have he' : j = g i := congrArg Prod.snd he
   omega
 
 def support (K : Set Fan) : Set ℕ := {i | ∃ j, pt i j ∈ K}
@@ -67,8 +67,9 @@ theorem compact_support (K : Set Fan) (hK : IsCompact K) : (support K).Finite :=
   obtain ⟨k,hk⟩ := mem_iUnion.mp (hF ⟨i,hi,rfl⟩)
   obtain ⟨hkF,he⟩ := mem_iUnion.mp hk
   have eq : (i,g i) = (k,g k) := Option.some.inj he
-  have eq' := congrArg Prod.fst eq
-  simpa [eq'] using hkF
+  have eq' : i = k := congrArg Prod.fst eq
+  rw [eq']
+  exact hkF
 
 /-- Every proposed q-neighborhood sequence at the vertex admits a selection
 having no cluster point, expressed by actual open neighborhoods of all x. -/
@@ -94,7 +95,7 @@ theorem no_q_sequence (U : ℕ → Set Fan) (hU : ∀ n, IsOpen (U n))
     refine ⟨{pt i j},isolated i j,rfl,i+1,?_⟩
     intro n hn he
     have he' : (n,g n) = (i,j) := Option.some.inj he
-    have eq := congrArg Prod.fst he'
+    have eq : n = i := congrArg Prod.fst he'
     omega
 
 /-- Countable outer neighborhood lists of compacta containing the vertex
