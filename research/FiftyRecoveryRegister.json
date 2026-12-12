@@ -199,11 +199,12 @@
     },
     "jointContinuation": {
       "file": "research/P92-joint-rank-residual.md",
-      "status": "partial; prior residual (4) and product (6) audits confirmed; joint descent and contact audits to confirm",
+      "status": "partial; prior 10 and new 4 reports passed; chained term replay passed; 12 pair/contact reports pending strict final audit",
       "detectorSHA": "2143b1201108b4ce030368843a685f49de327736",
       "detectorRuns": [
         49020083178,
-        49023521072
+        49023521072,
+        49024855386
       ],
       "audit": [
         {
@@ -219,6 +220,20 @@
           "run": 49024001741,
           "job": 150792096699,
           "count": 6
+        },
+        {
+          "module": "JointRankDescent",
+          "sha": "ff3f50b796eb6a9a2c9fbd01a6fee355843de043",
+          "run": 49024800104,
+          "job": 150794693682,
+          "count": 4
+        },
+        {
+          "module": "P92ChainReplay",
+          "sha": "ff3f50b796eb6a9a2c9fbd01a6fee355843de043",
+          "run": 49024800104,
+          "job": 150794693682,
+          "count": 1
         }
       ]
     }

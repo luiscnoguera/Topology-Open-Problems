@@ -25,3 +25,18 @@ wrong subsequence — run 49023521072, job 150790528440
 /home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoals/Negative.lean:5:63: error: bridge_search: no proof in the allotted heartbeat budget
 'wrong_fiber_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 GUIDED EXIT 1
+
+one coordinate — decomposed run 49024855386, job 150794874265
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoalParts/LimitCoordinate.lean:6:57: error: bridge_search: no proof in the allotted heartbeat budget
+'limit_coordinate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+GUIDED EXIT 1
+
+open image — decomposed run 49024855386, job 150794874345
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoalParts/OpenImage.lean:4:37: error: bridge_search: no proof in budget. Candidate IsClopen.isOpen leaves an obligation: IsClopen (q '' Aᶜ)
+'exclusion_image_open' depends on axioms: [sorryAx]
+GUIDED EXIT 1
+
+wrong fiber — decomposed run 49024855386, job 150794874441
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoalParts/WrongFiber.lean:4:40: error: bridge_search: no proof in budget. Candidate Set.mem_of_eq_of_mem leaves an obligation: x = x
+'wrong_fiber_exclusion' depends on axioms: [sorryAx]
+GUIDED EXIT 1
