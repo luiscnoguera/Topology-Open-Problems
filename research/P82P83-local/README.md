@@ -4,6 +4,8 @@ This pass is separate from the P50/P51, P84/P92 and P86 audit. It uses the exact
 
 [Follow-on: repair countably concentrated closure overlaps](EXCEPTIONAL-CLOSURES.md).
 
+[Next pass: group equal closures and repair uncountable overlap loci locally](LOCALIZED-CLOSURE-REPAIR.md).
+
 ## P83: an exact closed-fan test on point-countable k-networks
 
 **Proposition.** In a regular Fréchet space X with a point-countable k-network, the following are equivalent:
@@ -43,6 +45,7 @@ lake exe cache get
 mkdir -p .lake/build/lib/lean
 git show ea2428daad27199b3cdf7b96b009ecae39261ad2:research/P82P83NetworkCompression.lean > /tmp/P82P83NetworkCompression.lean
 lake env lean --root=/tmp -DwarningAsError=true -o .lake/build/lib/lean/P82P83NetworkCompression.olean /tmp/P82P83NetworkCompression.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ExceptionalClosures.olean research/P82P83-local/ExceptionalClosures.lean
 for f in research/P82P83-local/*.lean; do
   lake env lean -DwarningAsError=true "$f" || exit 1
 done
