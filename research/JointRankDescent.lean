@@ -35,7 +35,8 @@ theorem upper_transfer_actual (B : CountableWeakBase X) (D : CountableWeakBase P
   refine ⟨r,?_⟩
   intro z hz
   obtain ⟨x,hx,hzx⟩ := mem_iUnion₂.mp hz
-  have he : r x = n ⟨x,hx⟩ := by simp [r,hx]
+  have hxy : f x = y := hx
+  have he : r x = n ⟨x,hx⟩ := by simp [r,hxy]
   rw [he] at hzx
   exact hn ⟨x,hx⟩ hzx
 
@@ -83,9 +84,9 @@ theorem countable_joint_descent (B : CountableWeakBase X) (D : CountableWeakBase
   have hm := hk n (closure_mono hsub hx)
   exact hp (hm (hpz.trans hxz.symm))
 
+omit [CompactSpace X] [T2Space X] in
 /-- A paired defect with a closed margin and both lifts over one sequence
 cannot persist towards y unless its limit is still a pair in that fiber. -/
-omit [CompactSpace X] [T2Space X] in
 theorem same_subsequence_pair_limit (f : X → Y) (hf : Continuous f)
     (a b : ℕ → X) (g : ℕ → Y) (m : ℕ → ℕ) (hm : StrictMono m)
     (x x' : X) (y : Y) (hg : Tendsto g atTop (𝓝 y))

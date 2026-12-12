@@ -142,7 +142,8 @@ def closed_subtype_weak_base (B : CountableWeakBase X) (S : Set X) (hS : IsClose
         apply hq
         apply hn
         change q.val ∈ B.sets x n
-        rwa [hgq]
+        rw [hgq]
+        exact hN N le_rfl
       have he : U = Subtype.val ⁻¹' Aᶜ := by
         ext p
         constructor
