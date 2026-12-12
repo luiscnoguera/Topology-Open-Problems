@@ -113,6 +113,51 @@ theorem closure_finer_subset {X : Type*} (t s : TopologicalSpace X)
     @closure X t A ⊆ @closure X s A :=
   closure.mono h
 
+/-- A proper free countably complete filter on a countably separated
+    set cannot decide all binary coordinate partitions. No topological
+    closedness of the split cells is asserted. -/
+theorem binary_split {X : Type*} (C : ℕ → Set X) (F : Set (Set X))
+    (hcount : ∀ S : ℕ → Set X, (∀ n, S n ∈ F) → (⋂ n, S n) ∈ F)
+    (hfree : ∀ S ∈ F, ∃ x ∈ S, ∃ y ∈ S, x ≠ y)
+    (hsep : ∀ x y : X, (∀ n, x ∈ C n ↔ y ∈ C n) → x = y) :
+    ∃ n, C n ∉ F ∧ (C n)ᶜ ∉ F := by
+  classical
+  by_contra hn
+  have hdec : ∀ n, C n ∈ F ∨ (C n)ᶜ ∈ F := by
+    intro n
+    by_cases h : C n ∈ F
+    · exact Or.inl h
+    · right
+      by_contra h'
+      exact hn ⟨n,h,h'⟩
+  let S : ℕ → Set X := fun n => if C n ∈ F then C n else (C n)ᶜ
+  have hs : ∀ n, S n ∈ F := by
+    intro n
+    dsimp [S]
+    split_ifs with h
+    · exact h
+    · exact (hdec n).resolve_left h
+  obtain ⟨x,hx,y,hy,hne⟩ := hfree (⋂ n, S n) (hcount S hs)
+  apply hne
+  apply hsep
+  intro n
+  have hx' := mem_iInter.mp hx n
+  have hy' := mem_iInter.mp hy n
+  by_cases h : C n ∈ F
+  · have hxC : x ∈ C n := by simpa [S,h] using hx'
+    have hyC : y ∈ C n := by simpa [S,h] using hy'
+    exact ⟨fun _ => hyC, fun _ => hxC⟩
+  · have hxC : x ∉ C n := by simpa [S,h] using hx'
+    have hyC : y ∉ C n := by simpa [S,h] using hy'
+    exact ⟨fun hh => False.elim (hxC hh), fun hh => False.elim (hyC hh)⟩
+
+/-- Exact replay of the projection-map obligation recovered by the
+    detector, without invoking proof search. -/
+theorem compact_projection_map {X H : Type*}
+    [TopologicalSpace X] [TopologicalSpace H] [CompactSpace H] :
+    IsClosedMap (Prod.fst : X × H → X) :=
+  isClosedMap_fst_of_compactSpace
+
 end M460FixedCore
 #print axioms M460FixedCore.omegaClosed_iInter
 #print axioms M460FixedCore.omegaClosed_inter_closed
@@ -121,3 +166,6 @@ end M460FixedCore
 #print axioms M460FixedCore.hit_truncate
 #print axioms M460FixedCore.whole_code_avoids
 #print axioms M460FixedCore.closure_finer_subset
+
+#print axioms M460FixedCore.binary_split
+#print axioms M460FixedCore.compact_projection_map
