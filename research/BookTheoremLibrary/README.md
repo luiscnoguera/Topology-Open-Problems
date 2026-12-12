@@ -19,7 +19,7 @@ Run from the repository (Python 3, no dependencies to search):
 ```sh
 python3 research/BookTheoremLibrary/catalog.py "closure network"
 python3 research/BookTheoremLibrary/catalog.py "quotientWeakBase" --kind kernel_audit_matched
-python3 research/BookTheoremLibrary/catalog.py --chapter 16 --kind book_locator
+python3 research/BookTheoremLibrary/catalog.py --chapter 8 --kind book_locator
 python3 research/BookTheoremLibrary/catalog.py "P53" --kind result
 ```
 
