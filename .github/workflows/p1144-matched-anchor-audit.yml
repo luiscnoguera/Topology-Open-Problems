@@ -31,6 +31,7 @@ jobs:
         run: |
           python research/verify_p1144_matched_anchor.py
           python research/verify_p1144_splice_selection.py
+          python research/verify_p1144_fiber_order.py
   metrics:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -52,7 +53,7 @@ jobs:
       - name: Audit P1144 research modules only
         run: |
           set -euo pipefail
-          for f in research/P1144TimeSeams.lean research/P1144FixedCells.lean research/P1144EndpointRelations.lean research/P1144SelectionMetrics.lean; do
+          for f in research/P1144TimeSeams.lean research/P1144FixedCells.lean research/P1144EndpointRelations.lean research/P1144SelectionMetrics.lean research/P1144FiberOrder.lean; do
             lake env lean -DwarningAsError=true "$f" | tee metric-audit.txt
             if grep -E 'sorryAx|declaration uses .sorry.' metric-audit.txt; then exit 1; fi
           done
