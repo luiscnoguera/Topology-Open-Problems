@@ -6,8 +6,13 @@
     "premiseQuery": "almost disjoint countably paracompact normal Psi",
     "goalQuery": "property a transversal selector",
     "status": "partial",
-    "route": "SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md",
-    "firstMissing": "For each closed trace Psi-family obtain one transversal meeting every arm in a nonempty finite set; CP alone not yet sufficient by proof."
+    "route": "SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md; Batch08: CP repairs countably many exceptional arms; exact DSL iff property(a) on CP Psi; conditional countable partition gluing",
+    "firstMissing": "Derive countable-exception selector/DSL from CP or normality, or refute",
+    "followup": {
+      "batch": 8,
+      "evidence": "research/FiftyBatch08.md",
+      "formal": "written; exact new Lean reports pending"
+    }
   },
   {
     "id": "P50",
@@ -16,8 +21,13 @@
     "premiseQuery": "Tychonoff Stone Cech product compact",
     "goalQuery": "property a closed discrete dense selector",
     "status": "partial",
-    "route": "FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X",
-    "firstMissing": "Characterize general X and compact remainder without chain premise"
+    "route": "FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X; Batch08: Chain-free deleted-axis and clopen support-filter obstructions; co-countable-zero Sigma example",
+    "firstMissing": "General characterization beyond paracompact positive regime and countably compact product obstructions",
+    "followup": {
+      "batch": 8,
+      "evidence": "research/FiftyBatch08.md",
+      "formal": "written; exact new Lean reports pending"
+    }
   },
   {
     "id": "P51",
@@ -26,8 +36,13 @@
     "premiseQuery": "Tychonoff Stone Cech compact product",
     "goalQuery": "absolute countable compact finite star selection",
     "status": "partial",
-    "route": "Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity",
-    "firstMissing": "Remove special remainder-chain condition or give characterization"
+    "route": "Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity; Batch08: Chain-free support-filter/deleted-axis obstruction; concrete countably compact co-Sigma product fails",
+    "firstMissing": "Derive obstruction from arbitrary noncompact ACC candidate or genuine positive noncompact example",
+    "followup": {
+      "batch": 8,
+      "evidence": "research/FiftyBatch08.md",
+      "formal": "written; exact new Lean reports pending"
+    }
   },
   {
     "id": "P83",
@@ -56,8 +71,13 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction",
-    "firstMissing": "Obtain uniform lifts for arbitrary open closed maps or different counterexample architecture"
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts",
+    "firstMissing": "Force such a relative point or uniform compact probes in arbitrary fibers; nonperfect compactness gap",
+    "followup": {
+      "batch": 8,
+      "evidence": "research/FiftyBatch08.md",
+      "formal": "written; exact new Lean reports pending"
+    }
   },
   {
     "id": "P85",
@@ -184,8 +204,13 @@
     "premiseQuery": "regular target Isbell topology",
     "goalQuery": "regular function space Scott compact family",
     "status": "partial",
-    "route": "IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md",
-    "firstMissing": "Remove local pair-shrink condition or produce counterexample with a regular target."
+    "route": "IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md; Batch08: Dual compact-grill and Scott-family separation; finite countertest to printed minmax/restriction inference",
+    "firstMissing": "Recover local dual-family separation without extra premises or actual counterexample",
+    "followup": {
+      "batch": 8,
+      "evidence": "research/FiftyBatch08.md",
+      "formal": "written; exact new Lean reports pending"
+    }
   },
   {
     "id": "P68",

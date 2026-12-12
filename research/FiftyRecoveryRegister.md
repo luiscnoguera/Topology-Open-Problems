@@ -22,12 +22,12 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 
 | ID | Printed location | Status | Recovery route | First missing step |
 |---|---|---|---|---|
-| P48 | 12 Q11 | partial | SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md | For each closed trace Psi-family obtain one transversal meeting every arm in a nonempty finite set; CP alone not yet sufficient by proof. |
-| P50 | 12 Q13(a) | partial | FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X | Characterize general X and compact remainder without chain premise |
-| P51 | 12 Q13(b) | partial | Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity | Remove special remainder-chain condition or give characterization |
+| P48 | 12 Q11 | partial | SelectorRecovery; prior branch-family bridge; new layer reduction in FiftyRecoveryProofs.md; Batch08: CP repairs countably many exceptional arms; exact DSL iff property(a) on CP Psi; conditional countable partition gluing | Derive countable-exception selector/DSL from CP or normality, or refute |
+| P50 | 12 Q13(a) | partial | FiberRecovery plus decreasing remainder-neighborhood chain obstruction for countably compact X; Batch08: Chain-free deleted-axis and clopen support-filter obstructions; co-countable-zero Sigma example | General characterization beyond paracompact positive regime and countably compact product obstructions |
+| P51 | 12 Q13(b) | partial | Decreasing remainder-neighborhood chain yields cover and dense-set failure directly; projection necessity; Batch08: Chain-free support-filter/deleted-axis obstruction; concrete countably compact co-Sigma product fails | Derive obstruction from arbitrary noncompact ACC candidate or genuine positive noncompact example |
 | P83 | 24 Q2 | partial | P82-P83 audited closed-network tail transfer | Construct a single closed point-countable k-network or a direct cs-star network; closure alone does not preserve countability. |
 | P82 | 24 Q1 | partial | P82 finite labelled closed compact refinements certificate | Derive the refinements from the quotient and Frechet assumptions, without imposing extra separability. |
-| P92 | 26 Q10 | partial | Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction | Obtain uniform lifts for arbitrary open closed maps or different counterexample architecture |
+| P92 | 26 Q10 | partial | Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts | Force such a relative point or uniform compact probes in arbitrary fibers; nonperfect compactness gap |
 | P85 | 25 Q4 | partial | NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion | Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable. |
 | P84 | 25 Q3 | partial | Batch01: closed boundary restriction, perfect kernel, first-countable test, failed dense sampling, exact sequence closedness criterion | Construct countable-fiber metric presentation preserving universal accumulation of lifts |
 | P86 | 26 Q5 | partial | NetworkRecovery supplies HCP for compact-finite families, conditional | Prove both implications with the exact definition of g-metrizable. |
@@ -38,7 +38,7 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P91 | 26 Q9 | partial | Audited all_weak_bases_iff_compactFrechet + closed restriction + Arhangelskii 2013 p.39 Problem 3; b=c-negative transfer (Abraham–Gorelic–Juhász, Lemma 1.4 / Theorem 1.5) | ZFC compact Hausdorff weakly first-countable non-first-countable existence; not resolved by conditional examples |
 | P58 | 17 Q5 | complete-derived | ClassRecovery.P58_book, exact base audit; explicit class parametrization in FiftyRecoveryProofs.md | Both directions recovered; novelty and usefulness review pending, not promoted. |
 | P59 | 17 Q6 | complete-derived | ClassRecovery.P59_book, exact base audit; explicit class interval in FiftyRecoveryProofs.md | Both directions recovered; book observation acknowledged; no promotion. |
-| P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md | Remove local pair-shrink condition or produce counterexample with a regular target. |
+| P60 | 17 Q7 | partial | IsbellRecovery failed compile; new conditional separation proof in FiftyRecoveryProofs.md; Batch08: Dual compact-grill and Scott-family separation; finite countertest to printed minmax/restriction inference | Recover local dual-family separation without extra premises or actual counterexample |
 | P68 | 19 Q10 | partial | Prior P68GenericPoint.md excludes all T1 targets; P68-totally-disconnected.md excludes totally disconnected targets; target T0 observation in new written proof | Decide existence among remaining non-T1 targets; no universal conclusion |
 | P69 | 19 Q11 | partial | Batch01: completion, closed-Q obstruction, Cantor selectors, hyperspace equivalence, game complement route | Construct non-F_sigma complement with k-cover game property in ZFC |
 | P70 | 20 Q12 | complete-derived | Batch01: new written k-space/compact-parameter sequential compression gives metric-range harmonicity for k_omega; independent consonance/concordance conditions | No mathematical gap identified in written proof; independent review and exhaustive literature assessment pending |
@@ -110,3 +110,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Follow-up A
 
 [P42 higher-level attempts](FiftyFollowupA.md): new written closed-fiber and countable-cover exclusion criteria; general levels n>=3 unresolved. Existing three levels retained. Lean audit pending.
+
+## Continuation batch 08 — existing partials
+
+[FiftyBatch08.md](FiftyBatch08.md): P48/P50/P51/P92/P60 advanced with new proofs; no full new numbered closure. P82/P83 delegated. Next open front P85 (sigma-HCP refinement), after exact new CI review.
