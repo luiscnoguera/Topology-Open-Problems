@@ -2,6 +2,12 @@
 
 We solve problems from *Open Problems in Topology II* and reuse proof tools across the book.
 
+**Research progress · 100 tracked questions**
+
+![Stacked progress bar: 55% unsolved or unverified, 23% resolved externally, 22% resolved by the project](assets/progress.svg)
+
+<sub>Snapshot of the 50-question research queue, the two solution indexes, and the partial results listed here; not a census of the entire book. Grouped identifiers are counted individually, and project transfers are counted only once. “Unsolved or unverified” includes partial results and cases still awaiting a literature check.</sub>
+
 ## Our solutions
 
 | Problem | Result |
