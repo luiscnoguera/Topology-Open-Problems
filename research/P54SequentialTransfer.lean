@@ -118,8 +118,8 @@ theorem natural_closed_iff_local_sequences (base : ℕ → Set Y)
     obtain ⟨g,hg,hl⟩ := rectangular_to_seq base ho hb B f hf
     exact h f g hg hl
 
-/-- Local eventual constancy implies actual compact-open convergence. -/
 omit [DiscreteTopology Z] in
+/-- Local eventual constancy implies actual compact-open convergence. -/
 theorem local_to_compact (f : C(Y,Z)) (g : ℕ → C(Y,Z))
     (hl : LocalSeq f g) : Tendsto g atTop (𝓝 f) := by
   classical
