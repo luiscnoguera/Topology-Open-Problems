@@ -13,6 +13,7 @@ def Hits (f : X → Y) (H : Set X) (g : ℕ → Y) : Prop :=
   ∃ x ∈ H, ∃ h : ℕ → X, Tendsto h atTop (𝓝 x) ∧
     ∀ n, f (h n) ∈ range g
 
+omit [T2Space X] in
 /-- A closed surjection from a weakly first countable source lifts the range
 of every converging sequence to a sequence at SOME point of its fiber.
 The center is not uniform over sequences. -/
@@ -45,6 +46,7 @@ theorem closed_range_lift (B : CountableWeakBase X) (f : X → Y)
     · exact False.elim (hx he)
   exact ⟨x,hxy,h,hlim,hh⟩
 
+omit [TopologicalSpace Y] [T2Space Y] in
 /-- Actual range incidence, for an arbitrary support and arbitrary ranks.
 No finite-support or common-rank assumption is used. -/
 theorem rank_image_hits (B : CountableWeakBase X) (f : X → Y)
@@ -80,7 +82,7 @@ theorem all_rank_images_iff (B : CountableWeakBase X) (f : X → Y)
     rw [hr] at hw
     exact (hn' ⟨x,hx⟩ hw) hzg
 
-omit [T2Space X] [T2Space Y] in
+omit [T2Space X] [TopologicalSpace Y] [T2Space Y] in
 theorem rank_image_mono (B : CountableWeakBase X) (f : X → Y)
     (H : Set X) (r s : X → ℕ) (hrs : ∀ x ∈ H, r x ≤ s x) :
     RankImage B f H s ⊆ RankImage B f H r := by
@@ -109,8 +111,8 @@ theorem observed_weak_base (B : CountableWeakBase X) (f : X → Y)
     apply (hq U).mpr
     apply (B.open_iff _).mpr
     intro x hx
-    apply countable_test_of_no_sequence B x ((f ⁻¹' U)ᶜ) |>.imp
-      (fun n h => by simpa only [compl_compl] using h)
+    suffices hn : ¬ ∃ g : ℕ → X, (∀ n, g n ∈ (f ⁻¹' U)ᶜ) ∧ Tendsto g atTop (𝓝 x) by
+      simpa only [compl_compl] using countable_test_of_no_sequence B x ((f ⁻¹' U)ᶜ) hn
     rintro ⟨g,hg,hlim⟩
     obtain ⟨n,hn⟩ := hU (f x) hx
     obtain ⟨z,hz,hzr⟩ := hhit (f x) n (f ∘ g)
@@ -162,7 +164,7 @@ theorem closed_rank_characterization (B : CountableWeakBase X) (f : X → Y)
     obtain ⟨x,hx,w,hw,rfl⟩ := mem_iUnion₂.mp hz
     have hkn : k y n x ≤ r y n x :=
       Finset.le_sup (f := fun j => k y j x) (Finset.mem_range.mpr (by omega))
-    exact hn (hk y n x (B.mono x hkn hw) hx)
+    exact hn (hk y n x hx (B.mono x hkn hw))
   · rintro ⟨r,hr,hlocal⟩
     let W y n := RankImage B f (f ⁻¹' {y}) (r y n)
     apply observed_weak_base B f hf hq W
