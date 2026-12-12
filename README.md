@@ -15,7 +15,7 @@ For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of
 
 | Where it was used | What the tool recovers |
 |---|---|
-| [P56: a given class](solved/P56/README.md#5-p56-arbitrary-given-class) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
+| [P56: a given class](solved/P56/README.md) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
 | [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
 
 The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
