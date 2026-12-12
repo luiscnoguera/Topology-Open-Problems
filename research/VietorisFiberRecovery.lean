@@ -181,6 +181,7 @@ theorem saturated_stationary_core (B : CountableWeakBase X) (f : X → Y)
     obtain ⟨N,hN⟩ := eventually_atTop.mp (stationary_upper_eventual B f hf y C hF hstat _ hfg)
     exact ⟨g N,⟨N,rfl⟩,hN N le_rfl⟩
 
+omit [CompactSpace X] [T2Space X] in
 /-- A finite family of reachable marked centers suffices, even if no
 marked point has countable relative pseudocharacter. The maps may vary
 with the lift limit, but preserve this same f everywhere. -/
@@ -223,6 +224,7 @@ theorem transport_stationary_envelopes [RegularSpace X]
     obtain ⟨x,hx,hz'⟩ := mem_iUnion₂.mp hz
     exact mem_iUnion₂.mpr ⟨x,hx,closure_mono (B.mono x hnm) hz'⟩
   obtain ⟨x,hx⟩ := hne
+  have hne' : ((f ⁻¹' {y}) ∩ O).Nonempty := ⟨x,hx⟩
   obtain ⟨t,htc,hte,htH⟩ := ht x hx
   have hF : ∀ n, f ⁻¹' {y} ⊆ C n := by
     intro n z hz
@@ -241,9 +243,10 @@ theorem transport_stationary_envelopes [RegularSpace X]
         change f x.val ≠ f z
         rw [hH _ x.property]
         exact Ne.symm hn
-      obtain ⟨V,hV,hxV,hVC⟩ := exists_open_with_closure_subset hU hxU
-      obtain ⟨n,hnV⟩ := (B.open_iff _).mp hV x.val hxV
-      exact ⟨n,(closure_mono hnV).trans hVC⟩
+      obtain ⟨V,hVn,hVc,hVU⟩ := exists_mem_nhds_isClosed_subset (hU.mem_nhds hxU)
+      have hxV : x.val ∈ interior V := mem_interior_iff_mem_nhds.mpr hVn
+      obtain ⟨n,hnV⟩ := (B.open_iff _).mp isOpen_interior x.val hxV
+      exact ⟨n,(closure_minimal (hnV.trans interior_subset) hVc).trans hVU⟩
     choose n hn' using hchoose
     obtain ⟨w,hw,hfw⟩ := hz (H.attach.sup n)
     obtain ⟨x,hx,hwx⟩ := mem_iUnion₂.mp hw
@@ -257,12 +260,12 @@ theorem transport_stationary_envelopes [RegularSpace X]
       have he : f z = y := hz
       rw [← he]
       exact hf.continuousAt.tendsto.comp hg
-    obtain ⟨w,hw,h,hl,hm⟩ := transport_window_hit B f hf ho y O hO hne H ht _ hfg
+    obtain ⟨w,hw,h,hl,hm⟩ := transport_window_hit B f hf ho y O hO hne' H ht _ hfg
     obtain ⟨N,hN⟩ := eventually_atTop.mp
       (weakset_sequential B.toWeakBase w _ ⟨n,rfl⟩ h hl)
     obtain ⟨j,hj⟩ := hm N
     refine ⟨g j,⟨j,rfl⟩,?_⟩
-    exact ⟨h N,mem_iUnion₂.mpr ⟨w,hw,subset_closure (hN N le_rfl)⟩,hj⟩
+    exact ⟨h N,mem_iUnion₂.mpr ⟨w,hw,subset_closure (hN N le_rfl)⟩,hj.symm⟩
 end Compact
 
 #print axioms fiber_vietoris_open
