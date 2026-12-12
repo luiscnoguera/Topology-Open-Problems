@@ -114,9 +114,9 @@ theorem shrink_coverable_iff [CompactSpace H] (K S T : Set H)
     exact ⟨(hc C hC).1, Set.disjoint_left.mpr
       (fun _ hx hy => Set.disjoint_left.mp (hc C hC).2 hx (hB hy))⟩
 
+omit [TopologicalSpace H] in
 /-- A hitting code does not require the entire anchor to lie in its
     kernel, but it must miss EVERY other complete carrier. -/
-omit [TopologicalSpace H] in
 theorem hit_code_unique {X : Type*} (K : X → Set H) (W : Set H)
     (p q : X) (hp : ∀ r, r ≠ p → Disjoint (K r) W)
     (hq : (K q ∩ W).Nonempty) : q = p := by
