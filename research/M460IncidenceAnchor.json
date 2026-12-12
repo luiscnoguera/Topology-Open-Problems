@@ -1,0 +1,59 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "cut_a",
+    "cut_b",
+    "cut_c",
+    "cut_d"
+  ],
+  "rows": [
+    {
+      "id": "carrier_a",
+      "actual": [
+        "cut_a"
+      ],
+      "proxy": [
+        "cut_a",
+        "cut_b",
+        "cut_c",
+        "cut_d"
+      ]
+    },
+    {
+      "id": "carrier_b",
+      "actual": [
+        "cut_b"
+      ],
+      "proxy": [
+        "cut_a",
+        "cut_b",
+        "cut_c",
+        "cut_d"
+      ]
+    },
+    {
+      "id": "carrier_c",
+      "actual": [
+        "cut_c"
+      ],
+      "proxy": [
+        "cut_a",
+        "cut_b",
+        "cut_c",
+        "cut_d"
+      ]
+    },
+    {
+      "id": "carrier_d",
+      "actual": [
+        "cut_d"
+      ],
+      "proxy": [
+        "cut_a",
+        "cut_b",
+        "cut_c",
+        "cut_d"
+      ]
+    }
+  ]
+}
