@@ -71,8 +71,8 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).",
-    "firstMissing": "Derive fixed finite H_y hitting every sequence's lift-limit set, equivalently every finite rank image union meeting every convergent sequence range; compact nonclosed-limit counterexample refutes closure shortcut only.",
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.",
+    "firstMissing": "Derive one relative G_delta mark or a finite rank transversal in every fiber. Compact counterexample would require a WFC compactum with no point of countable character (Arhangel'skii–Buzyakova Q2.17); general countable fibers now covered.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 2,
@@ -121,8 +121,8 @@
     "premiseQuery": "k space sigma HCP k network",
     "goalQuery": "closed g metrizable image",
     "status": "partial",
-    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces; Punctured repeated-label defect: high incidence D_n closed discrete, delete it to recover sigma-compact-finite network with singleton repairs.",
-    "firstMissing": "Build g-metrizable source with closed evaluation controlling arbitrary lift selections and compact tails at the removed high-incidence points, not just one compact-preserving section.",
+    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces; Punctured repeated-label defect: high incidence D_n closed discrete, delete it to recover sigma-compact-finite network with singleton repairs.; closure of HCP proved, actual rank-splitting counterexample and S_omega1 obstruction to closed compact-finite replacement.",
+    "firstMissing": "Construct a closed g-metrizable presentation allowing nontrivial copies at high-incidence points; universal closed compact-finite replacement is false.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 1,
