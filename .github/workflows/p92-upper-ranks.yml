@@ -1,0 +1,39 @@
+name: P92 whole-fiber rank recovery
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/UpperRankRecovery.lean','research/VietorisFiberRecovery.lean','.github/workflows/p92-upper-ranks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned Lean and exact axioms
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object research/UpperRankRecovery.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity BaireIncidenceRecovery VietorisFiberRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/UpperRankRecovery.lean | tee audit.log
+          python - <<'PY'
+          import re
+          expected=set("closed_selection_subseq upper_rank_eventual one_point_per_fiber_envelopes one_point_rank_envelopes".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open("audit.log").read())
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"UpperRankRecovery."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+              print(n,a)
+          print("EXACT UPPER RANK AUDIT PASSED",len(rows))
+          PY
