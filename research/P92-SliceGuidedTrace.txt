@@ -1,0 +1,16 @@
+Initial typed goals (49016683160/job/150768353110)
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92SliceGoals.lean:4:60: error: bridge_search: no proof in budget. Candidate IsCompact.isClosed leaves an obligation: IsCompact (f '' T)
+'closed_slice_image' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92SliceGoals.lean:11:50: error: bridge_search: no proof in budget. Candidate IsSeqCompact.subseq_of_frequently_in leaves an obligation: IsSeqCompact (T ∩ f ⁻¹' {y})
+GUIDED EXIT 1
+
+Decomposed goals (49017316866/job/150770391508)
+bridge_search: verified direct candidate IsCompact.image (rank 1)
+Try this: exact IsCompact.image hT hf
+'slice_image_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+bridge_search: verified direct candidate IsCompact.isClosed (rank 1)
+Try this: exact IsCompact.isClosed hS
+'slice_image_closed_from_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92SliceGoalParts.lean:11:57: error: bridge_search: no proof in budget. Candidate Lists'.atom.inj leaves an obligation: Lists'.atom a = Lists'.atom y
+'synchronized_limit_unique' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+GUIDED EXIT 1

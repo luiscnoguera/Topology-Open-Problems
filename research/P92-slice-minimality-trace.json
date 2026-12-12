@@ -1,0 +1,44 @@
+{
+  "schema": "bridge-incidence-result.v1",
+  "scope": "finite-input-only",
+  "actual": {
+    "status": "optimal",
+    "witness": [
+      "left",
+      "right"
+    ],
+    "minimumSize": 2,
+    "states": 2
+  },
+  "proxy": null,
+  "proxyWitnessMissesActual": null,
+  "sampled": null,
+  "sampledWitnessMissesActual": null,
+  "consistentWitnessMissesActual": null,
+  "rows": [
+    {
+      "id": "limit-fiber",
+      "proxyOnly": null,
+      "stepIntersection": null,
+      "firstNonNestedPair": null,
+      "sampledOnly": null,
+      "actualOutsideSamples": null
+    },
+    {
+      "id": "even-levels-essential",
+      "proxyOnly": null,
+      "stepIntersection": null,
+      "firstNonNestedPair": null,
+      "sampledOnly": null,
+      "actualOutsideSamples": null
+    },
+    {
+      "id": "odd-levels-essential",
+      "proxyOnly": null,
+      "stepIntersection": null,
+      "firstNonNestedPair": null,
+      "sampledOnly": null,
+      "actualOutsideSamples": null
+    }
+  ]
+}

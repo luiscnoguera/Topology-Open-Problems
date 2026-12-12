@@ -71,8 +71,8 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.; Variable-rank source representation exact; dominated countable support and Baire pi-window incidence sufficient; same-map realization of one-step sequential closure families; compact variant affirmative under PFA by Dow 6.3(iii).; Compact-source exact equivalence with ambient countable weak character of each fiber; source-only closed variable-rank envelopes separate each point off fiber.; Vietoris upper stationarity and saturated inner cores; one-point-per-external-fiber rank envelopes suffice; finite transport windows and transitive fiber-adapted weak bases; ZFC Alexandroff duplicate hyperspace and failed disjointization controls.",
-    "firstMissing": "Compact: choose countably many closed stationary rank envelopes whose intersection contains NO other complete fiber (one excluded point per external fiber), or realize failure by an actual compact open map with WFC source. Finite-window transport is sufficient, not automatic. General case remains open.",
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.; Variable-rank source representation exact; dominated countable support and Baire pi-window incidence sufficient; same-map realization of one-step sequential closure families; compact variant affirmative under PFA by Dow 6.3(iii).; Compact-source exact equivalence with ambient countable weak character of each fiber; source-only closed variable-rank envelopes separate each point off fiber.; Vietoris upper stationarity and saturated inner cores; one-point-per-external-fiber rank envelopes suffice; finite transport windows and transitive fiber-adapted weak bases; ZFC Alexandroff duplicate hyperspace and failed disjointization controls.; Nested finite-trace closed slices with sequentially covering images recover stationary envelopes; closed full selection under nested open coverage constraints; finite contact isolation on infinite-fiber stratum; synchronized windows and local transport.",
+    "firstMissing": "Compact: construct nested closed slices with sequentially covering images and finite trace (or countable dominated trace), or countable stationary contact exclusions within the infinite-fiber stratum. Minimal restriction alone fails; arbitrary local sections fail. No original-scope closure.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 2,
@@ -151,6 +151,24 @@
           "run": 49015624717,
           "job": 150764929677,
           "count": 3
+        }
+      ]
+    },
+    "closedSliceContinuation": {
+      "file": "research/P92-closed-slice-recovery.md",
+      "status": "partial; five reports passed, selection and contact audits pending",
+      "detectorSHA": "dd9b452a46879e386812957fa04b52b9cfdd921f",
+      "detectorRuns": [
+        49016683160,
+        49017316866
+      ],
+      "audit": [
+        {
+          "module": "ClosedSliceRecovery",
+          "sha": "86d11d61ebdb8f66ec5dc8e5a286f909f9659849",
+          "run": 49017316616,
+          "job": 150770390647,
+          "count": 5
         }
       ]
     }
