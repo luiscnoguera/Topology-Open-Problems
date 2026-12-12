@@ -4,6 +4,7 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - 'research/M459M460Recovery.lean'
+      - 'research/M460Stone.lean'
       - '.github/workflows/m459-m460-recovery.yml'
   workflow_dispatch:
 permissions:
@@ -44,4 +45,19 @@ jobs:
               assert set(x.strip() for x in report.split(',') if x.strip()) <= allowed, report
           assert 'sorryAx' not in log
           print('All five exact declaration audits passed')
+          PY
+          git hash-object research/M460Stone.lean
+          lake env lean -DwarningAsError=true research/M460Stone.lean | tee stone-audit.log
+          python3 - <<'PY'
+          import re
+          log = open('stone-audit.log').read()
+          names = ['subset_cHull','cHull_mono','cHull_countable','cHull_idem','cHull_union','whole_fiber_closure','no_countable_escape']
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              pattern = r"'M460Stone\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              matches = list(re.finditer(pattern, log))
+              assert len(matches) == 1, (name, log)
+              assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
+          assert 'sorryAx' not in log
+          print('All seven Stone declaration audits passed')
           PY
