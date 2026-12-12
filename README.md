@@ -2,11 +2,11 @@
 
 We solve problems from *Open Problems in Topology II* and reuse proof tools across the book.
 
-**Research progress · 100 tracked questions**
+**Book-wide progress · census in progress**
 
-![Stacked progress bar: 55% unsolved or unverified, 23% resolved externally, 22% resolved by the project](assets/progress.svg)
+🟩 **22** project resolutions recorded · 🟪 **23** additional external decisions recorded · 🟦 **Pending**: full question and status census
 
-<sub>Snapshot of the 50-question research queue, the two solution indexes, and the partial results listed here; not a census of the entire book. Grouped identifiers are counted individually, and project transfers are counted only once. “Unsolved or unverified” includes partial results and cases still awaiting a literature check.</sub>
+<sub>These counts are documented in the two solution indexes, with shared entries counted once. Book-wide percentages will be reported only after the [complete question inventory and status audit](PROBLEMS.md).</sub>
 
 ## Our solutions
 
