@@ -26,9 +26,12 @@ theorem closed_full_selection (f : X → Y) (hf : Continuous f)
   · intro z
     by_contra hn
     have hzero : (f ⁻¹' {z}) ∩ ⋂ n, D n = ∅ := by
-      apply Set.eq_empty_iff_forall_notMem.mpr
-      intro x hx
-      exact hn ⟨x,hx.2,hx.1⟩
+      ext x
+      constructor
+      · intro hx
+        exact False.elim (hn ⟨x,hx.2,hx.1⟩)
+      · intro hx
+        exact False.elim hx
     obtain ⟨s,hs'⟩ := ((isClosed_singleton.preimage hf).isCompact :
       IsCompact (f ⁻¹' {z})).elim_finite_subfamily_closed D hd hzero
     let w := s.filter (fun n => z ∈ U n)
