@@ -62,22 +62,30 @@ jobs:
               assert m,n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
           PY
-      - name: Raw source coordinates and compact quotient descent
+      - name: Raw source coordinates
         if: always()
         run: |
           set -euo pipefail
           lake env lean -DwarningAsError=true research/P81SourceCutCoordinates.lean | tee p81-source-coordinates.log
+          python - <<'PY'
+          import re
+          s=open('p81-source-coordinates.log').read()
+          for n in ['source_cut_coordinates','sourceEncode_coordinates','sourceEncode_bijective','sourceCutEquiv']:
+              m=re.search(r"'P81SourceCoordinates\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m,n
+              assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          PY
+      - name: Compact quotient descent
+        if: always()
+        run: |
+          set -euo pipefail
           lake env lean -DwarningAsError=true research/P81CompactDescent.lean | tee p81-compact-descent.log
           python - <<'PY'
           import re
-          for file,ns,names in [
-            ('p81-source-coordinates.log','P81SourceCoordinates',['source_cut_coordinates','sourceEncode_coordinates','sourceEncode_bijective','sourceCutEquiv']),
-            ('p81-compact-descent.log','P81CompactDescent',['quotient_compact_descent'])]:
-              s=open(file).read()
-              for n in names:
-                  m=re.search(r"'"+ns+r"\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
-                  assert m,n
-                  assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
+          s=open('p81-compact-descent.log').read()
+          m=re.search(r"'P81CompactDescent\.quotient_compact_descent' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert m
+          assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},m.group(0)
           PY
       - name: Real detector catalogue and trusted goals
         if: always()

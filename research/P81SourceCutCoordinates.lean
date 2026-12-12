@@ -117,9 +117,11 @@ theorem sourceEncode_bijective (p : C(L,X)) (hs : Function.Surjective p) :
     apply cut_extensional
     · funext q
       apply pullback_injective p hs
+      change p ⁻¹' a.lower q = p ⁻¹' b.lower q
       rw [(sourceEncode_coordinates p a q).1,(sourceEncode_coordinates p b q).1,h]
     · funext q
       apply pullback_injective p hs
+      change p ⁻¹' a.upper q = p ⁻¹' b.upper q
       rw [(sourceEncode_coordinates p a q).2,(sourceEncode_coordinates p b q).2,h]
   · intro c
     obtain ⟨a,ha,_⟩ := source_cut_coordinates p hs c
