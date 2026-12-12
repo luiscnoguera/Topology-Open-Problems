@@ -11,6 +11,8 @@ jobs:
         include:
           - file: StarRefinementRecovery
             count: 5
+          - file: StarFiberRefinement
+            count: 2
           - file: FanRecovery
             count: 3
           - file: CompactParameterRecovery

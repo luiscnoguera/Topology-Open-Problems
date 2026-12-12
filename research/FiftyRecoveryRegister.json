@@ -666,13 +666,18 @@
     "premiseQuery": "Tychonoff star refinement sr paracompact",
     "goalQuery": "strict half step hierarchy",
     "status": "partial",
-    "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract",
-    "firstMissing": "For n>=3 construct a genuinely non-pseudocompact strict level or prove a general locally finite refinement collapse",
+    "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract; follow-up: closed pseudocompact-fiber maps onto paracompact bases give 2.5-sr; weakly Lindelof countably paracompact spaces give 1.5-sr",
+    "firstMissing": "Construct strict non-pseudocompact n>=3 example outside the closed-fiber and weak-Lindelof+CP regimes, or prove unrestricted collapse",
     "continuation": {
       "batch": 7,
       "routesAttempted": 5,
       "evidence": "research/FiftyBatch07.md",
       "formal": "written; StarRefinementRecovery audit pending"
+    },
+    "followup": {
+      "file": "research/FiftyFollowupA.md",
+      "attempts": 2,
+      "status": "partial; new written exclusion theorem, Lean candidate"
     }
   },
   {

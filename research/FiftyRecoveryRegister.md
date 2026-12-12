@@ -106,3 +106,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Continuation batch 07
 
 [FiftyBatch07.md](FiftyBatch07.md): P42, five routes; exact finite-refinement equivalence in the pseudocompact class, three ZFC strict low levels, higher levels open. All 31 formerly indexed rows now have five mathematical routes. P82/P83 reserved for the other front.
+
+## Follow-up A
+
+[P42 higher-level attempts](FiftyFollowupA.md): new written closed-fiber and countable-cover exclusion criteria; general levels n>=3 unresolved. Existing three levels retained. Lean audit pending.
