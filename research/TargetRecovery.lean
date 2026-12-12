@@ -52,8 +52,7 @@ theorem natural_saturated (q : C(Z,W))
   have hr := (concrete_RC_iff Y Z a).mpr ((joint_observation q ho a).mpr hj)
   have hopen := hU a (mem_univ _) hr
   change (⊤ : TopologicalSpace (ULift.{u} Bool)).IsOpen (a.label ⁻¹' U) at hopen
-  change a.label ⁻¹' U = ∅ ∨ a.label ⁻¹' U = univ at hopen
-  rcases hopen with h|h
+  rcases (TopologicalSpace.isOpen_top_iff (a.label ⁻¹' U)).mp hopen with h|h
   · have ht : (⟨true⟩ : ULift.{u} Bool) ∈ a.label ⁻¹' U := by simpa [a] using hf
     rw [h] at ht
     exact False.elim ht

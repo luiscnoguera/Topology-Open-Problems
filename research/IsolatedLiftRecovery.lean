@@ -17,6 +17,7 @@ theorem nonclosed_sequence (B : CountableWeakBase X) (A : Set X)
   apply countable_test_of_no_sequence B z A
   rintro ⟨g,hg,hlim⟩
   exact hn z hz g hg hlim
+omit [T2Space X] in
 theorem isolated_fiber_lift (B : CountableWeakBase X) (f : X → Y)
     (hf : Continuous f) (hop : IsOpenMap f) (x : X) (C : Set X)
     (hc : IsClosed C) (hx : x ∈ interior C)
