@@ -53,3 +53,7 @@ This is a stronger certificate formulation than merely naming equality of two to
 ## 5. Formal boundary
 
 P81RectangleTransfers.lean attempts the full topology iff for Q_rect. P81CutCore.lean separately attempts reconstruction of a real function from rational lower and upper cuts and finite observer range refinement; the equivalence of Q_cut and Q_rect, the arbitrary-parameter reflection theorem and connector construction are written proofs. Count only exact passing audit reports. No main/counter change.
+
+## 6. Exact evidence and additional map restrictions
+
+The rational-cut reconstruction and finite-range-refinement module was verified on b7126332f74b14d4a145c36f04c71e1ba325eda6, [49034608821 SUCCESS](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49034608821), job 150826381274, blob 051f87a97d15cc66cb04bd4d111a150713810940. Nine named reports standard axioms only, warnings as errors, no sorryAx. On the same run all 18 rectangle declarations passed, including the integrated book-level iff; rectangle blob 9ac9d46f3e24e493a6f01395de263785a35cb4f3. The written equivalence Q_cut=Q_rect is not claimed as an additional integrated Lean theorem. See P81RectangleTransfers.md sections 8–9 for exact logs, the necessary cozero patch-basis theorem, structural characterization on cozero-based destinations, precomposition stability, and the separation from the P80 class using published examples. This documentation commit preserves both audited blobs.
