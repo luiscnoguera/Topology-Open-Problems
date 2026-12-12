@@ -1,0 +1,30 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "same_p_cut_a",
+    "same_p_cut_b",
+    "wrong_anchor_cut"
+  ],
+  "rows": [
+    {
+      "id": "omit_p_on_prefix",
+      "actual": [
+        "same_p_cut_a"
+      ],
+      "proxy": [
+        "same_p_cut_a",
+        "wrong_anchor_cut"
+      ]
+    },
+    {
+      "id": "retain_p_on_tail",
+      "actual": [
+        "same_p_cut_b"
+      ],
+      "proxy": [
+        "same_p_cut_b",
+        "wrong_anchor_cut"
+      ]
+    }
+  ]
+}
