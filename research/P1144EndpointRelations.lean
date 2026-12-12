@@ -65,6 +65,35 @@ theorem chain_of_schedule (R : X → X → Prop) (time : X → T)
   intro n
   exact (pick n (seq n)).choose_spec
 
+/-- The closure of an ordered sample chain still satisfies the two-point
+test. Passing through the symmetric closed relation handles ties
+without making a continuity assumption on the order comparisons. -/
+theorem closure_chain {Y : Type*} [TopologicalSpace Y] (R : Y → Y → Prop)
+    (time : Y → T) (S : Set Y)
+    (closedR : IsClosed {p : Y × Y | R p.1 p.2})
+    (monotoneR : ∀ x y, R x y → time x ≤ time y)
+    (sameTime : ∀ x y, R x y → time x = time y → x = y)
+    (orderedPairs : ∀ x ∈ S, ∀ y ∈ S, time x ≤ time y → R x y) :
+    ∀ x ∈ closure S, ∀ y ∈ closure S, time x ≤ time y → R x y := by
+  let C : Set (Y × Y) := {p | R p.1 p.2} ∪ {p | R p.2 p.1}
+  have closedC : IsClosed C := closedR.union (closedR.preimage continuous_swap)
+  have hsub : S ×ˢ S ⊆ C := by
+    intro p hp
+    rcases le_total (time p.1) (time p.2) with h | h
+    · exact Or.inl (orderedPairs _ hp.1 _ hp.2 h)
+    · exact Or.inr (orderedPairs _ hp.2 _ hp.1 h)
+  intro x hx y hy ht
+  have hxy : (x,y) ∈ closure (S ×ˢ S) := by
+    rw [closure_prod_eq]
+    exact ⟨hx,hy⟩
+  have he := closure_minimal hsub closedC hxy
+  rcases he with he | he
+  · exact he
+  · have eq := sameTime y x he (le_antisymm (monotoneR y x he) ht)
+    subst y
+    exact he
+
+#print axioms closure_chain
 #print axioms chain_of_schedule
 #print axioms reconstruct_interval
 #print axioms graph_fibers_unique

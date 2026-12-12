@@ -55,17 +55,19 @@ Topology on these quotients is handled by the written descent argument. -/
 def seamQuotientEquiv {A B I : Type*} (start stop : I) (source : A ≃ A) (target : B ≃ B)
     (mark : I → A ≃ B) (h : ∀ x, target (mark stop x) = mark start (source x)) :
     Quot (Seam source start stop) ≃ Quot (Seam target start stop) where
-  toFun := Quot.map (fun p => (p.1,mark p.1 p.2)) (by
+  toFun := Quot.lift (fun p => Quot.mk (Seam target start stop) (p.1,mark p.1 p.2)) (by
     intro x y he
     cases he with
     | glue x =>
+      apply Quot.sound
       change Seam target start stop (stop,mark stop x) (start,mark start (source x))
       rw [← h x]
       exact Seam.glue _)
-  invFun := Quot.map (fun p => (p.1,(mark p.1).symm p.2)) (by
+  invFun := Quot.lift (fun p => Quot.mk (Seam source start stop) (p.1,(mark p.1).symm p.2)) (by
     intro x y he
     cases he with
     | glue y =>
+      apply Quot.sound
       change Seam source start stop (stop,(mark stop).symm y)
         (start,(mark start).symm (target y))
       have hh := congrArg (mark start).symm (h ((mark stop).symm y))
