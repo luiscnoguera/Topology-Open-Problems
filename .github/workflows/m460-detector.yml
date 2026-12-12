@@ -4,8 +4,8 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460PointBridgeGoal.lean'
-      - 'research/M460IncidenceSamePoint.json'
+      - 'research/M460IncidenceBridgeGoals.lean'
+      - 'research/M460SmallCodeControl.json'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
           path: investigation
       - uses: actions/checkout@v4
         with:
-          ref: dd9b452a46879e386812957fa04b52b9cfdd921f
+          ref: 2143b1201108b4ce030368843a685f49de327736
           path: detector
       - name: Run directed searches and same-anchor incidence
         working-directory: detector
@@ -28,7 +28,7 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'cozero separate point from occupied support' 'upper semicontinuous compact valued map compact union' 'decreasing clopen neighborhoods compact carrier finite intersection' 'omega one Lindelof directed open cover uniform stage' 'weak P point ultrafilter closure countable set compact fibers' 'IsCompact.elim_finite_subfamily_closed' 'IsCompact.elim_finite_subcover'; do
+          for q in 'compact antitone sequence intersection empty one stage' 'compact nested closed sets common point' 'closed projection compact graph closure label witnesses' 'closure countable set cardinal density Hausdorff compact' 'Stone Cech remainder countable Boolean subalgebra fiber' 'Set.countable_iUnion'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
@@ -36,7 +36,7 @@ jobs:
               python3 research/BookTheoremLibrary/catalog.py --kind "$kind" --limit 5 "$q"
             done
           done | tee ../evidence/point-search.txt
-          node research/BridgeProIntake.mjs ../investigation/research/M460IncidenceSamePoint.json | tee ../evidence/same-point.json
+          node research/BridgeProIntake.mjs ../investigation/research/M460SmallCodeControl.json | tee ../evidence/same-point.json
       - name: Execute trusted local Lean goal
         working-directory: investigation
         shell: bash
@@ -47,7 +47,7 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460PointBridgeGoal.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460IncidenceBridgeGoals.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
