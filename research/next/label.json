@@ -1,0 +1,1 @@
+{"schema":"bridge-request.v1","goal":"member(x,L)","premises":["adherent(x,L)"]}
