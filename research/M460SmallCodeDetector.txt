@@ -321,3 +321,28 @@ Try this: exact IsCompact.elim_directed_family_closed hK C hc h (Antitone.direct
 'm460_common_tail' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 'm460_closed_label_recovery' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
 ##[error]Process completed with exit code 1.
+
+Normal reader output:
+{
+  "state": "unsupported-intake",
+  "reason": "Expected an implication or equivalence; no partial parse",
+  "incidenceAudit": {
+    "state": "finite-control-only",
+    "pattern": "m460",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/84a8ec212de1faa0018f9039da3f214156549f76/research/M460StoneRecovery.md",
+    "next": "In each countable block, require the same label to satisfy every observation in a given finite conjunction of whole-carrier containment and pseudoneighborhood tests.",
+    "control": {
+      "fixture": "research/BridgeIncidenceExamples/M460.json",
+      "actual": {
+        "status": "impossible",
+        "minimumSize": null
+      },
+      "proxy": null,
+      "eachSample": "optimal",
+      "sameWitnessInRow": "impossible",
+      "sampledWitnessMissesActual": [
+        "block-with-two-labels"
+      ]
+    }
+  }
+}
