@@ -1,0 +1,17 @@
+# P83 — closure-countability compression and its obstruction
+
+Printed p.24, Problem 2, marginal 83, asks whether a Fréchet space with a point-countable k-network and no closed copy of the uncountable sequential fan S_{omega_1} has a point-countable cs*-network. All spaces are regular T1. The question is not answered by the existence of a point-countable k-network alone: the book gives S_{omega_1} itself as the obstruction. The published observation that a closed k-network is a cs*-network appears in Y. Tanaka, *Point-countable covers and k-networks*, Topology Proceedings 12 (1987), 327–349, p.328, [primary paper](https://topology.nipissingu.ca/tp/reprints/v12/tp12211.pdf).
+
+## Certified sufficient reduction
+
+Let P be a k-network of a regular space. If Q={closure A:A in P} is point-countable, then Q is a point-countable cs*-network. This does not require the Fréchet assumption or fan exclusion.
+
+For compact K in open U, choose a finite open cover of K whose members have closures contained in U. Their union W contains K and has closure in U. Apply the k-network to K inside W, then close each of the finitely many chosen sets. Thus Q is a closed k-network. For a sequence converging to x in U, a sufficiently late tail together with x is compact and lies in U. Finitely many members of Q lying in U cover it, and one contains infinitely many sequence terms. Since that member is closed it contains x as well. This is exactly the cs*-network condition. The argument is a reconstruction of the known closed-network fact and an explicit closure bridge, not an answer to the unrestricted question.
+
+The same reduction leads to the point-countable closed k-network special case of P82, using Michael's characterization quoted in the book (printed p.24): a k-space with such a network is a compact-covering quotient s-image of a metric space. Fréchet spaces are k-spaces.
+
+## Adversarial check and exact remaining obligation
+
+In the Euclidean plane, adjoin to a countable base all open-ended rays from the origin (each ray with its initial endpoint deleted). Every point other than the origin is in one ray, and the origin is in none, so the enlarged family is still a point-countable k-network. Its distinct ray closures all contain the origin, and there are continuum many. The plane is metrizable and hence Fréchet and cannot contain a closed copy of S_{omega_1}. Thus the original hypotheses do not imply that the closure family of an arbitrary given point-countable k-network is point-countable. This is a counterexample to that *reduction*, not to P83 (the countable base is already a cs*-network). The missing step is to construct a replacement network with countable closure incidence, or to recover a cs*-network without closing every given member. A possible strategy is to derive the closed S_{omega_1} obstruction from persistent failure of all coherent refinements, not from uncountable closure incidence alone.
+
+Lean: `P82P83NetworkCompression.lean` verifies `finite_often`, `closure_network`, `closed_network_csStar`, and `closure_compression` with actual compactness, convergence, closure, countability, and regularity via the equivalent shrinking property. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947913302/job/150548013882) exact SHA `ea2428daad27199b3cdf7b96b009ecae39261ad2`; all six declarations in the shared file depend only on standard axioms. The metric ray example is written. General P83 remains partial.

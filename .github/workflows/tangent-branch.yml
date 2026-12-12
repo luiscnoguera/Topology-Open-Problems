@@ -21,6 +21,9 @@ jobs:
           - file: P82P83NetworkCompression
             ns: NetworkCompression
             names: finite_often closure_network closed_network_csStar closure_compression compact_label_codes code_unique
+          - file: P92FiniteLiftCompression
+            ns: FiniteLiftCompression
+            names: finiteLiftWeakBase
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -39,6 +42,10 @@ jobs:
           git hash-object "research/$FILE.lean"
           lake update
           lake exe cache get
+          if [ "$FILE" = P92FiniteLiftCompression ]; then
+            mkdir -p .lake/build/lib/lean
+            lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P91P92WeakBases.olean research/P91P92WeakBases.lean > dependency.log
+          fi
           lake env lean -DwarningAsError=true "research/$FILE.lean" | tee audit.log
           python - <<'PY'
           import os,re
