@@ -4,7 +4,7 @@ on:
     branches: [research-m459-m460-recovery]
     paths:
       - '.github/workflows/m460-detector.yml'
-      - 'research/M460IncidenceBridgeGoals.lean'
+      - 'research/M460IncidenceBridgeObligations.lean'
       - 'research/M460SmallCodeControl.json'
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
           git rev-parse HEAD
           mkdir -p ../evidence
           node research/BridgeCompositional.mjs 'm460: Must a separable Hausdorff omega-1-Lindelof space of countable tightness and countable pseudocharacter have cardinality at most the continuum?' | tee ../evidence/reader.json
-          for q in 'compact antitone sequence intersection empty one stage' 'compact nested closed sets common point' 'closed projection compact graph closure label witnesses' 'closure countable set cardinal density Hausdorff compact' 'Stone Cech remainder countable Boolean subalgebra fiber' 'Set.countable_iUnion'; do
+          for q in 'compact antitone sequence intersection empty one stage' 'compact nested closed sets common point' 'closed projection compact graph closure label witnesses' 'closure countable set cardinal density Hausdorff compact' 'Stone Cech remainder countable Boolean subalgebra fiber' 'Set.countable_iUnion' 'IsCompact.inter_iInter_nonempty' 'IsCompact.elim_directed_family_closed' 'Antitone.directed_ge' 'isClosedMap_fst_of_compactSpace'; do
             echo "QUERY: $q"
             python3 research/BookTheoremLibrary/catalog.py --limit 5 "$q"
             for kind in project_statement kernel_replayed_local mathlib; do
@@ -47,7 +47,7 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460IncidenceBridgeGoals.lean 2>&1 | tee ../evidence/lean-goal.txt
+          node ../detector/research/BridgeProIntake.mjs --lean-goal research/M460IncidenceBridgeObligations.lean 2>&1 | tee ../evidence/lean-goal.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
