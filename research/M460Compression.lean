@@ -78,6 +78,36 @@ theorem common_kernel {X : Type*} [TopologicalSpace X]
   rintro x ⟨n,rfl⟩ hx
   exact ha n (mem_iInter.mp hx n)
 
+/-- One fixed closed row suffices for every generator. Model externality
+    supplies the uncountability premise, not a closure assumption on Y. -/
+theorem diagonal_row {X : Type*} (G : Set (Set X)) (E : ℕ → Set X)
+    (Y : Set X)
+    (hcount : ∀ D : ℕ → Set X, (∀ n, D n ∈ G) → (⋂ n, D n) ∈ G)
+    (hlarge : ∀ D ∈ G, ¬ (D ∩ Y).Countable)
+    (hcover : Y ⊆ ⋃ n, E n) :
+    ∃ n, ∀ D ∈ G, ¬ (D ∩ E n ∩ Y).Countable := by
+  classical
+  by_contra h
+  push_neg at h
+  choose D hD hsmall using h
+  apply hlarge _ (hcount D hD)
+  apply (Set.countable_iUnion hsmall).mono
+  intro x hx
+  obtain ⟨n,hn⟩ := mem_iUnion.mp (hcover hx.2)
+  exact mem_iUnion.mpr ⟨n,⟨⟨mem_iInter.mp hx.1 n,hn⟩,hx.2⟩⟩
+
+/-- The reflecting witnesses are not asserted to exhaust the closed set.
+    This permits the model trace to be used on a large core. -/
+theorem positive_trace_recovery {X : Type*} (G : Set (Set X))
+    (A Y : Set X)
+    (hA : ∀ D ∈ G, (A ∩ D).Nonempty)
+    (hreflect : ∀ D ∈ G, (A ∩ D).Nonempty →
+      (A ∩ D ∩ Y).Nonempty) :
+    ∀ D ∈ G, ((A ∩ Y) ∩ D).Nonempty := by
+  intro D hD
+  obtain ⟨x,hx⟩ := hreflect D hD (hA D hD)
+  exact ⟨x,⟨hx.1.1,hx.2⟩,hx.1.2⟩
+
 end M460Compression
 #print axioms M460Compression.cover_complement
 #print axioms M460Compression.common_closed_hit
@@ -86,3 +116,6 @@ end M460Compression
 #print axioms M460Compression.common_generator
 #print axioms M460Compression.simultaneous_collision_removal
 #print axioms M460Compression.common_kernel
+
+#print axioms M460Compression.diagonal_row
+#print axioms M460Compression.positive_trace_recovery
