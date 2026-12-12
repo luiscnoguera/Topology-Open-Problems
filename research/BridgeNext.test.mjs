@@ -37,7 +37,7 @@ test('unsupported direction, incidence, topology, external objects and ranks',as
   for(const [goal,proxy,kind] of [['equivalent','implies','reverse'],['subset','meets','containment'],
     ['commonSubsequence','eachSubsequence','subsequence'],['inModel','external','context'],
     ['commonWitness','eachWitness','common'],['originalOpen','weakOpen','context'],
-    ['avoidsClosure','avoidsPoints','context']]){
+    ['avoidsClosure','avoidsPoints','avoid']]){
     const c=await ask({goal:goal+'(A,B)',premises:[proxy+'(A,B)']});
     assert.equal(c.observations[0].kind,kind);
     assert(!c.routes.some(r=>!r.pending.length));
@@ -63,4 +63,20 @@ test('shared variables, cycle, and alternative binding',async()=>{
     assert.equal(r.steps[0].substitution.$s,'B');
     assert.equal(r.first,null);
   }
+});
+import {report} from './next/report.mjs';
+test('failed instance is distinct from the actual remaining theorem',()=>{
+  const raw=load('lean-results').runs.frontier;
+  const r=report({status:raw.status,stdout:raw.out,stderr:''},raw.ms);
+  assert.equal(r.routes.length,4);
+  assert.equal(r.routes[3].first,"IsClosed (f '' A)");
+  assert(r.routes[3].applicationDiagnostics.some(d=>d.category==='instance'));
+  assert.equal(r.routes[3].classification,'research-hypothesis');
+  assert.equal(report({status:1,stdout:'',stderr:'Error: spawnSync lake ETIMEDOUT'},5).diagnostics[0].category,'budget');
+});
+test('direction of topology comparison and use of same support',async()=>{
+  const route=(await ask({goal:'originalOpen(U,C)',premises:['weakOpen(U,C)']})).routes[0];
+  assert.equal(route.first.atom,'originalFiner(C)');
+  const ok=await ask({goal:'commonWitness(A,B)',premises:['eachWitness(A,B)','subset(A,B)']});
+  assert.equal(ok.routes[0].first,null);
 });

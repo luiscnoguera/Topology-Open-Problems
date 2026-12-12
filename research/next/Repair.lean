@@ -20,3 +20,14 @@ theorem separateCommon :
 #print axioms recoverLabel
 #print axioms recoverCommon
 #print axioms separateCommon
+
+theorem recoverPair {X : Type} {A B : Set X}
+    (h : A.Nonempty ∧ B.Nonempty) (sub : A ⊆ B) : (A ∩ B).Nonempty :=
+  recoverCommon h.1 sub
+
+theorem transportOpen {X : Type} {weak original : TopologicalSpace X} {U : Set X}
+    (h : @IsOpen X weak U) (le : original ≤ weak) : @IsOpen X original U :=
+  le U h
+
+#print axioms recoverPair
+#print axioms transportOpen

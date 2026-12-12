@@ -1,0 +1,890 @@
+[
+  {
+    "group": "known",
+    "id": "network",
+    "spec": {
+      "text": "Given owns(H,M); kNetwork(M); pointCountable(M); prove hasPointCountableCsStarNetwork(H)"
+    },
+    "opts": {},
+    "first": "closedMembers(M)",
+    "defects": [],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.02562799999999754,
+    "searchMs": 0.6623850000000004,
+    "firstMs": 0.6122900000000016,
+    "rss": 40841216,
+    "totalMs": 9.675087000000005
+  },
+  {
+    "group": "known",
+    "id": "network",
+    "spec": {
+      "text": "Given owns(H,M); kNetwork(M); pointCountable(M); prove hasPointCountableCsStarNetwork(H)"
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "closedMembers(M)",
+    "defects": [],
+    "expansions": 7,
+    "examined": 6,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.012248999999997068,
+    "searchMs": 0.22479400000000282,
+    "firstMs": 0.2040140000000008,
+    "rss": 41627648,
+    "totalMs": 2.230767
+  },
+  {
+    "group": "known",
+    "id": "network",
+    "spec": {
+      "text": "Given owns(H,M); kNetwork(M); pointCountable(M); prove hasPointCountableCsStarNetwork(H)"
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "closedMembers(M)",
+    "defects": [],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.01451099999999883,
+    "searchMs": 0.1514049999999969,
+    "firstMs": 0.11017399999998645,
+    "rss": 41758720,
+    "totalMs": 0.6396310000000085
+  },
+  {
+    "group": "known",
+    "id": "network",
+    "spec": {
+      "text": "Given owns(H,M); kNetwork(M); pointCountable(M); prove hasPointCountableCsStarNetwork(H)"
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "closedMembers(M)",
+    "defects": [],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.03435100000000091,
+    "searchMs": 0.18608700000000056,
+    "firstMs": 0.21271600000000035,
+    "rss": 42151936,
+    "totalMs": 1.5515369999999962
+  },
+  {
+    "group": "known",
+    "id": "image",
+    "spec": {
+      "text": "If R owns N and N is compact-finite and N is a family of closed sets and R is a k-space, must N be closure-preserving?"
+    },
+    "opts": {},
+    "first": null,
+    "defects": [],
+    "expansions": 8,
+    "examined": 3,
+    "limit": 512,
+    "edges": 3,
+    "derived": 3,
+    "forwardMs": 0.03359999999999275,
+    "searchMs": 0.47521700000000067,
+    "firstMs": 0.49838099999999486,
+    "rss": 42414080,
+    "totalMs": 1.8211670000000026
+  },
+  {
+    "group": "known",
+    "id": "image",
+    "spec": {
+      "text": "If R owns N and N is compact-finite and N is a family of closed sets and R is a k-space, must N be closure-preserving?"
+    },
+    "opts": {
+      "index": false
+    },
+    "first": null,
+    "defects": [],
+    "expansions": 8,
+    "examined": 9,
+    "limit": 512,
+    "edges": 3,
+    "derived": 3,
+    "forwardMs": 0.022593999999998005,
+    "searchMs": 0.1635830000000027,
+    "firstMs": 0.15830499999999859,
+    "rss": 42676224,
+    "totalMs": 1.317217999999997
+  },
+  {
+    "group": "known",
+    "id": "image",
+    "spec": {
+      "text": "If R owns N and N is compact-finite and N is a family of closed sets and R is a k-space, must N be closure-preserving?"
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": null,
+    "defects": [],
+    "expansions": 8,
+    "examined": 3,
+    "limit": 512,
+    "edges": 3,
+    "derived": 0,
+    "forwardMs": 0.006328999999993812,
+    "searchMs": 0.09641300000001252,
+    "firstMs": 0.0887519999999995,
+    "rss": 43724800,
+    "totalMs": 2.2297750000000036
+  },
+  {
+    "group": "known",
+    "id": "image",
+    "spec": {
+      "text": "If R owns N and N is compact-finite and N is a family of closed sets and R is a k-space, must N be closure-preserving?"
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": null,
+    "defects": [],
+    "expansions": 8,
+    "examined": 3,
+    "limit": 512,
+    "edges": 3,
+    "derived": 3,
+    "forwardMs": 0.009063999999995076,
+    "searchMs": 0.07171600000000922,
+    "firstMs": 0.07188700000000381,
+    "rss": 43724800,
+    "totalMs": 0.6607219999999927
+  },
+  {
+    "group": "adversarial",
+    "id": "split",
+    "spec": {
+      "text": "If C owns E and E is a closed k-network and F is point-countable, must C have a point-countable cs*-network?"
+    },
+    "opts": {},
+    "first": "pointCountable(E)",
+    "defects": [
+      "identity"
+    ],
+    "expansions": 5,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.004596999999989748,
+    "searchMs": 1.0517329999999845,
+    "firstMs": 1.0482479999999725,
+    "rss": 43855872,
+    "totalMs": 1.6946000000000083
+  },
+  {
+    "group": "adversarial",
+    "id": "split",
+    "spec": {
+      "text": "If C owns E and E is a closed k-network and F is point-countable, must C have a point-countable cs*-network?"
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "pointCountable(E)",
+    "defects": [
+      "identity"
+    ],
+    "expansions": 5,
+    "examined": 2,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.004186000000004242,
+    "searchMs": 0.15240599999998494,
+    "firstMs": 0.15059299999998643,
+    "rss": 43855872,
+    "totalMs": 0.5655199999999923
+  },
+  {
+    "group": "adversarial",
+    "id": "split",
+    "spec": {
+      "text": "If C owns E and E is a closed k-network and F is point-countable, must C have a point-countable cs*-network?"
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "pointCountable(E)",
+    "defects": [
+      "identity"
+    ],
+    "expansions": 5,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.0022529999999960637,
+    "searchMs": 0.11898700000000417,
+    "firstMs": 0.11718399999998041,
+    "rss": 43855872,
+    "totalMs": 0.41512700000001246
+  },
+  {
+    "group": "adversarial",
+    "id": "split",
+    "spec": {
+      "text": "If C owns E and E is a closed k-network and F is point-countable, must C have a point-countable cs*-network?"
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "pointCountable(E)",
+    "defects": [],
+    "expansions": 5,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.005748000000011189,
+    "searchMs": 0.03129699999999502,
+    "firstMs": 0.03399000000001706,
+    "rss": 43855872,
+    "totalMs": 0.37130200000001423
+  },
+  {
+    "group": "adversarial",
+    "id": "closure",
+    "spec": {
+      "goal": "member(x,L)",
+      "premises": [
+        "adherent(x,L)"
+      ]
+    },
+    "opts": {},
+    "first": "closedLabel(L)",
+    "defects": [
+      "closure"
+    ],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.005548000000004549,
+    "searchMs": 0.19352799999998638,
+    "firstMs": 0.12026899999997909,
+    "rss": 43855872,
+    "totalMs": 0.5694870000000094
+  },
+  {
+    "group": "adversarial",
+    "id": "closure",
+    "spec": {
+      "goal": "member(x,L)",
+      "premises": [
+        "adherent(x,L)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "closedLabel(L)",
+    "defects": [
+      "closure"
+    ],
+    "expansions": 4,
+    "examined": 2,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.0039260000000069795,
+    "searchMs": 0.08155099999999038,
+    "firstMs": 0.06654900000000907,
+    "rss": 43855872,
+    "totalMs": 0.30702700000000505
+  },
+  {
+    "group": "adversarial",
+    "id": "closure",
+    "spec": {
+      "goal": "member(x,L)",
+      "premises": [
+        "adherent(x,L)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "closedLabel(L)",
+    "defects": [
+      "closure"
+    ],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.00482700000000591,
+    "searchMs": 0.11680299999997601,
+    "firstMs": 0.058075999999999794,
+    "rss": 43855872,
+    "totalMs": 0.5220769999999959
+  },
+  {
+    "group": "adversarial",
+    "id": "closure",
+    "spec": {
+      "goal": "member(x,L)",
+      "premises": [
+        "adherent(x,L)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "closedLabel(L)",
+    "defects": [],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.023433999999980415,
+    "searchMs": 0.028683000000000902,
+    "firstMs": 0.04964300000000321,
+    "rss": 43855872,
+    "totalMs": 0.5092469999999878
+  },
+  {
+    "group": "adversarial",
+    "id": "witness",
+    "spec": {
+      "goal": "commonWitness(U,V)",
+      "premises": [
+        "eachWitness(U,V)"
+      ]
+    },
+    "opts": {},
+    "first": "subset(U,V)",
+    "defects": [
+      "common"
+    ],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.006049000000018623,
+    "searchMs": 0.2542479999999898,
+    "firstMs": 0.1388170000000173,
+    "rss": 43855872,
+    "totalMs": 0.5759270000000072
+  },
+  {
+    "group": "adversarial",
+    "id": "witness",
+    "spec": {
+      "goal": "commonWitness(U,V)",
+      "premises": [
+        "eachWitness(U,V)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "subset(U,V)",
+    "defects": [
+      "common"
+    ],
+    "expansions": 7,
+    "examined": 8,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.004416999999989457,
+    "searchMs": 0.1763520000000085,
+    "firstMs": 0.10784100000000763,
+    "rss": 44249088,
+    "totalMs": 0.3912520000000086
+  },
+  {
+    "group": "adversarial",
+    "id": "witness",
+    "spec": {
+      "goal": "commonWitness(U,V)",
+      "premises": [
+        "eachWitness(U,V)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "subset(U,V)",
+    "defects": [
+      "common"
+    ],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.0023640000000000327,
+    "searchMs": 0.11257700000001591,
+    "firstMs": 0.06592800000001375,
+    "rss": 44511232,
+    "totalMs": 0.36687599999999065
+  },
+  {
+    "group": "adversarial",
+    "id": "witness",
+    "spec": {
+      "goal": "commonWitness(U,V)",
+      "premises": [
+        "eachWitness(U,V)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "subset(U,V)",
+    "defects": [],
+    "expansions": 7,
+    "examined": 2,
+    "limit": 512,
+    "edges": 2,
+    "derived": 0,
+    "forwardMs": 0.002894999999995207,
+    "searchMs": 0.0357930000000124,
+    "firstMs": 0.02746099999998819,
+    "rss": 44511232,
+    "totalMs": 0.21501899999998386
+  },
+  {
+    "group": "adversarial",
+    "id": "context",
+    "spec": {
+      "goal": "originalOpen(U,C)",
+      "premises": [
+        "weakOpen(U,C)"
+      ]
+    },
+    "opts": {},
+    "first": "originalFiner(C)",
+    "defects": [
+      "context"
+    ],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.002673999999984744,
+    "searchMs": 0.13788500000001136,
+    "firstMs": 0.1259369999999933,
+    "rss": 44642304,
+    "totalMs": 0.401707000000016
+  },
+  {
+    "group": "adversarial",
+    "id": "context",
+    "spec": {
+      "goal": "originalOpen(U,C)",
+      "premises": [
+        "weakOpen(U,C)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "originalFiner(C)",
+    "defects": [
+      "context"
+    ],
+    "expansions": 4,
+    "examined": 2,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.0023539999999968586,
+    "searchMs": 0.05253799999999842,
+    "firstMs": 0.04429600000000278,
+    "rss": 44642304,
+    "totalMs": 0.28043700000000626
+  },
+  {
+    "group": "adversarial",
+    "id": "context",
+    "spec": {
+      "goal": "originalOpen(U,C)",
+      "premises": [
+        "weakOpen(U,C)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "originalFiner(C)",
+    "defects": [
+      "context"
+    ],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.0016620000000102664,
+    "searchMs": 0.07339899999999489,
+    "firstMs": 0.06085999999999103,
+    "rss": 44642304,
+    "totalMs": 0.2237530000000163
+  },
+  {
+    "group": "adversarial",
+    "id": "context",
+    "spec": {
+      "goal": "originalOpen(U,C)",
+      "premises": [
+        "weakOpen(U,C)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "originalFiner(C)",
+    "defects": [],
+    "expansions": 4,
+    "examined": 1,
+    "limit": 512,
+    "edges": 1,
+    "derived": 0,
+    "forwardMs": 0.0021729999999990923,
+    "searchMs": 0.020750999999989972,
+    "firstMs": 0.021252000000004045,
+    "rss": 44642304,
+    "totalMs": 0.16574600000001283
+  },
+  {
+    "group": "adversarial",
+    "id": "one way",
+    "spec": {
+      "goal": "equivalent(A,B)",
+      "premises": [
+        "implies(A,B)"
+      ]
+    },
+    "opts": {},
+    "first": "abstain",
+    "defects": [
+      "reverse"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0011610000000246146,
+    "searchMs": 0.07859700000000203,
+    "firstMs": null,
+    "rss": 44642304,
+    "totalMs": 0.2117849999999919
+  },
+  {
+    "group": "adversarial",
+    "id": "one way",
+    "spec": {
+      "goal": "equivalent(A,B)",
+      "premises": [
+        "implies(A,B)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "abstain",
+    "defects": [
+      "reverse"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.002113000000008469,
+    "searchMs": 0.02744099999998184,
+    "firstMs": null,
+    "rss": 44642304,
+    "totalMs": 0.2924250000000086
+  },
+  {
+    "group": "adversarial",
+    "id": "one way",
+    "spec": {
+      "goal": "equivalent(A,B)",
+      "premises": [
+        "implies(A,B)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "abstain",
+    "defects": [
+      "reverse"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0010210000000085984,
+    "searchMs": 0.017295999999987544,
+    "firstMs": null,
+    "rss": 44642304,
+    "totalMs": 0.15887599999999225
+  },
+  {
+    "group": "adversarial",
+    "id": "one way",
+    "spec": {
+      "goal": "equivalent(A,B)",
+      "premises": [
+        "implies(A,B)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "abstain",
+    "defects": [],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0023730000000057316,
+    "searchMs": 0.007201000000009117,
+    "firstMs": null,
+    "rss": 44642304,
+    "totalMs": 0.485872999999998
+  },
+  {
+    "group": "adversarial",
+    "id": "subsequence",
+    "spec": {
+      "goal": "commonSubsequence(A,B)",
+      "premises": [
+        "eachSubsequence(A,B)"
+      ]
+    },
+    "opts": {},
+    "first": "abstain",
+    "defects": [
+      "subsequence"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0013720000000034815,
+    "searchMs": 0.04514699999998584,
+    "firstMs": null,
+    "rss": 44642304,
+    "totalMs": 0.223542000000009
+  },
+  {
+    "group": "adversarial",
+    "id": "subsequence",
+    "spec": {
+      "goal": "commonSubsequence(A,B)",
+      "premises": [
+        "eachSubsequence(A,B)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "abstain",
+    "defects": [
+      "subsequence"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0013719999999750598,
+    "searchMs": 0.0321880000000192,
+    "firstMs": null,
+    "rss": 44773376,
+    "totalMs": 0.22082800000001157
+  },
+  {
+    "group": "adversarial",
+    "id": "subsequence",
+    "spec": {
+      "goal": "commonSubsequence(A,B)",
+      "premises": [
+        "eachSubsequence(A,B)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "abstain",
+    "defects": [
+      "subsequence"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0007719999999835636,
+    "searchMs": 0.023745000000019445,
+    "firstMs": null,
+    "rss": 44773376,
+    "totalMs": 0.1535379999999975
+  },
+  {
+    "group": "adversarial",
+    "id": "subsequence",
+    "spec": {
+      "goal": "commonSubsequence(A,B)",
+      "premises": [
+        "eachSubsequence(A,B)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "abstain",
+    "defects": [],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0010709999999960473,
+    "searchMs": 0.003444999999999254,
+    "firstMs": null,
+    "rss": 44904448,
+    "totalMs": 0.11750500000002262
+  },
+  {
+    "group": "adversarial",
+    "id": "containment",
+    "spec": {
+      "goal": "subset(A,B)",
+      "premises": [
+        "meets(A,B)"
+      ]
+    },
+    "opts": {},
+    "first": "abstain",
+    "defects": [
+      "containment"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0010210000000085984,
+    "searchMs": 0.05311899999998104,
+    "firstMs": null,
+    "rss": 44904448,
+    "totalMs": 0.2029810000000225
+  },
+  {
+    "group": "adversarial",
+    "id": "containment",
+    "spec": {
+      "goal": "subset(A,B)",
+      "premises": [
+        "meets(A,B)"
+      ]
+    },
+    "opts": {
+      "index": false
+    },
+    "first": "abstain",
+    "defects": [
+      "containment"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0012219999999842912,
+    "searchMs": 0.029874000000006617,
+    "firstMs": null,
+    "rss": 44904448,
+    "totalMs": 0.23789399999998295
+  },
+  {
+    "group": "adversarial",
+    "id": "containment",
+    "spec": {
+      "goal": "subset(A,B)",
+      "premises": [
+        "meets(A,B)"
+      ]
+    },
+    "opts": {
+      "forward": false
+    },
+    "first": "abstain",
+    "defects": [
+      "containment"
+    ],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.001211999999981117,
+    "searchMs": 0.026658999999995103,
+    "firstMs": null,
+    "rss": 44904448,
+    "totalMs": 0.178906000000012
+  },
+  {
+    "group": "adversarial",
+    "id": "containment",
+    "spec": {
+      "goal": "subset(A,B)",
+      "premises": [
+        "meets(A,B)"
+      ]
+    },
+    "opts": {
+      "controls": false
+    },
+    "first": "abstain",
+    "defects": [],
+    "expansions": 1,
+    "examined": 0,
+    "limit": 512,
+    "edges": 0,
+    "derived": 0,
+    "forwardMs": 0.0012419999999906395,
+    "searchMs": 0.004525999999998476,
+    "firstMs": null,
+    "rss": 44904448,
+    "totalMs": 0.12511600000001977
+  }
+]

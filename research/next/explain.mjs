@@ -4,11 +4,11 @@ import {loss} from './loss.mjs';
 const relaxations={member:['adherent','closure'],subset:['meets','containment'],
   commonWitness:['eachWitness','common'],commonSubsequence:['eachSubsequence','subsequence'],
   equivalent:['implies','reverse'],originalOpen:['weakOpen','context'],
-  inModel:['external','context'],avoidsClosure:['avoidsPoints','context']};
+  inModel:['external','context'],avoidsClosure:['avoidsPoints','avoid']};
 
 async function extendedKnowledge(){
   const k=await defaultKnowledge();
-  const vocabulary={...k.vocabulary,closedLabel:['set'],nonempty:['set']};
+  const vocabulary={...k.vocabulary,originalFiner:['context'],closedLabel:['set'],nonempty:['set']};
   for(const [exact,[proxy]] of Object.entries(relaxations)){
     vocabulary[exact]=vocabulary[proxy]=exact==='member'?['point','set']:
       ['inModel','originalOpen','avoidsClosure'].includes(exact)?['object','context']:['set','set'];
@@ -17,6 +17,8 @@ async function extendedKnowledge(){
     evidence:'explicit conditional lemma; replay separately'});
   return {...k,vocabulary,templates:[...k.templates,
     repair('recoverLabel',['adherent($x,$a)','closedLabel($a)'],'member($x,$a)'),
+    repair('transportOpen',['weakOpen($u,$c)','originalFiner($c)'],'originalOpen($u,$c)'),
+    repair('recoverPair',['eachWitness($a,$b)','subset($a,$b)'],'commonWitness($a,$b)'),
     repair('recoverCommon',['nonempty($a)','subset($a,$b)'],'commonWitness($a,$b)')]};
 }
 
@@ -25,8 +27,10 @@ function inspect(graph,req) {
   const start=performance.now(),edges=[...instantiated.values()];
   const index=new Map(),forward=new Map();
   for(const r of edges){
-    if(!index.has(r.out)) index.set(r.out,[]);
-    index.get(r.out).push(r);
+    if(req.index!==false){
+      if(!index.has(r.out)) index.set(r.out,[]);
+      index.get(r.out).push(r);
+    }
     for(const h of r.hyps){
       if(!forward.has(h)) forward.set(h,[]);
       forward.get(h).push(r);
@@ -42,7 +46,7 @@ function inspect(graph,req) {
   const ready=performance.now(),limit=req.budget??512;
   if(!Number.isInteger(limit)||limit<1||limit>10000) throw Error('Invalid expansion budget');
   const seen=new Set(),agenda=[],routes=new Map();
-  let expansions=0,firstMs=null;
+  let expansions=0,firstMs=null,examined=0;
   function enqueue(todo,steps,missing){
     // Ground bindings are included in every edge key. Keep distinct histories.
     const key=JSON.stringify([todo,steps.map(r=>r.id),missing]);
@@ -80,7 +84,7 @@ function inspect(graph,req) {
       if(!r||used.has(x))return;
       used.add(x);
       r.hyps.forEach(visit);
-      const split=r.id.indexOf('@'),id=r.id.slice(0,split);
+      const split=r.id.lastIndexOf('@'),id=r.id.slice(0,split);
       const {hyps,out,types,revision=tRevision(r.source),declaration=id}=rules.find(t=>t.id===id);
       ordered.push({...r,declaration,revision,parameters:Object.fromEntries(types),
         signature:{inputs:hyps.map(a=>a.repr),output:out.repr},
@@ -113,6 +117,7 @@ function inspect(graph,req) {
       enqueue(tail,steps,missing);continue;
     }
     const hits=req.index===false?edges.filter(r=>r.out===x):index.get(x)??[];
+    examined+=req.index===false?edges.length:hits.length;
     for(const r of hits){
       // Reject cycles even when two branches share an intermediate.
       const deps=new Map(steps.map(s=>[s.out,s.hyps])),walk=new Set();
@@ -130,20 +135,20 @@ function inspect(graph,req) {
   return {goal,premises,direction,alternative,routes:ranked,observations:reached.has(goal.repr)?[]:detect([goal]),
     classification:ranked.length?'research-hypothesis':'abstention',
     reason:agenda.length?'budget':ranked.length?null:'no grounded route',
-    metrics:{expansions,limit,edges:edges.length,derived:reached.size-known.size,
+    metrics:{expansions,examined,limit,edges:edges.length,derived:reached.size-known.size,
       forwardMs:ready-start,searchMs:performance.now()-ready,firstMs,rss:process.memoryUsage().rss}};
 }
 
 export async function explain(req){
   if(req.schema!=='bridge-request.v1')throw Error('Expected bridge-request.v1');
-  const k=req.knowledge??await extendedKnowledge(),start=performance.now();
+  const start=performance.now(),k=req.knowledge??await extendedKnowledge();
   const cases=req.text?parseQuestion(req.text,k.vocabulary):[{
     goal:atom(req.goal,k.vocabulary),premises:req.premises.map(x=>atom(x,k.vocabulary))}];
   const parsed=performance.now();
   const results=searchCases(cases,k,g=>inspect(g,req));
   const extras=(req.translatedPremises??[]).map(x=>atom(x,k.vocabulary).repr);
   for(const [i,r] of results.entries()){
-    r.extra=extras.filter(x=>!cases[i].premises.some(p=>!p.negative&&p.repr===x)).map(atom=>({atom,...loss('extra',req.universe)}));
+    r.extra=req.controls===false?[]:extras.filter(x=>!cases[i].premises.some(p=>!p.negative&&p.repr===x)).map(atom=>({atom,...loss('extra',req.universe)}));
     if(r.state)Object.assign(r,{classification:'abstention',premises:cases[i].premises});
   }
   return {schema:'bridge-explanation.v1',original:req.text??req.goal,cases:results,
