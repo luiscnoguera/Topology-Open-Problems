@@ -7,7 +7,7 @@ import {runBridgeGoalFile} from '../BridgeGoalSearch.mjs';
 import assert from 'node:assert/strict';
 const dir=mkdtempSync(join(tmpdir(),'bridge-eval-'));
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
-const rules=read('Frontier.lean').split('if names.isEmpty then')[1].split('else names')[0].trim().slice(1).replaceAll('``','').replace(/\s+/g,' ');
+const rules=read('Frontier.lean').split(/let names := if [^\n]+then\s*(?=#\[)/)[1].split('else names')[0].trim().slice(1).replaceAll('``','').replace(/\s+/g,' ');
 const sources=['Probe','Reserved','Negative'].map(n=>read(n+'.lean'));
 const methods={frontier:'bridge_frontier []',baseline:'bridge_search',standard:'solve_by_elim (config := {maxDepth := 6}) '+rules};
 const clean=s=>s.replaceAll(dir,'<temporary>');
