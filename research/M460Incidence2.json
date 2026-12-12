@@ -1,0 +1,79 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "rows": [
+    {
+      "id": "mixed_joint_block",
+      "actual": [],
+      "proxy": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "steps": [
+        {
+          "id": "whole_containment",
+          "hits": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "P_candidate_0",
+          "hits": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "P_other_label_1",
+          "hits": [
+            "a",
+            "c",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed_joint_positive_control",
+      "actual": [
+        "b"
+      ],
+      "proxy": [
+        "a",
+        "b",
+        "c"
+      ],
+      "steps": [
+        {
+          "id": "whole_containment",
+          "hits": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "P_candidate_0",
+          "hits": [
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "P_other_label_2",
+          "hits": [
+            "b",
+            "d"
+          ]
+        }
+      ]
+    }
+  ]
+}
