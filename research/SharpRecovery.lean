@@ -64,7 +64,7 @@ theorem weakly_lindelof_two_half (U : Set (Set X))
     exact closure_subset_star U ho hcov _
   · intro x
     obtain ⟨O,hO,hxO⟩ := hcov x
-    obtain ⟨z,hzD,hzO⟩ := dense_iff_inter_open.mp hD O (ho O hO) ⟨x,hxO⟩
+    obtain ⟨z,hzO,hzD⟩ := dense_iff_inter_open.mp hD O (ho O hO) ⟨x,hxO⟩
     obtain ⟨n,hzn⟩ := mem_iUnion.mp hzD
     exact ⟨n,O,hO,hxO,z,hzO,hzn⟩
 
@@ -149,7 +149,7 @@ theorem finite_rank_test_iff (B : CountableWeakBase X) (f : X → Y)
       by_contra! hn
       have ht : ∀ x : {x // x ∈ F}, ∃ n,
           ¬ (f '' B.sets x.val n ∩ range g).Nonempty :=
-        fun x => hn x.val x.property
+        fun x => by simpa only [Set.not_nonempty_iff_eq_empty] using hn x.val x.property
       choose N hN using ht
       obtain ⟨x,hx,z,hz,hzg⟩ := htest (F.attach.sup N)
       apply hN ⟨x,hx⟩
