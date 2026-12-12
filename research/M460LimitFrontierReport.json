@@ -1,0 +1,152 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 7818.7717809999995,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c",
+          "rule": "Disjoint.mono",
+          "module": "(some Mathlib.Order.Disjoint)",
+          "conclusion": "Disjoint (closure (⋃ n, A n)) (closure T)",
+          "arguments": [
+            "Set X",
+            "CompletePartialOrder.toPartialOrder",
+            "HeytingAlgebra.toOrderBot",
+            "closure (⋃ n, A n)",
+            "U",
+            "closure T",
+            "⋂ n, D n",
+            "closure_minimal hpoints (?m.89289 limitCut A D T U hcut hD hT hpoints hd)",
+            "closure_minimal hT hD",
+            "hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure (⋃ n, A n) ≤ U",
+          "arguments": [
+            "X",
+            "inst✝",
+            "⋃ n, A n",
+            "U",
+            "hpoints",
+            "?m.89289 limitCut A D T U hcut hD hT hpoints hd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t",
+          "rule": "closure_minimal",
+          "module": "(some Mathlib.Topology.Closure)",
+          "conclusion": "closure T ≤ ⋂ n, D n",
+          "arguments": [
+            "X",
+            "inst✝",
+            "T",
+            "⋂ n, D n",
+            "hT",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "IsClosed U"
+      ],
+      "localUses": 4,
+      "goal": "Disjoint (closure (⋃ n, A n)) (closure T)",
+      "first": "IsClosed U",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.11309"
+        },
+        {
+          "type": "ℕ → Set X",
+          "name": "A"
+        },
+        {
+          "type": "ℕ → Set X",
+          "name": "D"
+        },
+        {
+          "type": "Set X",
+          "name": "T"
+        },
+        {
+          "type": "Set X",
+          "name": "U"
+        },
+        {
+          "type": "∀ (n : ℕ), Disjoint (closure (A n)) (D n)",
+          "name": "hcut"
+        },
+        {
+          "type": "IsClosed (⋂ n, D n)",
+          "name": "hD"
+        },
+        {
+          "type": "T ⊆ ⋂ n, D n",
+          "name": "hT"
+        },
+        {
+          "type": "⋃ n, A n ⊆ U",
+          "name": "hpoints"
+        },
+        {
+          "type": "Disjoint U (⋂ n, D n)",
+          "name": "hd"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": false,
+      "attempts": 379,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\nwith\n  closure (⋃ n, A n) ≤ U\ncase h₁\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoi"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed U\ncase h₁.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ IsClosed U"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n⊢ I"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D n)\n"
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ⊥\nwith\n  IsClosed IsClosed\ncase h₁.h₂.h₂.h₂.h₂\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Disjoint U (⋂ n, D "
+        },
+        {
+          "category": "elaboration",
+          "message": "Disjoint.mono: tactic 'apply' failed, failed to unify\n  ?x ≤ ?c → ?x ≤ ⊥\nwith\n  Set (Set (Set X) → Prop)\ncase h₁.h₂.h₂.h₂.s\nX : Type u_1\ninst✝ : TopologicalSpace X\nA D : ℕ → Set X\nT U : Set X\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\nhD : IsClosed (⋂ n, D n)\nhT : T ⊆ ⋂ n, D n\nhpoints : ⋃ n, A n ⊆ U\nhd : Dis"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "Disjoint (closure (⋃ n, A n)) (closure T)"
+    }
+  ],
+  "diagnostics": [
+    {
+      "category": "elaboration",
+      "message": "/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:8:12: error: frontier abstained; budget=false; diagnostics=[]"
+    }
+  ],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:8:12: error: frontier abstained; budget=false; diagnostics=[]\n/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/investigation/research/M460LimitFrontier.lean:17:12: error: BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u_1} [inst : PartialOrder α] [inst_1 : OrderBot α] {a b c d : α},\\n  a ≤ b → c ≤ d → Disjoint b d → Disjoint a c\",\"rule\":\"Disjoint.mono\",\"module\":\"(some Mathlib.Order.Disjoint)\",\"conclusion\":\"Disjoint (closure (⋃ n, A n)) (closure T)\",\"arguments\":[\"Set X\",\"CompletePartialOrder.toPartialOrder\",\"HeytingAlgebra.toOrderBot\",\"closure (⋃ n, A n)\",\"U\",\"closure T\",\"⋂ n, D n\",\"closure_minimal hpoints (?m.89289 limitCut A D T U hcut hD hT hpoints hd)\",\"closure_minimal hT hD\",\"hd\"]},{\"signature\":\"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t\",\"rule\":\"closure_minimal\",\"module\":\"(some Mathlib.Topology.Closure)\",\"conclusion\":\"closure (⋃ n, A n) ≤ U\",\"arguments\":[\"X\",\"inst✝\",\"⋃ n, A n\",\"U\",\"hpoints\",\"?m.89289 limitCut A D T U hcut hD hT hpoints hd\"]},{\"signature\":\"∀ {X : Type u} [inst : TopologicalSpace X] {s t : Set X}, s ⊆ t → IsClosed t → closure s ⊆ t\",\"rule\":\"closure_minimal\",\"module\":\"(some Mathlib.Topology.Closure)\",\"conclusion\":\"closure T ≤ ⋂ n, D n\",\"arguments\":[\"X\",\"inst✝\",\"T\",\"⋂ n, D n\",\"hT\",\"hD\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[\"IsClosed U\"],\"localUses\":4,\"goal\":\"Disjoint (closure (⋃ n, A n)) (closure T)\",\"first\":\"IsClosed U\",\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.11309\"},{\"type\":\"ℕ → Set X\",\"name\":\"A\"},{\"type\":\"ℕ → Set X\",\"name\":\"D\"},{\"type\":\"Set X\",\"name\":\"T\"},{\"type\":\"Set X\",\"name\":\"U\"},{\"type\":\"∀ (n : ℕ), Disjoint (closure (A n)) (D n)\",\"name\":\"hcut\"},{\"type\":\"IsClosed (⋂ n, D n)\",\"name\":\"hD\"},{\"type\":\"T ⊆ ⋂ n, D n\",\"name\":\"hT\"},{\"type\":\"⋃ n, A n ⊆ U\",\"name\":\"hpoints\"},{\"type\":\"Disjoint U (⋂ n, D n)\",\"name\":\"hd\"}],\"classification\":\"research-hypothesis\",\"budgetReached\":false,\"attempts\":379,\"applicationDiagnostics\":[\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ?a → ?x ≤ ?c → ?x ≤ ⊥\\nwith\\n  closure (⋃ n, A n) ≤ U\\ncase h₁\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoi\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed U\\ncase h₁.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n⊢ IsClosed U\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n⊢ I\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D n)\\n\",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ⊥\\nwith\\n  IsClosed IsClosed\\ncase h₁.h₂.h₂.h₂.h₂\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Disjoint U (⋂ n, D \",\"Disjoint.mono: tactic 'apply' failed, failed to unify\\n  ?x ≤ ?c → ?x ≤ ⊥\\nwith\\n  Set (Set (Set X) → Prop)\\ncase h₁.h₂.h₂.h₂.s\\nX : Type u_1\\ninst✝ : TopologicalSpace X\\nA D : ℕ → Set X\\nT U : Set X\\nhcut : ∀ (n : ℕ), Disjoint (closure (A n)) (D n)\\nhD : IsClosed (⋂ n, D n)\\nhT : T ⊆ ⋂ n, D n\\nhpoints : ⋃ n, A n ⊆ U\\nhd : Dis\"]}\n'successorCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'limitCut' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}
