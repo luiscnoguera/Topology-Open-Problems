@@ -71,12 +71,16 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers",
-    "firstMissing": "Use closedness to obtain uniform finite transversal of actual lift-limit sets or countably compressible tests",
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).",
+    "firstMissing": "Derive fixed finite H_y hitting every sequence's lift-limit set, equivalently every finite rank image union meeting every convergent sequence range; compact nonclosed-limit counterexample refutes closure shortcut only.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 2,
       "status": "partial; written, new formal kernels submitted"
+    },
+    "sharpContinuation": {
+      "file": "research/P92-sharp-incidence.md",
+      "status": "partial, exact finite rank criterion and conditional method counterexample; audit pending"
     }
   },
   {
@@ -117,12 +121,16 @@
     "premiseQuery": "k space sigma HCP k network",
     "goalQuery": "closed g metrizable image",
     "status": "partial",
-    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces",
-    "firstMissing": "Reconstruct closed g-metrizable presentation and converse using finite compact matching layers",
+    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces; Punctured repeated-label defect: high incidence D_n closed discrete, delete it to recover sigma-compact-finite network with singleton repairs.",
+    "firstMissing": "Build g-metrizable source with closed evaluation controlling arbitrary lift selections and compact tails at the removed high-incidence points, not just one compact-preserving section.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 1,
       "status": "exact written HCP criterion, full problem partial"
+    },
+    "sharpContinuation": {
+      "file": "research/P86-punctured-incidence.md",
+      "status": "partial, written new compression"
     }
   },
   {
@@ -701,8 +709,8 @@
     "premiseQuery": "Tychonoff star refinement sr paracompact",
     "goalQuery": "strict half step hierarchy",
     "status": "partial",
-    "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract; follow-up: closed pseudocompact-fiber maps onto paracompact bases give 2.5-sr; weakly Lindelof countably paracompact spaces give 1.5-sr",
-    "firstMissing": "Construct strict non-pseudocompact n>=3 example outside the closed-fiber and weak-Lindelof+CP regimes, or prove unrestricted collapse",
+    "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract; follow-up: closed pseudocompact-fiber maps onto paracompact bases give 2.5-sr; weakly Lindelof countably paracompact spaces give 1.5-sr; Sharp continuation: weakly Lindelof alone gives 2.5-sr, finite center incidence gives 3->2.5, deleted uncountable grid outside older regimes still 2.5; fixed-refinement finite-budget rule refuted.",
+    "firstMissing": "Choose an alternative 3-refinement carrying locally finite indispensable 2.5 labels for every U, or construct a strict example outside metacompact/weakly Lindelof and prior closed-fiber regimes.",
     "continuation": {
       "batch": 7,
       "routesAttempted": 5,
@@ -713,6 +721,10 @@
       "file": "research/FiftyFollowupA.md",
       "attempts": 2,
       "status": "partial; new written exclusion theorem, Lean candidate"
+    },
+    "sharpContinuation": {
+      "file": "research/P42-sharp-shells.md",
+      "status": "partial, new exclusion theorems and construction failure; Lean audit pending"
     }
   },
   {
