@@ -278,3 +278,42 @@ theorem quadratic_not_cone (a c : ℝ) (ha : 0 < a) :
 #print axioms protected_transport_budget
 #print axioms quadratic_not_cone
 end P1144CocycleCorrection
+
+/-! Trajectory observation and exact-chain countertest kernels. -/
+namespace P1144TrajectoryMetric
+
+theorem observation_error {X : Type*} [PseudoMetricSpace X]
+    (a b c d : X) (w E : ℝ)
+    (h1 : dist a c ≤ w) (h2 : dist c d ≤ E)
+    (h3 : dist d b ≤ w) :
+    dist a b ≤ E + 2*w := by
+  have h4 := dist_triangle a c b
+  have h5 := dist_triangle c d b
+  linarith
+
+theorem evaluated_budget {A X : Type*} [PseudoMetricSpace A] [PseudoMetricSpace X]
+    (F : A → X) (hF : ∀ a b, dist (F a) (F b) ≤ dist a b)
+    (a b : A) (E : ℝ) (h : dist a b ≤ E) :
+    dist (F a) (F b) ≤ E :=
+  (hF a b).trans h
+
+theorem shear_barrier (y : ℝ) :
+    1/2 ≤ max |y| |y+1| := by
+  have h1 : -max |y| |y+1| ≤ y := by
+    have h := neg_le_of_abs_le (le_max_left |y| |y+1|)
+    exact h
+  have h2 : y+1 ≤ max |y| |y+1| :=
+    le_of_abs_le (le_max_right |y| |y+1|)
+  linarith
+
+theorem exact_gap_drift (n : ℕ) :
+    (2 : ℝ)^n * (2 * ((2 : ℝ)^(n+1))⁻¹) = 1 := by
+  rw [pow_succ]
+  have h : (2 : ℝ)^n ≠ 0 := pow_ne_zero _ (by norm_num)
+  field_simp
+
+#print axioms observation_error
+#print axioms evaluated_budget
+#print axioms shear_barrier
+#print axioms exact_gap_drift
+end P1144TrajectoryMetric

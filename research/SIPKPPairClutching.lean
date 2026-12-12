@@ -235,3 +235,41 @@ theorem strict_short_injective {E : Type*} [NormedAddCommGroup E]
 #print axioms halfway_slope_mismatch
 #print axioms strict_short_injective
 end SIPKPSecant
+
+/-! Relative strict secants and finite sheet coloring kernels. -/
+namespace SIPKPSecantRepair
+
+theorem exterior_strict_margin (D d : ℝ) (h : D < d) :
+    D/2 < d-D/2 := by linarith
+
+theorem bad_pair_confinement (a r e C B : ℝ)
+    (ha : 0 ≤ a) (h : a ≤ e*C*a+e*B*r)
+    (he : e*C ≤ 1/2) :
+    a ≤ 2*e*B*r := by
+  have hh := mul_le_mul_of_nonneg_right he ha
+  linarith
+
+theorem lifted_middle_positive (p h : ℝ)
+    (cert : 0 < p ∨ -p < h^2) :
+    0 < p+h^2 := by
+  rcases cert with hp|hp
+  · nlinarith [sq_nonneg h]
+  · linarith
+
+theorem color_gap_budget (R d M : ℝ)
+    (hR : 0 ≤ R) (hd : 0 ≤ d)
+    (h : (M+1/2)*d ≤ R/4) :
+    R/4 ≤ R/2-(M+1/2)*d := by linarith
+
+theorem three_factor_sign (p h A B : ℝ)
+    (ha : 0 < A) (hb : 0 < B)
+    (hc : 0 < p ∨ -p < h^2) :
+    0 < A ∧ 0 < p+h^2 ∧ 0 < B :=
+  ⟨ha, lifted_middle_positive p h hc, hb⟩
+
+#print axioms exterior_strict_margin
+#print axioms bad_pair_confinement
+#print axioms lifted_middle_positive
+#print axioms color_gap_budget
+#print axioms three_factor_sign
+end SIPKPSecantRepair
