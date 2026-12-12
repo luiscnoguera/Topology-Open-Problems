@@ -202,6 +202,13 @@ def library_entries(index):
     yield from load(n for n in shards if not n.startswith("supplement-project-"))
     cards=index/"transfer-supplement.json"
     if cards.exists(): yield from readjson(cards)
+    statements=index/"project-statements.json"
+    if statements.exists():
+        manifest=readjson(statements)
+        yield from load(e["name"] for e in manifest["files"])
+        if formal:=manifest.get("formal_replay"):
+            yield from readjson(index/formal["name"])
+
 
 
 def search_many(index,queries,kind=None,chapter=None,limit=12):
@@ -223,7 +230,9 @@ def search_many(index,queries,kind=None,chapter=None,limit=12):
         if not q: empty.append(i)
     found=[[] for _ in queries]
     priority={"kernel_replayed_local":0,"kernel_audit_matched":0,
-              "mathlib_imported_theorem":1}
+              "project_archived_answer":1,"project_reviewed_partial_statement":1,
+              "project_reviewed_derived_characterization":1,"mathlib_imported_theorem":2,
+              "project_open_statement":4}
     for e in library_entries(index):
         if kind and kind not in (e["k"], e.get("status")):continue
         if chapter and e.get("ch")!=chapter:continue
@@ -235,6 +244,8 @@ def search_many(index,queries,kind=None,chapter=None,limit=12):
                 scores[i]=scores.get(i,0)+1+3*(t in htok)
         if scores:
             src=e.get("repo",REPO)+"/blob/"+e["r"]+"/"+e["f"]+"#L"+str(e["l"]) if "r" in e else "draft PDF p. "+str(e["pdf_page"])
+            if e.get("end",0)>e.get("l",0) and "r" in e:
+                src += "-L"+str(e["end"])
             lab=e.get('status',e['k'])
             for i,score in scores.items():
                 found[i].append((-score,priority.get(lab,2),h,src,lab,

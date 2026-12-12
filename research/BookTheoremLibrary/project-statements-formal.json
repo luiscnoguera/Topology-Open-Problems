@@ -1,0 +1,542 @@
+[
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.every_hit_eventual",
+    "s": "theorem every_hit_eventual (y : Y) (W : Set Y) (hh : ∀ g : ℕ → Y, Tendsto g atTop (𝓝 y) → (W ∩ range g).Nonempty) (g : ℕ → Y) (hg : Tendsto g atTop (𝓝 y)) : ∀ᶠ k in atTop, g k ∈ W",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 12,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.countable_observations_weak_base",
+    "s": "theorem countable_observations_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (W : Y → ℕ → Set Y) (hc : ∀ y n, y ∈ W y n) (hlocal : ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ n, W y n ⊆ U) (hhit : ∀ y n (g : ℕ → Y), Tendsto g atTop (𝓝 y) → (W y n ∩ range g).Nonempty) : Nonempty (CountableWeakBase Y)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 29,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.open_local_range_hit",
+    "s": "theorem open_local_range_hit (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hop : IsOpenMap f) (y : Y) (O : Set X) (ho : IsOpen O) (hne : ((f ⁻¹' {y}) ∩ O).Nonempty) (g : ℕ → Y) (hg : Tendsto g atTop (𝓝 y)) : Hits f ((f ⁻¹' {y}) ∩ O) g",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 69,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.open_incidence_closed_good",
+    "s": "theorem open_incidence_closed_good (B : CountableWeakBase X) (f : X → Y) (y : Y) (n : ℕ) (ho : ∀ z : Y, IsOpen {x : Fiber f y | z ∈ f '' B.sets x.val n}) (U : Set Y) : IsClosed (Good B f y U n)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 115,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.baire_rank_cofinal",
+    "s": "theorem baire_rank_cofinal (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (y : Y) [BaireSpace (Fiber f y)] [Nonempty (Fiber f y)] (O : ℕ → Set X) (hpi : ∀ P : Set (Fiber f y), IsOpen P → P.Nonempty → ∃ k, ∀ x : Fiber f y, x.val ∈ O k → x ∈ P) (U : Set Y) (hU : IsOpen U) (hy : y ∈ U) (hc : ∀ n, IsClosed (Good B f y U n)) : ∃ n k, RankImage B f ((f ⁻¹' {y}) ∩ O k) (fun _ => n) ⊆ U",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 135,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "BaireIncidenceRecovery.baire_open_fiber_weak_base",
+    "s": "theorem baire_open_fiber_weak_base [RegularSpace X] [T2Space X] [T2Space Y] (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hop : IsOpenMap f) (hs : Function.Surjective f) (hB : ∀ y, BaireSpace (Fiber f y)) (O : Y → ℕ → Set X) (ho : ∀ y k, IsOpen (O y k)) (hne : ∀ y k, ((f ⁻¹' {y}) ∩ O y k).Nonempty) (hpi : ∀ y (P : Set (Fiber f y)), IsOpen P → P.Nonempty → ∃ k, ∀ x : Fiber f y, x.val ∈ O y k → x ∈ P) (hc : ∀ y U n, IsOpen U → IsClosed (Good B f y U n)) : Nonempty (CountableWeakBase Y)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/BaireIncidenceRecovery.lean",
+    "l": 166,
+    "p": [
+      "P92"
+    ],
+    "blob": "7956f1c0bd307931357f6040d4f8774cee506375",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "CompactFiberStationarity.range_lift_subsequence",
+    "s": "theorem range_lift_subsequence (f : X → Y) (hf : Continuous f) (x : X) (y : Y) (hxy : f x = y) (g : ℕ → Y) (hmiss : y ∉ range g) (h : ℕ → X) (hh : Tendsto h atTop (𝓝 x)) (hr : ∀ n, f (h n) ∈ range g) : ∃ m : ℕ → ℕ, StrictMono m ∧ ∃ l : ℕ → X, Tendsto l atTop (𝓝 x) ∧ ∀ n, f (l n) = g (m n)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/CompactFiberStationarity.lean",
+    "l": 11,
+    "p": [
+      "P92"
+    ],
+    "blob": "35a3de50513596e41d7976cfe92ed342bae463f1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "CompactFiberStationarity.stationary_iff_hit",
+    "s": "theorem stationary_iff_hit (B : CountableWeakBase X) (F C : Set X) (hFC : F ⊆ C) : Stationary F C ↔ ∀ x ∈ F, ∀ g : ℕ → X, Tendsto g atTop (𝓝 x) → (range g ∩ C).Nonempty",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/CompactFiberStationarity.lean",
+    "l": 63,
+    "p": [
+      "P92"
+    ],
+    "blob": "35a3de50513596e41d7976cfe92ed342bae463f1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "CompactFiberStationarity.compact_closed_nested_cofinal",
+    "s": "theorem compact_closed_nested_cofinal (C : ℕ → Set X) (hc : ∀ n, IsClosed (C n)) (ha : Antitone C) (U : Set X) (hU : IsOpen U) (hlim : ∀ x, (∀ n, x ∈ C n) → x ∈ U) : ∃ n, C n ⊆ U",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/CompactFiberStationarity.lean",
+    "l": 104,
+    "p": [
+      "P92"
+    ],
+    "blob": "35a3de50513596e41d7976cfe92ed342bae463f1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "CompactFiberStationarity.compact_fiber_weak_character_iff",
+    "s": "theorem compact_fiber_weak_character_iff (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hcl : IsClosedMap f) (hs : Function.Surjective f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) : Nonempty (CountableWeakBase Y) ↔ ∃ C : Y → ℕ → Set X, (∀ y n, IsClosed (C y n)) ∧ (∀ y, Antitone (C y)) ∧ (∀ y n, f ⁻¹' {y} ⊆ C y n) ∧ (∀ y x, (∀ n, x ∈ C y n) → f x = y) ∧ ∀ y n, Stationary (f ⁻¹' {y}) (C y n)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/CompactFiberStationarity.lean",
+    "l": 127,
+    "p": [
+      "P92"
+    ],
+    "blob": "35a3de50513596e41d7976cfe92ed342bae463f1",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.closed_range_lift",
+    "s": "theorem closed_range_lift (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hcl : IsClosedMap f) (hs : Function.Surjective f) (y : Y) (g : ℕ → Y) (hg : Tendsto g atTop (𝓝 y)) : Hits f (f ⁻¹' {y}) g",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 20,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.rank_image_hits",
+    "s": "theorem rank_image_hits (B : CountableWeakBase X) (f : X → Y) (H : Set X) (r : X → ℕ) (g : ℕ → Y) (hh : Hits f H g) : (RankImage B f H r ∩ range g).Nonempty",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 52,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.all_rank_images_iff",
+    "s": "theorem all_rank_images_iff (B : CountableWeakBase X) (f : X → Y) (H : Set X) (g : ℕ → Y) : Hits f H g ↔ ∀ r : X → ℕ, (RankImage B f H r ∩ range g).Nonempty",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 64,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.rank_image_mono",
+    "s": "theorem rank_image_mono (B : CountableWeakBase X) (f : X → Y) (H : Set X) (r s : X → ℕ) (hrs : ∀ x ∈ H, r x ≤ s x) : RankImage B f H s ⊆ RankImage B f H r",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 87,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.observed_weak_base",
+    "s": "theorem observed_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (W : Y → ℕ → Set Y) (hc : ∀ y n, y ∈ W y n) (ha : ∀ y, Antitone (W y)) (hlocal : ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ n, W y n ⊆ U) (hhit : ∀ y n (g : ℕ → Y), Tendsto g atTop (𝓝 y) → (W y n ∩ range g).Nonempty) : Nonempty (CountableWeakBase Y)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 98,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.closed_rank_characterization",
+    "s": "theorem closed_rank_characterization (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hcl : IsClosedMap f) (hs : Function.Surjective f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) : Nonempty (CountableWeakBase Y) ↔ ∃ r : Y → ℕ → X → ℕ, (∀ y x, Monotone (fun n => r y n x)) ∧ ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ n, RankImage B f (f ⁻¹' {y}) (r y n) ⊆ U",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 128,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "VariableRankRecovery.dominated_support_weak_base",
+    "s": "theorem dominated_support_weak_base (B : CountableWeakBase X) (f : X → Y) (hf : Continuous f) (hq : ∀ U : Set Y, IsOpen U ↔ IsOpen (f ⁻¹' U)) (e : Y → ℕ → X) (he : ∀ y i, f (e y i) = y) (d : Y → ℕ → ℕ) (hh : ∀ y g, Tendsto g atTop (𝓝 y) → Hits f (range (e y)) g) (hdom : ∀ U : Set Y, IsOpen U → ∀ y ∈ U, ∃ N, ∀ i ≥ N, B.sets (e y i) (d y i) ⊆ f ⁻¹' U) : Nonempty (CountableWeakBase Y)",
+    "r": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "f": "research/VariableRankRecovery.lean",
+    "l": 187,
+    "p": [
+      "P92"
+    ],
+    "blob": "6ea0fe4b958da46f93198e83a062cd51612ce7ff",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.complement_negative",
+    "s": "theorem complement_negative (K : X → Set Y) (C : Set Y) : (upper K Cᶜ)ᶜ = hit K C",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 19,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.hit_closed",
+    "s": "theorem hit_closed (K : X → Set Y) (C : Set Y) (ho : IsOpen (upper K Cᶜ)) : IsClosed (hit K C)",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 35,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.residual_closed",
+    "s": "theorem residual_closed (K : X → Set Y) (C : I → Set Y) (ho : ∀ i, IsOpen (upper K (C i)ᶜ)) (D : Set X) (hD : IsClosed D) : IsClosed (D ∩ ⋂ i, hit K (C i))",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 40,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.covered_prefix_no_collision",
+    "s": "theorem covered_prefix_no_collision {A B U : Set X} {p : X} (hU : IsOpen U) (ha : closure A ⊆ U) (hb : B ⊆ Uᶜ) (hp : p ∈ closure A) (hq : p ∈ closure B) : False",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 48,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.closure_in_residual",
+    "s": "theorem closure_in_residual (K : X → Set Y) (C : I → Set Y) (ho : ∀ i, IsOpen (upper K (C i)ᶜ)) {B : Set X} (hB : ∀ q ∈ B, ∀ i, q ∉ upper K (C i)ᶜ) : closure B ⊆ ⋂ i, hit K (C i)",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 55,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.joint_test",
+    "s": "theorem joint_test (K : X → Set Y) {B : Set X} {p : X} (hp : p ∈ closure B) (C : Set Y) (P : Finset (Set X)) (hC : IsOpen (upper K C)) (hpC : p ∈ upper K C) (hP : ∀ U ∈ P, IsOpen U) (hpP : ∀ U ∈ P, p ∈ U) : ∃ q ∈ B, q ∈ upper K C ∧ ∀ U ∈ P, q ∈ U",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 69,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.compact_finite_negative",
+    "s": "theorem compact_finite_negative {L : Set Y} (hL : IsCompact L) (C : I → Set Y) (hC : ∀ i, IsClosed (C i)) (hn : ¬ ∃ z ∈ L, ∀ i, z ∈ C i) : ∃ t : Finset I, ¬ ∃ z ∈ L, ∀ i ∈ t, z ∈ C i",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 89,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Cover.recover_negative_cuts",
+    "s": "theorem recover_negative_cuts (K : X → Set Y) (C : I → Set Y) (D : J → Set Y) (hK : ∀ q, IsCompact (K q)) (hC : ∀ i, IsClosed (C i)) (hD : ∀ j, IsClosed (D j)) (S : Set X) (hcover : ∀ q ∈ S, (∃ z ∈ K q, ∀ i, z ∈ C i) → ∃ j, ¬ ∃ z ∈ K q, z ∈ D j ∧ ∀ i, z ∈ C i) : ∀ q ∈ S, (∃ t : Finset I, ¬ ∃ z ∈ K q, ∀ i ∈ t, z ∈ C i) ∨ (∃ (j : J) (t : Finset I), ¬ ∃ z ∈ K q, z ∈ D j ∧ ∀ i ∈ t, z ∈ C i)",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Cover.lean",
+    "l": 114,
+    "p": [
+      "m460"
+    ],
+    "blob": "5b2c1b73df072d2cb16bf32237f3e90c2bc9f61f",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Rank.limit_avoidance_stage",
+    "s": "theorem limit_avoidance_stage (K : Set H) (hK : IsClosed K) (W : I → Set H) (hW : Directed (· ⊇ ·) W) (hc : ∀ i, IsClosed (W i)) (D : Set H) (hD : IsClosed D) (hsep : K ∩ (⋂ i, W i) ⊆ Dᶜ) : ∃ i, K ∩ W i ⊆ Dᶜ",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Rank.lean",
+    "l": 15,
+    "p": [
+      "m460"
+    ],
+    "blob": "a780e6a8dd78c2ddfccb85574ee84f7e03826041",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Rank.stage_open",
+    "s": "theorem stage_open (K : X → Set H) (W : I → Set H) (D : J → Set H) (hupper : ∀ O : Set H, IsOpen O → IsOpen {q | K q ⊆ O}) (hc : ∀ i, IsClosed (W i)) (hd : ∀ j, IsClosed (D j)) (i : I) : IsOpen (stage K W D i)",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Rank.lean",
+    "l": 44,
+    "p": [
+      "m460"
+    ],
+    "blob": "a780e6a8dd78c2ddfccb85574ee84f7e03826041",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Rank.stage_mono",
+    "s": "theorem stage_mono [Preorder I] (K : X → Set H) (W : I → Set H) (D : J → Set H) (hW : Antitone W) {i k : I} (hik : i ≤ k) : stage K W D i ⊆ stage K W D k",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Rank.lean",
+    "l": 65,
+    "p": [
+      "m460"
+    ],
+    "blob": "a780e6a8dd78c2ddfccb85574ee84f7e03826041",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Rank.limit_cover_stages",
+    "s": "theorem limit_cover_stages [CompactSpace H] [Nonempty I] (K : X → Set H) (hK : ∀ q, IsClosed (K q)) (W : I → Set H) (hW : Directed (· ⊇ ·) W) (hc : ∀ i, IsClosed (W i)) (D : J → Set H) (hd : ∀ j, IsClosed (D j)) (Y : Set X) (hlimit : ∀ q ∈ Y, ∃ j, K q ∩ (⋂ i, W i) ⊆ (D j)ᶜ) : Y ⊆ ⋃ i, stage K W D i",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Rank.lean",
+    "l": 72,
+    "p": [
+      "m460"
+    ],
+    "blob": "a780e6a8dd78c2ddfccb85574ee84f7e03826041",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  },
+  {
+    "k": "lean",
+    "n": "M460Rank.increasing_cover_one_stage",
+    "s": "theorem increasing_cover_one_stage (Y : Set X) (U : I → Set X) (hmono : Monotone U) (ho : ∀ i, IsOpen (U i)) (hcover : Y ⊆ ⋃ i, U i) (hcompress : (∀ i, IsOpen (U i)) → Y ⊆ ⋃ i, U i → ∃ a : Set I, a.Countable ∧ Y ⊆ ⋃ i ∈ a, U i) (hbounded : ∀ a : Set I, a.Countable → ∃ i, ∀ j ∈ a, j ≤ i) : ∃ i, Y ⊆ U i",
+    "r": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "f": "research/M460Rank.lean",
+    "l": 91,
+    "p": [
+      "m460"
+    ],
+    "blob": "a780e6a8dd78c2ddfccb85574ee84f7e03826041",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "status": "kernel_replayed_local"
+  }
+]

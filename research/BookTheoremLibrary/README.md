@@ -72,3 +72,47 @@ its `verified.json` as `--project-audit`. Mathlib is distributed under
 [Apache 2.0](LICENSE-Mathlib); theorem names and types in the generated
 shards are derived from the Mathlib contributors' work at the stated
 revision, with attribution retained at their source links.
+
+## The project's own statements
+
+The same default search includes exact written statements from the project's
+manuscripts and formal declarations from its Lean sources. For only the
+written layer:
+
+```sh
+python3 research/BookTheoremLibrary/catalog.py --kind project_statement 'P92 compact-source weak character'
+python3 research/BookTheoremLibrary/catalog.py --kind project_statement 'm460 occupied support cozero'
+python3 research/BookTheoremLibrary/catalog.py --kind project_open_statement 'm460 P92'
+```
+
+[The statement manifest](project-statements.json) records the pinned remote
+branches, input blob count, record counts and compressed shard digests.
+Each record carries the verbatim extracted body (the human-facing search
+prints it on one line), the Git source and line span, the source blob and
+the relevant problem IDs when identified. [Reviewed source spans](project-statement-spans.json)
+preserve the main recent results and scopes, including written
+characterizations, archive answers, method obstructions and open premises.
+The ordinary Markdown extraction is deliberately conservative: it looks for
+explicit statement blocks. It does not assert that every result embedded
+in unlabelled prose or every unpublished discovery has been captured.
+
+The `project_archive_summary` entries are author-maintained index summaries,
+not replacements for the individual archived statements and proofs.
+`project_written_statement` and `project_counterexample_statement` are
+source extracts, not new audits or proof endorsements.
+`project_reviewed_partial_statement` records a reviewed source span
+whose theorem does not settle the entire original problem.
+`project_open_statement` is only an unresolved obligation.
+A nearby proof marker is navigational. Proofs in Lean remain under the
+formal catalogue statuses. No new item is injected as an automatic
+search premise.
+
+Rebuild from fetched pinned refs with
+`python3 research/BookTheoremLibrary/build_project_statements.py`.
+
+The manifest also records an exact replay of the recent P92 variable-rank,
+Baire-incidence and compact-fiber stationarity modules, and the m460
+negative-cover and rank modules. Those formal signatures are searchable
+with `--kind kernel_replayed_local`. To attach such a replay in a later
+build, pass `--formal-replay /path/to/verified.json`; the packer checks each
+source blob against its recorded Git revision.

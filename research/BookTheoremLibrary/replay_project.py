@@ -4,8 +4,8 @@ p=Path("research/BookTheoremLibrary/catalog.py")
 spec=importlib.util.spec_from_file_location("catalog",p)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 phases={
-'research-fifty-recovery-triangles':r'/(?:SharpRecovery|ClosedRelativeLift|PuncturedHCPRecovery|TargetRecovery|IsolatedLiftRecovery|CompactParameterRecovery|FanRecovery|ClassRecovery|BoundaryKernel|IsbellRecovery|AstraDiagonals)\.lean$',
-'research-m459-m460-recovery':r'/(?:M459M460Recovery|M460Stone|M460Cover)\.lean$',
+'research-fifty-recovery-triangles':r'/(?:SharpRecovery|ClosedRelativeLift|PuncturedHCPRecovery|TargetRecovery|IsolatedLiftRecovery|CompactParameterRecovery|FanRecovery|ClassRecovery|BoundaryKernel|IsbellRecovery|AstraDiagonals|BaireIncidenceRecovery|CompactFiberStationarity|VariableRankRecovery)\.lean$',
+'research-m459-m460-recovery':r'/(?:M459M460Recovery|M460Stone|M460Cover|M460Rank)\.lean$',
 'research-m460-trace-kernels':r'/M460TraceKernels\.lean$',
 'research-p1144-matched-anchor':r'/P1144(?:AreaCore|ShearBalance|SpliceCore|Routing|SelectionMetrics)\.lean$',
 'research-bridge-detector':r'/Bridge(?:Kernel|Incidence)Certificate\.lean$',
@@ -18,7 +18,10 @@ for branch,pattern in phases.items():
         if re.search(pattern,path): jobs.append((rev,path))
 args=argparse.ArgumentParser(description='Replay selected project declarations at pinned branch tips')
 args.add_argument('--out',type=Path,required=True)
-root=args.parse_args().out.resolve()
+args.add_argument('--only',help='Regular expression matched on the research source path')
+opts=args.parse_args()
+root=opts.out.resolve()
+if opts.only: jobs=[(r,p) for r,p in jobs if re.search(opts.only,p)]
 root.mkdir(parents=True,exist_ok=True)
 compiled={}
 paths_by_rev={}
@@ -81,7 +84,7 @@ def inspect(job):
     ids=sorted(set(m.PROB.findall(path) + re.findall(r"(?<![\w])m(?:459|460)(?!\d)",path,flags=re.I)))
     if 'M459M460' in path: ids=['m459','m460']
     elif 'M460' in path: ids=['m460']
-    if path.endswith('ClosedRelativeLift.lean'): ids=['P92']
+    if path.endswith(('ClosedRelativeLift.lean','BaireIncidenceRecovery.lean','CompactFiberStationarity.lean','VariableRankRecovery.lean')): ids=['P92']
     if path.endswith('PuncturedHCPRecovery.lean'): ids=['P86']
     if path.endswith('SharpRecovery.lean'): ids=['P42','P92']
     return (path,True,[{'k':'lean','n':n,'s':s,'r':rev,'f':path,'l':l,'p':ids,'blob':digest,

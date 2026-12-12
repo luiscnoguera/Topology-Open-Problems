@@ -1,0 +1,252 @@
+[
+  {
+    "branch": "main",
+    "revision": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "path": "solved/P82-P83/README.md",
+    "first": 7,
+    "last": 7,
+    "title": "P82: essential covers give a compact-covering metric s-image",
+    "status": "project_archived_answer",
+    "body_sha256": "8eadca3abe355b8c8c39a4114541ce1526327f6b0cda918c389ae10dc64568b7",
+    "problem_ids": [
+      "P82"
+    ]
+  },
+  {
+    "branch": "main",
+    "revision": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "path": "solved/P82-P83/README.md",
+    "first": 8,
+    "last": 8,
+    "title": "P83: Bernstein columns separate k-networks from cs*-networks",
+    "status": "project_archived_answer",
+    "body_sha256": "83459f8e77b39f6b7f71aea6c1786221af856a0435651f9e745c1262853df698",
+    "problem_ids": [
+      "P83"
+    ]
+  },
+  {
+    "branch": "main",
+    "revision": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "path": "solved/P72-P73/README.md",
+    "first": 3,
+    "last": 3,
+    "title": "P72 and P73: one real-harmonic fan witnesses both failures",
+    "status": "project_archived_answer",
+    "body_sha256": "18590987f30f973a729db185f2c3f8136e5559068b24c5478f4e07afe63f0943"
+  },
+  {
+    "branch": "main",
+    "revision": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "path": "solved/Ch49-Q5.3/README.md",
+    "first": 27,
+    "last": 27,
+    "title": "Q5.3: exact fixed-data criterion for compact prototypes",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "585a9c17acacad3383eeef30494b367a384f36a87566213da829f0ca804aacd2",
+    "stop_before": " Indeed take"
+  },
+  {
+    "branch": "main",
+    "revision": "5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d",
+    "path": "solved/Ch49-Q5.3/README.md",
+    "first": 18,
+    "last": 18,
+    "title": "Q5.3: robust fidelity is equivalent to original (iii) on an information fiber",
+    "status": "project_archived_answer",
+    "body_sha256": "1f96a287b7759f526abf792c5a8792f357e5f499fe6df17c269269cb62d719f0"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-sharp-incidence.md",
+    "first": 64,
+    "last": 64,
+    "title": "P92: countable relative fiber pseudocharacter yields a weak base",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "3c900e2c21704363b3af371a2c51d5434a64d455c27ceb99edcb131ccfbfc85a"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-variable-rank-incidence.md",
+    "first": 37,
+    "last": 39,
+    "title": "P92: countable cofinality of arbitrary fiber rank assignments",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "f7434e0a2064b59f882fe20493fc3c679073bd5372c0b5f9454841a210e83366"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-variable-rank-incidence.md",
+    "first": 120,
+    "last": 126,
+    "title": "P92: sequential characterization of stationarity",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "dcc8966a3f7b06caadfa1ba061b14890d0a51d1cafd4926528808b79ed477951"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-variable-rank-incidence.md",
+    "first": 130,
+    "last": 132,
+    "title": "P92: compact-source weak-base equivalence via ambient fiber weak character",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "1b4462af37d06a7032472b4cc192ea5de2faea6af8eab15a34d66eaab61b261e"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-variable-rank-incidence.md",
+    "first": 138,
+    "last": 140,
+    "title": "P92: equivalent closed rank-envelope formulation",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "e74d240ff6787de76fe2d34ee6506491e56b93d32cb9f7fb8b03de621e85e260"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P92-variable-rank-incidence.md",
+    "first": 152,
+    "last": 152,
+    "title": "P92: ambient weak character of open-map fibers remains missing",
+    "status": "project_open_statement",
+    "body_sha256": "e0a87306e4cc70216185bcb7bee7698cbe25843183d7da10078d001066815eca"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460NegativeCoverRecovery.md",
+    "first": 7,
+    "last": 10,
+    "title": "m459/m460: local-to-global compression of open covers",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "b85c769b1083f228ba8e1b88623df383724733cac711badf8e7bb8c0aa1cfeca"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460NegativeCoverRecovery.md",
+    "first": 70,
+    "last": 72,
+    "title": "m460: compression equivalence under a closed clopen-cut truncation",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "86192ea7b4a040442c7b58127ef2209ae06f011dc6be230b52a507039b36edd6"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460RankRecovery.md",
+    "first": 11,
+    "last": 11,
+    "title": "m460: occupied Stone support is omega1-Lindelof",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "9acf5f5914c2efc98c3a4b2c41104a2bd9aba4f10cbbacb5750fe39b9dac4d92",
+    "stop_before": " To see this"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460RankRecovery.md",
+    "first": 13,
+    "last": 16,
+    "title": "m460: exact intermediate-cover criterion on occupied Stone support",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "dc3ad4504ff8808ffb9aa3a65cd478db756f62ec9014d7bc9cd12a129bdd584c"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460RankRecovery.md",
+    "first": 19,
+    "last": 19,
+    "title": "m460: countable compression iff cozero separation of occupied support",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "f0edf5cb1b6b1676a7f37c07b22453f397ea8f24580c65249e00e2aecb60651f",
+    "stop_before": " Given clopens"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460RankRecovery.md",
+    "first": 27,
+    "last": 29,
+    "title": "m460: negative-cover rank conserved along descending omega1 chains",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "b307e85cbe16590f4d364bb110df3683325c4cb4d9efdb7ddee304178fad5b79"
+  },
+  {
+    "branch": "research-m459-m460-recovery",
+    "revision": "8b0f8332cb9f9173bf9331c35b8032bff893736a",
+    "path": "research/M460RankRecovery.md",
+    "first": 45,
+    "last": 46,
+    "title": "m460: relative pseudocharacter can exceed the negative-cover rank",
+    "status": "project_reviewed_method_obstruction",
+    "body_sha256": "5e4bc52e0a796d5439976912a5d20ea51354226837d16fe624da49c33d6028ab"
+  },
+  {
+    "branch": "research-p1144-matched-anchor",
+    "revision": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "path": "research/P1144/BalancedShears.md",
+    "first": 13,
+    "last": 13,
+    "title": "P1144: d time cuts suffice to balance vector increments",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "a17a11731c53bce38366196eac2691255824e0b6b85d28b8b04d468d9e7147ac"
+  },
+  {
+    "branch": "research-p1144-matched-anchor",
+    "revision": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "path": "research/P1144/BalancedShears.md",
+    "first": 35,
+    "last": 35,
+    "title": "P1144: global translation approximants on time-dependent saturated covers",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "117ac92e8c82c1d7d3713f875cf86c0011c5e5c6a026798fe6c05d4e4ca18570"
+  },
+  {
+    "branch": "research-p1144-matched-anchor",
+    "revision": "086cee764c6c015e4e5730769a8c63cb83039146",
+    "path": "research/P1144/YoungAreaRecovery.md",
+    "first": 30,
+    "last": 30,
+    "title": "P1144: signed Young area glues two-step fibers for alpha above one-half",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "62a582fb5036af146f3ab2015443c7ed97f22d1278f3752e948360810b2eb518"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/FiftyRecoveryProofs.md",
+    "first": 16,
+    "last": 16,
+    "title": "P58: exact interval classification with hitting constraints",
+    "status": "project_reviewed_derived_characterization",
+    "body_sha256": "5d45c9e46058e3883b1ade74016e59785aa849b01c868ccd00d1e8d655590ffd"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/FiftyRecoveryProofs.md",
+    "first": 20,
+    "last": 20,
+    "title": "P59: exact interval classification by joint evaluation",
+    "status": "project_reviewed_derived_characterization",
+    "body_sha256": "324da77e19790436371c7ccacd83986ef990f9601ecfbebfa5feafd27d83db9d"
+  },
+  {
+    "branch": "research-fifty-recovery-triangles",
+    "revision": "8fbd77a93be864a72cbda091fe129f4f1ecca092",
+    "path": "research/P42-sharp-shells.md",
+    "first": 15,
+    "last": 15,
+    "title": "P42: every weakly Lindelof space is 5/2-sr-paracompact",
+    "status": "project_reviewed_partial_statement",
+    "body_sha256": "18012a6e00dc01829f79a97914e714671f5d3e490ea8b16dcd2a7ad6a444f613",
+    "stop_before": " Given ANY"
+  }
+]
