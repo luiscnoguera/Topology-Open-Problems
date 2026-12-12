@@ -1,4 +1,4 @@
-name: P1144 seam audit
+name: P1144 fixed cells audit
 on:
   push:
     branches: [ch49-p1144-general-next]
@@ -11,10 +11,10 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Verify P1144 temporal seams
+      - name: Audit fixed cell estimates
         run: |
           lake update
           lake exe cache get
           set -o pipefail
-          lake env lean -DwarningAsError=true research/P1144TimeSeams.lean | tee seam.log
-          if grep -E 'sorryAx|declaration uses .sorry.' seam.log; then exit 1; fi
+          lake env lean -DwarningAsError=true research/P1144FixedCells.lean | tee audit.log
+          if grep -E 'sorryAx|declaration uses .sorry.' audit.log; then exit 1; fi
