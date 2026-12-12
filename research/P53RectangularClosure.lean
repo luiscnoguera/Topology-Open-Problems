@@ -52,8 +52,7 @@ theorem closure_formula (B : Set M) :
       rw [← universal_step_eq_D S A, ← universal_step_eq_D S C]
       exact step_mono S (univ : Set (Labelled M)) h
     have hc : IsClosed (Sat (D S) B) := by
-      change (Natural S).IsOpen (Sat (D S) B)ᶜ
-      exact (closed_test S _).mpr (sat_prefixed _ hm B)
+      exact ⟨(closed_test S _).mpr (sat_prefixed _ hm B)⟩
     exact closure_minimal (sat_contains _ B) hc
   · apply sat_least _ subset_closure
     exact (closed_test S (closure B)).mp isClosed_closure.isOpen_compl
