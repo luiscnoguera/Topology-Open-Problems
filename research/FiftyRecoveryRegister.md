@@ -70,7 +70,7 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P39 | 10 Q5 normal case | partial | Batch06: Exact separable-normal-host subclass; canonical real observations; normal tower iff local eventual expansion; deleted plank failure | Construct a carrier with both relative-star and normal expansion or another normal host |
 | P40 | 10 Q6 | partial | Batch06: Published upper bound c with binary-code recovery; conditional lower bounds at all kappa<c under Q-set hypothesis; nonnormal punctured cube and countable extent endpoint | Optimal ZFC range and attainment at c for normal discrete-kernel class |
 | P41 | 10 Q6 ZFC case | partial | Batch06: Conditional Q-set normal branch Psi transfer; exact countable-exception selector; MAD obstruction; high-character gate in CH | ZFC non-Psi construction with high-character discrete points or general prohibition |
-| P42 | 11 Q7 | statement-indexed | Manual cover iteration route | Construct each required level with matching lower-level obstruction. |
+| P42 | 11 Q7 | partial | Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract | For n>=3 construct a genuinely non-pseudocompact strict level or prove a general locally finite refinement collapse |
 | P1001 | Ch60 Q1.1 author version | partial | SeparatorRecovery exact base audit | Construct compatible separators of bounded dimension; gluing alone does not control dimension. |
 
 Final source audit: [48991014102](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48991014102), SHA `2a6c20e3ac11fbdf1d3c6b386d16fc48048d15fb`: 9/11 jobs successful, 23 named audit declarations; TargetRecovery and IsolatedLiftRecovery remain failed. See FiftyRecoveryProofs.md for exact errors and remaining tasks. No counter change.
@@ -102,3 +102,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Continuation batch 06
 
 [FiftyBatch06.md](FiftyBatch06.md): P37/P38/P39/P40/P41, five routes each; exact normal compact-row tower expansion criterion, l(X)<=c carrier sufficient condition, and Psi countable-exception selector. All partial for full original questions. 30/31 previously indexed attacked. Next P42.
+
+## Continuation batch 07
+
+[FiftyBatch07.md](FiftyBatch07.md): P42, five routes; exact finite-refinement equivalence in the pseudocompact class, three ZFC strict low levels, higher levels open. All 31 formerly indexed rows now have five mathematical routes. P82/P83 reserved for the other front.

@@ -665,9 +665,15 @@
     "statement": "For which n (integer at least 2 or half-integer m+1/2 with m at least 1) does there exist a Tychonoff n-sr-paracompact space not (n-1/2)-sr-paracompact?",
     "premiseQuery": "Tychonoff star refinement sr paracompact",
     "goalQuery": "strict half step hierarchy",
-    "status": "statement-indexed",
-    "route": "Manual cover iteration route",
-    "firstMissing": "Construct each required level with matching lower-level obstruction."
+    "status": "partial",
+    "route": "Batch07: exact sr/finite-star equivalence in pseudocompact class; ZFC strict levels 1.5,2,2.5 (literature and MAD transfer), shell criterion, quotient and retract",
+    "firstMissing": "For n>=3 construct a genuinely non-pseudocompact strict level or prove a general locally finite refinement collapse",
+    "continuation": {
+      "batch": 7,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch07.md",
+      "formal": "written; StarRefinementRecovery audit pending"
+    }
   },
   {
     "id": "P1001",
