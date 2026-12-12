@@ -596,7 +596,7 @@ theorem concrete_RC_iff (s : Labelled C(Y,Z)) :
       h.isOpen_preimage _ i.2.1
     obtain ⟨U,V,hU,hV,hx,hy,hsub⟩ :=
       isOpen_prod_iff.mp ho x i.1.1 i.2.2
-    exact ⟨Rect Y Z V i.1.2,⟨V,hV,hy,rfl⟩,U,hU,hx,
+    refine ⟨Rect Y Z V i.1.2,⟨V,hV,hy,rfl⟩,U,hU,hx,
       ?_⟩
     intro z hz y hy'
     have hp : (z,y) ∈ U ×ˢ V := ⟨hz,hy'⟩
@@ -613,21 +613,28 @@ def BookSplits (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) : Prop 
 def BookAdmits (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) : Prop :=
   ∀ s ∈ F, @Continuous s.carrier C(Y,Z) s.topology t s.label → Joint Y Z s
 
+theorem profile_cont_iff (s : Labelled C(Y,Z)) (t : TopologicalSpace C(Y,Z)) :
+    @Continuous s.carrier C(Y,Z) s.topology t s.label ↔ OpenLe t (Profile s) := by
+  letI : TopologicalSpace s.carrier := s.topology
+  letI : TopologicalSpace C(Y,Z) := t
+  change Continuous s.label ↔ ∀ U : Set C(Y,Z), IsOpen U → IsOpen (s.label ⁻¹' U)
+  exact continuous_def
+
 theorem book_splits_iff (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) :
     BookSplits Y Z F t ↔ Splits (Concrete Y Z) F t := by
   constructor
   · intro h s hs hr
-    exact continuous_def.mp (h s hs ((concrete_RC_iff Y Z s).mp hr))
+    exact (profile_cont_iff Y Z s t).mp (h s hs ((concrete_RC_iff Y Z s).mp hr))
   · intro h s hs hj
-    exact continuous_def.mpr (h s hs ((concrete_RC_iff Y Z s).mpr hj))
+    exact (profile_cont_iff Y Z s t).mpr (h s hs ((concrete_RC_iff Y Z s).mpr hj))
 
 theorem book_admits_iff (F : Set (Labelled C(Y,Z))) (t : TopologicalSpace C(Y,Z)) :
     BookAdmits Y Z F t ↔ Admits (Concrete Y Z) F t := by
   constructor
   · intro h s hs hc
-    exact (concrete_RC_iff Y Z s).mpr (h s hs (continuous_def.mpr hc))
+    exact (concrete_RC_iff Y Z s).mpr (h s hs ((profile_cont_iff Y Z s t).mpr hc))
   · intro h s hs hc
-    exact (concrete_RC_iff Y Z s).mp (h s hs (continuous_def.mp hc))
+    exact (concrete_RC_iff Y Z s).mp (h s hs ((profile_cont_iff Y Z s t).mp hc))
 
 def BookEquivalent (F G : Set (Labelled C(Y,Z))) : Prop :=
   ∀ t : TopologicalSpace C(Y,Z),
