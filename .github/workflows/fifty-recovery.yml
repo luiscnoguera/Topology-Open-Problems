@@ -9,6 +9,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - file: FanRecovery
+            count: 3
           - file: CompactParameterRecovery
             count: 3
           - file: ClassRecovery
@@ -59,7 +61,7 @@ jobs:
           python - "${{ matrix.count }}" <<'PY'
           import re,sys
           s=open('audit.txt').read()
-          rows=re.findall(r"depends on axioms: \[(.*?)\]",s) + [""]*s.count("does not depend on any axioms")
+          rows=re.findall(r"depends on axioms: \[([^\]]*)\]",s) + [""]*s.count("does not depend on any axioms")
           assert len(rows)==int(sys.argv[1]), (len(rows),sys.argv[1])
           for row in rows:
               assert set(x.strip() for x in row.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, row
