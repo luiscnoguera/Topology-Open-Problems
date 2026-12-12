@@ -57,7 +57,7 @@ jobs:
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > p53-dependency.log
           git rev-parse HEAD
           git hash-object solved/P53/P53RectangularClosure.lean
-          lake env lean -DwarningAsError=true solved/P53/P53RectangularClosure.lean | tee p53-axioms.txt
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P53RectangularClosure.olean solved/P53/P53RectangularClosure.lean | tee p53-axioms.txt
           python - <<'PY'
           import re
           text = open("p53-axioms.txt").read()
@@ -67,6 +67,22 @@ jobs:
               assert set(x.strip() for x in match[1].split(",")) <= {"propext", "Classical.choice", "Quot.sound"}, match[0]
           assert "sorryAx" not in text
           print("All 5 P53 declarations audited.")
+          PY
+      - name: Certify P54–P55 sequential transfer on checked-out SHA
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          git hash-object solved/P54-P55/P54SequentialTransfer.lean
+          lake env lean -DwarningAsError=true solved/P54-P55/P54SequentialTransfer.lean | tee p54-audit.log
+          python - <<'PY'
+          import re
+          s=open('p54-audit.log').read()
+          for name in "countable_fip rectangular_to_seq seq_to_rectangular natural_closed_iff_local_sequences local_to_compact compact_to_local natural_closed_iff_compact_sequences".split():
+              m=re.search(r"'SequentialTransfer\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
+          print("All seven sequential-transfer declarations audited.")
           PY
       - name: Finite regression tests and exhaustive abstraction audits
         run: |

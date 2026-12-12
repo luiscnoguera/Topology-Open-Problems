@@ -34,3 +34,5 @@ Previously published solutions are credited to their authors.
 - [P64](../P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.
 
 
+
+- [P54–P55](../P54-P55/README.md): both negative in ZFC, Schröder (2009), DOI 10.1017/S0960129509990065. P53 rectangular-to-sequential transfer certified; published nonregularity is an external theorem.

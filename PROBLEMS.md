@@ -101,8 +101,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | ID | Printed page | Local question / subcase | Target | Evidence/status |
 |---|---:|---|---|---|
 | P53 | 16 | 1 | Natural topology description | COMPLETE DERIVED CHARACTERIZATION — direct finite-rectangle criterion and saturation closure for arbitrary spaces; [proof](solved/P53/README.md), [exact Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48942388896). Corollary of P57 and classical convergence, not independent novelty; independent review pending |
-| P54 | 16 | 2 regular | Natural regularity | EXAMINED — unknown |
-| P55 | 16 | 2 Tychonoff | Natural complete regularity + T1 | EXAMINED — unknown |
+| P54 | 16 | 2 regular | Natural regularity | NEGATIVE — Schröder (2009), [exact sequentialization bridge](solved/P54-P55/README.md) audited |
+| P55 | 16 | 2 Tychonoff | Natural complete regularity + T1 | NEGATIVE — same discrete target, Schröder (2009), [bridge](solved/P54-P55/README.md) audited |
 | P56 | 16 | 3 | Single test space vs given class | COMPLETE CERTIFICATE CHARACTERIZATION — mutual saturation and cofinal bad profiles; Lean P56_book; arbitrary fixed Y,Z, both predicates, no separation assumptions. [Proof](solved/P56/README.md), [candidate CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); independent review pending |
 | P57 | 17 | 4 | Single test space vs all spaces | COMPLETE CERTIFICATE CHARACTERIZATION — rectangular FIP saturation and centered-filter witnesses; Lean P57_book; arbitrary fixed Y,Z, both predicates, no separation assumptions. [Proof](solved/P57/README.md), [candidate CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); independent review pending |
 | P58 | 17 | 5 | Class membership of greatest splitting space | EXAMINED — unknown |

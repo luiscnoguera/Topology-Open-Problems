@@ -18,6 +18,7 @@ For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of
 | [P56: a given class](solved/P56/README.md) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
 | [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
 | [P57 → P53: direct greatest splitting topology](solved/P53/README.md) | For arbitrary spaces $Y,Z$, a set $U$ is open exactly when every centered simultaneous rectangular choice at every $f\in U$ has a finite block intersection contained in $U$. Closure is the saturation of the rectangular step. [Lean proof](solved/P53/P53RectangularClosure.lean); this is a corollary of the certified P57 lemma and classical continuous convergence, not a basis of open rectangles or a claim of admissibility. |
+| [P53 → P54–P55: countable compression](solved/P54-P55/README.md) | For a countably based domain and discrete target, compress centered rectangular FIP to a sequence of actual maps by selecting one witness per basis element. Local eventual constancy equals compact-open sequential convergence; saturating this step gives the sequentialization. [Lean](solved/P54-P55/P54SequentialTransfer.lean). Applies Schröder's published nonregularity example; not a claim of arbitrary sequentialization or regularity. |
 
 The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
 
@@ -55,6 +56,8 @@ The proof reuses the distinction between one step and full closure illustrated b
 | [P53](solved/P53/README.md) — greatest splitting topology | Direct finite-rectangle open-set criterion and exact saturation closure; certified derived characterization, based on P57 and classical continuous convergence. |
 
 ### Solutions from the literature
+
+- [P54–P55](solved/P54-P55/README.md) — both negative in ZFC, Schröder (2009); exact sequentialization bridge Lean certified.
 
 | Problem | Result |
 |---|---|
