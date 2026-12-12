@@ -1,0 +1,97 @@
+{
+  "schema": "bridge-incidence.v1",
+  "points": [
+    "V0",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5"
+  ],
+  "rows": [
+    {
+      "id": "outside-0",
+      "actual": [
+        "V0"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-1",
+      "actual": [
+        "V1"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-2",
+      "actual": [
+        "V2"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-3",
+      "actual": [
+        "V3"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-4",
+      "actual": [
+        "V4"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outside-5",
+      "actual": [
+        "V5"
+      ],
+      "steps": [
+        {
+          "id": "local-separation",
+          "hits": [
+            "V5"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: P92 scoped Vietoris catalogue
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['.github/workflows/p92-vietoris-catalogue.yml','research/P92-local-global.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4be300d2da129fbe94db4cf3f7caf4461adc18f9
+          path: detector
+      - name: Scoped queries
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git -C detector rev-parse HEAD
+          cd detector
+          node research/BridgeCompositional.mjs 'Let Y be an open and closed image of a weakly first-countable space X. Must Y be weakly first-countable?' | tee ../p92-compositional.json
+          python3 research/BookTheoremLibrary/catalog.py --kind project_statement 'P92 compact-source ambient fiber weak character' | tee ../p92-statements.txt
+          python3 research/BookTheoremLibrary/catalog.py --kind kernel_replayed_local 'compact_fiber_weak_character_iff' | tee ../p92-kernel.txt
+          for q in 'Vietoris hyperspace continuous open closed compact fibers' 'upper lower semicontinuous compact-valued map' 'countable cofinality stationary closed fiber' 'Baire open map family closed rank sets' 'IsOpenMap IsClosedMap image interior preimage compact' 'compact countable intersection closed sets finite intersection property'; do
+            echo "QUERY: $q" | tee -a ../p92-mathlib.txt
+            python3 research/BookTheoremLibrary/catalog.py --kind mathlib_imported_theorem --limit 6 "$q" | tee -a ../p92-mathlib.txt
+          done
+          node research/BridgeProIntake.mjs ../research/P92-local-global.json | tee ../p92-local-global-trace.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: p92-vietoris-queries
+          path: |
+            p92-*.json
+            p92-*.txt
