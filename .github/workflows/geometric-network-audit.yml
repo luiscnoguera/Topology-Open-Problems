@@ -16,7 +16,7 @@ jobs:
             names: "psiTopology closedDiscrete_iff dense_nat propertyA_iff_tail"
           - file: P83P82NetworkCompression
             ns: NetworkCompression
-            names: "closed_kNetwork_csStar closed_kNetwork_cfp closure_kNetwork closure_network_transfer"
+            names: "closed_kNetwork_csStar closed_kNetwork_cfp closure_kNetwork closure_network_transfer compactFinite_hcp closedMap_sequence_obstruction"
           - file: P49TangentCompression
             ns: TangentCompression
             names: "score_le transfer_safe_hit transfer_box_finite lattice_threshold_iff"

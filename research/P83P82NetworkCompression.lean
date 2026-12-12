@@ -120,4 +120,66 @@ theorem closure_network_transfer [T2Space X] (P : Set (Set X))
 #print axioms closed_kNetwork_cfp
 #print axioms closure_kNetwork
 #print axioms closure_network_transfer
+
+/-- Compact-finiteness really gives hereditary closure preservation in a
+Frechet space. The sequence property is written out, not an HCP assumption. -/
+def CompactFinite (P : Set (Set X)) : Prop :=
+  ∀ K : Set X, IsCompact K → {V ∈ P | (V ∩ K).Nonempty}.Finite
+
+theorem compactFinite_hcp (P : Set (Set X)) (hP : CompactFinite P)
+    (frechet : ∀ (S : Set X) (x : X), x ∈ closure S →
+      ∃ g : ℕ → X, (∀ n, g n ∈ S) ∧ Tendsto g atTop (𝓝 x))
+    (Q : Set (Set X)) (hQP : Q ⊆ P) (S : Set X → Set X)
+    (hS : ∀ V ∈ Q, S V ⊆ V) :
+    closure (⋃ V ∈ Q, S V) = ⋃ V ∈ Q, closure (S V) := by
+  classical
+  apply Subset.antisymm
+  · intro x hx
+    obtain ⟨g,hg,ht⟩ := frechet _ x hx
+    let K := insert x (range g)
+    have hK : IsCompact K := ht.isCompact_insert_range
+    let F := (hP K hK).toFinset
+    have hfreq : ∃ V ∈ F, V ∈ Q ∧ ∃ᶠ n in atTop, g n ∈ S V := by
+      by_contra h
+      push_neg at h
+      have hev : ∀ V ∈ F, ∀ᶠ n in atTop, ¬ (V ∈ Q ∧ g n ∈ S V) := by
+        intro V hV
+        by_cases hVQ : V ∈ Q
+        · exact (not_frequently.mp (h V hV hVQ)).mono (fun _ hn hboth => hn hboth.2)
+        · exact Filter.Eventually.of_forall (fun _ hh => hVQ hh.1)
+      have hAll := (Filter.eventually_all_finset F).mpr hev
+      obtain ⟨m,hm⟩ := eventually_atTop.mp hAll
+      obtain ⟨V,hV⟩ := mem_iUnion.mp (hg m)
+      obtain ⟨hVQ,hmS⟩ := mem_iUnion.mp hV
+      have hVF : V ∈ F := by
+        change V ∈ (hP K hK).toFinset
+        rw [Set.Finite.mem_toFinset]
+        exact ⟨hQP hVQ,⟨g m,hS V hVQ hmS,Or.inr ⟨m,rfl⟩⟩⟩
+      exact hm m le_rfl V hVF ⟨hVQ,hmS⟩
+    obtain ⟨V,_,hVQ,hfreq⟩ := hfreq
+    have hc : x ∈ closure (S V) := by
+      by_contra hn
+      have hev : ∀ᶠ n in atTop, g n ∈ (closure (S V))ᶜ :=
+        tendsto_nhds.mp ht _ isClosed_closure.isOpen_compl hn
+      exact hfreq (hev.mono fun _ hmem hs => hmem (subset_closure hs))
+    exact mem_iUnion.mpr ⟨V,mem_iUnion.mpr ⟨hVQ,hc⟩⟩
+  · intro x hx
+    obtain ⟨V,hV⟩ := mem_iUnion.mp hx
+    obtain ⟨hVQ,hxV⟩ := mem_iUnion.mp hV
+    exact closure_mono (fun z hz => mem_iUnion.mpr ⟨V,mem_iUnion.mpr ⟨hVQ,hz⟩⟩) hxV
+
+/-- Closed maps obstruct closed sets of arbitrary lifts of a nonclosed set.
+The sequential-source condition then produces a convergent lift witness
+outside the originally selected points. This is not a uniform lifting theorem. -/
+theorem closedMap_sequence_obstruction {Y : Type*} [TopologicalSpace Y]
+    (f : X → Y) (hf : IsClosedMap f) (A : Set X)
+    (hA : ¬ IsClosed (f '' A))
+    (sequential : ∀ S : Set X, ¬ IsClosed S →
+      ∃ x ∉ S, ∃ g : ℕ → X, (∀ n, g n ∈ S) ∧ Tendsto g atTop (𝓝 x)) :
+    ∃ x ∉ A, ∃ g : ℕ → X, (∀ n, g n ∈ A) ∧ Tendsto g atTop (𝓝 x) :=
+  sequential A (fun hc => hA (hf A hc))
+
+#print axioms compactFinite_hcp
+#print axioms closedMap_sequence_obstruction
+
 end NetworkCompression

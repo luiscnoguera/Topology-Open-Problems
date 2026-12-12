@@ -87,7 +87,7 @@ theorem transfer_box_finite (E : Set Point) (f : Point → Point)
   have hpx : |p.1| ≤ 3*m := by
     have hh : |p.1| ≤ |(f p).1|+|p.1-(f p).1| := by
       calc
-        |p.1| = |(f p).1+(p.1-(f p).1)| := by congr 1 <;> ring
+        |p.1| = |(f p).1+(p.1-(f p).1)| := by congr 1; ring
         _ ≤ _ := abs_add_le _ _
     have hsym : |p.1-(f p).1| = |(f p).1-p.1| := abs_sub_comm _ _
     rw [hsym] at hh
