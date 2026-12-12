@@ -52,7 +52,7 @@ jobs:
           echo "FRONTIER_EXIT=${PIPESTATUS[0]}"
           node research/BridgeProIntake.mjs --lean-frontier ../investigation/research/M460LimitFrontier.lean 2>&1 | tee ../evidence/frontier.txt
           echo "LEAN_FRONTIER_EXIT=${PIPESTATUS[0]}"
-          node research/BridgeProIntake.mjs --lean-goal ../investigation/research/M460LimitBoth.lean 2>&1 | tee ../evidence/both.txt
+          node research/BridgeProIntake.mjs --lean-frontier ../investigation/research/M460LimitBoth.lean 2>&1 | tee ../evidence/both.txt
           echo "BOTH_EXIT=${PIPESTATUS[0]}"
       - uses: actions/upload-artifact@v4
         if: always()
