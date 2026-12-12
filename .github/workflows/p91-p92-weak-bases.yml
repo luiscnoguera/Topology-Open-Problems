@@ -1,0 +1,34 @@
+name: Weak base obstruction and quotient bridges
+on:
+  push:
+    branches: [research-sequential-harmonic-transfer]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify exact weak-base bridge
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          git hash-object research/P91P92WeakBases.lean
+          lake env lean -DwarningAsError=true research/P91P92WeakBases.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          for name in "weakset_sequential countable_test_of_no_sequence compactFrechet_kNetwork nonFrechet_bad_base all_weak_bases_iff_compactFrechet quotientWeakBase".split():
+              m=re.search(r"'WeakBaseTransfer\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
+          print("All six weak-base bridge declarations audited.")
+          PY
