@@ -121,7 +121,7 @@
     },
     "vietorisContinuation": {
       "file": "research/P92-vietoris-stationary.md",
-      "status": "partial; 7 Lean reports already pass; further exact audits pending; no full ZFC closure",
+      "status": "partial; 14 new named Lean reports passed; upper stationarity, one-excluded-point rank recovery, actual arbitrary selection and adapted orbit ranks; no unrestricted ZFC closure",
       "detectorSHA": "4be300d2da129fbe94db4cf3f7caf4461adc18f9",
       "detectorRuns": [
         49014184267,
@@ -131,9 +131,26 @@
         {
           "module": "VietorisFiberRecovery",
           "sha": "6c898fb06ef976f59e58cdec06ae4403422b2331",
+          "blob": "1ad51c014f23260196772fca048731c97b14987f",
           "run": 49015088986,
           "job": 150763190329,
           "count": 7
+        },
+        {
+          "module": "UpperRankRecovery",
+          "sha": "188038b66646a9a933d20039186fe1871da77c71",
+          "blob": "cd2cca24506ace0f871586ed96628ed6ddff8de4",
+          "run": 49015555164,
+          "job": 150764712008,
+          "count": 4
+        },
+        {
+          "module": "AdaptedFiberRanks",
+          "sha": "0ea833382d5ba67454fedaa6996700eb6ecbff40",
+          "blob": "01ae9daed80a4af69cf374959f26e01ab54553f2",
+          "run": 49015624717,
+          "job": 150764929677,
+          "count": 3
         }
       ]
     }

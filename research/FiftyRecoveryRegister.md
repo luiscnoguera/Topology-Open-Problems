@@ -139,4 +139,4 @@ All 15 named reports passed (5 variable ranks, 6 Baire incidence, 4 compact stat
 
 ## P92 Vietoris continuation
 
-[New upper-core, one-point-per-fiber and transport arguments](P92-vietoris-stationary.md). [Real scoped detector traces](P92-VietorisCatalogueTrace.txt). Compact and general variants remain partial, no main/counter changes. Seven exact reports passed; additional modules under strict audit.
+[New upper-core, one-point-per-fiber and transport arguments](P92-vietoris-stationary.md). [Real scoped detector traces](P92-VietorisCatalogueTrace.txt). Compact and general variants remain partial, no main/counter changes. All 14 exact reports passed (7 Vietoris, 4 upper ranks, 3 adapted ranks); see the manuscript's completed exact audits.

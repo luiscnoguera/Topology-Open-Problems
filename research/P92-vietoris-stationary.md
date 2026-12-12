@@ -141,3 +141,16 @@ First next lemma: For an actual compact open partition, find countably many clos
 ## 8. Audit evidence so far
 
 VietorisFiberRecovery.lean: exact SHA 6c898fb06ef976f59e58cdec06ae4403422b2331, [run 49015088986](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49015088986/job/150763190329), all 7 named reports pass under the pinned Lean/mathlib, warnings as errors, and only propext, Classical.choice, Quot.sound. Initial run 49014803272 failed elaboration/lint in the transport construction; corrected without weakening statements. UpperRankRecovery and AdaptedFiberRanks audit statuses will be recorded on their actual checked SHAs. All written counterexamples, exact Vietoris embedding and group-action corollary are written proofs, not represented as entirely Lean formalized.
+
+
+### Completed exact audits
+
+All 14 new named declarations passed, using pinned Lean/mathlib and warnings as errors. The allowlist is exactly the ordinary propext, Classical.choice, Quot.sound; no sorryAx, no extra assumptions inserted as axioms. Each source blob was checked unchanged at the present documentation checkpoint.
+
+| Module | Exact source SHA | Source blob | Reports | Exact run |
+|---|---|---|---:|---|
+| VietorisFiberRecovery | `6c898fb06ef976f59e58cdec06ae4403422b2331` | `1ad51c014f23260196772fca048731c97b14987f` | 7 | [49015088986](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49015088986/job/150763190329) |
+| UpperRankRecovery | `188038b66646a9a933d20039186fe1871da77c71` | `cd2cca24506ace0f871586ed96628ed6ddff8de4` | 4 | [49015555164](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49015555164/job/150764712008) |
+| AdaptedFiberRanks | `0ea833382d5ba67454fedaa6996700eb6ecbff40` | `01ae9daed80a4af69cf374959f26e01ab54553f2` | 3 | [49015624717](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49015624717/job/150764929677) |
+
+VietorisFiberRecovery verifies both subbasic observations, compact WFC sequential compactness, upper eventual stationarity, saturated stationary cores, finite-window lifting and the entire conditional stationary-envelope construction. UpperRankRecovery verifies arbitrary closed-map lift extraction without compactness, upper actual rank containment, the one-excluded-point-per-fiber criterion, and its closed rank-envelope version. AdaptedFiberRanks verifies a genuine transported countable weak base, constancy of actual rank images on a fiber, and the full quotient weak-base theorem under the explicit fiber-preserving homeomorphism hypothesis. Earlier failed runs 49014803272 and 49015309920 had ordinary elaboration and lint errors, corrected without weakening the mathematical hypotheses or audit. The written topology counterexamples, group-action corollary, and the converse of the new separation formulation (immediate by the earlier theorem) are not claimed fully formalized. No new full original-scope closure; the general existence of the countable family remains missing.
