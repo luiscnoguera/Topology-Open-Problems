@@ -28,9 +28,9 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P83 | 24 Q2 | partial | P82-P83 audited closed-network tail transfer | Construct a single closed point-countable k-network or a direct cs-star network; closure alone does not preserve countability. |
 | P82 | 24 Q1 | partial | P82 finite labelled closed compact refinements certificate | Derive the refinements from the quotient and Frechet assumptions, without imposing extra separability. |
 | P92 | 26 Q10 | partial | Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts | Force such a relative point or uniform compact probes in arbitrary fibers; nonperfect compactness gap |
-| P85 | 25 Q4 | partial | NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion | Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable. |
+| P85 | 25 Q4 | partial | NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces | Construct a sigma-layered k-network with bounded compact matching in each layer using the original stratifiable/PC hypotheses; obtain Sakai primary full text |
 | P84 | 25 Q3 | partial | Batch01: closed boundary restriction, perfect kernel, first-countable test, failed dense sampling, exact sequence closedness criterion | Construct countable-fiber metric presentation preserving universal accumulation of lifts |
-| P86 | 26 Q5 | partial | NetworkRecovery supplies HCP for compact-finite families, conditional | Prove both implications with the exact definition of g-metrizable. |
+| P86 | 26 Q5 | partial | NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces | Reconstruct closed g-metrizable presentation and converse using finite compact matching layers |
 | P87 | 26 Q6 | partial | NetworkRecovery conditional HCP lemma | Extract compact-finite layers from the given stratification. |
 | P88 | 26 Q7 | partial | Batch01: closure preserves local countability; compact metrizability, Lindelof regime, compact-finite and stratification tests | Obtain coherent sigma-locally finite refinements from k-semi-stratification |
 | P89 | 26 Q8(1) | partial | Batch01: sequential reduction, closed cs-star family, conditional strong diagonal and countability tests | Derive finite-union sequential neighborhoods or closed fan; preserve local incidence |
@@ -114,3 +114,7 @@ The initial failed-module report above is historical. The repaired 11-job run an
 ## Continuation batch 08 — existing partials
 
 [FiftyBatch08.md](FiftyBatch08.md): P48/P50/P51/P92/P60 advanced with new proofs; no full new numbered closure. P82/P83 delegated. Next open front P85 (sigma-HCP refinement), after exact new CI review.
+
+## Follow-up B
+
+[FiftyFollowupB.md](FiftyFollowupB.md): exact finite matching characterization of hereditary closure preservation in regular k-spaces, including finite common point cores. P85/P86 remain partial; no new Lean declaration. First unworked existing partial after this follow-up: P87 (extract sigma-CP k-network from k-semi-stratification). P82/P83 delegated.

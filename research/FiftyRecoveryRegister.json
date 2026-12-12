@@ -86,8 +86,13 @@
     "premiseQuery": "Frechet stratifiable M3 point countable k network",
     "goalQuery": "Lasnev closed metric image",
     "status": "partial",
-    "route": "NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion",
-    "firstMissing": "Obtain the required sigma-HCP closed k-network or a counterexample; Sakai primary full text still unavailable."
+    "route": "NetworkRecovery compact-finite HCP bridge; not a Lasnev conclusion; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces",
+    "firstMissing": "Construct a sigma-layered k-network with bounded compact matching in each layer using the original stratifiable/PC hypotheses; obtain Sakai primary full text",
+    "followup": {
+      "file": "research/FiftyFollowupB.md",
+      "attempts": 1,
+      "status": "exact written HCP criterion, full problem partial"
+    }
   },
   {
     "id": "P84",
@@ -112,8 +117,13 @@
     "premiseQuery": "k space sigma HCP k network",
     "goalQuery": "closed g metrizable image",
     "status": "partial",
-    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional",
-    "firstMissing": "Prove both implications with the exact definition of g-metrizable."
+    "route": "NetworkRecovery supplies HCP for compact-finite families, conditional; Follow-up B: exact HCP iff finite compact incidence matching for regular k-spaces",
+    "firstMissing": "Reconstruct closed g-metrizable presentation and converse using finite compact matching layers",
+    "followup": {
+      "file": "research/FiftyFollowupB.md",
+      "attempts": 1,
+      "status": "exact written HCP criterion, full problem partial"
+    }
   },
   {
     "id": "P87",
