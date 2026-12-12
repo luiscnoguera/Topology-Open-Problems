@@ -71,8 +71,8 @@
     "premiseQuery": "open closed surjection weak first countable source compact",
     "goalQuery": "weak first countable image",
     "status": "partial",
-    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.; Variable-rank source representation exact; dominated countable support and Baire pi-window incidence sufficient; same-map realization of one-step sequential closure families; compact variant affirmative under PFA by Dow 6.3(iii).; Compact-source exact equivalence with ambient countable weak character of each fiber; source-only closed variable-rank envelopes separate each point off fiber.; Vietoris upper stationarity and saturated inner cores; one-point-per-external-fiber rank envelopes suffice; finite transport windows and transitive fiber-adapted weak bases; ZFC Alexandroff duplicate hyperspace and failed disjointization controls.; Nested finite-trace closed slices with sequentially covering images recover stationary envelopes; closed full selection under nested open coverage constraints; finite contact isolation on infinite-fiber stratum; synchronized windows and local transport.",
-    "firstMissing": "Compact: construct nested closed slices with sequentially covering images and finite trace (or countable dominated trace), or countable stationary contact exclusions within the infinite-fiber stratum. Minimal restriction alone fails; arbitrary local sections fail. No original-scope closure.",
+    "route": "Finite boundary and finite lift bridges; isolated lift repair; Sakai 2006 open map is not closed; attached-sequence architecture obstruction; Batch08: Open perfect map lift to fixed point with countable relative pseudocharacter; dense set of possible lifts; Follow-up B: Dense local lift limits via arbitrary closed neighborhoods; finite hitting inference fails for crowded fibers; Sharp continuation: finite common-rank incidence iff actual finite lift transversal; same-map compact conditional example with dense nonclosed L(even) and full L(odd).; general closed-relative G_delta lift theorem removes compactness, including all countable fibers.; Variable-rank source representation exact; dominated countable support and Baire pi-window incidence sufficient; same-map realization of one-step sequential closure families; compact variant affirmative under PFA by Dow 6.3(iii).; Compact-source exact equivalence with ambient countable weak character of each fiber; source-only closed variable-rank envelopes separate each point off fiber.; Vietoris upper stationarity and saturated inner cores; one-point-per-external-fiber rank envelopes suffice; finite transport windows and transitive fiber-adapted weak bases; ZFC Alexandroff duplicate hyperspace and failed disjointization controls.; Nested finite-trace closed slices with sequentially covering images recover stationary envelopes; closed full selection under nested open coverage constraints; finite contact isolation on infinite-fiber stratum; synchronized windows and local transport.; residual surviving sequence and real rank prefix; compact WFC products; joint rank no-gain descent and binary-contact elimination of scattered competitors; tail-closure slice leakage.",
+    "firstMissing": "Compact: construct countably many stationary exclusions among non-scattered residual competitors carrying the same binary contact tree, or nested ambient slices with genuine joint coverage and finite common trace. Joint-rank cofinality alone gives no gain; tail-union closure may leak into F_y. No original-scope closure.",
     "followup": {
       "file": "research/FiftyFollowupB.md",
       "attempts": 2,
@@ -194,6 +194,31 @@
           "run": 49018264953,
           "job": 150773461899,
           "count": 2
+        }
+      ]
+    },
+    "jointContinuation": {
+      "file": "research/P92-joint-rank-residual.md",
+      "status": "partial; prior residual (4) and product (6) audits confirmed; joint descent and contact audits to confirm",
+      "detectorSHA": "2143b1201108b4ce030368843a685f49de327736",
+      "detectorRuns": [
+        49020083178,
+        49023521072
+      ],
+      "audit": [
+        {
+          "module": "ResidualCompetitors",
+          "sha": "1b13ea20c76e642b845cdb586cf3460cf5ee240b",
+          "run": 49022687411,
+          "job": 150787816826,
+          "count": 4
+        },
+        {
+          "module": "CompactWeakProducts",
+          "sha": "be773d589c9763411ebb6cca258012ba344b0cf0",
+          "run": 49024001741,
+          "job": 150792096699,
+          "count": 6
         }
       ]
     }

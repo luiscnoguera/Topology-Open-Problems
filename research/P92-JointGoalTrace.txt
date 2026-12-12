@@ -1,0 +1,27 @@
+Detector exact SHA: 2143b1201108b4ce030368843a685f49de327736
+
+previous composed closed image — run 49020083178, job 150779359597
+bridge_search: verified 3-rule proof: IsCompact.isClosed → IsCompact.image → IsClosed.isCompact
+Try this: exact IsCompact.isClosed (IsCompact.image (IsClosed.isCompact hT) hf)
+'closed_image_from_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+GUIDED EXIT 0
+
+pair limit — run 49023521072, job 150790528694
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoals/PairLimit.lean:8:39: error: bridge_search: no proof in budget among 18 conclusion-matched candidates
+'pair_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+GUIDED EXIT 1
+
+joint exclusion — run 49023521072, job 150790528629
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoals/PairExclusion.lean:6:67: error: bridge_search: no proof in budget among 18 conclusion-matched candidates
+'pair_exclusion' depends on axioms: [sorryAx]
+GUIDED EXIT 1
+
+open descent — run 49023521072, job 150790528688
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoals/OpenDescent.lean:5:45: error: bridge_search: no proof in budget. Candidate IsOpen.preimage leaves an obligation: IsOpen (q '' Aᶜ)
+'open_descent' depends on axioms: [sorryAx]
+GUIDED EXIT 1
+
+wrong subsequence — run 49023521072, job 150790528440
+/home/runner/work/Topology-Open-Problems/Topology-Open-Problems/research/P92JointGoals/Negative.lean:5:63: error: bridge_search: no proof in the allotted heartbeat budget
+'wrong_fiber_limit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+GUIDED EXIT 1
