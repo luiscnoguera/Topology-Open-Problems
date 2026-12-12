@@ -1,0 +1,7 @@
+{
+  "schema": "bridge-request.v1",
+  "goal": "avoidsClosure(x,C)",
+  "premises": [
+    "avoidsPoints(x,C)"
+  ]
+}
