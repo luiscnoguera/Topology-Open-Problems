@@ -35,7 +35,7 @@ theorem omegaClosed_hit_closed {X H : Type*}
     (hclosed : ∀ W : Set H, IsClosed W → IsClosed (hit K W)) :
     IsClosed (hit K P) := by
   classical
-  apply isClosed_iff_closure_subset.mpr
+  apply isClosed_of_closure_subset
   intro q hq
   obtain ⟨B, hB, hsub, hcl⟩ := hct (hit K P) q hq
   have hw : ∀ b : B, ∃ x, x ∈ K b.val ∧ x ∈ P := by
