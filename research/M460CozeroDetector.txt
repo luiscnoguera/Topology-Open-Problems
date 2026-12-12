@@ -112,3 +112,28 @@ mathlib_imported_theorem | eventually_closure_subset_of_isCompact_absorbing_of_i
 mathlib_imported_theorem | eventually_mapsTo_of_isCompact_absorbing_of_isOpen_of_omegaLimit_subset | ∀ {τ : Type u_1} {α : Type u_2} {β : Type u_3} [inst : TopologicalSpace β] (f : Filter τ) (ϕ : τ → α → β) (s : Set α) [inst_1 : T2Space β] {c : Set β}, IsCompact c → (∀ᶠ (t : τ) in f, Set.MapsTo (ϕ t) s c) → ∀ {n : Set β}, IsOpen n → omegaLimit f ϕ s ⊆ n → ∀ᶠ (t : τ) in f, Set.MapsTo (ϕ t) s n | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Dynamics/OmegaLimit.lean#L252
 mathlib_imported_theorem | exists_continuous_sum_one_of_isOpen_isCompact | ∀ {X : Type v} [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : LocallyCompactSpace X] {n : ℕ} {t : Set X} {s : Fin n → Set X}, (∀ (i : Fin n), IsOpen (s i)) → IsCompact t → t ⊆ ⋃ i, s i → ∃ f, (∀ (i : Fin n), tsupport ⇑(f i) ⊆ s i) ∧ Set.EqOn (∑ i, ⇑(f i)) 1 t ∧ (∀ (i : Fin n) (x : X), (f i) x ∈ Set.Icc 0 1) ∧ ∀ (i : Fin n), HasCompactSupport ⇑(f i) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/PartitionOfUnity.lean#L638
 mathlib_imported_theorem | HasCompactMulSupport.continuous_extend_one | ∀ {α' : Type u_3} {β : Type u_4} [inst : TopologicalSpace α'] [inst_1 : One β] [inst_2 : T2Space α'] [inst_3 : TopologicalSpace β] {U : Set α'}, IsOpen U → ∀ {f : ↑U → β}, Continuous f → HasCompactMulSupport f → Continuous (Function.extend Subtype.val f 1) | https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/Support.lean#L259
+
+Normal reader output:
+{
+  "state": "unsupported-intake",
+  "reason": "Expected an implication or equivalence; no partial parse",
+  "incidenceAudit": {
+    "state": "finite-control-only",
+    "pattern": "m460",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/84a8ec212de1faa0018f9039da3f214156549f76/research/M460StoneRecovery.md",
+    "next": "In each countable block, require the same label to satisfy every observation in a given finite conjunction of whole-carrier containment and pseudoneighborhood tests.",
+    "control": {
+      "fixture": "research/BridgeIncidenceExamples/M460.json",
+      "actual": {
+        "status": "impossible",
+        "minimumSize": null
+      },
+      "proxy": null,
+      "eachSample": "optimal",
+      "sameWitnessInRow": "impossible",
+      "sampledWitnessMissesActual": [
+        "block-with-two-labels"
+      ]
+    }
+  }
+}
