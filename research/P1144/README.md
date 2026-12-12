@@ -18,6 +18,8 @@
   * **F · Exclude every admissible choice [OPEN].** An impossible unrestricted challenge is exact. [Lacunary shears](../P1144-splice-continuum.md) exclude two menus. The [planar fold](../P1144-fixed-cell-exclusion.md) excludes a continuum inference but violates target gluing.
   * **Positive branches [PROVED in writing under extra geometry].** [Scalar barriers](../P1144-ordered-barriers.md), [invariant scalar fibers and oriented complete flow boxes](../P1144-fiber-ordered-reconstruction.md) bypass arbitrary matching. The latter two allow initially unrestricted local approximants. [Temporal seams](../P1144-temporal-seams.md) give a separate restricted route.
 
+**New positive branch:** [Balanced translation-fiber splices](BalancedShears.md) proves local-to-global upper convergence for saturated, possibly time-dependent covers with local shear approximants in arbitrary finite fiber dimension. A [reformulation trace](BridgeShearTrace.json) distinguishes observation balance from duration balance. Arbitrary transverse motion and nonsaturated covers are still outside the proof.
+
 ## Composition register
 
 | Output | Input actually needed next | Result |

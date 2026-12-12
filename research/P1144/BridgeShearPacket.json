@@ -1,0 +1,26 @@
+{
+  "schema": "bridge-reformulation.v1",
+  "cases": [
+    {
+      "id": "P1144-duration-versus-moment-balance",
+      "mode": "quotient",
+      "objective": "decision",
+      "keep": ["time-on-A-eighths", "first-displacement-eighths"],
+      "candidates": [{"feature":"second-displacement-eighths","cost":1}],
+      "rows": [
+        {"id":"prefix-A","values":{"time-on-A-eighths":4,"first-displacement-eighths":4,"second-displacement-eighths":2},"decision":false},
+        {"id":"suffix-A","values":{"time-on-A-eighths":4,"first-displacement-eighths":4,"second-displacement-eighths":6},"decision":false},
+        {"id":"middle-A","values":{"time-on-A-eighths":4,"first-displacement-eighths":4,"second-displacement-eighths":4},"decision":true}
+      ]
+    },
+    {
+      "id": "P1144-recovery-cues",
+      "mode": "suggest",
+      "statement": "Recover compact graph fidelity for two shear references with one invariant transverse label. Duration alone forgets the displacement moments; preserving one observation does not preserve all the others.",
+      "signals": [
+        {"tag":"projection","source":"Take the total time in A and the displacement at the first marked label."},
+        {"tag":"indistinguishable-witnesses","source":"The prefix and middle schedules pass both projected tests but give different second moments."}
+      ]
+    }
+  ]
+}
