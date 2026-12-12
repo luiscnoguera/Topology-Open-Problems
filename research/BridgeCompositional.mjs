@@ -9,7 +9,7 @@ const nameRE = /^[A-Za-z][A-Za-z0-9_]*$/;
 const variableRE = /^\$[A-Za-z][A-Za-z0-9_]*$/;
 const reserved = /^BridgeWitness/;
 const bounded = (str,n) => typeof str==='string' && str.length<=n;
-function atom(text, vocab, variables=false) {
+export function atom(text, vocab, variables=false) {
   const m=atomRE.exec(text.trim());
   if(!m) throw Error('Expected one atomic predicate: '+text);
   const args=m[2].split(',').map(x=>x.trim()), sorts=vocab[m[1]];
@@ -281,9 +281,14 @@ function templatesChecked(templates,vocab){
 
 class ScopeError extends Error {}
 
-export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],frontierPredicates=[]}){
+export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],frontierPredicates=[]},inspect){
   if(!Array.isArray(cases)||!cases.length||cases.length>12)throw Error('Invalid case count');
   const rules=templatesChecked(templates,vocab);
+  const byHead=new Map();
+  for(const t of rules){
+    if(!byHead.has(t.out.pred)) byHead.set(t.out.pred,[]);
+    byHead.get(t.out.pred).push(t);
+  }
   return cases.map(({goal,premises,direction='forward',alternative=1})=>{
     goal=atom(goal.repr,vocab);
     premises=premises.map(a=>({...atom(a.repr,vocab),negative:a.negative===true}));
@@ -312,7 +317,7 @@ export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],fro
       if(visited.has(g.repr)) continue;
       visited.set(g.repr,g);
       if(known.has(g.repr)||denied.has(g.repr)) continue;
-      for(const t of rules.filter(t=>t.out.pred===g.pred)){
+      for(const t of byHead.get(g.pred)??[]){
         const env=new Map();
         if(!t.out.args.every((v,i)=>{
           if(!variableRE.test(v)) return v===g.args[i];
@@ -346,6 +351,7 @@ export function searchCases(cases,{vocabulary:vocab,templates,derivedOnly=[],fro
     }
     const outs=new Set([...instantiated.values()].map(r=>r.out));
     const askable=[...visited.keys()].filter(a=>a!==goal.repr&&!known.has(a)&&!denied.has(a)&&(!outs.has(a)||frontierPredicates.includes(visited.get(a).pred))&&!derivedOnly.includes(visited.get(a).pred));
+    if(inspect) return inspect({goal,premises,direction,alternative,known,denied,visited,askable,rules,instantiated});
     if(askable.length>12) return {direction,alternative,state:'search-limit',reason:'open-premise limit',goal:goal.repr};
     const facts=premises.map(p=>({atom:p.repr,status:p.negative?'refuted':'assumed',source:'Parsed input clause'}));
     const [result]=runScoped({cases:[{label:direction+' '+alternative,scope:'original-implication',goal:goal.repr,facts,askable}]},[...instantiated.values()]);

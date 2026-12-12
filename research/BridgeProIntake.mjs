@@ -112,7 +112,11 @@ export async function runProCohort(rows,{search=catalogueSearch,knowledge}={}){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const args=process.argv.slice(2),brief=args.includes('--summary');
-  if(args[0]==='--lean-goal'){
+  if(args[0]==='--explain'){
+    if(args.length!==2) throw Error('Expected one bridge-request.v1 file');
+    const {explain}=await import('./next/explain.mjs');
+    console.log(JSON.stringify(await explain(read(args[1])),null,2));
+  }else if(args[0]==='--lean-goal'){
     if(args.length!==2) throw Error('Usage: BridgeProIntake.mjs --lean-goal path/to/trusted-goals.lean');
     const {runBridgeGoalFile}=await import('./BridgeGoalSearch.mjs');
     const r=runBridgeGoalFile(args[1]);
