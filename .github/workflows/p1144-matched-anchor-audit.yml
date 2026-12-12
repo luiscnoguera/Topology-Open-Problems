@@ -1,0 +1,58 @@
+name: P1144 matched-anchor isolated audit
+on:
+  push:
+    branches: [research-p1144-matched-anchor]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact commit
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check standalone reversible kernels and axioms
+        run: |
+          set -euo pipefail
+          lean --version
+          for f in research/P1144MatchedAnchor.lean research/P1144SpliceCore.lean; do
+            lean -DwarningAsError=true "$f" | tee core-audit.txt
+            if grep -E 'sorryAx|declaration uses .sorry.' core-audit.txt; then exit 1; fi
+          done
+      - name: P1144 finite regressions
+        run: |
+          python research/verify_p1144_matched_anchor.py
+          python research/verify_p1144_splice_selection.py
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record exact commit
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch mathlib
+        run: |
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Audit P1144 research modules only
+        run: |
+          set -euo pipefail
+          for f in research/P1144TimeSeams.lean research/P1144FixedCells.lean research/P1144EndpointRelations.lean research/P1144SelectionMetrics.lean; do
+            lake env lean -DwarningAsError=true "$f" | tee metric-audit.txt
+            if grep -E 'sorryAx|declaration uses .sorry.' metric-audit.txt; then exit 1; fi
+          done
