@@ -1,0 +1,7 @@
+{
+  "schema": "bridge-request.v1",
+  "goal": "commonWitness(A,B)",
+  "premises": [
+    "eachWitness(A,B)"
+  ]
+}
