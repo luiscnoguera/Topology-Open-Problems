@@ -44,12 +44,14 @@ theorem patch_step_sound (p : L → X) (hs : Function.Surjective p)
   refine ⟨fun i => Rect X ℝ (V i) i.1.2,?_,?_⟩
   · intro i
     refine ⟨⟨V i,(hV i).1.1,(hV i).2.1,rfl⟩,?_⟩
+    change f ∈ Rect X ℝ (V i) i.1.2
     rw [← source_rect_eq p hs]
     exact (hV i).2.2
   · intro l
     obtain ⟨g,hg,hgF⟩ := hF l
     refine ⟨g,hg,?_⟩
     intro i hi
+    change g ∈ Rect X ℝ (V i) i.1.2
     rw [← source_rect_eq p hs]
     exact hgF i hi
 
@@ -68,13 +70,17 @@ theorem patch_step_complete (p : L → X) (hs : Function.Surjective p)
     exact ⟨hl _ (hV i),hx i,(heq i).symm ▸ (hR i).2⟩
   · intro l
     obtain ⟨g,hg,hgF⟩ := hF l
-    exact ⟨g,hg,fun i hi => (heq i).symm ▸ hgF i hi⟩
+    refine ⟨g,hg,?_⟩
+    intro i hi
+    change g ∈ SourceRect p (p ⁻¹' V i) i.1.2
+    rw [heq i]
+    exact hgF i hi
 
 theorem patch_step_discrete (p : L → X) [DiscreteTopology L]
     (hs : Function.Surjective p) (B : Set C(X,ℝ)) :
     PatchStep p B = D (Concrete X ℝ) B :=
   Subset.antisymm (patch_step_sound p hs B)
-    (patch_step_complete p hs (fun V hV => ⟨hV,isOpen_discrete _,isClosed_discrete _⟩) B)
+    (patch_step_complete p hs (fun _ hV => ⟨hV,isOpen_discrete _,isClosed_discrete _⟩) B)
 
 theorem patch_saturation_sound (p : L → X) (hs : Function.Surjective p)
     (B : Set C(X,ℝ)) :
@@ -86,7 +92,7 @@ theorem patch_saturation_sound (p : L → X) (hs : Function.Surjective p)
     exact step_mono _ _ h
   exact (patch_step_sound p hs _).trans (sat_prefixed _ hm B)
 
-def Packet (X : Type) := Finset (Set (Set X) × Set ℝ)
+abbrev Packet (X : Type) := Finset (Set (Set X) × Set ℝ)
 
 def Pass (f : C(X,ℝ)) (F : Packet X) : Prop :=
   ∀ t ∈ F, f ⁻¹' t.2 ∈ t.1
@@ -217,7 +223,7 @@ theorem P81_book : isTopology X ℝ = Natural (Concrete X ℝ) ↔
 theorem joint_pullback {P : Type} [TopologicalSpace P] (p : L → X)
     (hp : Continuous p) (F : P × X → ℝ) (hF : Continuous F) :
     Continuous (fun z : P × L => F (z.1,p z.2)) :=
-  hF.comp (continuous_fst.prod_mk (hp.comp continuous_snd))
+  hF.comp (continuous_fst.prodMk (hp.comp continuous_snd))
 
 omit [TopologicalSpace L] in
 theorem closed_image_hull {A B : Set X} (h : A ⊆ B) (hB : IsClosed B) :
@@ -229,6 +235,21 @@ theorem same_label_combine {M I : Type} (B : Set M) (r : I → Set M)
   obtain ⟨g,hg,hgr⟩ := h [a,b]
   exact ⟨g,hg,hgr a (by simp),hgr b (by simp)⟩
 
+omit [TopologicalSpace L] in
+theorem closure_monotone {A B : Set X} (h : A ⊆ B) :
+    closure A ⊆ closure B := closure_mono h
+
+theorem rectangle_open {U : Set L} {V : Set X}
+    (hU : IsOpen U) (hV : IsOpen V) :
+    IsOpen (U ×ˢ V) := hU.prod hV
+
+theorem joint_product {P : Type} [TopologicalSpace P] (p : L → X)
+    (hp : Continuous p) : Continuous (fun z : P × L => (z.1,p z.2)) :=
+  continuous_fst.prodMk (hp.comp continuous_snd)
+
+#print axioms closure_monotone
+#print axioms rectangle_open
+#print axioms joint_product
 #print axioms source_rect_eq
 #print axioms patch_step_mono
 #print axioms patch_step_sound

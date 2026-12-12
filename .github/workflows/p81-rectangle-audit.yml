@@ -41,7 +41,7 @@ jobs:
           python - <<'PY'
           import re
           s=open('p81-axioms.log').read()
-          for n in ['source_rect_eq','patch_step_mono','patch_step_sound','patch_step_complete','patch_step_discrete','patch_saturation_sound','isbell_open_certificate','isbell_open_iff_separates','natural_le_isbell','concordance_of_qrect','qrect_of_discrete','P81_book','joint_pullback','closed_image_hull','same_label_combine']:
+          for n in ['source_rect_eq','patch_step_mono','patch_step_sound','patch_step_complete','patch_step_discrete','patch_saturation_sound','isbell_open_certificate','isbell_open_iff_separates','natural_le_isbell','concordance_of_qrect','qrect_of_discrete','P81_book','joint_pullback','closed_image_hull','same_label_combine','closure_monotone','rectangle_open','joint_product']:
               m=re.search(r"'P81Rect\."+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
               assert m, n
               assert set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
