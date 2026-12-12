@@ -185,7 +185,7 @@ theorem propertyA_iff_tail (hinf : ∀ a n, ∃ k ∈ arm a, n ≤ k) :
         apply hk
         exact ⟨V a,hVU a,hcut a (Or.inr ⟨k,⟨hka,by omega⟩,rfl⟩),hVhit a⟩
     · intro x
-      have hsub : Sum.inl '' E ⊆ Sum.inl '' F :=
+      have hsub : (Sum.inl : ℕ → Sum ℕ A) '' E ⊆ Sum.inl '' F :=
         image_subset _ (fun _ hk => Or.inl hk)
       cases x with
       | inr a =>
