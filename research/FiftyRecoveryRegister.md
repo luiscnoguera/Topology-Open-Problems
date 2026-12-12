@@ -42,13 +42,13 @@ P48: one-hit transversals for closed traces of CP/normal Psi spaces; P50/P51: si
 | P68 | 19 Q10 | partial | Prior P68GenericPoint.md excludes all T1 targets; P68-totally-disconnected.md excludes totally disconnected targets; target T0 observation in new written proof | Decide existence among remaining non-T1 targets; no universal conclusion |
 | P69 | 19 Q11 | partial | Batch01: completion, closed-Q obstruction, Cantor selectors, hyperspace equivalence, game complement route | Construct non-F_sigma complement with k-cover game property in ZFC |
 | P70 | 20 Q12 | partial | Batch01: new written k-space/compact-parameter sequential compression gives metric-range harmonicity for k_omega; independent consonance/concordance conditions | Formalize compact-parameter joint continuity and sequential-topology bridge; inspect exact literature and classify derived closure |
-| P72 | 20 Q13 | statement-indexed | Manual construction search | Find example preserving harmonicity while violating point-countable type. |
-| P73 | 20 Q13 | statement-indexed | Manual construction search | Find example with failure of q-space condition. |
+| P72 | 20 Q13 | complete-written | Batch02: explicit sequential fan and independent non-k countable-support example; k_omega, connected wedge, direct coordinate and compact-product routes | Check exact FanRecovery audit and independent review; no priority claim |
+| P73 | 20 Q13 | complete-written | Batch02: same explicit ZFC witnesses, no q-point via closed discrete transversals | Check exact FanRecovery audit and independent review; no priority claim |
 | P74 | 20 Q14 | partial | Prior distinguishable-path detector; split-surjection card; extension via T0 quotients in FiftyRecoveryProofs.md | Assess original open-ended sufficient-conditions request; characterize remaining domain/target regimes. |
 | P77 | 20 Q16(2) | partial | Prior P77MetricConcordance.md: metric-domain real-target transfer using Jordan 2010 abstract and explicit external premise | Extend beyond metrizable domains and targets retracting onto R; check exact literature hypotheses |
-| P78 | 20 Q16(3) | statement-indexed | TargetRecovery candidate not compiled | Recover equality involving greatest splitting for arbitrary targets, not merely consonance. |
-| P79 | 20 Q17 | statement-indexed | Manual quotient representation | Identify intrinsic map condition without defining it by the desired conclusion. |
-| P80 | 20 Q17 | statement-indexed | Manual compact-covering route | Construct map with necessary and sufficient intrinsic property, not a circular condition. |
+| P78 | 20 Q16(3) | partial | Batch02: separate equalities, retract target, observational domain quotient, compact parameter family, target-blind obstruction | Recover all-target concordance in genuinely noncorecompact regime |
+| P79 | 20 Q17 | partial | Batch02: canonical compact presentations, closed function pullback, exact k_omega map subclass, biquotient obstruction, Hausdorff D-fixed-set certificate | Intrinsic class for all real-harmonic X including non-k/non-Hausdorff; quotient-only impossible |
+| P80 | 20 Q17 | partial | Batch02: Q-covering iff for completely regular X by literature, generic-point counterexample, real reflection, finite source observations | Real-observation Q-covering analog for unrestricted X; exact hypotheses on reflection/lifts |
 | P81 | 20 Q17 | statement-indexed | Manual quotient representation | Handle both splitting and admissibility/topology comparisons as required. |
 | P24 | 5 Q15 | statement-indexed | Manual local order route | Use compact subsets to control local base order without assuming first countability globally. |
 | P25 | 5 Q16 | statement-indexed | Known theorem not the requested proof | Construct elementary-submodel inverse system and compatible ordered surjections. |
@@ -78,3 +78,7 @@ Final source audit: [48991014102](https://github.com/luiscnoguera/Topology-Open-
 ## Continuation batch 01
 
 See [FiftyBatch01.md](FiftyBatch01.md). P84, P88, P89, P69, P70: five written routes each. P70 promising sufficient theorem; not yet promoted. Original cohort preserved separately in FiftyContinuationScope.json; P49 is control and P1001 additional. Exact repair audit b1415e11f582efe4d0b0eb9d482ac77165eb9add, run 48993128944, all 11 jobs successful (29 named reports), TargetRecovery job 150692039454, IsolatedLiftRecovery job 150692039383. Existing detector workflow triggered automatically on that initial repair push (48993128971); changed to manual dispatch before continuation to avoid repeating the 100 queries. No main changes.
+
+## Continuation batch 02
+
+See [FiftyBatch02.md](FiftyBatch02.md). P72/P73 complete written ZFC examples, exact formal audit pending; P78/P79/P80 partial. Five distinct routes per ID. Prior P70 scoped detector trace: run 48994201611, two actual supported subgoals recovered, three unsupported full targets; no 100-query replay. CompactParameterRecovery compiled at 3693d86, but its job 150695441876 failed the axiom parser because a named report was wrapped over multiple lines; the multiline matcher was corrected with unchanged allowlist and count. FanRecovery added to verify actual topology compact support and two obstructions. No main changes.

@@ -235,9 +235,15 @@
     "statement": "Is there a completely regular real-harmonic space not of point-countable type?",
     "premiseQuery": "completely regular real harmonic",
     "goalQuery": "not point countable type",
-    "status": "statement-indexed",
-    "route": "Manual construction search",
-    "firstMissing": "Find example preserving harmonicity while violating point-countable type."
+    "status": "complete-written",
+    "route": "Batch02: explicit sequential fan and independent non-k countable-support example; k_omega, connected wedge, direct coordinate and compact-product routes",
+    "firstMissing": "Check exact FanRecovery audit and independent review; no priority claim",
+    "continuation": {
+      "batch": 2,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch02.md",
+      "formal": "complete written; exact new bridge audit pending"
+    }
   },
   {
     "id": "P73",
@@ -245,9 +251,15 @@
     "statement": "Is there a completely regular real-harmonic space which is not a q-space?",
     "premiseQuery": "completely regular real harmonic",
     "goalQuery": "not q space",
-    "status": "statement-indexed",
-    "route": "Manual construction search",
-    "firstMissing": "Find example with failure of q-space condition."
+    "status": "complete-written",
+    "route": "Batch02: same explicit ZFC witnesses, no q-point via closed discrete transversals",
+    "firstMissing": "Check exact FanRecovery audit and independent review; no priority claim",
+    "continuation": {
+      "batch": 2,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch02.md",
+      "formal": "complete written; exact new bridge audit pending"
+    }
   },
   {
     "id": "P74",
@@ -275,9 +287,15 @@
     "statement": "For a given Z, find conditions on Y under which Z-harmonicity implies harmonicity.",
     "premiseQuery": "Z harmonicity given target",
     "goalQuery": "harmonicity domain conditions",
-    "status": "statement-indexed",
-    "route": "TargetRecovery candidate not compiled",
-    "firstMissing": "Recover equality involving greatest splitting for arbitrary targets, not merely consonance."
+    "status": "partial",
+    "route": "Batch02: separate equalities, retract target, observational domain quotient, compact parameter family, target-blind obstruction",
+    "firstMissing": "Recover all-target concordance in genuinely noncorecompact regime",
+    "continuation": {
+      "batch": 2,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch02.md",
+      "formal": "written, partial"
+    }
   },
   {
     "id": "P79",
@@ -285,9 +303,15 @@
     "statement": "Find a class Q of maps characterizing real-harmonic X by existence of a map Z to X in Q from a regular locally compact Z.",
     "premiseQuery": "regular locally compact source map",
     "goalQuery": "real harmonic quotient characterization",
-    "status": "statement-indexed",
-    "route": "Manual quotient representation",
-    "firstMissing": "Identify intrinsic map condition without defining it by the desired conclusion."
+    "status": "partial",
+    "route": "Batch02: canonical compact presentations, closed function pullback, exact k_omega map subclass, biquotient obstruction, Hausdorff D-fixed-set certificate",
+    "firstMissing": "Intrinsic class for all real-harmonic X including non-k/non-Hausdorff; quotient-only impossible",
+    "continuation": {
+      "batch": 2,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch02.md",
+      "formal": "written, partial"
+    }
   },
   {
     "id": "P80",
@@ -295,9 +319,15 @@
     "statement": "Find a class Q of maps characterizing real-consonant X by existence of a map Z to X in Q from a regular locally compact Z.",
     "premiseQuery": "regular locally compact source map",
     "goalQuery": "real consonant quotient characterization",
-    "status": "statement-indexed",
-    "route": "Manual compact-covering route",
-    "firstMissing": "Construct map with necessary and sufficient intrinsic property, not a circular condition."
+    "status": "partial",
+    "route": "Batch02: Q-covering iff for completely regular X by literature, generic-point counterexample, real reflection, finite source observations",
+    "firstMissing": "Real-observation Q-covering analog for unrestricted X; exact hypotheses on reflection/lifts",
+    "continuation": {
+      "batch": 2,
+      "routesAttempted": 5,
+      "evidence": "research/FiftyBatch02.md",
+      "formal": "written, partial"
+    }
   },
   {
     "id": "P81",
