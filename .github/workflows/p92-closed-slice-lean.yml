@@ -1,0 +1,36 @@
+name: P92 closed slice Lean recovery
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/ClosedSliceRecovery.lean','.github/workflows/p92-closed-slice-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/ClosedSliceRecovery.lean
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          for dep in P91P92WeakBases P92FiniteLiftCompression IsolatedLiftRecovery VariableRankRecovery CompactFiberStationarity BaireIncidenceRecovery VietorisFiberRecovery UpperRankRecovery; do
+            lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$dep.olean" "research/$dep.lean"
+          done
+          lake env lean -DwarningAsError=true research/ClosedSliceRecovery.lean | tee audit.log
+          python - <<'PY'
+          import re
+          expected=set("nested_slice_hits finite_hits_envelopes nested_finite_slice_envelopes finite_slice_envelopes synchronized_closed_windows".split())
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",open("audit.log").read())
+          assert len(rows)==len(expected),rows
+          assert {n for n,a in rows}=={"ClosedSliceRecovery."+n for n in expected},rows
+          for n,a in rows:
+              assert set(x.strip() for x in a.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"},(n,a)
+          print("EXACT SLICE AUDIT PASSED",len(rows))
+          PY
