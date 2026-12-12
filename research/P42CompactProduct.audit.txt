@@ -1,0 +1,20 @@
+Lean 4.19.0; Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+Local replay: lean -DwarningAsError=true research/P42CompactProduct.lean
+8cd22103eff2d7c4e2ec8020176035048508ececa53a1b264b068c799d5d1a28  research/P42CompactProduct.lean
+'P42CompactProduct.compact_vertical_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactProduct.lift_horizontal_iter' does not depend on any axioms
+'P42CompactProduct.lift_gated_box' does not depend on any axioms
+'P42CompactProduct.halfLevel_prod_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactProduct.halfLevel_retract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactProduct.halfLevel_prod_compact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactProduct.perfect_label_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P42CompactProduct.lift_packet_iter' does not depend on any axioms
+'P42CompactProduct.halfLevel_perfectOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Detector replay (two checks):
+bridge_search: verified direct candidate IsOpen.prod (rank 1)
+Try this: exact IsOpen.prod hA hB
+bridge_search: verified direct candidate LocallyFinite.preimage_continuous (rank 1)
+Try this: exact LocallyFinite.preimage_continuous h hf
+'open_product_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'locally_finite_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
