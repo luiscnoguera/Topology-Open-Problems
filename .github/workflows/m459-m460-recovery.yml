@@ -197,7 +197,7 @@ jobs:
           python3 - <<'PY'
           import re
           log = open('compression-audit.log').read()
-          names = ['cover_complement','common_closed_hit','countable_code','closed_tail','common_generator','simultaneous_collision_removal','common_kernel']
+          names = ['cover_complement','common_closed_hit','countable_code','closed_tail','common_generator','simultaneous_collision_removal','common_kernel','diagonal_row','positive_trace_recovery']
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name in names:
               pattern = r"'M460Compression\." + name + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
@@ -205,5 +205,5 @@ jobs:
               assert len(matches) == 1, (name, log)
               assert set(x.strip() for x in (matches[0].group(1) or '').split(',') if x.strip()) <= allowed
           assert 'sorryAx' not in log
-          print('All seven Compression declaration audits passed')
+          print('All nine Compression declaration audits passed')
           PY
