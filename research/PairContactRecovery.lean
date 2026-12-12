@@ -13,17 +13,19 @@ variable {Y : Type v} [TopologicalSpace Y] [T2Space Y]
 abbrev PairDomain (f : X → Y) := {p : X × X | f p.1 = f p.2}
 def pairMap (f : X → Y) (p : PairDomain f) : Y := f p.val.1
 
+omit [CompactSpace X] [T2Space X] [T2Space Y] in
 theorem pair_map_continuous (f : X → Y) (hf : Continuous f) :
     Continuous (pairMap f) := hf.comp (continuous_fst.comp continuous_subtype_val)
 
+omit [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace Y] [T2Space Y] in
 theorem pair_map_surjective (f : X → Y) (hs : Function.Surjective f) :
     Function.Surjective (pairMap f) := by
   intro y
   obtain ⟨x,hx⟩ := hs y
   exact ⟨⟨(x,x),rfl⟩,hx⟩
 
+omit [TopologicalSpace X] [CompactSpace X] [T2Space X] [TopologicalSpace Y] [T2Space Y] in
 /-- Exact joint contact formula for the actual pair fiber. -/
-omit [CompactSpace X] [T2Space X] [T2Space Y] in
 theorem pair_rectangle_image (f : X → Y) (U V : Set X) :
     pairMap f '' (Subtype.val ⁻¹' (U ×ˢ V) : Set (PairDomain f)) =
       (f '' U) ∩ (f '' V) := by
@@ -56,6 +58,7 @@ theorem pair_map_open (f : X → Y) (ho : IsOpenMap f) :
   rw [← he]
   exact hsub hz
 
+omit [T2Space X] in
 theorem pair_domain_compact (f : X → Y) (hf : Continuous f) :
     CompactSpace (PairDomain f) :=
   isCompact_iff_compactSpace.mp
@@ -102,8 +105,8 @@ theorem joint_rank_dominated (B : CountableWeakBase X) (f : X → Y)
     exact mem_iUnion₂.mpr ⟨p,hp,B.center _ _,B.center _ _⟩
   · exact joint_rank_stationary B f hf y r
 
-/-- Actual open complement descent and membership of the competitor. -/
 omit [CompactSpace X] [T2Space X] [T2Space Y] in
+/-- Actual open complement descent and membership of the competitor. -/
 theorem pair_exclusion_open (f : X → Y) (hf : Continuous f)
     (ho : IsOpenMap f) (A : Set (PairDomain f)) (hA : IsClosed A)
     (x : X) (p : PairDomain f) (he : pairMap f p = f x) (hp : p ∉ A) :
@@ -157,10 +160,10 @@ theorem residual_all_contacts (B : CountableWeakBase X)
   rw [hx] at hm
   exact hDO n hm
 
+omit [RegularSpace Y] [T2Space X] in
 /-- From all contacts on one fiber, recover distinct witnesses along
 every infinite binary branch. The disjoint CLOSED margins ensure that
 branch distinction survives the limit. -/
-omit [RegularSpace Y] in
 theorem tree_contact_injection (f : X → Y) (hf : Continuous f)
     (z : Y) (O : ℕ → Set X) (path : (ℕ → Bool) → ℕ → ℕ)
     (hnest : ∀ b n, closure (O (path b (n+1))) ⊆ closure (O (path b n)))
