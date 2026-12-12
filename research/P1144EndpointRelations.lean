@@ -42,6 +42,30 @@ theorem graph_fibers_unique (R : X → X → Prop) (time : X → T) (S : Set X)
   intro x hx y hy he
   exact sameTime x y (orderedPairs x hx y hy he.le) he
 
+/-- Every nondecreasing list of requested times has a coherent chain of
+choices. Adding a new requested time uses only factorization to the
+original terminal endpoint. -/
+theorem chain_of_schedule (R : X → X → Prop) (time : X → T)
+    (factor : ∀ {x y}, R x y → ∀ t ∈ Set.Icc (time x) (time y),
+      ∃ z, time z = t ∧ R x z ∧ R z y)
+    {a b : X} (hab : R a b) (schedule : ℕ → T)
+    (hfirst : schedule 0 = time a) (hm : Monotone schedule)
+    (hbound : ∀ n, schedule n ≤ time b) :
+    ∃ seq : ℕ → X, (∀ n, time (seq n) = schedule n) ∧
+      (∀ n, R (seq n) (seq (n+1))) ∧ seq 0 = a := by
+  classical
+  have pick (n : ℕ) (x : {x : X // time x = schedule n ∧ R x b}) :
+      ∃ y : {y : X // time y = schedule (n+1) ∧ R y b}, R x.val y.val := by
+    obtain ⟨z,hz,hxz,hzb⟩ := factor x.property.2 (schedule (n+1))
+      ⟨by rw [x.property.1]; exact hm (Nat.le_succ n), hbound (n+1)⟩
+    exact ⟨⟨z,hz,hzb⟩,hxz⟩
+  let seq : (n : ℕ) → {x : X // time x = schedule n ∧ R x b} :=
+    Nat.rec ⟨a,hfirst.symm,hab⟩ (fun n x => (pick n x).choose)
+  refine ⟨fun n => (seq n).val,fun n => (seq n).property.1,?_,rfl⟩
+  intro n
+  exact (pick n (seq n)).choose_spec
+
+#print axioms chain_of_schedule
 #print axioms reconstruct_interval
 #print axioms graph_fibers_unique
 end P1144Endpoints
