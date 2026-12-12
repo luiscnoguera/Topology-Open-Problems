@@ -20,6 +20,14 @@ For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of
 
 The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
 
+### Ranked endpoint retention in ordered compact carriers
+
+**Operation.** Keep compact intervals in a split linear order with one endpoint constrained to a right-closed, right-interpolating set at a chosen precision level. Require the whole real projection to lie in a decreasing open stage, with a strict width budget tending to zero. For a centered nonempty family, unbounded levels force a zero-width intersection in the target; bounded levels retain one level arbitrarily near the endpoint infimum, preserving its containment and budget. This returns a legal interval, not just a point in an ambient completion. Interior enlargement and compactness then provide the separate way-below approximation.
+
+| Transfer | Output and limitation |
+|---|---|
+| [P29: nested closed-cell containment](solved/P29/README.md) and [P18: split-order witnesses](solved/P18/README.md), together with Duke–Lutzer's published compact interval model → [P23](solved/P23/README.md) | A Scott domain for any dense Euclidean Gδ subset of the real line in the lower-limit topology. The rank-retention bridge is [verified in Lean](solved/P23/P23RankedSplit.lean). The construction of right-interpolating endpoint sets and the Scott topology bridge are written proofs. It does not imply arbitrary Gδ heredity of Scott-domain representability. |
+
 ## Solved or decided problems
 
 ### Our solutions
@@ -42,6 +50,8 @@ The proof reuses the distinction between one step and full closure illustrated b
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
 | [P56](solved/P56/README.md) — given-class test spaces | Exact characterization by mutual saturation and cofinal bad profiles, for both splitting and admissibility. Arbitrary fixed Y,Z; Lean book-level equivalence. |
 | [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. |
+
+| [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. |
 
 ### Solutions from the literature
 

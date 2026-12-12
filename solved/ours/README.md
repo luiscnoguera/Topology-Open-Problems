@@ -19,6 +19,8 @@
 | [P56 — given-class test spaces](../P56/README.md) | Necessary and sufficient certificate characterization, both splitting and admissibility | [Lean P56_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
 | [P57 — universal test spaces](../P57/README.md) | Necessary and sufficient rectangle and centered-filter characterization | [Lean P57_book](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48937090429); transfinite bound written |
 
+| [P23 — Scott domain for irrational Sorgenfrey line](../P23/README.md) | Affirmative in ZFC by ranked split intervals; complete written construction | [Endpoint-retention core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955) |
+
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
 ## Related conjectures resolved in the project

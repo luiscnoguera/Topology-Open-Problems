@@ -180,7 +180,8 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P19 | Q11(b) | Can a Souslin space have a dense Lindelöf off-diagonal subspace? | INTERNAL-FORMAL-PROOF-VERIFIED (negative); [proof](solved/P19/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | P22 | Q13 (second) | Souslin space hereditarily paracompact off the diagonal | Equivalent to existence of a Souslin tree (relative independence); published Proposition 4.3; [archive](solved/P22/README.md); partial Lean reconstruction CI 48446470147 |
-| P23–P25 | Q14–Q16 | Domain representation, compact subsets, Hahn–Mazurkiewicz | Partial reductions; literature audit pending |
+| P23 | Ch. 1, Q14, printed p.5 | Irrational Sorgenfrey line Scott-domain representable? | AFFIRMATIVE — [complete written construction](solved/P23/README.md), [exact endpoint-retention Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955); independent review pending |
+| P24–P25 | Q15–Q16 | Compact subsets and Hahn–Mazurkiewicz | Partial reductions; literature audit pending |
 | P26 | Q17 | Hereditary weak perfection of GO-spaces | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); [archive](solved/P26/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | P27–P29 | Q18–Q19 | Small diagonal, branch-space representations | Partial reductions; literature audit pending |
 | P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; published existence + verified reduction); [archive](solved/P30/README.md) |
@@ -465,3 +466,7 @@ The fixed-link intrinsic derivative inheritance lemma is false, not a remaining 
 ### Moving sections and relative transports
 
 [P1144, Sections 2–5](research/P1144-moving-sections.md) gives arbitrary-dimensional closure for local sequences with bounded clock increments per cylinder. It also proves the proposed degree obstruction impossible under the original local hypothesis and gives a counterexample to a fixed interface for specified local witnesses. [Q5.6](research/Ch49-SIPKP-plaque-transport.md) gives a simultaneous base and radius correction on compact regular bands using horizontal plaques for smooth Whitney strata. The induced link homeomorphism still requires a relative ambient extension. Both entries remain partial.
+
+
+## P23 — 2026-12-12
+Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all dense Euclidean G-delta subsets of R with lower-limit topology. [Proof and audit](solved/P23/README.md), [exact candidate 4602b11](https://github.com/luiscnoguera/Topology-Open-Problems/commit/4602b114d5f021d6b2c3e72e8e104d123b14340b), [CI 48940947955](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955). Five real-coordinate theorems audited, standard axioms only; Cantor grids, compact split intervals, continuity and homeomorphism written. No priority or independent review claim. P24–P25 not resolved by this result.
