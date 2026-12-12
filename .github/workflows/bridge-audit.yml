@@ -1,4 +1,4 @@
-name: P1144 fixed cells audit
+name: P1144 and SIPKP bridges
 on:
   push:
     branches: [ch49-p1144-general-next]
@@ -11,10 +11,12 @@ jobs:
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Audit fixed cell estimates
+      - name: Audit endpoint and pair bridges
         run: |
           lake update
           lake exe cache get
           set -o pipefail
-          lake env lean -DwarningAsError=true research/P1144FixedCells.lean | tee audit.log
-          if grep -E 'sorryAx|declaration uses .sorry.' audit.log; then exit 1; fi
+          for f in research/P1144EndpointRelations.lean research/SIPKPPairClutching.lean; do
+            lake env lean -DwarningAsError=true "$f" | tee bridge.log
+            if grep -E 'sorryAx|declaration uses .sorry.' bridge.log; then exit 1; fi
+          done

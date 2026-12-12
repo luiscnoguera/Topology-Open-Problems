@@ -81,4 +81,4 @@ The terminal degree test already follows from the local hypothesis for compact n
 
 ## 7. Verification boundary
 
-[P1144TimeSeams.lean]$P1144TimeSeams.lean$ checks the isolated-point consequence for countable closed residuals in complete metric spaces, the abstract elimination step, and the endpoint limit of a stationary bridge. The ambient composition, compact tests, graph gluing, and application of the collar theorem are written proofs. The novelty of the countable-projection consequence has not been independently established.
+[P1144TimeSeams.lean](P1144TimeSeams.lean) checks the isolated-point consequence for countable closed residuals in complete metric spaces, the abstract elimination step, and the endpoint limit of a stationary bridge. The ambient composition, compact tests, graph gluing, and application of the collar theorem are written proofs. The novelty of the countable-projection consequence has not been independently established.
