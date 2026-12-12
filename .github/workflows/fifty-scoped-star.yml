@@ -1,0 +1,25 @@
+name: Scoped star continuation query
+on:
+  push:
+    branches: [research-fifty-recovery-triangles]
+    paths: ['research/FiftyScopedStarContinuation.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scoped:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: f039e161c5c092927fab9f5154b41ff808fdf55d
+          path: detector
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C detector rev-parse HEAD
+          node research/FiftyScopedStarContinuation.mjs detector
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-star-trace
+          path: scoped-star-trace.json

@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+const root=resolve(process.argv[2]||'detector');
+const file=resolve(root,'research/BridgeDetector.mjs');
+const src=readFileSync(file,'utf8');
+const {detect,rules}=await import('data:text/javascript;base64,'+Buffer.from(src+'\nexport {detect,rules};').toString('base64'));
+const goal='property_a';
+const question='Countably paracompact almost-disjoint families of binary branches.';
+const chain=detect(question,goal);
+const catalog=resolve(root,'research/BookTheoremLibrary/catalog.py');
+const search=q=>{const r=spawnSync('python3',[catalog,q,'--limit','5'],{encoding:'utf8',maxBuffer:2**22});if(r.status!==0)throw Error(r.stderr||String(r.error));return r.stdout.trim().split('\n').filter(Boolean)};
+const q='binary branch Psi Q set normality countably paracompact property a closed discrete selector';
+const trace={id:'P41',fullGoal:'ZFC existence of normal discretely star-Lindelof space of uncountable extent',manualTranslation:'Conditional subgoal property_a for SAME normal binary-branch Psi space, after manual proof normal Psi implies countably paracompact. Existence under Q-set hypothesis is manual; original ZFC existential goal unsupported.',question,goal,chain,sources:rules.filter(r=>chain.route.includes(r.id)),query:q,catalogueHits:search(q),recovery:'Take countable dense tree nodes as D in property(a); resulting closed discrete selector is countable and star covers. Arm set closed discrete uncountable. This only applies under existence of uncountable Q-set.'};
+console.log('SCOPED '+JSON.stringify(trace));
+writeFileSync('scoped-star-trace.json',JSON.stringify(trace,null,2)+'\n');
