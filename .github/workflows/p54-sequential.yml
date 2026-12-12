@@ -1,0 +1,37 @@
+name: Sequential splitting transfer
+on:
+  push:
+    branches: [research-sequential-harmonic-transfer]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact SHA and audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          lake update
+          lake exe cache get
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > dep1.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P53RectangularClosure.olean solved/P53/P53RectangularClosure.lean > dep2.log
+          git hash-object research/P54SequentialTransfer.lean
+          lake env lean -DwarningAsError=true research/P54SequentialTransfer.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          for name in "countable_fip rectangular_to_seq seq_to_rectangular natural_closed_iff_local_sequences local_to_compact compact_to_local natural_closed_iff_compact_sequences".split():
+              m=re.search(r"'SequentialTransfer\."+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m, name
+              assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
+          print("All seven sequential-transfer declarations audited.")
+          PY
