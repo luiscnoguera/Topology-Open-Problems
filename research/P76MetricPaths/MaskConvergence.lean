@@ -192,6 +192,78 @@ theorem sequential_masking (hk : CompactClopenDetection X)
   exact hH.2.1 _ (hN n (by omega)).2 _ ((hV n).inter (hC n).1)
     (fun x hx => ⟨hx.1,hx.2.2 n (by omega)⟩)
 
+/-- The increasing finite recuts converge in Scott, with no assumption on
+the topology of the lattice of opens. -/
+theorem recuts_converge (W : Set X) (hW : IsOpen W)
+    (E : ℕ → Set X) (hE : ∀ n, IsOpen (E n)) :
+    ScottConverges (fun n => W ∩ P76RegionalEscape.running E n)
+      (W ∩ ⋃ n, E n) := by
+  classical
+  intro H hH hgood
+  let V : ℕ → Set X := fun n => W ∩ P76RegionalEscape.running E n
+  have hVo (n : ℕ) : IsOpen (V n) := hW.inter (running_open E hE n)
+  have hUnion : ⋃₀ (range V) = W ∩ ⋃ n, E n := by
+    ext x
+    constructor
+    · rintro ⟨G,⟨n,rfl⟩,hx⟩
+      refine ⟨hx.1,?_⟩
+      have hr (n : ℕ) : P76RegionalEscape.running E n ⊆ ⋃ n, E n := by
+        induction n with
+        | zero => exact empty_subset _
+        | succ n ih => exact union_subset ih (subset_iUnion E n)
+      exact hr n hx.2
+    · intro hx
+      obtain ⟨n,hn⟩ := mem_iUnion.mp hx.2
+      exact mem_sUnion.mpr ⟨V (n+1),⟨n+1,rfl⟩,hx.1,running_contains E n hn⟩
+  obtain ⟨F,hF,hFH⟩ := hH.2.2 (range V)
+    (by rintro G ⟨n,rfl⟩; exact hVo n) (hUnion.symm ▸ hgood)
+  have hp (G : F) : ∃ n : ℕ, V n = G.val := hF G.val G.property
+  choose r hr using hp
+  let m := F.attach.sup r
+  refine ⟨m,?_⟩
+  intro n hn
+  apply hH.2.1 _ hFH _ (hVo n)
+  intro x hx
+  obtain ⟨G,hGF,hxG⟩ := mem_sUnion.mp hx
+  let g : F := ⟨G,hGF⟩
+  have hh : x ∈ V (r g) := by rw [hr g]; exact hxG
+  exact ⟨hh.1,running_mono E ((Finset.le_sup (f := r) (Finset.mem_attach F g)).trans hn) hh.2⟩
+
+/-- The exact fixed-anchor replacement for Eω when the actual masks
+converge to an admissible clopen. E1 is used only once, on the closed
+part not covered by the recuts. -/
+theorem regional_convergent_masks (hk : CompactClopenDetection X)
+    (H : Set (Set X)) (hH : CompactFamily H)
+    (F A W : Set X)
+    (h1 : ∀ Q : Set X, IsClosed Q → Q ⊆ F → Disjoint Q (Hull A) →
+      ∃ B : Set X, Mask A B ∧ Disjoint Q B)
+    (hW : W ∈ Robust H A) (hWF : closure W ⊆ F)
+    (E C : ℕ → Set X) (hE : ∀ n, IsOpen (E n))
+    (hcov : closure W ∩ Hull A ⊆ ⋃ n, E n)
+    (hC : ∀ n, Mask A (C n)) (D : Set X) (hD : Mask A D)
+    (hc : MaskConverges C D) :
+    ∃ N : ℕ, ∀ n ≥ N, (W ∩ P76RegionalEscape.running E n) ∩ C n ∈ H := by
+  let Q := closure W \\ ⋃ n, E n
+  have hQd : Disjoint Q (Hull A) := by
+    apply Set.disjoint_left.mpr
+    intro x hx hs
+    exact hx.2 (hcov ⟨hx.1,hs⟩)
+  obtain ⟨B,hB,hQB⟩ := h1 Q (isClosed_closure.sdiff (isOpen_iUnion hE))
+    (diff_subset.trans hWF) hQd
+  have hmask : Mask A (B ∩ D) :=
+    ⟨hB.1.inter hD.1,hB.2.1.inter hD.2.1,subset_inter hB.2.2 hD.2.2⟩
+  have hgood : (W ∩ ⋃ n, E n) ∩ D ∈ H := by
+    apply hH.2.1 _ (hW.2 (B ∩ D) hmask) _
+      ((hW.1.inter (isOpen_iUnion hE)).inter hD.1)
+    intro x hx
+    refine ⟨⟨hx.1,?_⟩,hx.2.2⟩
+    by_contra hn
+    exact Set.disjoint_left.mp hQB ⟨subset_closure hx.1,hn⟩ hx.2.1
+  exact sequential_masking hk H hH _ C _ D
+    (fun n => hW.1.inter (running_open E hE n)) (hW.1.inter (isOpen_iUnion hE))
+    (fun n => ⟨(hC n).1,(hC n).2.1⟩) ⟨hD.1,hD.2.1⟩
+    (recuts_converge W hW.1 E hE) hc hgood
+
 /-- An abstract product is sequential if every sequentially closed subset of
 open/clopen pairs is closed, expressed with the exact neighbourhood bases.
 No Scott test H occurs in this structural hypothesis. -/
@@ -293,6 +365,8 @@ theorem sequential_consonant (hk : CompactClopenDetection X)
 #print axioms tail_mono
 #print axioms tail_union
 #print axioms sequential_masking
+#print axioms recuts_converge
+#print axioms regional_convergent_masks
 #print axioms sequential_activation
 #print axioms core_regional_thinning
 #print axioms sequential_consonant
