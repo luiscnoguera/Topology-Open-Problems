@@ -38,7 +38,7 @@ jobs:
           python3 - <<'PY'
           import re
           s = open("p84-address-audit.log").read()
-          names = ["address_continuous", "address_closed", "address_presentation", "addresses_of_closed_map", "escaping_rows", "finite_observation_survives"]
+          names = ["address_continuous", "address_closed", "address_presentation", "addresses_of_closed_map", "escaping_rows", "finite_observation_survives", "hull_row", "hull_idempotent"]
           for name in names:
               m = re.search(r"'P84HilbertAddresses\." + name + r"' depends on axioms:\s*\[([^\]]*)\]", s)
               assert m is not None, name
