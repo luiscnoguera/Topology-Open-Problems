@@ -73,10 +73,18 @@ m144	project	m144	../../solved/m144/README.md	Affirmative in ZFC in the upward W
 m177	external	m177	../../solved/m177/README.md	Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv).
 m179	external	m179	../../solved/m179/README.md	Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable.
 m218	external	m218	../../solved/m218/README.md	Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6.
+m227	external	m227	../../solved/m227/README.md	Ch. 9 Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2.
 m230	external	m230	../../solved/m230/README.md	Independent for sets of reals, relative to ZFC consistency. S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1.
 m231	external	m231	../../solved/m231/README.md	Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.
 m234	external	m234	../../solved/m234/README.md	Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
 m235	external	m235	../../solved/m235/README.md	Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
+m239	project	m239	../../solved/m239/README.md	Ch. 9 Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product.
+m240	project	m240	../../solved/m240/README.md	Ch. 9 Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239.
+m241	external	m241	../../solved/m241/README.md	Ch. 9 Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy.
+m244	project	m244	../../solved/m244/README.md	Ch. 9 Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH.
+m295	project	m295	../../solved/m295/README.md	Ch. 9 Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group.
+m296	project	m296	../../solved/m296/README.md	Ch. 9 Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model.
+m298	project	m298	../../solved/m298/README.md	Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests.
 m299	external	m299	../../solved/m299/README.md	Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 m300	project	m300	../../solved/m300/README.md	Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited.
 m302	external		https://arxiv.org/abs/1208.5424	The book gives p ≤ p_p ≤ t; Malliaris–Shelah prove p=t, hence p_p=t.

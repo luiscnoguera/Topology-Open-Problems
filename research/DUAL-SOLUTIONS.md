@@ -26,3 +26,10 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 
 - [m300](../solved/m300/README.md) · Machura–Shelah–Tsaban explicitly settle Problem 11.2. The project constructs the refinement with successive fresh generic selectors and shows the upper bound using a Fubini square.
 - [m421](../solved/m421/README.md) · Malykhin's positive consistency example and the Hrušák–Ramos-García negative model precede our argument. We give the positive side via simultaneous closure tests on Boolean functions using the Galvin–Miller block method.
+
+### Chapter 9 · Products, unions and integer groups
+
+- [m239](../solved/m239/README.md) and [m240](../solved/m240/README.md). Miller–Tsaban–Zdomskyy, Theorems 3.2 and 4.2, give the published examples. The project replaces the perfect tree by a single chain of almost extensions, with arbitrary finite edits.
+- [m244](../solved/m244/README.md). Zdomskyy's Miller-model theorem supplies the positive product input. The project includes an explicit mixed-pair ω-cover obstruction in the opposite model. The published Theorem 4.2 also implies this failure.
+- [m295](../solved/m295/README.md) and [m296](../solved/m296/README.md). Weiss, Theorems 2 and 9. Alternative proofs use a closed prefix-coded rectangle and almost disjoint integer supports, respectively. The latter keeps Weiss's model and scale strategy.
+- [m298](../solved/m298/README.md). Brendle's CH theorem and Miller's perfect-tree proof provide the set-level antecedent. Our rectangle selection controls all bounded integer expressions jointly. The book itself points to the weaker open consequence of m231. No priority claim.

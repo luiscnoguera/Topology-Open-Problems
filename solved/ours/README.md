@@ -60,6 +60,12 @@
 | [m141](../m141/README.md) | Negative: finite-valued USC image of an LΣ(≤ω) compactum need not belong to LΣ(≤ω) | [Two Lean kernels and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904); written geometry and credited Avilés–Krupski dependency. |
 | [m142](../m142/README.md) | Negative: compact metrizable-valued USC images; the same three-point counterexample | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m144](../m144/README.md) | Affirmative upward absoluteness via finite closed cores and well-founded trees; dense metrizability corollary | [Two Lean kernels and one focused detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217); forcing argument written. |
+| [m239](../m239/README.md) | Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. | [Written + Lean core](../../research/Selection-audit.md) |
+| [m240](../m240/README.md) | Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. | [Written + Lean core](../../research/Selection-audit.md) |
+| [m244](../m244/README.md) | Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH. | [Written + Lean core](../../research/Selection-audit.md) |
+| [m295](../m295/README.md) | Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group. | [Written + Lean core](../../research/Selection-audit.md) |
+| [m296](../m296/README.md) | Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model. | Written |
+| [m298](../m298/README.md) | Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. | Written |
 | [m300](../m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. | Written |
 | [m421](../m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. | [Lean core](../m421/Blocks.lean) |
 | [m1411](../m1411/README.md) | Negative in ZFC for both AM and AD, one countable abelian group; credited van Douwen input | [Four Lean declarations, replay job](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |

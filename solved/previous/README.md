@@ -27,6 +27,8 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m101](https://doi.org/10.1016/j.topol.2010.04.010), Ch. 4 Q15 — meta-Lindelöfness: Affirmative in ZFC: the paracompactness result yields this separate clause.
 
+- [m227](../m227/README.md) — Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2.
+- [m241](../m241/README.md) — Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy.
 - [m299](../m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 - [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
 

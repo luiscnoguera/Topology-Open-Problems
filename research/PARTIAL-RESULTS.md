@@ -160,3 +160,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [m1602](M1602-Rank.md) — all fixed-rank representation and twisted homology tests stabilize uniformly. The unrestricted sequence question remains open here.
 
 - [P25 / m24](P25-FiniteWalks.md) · Finite walks with uniform alternation bounds recover a connected order directly. Simultaneous bounds under elementary projections remain open.
+
+- [Chapter 9 m245 and m270](Selection-audit.md) · CH obstruction to Borel additivity and negative answers to the five τ-source clauses only. Both marginals remain pending.

@@ -641,3 +641,14 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 - [m421](solved/m421/README.md) — Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
 - [m423](solved/m423/README.md) — Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
 - [m505](solved/m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
+
+## Chapter 9 · Selection principles
+
+- [m227](solved/m227/README.md) — Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2.
+- [m239](solved/m239/README.md) — Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product.
+- [m240](solved/m240/README.md) — Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239.
+- [m241](solved/m241/README.md) — Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy.
+- [m244](solved/m244/README.md) — Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH.
+- [m295](solved/m295/README.md) — Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group.
+- [m296](solved/m296/README.md) — Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model.
+- [m298](solved/m298/README.md) — Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests.

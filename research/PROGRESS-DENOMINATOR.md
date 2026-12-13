@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 86 |
-| External only (no project answer counted) | 57 |
-| Not yet classified as resolved here | 1,470 |
+| Project, including credited transfers and derived answers | 92 |
+| External only (no project answer counted) | 59 |
+| Not yet classified as resolved here | 1,462 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -106,3 +106,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 69 Q10, Q12 and Q13 (m1603, m1605 and m1606) bring the ledger to 84 project + 54 external = 138 distinct, with 1,475 [remaining](pending-inventory/remaining.tsv). The current download has SHA-256 6c33cab95e4aac521f9429bf936f97704e01dfa843f1fbb55d664f37f9f8748c. The index builder accepts both snapshots.
 
 - Chapters 9, 23 and 29 add m300 and m421 as project proofs and m299, m423 and m505 as external answers. Now 86 + 57 = 143, with 1,470 remaining. P25 (m24) remains partial.
+
+- Chapter 9 adds six project answers (m239, m240, m244, m295, m296, m298) and two external (m227, m241). Total 92 + 59 = 151 with 1,462 remaining. m227 is only setting (j), individually numbered in the draft. m245 and m270 remain pending.
