@@ -1,0 +1,5 @@
+# Closure pass v — universality at the Cantor threshold and above the continuum
+
+Base 03d6f13e23d0ee460057bca0835ac6311a088b33. Rechecked the exact chapter 63 Q2.1–2.5 on draft p.678. [m1472–m1473](M1472-M1473-Transfer.md) proves the padding transfer for all infinite mu and the countable Kolmogorov-quotient obstruction. [m1475](M1475-Metric-Cardinals.md) generalizes the m1474 hereditary partition to completely metrizable spaces of weight lambda and size 2^lambda, with a ZFC example above c and a cofinite obstruction at every infinite cardinal. All are written project subcase proofs with classical inputs credited. Previous relevant Lean kernels do not constitute a new audit. No full classification of arbitrary spaces or arbitrary orders claimed; m1471 remains open here. No change to the ledger (76 project, 57 external). P25 paused.
+
+Next change families rather than infer universal order realizability merely from powerset inclusion. In particular, a P(kappa) suborder has size 2^kappa but is not automatically universal for all posets of that size. Seek an exact yes/no statement with a short rigorous proof and independent replay.

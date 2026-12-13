@@ -83,6 +83,10 @@
 
 ### Complete variants of questions (not counted as full numbered resolutions)
 
+- [m1472–m1473 — universal-order transfer and quotient obstruction](../../research/M1472-M1473-Transfer.md): project written proofs for the specified classes, not full classifications; no fresh Lean audit.
+- [m1475 — hereditary representation at larger metric cardinals](../../research/M1475-Metric-Cardinals.md): project written extension for completely metrizable spaces of weight lambda and cardinality 2^lambda; not the full arbitrary-space question.
+
+
 - [m1477 — exact unrestricted and countable cases](../m1477/README.md): Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Four audited Lean kernels and automatic independent replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). Original project proof; not external-only and not counted twice or as a complete arbitrary-cardinal classification.
 
 [P1008 vector-space variant](../derived/P1008Vector/README.md): negative proof verified in Lean. Original left-invariant group question remains unresolved here.

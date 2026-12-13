@@ -148,3 +148,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass t](next-closures-20261213t.md): m1477 unrestricted minimum five and countable minimum three, integrated under Our solutions as exact answers to clauses, without counting the arbitrary-cardinal marginal. Four audited Lean kernels plus automatic replay.
 
 - [Pass u](next-closures-20261213u.md): m1474 integrated as a structural answer; local powerset orders and Cantor-free cofinality > c. Other universality questions and uncountable m1477 not inferred.
+
+- [Pass v](next-closures-20261213v.md): m1472–m1473 padding transfer and quotient obstruction; m1475 higher-cardinal completely metrizable subclass. Written project proofs, no fresh Lean audit; no full marginal added.

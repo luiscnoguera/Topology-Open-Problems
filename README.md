@@ -89,6 +89,8 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 ### Exact project answers to individual clauses (not counted as full numbered resolutions)
 
+Additional project subcase proofs (not counted): [m1472–m1473, universality transfer and quotient obstruction](research/M1472-M1473-Transfer.md); [m1475, higher-cardinal metric representation](research/M1475-Metric-Cardinals.md).
+
 | Book question | Proved result |
 |---|---|
 | [m1477](solved/m1477/README.md) — Ch. 63 Q2.7, bottleneck cross sections | Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). |
