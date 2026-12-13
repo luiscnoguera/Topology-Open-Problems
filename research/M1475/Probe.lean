@@ -1,7 +1,7 @@
 import Mathlib
 open Set Topology
 theorem graphClosureExclusion {X : Type*} [TopologicalSpace X]
-    (R U : Set X) (h : R ⊆ Uᶜ) (hU : IsOpen U) :
-    closure R ⊆ Uᶜ := by
-  show_term bridge_discover
+    (R B : Set X) (h : R ⊆ B) (hB : IsClosed B) :
+    closure R ⊆ B := by
+  show_term bridge_frontier [closure_minimal]
 #print axioms graphClosureExclusion
