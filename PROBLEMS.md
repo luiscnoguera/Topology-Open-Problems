@@ -124,8 +124,8 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P74 | 20 | 14 | Z-harmonic implies consonant | INTERNAL-FORMAL-PROOF-VERIFIED — for all domains iff Z contains a Sierpiński subspace. Additional equivalence for domains with a point having only the whole space as open neighborhood. [Proof](solved/P74/README.md) |
 | P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
 | P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — complete clopen-basis-domain family, targets precisely nonindiscrete for universal detection (Q witness external); Sierpinski targets work for unrestricted domains, R for completely regular domains (published); [proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/P76Clopen.md), CI 48615372454 |
-| P77 | 20 | 16(2) | Z-concordant implies concordant | PARTIAL — complete metric-domain characterization for R and targets having R as continuous retract; [proof](solved/derived/RelationalCertificates/P77MetricConcordance.md) |
-| P78 | 20 | 16(3) | Z-harmonic implies harmonic | EXAMINED — unknown |
+| P77 | 20 | 16(2) | Z-concordant implies concordant | INTERNAL-FORMAL-PROOF-VERIFIED — Corecompactness under Z-concordance. Exact fixed-target criterion including the vacuous case. [Proof](solved/P77-P78/README.md) |
+| P78 | 20 | 16(3) | Z-harmonic implies harmonic | INTERNAL-FORMAL-PROOF-VERIFIED — A basis of compact neighborhoods under Z-harmonicity. Exact fixed-target criterion including the vacuous case. [Proof](solved/P77-P78/README.md) |
 | P79 | 20 | 17 harmonic | Map characterization from regular locally compact source | EXAMINED — unknown |
 | P80 | 20 | 17 consonant | Map characterization from regular locally compact source | PARTIAL — real-consonant iff consonant on completely regular spaces; Q-covering bridge |
 | P81 | 20 | 17 concordant | Map characterization from regular locally compact source | EXAMINED — unknown |

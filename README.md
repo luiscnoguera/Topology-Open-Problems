@@ -32,6 +32,8 @@ On the m460 auxiliary goal, automatic selection recovered the proof once the pre
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
 | [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. |
 | [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. |
+| [P77 — concordance](solved/P77-P78/README.md) | For a Z-concordant domain, concordance is equivalent to corecompactness. |
+| [P78 — harmonicity](solved/P77-P78/README.md) | For a Z-harmonic domain, harmonicity is equivalent to having a basis of compact neighborhoods at every point. |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
@@ -123,7 +125,6 @@ These results settle a family of cases or a related question, not the full numbe
 | [P76 — domains with a clopen base](solved/derived/RelationalCertificates/P76Clopen.md) | The targets that detect consonance throughout this family are exactly the non-indiscrete spaces |
 | [P28 — finite sums of ordinal blocks and their duals](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Exactly 2, ω, and ω* are excluded; a singleton uses the empty tree |
 | [P76 — completely regular domains and targets with a path with distinguishable endpoints](solved/derived/RelationalCertificates/P76ScalarMasks.md) | Z-consonance is equivalent to consonance when the target admits a path with topologically distinguishable endpoints |
-| [P77 — concordance on metrizable domains](solved/derived/RelationalCertificates/P77MetricConcordance.md) | ℝ-concordance, local compactness, and concordance are equivalent (Jordan, 2010, and corecompactness) |
 | [P1010 — equality conjecture](solved/derived/P1010Equality/README.md) | Exact counterexample: λ = 1 and Λ = 15/14. The general comparison question remains open here |
 | [P365 — common quotient](research/ch16-common-quotient-and-P28-cofinal.md) | If a product of compact Hausdorff spaces is perfect, every common Hausdorff quotient of its factors is metrizable |
 | [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-plaque-transport.md) | Relative base and radius correction for smooth Whitney strata on regular bands. [Fixed-link derivative inheritance fails](research/Ch49-SIPKP-link-obstruction.md). Relative ambient extension on the links remains open. |
