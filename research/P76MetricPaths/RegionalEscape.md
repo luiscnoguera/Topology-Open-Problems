@@ -91,6 +91,24 @@ For discrete 2, C_2 is exactly the previous constant-clopen criterion. For any n
 
 The cofinal enlargement can be stated in terms of label containment q[A0]⊆q[A] instead of A0⊆A; replacing A by A∪A0 preserves the labels and hence the same geometry. This permits compact lifts of enlarged label sets without choosing an arbitrary union of infinitely many compact witnesses.
 
+
+### Functional-region refinement: zero-set escape suffices
+
+For completely regular Y, the proof can be weakened further: it only needs closed regions cut out by real continuous functions. A zero-set means f^{-1}(0) for continuous f:Y→[0,1], and a cozero set is its complement. Zero-sets are closed under finite unions and intersections, and countable intersections (take a uniformly convergent weighted sum of bounded nonnegative defining functions); hence countable unions of cozero sets are cozero. No normality axiom is needed.
+
+Replace (RCE) by: for each zero-set F and compact A0 there is a compact A⊇A0 with F∩Hull A Lindelöf and Eω holding only for sequences of ZERO-SETS D_n⊆F disjoint from Hull A. Equivalently, require local projected zero-set separation (E1 restricted to zero-sets) plus the same relative countable mask refinement E2, since F\C_n is a zero-set whenever C_n is clopen.
+
+The actual Scott family now uses a zero-set support instead of the entire closure:
+
+    J_z={G open: ∃ W∈P_A, ∃ zero-set D,
+                   W⊆D⊆F∩G}.
+
+Here D is not assumed compact. Given an open cover of G∈J_z, use complete regularity to cover D∩Hull A by cozero sets E_n with zero-set supports Q_n contained in selected cover members: for each point x of a chosen cover member G_i, take a continuous f:Y→[0,1] with f(x)=1, f=0 outside G_i, and E={f>1/2}, Q={f≥1/2}. Select countably many by Lindelöfness of the closed subset D∩Hull A.
+
+Repeat the thinning argument using D_0=D\⋃E_n (a zero-set) and D_{n+1}=F\C_n (zero-sets). The common mask proves some W'=W∩⋃_{j<n}E_j∈P_A. The new support D'=D∩⋃_{j<n}Q_j is a zero-set with W'⊆D'⊆F∩⋃G_{i(j)}. Thus J_z is Scott-open and contained in P_A. To activate at U, cover U by cozero neighbourhoods with zero-set supports in U, select finitely many with union W∈H, and fix F as the union of their zero-set supports. Then choose A0 by constant-clopen compression and enlarge by the functional version of (RCE). Now U∈J_z and trace_recover applies as before.
+
+This is a genuine weakening of which closed sets need to be controlled, not a new proof of the final compact recovery. It shows that on completely regular domains, separation of projected zero-sets (and countable joint refinement relative to the region) is enough; the code need not be globally z-closed or closed. The zero-set refinement is a written mathematical extension; the present Lean module formalizes the closed-region version, not this functional subcase.
+
 ## 5. Controls from the previous counterexample
 
 For the interval example in TraceCounterexample.md, if A is robust for the fixed top test then ∞∈q[A]: otherwise use the mask with its finite label image. For every such anchor choose n outside its finite labels. D_n×{1} is closed, disjoint from S_A, and its image D_n has ∞ in its closure. Thus E1 fails for F=Y' at EVERY robust anchor. The local condition forbids exactly this block escape; no new counterexample is needed.
