@@ -1,0 +1,106 @@
+P84 (draft marginal 83): closed maps with countable fibers
+A direct ZFC proof for countable targets, and a more general case
+Research note for Luis Noguera
+
+Scope. The book asks whether every continuous closed surjective sigma-compact
+map from a metric space can be replaced by a continuous closed countable-to-one
+surjection from some metric space. The following theorem does not require the
+target to be first countable. It does not settle P84 at full scope.
+
+Theorem. Let f:M -> Y be a continuous closed surjection from a metric space to
+a Hausdorff space, with sigma-compact fibers. Suppose that the points with
+noncompact fiber lie in a closed subset B of Y which is a countable union of
+subsets closed and discrete in Y. Then there is a continuous closed
+countable-to-one surjection from a metric space onto Y. In particular this
+holds when Y is countable, by taking B=Y. When Y is countable the new metric
+source is separable: it is itself countable.
+
+1. An ultrametric source can be assumed. For each n take a locally finite
+closed cover (D[n,i])_i of M of mesh <= 2^(-n), using metric paracompactness and
+shrinking. Code a point x by a sequence (i_n) with x in every D[n,i_n].
+The set of codes that occur, with the topology inherited from the product of
+the discrete index sets, is ultrametrizable. The shrinking mesh makes x
+unique and the map code -> x continuous. Its fiber is a product of finite
+nonempty sets. If x_j -> x and each x_j is the image of a code in a fixed
+closed set of codes, local finiteness at x permits diagonal extraction of
+a subsequence with each coordinate eventually constant. Each limiting
+closed cover member contains x. Thus the limit is a code of x in the given
+closed set. This proves that the coding map is perfect. Its composition
+with f is closed, and inverse images of compact sets under a perfect map
+are compact. Thus the fiber hypotheses persist. Rename the source M.
+
+2. Partition each F_y=f^(-1)(y), y in B, into countably many nonempty compact
+pieces with only finitely many of diameter at least epsilon, for every
+epsilon>0. Write F_y as an increasing union of compact sets K_n. Partition
+each K_n minus K_(n-1) into compact clopen cylinders relative to K_n by
+the first sufficiently fine ball that avoids K_(n-1). Use nested partitions
+of K_n into clopen ultrametric balls of mesh tending to 0, starting with
+mesh smaller than 2^(-n) and, if necessary, a prescribed bound for this
+fiber. Every fixed scale has finitely many cells by compactness of K_n.
+Each point outside K_(n-1) has positive distance from it. Therefore every
+point is assigned, the pieces are disjoint, and only finitely many pieces
+in each difference have diameter >= epsilon. Only finitely many stages
+can contribute such a piece. If y is in the m-th closed discrete layer
+for the first time, use the extra bound 2^(-m).
+
+3. On M minus E, where E=f^(-1)(B), partition the open complement into
+clopen-in-M pieces P such that their diameters tend to zero on approach
+to E. Explicitly, at x outside E, choose the first ball of the nested
+dyadic ultrametric partitions whose mesh is smaller than d(x,E)/2.
+This stopping rule is constant on any selected ball: all points in it
+have the same distance to E by the ultrametric inequality, and share the
+same ancestors. If E is empty use a single piece M. Now partition each
+fiber over Y minus B using its intersections with these P. Such a fiber
+is compact, so meets only finitely many of the disjoint open P. Its
+nonempty intersections are compact.
+
+4. Let q:M -> Q collapse the pieces of steps 2 and 3, with the quotient
+topology on Q. To prove q closed it suffices to show that the saturation
+of every closed A in M is closed. Suppose x_j -> x with x_j in the
+saturation; take v_j in A in the same piece as x_j. Subsequence selection
+is sufficient.
+
+- If x is over B and infinitely many x_j are outside E, pass to those
+  indices. The diameters in step 3 go to zero, so v_j -> x and x is in A.
+- If x is over B and eventually x_j are in E, then for each epsilon there
+  are only finitely many large pieces near x. Indeed, only finitely many
+  layers from step 2 can contribute at this diameter, and a neighborhood
+  of f(x) meets each layer in at most one label. Each such fiber contributes
+  only finitely many large pieces. If infinitely many x_j lie in some fixed
+  piece, closedness puts x in that piece and it meets A. Otherwise all large
+  pieces are eventually avoided at each epsilon, so v_j -> x and x is in A.
+- If x is outside E, eventually x_j and v_j are in the same clopen patch P
+  as x. If f(x_j)=f(x) infinitely often, this already gives that the piece
+  of x meets A. Otherwise extract distinct labels not equal to f(x).
+  The v_j on those indices have an accumulation point in F_(f(x)): if not,
+  their closure would be a closed set disjoint from that fiber whose image
+  contains every selected label. This contradicts closedness of f because
+  the labels converge to f(x). The accumulation point is in A and P
+  because both are closed, hence belongs to the piece of x.
+
+So q is closed and has compact fibers. Its range is Hausdorff: separate any
+two compact fibers by disjoint open neighborhoods in M and shrink to
+saturated open neighborhoods via closedness. The standard perfect-image
+metrization theorem (Engelking, General Topology, Thm. 4.4.15) gives that Q
+is metrizable. The induced map g:Q -> Y is continuous by the definition
+of the quotient, and closed because g(C)=f(q^(-1)(C)) for closed C in Q.
+It has countable fibers by steps 2 and 3.
+
+Adversarial control. Arbitrary finite partitions of the individual fibers do
+not preserve closedness simultaneously. Project {0,1} x ({0} union {1/n})
+onto the second factor. Collapse the two points over each nonzero level
+but leave the two over zero separate. The saturation of the closed
+{0} x ({0} union {1/n}) omits (1,0), although it accumulates there. This is a
+counterexample to the unrestricted partition shortcut, not to P84.
+
+Formal check. P84NullFibers.lean verifies closedness of a saturation under
+the local diameter condition and closedness of its classes (step 4 over B).
+Lean 4.19.0, warnings as errors, standard axioms only. The construction of
+the ultrametric source, the simultaneous partition, and the perfect-image
+metrization transfer are the written parts, not an end-to-end Lean theorem.
+
+Sources. Liu and Tanaka, Spaces and mappings: special networks, Problem 3,
+Open Problems in Topology II, published p. 25. The separable-source question
+also appears as Question 21 in Liu, Lin and Li, Topology Proceedings 39 (2012):
+https://topology.nipissingu.ca/tp/reprints/v39/tp39014.pdf
+No priority or general solution is claimed.
