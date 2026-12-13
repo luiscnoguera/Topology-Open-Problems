@@ -58,6 +58,8 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [m1026](../m1026/README.md), Ch. 44 Q28: Affirmative in ZFC for every integer n >= 4 (in fact every positive n). L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 2.
 
+- [m1031](../m1031/README.md), Ch. 44 Q33: affirmative, Longyun Ding (2012), Theorem 3.4 of arXiv:1109.2283.
+
 - [P1002](../P1002/README.md): Wu–Zhu–Radul (2022). Project reconstruction: Pending.
 
 - [P1003](../P1003/README.md): Bell–Nagórko (2018), earlier work by Satkiewicz. Project reconstruction: Complete Lean reconstruction.

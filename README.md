@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 49 project resolutions, 45 external decisions, and 1,519 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 49 project resolutions, 46 external decisions, and 1,518 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -101,6 +101,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1006](solved/m1006/README.md) — Ch. 44 Q8, Generic extreme amenability | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3. |
 | [m1025](solved/m1025/README.md) — Ch. 44 Q27, Oscillation stability of the Urysohn sphere | Affirmative in ZFC. L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 1. |
 | [m1026](solved/m1026/README.md) — Ch. 44 Q28, Oscillation stability for finite integer distances | Affirmative in ZFC for every integer n >= 4 (in fact every positive n). L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 2. |
+| [m1031](solved/m1031/README.md) — Ch. 44 Q33, co-universal Polish group | Affirmative in ZFC; Ding (2012), Theorem 3.4 of arXiv:1109.2283. |
 | [P1002](solved/P1002/README.md) — realization of ordinals | Affirmative, Wu–Zhu–Radul (2022) |
 | [P1003](solved/P1003/README.md) — asymptotic property C | Affirmative, Bell–Nagórko (2018) |
 | [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative, Higes–Mitra (2008); Lviv problem numbering |

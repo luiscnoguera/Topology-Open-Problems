@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 49 |
-| External, without project duplicates | 45 |
-| Not yet classified as resolved here | 1,519 |
+| External, without project duplicates | 46 |
+| Not yet classified as resolved here | 1,518 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -61,3 +61,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Ch.68 Q5 (draft p.727), m1585: [negative answer](../solved/m1585/README.md) using compact exhaustion and diagonal selection, project proof with classical dependency credited and no priority claim.
 
 - Chapter 9: m218 (Problem 3.1), m230–231 (Problems 5.1–5.2), and m234–235 (both clauses of Problem 6.2) are distinct external decisions; the two independence results are not unconditional counterexamples.
+
+- Chapter 44 draft p.444 Q33 is m1031. Ding's published existence theorem for surjectively universal Polish groups settles this marginal, counted once externally.

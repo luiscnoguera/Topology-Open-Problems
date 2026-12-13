@@ -510,3 +510,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m231](solved/m231/README.md) | Problem 5.2: Increasing unions of γ-sets | Affirmative in ZFC. | [F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.](https://arxiv.org/abs/0906.5136) |
 | [m234](solved/m234/README.md) | Problem 6.2 (first clause): Fσ heredity of Sfin(Γ,Ω) | Affirmative in ZFC. | [T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.](https://arxiv.org/abs/0906.5136) |
 | [m235](solved/m235/README.md) | Problem 6.2 (second clause): Fσ heredity of S1(Γ,Ω) | Affirmative in ZFC. | [T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.](https://arxiv.org/abs/0906.5136) |
+
+## Chapter 44 — additional external answer
+
+| Marginal | Exact question | Answer | Primary theorem |
+|---|---|---|---|
+| [m1031](solved/m1031/README.md) | Ch. 44 Q33, draft p.444: co-universal Polish group | Affirmative in ZFC, prior literature | [Ding, Theorem 3.4](https://arxiv.org/abs/1109.2283) |
