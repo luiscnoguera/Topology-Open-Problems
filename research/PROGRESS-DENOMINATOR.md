@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 43 |
+| Project, including credited transfers and derived answers | 45 |
 | External, without project duplicates | 32 |
-| Not yet classified as resolved here | 1,538 |
+| Not yet classified as resolved here | 1,536 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -42,3 +42,7 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 The repository distinguishes new project arguments and transfers from prior answers. External entries include conditional or independence answers when that is the recorded scope; they are not all affirmative or negative ZFC theorems.
 
 Chapter 1 Q5 is printed P6, draft m5. Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most).
+
+Chapter 1 Q3 is printed P4, draft m3. Order characterization of separable metric cleavability by paired converging sequences.
+
+Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by open sets by one-sided convergence.

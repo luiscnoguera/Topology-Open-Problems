@@ -2,6 +2,8 @@
 
 | Problem | Contribution | Verification |
 |---|---|---|
+| [P4](../P4/README.md) | Order characterization of separable metric cleavability by paired converging sequences. | [Lean core](../P4/Arms.lean#L47) |
+| [P5](../P5/README.md) | Order characterization of divisibility by open sets by one-sided convergence. | [Lean core](../P4/Arms.lean#L26) |
 | [P6](../P6/README.md) | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). | [Lean core](../P6/Insertion.lean#L44) |
 | [P10](../P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P10_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |
 | [P11](../P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P11_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |

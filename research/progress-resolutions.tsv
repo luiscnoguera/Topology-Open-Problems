@@ -1,4 +1,6 @@
 draft_marginal	origin	repository_id	source	scope
+m3	project	P4	../solved/P4/README.md	Order characterization of separable metric cleavability by paired converging sequences. Written ZFC proof with Lean core.
+m4	project	P5	../solved/P5/README.md	Order characterization of divisibility by open sets by one-sided convergence. Written ZFC proof with Lean core.
 m5	project	P6	../solved/P6/README.md	Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). Written ZFC proof with Lean core.
 m9	project	P10	../solved/P10/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
 m10	project	P11	../solved/P11/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
