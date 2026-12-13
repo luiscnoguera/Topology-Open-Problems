@@ -11,11 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          build: false
-          test: false
-          use-mathlib-cache: true
+      - name: Install pinned Lean and prepare dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
       - name: Replay the bridge independently
         shell: bash
         run: |
@@ -27,4 +32,12 @@ jobs:
             lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84TransitiveContact.olean" research/P84/P84TransitiveContact.lean
             lean --root=research/P84 -DwarningAsError=true research/P84/P84FiberCode.lean
           ' | tee p84-audit.log
-          if grep -E 'sorryAx|depends on axioms:.*(sorryAx|ofReduceBool)' p84-audit.log; then exit 1; fi
+          python3 - <<'PY'
+          import re
+          s = open("p84-audit.log").read()
+          target = "P84FiberCode.closed_code_saturation"
+          assert target in s, "missing target axiom report"
+          for axioms in re.findall(r"depends on axioms:\s*\[([^\]]*)\]", s):
+              assert set(a.strip() for a in axioms.split(",") if a.strip()) <= {"propext", "Classical.choice", "Quot.sound"}, axioms
+          assert "sorryAx" not in s
+          PY
