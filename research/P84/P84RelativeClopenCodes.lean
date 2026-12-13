@@ -48,7 +48,7 @@ theorem no_proper_complete_code {X Z : Type*} [TopologicalSpace X]
     ext x
     simp
   obtain ⟨z, w, hw⟩ :=
-    nonempty_interior_of_iUnion_of_closed (fun i : R => isClosed_singleton (x := i)) hcover
+    nonempty_interior_of_iUnion_of_closed (fun i : R => (isClosed_singleton : IsClosed ({i} : Set R))) hcover
   have hwz : w = z := interior_subset hw
   have hz : z ∈ interior ({z} : Set R) := hwz ▸ hw
   have hEq : interior ({z} : Set R) = {z} :=
@@ -126,7 +126,7 @@ theorem tagged_closed_embedding {X A T : Type*} [TopologicalSpace X]
         exact hx2
       exact ⟨⟨x, hxF⟩, Subtype.ext hx⟩
   rw [hrange]
-  exact isClosed_eq (continuous_snd.comp continuous_subtype_val) continuous_const
+  exact isClosed_singleton.preimage (continuous_snd.comp continuous_subtype_val)
 
 /-- An embedding need not be closed in its original target; the relative
 tag ensures the exact compact-inverse property in the new target. -/
