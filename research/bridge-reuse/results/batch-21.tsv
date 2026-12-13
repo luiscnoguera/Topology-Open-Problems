@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m1320	633	42	no-ranked-lead	-	-
+m1321	634	16	no-ranked-lead	-	-
+m1322	634	31	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1323	634	46	no-ranked-lead	-	-
+m1324	635	28	no-ranked-lead	-	-
+m1325	635	38	no-ranked-lead	-	-
+m1326	635	47	no-ranked-lead	-	-
+m1327	636	15	no-ranked-lead	-	-
+m1328	636	15	no-ranked-lead	-	-
+m1329	636	29	no-ranked-lead	-	-
+m1330	636	33	no-ranked-lead	-	-
+m1331	636	43	no-ranked-lead	-	-
+m1332	637	12	no-ranked-lead	-	-
+m1333	638	16	no-ranked-lead	-	-
+m1334	638	23	no-ranked-lead	-	-
+m1335	638	30	no-ranked-lead	-	-
+m1336	639	21	no-ranked-lead	-	-
+m1337	639	36	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1338	640	19	no-ranked-lead	-	-
+m1339	640	25	no-ranked-lead	-	-
+m1340	644	10	no-ranked-lead	-	-
+m1341	644	12	no-ranked-lead	-	-
+m1342	644	16	no-ranked-lead	-	-
+m1343	644	30	no-ranked-lead	-	-
+m1344	644	38	no-ranked-lead	-	-
+m1345	644	42	no-ranked-lead	-	-
+m1346	645	5	no-ranked-lead	-	-
+m1347	645	7	no-ranked-lead	-	-
+m1348	645	13	no-ranked-lead	-	-
+m1349	645	16	no-ranked-lead	-	-
+m1350	645	24	no-ranked-lead	-	-
+m1351	645	30	no-ranked-lead	-	-
+m1352	645	30	no-ranked-lead	-	-
+m1353	645	33	no-ranked-lead	-	-
+m1354	645	36	no-ranked-lead	-	-
+m1355	646	13	no-ranked-lead	-	-
+m1356	646	13	no-ranked-lead	-	-
+m1357	646	16	no-ranked-lead	-	-
+m1358	646	20	no-ranked-lead	-	-
+m1359	646	43	no-ranked-lead	-	-
+m1360	647	8	no-ranked-lead	-	-
+m1361	647	13	no-ranked-lead	-	-
+m1362	647	20	no-ranked-lead	-	-
+m1363	647	27	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1364	648	18	no-ranked-lead	-	-
+m1365	648	30	no-ranked-lead	-	-
+m1366	648	33	no-ranked-lead	-	-
+m1367	649	7	no-ranked-lead	-	-
+m1368	649	11	no-ranked-lead	-	-
+m1369	649	16	no-ranked-lead	-	-
+m1370	649	21	no-ranked-lead	-	-
+m1371	649	26	no-ranked-lead	-	-
+m1372	649	29	no-ranked-lead	-	-
+m1373	650	15	no-ranked-lead	-	-
+m1374	650	17	no-ranked-lead	-	-
+m1375	653	33	no-ranked-lead	-	-
+m1376	653	36	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1377	654	39	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1378	654	43	no-ranked-lead	-	-
+m1379	655	4	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m1380	655	37	no-ranked-lead	-	-
+m1381	655	44	no-ranked-lead	-	-
+m1382	656	10	no-ranked-lead	-	-
+m1383	656	18	no-ranked-lead	-	-

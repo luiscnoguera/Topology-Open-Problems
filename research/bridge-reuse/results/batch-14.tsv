@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m871	401	15	retrieval-lead	-	NetworkCompression.closure_compression@ee8f664a:103,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m872	401	19	no-ranked-lead	-	-
+m873	401	25	no-ranked-lead	-	-
+m874	401	30	no-ranked-lead	-	-
+m875	402	4	no-ranked-lead	-	-
+m876	402	8	no-ranked-lead	-	-
+m877	402	18	no-ranked-lead	-	-
+m878	402	29	contract-lead	P1004-transfinite-products	-
+m879	402	40	no-ranked-lead	-	-
+m880	402	42	no-ranked-lead	-	-
+m881	403	16	no-ranked-lead	-	-
+m882	403	18	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m883	403	25	no-ranked-lead	-	-
+m884	403	29	no-ranked-lead	-	-
+m885	403	32	no-ranked-lead	-	-
+m886	403	32	no-ranked-lead	-	-
+m887	404	14	no-ranked-lead	-	-
+m888	404	28	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m889	404	28	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m890	404	32	no-ranked-lead	-	-
+m891	404	32	no-ranked-lead	-	-
+m892	404	39	no-ranked-lead	-	-
+m893	404	40	no-ranked-lead	-	-
+m894	405	4	no-ranked-lead	-	-
+m895	405	4	no-ranked-lead	-	-
+m896	405	17	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m897	405	25	contract-lead	P1012-iterated-tests	-
+m898	405	30	contract-lead	P1012-iterated-tests	-
+m899	405	34	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m900	405	34	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m901	406	4	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m902	406	4	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m903	406	4	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m904	406	22	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m905	406	22	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m906	406	31	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m907	406	47	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m908	406	47	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m909	407	7	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m910	407	7	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m911	407	7	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m912	407	18	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m913	407	18	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m914	407	21	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m915	407	23	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m916	408	4	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m917	408	20	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m918	408	25	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m919	410	6	no-ranked-lead	-	-
+m920	410	14	no-ranked-lead	-	-
+m921	410	21	no-ranked-lead	-	-
+m922	410	30	no-ranked-lead	-	-
+m923	410	30	no-ranked-lead	-	-
+m924	410	33	no-ranked-lead	-	-
+m925	410	46	no-ranked-lead	-	-
+m926	410	50	no-ranked-lead	-	-
+m927	410	50	no-ranked-lead	-	-
+m928	411	19	no-ranked-lead	-	-
+m929	411	28	no-ranked-lead	-	-
+m930	411	40	no-ranked-lead	-	-
+m931	412	6	no-ranked-lead	-	-
+m932	412	12	no-ranked-lead	-	-
+m933	412	12	no-ranked-lead	-	-
+m934	412	20	no-ranked-lead	-	-

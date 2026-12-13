@@ -1,0 +1,236 @@
+{
+  "unique_numbered_targets": 1563,
+  "indexed_project_declarations": 58,
+  "reviewed_bridge_contracts": 16,
+  "batches": [
+    {
+      "batch": 1,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 15,
+        "contract-lead": 30,
+        "retrieval-lead": 17,
+        "paused-candidate": 2
+      }
+    },
+    {
+      "batch": 2,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 19,
+        "contract-lead": 4,
+        "no-ranked-lead": 40,
+        "thin-context": 1
+      }
+    },
+    {
+      "batch": 3,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 42,
+        "retrieval-lead": 20,
+        "thin-context": 2
+      }
+    },
+    {
+      "batch": 4,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 60,
+        "retrieval-lead": 2,
+        "thin-context": 2
+      }
+    },
+    {
+      "batch": 5,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 49,
+        "thin-context": 3,
+        "retrieval-lead": 10,
+        "contract-lead": 2
+      }
+    },
+    {
+      "batch": 6,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 42,
+        "retrieval-lead": 16,
+        "contract-lead": 6
+      }
+    },
+    {
+      "batch": 7,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 15,
+        "contract-lead": 6,
+        "no-ranked-lead": 41,
+        "paused-candidate": 2
+      }
+    },
+    {
+      "batch": 8,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 49,
+        "retrieval-lead": 15
+      }
+    },
+    {
+      "batch": 9,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 50,
+        "retrieval-lead": 14
+      }
+    },
+    {
+      "batch": 10,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 6,
+        "no-ranked-lead": 58
+      }
+    },
+    {
+      "batch": 11,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 55,
+        "retrieval-lead": 9
+      }
+    },
+    {
+      "batch": 12,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 56,
+        "retrieval-lead": 8
+      }
+    },
+    {
+      "batch": 13,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 63,
+        "retrieval-lead": 1
+      }
+    },
+    {
+      "batch": 14,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 25,
+        "no-ranked-lead": 36,
+        "contract-lead": 3
+      }
+    },
+    {
+      "batch": 15,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 55,
+        "retrieval-lead": 8,
+        "contract-lead": 1
+      }
+    },
+    {
+      "batch": 16,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 54,
+        "retrieval-lead": 10
+      }
+    },
+    {
+      "batch": 17,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 54,
+        "retrieval-lead": 9,
+        "contract-lead": 1
+      }
+    },
+    {
+      "batch": 18,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 40,
+        "retrieval-lead": 23,
+        "paused-candidate": 1
+      }
+    },
+    {
+      "batch": 19,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 23,
+        "no-ranked-lead": 40,
+        "contract-lead": 1
+      }
+    },
+    {
+      "batch": 20,
+      "size": 64,
+      "states": {
+        "retrieval-lead": 13,
+        "no-ranked-lead": 49,
+        "thin-context": 2
+      }
+    },
+    {
+      "batch": 21,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 58,
+        "retrieval-lead": 6
+      }
+    },
+    {
+      "batch": 22,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 53,
+        "retrieval-lead": 10,
+        "contract-lead": 1
+      }
+    },
+    {
+      "batch": 23,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 48,
+        "retrieval-lead": 15,
+        "contract-lead": 1
+      }
+    },
+    {
+      "batch": 24,
+      "size": 64,
+      "states": {
+        "no-ranked-lead": 47,
+        "retrieval-lead": 12,
+        "contract-lead": 5
+      }
+    },
+    {
+      "batch": 25,
+      "size": 27,
+      "states": {
+        "retrieval-lead": 7,
+        "contract-lead": 1,
+        "no-ranked-lead": 19
+      }
+    }
+  ],
+  "automatic_mathematical_verdicts": 0,
+  "counts": {
+    "no-ranked-lead": 1173,
+    "contract-lead": 62,
+    "retrieval-lead": 313,
+    "paused-candidate": 5,
+    "thin-context": 10
+  }
+}

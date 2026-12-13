@@ -1,0 +1,48 @@
+{
+  "detector": "16f177aeb6c95e46960547de080a3ec3c0bcb098",
+  "results": [
+    {
+      "goal": "P74Rectangle",
+      "exit": 1,
+      "classification": "inspect-individual-candidates",
+      "routes": [
+        {
+          "rules": [
+            "IsOpen.prod",
+            "IsOpen.mono",
+            "Set.Subset.refl"
+          ],
+          "pending": [
+            "IsOpen univ"
+          ],
+          "budgetReached": true,
+          "attempts": 512
+        }
+      ],
+      "suggestedTerm": null
+    },
+    {
+      "goal": "P79Conjunction",
+      "exit": 1,
+      "classification": "abstention",
+      "routes": [],
+      "suggestedTerm": null
+    },
+    {
+      "goal": "P83ClosedCompact",
+      "exit": 0,
+      "classification": "inspect-individual-candidates",
+      "routes": [
+        {
+          "rules": [
+            "IsCompact.inter_right"
+          ],
+          "pending": [],
+          "budgetReached": false,
+          "attempts": 63
+        }
+      ],
+      "suggestedTerm": "Try this: exact IsCompact.inter_right hK hD"
+    }
+  ]
+}

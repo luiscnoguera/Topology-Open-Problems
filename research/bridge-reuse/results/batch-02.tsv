@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m102	39	35	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m103	40	26	contract-lead	P82-essential-cover,P83-column-fan,P1012-iterated-tests	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.closure_compression@ee8f664a:103
+m104	41	13	no-ranked-lead	-	-
+m105	41	13	no-ranked-lead	-	-
+m106	41	39	contract-lead	P82-essential-cover,P83-column-fan,P1012-iterated-tests	NetworkCompression.compact_label_codes@ee8f664a:112,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m107	41	39	contract-lead	P82-essential-cover,P83-column-fan,P1012-iterated-tests	NetworkCompression.compact_label_codes@ee8f664a:112,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m108	45	25	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m109	46	10	contract-lead	P29-tree-reconstruction	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m110	46	12	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m111	46	23	no-ranked-lead	-	-
+m112	46	25	no-ranked-lead	-	-
+m113	47	4	no-ranked-lead	-	-
+m114	47	18	no-ranked-lead	-	-
+m115	47	18	no-ranked-lead	-	-
+m116	47	32	thin-context	-	-
+m117	48	17	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m118	48	29	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m119	49	41	no-ranked-lead	-	-
+m120	50	12	no-ranked-lead	-	-
+m121	50	25	no-ranked-lead	-	-
+m122	50	45	retrieval-lead	-	TangentCompression.closed_strata@2a541f86:101,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112
+m123	51	49	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m124	51	60	no-ranked-lead	-	-
+m125	52	33	no-ranked-lead	-	-
+m126	52	34	no-ranked-lead	-	-
+m127	52	39	no-ranked-lead	-	-
+m128	53	12	no-ranked-lead	-	-
+m129	58	19	no-ranked-lead	-	-
+m130	58	21	no-ranked-lead	-	-
+m131	58	23	no-ranked-lead	-	-
+m132	58	28	retrieval-lead	-	NetworkCompression.closure_compression@ee8f664a:103,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m133	58	30	retrieval-lead	-	NetworkCompression.closure_compression@ee8f664a:103,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m134	58	35	no-ranked-lead	-	-
+m135	58	36	no-ranked-lead	-	-
+m136	58	41	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m137	59	4	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m138	59	6	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m139	59	12	no-ranked-lead	-	-
+m140	59	17	no-ranked-lead	-	-
+m141	59	19	no-ranked-lead	-	-
+m142	59	21	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m143	59	26	no-ranked-lead	-	-
+m144	59	30	no-ranked-lead	-	-
+m145	60	4	no-ranked-lead	-	-
+m146	60	6	no-ranked-lead	-	-
+m147	62	6	no-ranked-lead	-	-
+m148	62	15	no-ranked-lead	-	-
+m149	62	16	no-ranked-lead	-	-
+m150	62	24	no-ranked-lead	-	-
+m151	62	26	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m152	62	28	no-ranked-lead	-	-
+m153	62	29	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m154	63	10	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m155	63	12	no-ranked-lead	-	-
+m156	63	15	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m157	63	17	no-ranked-lead	-	-
+m158	63	19	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m159	63	31	no-ranked-lead	-	-
+m160	64	4	no-ranked-lead	-	-
+m161	64	7	no-ranked-lead	-	-
+m162	64	10	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m163	64	16	no-ranked-lead	-	-
+m164	64	20	no-ranked-lead	-	-
+m165	64	28	no-ranked-lead	-	-

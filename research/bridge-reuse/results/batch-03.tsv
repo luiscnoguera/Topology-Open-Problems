@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m166	64	28	no-ranked-lead	-	-
+m167	64	37	no-ranked-lead	-	-
+m168	65	4	no-ranked-lead	-	-
+m169	65	12	no-ranked-lead	-	-
+m170	65	12	no-ranked-lead	-	-
+m171	65	21	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m172	65	21	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m173	65	23	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m174	65	23	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m175	65	31	no-ranked-lead	-	-
+m176	65	31	no-ranked-lead	-	-
+m177	66	13	no-ranked-lead	-	-
+m178	66	13	no-ranked-lead	-	-
+m179	66	17	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,Written counterexample@ac93f15a:5
+m180	74	17	no-ranked-lead	-	-
+m181	75	8	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m182	75	18	no-ranked-lead	-	-
+m183	77	42	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,Written counterexample@ac93f15a:5
+m184	78	33	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m185	79	19	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m186	81	9	no-ranked-lead	-	-
+m187	82	34	no-ranked-lead	-	-
+m188	83	4	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m189	83	32	no-ranked-lead	-	-
+m190	83	37	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m191	83	39	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m192	86	14	no-ranked-lead	-	-
+m193	86	33	no-ranked-lead	-	-
+m194	87	13	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m195	88	39	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m196	89	30	no-ranked-lead	-	-
+m197	89	43	thin-context	-	-
+m198	89	43	thin-context	-	-
+m199	90	9	no-ranked-lead	-	-
+m200	90	32	no-ranked-lead	-	-
+m201	90	37	no-ranked-lead	-	-
+m202	91	4	no-ranked-lead	-	-
+m203	91	15	no-ranked-lead	-	-
+m204	92	14	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m205	92	21	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m206	92	26	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m207	93	19	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m208	93	27	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m209	93	41	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m210	95	38	no-ranked-lead	-	-
+m211	95	40	no-ranked-lead	-	-
+m212	96	26	no-ranked-lead	-	-
+m213	102	50	no-ranked-lead	-	-
+m214	102	50	no-ranked-lead	-	-
+m215	103	28	no-ranked-lead	-	-
+m216	103	32	no-ranked-lead	-	-
+m217	103	32	no-ranked-lead	-	-
+m218	104	32	no-ranked-lead	-	-
+m219	104	34	no-ranked-lead	-	-
+m220	104	43	no-ranked-lead	-	-
+m221	104	48	no-ranked-lead	-	-
+m222	105	4	no-ranked-lead	-	-
+m223	105	6	no-ranked-lead	-	-
+m224	105	39	no-ranked-lead	-	-
+m225	105	39	no-ranked-lead	-	-
+m226	105	39	no-ranked-lead	-	-
+m227	105	39	no-ranked-lead	-	-
+m228	105	39	no-ranked-lead	-	-
+m229	105	43	no-ranked-lead	-	-

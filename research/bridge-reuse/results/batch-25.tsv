@@ -1,0 +1,28 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m1587	737	41	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,Written counterexample@ac93f15a:5
+m1588	738	11	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1589	738	17	contract-lead	P83-column-fan	NetworkCompression.compact_label_codes@ee8f664a:112,NetworkCompression.closed_network_csStar@ee8f664a:70
+m1590	738	23	no-ranked-lead	-	-
+m1591	738	31	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.compact_to_local@2a541f86:143
+m1592	739	7	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.compact_to_local@2a541f86:143
+m1593	739	15	no-ranked-lead	-	-
+m1594	741	26	no-ranked-lead	-	-
+m1595	741	31	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m1596	742	8	no-ranked-lead	-	-
+m1597	742	25	no-ranked-lead	-	-
+m1598	742	29	no-ranked-lead	-	-
+m1599	743	10	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1600	743	20	no-ranked-lead	-	-
+m1601	743	34	no-ranked-lead	-	-
+m1602	744	5	no-ranked-lead	-	-
+m1603	744	8	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m1604	744	28	no-ranked-lead	-	-
+m1605	744	37	no-ranked-lead	-	-
+m1606	745	10	no-ranked-lead	-	-
+m1607	748	42	no-ranked-lead	-	-
+m1608	749	5	no-ranked-lead	-	-
+m1609	749	10	no-ranked-lead	-	-
+m1610	749	13	no-ranked-lead	-	-
+m1611	749	26	no-ranked-lead	-	-
+m1612	749	33	no-ranked-lead	-	-
+m1613	749	42	no-ranked-lead	-	-

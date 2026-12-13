@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m1192	590	32	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1193	590	32	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1194	590	32	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1195	590	32	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1196	590	32	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1197	590	40	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.compact_to_local@2a541f86:143,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1198	591	7	no-ranked-lead	-	-
+m1199	591	10	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1200	591	15	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1201	591	15	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1202	591	15	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1203	591	24	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5
+m1204	591	28	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m1205	593	12	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1206	594	4	no-ranked-lead	-	-
+m1207	594	37	retrieval-lead	-	TestSpaceCertificates.splits_equiv_fixed@2a541f86:179,TangentCompression.closed_strata@2a541f86:101,SequentialTransfer.local_to_compact@2a541f86:123
+m1208	595	13	retrieval-lead	-	TestSpaceCertificates.splits_equiv_fixed@2a541f86:179,TangentCompression.closed_strata@2a541f86:101,SequentialTransfer.local_to_compact@2a541f86:123
+m1209	595	29	no-ranked-lead	-	-
+m1210	596	15	retrieval-lead	-	TestSpaceCertificates.splits_equiv_fixed@2a541f86:179,TangentCompression.closed_strata@2a541f86:101,SequentialTransfer.local_to_compact@2a541f86:123
+m1211	596	29	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1212	597	23	no-ranked-lead	-	-
+m1213	597	41	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1214	598	39	no-ranked-lead	-	-
+m1215	599	15	no-ranked-lead	-	-
+m1216	602	8	no-ranked-lead	-	-
+m1217	602	15	no-ranked-lead	-	-
+m1218	602	19	no-ranked-lead	-	-
+m1219	602	20	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1220	602	26	no-ranked-lead	-	-
+m1221	602	34	no-ranked-lead	-	-
+m1222	602	42	no-ranked-lead	-	-
+m1223	603	4	no-ranked-lead	-	-
+m1224	603	9	no-ranked-lead	-	-
+m1225	603	11	no-ranked-lead	-	-
+m1226	603	19	no-ranked-lead	-	-
+m1227	603	24	no-ranked-lead	-	-
+m1228	603	28	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1229	603	30	no-ranked-lead	-	-
+m1230	603	34	no-ranked-lead	-	-
+m1231	603	36	no-ranked-lead	-	-
+m1232	604	4	no-ranked-lead	-	-
+m1233	604	15	no-ranked-lead	-	-
+m1234	604	16	no-ranked-lead	-	-
+m1235	604	17	no-ranked-lead	-	-
+m1236	608	10	no-ranked-lead	-	-
+m1237	608	35	no-ranked-lead	-	-
+m1238	609	9	no-ranked-lead	-	-
+m1239	609	19	no-ranked-lead	-	-
+m1240	609	45	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1241	610	7	no-ranked-lead	-	-
+m1242	610	11	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,DirectSplitting.closed_test@2a541f86:15
+m1243	610	21	no-ranked-lead	-	-
+m1244	610	28	no-ranked-lead	-	-
+m1245	611	4	no-ranked-lead	-	-
+m1246	611	16	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1247	611	25	no-ranked-lead	-	-
+m1248	611	29	no-ranked-lead	-	-
+m1249	612	12	no-ranked-lead	-	-
+m1250	612	16	no-ranked-lead	-	-
+m1251	612	29	no-ranked-lead	-	-
+m1252	612	32	no-ranked-lead	-	-
+m1253	613	4	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,NetworkCompression.compact_label_codes@ee8f664a:112
+m1254	613	49	no-ranked-lead	-	-
+m1255	614	11	no-ranked-lead	-	-

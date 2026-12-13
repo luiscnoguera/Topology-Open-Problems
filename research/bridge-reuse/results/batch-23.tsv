@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m1459	684	12	no-ranked-lead	-	-
+m1460	684	36	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206
+m1461	685	12	contract-lead	P29-tree-reconstruction	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1462	685	22	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1463	685	39	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1464	686	8	no-ranked-lead	-	-
+m1465	686	14	no-ranked-lead	-	-
+m1466	686	23	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,SequentialTransfer.compact_to_local@2a541f86:143
+m1467	686	31	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.closure_compression@ee8f664a:103
+m1468	686	38	no-ranked-lead	-	-
+m1469	687	7	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m1470	687	19	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,Written counterexample@ac93f15a:5
+m1471	688	12	no-ranked-lead	-	-
+m1472	688	20	no-ranked-lead	-	-
+m1473	688	22	no-ranked-lead	-	-
+m1474	688	24	no-ranked-lead	-	-
+m1475	688	26	no-ranked-lead	-	-
+m1476	688	35	no-ranked-lead	-	-
+m1477	689	6	no-ranked-lead	-	-
+m1478	689	33	no-ranked-lead	-	-
+m1479	689	40	no-ranked-lead	-	-
+m1480	689	45	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1481	690	11	no-ranked-lead	-	-
+m1482	690	13	no-ranked-lead	-	-
+m1483	690	22	no-ranked-lead	-	-
+m1484	690	31	no-ranked-lead	-	-
+m1485	690	33	no-ranked-lead	-	-
+m1486	690	36	no-ranked-lead	-	-
+m1487	690	38	no-ranked-lead	-	-
+m1488	690	40	no-ranked-lead	-	-
+m1489	691	14	no-ranked-lead	-	-
+m1490	691	16	no-ranked-lead	-	-
+m1491	691	18	no-ranked-lead	-	-
+m1492	692	14	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1493	692	14	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1494	692	14	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1495	692	17	no-ranked-lead	-	-
+m1496	697	47	no-ranked-lead	-	-
+m1497	698	4	no-ranked-lead	-	-
+m1498	698	8	no-ranked-lead	-	-
+m1499	698	27	no-ranked-lead	-	-
+m1500	698	31	no-ranked-lead	-	-
+m1501	699	35	no-ranked-lead	-	-
+m1502	700	23	no-ranked-lead	-	-
+m1503	702	36	no-ranked-lead	-	-
+m1504	703	8	no-ranked-lead	-	-
+m1505	703	20	no-ranked-lead	-	-
+m1506	703	24	no-ranked-lead	-	-
+m1507	704	43	no-ranked-lead	-	-
+m1508	705	6	no-ranked-lead	-	-
+m1509	705	10	no-ranked-lead	-	-
+m1510	705	36	retrieval-lead	-	SequentialTransfer.compact_to_local@2a541f86:143,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1511	706	4	no-ranked-lead	-	-
+m1512	706	14	no-ranked-lead	-	-
+m1513	706	29	no-ranked-lead	-	-
+m1514	706	47	no-ranked-lead	-	-
+m1515	707	43	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m1516	708	15	no-ranked-lead	-	-
+m1517	708	19	no-ranked-lead	-	-
+m1518	708	25	no-ranked-lead	-	-
+m1519	709	36	no-ranked-lead	-	-
+m1520	710	16	no-ranked-lead	-	-
+m1521	710	18	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1522	710	34	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7

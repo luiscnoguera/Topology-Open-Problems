@@ -1,0 +1,27 @@
+draft marginal	project problem	bridge	status	verified scope or missing premise
+m73	P74	P62P63-strict-pair	audited-transfer	For unrestricted domains, Z-harmonicity universally detects consonance iff Z has a strict specialization pair. Use the P62 generic extension; the new step is joint evaluation for the compact-open topology. Dissonance of Q is a published witness.
+m78	P79	P80-return + P81-rectangles	audited-certificate-composition	Use the same discrete presentation for both certificates; intersect the two map classes. This inherits the conceptual scope of the P80/P81 certificate interpretations; not a new geometric classification.
+m79	P80	P56/P57-style witnesses	conditional-scope-review	The branch already gives integrated Lean under its explicit return-certificate interpretation; do not count a second result or replace it with compact Hausdorff probes.
+m80	P81	P53P57-rectangular-closure	conditional-scope-review	Rectangular saturation reused in integrated candidate. Need decide whether certificate class answers the intended map condition; compact-parameter transfer alone is insufficient.
+m70	P71	P72P73-fan	already-known-transfer	Same harmonic fan has no compact neighborhood at its vertex since every neighborhood meets all arms and compacta meet finitely many. Existing fast-scan proof; literature lead Jordan.
+m67	P68	P62P63-strict-pair + P65P67-retract	blocked-exact	Sierpinski test is for consonance, not concordance. Generic-point domain excludes T1 targets; arbitrary non-T1 targets require new proof.
+m75	P76	P62P63-strict-pair	verified-scope-only	All domains when target has strict pair; clopen-base family otherwise has its own classification. Remaining target/domain combinations not covered.
+m76	P77	P65P67-retract	verified-scope-only	Metric domains and real or real-retract targets already handled; no direct generalization to arbitrary spaces.
+m77	P78	P62P63-strict-pair + P65P67-retract	blocked-exact	Harmonicity requires both topological equalities. The strict-pair detector recovers only consonance, not concordance.
+m57	P58	P53P57-rectangular-closure	blocked-exact	P57 identifies all-space splitting via rectangular recovery; it does not put the resulting function space inside an arbitrarily prescribed class.
+m58	P59	P53P57-rectangular-closure	blocked-exact	The reverse direction needs admissibility, not just splitting; must recover joint evaluation for the same allowed parameter family.
+m59	P60	P53P57-rectangular-closure	blocked-exact	Regularity of Isbell for regular target requires separating using Isbell observations, not computing greatest-splitting closure. Old pair contraction can fail.
+m60	P61	P53P57-rectangular-closure	literature-lead	Tychonoff target case is listed as published affirmative in project inventory; not a new derived closure. Separate from regular target.
+m69	P70	P72P73-fan	already-derived	Question asks sufficient conditions. Do not count known sufficient conditions again as a new closure.
+m84	P85	P82-essential-cover + P83-column-fan	blocked-exact	To apply Foged on the same space, obtain a sigma-HCP k-network. Point-countable k-network is not the same premise. P83 construction does not establish the required M3 hypothesis with the desired negative conclusion.
+m85	P86	P83-column-fan	blocked-exact	Known direction starts from a closed g-metrizable image; the missing direction constructs a g-metrizable source, not a cs* network.
+m87	P88	P82-essential-cover	blocked-exact	Need convert the sigma-locally countable k-network to sigma-locally finite. Essential finite-cover compression controls point-countability, not local finiteness.
+m88	P89	P83-column-fan	blocked-exact	P83's point-countability does not supply the required sigma-locally countable input. The forbidden fan size also changes.
+m89	P90	P83-column-fan	blocked-exact	Draft shares a locator and the window is incomplete for this subpart. Printed Q8(2) asks for sigma-CP weak bases on k-and-aleph spaces. A point-countable cs* characterization does not supply that conclusion.
+m90	P91	P83-column-fan	blocked-exact	Check weakly first-countable scope, not the unrestricted weak-base counterexample cited by the book. Need control of compact subsets that are not Frechet.
+m33	P34	P35-countable-traces	blocked-exact	The project proof addresses pseudocompact groups. An arbitrary CCC pseudocompact source need not supply a group/product representation or countable trace completeness.
+m47	P48	P49-boundary-tangent	blocked-exact	A Psi-space has no tangent geometry. Need an exact replacement for the boundary selector, rather than importing it by analogy.
+m20	P21	P19P20-off-diagonal	blocked-exact	Off-diagonal hereditary paracompactness is stronger than the dense-Lindelof example's property; do not recycle P20 as a counterexample without checking it.
+m463	m463	P19P20-off-diagonal	partial-only	A linearly Lindelof off-diagonal in a compact Hausdorff space implies a small diagonal: an uncountable subset has a complete accumulation point off the diagonal, with a closed neighborhood missing it. This is not a ZFC metrizability proof.
+m1397	P1005 draft crosswalk	P1004-transfinite-products	blocked-exact	The requested comparison is Dind versus other invariants. The existing bound is for trasdim of a product, not a comparison of dimension definitions.
+m1461	m1461	P29-tree-reconstruction	rejected-retrieval	Sorgenfrey occurs as an example; the actual condition concerns continuous-function universals with separable parameter, not tree representability.

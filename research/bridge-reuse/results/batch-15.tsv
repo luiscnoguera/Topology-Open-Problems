@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m935	412	26	no-ranked-lead	-	-
+m936	412	26	no-ranked-lead	-	-
+m937	418	30	no-ranked-lead	-	-
+m938	418	30	no-ranked-lead	-	-
+m939	419	14	no-ranked-lead	-	-
+m940	421	19	no-ranked-lead	-	-
+m941	421	26	no-ranked-lead	-	-
+m942	421	31	no-ranked-lead	-	-
+m943	421	37	no-ranked-lead	-	-
+m944	421	51	no-ranked-lead	-	-
+m945	423	41	no-ranked-lead	-	-
+m946	424	23	no-ranked-lead	-	-
+m947	424	23	no-ranked-lead	-	-
+m948	424	39	no-ranked-lead	-	-
+m949	424	41	no-ranked-lead	-	-
+m950	425	12	no-ranked-lead	-	-
+m951	425	34	no-ranked-lead	-	-
+m952	426	4	no-ranked-lead	-	-
+m953	426	6	no-ranked-lead	-	-
+m954	426	9	no-ranked-lead	-	-
+m955	427	6	no-ranked-lead	-	-
+m956	427	27	no-ranked-lead	-	-
+m957	427	32	no-ranked-lead	-	-
+m958	428	4	no-ranked-lead	-	-
+m959	428	20	no-ranked-lead	-	-
+m960	428	22	no-ranked-lead	-	-
+m961	428	22	no-ranked-lead	-	-
+m962	433	20	retrieval-lead	-	DirectSplitting.open_test@2a541f86:19,DirectSplitting.closed_test@2a541f86:15,DirectSplitting.P53_book@2a541f86:60
+m963	433	23	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206,DirectSplitting.open_test@2a541f86:19,DirectSplitting.closed_test@2a541f86:15
+m964	433	23	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206,DirectSplitting.open_test@2a541f86:19,DirectSplitting.closed_test@2a541f86:15
+m965	433	27	no-ranked-lead	-	-
+m966	433	34	no-ranked-lead	-	-
+m967	433	40	no-ranked-lead	-	-
+m968	434	13	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m969	434	22	no-ranked-lead	-	-
+m971	435	12	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m972	435	27	no-ranked-lead	-	-
+m973	436	16	no-ranked-lead	-	-
+m974	436	32	no-ranked-lead	-	-
+m975	436	34	no-ranked-lead	-	-
+m976	436	34	no-ranked-lead	-	-
+m977	436	40	no-ranked-lead	-	-
+m978	437	13	no-ranked-lead	-	-
+m979	437	34	no-ranked-lead	-	-
+m980	437	37	no-ranked-lead	-	-
+m981	439	7	no-ranked-lead	-	-
+m982	439	11	no-ranked-lead	-	-
+m983	439	20	no-ranked-lead	-	-
+m984	439	32	no-ranked-lead	-	-
+m985	440	9	no-ranked-lead	-	-
+m986	440	15	no-ranked-lead	-	-
+m987	440	19	no-ranked-lead	-	-
+m988	440	20	no-ranked-lead	-	-
+m989	440	27	no-ranked-lead	-	-
+m990	440	35	no-ranked-lead	-	-
+m991	441	4	no-ranked-lead	-	-
+m992	441	7	no-ranked-lead	-	-
+m993	441	10	no-ranked-lead	-	-
+m994	441	42	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m995	442	7	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m996	442	12	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m997	442	19	contract-lead	P1011-orbit-fiber	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7
+m998	442	26	no-ranked-lead	-	-
+m999	447	33	no-ranked-lead	-	-

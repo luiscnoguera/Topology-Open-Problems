@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m57	27	6	no-ranked-lead	-	-
+m58	27	8	contract-lead	P53P57-rectangular-closure	-
+m59	28	4	no-ranked-lead	-	-
+m60	28	4	no-ranked-lead	-	-
+m67	29	8	no-ranked-lead	-	-
+m68	29	38	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m69	30	10	contract-lead	P62P63-strict-pair	-
+m70	30	12	contract-lead	P72P73-fan	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m73	30	15	contract-lead	P62P63-strict-pair	-
+m74	30	17	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m75	30	19	contract-lead	P62P63-strict-pair,P65P67-retract	-
+m76	30	19	contract-lead	P62P63-strict-pair,P65P67-retract	-
+m77	30	19	contract-lead	P62P63-strict-pair,P65P67-retract	-
+m78	30	23	contract-lead	P65P67-retract,P72P73-fan	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m79	30	23	contract-lead	P65P67-retract,P72P73-fan	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m80	30	23	contract-lead	P65P67-retract,P72P73-fan	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m1	13	28	contract-lead	P26-open-heredity	NetworkCompression.compact_label_codes@ee8f664a:112,SequentialTransfer.natural_closed_iff_local_sequences@2a541f86:106,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m2	13	33	contract-lead	P26-open-heredity	-
+m3	14	15	no-ranked-lead	-	-
+m4	14	17	retrieval-lead	-	TestSpaceCertificates.not_admits_iff@2a541f86:206
+m5	14	20	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m6	14	24	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m7	14	24	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m8	14	30	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m20	15	22	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,SequentialTransfer.compact_to_local@2a541f86:143
+m23	15	36	contract-lead	P19P20-off-diagonal,P1012-iterated-tests	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m24	15	44	no-ranked-lead	-	-
+m27	16	8	contract-lead	P29-tree-reconstruction	-
+m32	19	33	no-ranked-lead	-	-
+m33	19	36	contract-lead	P35-countable-traces	-
+m35	20	16	retrieval-lead	-	NetworkCompression.closed_network_csStar@ee8f664a:70,NetworkCompression.compact_label_codes@ee8f664a:112
+m36	20	16	retrieval-lead	-	NetworkCompression.closed_network_csStar@ee8f664a:70,NetworkCompression.compact_label_codes@ee8f664a:112
+m37	20	23	retrieval-lead	-	NetworkCompression.closed_network_csStar@ee8f664a:70
+m38	20	23	retrieval-lead	-	NetworkCompression.closed_network_csStar@ee8f664a:70
+m39	20	30	no-ranked-lead	-	-
+m40	20	30	no-ranked-lead	-	-
+m41	20	42	no-ranked-lead	-	-
+m42	21	23	no-ranked-lead	-	-
+m43	21	30	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m44	21	30	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m45	21	35	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m46	21	35	retrieval-lead	-	NetworkCompression.compact_label_codes@ee8f664a:112
+m47	22	4	no-ranked-lead	-	-
+m49	22	11	no-ranked-lead	-	-
+m50	22	11	no-ranked-lead	-	-
+m83	35	18	paused-candidate	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m84	35	43	contract-lead	P82-essential-cover,P83-column-fan	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.closure_compression@ee8f664a:103
+m85	36	11	contract-lead	P83-column-fan	NetworkCompression.closed_network_csStar@ee8f664a:70,NetworkCompression.compact_label_codes@ee8f664a:112
+m86	36	17	no-ranked-lead	-	-
+m87	36	20	retrieval-lead	-	NetworkCompression.closure_compression@ee8f664a:103,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m88	36	26	contract-lead	P83-column-fan,P1012-iterated-tests	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.closure_compression@ee8f664a:103,NetworkCompression.closed_network_csStar@ee8f664a:70
+m89	36	26	contract-lead	P83-column-fan,P1012-iterated-tests	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.closure_compression@ee8f664a:103,NetworkCompression.closed_network_csStar@ee8f664a:70
+m90	36	35	retrieval-lead	-	NetworkCompression.closure_compression@ee8f664a:103,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m91	36	42	paused-candidate	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8
+m92	37	13	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.compact_to_local@2a541f86:143,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m93	37	20	retrieval-lead	-	NetworkCompression.finite_often@ee8f664a:17,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.compact_to_local@2a541f86:143
+m94	37	20	retrieval-lead	-	NetworkCompression.finite_often@ee8f664a:17,P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.compact_to_local@2a541f86:143
+m95	37	30	retrieval-lead	-	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,SequentialTransfer.compact_to_local@2a541f86:143,SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m96	38	31	contract-lead	P82-essential-cover	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5
+m97	38	31	contract-lead	P82-essential-cover	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5
+m98	38	31	contract-lead	P82-essential-cover	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5
+m99	38	31	contract-lead	P82-essential-cover	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,NetworkCompression.compact_label_codes@ee8f664a:112,Written counterexample@ac93f15a:5
+m100	39	4	contract-lead	P82-essential-cover,P83-column-fan,P1012-iterated-tests	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.finite_often@ee8f664a:17
+m101	39	4	contract-lead	P82-essential-cover,P83-column-fan,P1012-iterated-tests	P82: essential covers give a compact-covering metric s-image@5a02ee4b:7,P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,NetworkCompression.finite_often@ee8f664a:17

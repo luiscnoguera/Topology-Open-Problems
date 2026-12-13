@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m1064	474	19	no-ranked-lead	-	-
+m1065	474	20	no-ranked-lead	-	-
+m1066	474	33	no-ranked-lead	-	-
+m1067	475	6	no-ranked-lead	-	-
+m1068	475	14	no-ranked-lead	-	-
+m1069	475	24	no-ranked-lead	-	-
+m1070	480	14	no-ranked-lead	-	-
+m1071	480	23	no-ranked-lead	-	-
+m1072	480	33	no-ranked-lead	-	-
+m1073	481	9	no-ranked-lead	-	-
+m1074	481	23	no-ranked-lead	-	-
+m1075	481	40	no-ranked-lead	-	-
+m1076	484	15	no-ranked-lead	-	-
+m1077	485	15	no-ranked-lead	-	-
+m1078	488	41	no-ranked-lead	-	-
+m1079	489	18	no-ranked-lead	-	-
+m1080	490	19	no-ranked-lead	-	-
+m1081	490	28	no-ranked-lead	-	-
+m1082	492	24	no-ranked-lead	-	-
+m1083	493	10	no-ranked-lead	-	-
+m1084	496	22	no-ranked-lead	-	-
+m1085	503	24	no-ranked-lead	-	-
+m1086	504	34	no-ranked-lead	-	-
+m1087	504	40	no-ranked-lead	-	-
+m1088	504	46	no-ranked-lead	-	-
+m1089	515	13	no-ranked-lead	-	-
+m1090	515	17	no-ranked-lead	-	-
+m1091	515	19	no-ranked-lead	-	-
+m1092	523	46	no-ranked-lead	-	-
+m1093	526	27	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1094	526	36	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,SequentialTransfer.local_to_compact@2a541f86:123,SequentialTransfer.compact_to_local@2a541f86:143
+m1095	527	47	no-ranked-lead	-	-
+m1096	528	13	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1097	528	39	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1098	529	21	retrieval-lead	-	SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172
+m1099	529	33	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.local_to_compact@2a541f86:123,SequentialTransfer.compact_to_local@2a541f86:143
+m1100	530	29	retrieval-lead	-	P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8,SequentialTransfer.local_to_compact@2a541f86:123,SequentialTransfer.compact_to_local@2a541f86:143
+m1101	531	27	no-ranked-lead	-	-
+m1102	531	30	no-ranked-lead	-	-
+m1103	532	42	no-ranked-lead	-	-
+m1104	532	46	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1105	533	8	no-ranked-lead	-	-
+m1106	533	10	no-ranked-lead	-	-
+m1107	534	18	no-ranked-lead	-	-
+m1108	534	20	no-ranked-lead	-	-
+m1109	534	26	no-ranked-lead	-	-
+m1110	535	8	no-ranked-lead	-	-
+m1111	535	11	no-ranked-lead	-	-
+m1112	535	14	no-ranked-lead	-	-
+m1113	535	16	no-ranked-lead	-	-
+m1114	537	29	no-ranked-lead	-	-
+m1115	537	33	no-ranked-lead	-	-
+m1116	538	34	no-ranked-lead	-	-
+m1117	539	19	no-ranked-lead	-	-
+m1118	540	11	no-ranked-lead	-	-
+m1119	540	29	no-ranked-lead	-	-
+m1120	540	37	no-ranked-lead	-	-
+m1121	542	14	no-ranked-lead	-	-
+m1122	542	39	no-ranked-lead	-	-
+m1123	545	30	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m1124	546	7	no-ranked-lead	-	-
+m1125	557	27	contract-lead	P19P20-off-diagonal	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m1126	558	4	no-ranked-lead	-	-
+m1127	558	16	no-ranked-lead	-	-

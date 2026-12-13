@@ -1,0 +1,65 @@
+id	PDF page	line	pass_state	reviewed contract leads	project theorem leads
+m743	343	13	no-ranked-lead	-	-
+m744	343	17	no-ranked-lead	-	-
+m745	343	25	no-ranked-lead	-	-
+m746	343	31	no-ranked-lead	-	-
+m747	343	39	no-ranked-lead	-	-
+m748	344	4	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m749	344	4	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m750	344	21	no-ranked-lead	-	-
+m751	350	17	no-ranked-lead	-	-
+m752	350	24	no-ranked-lead	-	-
+m753	350	29	no-ranked-lead	-	-
+m754	350	33	no-ranked-lead	-	-
+m755	350	43	no-ranked-lead	-	-
+m756	351	8	no-ranked-lead	-	-
+m757	351	17	no-ranked-lead	-	-
+m758	351	33	no-ranked-lead	-	-
+m759	352	19	no-ranked-lead	-	-
+m760	352	22	no-ranked-lead	-	-
+m761	353	23	no-ranked-lead	-	-
+m762	353	23	no-ranked-lead	-	-
+m763	354	4	no-ranked-lead	-	-
+m764	354	5	no-ranked-lead	-	-
+m765	354	35	no-ranked-lead	-	-
+m766	354	35	no-ranked-lead	-	-
+m767	355	7	no-ranked-lead	-	-
+m768	355	7	no-ranked-lead	-	-
+m769	355	7	no-ranked-lead	-	-
+m770	355	7	no-ranked-lead	-	-
+m771	355	23	no-ranked-lead	-	-
+m772	355	32	no-ranked-lead	-	-
+m773	355	41	no-ranked-lead	-	-
+m774	355	41	no-ranked-lead	-	-
+m775	359	19	no-ranked-lead	-	-
+m776	359	21	no-ranked-lead	-	-
+m777	359	29	no-ranked-lead	-	-
+m778	359	33	no-ranked-lead	-	-
+m779	359	37	no-ranked-lead	-	-
+m780	360	4	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3,NetworkCompression.code_unique@ee8f664a:147
+m781	360	18	no-ranked-lead	-	-
+m782	360	20	no-ranked-lead	-	-
+m783	360	23	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m784	360	29	no-ranked-lead	-	-
+m785	360	31	no-ranked-lead	-	-
+m786	360	33	no-ranked-lead	-	-
+m787	360	38	retrieval-lead	-	P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m788	361	24	no-ranked-lead	-	-
+m789	361	24	no-ranked-lead	-	-
+m790	364	19	no-ranked-lead	-	-
+m791	364	34	no-ranked-lead	-	-
+m792	364	36	no-ranked-lead	-	-
+m793	364	38	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m794	364	40	no-ranked-lead	-	-
+m795	365	9	no-ranked-lead	-	-
+m796	365	19	no-ranked-lead	-	-
+m797	365	26	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5
+m798	365	31	retrieval-lead	-	Written counterexample@ac93f15a:5,Counterexample — P18 — compact lexicographic triple counterexample@5a02ee4b:5,P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3
+m799	365	35	no-ranked-lead	-	-
+m800	365	37	no-ranked-lead	-	-
+m801	366	4	no-ranked-lead	-	-
+m802	366	9	no-ranked-lead	-	-
+m803	366	14	no-ranked-lead	-	-
+m804	366	14	no-ranked-lead	-	-
+m805	366	14	no-ranked-lead	-	-
+m806	366	21	no-ranked-lead	-	-

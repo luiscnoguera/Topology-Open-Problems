@@ -1,0 +1,202 @@
+{
+  "Counterexample \u2014 P18 \u2014 compact lexicographic triple counterexample@5a02ee4b:5": {
+    "evidence": "project_counterexample_statement",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P18/README.md#L5",
+    "supports": [
+      "P18"
+    ]
+  },
+  "DirectSplitting.P53_book@2a541f86:60": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P53/P53RectangularClosure.lean#L60",
+    "supports": [
+      "P53"
+    ]
+  },
+  "DirectSplitting.closed_test@2a541f86:15": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P53/P53RectangularClosure.lean#L15",
+    "supports": [
+      "P53"
+    ]
+  },
+  "DirectSplitting.open_test@2a541f86:19": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P53/P53RectangularClosure.lean#L19",
+    "supports": [
+      "P53"
+    ]
+  },
+  "NetworkCompression.closed_network_csStar@ee8f664a:70": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P82P83NetworkCompression.lean#L70",
+    "supports": [
+      "P82",
+      "P83"
+    ]
+  },
+  "NetworkCompression.closure_compression@ee8f664a:103": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P82P83NetworkCompression.lean#L103",
+    "supports": [
+      "P82",
+      "P83"
+    ]
+  },
+  "NetworkCompression.code_unique@ee8f664a:147": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P82P83NetworkCompression.lean#L147",
+    "supports": [
+      "P82",
+      "P83"
+    ]
+  },
+  "NetworkCompression.compact_label_codes@ee8f664a:112": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P82P83NetworkCompression.lean#L112",
+    "supports": [
+      "P82",
+      "P83"
+    ]
+  },
+  "NetworkCompression.finite_often@ee8f664a:17": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ee8f664a0aaac80271c99b7ebd55967357be7bfa/research/P82P83NetworkCompression.lean#L17",
+    "supports": [
+      "P82",
+      "P83"
+    ]
+  },
+  "P72 and P73: one real-harmonic fan witnesses both failures@5a02ee4b:3": {
+    "evidence": "project_archived_answer",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P72-P73/README.md#L3",
+    "supports": [
+      "P72",
+      "P73"
+    ]
+  },
+  "P82: essential covers give a compact-covering metric s-image@5a02ee4b:7": {
+    "evidence": "project_archived_answer",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P82-P83/README.md#L7",
+    "supports": [
+      "P82"
+    ]
+  },
+  "P83: Bernstein columns separate k-networks from cs*-networks@5a02ee4b:8": {
+    "evidence": "project_archived_answer",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/5a02ee4bb98924b40ab39d4e8680b7d4ec3f015d/solved/P82-P83/README.md#L8",
+    "supports": [
+      "P83"
+    ]
+  },
+  "SequentialTransfer.compact_to_local@2a541f86:143": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P54-P55/P54SequentialTransfer.lean#L143",
+    "supports": [
+      "P54",
+      "P55"
+    ]
+  },
+  "SequentialTransfer.local_to_compact@2a541f86:123": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P54-P55/P54SequentialTransfer.lean#L123",
+    "supports": [
+      "P54",
+      "P55"
+    ]
+  },
+  "SequentialTransfer.natural_closed_iff_compact_sequences@2a541f86:172": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P54-P55/P54SequentialTransfer.lean#L172",
+    "supports": [
+      "P54",
+      "P55"
+    ]
+  },
+  "SequentialTransfer.natural_closed_iff_local_sequences@2a541f86:106": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P54-P55/P54SequentialTransfer.lean#L106",
+    "supports": [
+      "P54",
+      "P55"
+    ]
+  },
+  "SequentialTransfer.rectangular_to_seq@2a541f86:30": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P54-P55/P54SequentialTransfer.lean#L30",
+    "supports": [
+      "P54",
+      "P55"
+    ]
+  },
+  "TangentCompression.closed_strata@2a541f86:101": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P49/P49TangentCompression.lean#L101",
+    "supports": [
+      "P49"
+    ]
+  },
+  "TestSpaceCertificates.P56@2a541f86:251": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L251",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.P56_book@2a541f86:649": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L649",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.P57@2a541f86:550": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L550",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.book_equiv_iff@2a541f86:644": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L644",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.not_admits_iff@2a541f86:206": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L206",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.splits_equiv_fixed@2a541f86:179": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L179",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "TestSpaceCertificates.step_closed_iff@2a541f86:154": {
+    "evidence": "kernel_audit_matched",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P56/P56P57Certificates.lean#L154",
+    "supports": [
+      "P56",
+      "P57"
+    ]
+  },
+  "Written counterexample@ac93f15a:5": {
+    "evidence": "project_counterexample_statement",
+    "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/ac93f15a78218ef40d8855fda8285af2a2cd1f85/research/p18-lex-triple.md#L5",
+    "supports": [
+      "P18"
+    ]
+  }
+}

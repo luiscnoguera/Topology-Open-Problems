@@ -1,0 +1,11 @@
+Lean 4.19.0 -- warnings as errors.
+P74 core and exact integrated theorem replayed:
+HarmonicTransfer.generic_eval_membership: [propext, Classical.choice, Quot.sound]
+HarmonicTransfer.generic_harmonic: [propext, Classical.choice, Quot.sound]
+HarmonicTransfer.P74_universal_detection: [propext, Classical.choice, Quot.sound]
+P79 integrated theorem replayed:
+'HarmonicCertificate.P79_common_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Separate manual/automatic subgoal replays:
+replay_p74_rectangle: [propext, Classical.choice, Quot.sound]
+replay_p79_equal_endpoints: no axioms
+replay_p83_compact_step: [propext, Classical.choice, Quot.sound]
