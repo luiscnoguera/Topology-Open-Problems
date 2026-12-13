@@ -108,6 +108,7 @@ noncomputable def coordinateCode (f : X → Y) (h : X → Z) :
     Quotient (coordinateSetoid f h) → Z :=
   Quotient.lift h (fun _ _ e => e.2)
 
+omit [MetricSpace X] [TopologicalSpace Y] [TopologicalSpace Z] in
 theorem coordinateCollapse_eq_iff {f : X → Y} {h : X → Z} {a b : X} :
     coordinateCollapse f h a = coordinateCollapse f h b ↔ CoordinateRel f h a b := by
   change @Quotient.mk X (coordinateSetoid f h) a = @Quotient.mk X (coordinateSetoid f h) b ↔
