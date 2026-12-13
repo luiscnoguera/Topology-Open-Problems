@@ -1,0 +1,58 @@
+name: M460 CAP reflection audit
+on:
+  push:
+    branches: [research-m460-cap-reflection]
+    paths:
+      - 'research/M460CAPReflection.lean'
+      - 'research/M460CAPDiscover.lean'
+      - '.github/workflows/m460-cap-reflection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: investigation
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Initialize pinned Lean environment
+        working-directory: investigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          git -C ../detector rev-parse HEAD
+          lean --version
+          lake update
+          lake exe cache get
+      - name: Run new detector goal once and retain actual trace
+        working-directory: investigation
+        shell: bash
+        run: |
+          mkdir -p ../evidence
+          set +e
+          node ../detector/research/BridgeProIntake.mjs --frontier-report research/M460CAPDiscover.lean 2>&1 | tee ../evidence/frontier.txt
+          status=${PIPESTATUS[0]}
+          echo "$status" | tee ../evidence/frontier-exit.txt
+          exit 0
+      - name: Independently compile explicit terms and inspect axioms
+        working-directory: investigation
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../evidence
+          lake env lean -DwarningAsError=true research/M460CAPReflection.lean 2>&1 | tee ../evidence/replay.txt
+          if grep -E 'sorryAx|declaration uses .sorry.' ../evidence/replay.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m460-cap-evidence
+          path: evidence/
