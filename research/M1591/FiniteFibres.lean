@@ -103,7 +103,12 @@ theorem compact_finite_of_selectors {X Y : Type*} [TopologicalSpace X]
     rintro x ⟨y,rfl⟩ z ⟨w,rfl⟩ he
     exact congrArg s (Subtype.ext ((hq y).symm.trans (he.trans (hq w))))
   have hSc : IsCompact S := hK.of_isClosed_subset (hclosed S hp hinj) hSK
-  have hSf : S.Finite := compact_isolated_finite S hSc (fun x hx h => hp (h ▸ hx))
+  have hSf : S.Finite := by
+    apply compact_isolated_finite S hSc
+    intro x hx
+    apply hiso x
+    intro he
+    exact hp (by simpa only [he] using hx)
   have hL : L.Finite := by
     apply (hSf.image q).subset
     intro y hy
