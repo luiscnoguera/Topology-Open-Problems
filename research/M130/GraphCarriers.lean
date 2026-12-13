@@ -31,7 +31,8 @@ theorem left_gap_countable (A : Set ℝ) : (LeftGaps A).Countable := by
       exact Set.disjoint_left.mp (hd y) ⟨(hr y).trans ht,hlt⟩ x.property.1
     · have ht : (r x : ℝ) < y.val := by rw [he]; exact hs y
       exact Set.disjoint_left.mp (hd x) ⟨(hr x).trans ht,hgt⟩ y.property.1
-  exact (Countable.of_injective r hi).to_set
+  obtain ⟨f,hf⟩ := exists_injective_nat ℚ
+  exact Set.countable_iff_exists_injective.mpr ⟨f ∘ r, hf.comp hi⟩
 
 theorem right_gap_countable (A : Set ℝ) : (RightGaps A).Countable := by
   classical
@@ -50,7 +51,8 @@ theorem right_gap_countable (A : Set ℝ) : (RightGaps A).Countable := by
       exact Set.disjoint_left.mp (hd x) ⟨hlt,ht.trans (hs x)⟩ y.property.1
     · have ht : x.val < (r y : ℝ) := by rw [← he]; exact hr x
       exact Set.disjoint_left.mp (hd y) ⟨hgt,ht.trans (hs y)⟩ x.property.1
-  exact (Countable.of_injective r hi).to_set
+  obtain ⟨f,hf⟩ := exists_injective_nat ℚ
+  exact Set.countable_iff_exists_injective.mpr ⟨f ∘ r, hf.comp hi⟩
 
 theorem gap_cover_countable (S : Set ℝ) (N : ℕ → Set ℝ)
     (h : ∀ s ∈ S, ∃ n, s ∈ LeftGaps (N n) ∨ s ∈ RightGaps (N n)) :
