@@ -1,5 +1,9 @@
 # P54 and P55 — negative in ZFC by a published sequential counterexample
 
+## Final Lean verification
+
+[`P54_book`](../../research/lean-completion/P54P55Book.lean#L113) and [`P55_book`](../../research/lean-completion/P54P55Book.lean#L119) verify the two negative answers using Schröder’s published counterexample (2009) as an explicit mathematical parameter. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857).
+
 ## Printed question and primary result
 
 Georgiou, Iliadis and Mynard, *Function space topologies*, Open Problems in Topology II (Elsevier, 2007), printed p.16, Problem 2, marginal numbers 54 (regular) and 55 (Tychonoff). [Publisher preview, page 29](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=29); rendered page index 28 checked. It asks whether the greatest splitting topology on C(Y,Z) is regular when Z is regular, respectively Tychonoff when Z is Tychonoff; no restriction on Y is imposed. This is a yes/no preservation question, not a request to rename regularity.

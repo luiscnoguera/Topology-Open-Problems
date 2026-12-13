@@ -1,5 +1,9 @@
 # P22 — Souslin spaces hereditarily paracompact off the diagonal
 
+## Final Lean verification
+
+[`P22_book`](../../research/lean-completion/P22Book.lean#L259) verifies the final equivalence. Lean proves hereditary paracompactness of the square; the ordered branch-space model and the tree/Souslin-hypothesis equivalence remain explicit mathematical parameters. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857).
+
 ## Resolution in the literature
 
 Chapter 1, Question 13 (second question, marginal number 22), Bennett and Lutzer, *Open Problems in Topology II* (2007), printed p. 5: can a Souslin space be hereditarily paracompact off its diagonal? [Original preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf).
@@ -14,7 +18,7 @@ The published construction modifies a Souslin tree so that immediate successors 
 
 [Lean source](../derived/RelationalCertificates/RelationalCertificates.lean), namespace `MinimalRectangles`, five new audited theorems: slice_countable, slice_countable_snd, compatible_neighbors_countable, minimal_below, star_countable_rectangle_refinement. CI [48446470147](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48446470147) green; source blob e9ea9684bd0489ac01621f647024b2f9545e87f3; standard axioms only. The abstract minimal-rectangle mechanism is verified. The branch-space construction, Souslin tree equivalence and final paracompactness upgrade are literature results, not fully formalized here.
 
-Classification: **resolved by prior literature, conditional equivalence / independent**, partial formal reconstruction.
+Classification: **resolved by prior literature, conditional equivalence / independent**, final formal transfer with explicit classical dependencies (see above).
 
 The follow-on `StarComponents` reconstruction is also verified (CI 48448053441): countable compatibility neighborhoods yield countable graph components and clopen blocks. This reduces local finiteness upgrade to countable-cover refinements on regular clopen pieces; full branch-model reconstruction remains pending.
 
