@@ -1,0 +1,89 @@
+name: P84 Hilbert address audit
+on:
+  push:
+    branches: [research-p84-hilbert-addresses]
+    paths:
+      - 'research/P84/P84HilbertAddresses.lean'
+      - 'research/P84/detector/P84EscapingRowsGoal.lean'
+      - '.github/workflows/p84-hilbert-address-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Independent replay and axiom whitelist
+        shell: bash
+        run: |
+          set -euo pipefail
+          export P84_BUILD="$(mktemp -d)"
+          lake env bash -c '
+            export LEAN_PATH="$P84_BUILD:$LEAN_PATH"
+            lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84CompactCapture.olean" research/P84/P84CompactCapture.lean
+            lean --root=research/P84 -DwarningAsError=true research/P84/P84HilbertAddresses.lean
+          ' | tee p84-address-audit.log
+          python3 - <<'PY'
+          import re
+          s = open("p84-address-audit.log").read()
+          names = ["address_continuous", "address_closed", "address_presentation", "addresses_of_closed_map", "escaping_rows", "finite_observation_survives"]
+          for name in names:
+              m = re.search(r"'P84HilbertAddresses\." + name + r"' depends on axioms:\s*\[([^\]]*)\]", s)
+              assert m is not None, name
+              assert set(a.strip() for a in m.group(1).split(",") if a.strip()) <= {"propext", "Classical.choice", "Quot.sound"}, m.group(1)
+          assert "sorryAx" not in s
+          PY
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+          persist-credentials: false
+      - name: Prepare pinned detector
+        working-directory: detector
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Independent escaping-row frontier
+        working-directory: detector
+        shell: bash
+        run: |
+          cp ../target/research/P84/detector/P84EscapingRowsGoal.lean research/next/P84EscapingRowsGoal.lean
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report research/next/P84EscapingRowsGoal.lean > p84-address-frontier.json 2>&1
+          result=$?
+          set -e
+          cat p84-address-frontier.json
+          echo "FRONTIER_EXIT=$result"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p84-address-frontier
+          path: detector/p84-address-frontier.json
