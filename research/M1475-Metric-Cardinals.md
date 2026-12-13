@@ -32,3 +32,8 @@ For every infinite kappa there is also a nontrivial T1 space of cardinality kapp
 ## Scope and provenance
 
 This is the extension of the project construction in [m1474](../solved/m1474/README.md) to the indicated metric cardinals. Lavrentiev extension and the underlying cardinal arithmetic are classical ingredients. The previous Lean label-reflection audit is relevant to the final implication but does not certify the newly written metric extension or cardinal count. No fresh Lean audit or exhaustive priority claim is made here. m1475 remains outside the full resolution ledger.
+
+
+## Stronger follow-up
+
+[Closed graph core theorem](M1475/README.md) removes metrizability and completeness by using the closure of the graph of a homeomorphic embedding and retaining pairs with unique horizontal and vertical fibres. The previous result is a special case. The new audit was launched but not yet verified; do not count m1475.
