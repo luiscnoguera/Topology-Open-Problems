@@ -1,0 +1,128 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 25260.062882,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y},\n  Continuous f → ∀ (s : Set Y), IsOpen s → IsOpen (f ⁻¹' s)",
+          "rule": "Continuous.isOpen_preimage",
+          "module": "(some Mathlib.Topology.Defs.Basic)",
+          "conclusion": "IsOpen (π ⁻¹' V)",
+          "arguments": [
+            "X",
+            "K",
+            "inst✝¹",
+            "inst✝",
+            "π",
+            "hp",
+            "V",
+            "hv"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "IsOpen (π ⁻¹' V)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "Type u_2",
+          "name": "K"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "TopologicalSpace K",
+          "name": "inst._@._stdin._hyg.12325"
+        },
+        {
+          "type": "X → K",
+          "name": "π"
+        },
+        {
+          "type": "Continuous π",
+          "name": "hp"
+        },
+        {
+          "type": "Set K",
+          "name": "V"
+        },
+        {
+          "type": "IsOpen V",
+          "name": "hv"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "IsOpen (π ⁻¹' V)"
+    },
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u} {β : Type v} {s : Set α} (f : α → β), s.Finite → (f '' s).Finite",
+          "rule": "Set.Finite.image",
+          "module": "(some Mathlib.Data.Set.Finite.Basic)",
+          "conclusion": "(π '' A).Finite",
+          "arguments": [
+            "X",
+            "K",
+            "A",
+            "π",
+            "h"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 1,
+      "goal": "(π '' A).Finite",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "Type u_2",
+          "name": "K"
+        },
+        {
+          "type": "X → K",
+          "name": "π"
+        },
+        {
+          "type": "Set X",
+          "name": "A"
+        },
+        {
+          "type": "A.Finite",
+          "name": "h"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 4,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "(π '' A).Finite"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y},\\n  Continuous f → ∀ (s : Set Y), IsOpen s → IsOpen (f ⁻¹' s)\",\"rule\":\"Continuous.isOpen_preimage\",\"module\":\"(some Mathlib.Topology.Defs.Basic)\",\"conclusion\":\"IsOpen (π ⁻¹' V)\",\"arguments\":[\"X\",\"K\",\"inst✝¹\",\"inst✝\",\"π\",\"hp\",\"V\",\"hv\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"IsOpen (π ⁻¹' V)\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"Type u_2\",\"name\":\"K\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"TopologicalSpace K\",\"name\":\"inst._@._stdin._hyg.12325\"},{\"type\":\"X → K\",\"name\":\"π\"},{\"type\":\"Continuous π\",\"name\":\"hp\"},{\"type\":\"Set K\",\"name\":\"V\"},{\"type\":\"IsOpen V\",\"name\":\"hv\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact hp.isOpen_preimage V hv\nBRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u} {β : Type v} {s : Set α} (f : α → β), s.Finite → (f '' s).Finite\",\"rule\":\"Set.Finite.image\",\"module\":\"(some Mathlib.Data.Set.Finite.Basic)\",\"conclusion\":\"(π '' A).Finite\",\"arguments\":[\"X\",\"K\",\"A\",\"π\",\"h\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":1,\"goal\":\"(π '' A).Finite\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"Type u_2\",\"name\":\"K\"},{\"type\":\"X → K\",\"name\":\"π\"},{\"type\":\"Set X\",\"name\":\"A\"},{\"type\":\"A.Finite\",\"name\":\"h\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":4,\"applicationDiagnostics\":[]}\nTry this: exact Finite.image π h\n",
+  "stderr": ""
+}
