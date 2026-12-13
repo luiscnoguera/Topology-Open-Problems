@@ -1,23 +1,25 @@
--- Standalone obligations used in the new regional thinning proof.
+-- Refined frontier obligations: each premise is established locally
+-- in the handwritten integrated proof, not assumed as a new theorem.
 open Set
 
 theorem closedRegionEscape {X : Type*} [TopologicalSpace X]
-    (W : Set X) (E : ℕ → Set X) (hE : ∀ n, IsOpen (E n)) :
+    (W : Set X) (E : ℕ → Set X) (hW : IsClosed (closure W))
+    (hE : IsOpen (⋃ n, E n)) :
     IsClosed (closure W \ ⋃ n, E n) := by
   show_term bridge_discover
 
 #print axioms closedRegionEscape
 
 theorem localClosureBound {X : Type*} [TopologicalSpace X]
-    (W E F G : Set X) (hW : W ⊆ F) (hE : closure (E ∩ F) ⊆ G) :
-    closure (W ∩ E) ⊆ G := by
+    (W E F : Set X) (hsub : W ∩ E ⊆ E ∩ F) :
+    closure (W ∩ E) ⊆ closure (E ∩ F) := by
   show_term bridge_discover
 
 #print axioms localClosureBound
 
 theorem closedLindelofTrace {X : Type*} [TopologicalSpace X]
-    (S F W : Set X) (hS : IsClosed S)
-    (hL : IsLindelof (F ∩ S)) (hW : closure W ⊆ F) :
+    (S F W : Set X) (hclosed : IsClosed (closure W ∩ S))
+    (hL : IsLindelof (F ∩ S)) (hsub : closure W ∩ S ⊆ F ∩ S) :
     IsLindelof (closure W ∩ S) := by
   show_term bridge_discover
 

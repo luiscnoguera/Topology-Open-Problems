@@ -24,7 +24,7 @@ def TraceShrink (F A : Set X) : Prop :=
 
 theorem regional_escape_from_projection {B : Type*} [TopologicalSpace B]
     (q : X → B) (hq : Continuous q) (F A : Set X)
-    (hHull : Hull A = q ⁻¹' (q '' A))
+    (_hHull : Hull A = q ⁻¹' (q '' A))
     (hb : ∀ O : Set B, IsOpen O → q '' A ⊆ O →
       ∃ N : Set B, IsOpen N ∧ IsClosed N ∧ q '' A ⊆ N ∧ N ⊆ O)
     (he : ∀ D : ℕ → Set X,
@@ -219,7 +219,6 @@ theorem regionalCore_compact (H : Set (Set X)) (hH : CompactFamily H)
       (fun n => (e n).property.1) hecov
     have hfin (n : ℕ) : ∃ T : Finset (Set X), (∀ G ∈ T, G ∈ C) ∧
         closure (W ∩ running E n) ⊆ ⋃₀ (↑T : Set (Set X)) := by
-      intro n
       induction n with
       | zero => exact ⟨∅,by simp,by simp [running]⟩
       | succ n ih =>
@@ -233,10 +232,12 @@ theorem regionalCore_compact (H : Set (Set X)) (hH : CompactFamily H)
             closure (W ∩ running E n) ∪ closure (W ∩ E n) := by
           rw [running,inter_union_distrib_left,closure_union]
         rcases Set.mem_insert_iff.mp (e n).property.2.1 with hg | hg
-        · refine ⟨T,hT,?_⟩
+        · change G = ∅ at hg
+          refine ⟨T,hT,?_⟩
           rw [hsplit]
           exact union_subset hsub (hcl.trans (by rw [hg]; exact empty_subset _))
-        · refine ⟨insert G T,fun V hV => ?_,?_⟩
+        · change G ∈ C at hg
+          refine ⟨insert G T,fun V hV => ?_,?_⟩
           · rcases Finset.mem_insert.mp hV with rfl | hV
             · exact hg
             · exact hT V hV
