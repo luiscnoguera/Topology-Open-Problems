@@ -5,6 +5,7 @@ on:
     paths:
       - 'solved/m1605/**'
       - 'solved/m1606/**'
+      - 'solved/m1603/**'
       - '.github/workflows/m1605-nodec.yml'
   workflow_dispatch:
 permissions:
