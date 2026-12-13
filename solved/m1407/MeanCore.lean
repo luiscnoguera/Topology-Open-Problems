@@ -37,6 +37,7 @@ theorem local_capture (m : X → X → X)
   · have hmem : m d a ∈ O ∩ R := ⟨(hs a d) ▸ had.2,hb⟩
     exact hiso hmem
 
+omit [T2Space X] in
 /-- A dense part captured on one neighbourhood puts its remainder
 point in the closure of the common capturing set. -/
 theorem capture_closure (D B V : Set X) (hD : Dense D)
@@ -60,6 +61,7 @@ theorem club_collision (m : X → X → X)
   have hyx : m y x = y := closure_minimal (hfix y hyC) (hclosed y) hxB
   exact hxy.symm.trans ((hs x y).trans hyx)
 
+omit [TopologicalSpace X] [T2Space X] in
 /-- Commutativity also ensures that at most one club point can be
 inactive. This is the unboundedness bridge. -/
 theorem inactive_unique (m : X → X → X) (hs : ∀ x y, m x y = m y x)
