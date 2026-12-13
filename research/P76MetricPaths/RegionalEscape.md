@@ -158,3 +158,8 @@ Each replay uses only the allowed axioms. The refined probe premises are supplie
 Reproduce with bash research/P76MetricPaths/check-regional-escape.sh. The branch-only workflow also runs the detector via node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/RegionalEscapeProbe.lean and replays explicit terms with replay-regional-probes.py.
 
 Formal scope: the closed-region version, local shrinking lemma, projection-to-mask implication (given a clopen neighbourhood refinement), equivalence of the two mask obligations, full Scott-neighbourhood construction and global cofinal detector are certified. The geometric reverse interpretation via the canonical cube, P-set equivalence, compact-trace finite specialization, restricted regional-basis version, zero-set refinement and Hilbert/Cantor example are written proofs, not separately Lean-certified in this session. No general P76 closure. Main and counter untouched.
+
+
+## Subsequent continuation: do not derive Eω from E1
+
+The user's Baire-space control rules out cofinal Eω even with E1, C2 and compact traces. See [MaskConvergence.md](MaskConvergence.md) for a different test-specific route: compact-open stabilization of the actual bad masks, sequential joint activation, and compact-parameter continuity. The fixed-anchor E1 thinning conjecture also fails, as the wedge diagnostic there proves even on a consonant regular domain. Choose the anchor jointly, not by assuming any individually robust anchor suffices.
