@@ -4,7 +4,7 @@ on:
     branches: [research/m1585-sigma-obstruction]
     paths:
       - 'research/M1585/**'
-      - '.github/workflows/m1585-nodec.yml'
+      - '.github/workflows/m1585-sigma.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,4 +24,4 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
           lake exe cache get
       - name: Compile diagonal and image obstruction
-        run: bash solved/m1585/check.sh
+        run: bash research/M1585/check.sh
