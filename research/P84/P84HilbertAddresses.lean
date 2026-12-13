@@ -33,15 +33,17 @@ def AddressSpec (A : Y → Set Q) : Prop :=
   (∀ y, (A y).Nonempty) ∧ (∀ y, (A y).Countable) ∧
     DisjointLabels A ∧ RecoverOpen A ∧ RecoverLimits A
 
-def AddressSpace (A : Y → Set Q) := ↥(⋃ y, A y)
+abbrev AddressSpace (A : Y → Set Q) := ↥(⋃ y, A y)
 
 noncomputable def addressLabel (A : Y → Set Q) (a : AddressSpace A) : Y :=
   Classical.choose (mem_iUnion.mp a.property)
 
+omit [TopologicalSpace Y] [TopologicalSpace Q] in
 theorem addressLabel_mem (A : Y → Set Q) (a : AddressSpace A) :
     a.val ∈ A (addressLabel A a) :=
   Classical.choose_spec (mem_iUnion.mp a.property)
 
+omit [TopologicalSpace Y] [TopologicalSpace Q] in
 theorem addressLabel_eq {A : Y → Set Q} (hd : DisjointLabels A)
     (a : AddressSpace A) {y : Y} (ha : a.val ∈ A y) :
     addressLabel A a = y := by
@@ -79,13 +81,13 @@ theorem address_closed [CompactSpace Q] [FirstCountableTopology Q]
     (Eventually.of_forall fun n => ⟨φ n, rfl⟩), addressLabel_eq hd x hamem⟩
 
 theorem address_presentation [CompactSpace Q] [FirstCountableTopology Q]
-    [SecondCountableTopology Q] [MetrizableSpace Q] [FrechetUrysohnSpace Y]
+    [SecondCountableTopology Q] [TopologicalSpace.MetrizableSpace Q] [FrechetUrysohnSpace Y]
     {A : Y → Set Q} (h : AddressSpec A) :
     Continuous (addressLabel A) ∧ IsClosedMap (addressLabel A) ∧
       Surjective (addressLabel A) ∧
       (∀ y, ((addressLabel A) ⁻¹' {y}).Countable) ∧
       SecondCountableTopology (AddressSpace A) ∧
-      MetrizableSpace (AddressSpace A) := by
+      TopologicalSpace.MetrizableSpace (AddressSpace A) := by
   obtain ⟨hne, hcount, hd, ho, hl⟩ := h
   refine ⟨address_continuous ho, address_closed hd hl, ?_, ?_, inferInstance, inferInstance⟩
   · intro y
@@ -122,12 +124,14 @@ theorem addresses_of_closed_map {X : Type*} [MetricSpace X] [T2Space Q]
     refine ⟨V, hV, ?_, ?_⟩
     · change x ∈ e ⁻¹' V
       rw [hEq]
-      exact hfx ▸ hy
+      change f x ∈ U
+      rwa [hfx]
     · intro z b hb hmem
       obtain ⟨w, hw, rfl⟩ := hmem
       have hwV : w ∈ e ⁻¹' V := hb
       rw [hEq] at hwV
-      exact (show f w = z from hw) ▸ hwV
+      change f w ∈ U at hwV
+      rwa [show f w = z from hw] at hwV
   · intro y a h
     obtain ⟨u, v, hmem, hu, hv⟩ := h
     have hw : ∀ n, ∃ x : X, f x = u n ∧ e x = v n := by
