@@ -1,0 +1,77 @@
+name: P25 elementary lifts and detector
+on:
+  push:
+    branches: [research/p25-elementary-lifts]
+    paths:
+      - 'research/P25ElementaryLifts/ElementaryLifts.lean'
+      - 'research/P25ElementaryLifts/ElementaryLiftsProbe.lean'
+      - 'research/P25ElementaryLifts/check.sh'
+      - 'research/P25ElementaryLifts/replay-probes.py'
+      - '.github/workflows/p25-elementary-lifts.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile integrated proof without detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/P25ElementaryLifts/ElementaryLifts.lean
+          bash research/P25ElementaryLifts/check.sh
+  detector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch detector dependencies
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Discover and independently replay successful terms
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          probe="$GITHUB_WORKSPACE/target/research/P25ElementaryLifts/ElementaryLiftsProbe.lean"
+          report="$RUNNER_TEMP/p25-lifts-report.json"
+          status=0
+          node research/BridgeProIntake.mjs --frontier-report "$probe" > "$report" || status=$?
+          echo "Detector exit: $status"
+          cat "$report"
+          python3 "$GITHUB_WORKSPACE/target/research/P25ElementaryLifts/replay-probes.py" "$report" "$probe" "$RUNNER_TEMP/ElementaryLiftsReplay.lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p25-lifts-detector
+          path: |
+            ${{ runner.temp }}/p25-lifts-report.json
+            ${{ runner.temp }}/ElementaryLiftsReplay.lean
+          if-no-files-found: warn
