@@ -28,3 +28,5 @@ lake env lean -DwarningAsError=true research/openai-abc/Threshold.lean
 Only the local mathematical obligations are checked by this pilot. It does not independently validate the complete OpenAI manuscripts, determine community acceptance, or claim a new proof of abc. The next substantive audit target is the exact application of the companion adelic comparison to the transported modular blocks in Appendix A.
 
 The automatic Mathlib search selected `max_le` with no supplied lemma list in eight search units. Its [actual trace](discover.json) records an explicit term. The replay uses that term after proving the two local factor bounds. See [axioms.txt](axioms.txt) for the strict independent Lean run.
+
+See [the follow-up Appendix A audit](APPENDIX-AUDIT.md) for the certified modular and scalar steps behind the threshold and the remaining transport/certificate obligations.

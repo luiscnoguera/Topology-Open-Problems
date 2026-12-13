@@ -1,0 +1,68 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 12041.450063999999,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α} [inst_3 : MulPosMono α],\n  b ≤ c → 0 ≤ a → b * a ≤ c * a",
+          "rule": "mul_le_mul_of_nonneg_right",
+          "module": "(some Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs)",
+          "conclusion": "b * l ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instMul",
+            "Real.instZero",
+            "Real.instPreorder",
+            "l",
+            "b",
+            "b'",
+            "IsOrderedRing.toMulPosMono",
+            "hb",
+            "hl"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "b * l ≤ b' * l",
+      "first": null,
+      "context": [
+        {
+          "type": "ℝ",
+          "name": "b"
+        },
+        {
+          "type": "ℝ",
+          "name": "b'"
+        },
+        {
+          "type": "ℝ",
+          "name": "l"
+        },
+        {
+          "type": "b ≤ b'",
+          "name": "hb"
+        },
+        {
+          "type": "0 ≤ l",
+          "name": "hl"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "b * l ≤ b' * l"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u_1} [inst : Mul α] [inst_1 : Zero α] [inst_2 : Preorder α] {a b c : α} [inst_3 : MulPosMono α],\\n  b ≤ c → 0 ≤ a → b * a ≤ c * a\",\"rule\":\"mul_le_mul_of_nonneg_right\",\"module\":\"(some Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs)\",\"conclusion\":\"b * l ≤ b' * l\",\"arguments\":[\"ℝ\",\"Real.instMul\",\"Real.instZero\",\"Real.instPreorder\",\"l\",\"b\",\"b'\",\"IsOrderedRing.toMulPosMono\",\"hb\",\"hl\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"b * l ≤ b' * l\",\"first\":null,\"context\":[{\"type\":\"ℝ\",\"name\":\"b\"},{\"type\":\"ℝ\",\"name\":\"b'\"},{\"type\":\"ℝ\",\"name\":\"l\"},{\"type\":\"b ≤ b'\",\"name\":\"hb\"},{\"type\":\"0 ≤ l\",\"name\":\"hl\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact mul_le_mul_of_nonneg_right hb hl\n'preservePrecisionUnderProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}

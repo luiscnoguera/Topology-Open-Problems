@@ -1,0 +1,1072 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 44108.940961,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b * l",
+            "b' * l",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87539 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87540 preservePrecisionUnderProduct b b' l hb hl))\n        hb\n        (le_implies_le_of_le_of_le (?m.87541 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87542 preservePrecisionUnderProduct b b' l hb hl) hb))\n      hb\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87543 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87544 preservePrecisionUnderProduct b b' l hb hl))\n        (le_implies_le_of_le_of_le hb (?m.87545 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87546 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87547 preservePrecisionUnderProduct b b' l hb hl)))\n    hb\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87548 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87549 preservePrecisionUnderProduct b b' l hb hl))\n        hb (?m.87550 preservePrecisionUnderProduct b b' l hb hl))\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87551 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87552 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87553 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87554 preservePrecisionUnderProduct b b' l hb hl)))\n  hb\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87555 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87556 preservePrecisionUnderProduct b b' l hb hl))\n        hb (?m.87557 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87558 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87559 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87560 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87561 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87562 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87563 preservePrecisionUnderProduct b b' l hb hl))",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87564 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87565 preservePrecisionUnderProduct b b' l hb hl))\n        (le_implies_le_of_le_of_le (?m.87566 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87567 preservePrecisionUnderProduct b b' l hb hl) hb))\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87568 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87569 preservePrecisionUnderProduct b b' l hb hl))\n        (le_implies_le_of_le_of_le hb (?m.87570 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87571 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87572 preservePrecisionUnderProduct b b' l hb hl)))\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87573 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87574 preservePrecisionUnderProduct b b' l hb hl))\n        hb (?m.87575 preservePrecisionUnderProduct b b' l hb hl))\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87576 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87577 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87578 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87579 preservePrecisionUnderProduct b b' l hb hl)))\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87580 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87581 preservePrecisionUnderProduct b b' l hb hl))\n        hb (?m.87582 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87583 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87584 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87585 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87586 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87587 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87588 preservePrecisionUnderProduct b b' l hb hl))",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le\n        (le_implies_le_of_le_of_le (?m.87589 preservePrecisionUnderProduct b b' l hb hl) hb\n          (?m.87590 preservePrecisionUnderProduct b b' l hb hl))\n        hb (?m.87591 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87592 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87593 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb\n        (le_implies_le_of_le_of_le hb (?m.87594 preservePrecisionUnderProduct b b' l hb hl)\n          (?m.87595 preservePrecisionUnderProduct b b' l hb hl))\n        (?m.87596 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87597 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87598 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87599 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b * l",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87539 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87540 preservePrecisionUnderProduct b b' l hb hl))\n      hb\n      (le_implies_le_of_le_of_le (?m.87541 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87542 preservePrecisionUnderProduct b b' l hb hl) hb))\n    hb\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87543 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87544 preservePrecisionUnderProduct b b' l hb hl))\n      (le_implies_le_of_le_of_le hb (?m.87545 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87546 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87547 preservePrecisionUnderProduct b b' l hb hl)))\n  hb\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87548 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87549 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87550 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87551 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87552 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87553 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87554 preservePrecisionUnderProduct b b' l hb hl))",
+            "hb",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87555 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87556 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87557 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87558 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87559 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87560 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87561 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87562 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87563 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b * l",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87539 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87540 preservePrecisionUnderProduct b b' l hb hl))\n    hb\n    (le_implies_le_of_le_of_le (?m.87541 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87542 preservePrecisionUnderProduct b b' l hb hl) hb))\n  hb\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87543 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87544 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb (?m.87545 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87546 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87547 preservePrecisionUnderProduct b b' l hb hl))",
+            "hb",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87548 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87549 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87550 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87551 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87552 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87553 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87554 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b * l",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87539 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87540 preservePrecisionUnderProduct b b' l hb hl))\n  hb\n  (le_implies_le_of_le_of_le (?m.87541 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87542 preservePrecisionUnderProduct b b' l hb hl) hb)",
+            "hb",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87543 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87544 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb (?m.87545 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87546 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87547 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b * l",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87539 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87540 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "le_implies_le_of_le_of_le (?m.87541 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87542 preservePrecisionUnderProduct b b' l hb hl) hb"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b * l ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b * l",
+            "b'",
+            "?m.87539 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87540 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b'",
+            "b'",
+            "b",
+            "?m.87541 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87542 preservePrecisionUnderProduct b b' l hb hl",
+            "hb"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le (?m.87543 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87544 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb (?m.87545 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87546 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87547 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87543 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87544 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87545 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87546 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87548 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87549 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87550 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87551 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87552 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87553 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87554 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87548 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87549 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87550 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87548 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87549 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87551 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87552 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87553 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87551 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87552 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87555 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87556 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87557 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87558 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87559 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87560 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87561 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87562 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87563 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87555 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87556 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87557 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87558 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87555 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87556 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87557 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87555 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87556 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87559 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87560 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87561 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87562 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87559 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87560 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87561 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87559 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87560 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b' * l",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87564 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87565 preservePrecisionUnderProduct b b' l hb hl))\n      (le_implies_le_of_le_of_le (?m.87566 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87567 preservePrecisionUnderProduct b b' l hb hl) hb))\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87568 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87569 preservePrecisionUnderProduct b b' l hb hl))\n      (le_implies_le_of_le_of_le hb (?m.87570 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87571 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87572 preservePrecisionUnderProduct b b' l hb hl)))\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87573 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87574 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87575 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87576 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87577 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87578 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87579 preservePrecisionUnderProduct b b' l hb hl))",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87580 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87581 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87582 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87583 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87584 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87585 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87586 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87587 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87588 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b' * l",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87564 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87565 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le (?m.87566 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87567 preservePrecisionUnderProduct b b' l hb hl) hb))\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87568 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87569 preservePrecisionUnderProduct b b' l hb hl))\n    (le_implies_le_of_le_of_le hb (?m.87570 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87571 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87572 preservePrecisionUnderProduct b b' l hb hl))",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87573 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87574 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87575 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87576 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87577 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87578 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87579 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b' * l",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87564 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87565 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le (?m.87566 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87567 preservePrecisionUnderProduct b b' l hb hl) hb)",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87568 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87569 preservePrecisionUnderProduct b b' l hb hl))\n  (le_implies_le_of_le_of_le hb (?m.87570 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87571 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87572 preservePrecisionUnderProduct b b' l hb hl)"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b' * l",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87564 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87565 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le (?m.87566 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87567 preservePrecisionUnderProduct b b' l hb hl) hb"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b' * l",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b' * l",
+            "hb",
+            "?m.87564 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87565 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b'",
+            "b'",
+            "b",
+            "?m.87566 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87567 preservePrecisionUnderProduct b b' l hb hl",
+            "hb"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le (?m.87568 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87569 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb (?m.87570 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87571 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87572 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87568 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87569 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87570 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87571 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87573 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87574 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87575 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87576 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87577 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87578 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87579 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87573 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87574 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87575 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87573 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87574 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87576 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87577 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87578 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87576 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87577 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87580 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87581 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87582 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87583 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87584 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87585 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87586 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87587 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87588 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87580 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87581 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87582 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87583 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87580 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87581 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87582 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87580 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87581 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87584 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87585 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87586 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87587 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87584 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87585 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87586 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87584 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87585 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le\n      (le_implies_le_of_le_of_le (?m.87589 preservePrecisionUnderProduct b b' l hb hl) hb\n        (?m.87590 preservePrecisionUnderProduct b b' l hb hl))\n      hb (?m.87591 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87592 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87593 preservePrecisionUnderProduct b b' l hb hl)",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb\n      (le_implies_le_of_le_of_le hb (?m.87594 preservePrecisionUnderProduct b b' l hb hl)\n        (?m.87595 preservePrecisionUnderProduct b b' l hb hl))\n      (?m.87596 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87597 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87598 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87599 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le\n    (le_implies_le_of_le_of_le (?m.87589 preservePrecisionUnderProduct b b' l hb hl) hb\n      (?m.87590 preservePrecisionUnderProduct b b' l hb hl))\n    hb (?m.87591 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87592 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87593 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le\n  (le_implies_le_of_le_of_le (?m.87589 preservePrecisionUnderProduct b b' l hb hl) hb\n    (?m.87590 preservePrecisionUnderProduct b b' l hb hl))\n  hb (?m.87591 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87592 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b'",
+            "b'",
+            "le_implies_le_of_le_of_le (?m.87589 preservePrecisionUnderProduct b b' l hb hl) hb\n  (?m.87590 preservePrecisionUnderProduct b b' l hb hl)",
+            "hb",
+            "?m.87591 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b' ≤ b'",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b",
+            "b",
+            "b'",
+            "b'",
+            "?m.87589 preservePrecisionUnderProduct b b' l hb hl",
+            "hb",
+            "?m.87590 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb\n    (le_implies_le_of_le_of_le hb (?m.87594 preservePrecisionUnderProduct b b' l hb hl)\n      (?m.87595 preservePrecisionUnderProduct b b' l hb hl))\n    (?m.87596 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87597 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87598 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb\n  (le_implies_le_of_le_of_le hb (?m.87594 preservePrecisionUnderProduct b b' l hb hl)\n    (?m.87595 preservePrecisionUnderProduct b b' l hb hl))\n  (?m.87596 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87597 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "le_implies_le_of_le_of_le hb (?m.87594 preservePrecisionUnderProduct b b' l hb hl)\n  (?m.87595 preservePrecisionUnderProduct b b' l hb hl)",
+            "?m.87596 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        },
+        {
+          "signature": "∀ {α : Type u_2} [inst : Preorder α] {a b c d : α}, c ≤ a → b ≤ d → a ≤ b → c ≤ d",
+          "rule": "le_implies_le_of_le_of_le",
+          "module": "(some Mathlib.Order.Basic)",
+          "conclusion": "b ≤ b",
+          "arguments": [
+            "ℝ",
+            "Real.instPreorder",
+            "b'",
+            "b",
+            "b",
+            "b",
+            "hb",
+            "?m.87594 preservePrecisionUnderProduct b b' l hb hl",
+            "?m.87595 preservePrecisionUnderProduct b b' l hb hl"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "b * l ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b' * l",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b"
+      ],
+      "localUses": 60,
+      "goal": "b * l ≤ b' * l",
+      "first": "b * l ≤ b",
+      "context": [
+        {
+          "type": "ℝ",
+          "name": "b"
+        },
+        {
+          "type": "ℝ",
+          "name": "b'"
+        },
+        {
+          "type": "ℝ",
+          "name": "l"
+        },
+        {
+          "type": "b ≤ b'",
+          "name": "hb"
+        },
+        {
+          "type": "0 ≤ l",
+          "name": "hl"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": true,
+      "attempts": 512,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "seminormFromBounded_ge: tactic 'apply' failed, failed to unify\n  ?f ?x ≤ ?f 1 * seminormFromBounded' ?f ?x\nwith\n  b * l ≤ b' * l\nb b' l : ℝ\nhb : b ≤ b'\nhl : 0 ≤ l\n⊢ b * l ≤ b' * l"
+        },
+        {
+          "category": "elaboration",
+          "message": "GaloisConnection.l_u_le_trans: tactic 'apply' failed, failed to unify\n  ?l (?u ?x) ≤ ?z\nwith\n  b' ≤ 0\ncase a.hbd.hbd.hbd.a\nb b' l : ℝ\nhb : b ≤ b'\nhl : 0 ≤ l\n⊢ b' ≤ 0"
+        },
+        {
+          "category": "instance",
+          "message": "GaloisConnection.le_u_l_trans: failed to synthesize\n  Preorder (OfNat ℝ 0)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "elaboration",
+          "message": "NormedAddGroupHom.norm_comp_le_of_le': tactic 'apply' failed, failed to unify\n  ‖NormedAddGroupHom.comp ?g ?f‖ ≤ ?C₃\nwith\n  b' ≤ 0\ncase a.hbd.hbd.hbd.a\nb b' l : ℝ\nhb : b ≤ b'\nhl : 0 ≤ l\n⊢ b' ≤ 0"
+        }
+      ],
+      "remaining": [
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b' * l",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b",
+        "b' ≤ b"
+      ],
+      "conditionalConclusion": "b * l ≤ b' * l"
+    }
+  ],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "logRetention": "Exact routes retained; application diagnostics and duplicate stdout omitted."
+}

@@ -1,0 +1,14 @@
+'OpenAIABCAppendix.transported_sum' depends on axioms: [propext, Quot.sound]
+'OpenAIABCAppendix.same_modulus_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.weaker_transport_counterexample' does not depend on any axioms
+'OpenAIABCAppendix.floor_at_least_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.simulation_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.approximation_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.taylor_coefficients_reduce' depends on axioms: [propext, Quot.sound]
+'OpenAIABCAppendix.taylor_correction_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.common_certificate_control' does not depend on any axioms
+'OpenAIABCAppendix.binary_entropy_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.zero_helper_incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.entropy_bound_from_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.exponential_from_local_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenAIABCAppendix.zero_weight_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
