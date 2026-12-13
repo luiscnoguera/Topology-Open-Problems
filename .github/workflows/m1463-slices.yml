@@ -1,0 +1,71 @@
+name: m1463 uniform slices audit
+on:
+  push:
+    branches: [research-m1463-uniform-slices]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile integrated proof without detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/M1463/UniformSlices.lean
+          bash research/M1463/check.sh
+  detector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch detector dependencies
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Discover and independently replay successful terms
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          probe="$GITHUB_WORKSPACE/target/research/M1463/Probe.lean"
+          report="$RUNNER_TEMP/m1463-slices-report.json"
+          status=0
+          node research/BridgeProIntake.mjs --frontier-report "$probe" > "$report" || status=$?
+          echo "Detector exit: $status"
+          cat "$report"
+          python3 "$GITHUB_WORKSPACE/target/research/M1463/replay-probes.py" "$report" "$probe" "$RUNNER_TEMP/UniformReplay.lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1463-slices-detector
+          path: |
+            ${{ runner.temp }}/m1463-slices-report.json
+            ${{ runner.temp }}/UniformReplay.lean
+          if-no-files-found: warn
