@@ -84,6 +84,29 @@ Now seed s(y)=(1_(C_i)(y))_i in the Cantor cube. It is injective by (N1) and T1.
 
 This is an obstruction to requiring all addresses to lie in a zero-dimensional ambient subspace; it is not an obstruction to real Hilbert-cube addresses. The Hilbert cube itself plainly has the successful singleton assignment s(y)=y. This explains why refining binary prefix trees may fail for reasons independent of the old fixed-source compression problem. Real-valued continuous coordinates must be allowed; however using only coordinates continuous on all of Y cannot distinguish different directions of a nonmetrizable label. A hybrid construction still needs to control the countable direction sets.
 
+## 4A. Real-valued observations isolate the remaining open-recovery problem at the exceptional labels
+
+There is a useful hybrid construction that avoids the binary dimension obstruction. It makes open recovery automatic on **all compact-fiber labels** before choosing any extra directions.
+
+**Theorem.** For a separable closed metric presentation f:M→Y, there is a continuous injection r:Y→Q such that for every y with compact F_y and every open U∋y, some open neighborhood O of r(y) in Q satisfies r^(-1)(O)⊂U. In other words r reflects the original neighborhood filter at each such label, even when Y is not metrizable.
+
+Proof: use the countable closed source neighborhood family B_i and its closed images C_i from Section 4. The countable family V_j of interiors of finite unions of C_i is a local base at every compact-fiber label. Indeed cover compact F_y by the interiors of finitely many B_i⊂f^(-1)(U). The saturated open Y\f(M\union_i int B_i) contains y, lies inside union_i C_i, and that union lies inside U. Thus y belongs to its interior.
+
+The Hausdorff closed image of a metric space is normal, by separating inverse images of disjoint closed sets and taking saturated open shrinkages. For every pair (i,j) with C_i⊂V_j, choose a continuous function φ_(i,j):Y→[0,1] equal to 1 on C_i and 0 outside V_j. Additionally, for each disjoint pair C_i,C_l choose a continuous real-valued separating function equal to 0 on the first and 1 on the second. The countable network and Hausdorffness ensure that every two distinct points lie in disjoint such closed network sets. Collect these countably many functions into r. It is continuous and injective. At a compact-fiber y choose V_j⊂U containing y, then C_i⊂V_j containing y, by (N1). The coordinate φ_(i,j) equals 1 at y and vanishes outside U. The cylinder where this coordinate exceeds 1/2 proves the claim. □
+
+In the mixed normal form let B={y:F_y is noncompact}. By the Lasnev decomposition it is countable in the separable case. Fix r as above. We can require without loss of generality that seeds have the form
+    S(y)=(r(y),t(y)) ∈ Q×Q≅Q
+for an arbitrary function t:Y→Q. Indeed adjoining the continuous r to any successful seed preserves the forced limits and the separation condition. For any such t, all addresses in the hull at y have first coordinate r(y), so disjointness is automatic. At every y outside B, the preceding theorem makes (S2) automatic, whatever t is.
+
+Define D_y(t)={t(y)}∪L_y(t), where the latter uses convergence in the original Y, and for U∋y open put
+    E_(y,U)(t)={b : there exist z_n outside U with r(z_n)→r(y), t(z_n)→b}.
+This uses ordinary sequential limits in the compact metric product Q×Q, not nets in Y. Then (S1)-(S2) are exactly:
+    (i) D_y(t) is countable for every y;
+    (ii) D_y(t)∩E_(y,U)(t)=empty for y∈B and all open U∋y.
+The set E is automatically empty at compact-fiber labels, and the equivalence at bad labels follows from the sequential characterization of closure in a metric space. This is an exact hybrid reformulation with **only countably many labels at which false convergence must be excluded**. It does not make the number of neighborhood tests countable, nor does it make the cardinality requirement automatic.
+
+For example, t continuous at every compact-fiber label would yield singleton hulls there. Section 6 below proves that this additional simplification is not valid in general. Thus the next selection must permit some countable, non-singleton cluster sets at good labels, while distinguishing true from false convergence at the countable set B. This continuous-tag reduction is written mathematics, not an additional Lean certification.
+
 ## 5. Positive direct chart construction
 
 **Lemma.** Suppose Y is Hausdorff Frechet-Urysohn and has a countable closed cover (C_i) by separable metrizable subspaces, such that:
@@ -131,11 +154,12 @@ P84HilbertAddresses.lean defines the address family conditions, the subtype of t
 - address_continuous, address_closed, address_presentation: recovery of the separable metrizable countable-to-one closed presentation from the family in a compact first/second-countable metrizable ambient space.
 - addresses_of_closed_map: necessity for an embedding into any Hausdorff ambient space.
 - escaping_rows: the central new Frechet-Urysohn diagonal selection.
+- hull_row, hull_idempotent: the full one-step hull theorem, including construction of original rows and the metric convergence estimate.
 - finite_observation_survives: closed finite observation recovery.
 
-The universal embedding into the Hilbert cube, extraction of distinct labels, full one-step hull theorem and seed criterion, network construction, chart theorem, and adversarial examples above are written mathematics; the Lean file focuses on the two directions of the recovery criterion and the new selection sublemmas. No claim of end-to-end formalization of the whole manuscript or of general address existence is made.
+The universal embedding into the Hilbert cube, extraction of distinct labels, exact single-seed criterion, network construction, continuous-tag hybrid reduction, chart theorem, and adversarial examples above are written mathematics; the Lean file certifies the two recovery directions with the ambient embedding/compactness assumptions, the full idempotence theorem and the new finite-observation lemma. No claim of end-to-end formalization of the whole manuscript or of general address existence is made.
 
-The independent detector target detector/P84EscapingRowsGoal.lean asks for the actual escaping-row lemma without supplying the answer theorem. The branch-local workflow pins the detector at 16f177aeb6c95e46960547de080a3ec3c0bcb098, runs bridge_discover through --frontier-report, and independently recompiles the new source with warnings as errors, printing and whitelisting the axioms of every declared result. Check the actual job logs before claiming certification. No detector-interface changes.
+The independent detector target detector/P84EscapingRowsGoal.lean asks for the actual escaping-row lemma without supplying the answer theorem. The branch-local workflow pins the detector at 16f177aeb6c95e46960547de080a3ec3c0bcb098, runs bridge_discover through --frontier-report, and independently recompiles the new source with warnings as errors, printing and whitelisting the axioms of every declared result. **Verified audit:** The initial run 49059308541 failed on topology/typeclass and preimage elaboration; those issues were fixed at dec5a1565a56ce91bcc85624adfad9fd19449842, whose run 49059563348 independently compiled the six original declarations. The full hull proof was added at 5d0a61c466eca6bc198eecbbf496cba81085d810. On commit c47b047edf082a3469507cc424f694ae9b9f3bc1, run [49059741309](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49059741309), independent replay job [150908231036](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49059741309/job/150908231036), completed successfully with warningAsError=true and the strict axiom whitelist for all eight declarations. Each printed exactly propext, Classical.choice, Quot.sound. The detector job [150908231274](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49059741309/job/150908231274) completed with exit 1, classification abstention, routes=[], budget=false. Candidate rules failed to unify with the existential escaping-row goal; the hand-written proof independently replayed nonetheless. The overall workflow is marked failed because of the detector exit, not a compilation or axiom failure. No detector-interface changes.
 
 Replay with repository Lean/Mathlib:
     export P84_BUILD="$(mktemp -d)"
@@ -148,4 +172,4 @@ Replay with repository Lean/Mathlib:
     node research/BridgeProIntake.mjs --frontier-report research/next/P84EscapingRowsGoal.lean
 where the last goal is copied from the target checkout.
 
-**Exact missing step:** place one seed per label in the real Hilbert cube so that its foreign sequential limit set is countable at every label and every such limit avoids the closure of seeds outside each neighborhood of its label. One-step saturation then finishes the construction. The binary-network route automatically achieves open recovery but cannot establish countability for all destinations, and the connected-chain example prohibits enforcing singleton directions throughout the metrizable region. The direct chart construction gives a sufficient positive case; the dense-gadget example proves that its closed-chart hypothesis is not automatic. No claim that P84 is resolved.
+**Exact missing step:** for the fixed continuous tag r reflecting neighborhoods at every compact-fiber label, choose t:Y→Q such that D_y(t) is countable for every label and D_y(t) avoids E_(y,U)(t) at every noncompact-fiber label and its neighborhoods. One-step saturation then finishes the construction. The binary-network route automatically achieves open recovery but cannot establish countability for all destinations, and the connected-chain example prohibits enforcing singleton directions throughout the metrizable region. The direct chart construction gives a sufficient positive case; the dense-gadget example proves that its closed-chart hypothesis is not automatic. No claim that P84 is resolved.
