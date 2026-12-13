@@ -21,6 +21,11 @@ This review covers all 14 original entries in the [partial-results tree](PARTIAL
 | Ch. 49 Q5.6 / m1092 | Prove SIPKP or give a counterexample in its intended scope. | Retain. The weaker variants and controlled link cases do not decide the stated principle. |
 | P1144 / m1144 | Decide local-to-global closure of the solution-space class (Ch. 51 Problem 4). | Retain. Scalar closure and higher-dimensional results with extra control do not cover the original arbitrary-dimensional hypotheses. |
 
+## Follow-up check: Q5.3 and m460
+
+- **Chapter 49, Q5.3:** [Already published in main](../solved/Ch49-Q5.3/README.md). The requested reformulation of condition (iii) uses fidelity to every prototype compatible with the given data and persistence of outputs of the same rule at smaller tolerances. It recovers the original fidelity test and distinguishes impossibility from uncertainty. The draft gives Q5.3 no numbered marginal, so it is not an extra entry in the numbered dashboard. No universal algorithm claim.
+- **Chapter 26, Q6 (m460):** The original general bound remains unanswered in the four reviewed research branches. In the [limit checkpoint](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f411e271363b262e2b1ab77a7d97fa04b30c5ea1/research/M459M460Handoff.md), the new countable-limit closure can still retain a positive collision at the fixed anchor. The [complete-accumulation variant](https://github.com/luiscnoguera/Topology-Open-Problems/blob/bdd0181ac8d51169bb5c3359cc0128b06d653fb0/research/M460CAPReflection.md) needs a global set selection not implied by its local audited lemmas. The realcompact case is credited to Buzyakova in the book itself.
+
 ## Literature-index reconciliation
 
 Ten exact outside results already recorded in the [progress ledger](progress-resolutions.tsv) were absent from both visible literature indexes: m100, m101, m302, m424, m653, m657, m876, m997, m1583 and m1584. They now appear in order of book appearance, with their original attribution; m424 is labelled as a consistency answer. P22 and P30 were already in the literature archive and now also appear on the front page. No duplicate count or historical-priority claim is made.
