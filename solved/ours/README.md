@@ -2,8 +2,8 @@
 
 | Problem | Contribution | Verification |
 |---|---|---|
-| [P10](../P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Affirmative direction and structural lemmas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125); converse uses the published theorem. |
-| [P11](../P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Structural reductions](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493); the full equivalence is written. |
+| [P10](../P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P10_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |
+| [P11](../P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P11_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |
 | [P18](../P18/README.md) | A compact lexicographic counterexample | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | [P19](../P19/README.md) | No dense Lindelöf off-diagonal subspace of a Souslin space | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | [P20](../P20/README.md) | Affirmative in ZFC, combining two published results | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
