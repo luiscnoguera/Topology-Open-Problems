@@ -6,11 +6,13 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 76 project resolutions, 59 external-only decisions, and 1,478 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 81 project resolutions, 54 external-only decisions, and 1,478 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
 ## Our solutions
+
+Project-developed proofs, distinct alternative arguments and substantive adaptations belong here even when the conclusion was published previously. Published antecedents and shared methods are credited in the manuscripts and the [proof provenance index](research/DUAL-SOLUTIONS.md). Count each marginal once. Literature-only answers are listed separately.
 
 | Problem | Result |
 |---|---|
@@ -29,6 +31,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P28](solved/P28/README.md) — branch orders excluding a copy in each node | ZFC classification by countably many monotone quotients with closed joint image. [Lean reconstruction](solved/P28/Quotients.lean#L475) |
 | [P29](solved/P29/README.md) — representation by countable trees | ZFC characterization: removing a countable subset leaves a Gδ subset of ℝ |
+| [P30](solved/P30/README.md) — Aronszajn lines without Souslin suborders | Affirmative: project CCC vertical-fibre counting obstruction and gamma-to-Lindelöf transfer; Todorčević's published existence theorem and classical incompatibility credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510). |
 | [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
@@ -59,6 +62,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
 | [P1003](solved/P1003/README.md) | Alternative product proof via P1004’s ordinal obstruction calculus. |
 | [P1004](solved/P1004/README.md) — products and transfinite dimension | An explicit uniform ordinal bound |
+| [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative: explicit separated proper-net adaptation and audited proper target; Higes–Mitra's laminar metric method credited; numbering caveat retained. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663). |
 | [P1007](solved/P1007/README.md) | Alternative coarse characterization of asymptotic dimension by an integer-valued metric. No preservation of the original topology is claimed. |
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes |
 | [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample |
@@ -71,7 +75,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m142](solved/m142/README.md) — Ch. 6 Q14, compact metrizable-valued USC images | Negative in ZFC by the same counterexample; shared written proof and audited kernels. |
 | [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
+| [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
+| [m1451](solved/m1451/README.md) — total hyperbolic volume of Cantor complements | Negative: independent finite clopen separator proof excludes a finite cusp exhaustion without invoking identification of the end space; classical cusp theorem credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166251531). |
 | [m1452](solved/m1452/README.md) — Ch. 62 Q11 first clause: different dimensions of rigid Cantor sets | Affirmative in ZFC; every rigid ambient class in R³ realizes all dimensions in [1,3]. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1453](solved/m1453/README.md) — Ch. 62 Q11 second clause: dimensional detection of rigidity | Exact global dimension spectrum: below 1 excludes rigidity; every s in [1,3] occurs both rigidly and nonrigidly, even among wild sets. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1454](solved/m1454/README.md) — Ch. 62 Q12: minimum dimension of rigid Cantor sets | Affirmative in ZFC; minimum 1 in R³, attained by ambient realization. [Written proof and audited dimension kernel](solved/m1452/README.md). |
@@ -87,7 +93,11 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). |
 | [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). |
 
+| [m1597](solved/m1597/README.md) — fixed point indices | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. |
+
 ### Exact project answers to individual clauses (not counted as full numbered resolutions)
+
+- [m143 — literal printed-extract variant](solved/m143/README.md#edition-and-notation-control): independent negative finite-carrier variant from m129; canonical draft answer remains literature-only. No duplicate count.
 
 Additional project subcase proofs (not counted): [m1472–m1473, universality transfer and quotient obstruction](research/M1472-M1473-Transfer.md); [m1475, higher-cardinal Hausdorff representation](research/M1475/README.md), with [audited closed-graph kernels](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173244200).
 
@@ -98,22 +108,20 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 
 ## Solutions from the literature
 
+Literature-only answers. For published antecedents to our project proofs, see [proof provenance](research/DUAL-SOLUTIONS.md).
+
 
 | Problem | Result |
 |---|---|
-| [P4 — separable metric cleavability](https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf#page=9) | Bennett–Byerly–Lutzer, Proposition 4.1: cozero-divisibility characterization. |
 | [P12](solved/P12/README.md) — compact Souslin line | Affirmative if a Souslin line exists |
 | [P13](solved/P13/README.md) — Souslin line that is not monotonically Lindelöf | Negative, Gruenhage (2008) |
 | [P14](solved/P14/README.md) — heredity of monotone Lindelöfness | Affirmative in ZFC |
 | [P15](solved/P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) |
 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
-| [P30](solved/P30/README.md) — Aronszajn lines without Souslin suborders | Affirmative in ZFC using Todorčević's gamma Countryman lines. |
 | [P32](solved/P32/README.md) — wcU metrizability | Affirmative, van Wouwe (1979) and Gruenhage–Zenor (2009) |
 | [P52](solved/P52/README.md) — universal bound on extent | Negative, Song (2003) |
 | [P64 — trivial concordance for finite targets](solved/P64/README.md) | Negative, Jordan (2012): the discrete two-point space is not a universal target |
-| [P65–P67 — trivial concordance](https://doi.org/10.1016/j.topol.2011.12.010) | Negative by Jordan’s range-universality classification. |
-| [P71 — non-locally-compact real-harmonic example](solved/P71/README.md) | Affirmative, [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002). The project fan proof is listed separately. |
 | [P75 — real-concordant nonconsonant example](solved/P75/README.md) | Affirmative, Francis Jordan (2011). |
 | [m100](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — paracompactness | Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3. |
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
@@ -146,16 +154,11 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 | [m1026](solved/m1026/README.md) — Ch. 44 Q28, Oscillation stability for finite integer distances | Affirmative in ZFC for every integer n >= 4 (in fact every positive n). L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 2. |
 | [m1031](solved/m1031/README.md) — Ch. 44 Q33, co-universal Polish group | Affirmative in ZFC; Ding (2012), Theorem 3.4 of arXiv:1109.2283. |
 | [P1002](solved/P1002/README.md) — realization of ordinals | Affirmative, Wu–Zhu–Radul (2022) |
-| [P1003](solved/P1003/README.md) — asymptotic property C | Affirmative, Bell–Nagórko (2018) |
-| [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative, Higes–Mitra (2008); Lviv problem numbering |
-| [P1007](solved/P1007/README.md) — metric characterization of asdim | Earlier result by Sawicki (2013); alternative integer-valued characterization |
 | [P1009](solved/P1009/README.md) — pseudometric extension | Negative, Repovš–Zarichnyi (2012) |
-| [m1407](solved/m1407/README.md) — Ch. 60 Q3.2, scattered compact means | Negative in ZFC, even for separate continuity; Banakh–Bonnet–Kubiś (2014). [Lean core](solved/m1407/MeanCore.lean) |
 | [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
 | [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
 | [m1447](solved/m1447/README.md) — Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |
 | [m1448](solved/m1448/README.md) — Ch. 62 Q7: infinite differences in Bing–Whitehead constructions | Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6. |
-| [m1451](solved/m1451/README.md) — Ch. 62 Q10, total hyperbolic volume | Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed. |
 | [m1457](solved/m1457/README.md) — Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group | Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion. |
 | [m1480](solved/m1480/README.md) — Ch. 63 Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
 | [m1485](solved/m1485/README.md) — Ch. 63 Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
@@ -163,7 +166,6 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 | [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |
-| [m1597](solved/m1597/README.md) — Ch. 69 Q4 — Fixed point indices of planar continuous maps | Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4. |
 | [m1604](solved/m1604/README.md) — Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups | Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8. |
 
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).

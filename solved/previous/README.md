@@ -1,8 +1,7 @@
 # Solutions from the literature and independence results
 
-Previously published solutions are credited to their authors. The [both-proof index](../../research/DUAL-SOLUTIONS.md) links distinct arguments in both catalogs. The entries below follow their order of appearance in the book. The P54–P55 references credit the published counterexample used in the project's indexed transfer. The project reconstructions of P10, P11 and P22 are in [Our solutions](../ours/README.md), with their published dependencies credited there.
+This is the literature-only catalog. Project-developed proofs are indexed exclusively in [Our solutions](../ours/README.md). Published antecedents, shared methods and dependencies remain credited in the individual manuscripts and [proof provenance index](../../research/DUAL-SOLUTIONS.md).
 
-- [P4](https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf#page=9): Bennett–Byerly–Lutzer, Proposition 4.1 gives the cozero-divisibility characterization. [Project order criterion](../P4/README.md).
 
 - [P12–P14](../derived/RelationalCertificates/MonotoneCovering.md): three literature-based answers using Gruenhage (2008), Theorem 5.1. P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
 
@@ -12,19 +11,15 @@ Previously published solutions are credited to their authors. The [both-proof in
 
 - [P17](../P17/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
 
-- [P30](../P30/README.md): affirmative in ZFC using Todorčević's 1995 gamma Countryman lines (Theorems 6, 8); exclusion of Souslin suborders and gamma-to-Lindelöf formally verified. Published existence construction not formalized.
 
 - [P32](../P32/README.md): Affirmative, van Wouwe (1979) + Gruenhage–Zenor (2009); separable case Lean verified, full reconstruction pending.
 
 - [P52](../P52/README.md): no universal cardinal bound on extent, Song (2003), published discretely star-Lindelöf (a)-spaces of arbitrarily large extent. Primary abstract checked; construction not formalized.
 
-- [P54–P55](../P54-P55/README.md): both negative in ZFC, Schröder (2009), DOI 10.1017/S0960129509990065. P53 rectangular-to-sequential transfer certified; published nonregularity is an external theorem.
 
 - [P64](../P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.
 
-- [P65–P67 — trivial concordance](../P65-P67/README.md): three negative answers, published prior art Escardó–Lawson–Simpson (2004) and Jordan (2012), with the exact target-retract reconstruction. See handoff for formal boundary.
 
-- [P71](../P71/README.md): non-locally-compact real-harmonic example, [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002). The project fan proof is listed separately.
 
 - [P75](../P75/README.md): affirmative, Jordan (2011); sourced to the published result, not counted as project work.
 
@@ -78,20 +73,15 @@ Previously published solutions are credited to their authors. The [both-proof in
 
 - [P1002](../P1002/README.md): Wu–Zhu–Radul (2022). Project reconstruction: Pending.
 
-- [P1003](../P1003/README.md): Bell–Nagórko (2018), earlier work by Satkiewicz. Project reconstruction: Complete Lean reconstruction.
 
-- [P1006](../P1006/README.md): Higes–Mitra (2008), printed problem number not yet confirmed. Project reconstruction: Complete Lean reconstruction.
 
-- [P1007](../P1007/README.md): Sawicki (2013), coarse and topological remetrization. Project reconstruction: Alternative coarse integer-valued characterization, Complete Lean reconstruction.
 
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
 
-- [m1407](../m1407/README.md), Ch. 60 Q3.2: negative, Banakh–Bonnet–Kubiś (2014); four decisive steps independently Lean-audited, classical compactification and club facts credited.
 - [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
 - [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
 - [m1447](../m1447/README.md), Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets: Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.
 - [m1448](../m1448/README.md), Ch. 62 Q7: infinite differences in Bing–Whitehead constructions: Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6.
-- [m1451](../m1451/README.md), Ch. 62 Q10: Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed.
 - [m1457](../m1457/README.md), Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group: Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion.
 - [m1480](../m1480/README.md), Ch. 63 Q3.3: a monotone covering version of countable paracompactness: Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4).
 - [m1485](../m1485/README.md), Ch. 63 Q3.8: a normal space with Dowker square in ZFC: Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact.
@@ -102,7 +92,6 @@ Previously published solutions are credited to their authors. The [both-proof in
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).
 
 - [m1586](../m1586/README.md), Ch. 68 Q6: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.
-- [m1597](../m1597/README.md), Ch. 69 Q4 — Fixed point indices of planar continuous maps: Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
 - [m1604](../m1604/README.md), Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
 
 

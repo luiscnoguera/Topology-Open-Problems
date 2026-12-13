@@ -17,6 +17,7 @@
 | [P27 — small diagonal](../P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |
 | [P28](../P28/README.md) | ZFC classification by monotone quotients | [Reconstruction](../P28/Quotients.lean#L475) and [realization](../P28/Quotients.lean#L501) verified. Extraction of the coordinates is written. |
 | [P29](../P29/README.md) | Characterization of representations by countable trees | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732) |
+| [P30](../P30/README.md) | Affirmative: project CCC vertical-fibre counting obstruction and gamma-to-Lindelöf transfer; Todorčević's published existence theorem and classical incompatibility credited. | [Existing audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510) |
 | [P31 — Aronszajn trees](../P31/README.md) | A Souslin subtree obtained by pruning to cones with interior | [Core proof verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48450199318); correspondence with the original statement proved in writing |
 | [P35 — pseudocompact groups](../P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact | [Main theorem verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48485220106); application uses two published results |
 | [P49 — restricted Niemytzki planes](../P49/README.md) | Property (a) iff the real boundary is a Δ-set; complete written proof in ZFC | [Seven tangent-score and recovery declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48947639865) |
@@ -47,6 +48,7 @@
 | [Ch. 49, Q5.5](../Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius and effective branch certificates; sharp adaptive reconstruction example | Written proof and Lean core; [materials](../Ch49-Q5.5/README.md#appendix) |
 | [P1003](../P1003/README.md) | Alternative product proof via P1004’s ordinal obstruction calculus. | [Lean proof and audit](../P1003/README.md). |
 | [P1004](../P1004/README.md) | An explicit ordinal bound developed in the project | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183) |
+| [P1006](../P1006/README.md) | Affirmative: explicit separated proper-net adaptation and audited proper target; Higes–Mitra's laminar metric method credited; numbering caveat retained. | [Existing audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
 | [P1007](../P1007/README.md) | Alternative coarse characterization of asymptotic dimension by an integer-valued metric. No preservation of the original topology is claimed. | [Lean proof and audit](../P1007/README.md). |
 | [P1011](../P1011/README.md) — compact inverse semigroups | (a) no; [(b)](../P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](../P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](../P1011/P1011d.md) no for all six classes | Lean: [(a) and ordinary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490684882), [(b)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), [hereditary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240). For [(d)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082), the core is verified, and some classification steps have written proofs only. |
 | [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
@@ -59,7 +61,9 @@
 | [m142](../m142/README.md) | Negative: compact metrizable-valued USC images; the same three-point counterexample | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m144](../m144/README.md) | Affirmative upward absoluteness via finite closed cores and well-founded trees; dense metrizability corollary | [Two Lean kernels and one focused detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217); forcing argument written. |
 | [m1411](../m1411/README.md) | Negative in ZFC for both AM and AD, one countable abelian group; credited van Douwen input | [Four Lean declarations, replay job](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |
+| [m1407](../m1407/README.md) | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. | [Existing audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943) |
 | [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |
+| [m1451](../m1451/README.md) | Negative: independent finite clopen separator proof excludes a finite cusp exhaustion without invoking identification of the end space; classical cusp theorem credited. | [Existing audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166251531) |
 | [m1452](../m1452/README.md) | Affirmative in ZFC; every rigid ambient class in R³ realizes all dimensions in [1,3]. Credited geometric-topology inputs; no priority claim. | [Shared five-lemma Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49165365677) |
 | [m1453](../m1453/README.md) | Exact global dimension spectrum: below 1 excludes rigidity; every s in [1,3] occurs both rigidly and nonrigidly, even among wild sets. Credited geometric-topology inputs; no priority claim. | [Shared five-lemma Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49165365677) |
 | [m1454](../m1454/README.md) | Affirmative in ZFC; minimum 1 in R³, attained by ambient realization. Credited geometric-topology inputs; no priority claim. | [Shared five-lemma Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49165365677) |
@@ -81,7 +85,11 @@
 
 [Equality of extension constants, P1010 / Repovš–Zarichnyi Question 5.1](../derived/P1010Equality/README.md): negative, lambda=1 < Lambda=15/14, Lean verified. The original book question's general comparison remains unresolved. Independent review pending.
 
+| [m1597](../m1597/README.md) | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. | Written; no Lean claim. |
+
 ### Complete variants of questions (not counted as full numbered resolutions)
+
+- [m143 — literal printed-extract variant](../m143/README.md#edition-and-notation-control): independent finite-carrier counterexample; canonical draft answer remains literature-only.
 
 - [m1495 — finite nonisolated remainder](../m1495/README.md): original finite-defect characterization and finite-group consequence; [three audited Lean lemmas and independent detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173238870). Classical special cases credited. Not a full marginal closure.
 

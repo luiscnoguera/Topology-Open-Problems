@@ -25,8 +25,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 76 |
-| External only (no project answer counted) | 59 |
+| Project, including credited transfers and derived answers | 81 |
+| External only (no project answer counted) | 54 |
 | Not yet classified as resolved here | 1,478 |
 | Total numbered draft items | 1,613 |
 
@@ -48,7 +48,7 @@ Chapter 1 Q3 is printed P4, draft m3. Order characterization of separable metric
 
 Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by open sets by one-sided convergence.
 
-- Chapter 60 draft p.654 Q3.2 is m1407. [Negative answer](../solved/m1407/README.md) credited to Banakh–Bonnet–Kubiś (2014); four Lean-audited reconstruction steps, not a project discovery.
+- Chapter 60 draft p.654 Q3.2 is m1407. [Negative answer](../solved/m1407/README.md) credited to Banakh–Bonnet–Kubiś (2014); four Lean-audited reconstruction steps, including the project's modified local-capture step; project proof, no priority claim.
 
 - Chapter 60 draft p.655 Q3.9 is m1414. [Negative transfer](../solved/m1414/README.md) from van Douwen's countable regular crowded nodec space, with five Lean-audited steps; counted once as a project transfer, not as a new existence theorem.
 
@@ -87,7 +87,7 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 
 - Chapter 62 m1452–m1456, draft p.671 Q11–Q13: five distinct numbered items, one shared ambient-spectrum proof. The m1453/m1456 classification concerns global Hausdorff-dimension values only. Published realization and existence inputs credited; five Lean kernels and one focused replay in CI 49165365677. Count each once.
 
-- m1451 (Ch.62 Q10) is a direct literature deduction for total volume of complete hyperbolic metrics; external category, not claimed to be a new proof in the literature. m1463 (Ch.63 Q1.5) is a project proof of metrizability by uniform slices; manuscript marginal 1005 is not repository P1005. Audit 49166130578. Count once each.
+- m1451 (Ch.62 Q10) has both a literature deduction and an independently audited finite-separation proof; project category, no priority claim. m1463 (Ch.63 Q1.5) is a project proof of metrizability by uniform slices; manuscript marginal 1005 is not repository P1005. Audit 49166130578. Count once each.
 
 - Chapter 63 m1461, Q1.3: complete necessary and sufficient intrinsic finite-trace characterization, not identification with a classical named class. Count once. Independent Lean audit 49166854260.
 
@@ -99,4 +99,6 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 
 - Chapter 63 m1474 (draft p.678 Q2.4): three general structural theorems answering the open-ended question; hereditary powerset order realization, Cantor-free cofinality obstruction, and absence of coatoms in the proper Cantor ideal. Count once, not a claim of classification of all possible posets. CI 49170414133.
 
-- Chapter 69 m1597 and m1604: published complete classifications, including source exceptions to periodicity in m1597 and the finite-group convention in m1604. Count each once as external.
+- Chapter 69 m1597 and m1604: published complete classifications, including source exceptions to periodicity in m1597 and the finite-group convention in m1604. Count each once; m1597 is now project for its direct counterexample, m1604 remains external.
+
+- Attribution correction: m29, m1398, m1407, m1451, m1597 transferred to project. 81 project / 54 external-only / 1478 unclassified; 135 distinct marginal decisions unchanged. See [review](PROOF-ATTRIBUTION-REVIEW.md).

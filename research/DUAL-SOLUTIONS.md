@@ -1,6 +1,6 @@
 # Questions with a project proof and a published answer
 
-Both [Our solutions](../solved/ours/README.md) and [Solutions from the literature](../solved/previous/README.md) may include the same question. Each marginal counts once in the [progress ledger](progress-resolutions.tsv), while the earlier answer remains credited. These descriptions distinguish methods, not priority.
+Questions with project proofs appear only in [Our solutions](../solved/ours/README.md); the [literature-only catalog](../solved/previous/README.md) excludes them. This provenance index preserves published antecedents. Each marginal counts once in the [progress ledger](progress-resolutions.tsv), while the earlier answer remains credited. These descriptions distinguish methods, not priority.
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
@@ -9,5 +9,11 @@ Both [Our solutions](../solved/ours/README.md) and [Solutions from the literatur
 | m70 (P71) | [Fan proof using the witness from P72–P73](../solved/P71/README.md). | [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002): real-harmonic non-locally-compact example. |
 | m1395 (P1003) | [Product proof via P1004's ordinal obstruction calculus](../solved/P1003/proof.md). | [Bell–Nagórko (2018), Theorem 1.1](https://doi.org/10.2140/agt.2018.18.221): product preservation of asymptotic property C. |
 | m1399 (P1007) | [Alternative integer metric for the coarse question](../solved/P1007/proof.md), without preservation of the original topology. | [Sawicki](https://arxiv.org/abs/1309.2775): remetrization preserving coarse equivalence and the original topology. |
+| m29 (P30) | [Affirmative: project CCC vertical-fibre counting obstruction and gamma-to-Lindelöf transfer; Todorčević's published existence theorem and classical incompatibility credited.](../solved/P30/README.md). | Todorčević (1995), Theorems 6 and 8; classical Countryman/Souslin incompatibility. |
+| m1398 (P1006) | [Affirmative: explicit separated proper-net adaptation and audited proper target; Higes–Mitra's laminar metric method credited; numbering caveat retained.](../solved/P1006/README.md). | [Higes–Mitra (2008)](https://arxiv.org/abs/0812.1641), Proposition 2.3 and Theorem 2.4; shared laminar method. |
+| m1407 (m1407) | [Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited.](../solved/m1407/README.md). | [Banakh–Bonnet–Kubiś (2014)](https://arxiv.org/abs/1309.2401), Lemma 1; shared club framework. |
+| m1451 (m1451) | [Negative: independent finite clopen separator proof excludes a finite cusp exhaustion without invoking identification of the end space; classical cusp theorem credited.](../solved/m1451/README.md). | Published Cantor end-space identification and finite-volume cusp theorem; literature route documented in manuscript. |
+| m1597 (m1597) | [Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument.](../solved/m1597/README.md). | [Hernández-Corbato–Ruiz del Portal (2015)](https://doi.org/10.3934/dcds.2015.35.2979), full classification. |
+| m53–m54 (P54–P55) | [Project sequentialization bridge](../solved/P54-P55/README.md). | [Schröder (2009)](https://doi.org/10.1017/S0960129509990065), published nonregularity. |
 
 A dependency alone is not a separate answer. In P54–P55 Schröder supplies the counterexample and the project proves its transfer to the book topology. Both contributions are credited without calling them independent counterexamples. Recompiling the published argument in Lean does not on its own establish a distinct proof.
