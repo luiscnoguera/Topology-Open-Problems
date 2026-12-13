@@ -550,4 +550,5 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | Marginal | Printed problem | Exact scope | Answer |
 |---|---|---|---|
 | [m129](solved/m129/README.md) | 132 | Q1, double-arrow square of exact rank 4 | Affirmative in ZFC; five audited declarations and two detector replays. |
+| [m130](solved/m130/README.md) | 133 | Q2, exact finite rank of ordered squares | Negative in ZFC; written proof and five audited kernel declarations. |
 | [m143](solved/m143/README.md) | 146 | Q15, Alexandroff duplicate preserving LΣ(≤ω) in canonical draft | Affirmative, Theorem 3.1 (2008); if printed conclusion literally reads <ω, negative by infinite power of double arrow. |
