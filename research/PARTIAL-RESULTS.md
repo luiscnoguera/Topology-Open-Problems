@@ -146,3 +146,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass s](next-closures-20261213s.md): m1476 integrated, fixed null carrier plus interval and Borel obstruction. [m1477 fixed-cardinal bounds](M1477-FixedCardinal.md): three to five for countable spaces, not counted as full closure.
 
 - [Pass t](next-closures-20261213t.md): m1477 unrestricted minimum five and countable minimum three, integrated under Our solutions as exact answers to clauses, without counting the arbitrary-cardinal marginal. Four audited Lean kernels plus automatic replay.
+
+- [Pass u](next-closures-20261213u.md): m1474 integrated as a structural answer; local powerset orders and Cantor-free cofinality > c. Other universality questions and uncountable m1477 not inferred.

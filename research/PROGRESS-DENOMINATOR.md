@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 75 |
+| Project, including credited transfers and derived answers | 76 |
 | External only (no project answer counted) | 57 |
-| Not yet classified as resolved here | 1,481 |
+| Not yet classified as resolved here | 1,480 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -96,3 +96,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 63 m1480 (Q3.3) is answered by the published monotone shrinking characterization; m1485 and m1488 (Q3.8, Q3.11) by Rudin's Dowker space with normal square, Szeptycki (2010). Three distinct marginals, all external.
 
 - Chapter 63 m1476 (draft p.678 Q2.6): fixed geometric family P(D) plus one interval preserves the entire mutual-embeddability quotient; Borel-only alternative is negative by the credited published representation theorem. Count once, audit 49168756461.
+
+- Chapter 63 m1474 (draft p.678 Q2.4): three general structural theorems answering the open-ended question; hereditary powerset order realization, Cantor-free cofinality obstruction, and absence of coatoms in the proper Cantor ideal. Count once, not a claim of classification of all possible posets. CI 49170414133.

@@ -1,0 +1,7 @@
+# Closure pass u — local powerset orders and the Cantor threshold
+
+Base 892594b4d810eebe5eec72eae0f130087ea2cb61. [m1474](../solved/m1474/README.md) is integrated as a project structural answer to the actual open-ended Q2.4. The hereditary partition proof works inside every continuum-sized subset of a Polish space, not just an ambient perfect set. The simultaneous bad-set construction shows the Cantor-free cofinality is greater than c, even for the proper principal ideal of the Cantor class; that ideal has no coatom. [CI 49170414133](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49170414133) passed both jobs; three Lean kernels, one automatic replay. The known 1999 global powerset representation and Lavrentiev/perfect-set inputs are credited; full original article not accessible for exhaustive comparison. Corrected the 1999 paper's page range in m1476 to 89–92.
+
+Do not infer the realization of every poset of size c+ or 2^c from a P(c) suborder. The book explicitly distinguishes those questions (m1471–m1473, m1475); a powerset has cardinality 2^c but is not thereby universal for all posets of that cardinality. m1477 retains the exact two cases and the open arbitrary-cardinality remainder. P25 paused.
+
+Next try a new family or an exact original question for which the local powerset witness or variable-carrier reconstruction closes the decisive step. No inflated count of consequences of m1474.
