@@ -84,13 +84,33 @@ By Kuratowski–Ulam the union of these countably many level sets has meager ver
 
 This is a sharper diagnostic for stagewise selection: the countable code budgets must be fiber-dependent. The obstruction does not rule out countable images separately for each fiber. The explicit horizontal code h from P84DenseContactChains.md is proper globally and has one or two values on each compact fiber. Its image in the whole ordinary region necessarily has uncountably many distinct values, as this argument predicts. It cuts the adjacent contacts before taking limits.
 
-## 6. Exact tree frontier
+## 6. Thick-arm obstruction to countably many affected compact labels per coordinate
+
+Here is a separate Polish counterexample to a tempting refinement of the stage method: choose each coordinate so that only countably many compact fibers are split by it, and then protect those affected fibers at later stages. In general not even the first coordinate which separates some adjacent roots can obey this budget.
+
+Let C=2^N. For each k≥0 form a compact arm L_k with a root o_k and clopen levels C×{j}, j≥1, with all sufficiently high levels in every root neighborhood. The topology is that of a one-point compactification of the topological sum of the compact levels; an ultrametric uses root distance 1/j and within-level ultrametrics scaled by 1/j. Let Y be the quotient of the topological sum of the L_k identifying all o_k to one point y. The root set is closed, so its collapse is a closed Hausdorff quotient.
+
+For the source, take a topological sum of compact blocks T_k with roots b_k. Each block has a right arm with clopen compact levels C×C×{j}; for k≥1 it also has a left arm with those levels. Both arms converge uniformly to b_k. The two coordinates of C×C are a label coordinate and a vertical coordinate. Each T_k is compact ultrametrizable by the same level metric, with distance between different arms equal to the maximum of their root distances. The source M is separable completely metrizable ultrametric.
+
+Send the right arm of T_k and the left arm of T_(k+1) to L_k minus its root, using the first Cantor coordinate and the level index; send all b_k to y. The map f is continuous since each arm projection extends continuously at its apex and the source is a topological sum. It is closed: for a closed H⊂M, test its image on each L_k before the target quotient. The two relevant compact lifted arms meet H in closed compact sets, and their projections into L_k (including the apex) are compact and closed. Their union, with the apex additionally included if H meets any other root, is precisely the inverse image of f(H) in L_k. Thus the inverse image in the topological sum of L_k is closed; the quotient property gives closedness of f(H).
+
+The exceptional root fiber is the closed discrete infinite set {b_k:k≥0}. Every other fiber is a disjoint union of two vertical Cantor copies, so is compact and uncountable. The mixed assumptions hold.
+
+Now let h:M→Z be continuous, proper on the exceptional root fiber, with Z metric. If h(b_k)=h(b_(k+1)) for all k, the compact inverse image of the common singleton within that root fiber would be the whole noncompact fiber. Hence there is some k with unequal adjacent codes. Disjoint open neighborhoods of these codes pull back to root neighborhoods. Uniform convergence of all levels to their respective roots implies that for all sufficiently large j, the whole right level of T_k maps into one neighborhood and the whole left level of T_(k+1) into the other. For *every* c∈C, the fiber labelled (k,j,c) is therefore split by h. There are continuum many such uncountable compact fibers at each of these levels.
+
+If Z=N^N, pick a coordinate separating h(b_k) from h(b_(k+1)); continuity of that discrete coordinate gives the same uniform conclusion for that single coordinate. Consequently **no proper Baire code on this presentation can have each coordinate split at most countably many compact labels**. This is also an obstruction to a stage rule that only ever adds countably many newly affected labels, since their union would be countable.
+
+The presentation itself is nevertheless repaired by the clopen code h_0 taking the value (k,0,0,...) throughout T_k. It is proper on the discrete root fiber; each compact fiber has precisely two code values. This explicitly cuts the chains. Thus splitting continuum many compact fibers by one coordinate is not a cardinal-budget failure. The budget is inside each fiber, not a bound on how many fibers are affected.
+
+This thick-arm example and the dense-gadget common-pool example are independent controls. The former prevents reducing the problem to a countable list of disturbed compact labels; the latter prevents reducing it to a single common countable pool of codes.
+
+## 7. Exact tree frontier
 
 For any compact original fiber F and continuous p:M→N^N, the realized-prefix tree T_F consists of finite strings which occur as prefixes of p(x) for x∈F. Every level is finite (continuous finite-coordinate image of a compact into a discrete space). Every infinite branch is realized in p(F), by compactness of the nested nonempty closed prefix cylinders in F. Hence p(F)=[T_F]. The tree has countably many branches if and only if it has no embedded infinite binary splitting system (equivalently, no perfect subtree): the forward implication follows by the injection of Cantor branches, and the reverse follows from the perfect-set theorem for the closed set [T_F] in Baire space. Finite branching at every level is therefore not enough.
 
 The unresolved stage choice is to obtain the embedding/proper-to-image behavior on all countable noncompact fibers while preventing such a binary system in every compact fiber. Section 4 proves this when all uncountable compact fibers have protected stages; Section 5 shows that a common countable pool cannot replace fiber-specific branch control. These are logically independent of the completeness obstruction.
 
-## 7. Lean, detector and reproducibility
+## 8. Lean, detector and reproducibility
 
 The earlier detector run 49055566921 completed with exit 1, classification abstention, routes=[], budget=false. Its logged candidate applications failed unification with the existential code target; it did not identify a mathematical missing premise or refute a code. Artifact: https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49055566921/artifacts/16651636400. The earlier integrated bridge audit 49055475811 is not rerun as mathematical progress.
 
@@ -101,7 +121,7 @@ P84RelativeClopenCodes.lean contains independent proof drafts for:
 - tagged_closed_embedding, tagged_compact_inverse: relative label tags make the embedding closed and recover the compact-inverse condition.
 - global_pool_obstruction: the Baire-category core of the common-pool regression.
 
-The full topological completeness characterization, stage extension theorem, hedgehog tags and dense-gadget application are written proofs. Their end-to-end constructions are not represented as Lean-certified.
+The full topological completeness characterization, stage extension theorem, hedgehog tags, thick-arm construction and dense-gadget application are written proofs. Their end-to-end constructions are not represented as Lean-certified.
 
 The narrowed open goal is recorded in detector/P84ClopenSelectionGoal.lean, asking for the simultaneous embedding and countability in a second-countable ultrametric source, without giving the detector the desired proof lemma. The branch-local workflow runs bridge_discover via --frontier-report from detached detector revision 16f177aeb6c95e46960547de080a3ec3c0bcb098, separate from the target checkout. It also runs independent Lean 4.19.0 replay of the new module with -DwarningAsError=true and checks all six axiom reports against propext, Classical.choice, Quot.sound. Local lean/lake are absent and git ls-remote fails DNS; remote GitHub Actions is the available execution route. Audit results must be read from the actual run, not inferred from this workflow description.
 
