@@ -152,3 +152,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass v](next-closures-20261213v.md): m1472–m1473 padding transfer and quotient obstruction; m1475 higher-cardinal completely metrizable subclass. Written project proofs, no fresh Lean audit; no full marginal added.
 
 - [Pass w](next-closures-20261213w.md): m1475 extended to every Hausdorff space of infinite weight lambda and cardinality 2^lambda by closed graph cores. Full arbitrary-space classification still open in this project; new formal audit not yet confirmed.
+
+- [Pass w](next-closures-20261213w.md): exact published m1597 and m1604; m1605 unrestricted negative written proof, uncounted pending formal and provenance checks.

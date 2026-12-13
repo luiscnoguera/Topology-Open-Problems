@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 76 project resolutions, 57 external-only decisions, and 1,480 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 76 project resolutions, 59 external-only decisions, and 1,478 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -162,6 +162,8 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 | [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |
+| [m1597](solved/m1597/README.md) — Ch. 69 Q4 — Fixed point indices of planar continuous maps | Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4. |
+| [m1604](solved/m1604/README.md) — Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups | Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8. |
 
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).
 

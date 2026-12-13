@@ -102,6 +102,8 @@ Previously published solutions are credited to their authors. The [both-proof in
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).
 
 - [m1586](../m1586/README.md), Ch. 68 Q6: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.
+- [m1597](../m1597/README.md), Ch. 69 Q4 — Fixed point indices of planar continuous maps: Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
+- [m1604](../m1604/README.md), Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
 
 
 ## Chapter 9 — selection principles

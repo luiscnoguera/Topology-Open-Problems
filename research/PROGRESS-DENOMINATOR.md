@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 76 |
-| External only (no project answer counted) | 57 |
-| Not yet classified as resolved here | 1,480 |
+| External only (no project answer counted) | 59 |
+| Not yet classified as resolved here | 1,478 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -98,3 +98,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 63 m1476 (draft p.678 Q2.6): fixed geometric family P(D) plus one interval preserves the entire mutual-embeddability quotient; Borel-only alternative is negative by the credited published representation theorem. Count once, audit 49168756461.
 
 - Chapter 63 m1474 (draft p.678 Q2.4): three general structural theorems answering the open-ended question; hereditary powerset order realization, Cantor-free cofinality obstruction, and absence of coatoms in the proper Cantor ideal. Count once, not a claim of classification of all possible posets. CI 49170414133.
+
+- Chapter 69 m1597 and m1604: published complete classifications, including source exceptions to periodicity in m1597 and the finite-group convention in m1604. Count each once as external.

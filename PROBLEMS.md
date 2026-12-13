@@ -619,3 +619,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 ### m1477 — two exact project answers, with remaining arbitrary-cardinal question
 
 Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Proof](solved/m1477/README.md) and [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). No full numbered resolution counted.
+
+
+## Chapter 69 — exact literature answers
+
+- [m1597](solved/m1597/README.md), Q4 — Fixed point indices of planar continuous maps: Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
+- [m1604](solved/m1604/README.md), Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
