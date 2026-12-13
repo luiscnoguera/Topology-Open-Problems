@@ -1,0 +1,80 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 14448.652732,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\n  [inst_2 : TopologicalSpace Z] {f : X → Y} {g : Y → Z}, Continuous g → Continuous f → Continuous (g ∘ f)",
+          "rule": "Continuous.comp",
+          "module": "(some Mathlib.Topology.Continuous)",
+          "conclusion": "Continuous (F ∘ fun p => (p, F (p, a)))",
+          "arguments": [
+            "P",
+            "P × X",
+            "X",
+            "inst✝",
+            "instTopologicalSpaceProd",
+            "inst✝¹",
+            "fun p => (p, F (p, a))",
+            "F",
+            "hF",
+            "hpair"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "Continuous (F ∘ fun p => (p, F (p, a)))",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "Type u_2",
+          "name": "P"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "TopologicalSpace P",
+          "name": "inst._@._stdin._hyg.12325"
+        },
+        {
+          "type": "P × X → X",
+          "name": "F"
+        },
+        {
+          "type": "X",
+          "name": "a"
+        },
+        {
+          "type": "Continuous F",
+          "name": "hF"
+        },
+        {
+          "type": "Continuous fun p => (p, F (p, a))",
+          "name": "hpair"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "Continuous (F ∘ fun p => (p, F (p, a)))"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]\\n  [inst_2 : TopologicalSpace Z] {f : X → Y} {g : Y → Z}, Continuous g → Continuous f → Continuous (g ∘ f)\",\"rule\":\"Continuous.comp\",\"module\":\"(some Mathlib.Topology.Continuous)\",\"conclusion\":\"Continuous (F ∘ fun p => (p, F (p, a)))\",\"arguments\":[\"P\",\"P × X\",\"X\",\"inst✝\",\"instTopologicalSpaceProd\",\"inst✝¹\",\"fun p => (p, F (p, a))\",\"F\",\"hF\",\"hpair\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"Continuous (F ∘ fun p => (p, F (p, a)))\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"Type u_2\",\"name\":\"P\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"TopologicalSpace P\",\"name\":\"inst._@._stdin._hyg.12325\"},{\"type\":\"P × X → X\",\"name\":\"F\"},{\"type\":\"X\",\"name\":\"a\"},{\"type\":\"Continuous F\",\"name\":\"hF\"},{\"type\":\"Continuous fun p => (p, F (p, a))\",\"name\":\"hpair\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact Continuous.comp hF hpair\n",
+  "stderr": ""
+}

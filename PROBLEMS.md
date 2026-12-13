@@ -115,7 +115,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P65 | 19 | 9 locally finite | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
 | P66 | 19 | 9 Alexandroff | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
 | P67 | 19 | 9 containing S | Universal target concordance | SOLVED NEGATIVE — common N+S target by exact retract transfer, prior general classification Jordan 2012 [P65–P67](solved/P65-P67/README.md) |
-| P68 | 19 | 10 | Single target detecting concordance | PARTIAL — all T1 targets (including R) excluded on unrestricted domains by generic-point lift; [proof](solved/derived/RelationalCertificates/P68GenericPoint.md); general non-T1 targets undecided |
+| P68 | 19 | 10 | Single target detecting concordance | INTERNAL-FORMAL-PROOF-VERIFIED — negative in ZFC for unrestricted domains. One T₁ non-Hausdorff domain is harmonic for any fixed set-indexed family of targets but not self-concordant. [Proof](solved/P68/README.md) |
 | P69 | 19 | 11 | Noncomplete metrizable consonant example in ZFC | EXAMINED — Bouziad 1999 analytic independence; 2024 game lead, full status unknown |
 | P70 | 20 | 12 harmonic / consonant / concordant (3 goals) | Sufficient real-target conditions | DERIVED — [sufficient conditions and compact-parameter bridge](solved/P72-P73/README.md#related-sufficient-conditions-p70); not counted as a new numbered resolution |
 | P71 | 20 | 13 non-locally compact | Real-harmonic example, completely regular | PUBLISHED EXAMPLE LEAD — Jordan 2010; erratum must check |

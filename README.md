@@ -4,7 +4,7 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 27 project resolutions, 23 external decisions, and 1,563 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 28 project resolutions, 23 external decisions, and 1,562 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -30,6 +30,7 @@ On the m460 auxiliary goal, automatic selection recovered the proof once the pre
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes |
 | [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior |
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
+| [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
@@ -122,7 +123,6 @@ These results settle a family of cases or a related question, not the full numbe
 | [P28 — finite sums of ordinal blocks and their duals](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Exactly 2, ω, and ω* are excluded; a singleton uses the empty tree |
 | [P76 — completely regular domains and targets with a path with distinguishable endpoints](solved/derived/RelationalCertificates/P76ScalarMasks.md) | Z-consonance is equivalent to consonance when the target admits a path with topologically distinguishable endpoints |
 | [P77 — concordance on metrizable domains](solved/derived/RelationalCertificates/P77MetricConcordance.md) | ℝ-concordance, local compactness, and concordance are equivalent (Jordan, 2010, and corecompactness) |
-| [P68 — exclusion of T₁ targets](solved/derived/RelationalCertificates/P68GenericPoint.md) | No T₁ target, including ℝ, detects concordance for every topological domain |
 | [P1010 — equality conjecture](solved/derived/P1010Equality/README.md) | Exact counterexample: λ = 1 and Λ = 15/14. The general comparison question remains open here |
 | [P365 — common quotient](research/ch16-common-quotient-and-P28-cofinal.md) | If a product of compact Hausdorff spaces is perfect, every common Hausdorff quotient of its factors is metrizable |
 | [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-plaque-transport.md) | Relative base and radius correction for smooth Whitney strata on regular bands. [Fixed-link derivative inheritance fails](research/Ch49-SIPKP-link-obstruction.md). Relative ambient extension on the links remains open. |
