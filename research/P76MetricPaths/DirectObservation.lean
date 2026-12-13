@@ -88,11 +88,11 @@ theorem constant_clopen_test (H : Set (Set X)) (hH : CompactFamily H)
   obtain ⟨A,hA,hobs⟩ := constant_observation H hH U hU p D hD hp hZ
   refine ⟨A,hA,?_⟩
   intro C hCo hCc hAC
-  have hmem := hobs (indicator p r C) (clopen_indicator_cont p r C hCo hCc)
-    (fun x hx => by simp [indicator,hAC hx])
-  have he : indicator p r C ⁻¹' D = C := by
+  have hmem := hobs (FunctionCertificates.indicator p r C) (clopen_indicator_cont p r C hCo hCc)
+    (fun x hx => by simp [FunctionCertificates.indicator,hAC hx])
+  have he : FunctionCertificates.indicator p r C ⁻¹' D = C := by
     ext x
-    by_cases hx : x ∈ C <;> simp [indicator,hx,hp,hr]
+    by_cases hx : x ∈ C <;> simp [FunctionCertificates.indicator,hx,hp,hr]
   rwa [he] at hmem
 
 def ConstantClopenTests (X : Type*) [TopologicalSpace X] : Prop :=
