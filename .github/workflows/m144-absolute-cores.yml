@@ -1,0 +1,27 @@
+name: m144 absolute finite cores audit
+on:
+  push:
+    branches: [research-m144-absolute-finite-cores]
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake update
+          lake exe cache get
+      - name: Check core branch proof without detector
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true research/M144/CoreBranch.lean | tee /tmp/axioms
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/axioms').read()
+          for n in ['fip_point','branch_infinite_core']:
+              m=re.search(r"'(?:AbsoluteFiniteCore\.)?"+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},n
+          PY
