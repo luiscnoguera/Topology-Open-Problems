@@ -87,6 +87,11 @@ Previously published solutions are credited to their authors. The [both-proof in
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
 
 - [m1407](../m1407/README.md), Ch. 60 Q3.2: negative, Banakh–Bonnet–Kubiś (2014); four decisive steps independently Lean-audited, classical compactification and club facts credited.
+- [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
+- [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
+- [m1447](../m1447/README.md), Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets: Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.
+- [m1448](../m1448/README.md), Ch. 62 Q7: infinite differences in Bing–Whitehead constructions: Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6.
+- [m1457](../m1457/README.md), Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group: Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion.
 
 - [m1583](https://doi.org/10.1016/j.topol.2009.04.038), Ch. 68 Q3 — biquotient sequence-covering maps: Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition.
 

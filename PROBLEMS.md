@@ -571,3 +571,14 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m116](solved/m116/README.md) | Draft p.37, Q8. Countable product C*-embedding implies C-embedding? | Affirmative in ZFC; written proof and [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49163402558). |
 | [m117](solved/m117/README.md) | Draft p. 38, Q9. Finite initial subproducts are C-embedded and the full subproduct is U^ω-embedded. | Affirmative in ZFC: the full subproduct is C-embedded. Written proof and two independently audited Lean estimates. |
 | [m118](solved/m118/README.md) | Draft p.38, Q10. C*-embedding plus finite P^γ-embedding implies P^γ-embedding? | Affirmative for all infinite γ; m116 and the book's transfer. |
+
+
+## Chapter 62 — published answers verified (2026-12-13)
+
+| Marginal | Question | Decision |
+|---|---|---|
+| [m1445](solved/m1445/README.md) | Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
+| [m1446](solved/m1446/README.md) | Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
+| [m1447](solved/m1447/README.md) | Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |
+| [m1448](solved/m1448/README.md) | Q7: infinite differences in Bing–Whitehead constructions | Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6. |
+| [m1457](solved/m1457/README.md) | Q14: inequivalent rigid Cantor sets with same complement fundamental group | Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion. |

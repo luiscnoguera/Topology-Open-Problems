@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 66 project resolutions, 48 external-only decisions, and 1,499 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 66 project resolutions, 53 external-only decisions, and 1,494 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -132,6 +132,11 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P1007](solved/P1007/README.md) — metric characterization of asdim | Earlier result by Sawicki (2013); alternative integer-valued characterization |
 | [P1009](solved/P1009/README.md) — pseudometric extension | Negative, Repovš–Zarichnyi (2012) |
 | [m1407](solved/m1407/README.md) — Ch. 60 Q3.2, scattered compact means | Negative in ZFC, even for separate continuity; Banakh–Bonnet–Kubiś (2014). [Lean core](solved/m1407/MeanCore.lean) |
+| [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
+| [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
+| [m1447](solved/m1447/README.md) — Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |
+| [m1448](solved/m1448/README.md) — Ch. 62 Q7: infinite differences in Bing–Whitehead constructions | Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6. |
+| [m1457](solved/m1457/README.md) — Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group | Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion. |
 | [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |

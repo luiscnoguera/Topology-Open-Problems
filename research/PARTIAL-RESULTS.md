@@ -130,3 +130,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass l](next-closures-20261213l.md): m144 integrated with audited core and detector; dense metrizability for compact finite-carrier spaces; m116/m118 shared obstruction; m108 relative-consistency literature.
 
 - [Pass m](next-closures-20261213m.md): m116/m118 integrated; the delayed two-channel tail-oscillation construction resolves the domination obstruction from pass l. Extra anchored-series audit pending.
+
+- [Pass n](next-closures-20261213n.md): five external Chapter 62 answers; proposed ambient-conjugacy proof for m1452, m1454 and m1455; m1453/m1456 scope preserved.

@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 66 |
-| External only (no project answer counted) | 48 |
-| Not yet classified as resolved here | 1,499 |
+| External only (no project answer counted) | 53 |
+| Not yet classified as resolved here | 1,494 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -82,3 +82,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 6 m144 (printed 147): project affirmative answer in the exact upward sense of Theorem 5.6, not a claim of downward reflection. Count once; dense-metrizability consequence is not another numbered resolution.
 
 - Chapter 5 m116 and m118 (draft Q8 and Q10): two exact affirmative answers sharing one new proof and the book's credited transfer; audit 49163402558. Count each marginal once. m117 remains its separate Q9 result.
+
+- Chapter 62: m1445, m1446, m1447, m1448, m1457 externally answered. m1448 is recorded with the exact tail-matching convention of Theorem 2.5. Each marginal counted once, no project originality attributed.

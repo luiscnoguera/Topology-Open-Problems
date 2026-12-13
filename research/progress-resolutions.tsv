@@ -106,6 +106,11 @@ m1407	external	m1407	../solved/m1407/README.md	Negative in ZFC, Banakh–Bonnet�
 m1410	project	P1012	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m1411	project	m1411	../solved/m1411/README.md	Negative in ZFC for both AM and AD by countable additive-group embedding of the van Douwen space; four Lean-audited transfer statements, credited existence input, no priority claim.
 m1414	project	m1414	../solved/m1414/README.md	Negative in ZFC; transfer from van Douwen (1993), classical existence credited; five Lean-audited closure witness declarations, no priority claim.
+m1445	external	m1445	../solved/m1445/README.md	Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
+m1446	external	m1446	../solved/m1446/README.md	Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
+m1447	external	m1447	../solved/m1447/README.md	Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.
+m1448	external	m1448	../solved/m1448/README.md	Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6.
+m1457	external	m1457	../solved/m1457/README.md	Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion.
 m1583	external		https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
 m1584	external		https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
 m1585	project	m1585	../solved/m1585/README.md	Negative in ZFC by sigma-compact exhaustion and the diagonal in R^N; classical source theorem credited, three decisive Lean declarations passed CI 49150416544; no priority claim.
