@@ -1,0 +1,11 @@
+# m1451 — Total hyperbolic volume is constant on Cantor complements
+
+Chapter 62, draft p.671, Q10, [book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=681). Negative in ZFC for ordinary total volume of complete hyperbolic metrics. Written deduction from classical inputs; no priority claim.
+
+For a Cantor set C in S³, the Freudenthal end space of M=S³ minus C is homeomorphic to C (Garity–Repovš, Homogeneity groups of ends of open 3-manifolds, introduction, https://sites.science.oregonstate.edu/~garity/Research/AbelianHomogeneity.pdf). In particular it is infinite. If M admits a complete hyperbolic metric of finite volume, the thick-thin decomposition gives a compact core and finitely many cusps, each a product of a connected compact flat cross-section and an open ray. See R. Kellerhals, Volumes of cusped hyperbolic manifolds, §3.1, https://homeweb.unifr.ch/kellerha/pub/topology.pdf. Truncating the finitely many rays gives a cofinal compact exhaustion in which each complementary component is a connected cusp tail, with the same finite list at every stage. Hence the end space is finite: an end is determined by its cusp index. Contradiction. Every complete hyperbolic metric on any such M has infinite total volume.
+
+This is nonvacuous: J. Souto and M. Stover, A Cantor set with hyperbolic complement, Theorem 1.1 and discussion on p.2, https://arxiv.org/abs/1205.4668, explicitly provide existence and uncountably many homeomorphism classes of such complements. Distinct complement types imply distinct ambient classes. Thus total volume distinguishes no two members of this family.
+
+This proof says nothing about convex-core, relative, renormalized, or truncated volumes, or incomplete metrics, which are different questions. Targeted search found the published ingredients but not an explicit prior answer to this question. Do not assert priority or a novel hyperbolic-geometric theorem.
+
+The Lean kernel models end profiles of a cofinal exhaustion with a finite set of persistent component indices, proves evaluation at stage zero is injective, and excludes any infinite family of such profiles. It does not formalize hyperbolic geometry or the Freudenthal compactification.
