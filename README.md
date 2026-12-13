@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 84 project resolutions, 54 external-only decisions, and 1,475 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 86 project resolutions, 57 external-only decisions, and 1,470 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -74,6 +74,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m141](solved/m141/README.md) — Ch. 6 Q13, finite-valued USC images | Negative in ZFC via the three-point quotient of Avilés–Krupski's compactum. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m142](solved/m142/README.md) — Ch. 6 Q14, compact metrizable-valued USC images | Negative in ZFC by the same counterexample; shared written proof and audited kernels. |
 | [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
+| [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
+| [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
@@ -127,6 +129,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [P75 — real-concordant nonconsonant example](solved/P75/README.md) | Affirmative, Francis Jordan (2011). |
 | [m100](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — paracompactness | Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3. |
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
+| [m299](solved/m299/README.md) | Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah. |
 | [m302](https://arxiv.org/abs/1208.5424) — the partition pseudointersection number | Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities. |
 | [m218](solved/m218/README.md) — Ch. 9 Problem 3.1, Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6. |
 | [m230](solved/m230/README.md) — Ch. 9 Problem 5.1, Gerlits–Nagy δ versus γ | Independent for sets of reals, relative to ZFC consistency. S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1. |
@@ -143,7 +146,9 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m179](solved/m179/README.md) — Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. |
 | [m334](solved/m334/README.md) — Ch. 13 Q10, Countable unions of D-spaces | Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1. |
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
+| [m423](solved/m423/README.md) | Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model. |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
+| [m505](solved/m505/README.md) | Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992). |
 | [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214) — chainability under the three weakened conditions | Negative: Hoehn’s span-zero non-chainable plane continuum. |
 | [m657](https://arxiv.org/abs/1409.6324) — circle-likeness of homogeneous plane continua | Affirmative by the Hoehn–Oversteegen classification. |
 | [m876](https://arxiv.org/abs/1510.03604) — closed embeddings in finite-dimensional groups | Negative, Banakh–Zdomskyy. |

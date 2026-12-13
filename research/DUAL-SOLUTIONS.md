@@ -21,3 +21,8 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 ### m1605 · Chapter 69 Q12
 
 [Project proof](../solved/m1605/README.md) by open kernels and a prescribed dual hyperplane. The general existence theorem already appears in Chasco–Martín-Peinador–Tarieladze (1999), Proposition 1.14 and Remark 5, and yields the negative answer on taking any initial example with a discontinuous character. No claim that they stated the later question.
+
+### Chapter 9 and Chapter 23
+
+- [m300](../solved/m300/README.md) · Machura–Shelah–Tsaban explicitly settle Problem 11.2. The project constructs the refinement with successive fresh generic selectors and shows the upper bound using a Fubini square.
+- [m421](../solved/m421/README.md) · Malykhin's positive consistency example and the Hrušák–Ramos-García negative model precede our argument. We give the positive side via simultaneous closure tests on Boolean functions using the Galvin–Miller block method.

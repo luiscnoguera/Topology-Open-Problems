@@ -27,6 +27,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m101](https://doi.org/10.1016/j.topol.2010.04.010), Ch. 4 Q15 — meta-Lindelöfness: Affirmative in ZFC: the paracompactness result yields this separate clause.
 
+- [m299](../m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 - [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
 
 - [m131](../m131/README.md), Ch. 6 Q3: For an almost disjoint family of cardinality aleph_1 the square is LΣ(3), not LΣ(4) (exact finite rank). F. Casarrubias Segura, O. Okunev, C. G. Paniagua Ramírez, Some results on LΣ(κ)-spaces, Comment. Math. Univ. Carolin. 49 (2008), 667–675, Theorem 1.9.
@@ -47,8 +48,10 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.
 
+- [m423](../m423/README.md) — Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
 - [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf), Ch. 23 Q4 — metrizability of countable Fréchet groups: Affirmative consistency answer, Hrušák–Ramos-García (2014).
 
+- [m505](../m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
 - [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214), chainability under the three weakened conditions: Negative: Hoehn’s span-zero non-chainable plane continuum.
 
 - [m657](https://arxiv.org/abs/1409.6324), circle-likeness of homogeneous plane continua: Affirmative by the Hoehn–Oversteegen classification.

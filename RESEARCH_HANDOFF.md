@@ -966,3 +966,9 @@ Luis Noguera. Base 4f7827e84d35828df611b82fc13f052d4ee5599d. Q10, Q12 and Q13 ar
 Do not infer m1602 from m1603. Attaching arcs preserves homotopy types and supplies neither a domination between consecutive members nor the required sequence of adjacent changes. Even a sequence of pairwise different dominated types does not provide these arrows.
 
 [m1602](research/M1602-Rank.md) now has a uniform fixed-rank obstruction. A repeating sequence needs only a mutually dominating pair of different types. Do not assume strict domination.
+
+## Five answers and P25 · 2026-12-13
+
+From f74b6785ae879fcc5392a6cb6f3fadabdb703c0f. The owner resumed P25 (draft m24). [Finite walks](research/P25-FiniteWalks.md) bypass the need for individual gap fillers. Seek simultaneous pair bounds independent of marks and entourage. Do not count the criterion itself. m422 is still pending: having a model where both exist and another where neither exists does not prove the implication.
+
+m299, m300, m421, m423 and m505 are in the ledger. The last is explicitly answered in the book itself. The compositional parser at 2143b1201108b4ce030368843a685f49de327736 did not support the first-countability probe, so there was no generated term. [Audit 49177745875](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875) passed on 46412e61828af98586b1e97ef9d46edde144dd3d. Five.trace_eq, Five.block_zero and Five.diagonal were checked with the standard axiom whitelist. All consistency theorems remain outside Lean.

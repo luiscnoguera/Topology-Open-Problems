@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,475 numbered items retained out of 1,613**. Removed 84 recorded project items and 54 recorded externally answered items without double counting.
+**1,470 numbered items retained out of 1,613**. Removed 86 recorded project items and 57 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -22,7 +22,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 7 | m135–m138, m140, m145–m146 |
 | [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 31 | m147–m176, m178 |
 | [8. Topological games and Ramsey theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=71) | 33 | m180–m212 |
-| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 94 | m213–m217, m219–m229, m232–m233, m236–m301, m303–m312 |
+| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 92 | m213–m217, m219–m229, m232–m233, m236–m298, m301, m303–m312 |
 | [10. Introduction: Twenty problems in set-theoretic topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=121) | 0 | — |
 | [11. Thin-tall spaces and cardinal sequences](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=125) | 6 | m313–m318 |
 | [12. Sequential order](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=135) | 6 | m319–m324 |
@@ -36,13 +36,13 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [20. Good, splendid and Jakovlev](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=195) | 9 | m404–m412 |
 | [21. Homogeneous compacta](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=199) | 4 | m413–m416 |
 | [22. Compact spaces with hereditarily normal squares](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=207) | 3 | m417–m419 |
-| [23. The metrization problem for Fréchet groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=211) | 5 | m421–m423, m425–m426 |
+| [23. The metrization problem for Fréchet groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=211) | 3 | m422, m425–m426 |
 | [24. Čech–Stone remainders of discrete spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=217) | 16 | m427–m442 |
 | [25. First countable, countably compact, noncompact spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=227) | 10 | m443–m452 |
 | [26. Linearly Lindelöf problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=235) | 23 | m453–m475 |
 | [27. Small Dowker spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=243) | 20 | m476–m495 |
 | [28. Reflection of topological properties to ℵ1](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=251) | 9 | m496–m504 |
-| [29. The Scarborough–Stone problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259) | 3 | m505–m507 |
+| [29. The Scarborough–Stone problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259) | 2 | m506–m507 |
 | [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 26 | m508–m533 |
 | [31. An update on the elusive fixed-point property](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=275) | 38 | m534–m571 |
 | [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 53 | m572–m624 |

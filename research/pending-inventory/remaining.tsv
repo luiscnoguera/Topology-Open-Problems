@@ -5,7 +5,7 @@ m6	1	Selected ordered space problems	Question 6	14	https://carmamaths.org/resour
 m7	1	Selected ordered space problems	Question 6	14	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=14	blocked-exact
 m8	1	Selected ordered space problems	Question 7	14	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=14	written-restricted-target
 m20	1	Selected ordered space problems	Question 13	15	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15	blocked-exact
-m24	1	Selected ordered space problems	Question 16	15	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15	not-yet-classified
+m24	1	Selected ordered space problems	Question 16	15	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15	partial
 m32	2	Problems on star-covering properties	Question 1	19	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19	not-yet-classified
 m33	2	Problems on star-covering properties	Question 2	19	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19	blocked-exact
 m35	2	Problems on star-covering properties	Question 4	20	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=20	consistent-only
@@ -219,8 +219,6 @@ m295	9	Selection principles and special sets of reals	Problem 10.4	113	https://c
 m296	9	Selection principles and special sets of reals	Problem 10.5	113	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113	not-yet-classified
 m297	9	Selection principles and special sets of reals	Problem 10.6	113	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113	not-yet-classified
 m298	9	Selection principles and special sets of reals	Problem 10.7	113	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113	not-yet-classified
-m299	9	Selection principles and special sets of reals	Problem 11.1	114	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=114	not-yet-classified
-m300	9	Selection principles and special sets of reals	Problem 11.2	114	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=114	not-yet-classified
 m301	9	Selection principles and special sets of reals	Problem 11.3	114	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=114	not-yet-classified
 m303	9	Selection principles and special sets of reals	Problem 11.5	114	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=114	not-yet-classified
 m304	9	Selection principles and special sets of reals	Problem 12.1	115	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=115	not-yet-classified
@@ -338,9 +336,7 @@ m416	21	Homogeneous compacta	Problem 4	202	https://carmamaths.org/resources/jon/
 m417	22	Compact spaces with hereditarily normal squares	Question 1	208	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=208	not-yet-classified
 m418	22	Compact spaces with hereditarily normal squares	Question 2	208	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=208	not-yet-classified
 m419	22	Compact spaces with hereditarily normal squares	Question 3	208	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=208	not-yet-classified
-m421	23	The metrization problem for Fréchet groups	Question 1	212	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=212	not-yet-classified
 m422	23	The metrization problem for Fréchet groups	Question 2	212	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=212	not-yet-classified
-m423	23	The metrization problem for Fréchet groups	Question 3	213	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=213	not-yet-classified
 m425	23	The metrization problem for Fréchet groups	Question 5	215	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=215	not-yet-classified
 m426	23	The metrization problem for Fréchet groups	Question 6	215	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=215	not-yet-classified
 m427	24	Čech–Stone remainders of discrete spaces	Problem 1	217	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=217	not-yet-classified
@@ -421,7 +417,6 @@ m501	28	Reflection of topological properties to ℵ1	Problem 6	254	https://carma
 m502	28	Reflection of topological properties to ℵ1	Problem 7	254	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=254	not-yet-classified
 m503	28	Reflection of topological properties to ℵ1	Problem 8	255	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=255	not-yet-classified
 m504	28	Reflection of topological properties to ℵ1	Problem 9	255	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=255	not-yet-classified
-m505	29	The Scarborough–Stone problem	Problem 1.1	259	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259	not-yet-classified
 m506	29	The Scarborough–Stone problem	Problem 1.2	259	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259	not-yet-classified
 m507	29	The Scarborough–Stone problem	Problem 6.1	265	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=265	not-yet-classified
 m508	30	Questions in and out of context	Conjecture 1	271	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271	not-yet-classified

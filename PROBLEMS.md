@@ -194,7 +194,7 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P22 | Q13 (second) | Souslin space hereditarily paracompact off the diagonal | Equivalent to existence of a Souslin tree (relative independence); project reconstruction of published Proposition 4.3; [archive](solved/P22/README.md); partial Lean reconstruction CI 48446470147 |
 | P23 | Ch. 1, Q14, printed p.5 | Irrational Sorgenfrey line Scott-domain representable? | AFFIRMATIVE — [complete written construction](solved/P23/README.md), [exact endpoint-retention Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955); independent review pending |
 | [P24](solved/P24/README.md) | Q15 | Compact subsets and BCO | Negative in ZFC by split ladders |
-| P25 | Q16 | Hahn–Mazurkiewicz | Literature audit pending |
+| P25 | Q16 | Hahn–Mazurkiewicz | [Finite walks criterion](research/P25-FiniteWalks.md), partial |
 | P26 | Q17 | Hereditary weak perfection of GO-spaces | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); [archive](solved/P26/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | P27–P29 | Q18–Q19 | Small diagonal, branch-space representations | [P27](solved/P27/README.md), [P28](solved/P28/README.md), [P29](solved/P29/README.md) |
 | P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; project CCC chain-fibre proof + published existence); [archive](solved/P30/README.md) |
@@ -633,3 +633,11 @@ Exact unrestricted minimum five; exact countably infinite bottleneck number thre
 ## Proof attribution correction
 
 See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified m29, m1398, m1407, m1451 and m1597 as project contributions without changing any mathematical answer or marginal total. Earlier status references are superseded by the current ledger.
+
+## Five answers in Chapters 9, 23 and 29
+
+- [m299](solved/m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
+- [m300](solved/m300/README.md) — Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited.
+- [m421](solved/m421/README.md) — Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
+- [m423](solved/m423/README.md) — Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
+- [m505](solved/m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).

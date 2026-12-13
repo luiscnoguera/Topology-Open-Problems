@@ -77,10 +77,15 @@ m230	external	m230	../../solved/m230/README.md	Independent for sets of reals, re
 m231	external	m231	../../solved/m231/README.md	Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.
 m234	external	m234	../../solved/m234/README.md	Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
 m235	external	m235	../../solved/m235/README.md	Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
+m299	external	m299	../../solved/m299/README.md	Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
+m300	project	m300	../../solved/m300/README.md	Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited.
 m302	external		https://arxiv.org/abs/1208.5424	The book gives p ≤ p_p ≤ t; Malliaris–Shelah prove p=t, hence p_p=t.
 m334	external	m334	../../solved/m334/README.md	Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 m420	external	Malykhin	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m421	project	m421	../../solved/m421/README.md	Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
+m423	external	m423	../../solved/m423/README.md	Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
 m424	external		https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf	Theorem 1.5 answers the exact consistency question even without its extra sequence condition.
+m505	external	m505	../../solved/m505/README.md	Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
 m653	external		https://www.impan.pl/shop/en/publication/transaction/download/product/89214	Hoehn's span-zero non-chainable plane continuum has all three input properties; the author explicitly identifies this question.
 m657	external		https://arxiv.org/abs/1409.6324	Hoehn–Oversteegen classify homogeneous nondegenerate plane continua as precisely the three standard types, all recorded as circle-like in this book paragraph.
 m876	external		https://arxiv.org/abs/1510.03604	Banakh–Zdomskyy answer the closed-embedding question negatively; the printed chapter also explicitly flags the answer.
