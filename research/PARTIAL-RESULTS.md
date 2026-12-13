@@ -93,3 +93,7 @@ This index collects the partial results formerly on the front page and substanti
 ## Adding a result
 
 List it under the original problem, with its exact scope. Link its written proof and, for each certified statement, the Lean declaration beside the statement. Link reused results as children or cross-references. Keep failed routes only when a proved obstruction explains what they rule out. To promote a result to the front page, verify that it answers the original question rather than an auxiliary lemma or a restricted case.
+
+### 2026-12-13 closure pass
+
+[Two-route obstacles for P60 and P48; next Baire-one candidate](next-closures-20261213.md). Both remain unresolved here. P25 paused at `bd8d54e`. Completed entries: [m1407](../solved/m1407/README.md), external negative result, and [m1414](../solved/m1414/README.md), complete credited nodec-space transfer. Neither changes the scope of earlier results.

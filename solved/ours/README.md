@@ -46,6 +46,7 @@
 | [P1004](../P1004/README.md) | An explicit ordinal bound developed in the project | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183) |
 | [P1011](../P1011/README.md) — compact inverse semigroups | (a) no; [(b)](../P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](../P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](../P1011/P1011d.md) no for all six classes | Lean: [(a) and ordinary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490684882), [(b)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), [hereditary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240). For [(d)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082), the core is verified, and some classification steps have written proofs only. |
 | [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
+| [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
