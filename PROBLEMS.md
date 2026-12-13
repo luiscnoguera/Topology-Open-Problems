@@ -544,3 +544,10 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m133](solved/m133/README.md) | 136 | Q5: Countable networks recovered from finite-rank Cp(X) | Affirmative in ZFC: if Cp(X) is LΣ(≤n) for finite n, then X has countable network. [O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7 and its stated application to Problem 5.](https://doi.org/10.1016/j.topol.2009.06.020) |
 | [m134](solved/m134/README.md) | 137 | Q6: Rosenthal compacta and LΣ(≤ω) | Negative in ZFC, even for separable Rosenthal compacta. [A. Avilés and M. Krupski, Some examples concerning LΣ(≤ω) and metrizably fibered compacta, Israel J. Math. 271 (2026), 155–186, Example A; author preprint arXiv:2307.05271v2, Lemma 3.2 and Theorem 3.3.](https://doi.org/10.1007/s11856-025-2787-1) |
 | [m139](solved/m139/README.md) | 142 | Q11: Tightness of finite-rank Lindelöf Sigma spaces | Negative in ZFC: finite exact rank implies countable tightness. [O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Theorem 9.](https://doi.org/10.1016/j.topol.2009.06.020) |
+
+## Chapter 6 — generic-fibre recovery and duplicate scope
+
+| Marginal | Printed problem | Exact scope | Answer |
+|---|---|---|---|
+| [m129](solved/m129/README.md) | 132 | Q1, double-arrow square of exact rank 4 | Affirmative in ZFC; five audited declarations and two detector replays. |
+| [m143](solved/m143/README.md) | 146 | Q15, Alexandroff duplicate preserving LΣ(≤ω) in canonical draft | Affirmative, Theorem 3.1 (2008); if printed conclusion literally reads <ω, negative by infinite power of double arrow. |

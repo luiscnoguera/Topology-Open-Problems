@@ -44,6 +44,8 @@ Previously published solutions are credited to their authors. The [both-proof in
 
 - [m139](../m139/README.md), Ch. 6 Q11: Negative in ZFC: finite exact rank implies countable tightness. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Theorem 9.
 
+- [m143](../m143/README.md), Ch. 6 Q15: affirmative for the canonical draft LΣ(≤ω), Casarrubias Segura–Okunev–Paniagua Ramírez (2008), Theorem 3.1; printed-extract <ω variant separately addressed.
+
 - [m334](../m334/README.md), Ch. 13 Q10: Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 
 - [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.

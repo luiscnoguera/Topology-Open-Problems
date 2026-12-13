@@ -119,3 +119,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass h, m1588 and m1589](next-closures-20261213h.md): closed exceptional incidence layers without a tightness bound; global sigma-closed-discrete recovery remains missing. m1589 requires discrete closed refinements retaining countably compact carriers. No further marginal counted.
 
 - [Pass i](next-closures-20261213i.md): five exact Chapter 6 external answers; m129 generic-fibre approach and remaining m1588 carrier obligation.
+
+- [m129](../solved/m129/README.md) affirmative and audited; [m143](../solved/m143/README.md) exact draft external with printed-extract variant addressed. [Pass i](next-closures-20261213i.md).

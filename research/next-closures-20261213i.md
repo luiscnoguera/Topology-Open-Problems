@@ -21,3 +21,7 @@ Base 4b5d0980ee2d686361f0e42fc1fe4fe500ca9561. P25 paused. m1590, m1591, m1593 a
 ## Own next proof
 
 m129: apply the generic-projection technique of Avilés–Krupski and the compact-carrier recovery of m1590 to the square of the double arrow. Avoid boundaries of all countably many closed network projections, then four directional approaches force the entire four-point fibre in each network member incident to it. Formal kernel to be audited separately. No count before verification.
+
+## Integrated m129 and m143
+
+m129 affirmative, exact finite-power rank via generic directional fibres; [five audited declarations and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159014987). The infinite-power extension also resolves the literal printed-extract variant of m143, while the canonical draft m143 is exactly the affirmative published Theorem 3.1; counted once externally. m130 written negative ZFC counterexample in research/m130-three-port-graphs at 6bced7a56cb5ea4e7ac9c21d890ef6682149133a; audit 49159372678 not yet confirmed at this integration.
