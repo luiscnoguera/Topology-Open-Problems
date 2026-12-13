@@ -49,8 +49,10 @@ theorem no_proper_complete_code {X Z : Type*} [TopologicalSpace X]
     simp
   obtain ⟨z, w, hw⟩ :=
     nonempty_interior_of_iUnion_of_closed (fun i : R => (isClosed_singleton : IsClosed ({i} : Set R))) hcover
-  have hwz : w = z := interior_subset hw
-  have hz : z ∈ interior ({z} : Set R) := hwz ▸ hw
+  have hwz : w ∈ ({z} : Set R) := interior_subset hw
+  have hz : z ∈ interior ({z} : Set R) := by
+    have he : w = z := Set.mem_singleton_iff.mp hwz
+    simpa only [he] using hw
   have hEq : interior ({z} : Set R) = {z} :=
     Subset.antisymm interior_subset (singleton_subset_iff.mpr hz)
   have hOpen : IsOpen ({z} : Set R) := hEq ▸ isOpen_interior
@@ -115,9 +117,8 @@ theorem tagged_closed_embedding {X A T : Type*} [TopologicalSpace X]
     constructor
     · rintro ⟨x, rfl⟩
       change t x.val = b
-      have hx := x.property
-      rw [hF] at hx
-      exact hx
+      have hsub : F ⊆ t ⁻¹' {b} := by rw [hF]
+      exact hsub x.property
     · intro hz
       obtain ⟨x, hx⟩ := z.property
       have hx2 : t x = b := (congrArg Prod.snd hx).trans hz
