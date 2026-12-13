@@ -76,6 +76,7 @@ m1405	project	P1011	https://github.com/luiscnoguera/Topology-Open-Problems/blob/
 m1406	project	P1011	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m1407	external	m1407	../solved/m1407/README.md	Negative in ZFC, Banakh–Bonnet–Kubiś (2014), Lemma 1; four decisive reconstruction steps audited in CI 49146560943.
 m1410	project	P1012	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m1411	project	m1411	../solved/m1411/README.md	Negative in ZFC for both AM and AD by countable additive-group embedding of the van Douwen space; four Lean-audited transfer statements, credited existence input, no priority claim.
 m1414	project	m1414	../solved/m1414/README.md	Negative in ZFC; transfer from van Douwen (1993), classical existence credited; five Lean-audited closure witness declarations, no priority claim.
 m1583	external		https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
 m1584	external		https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
