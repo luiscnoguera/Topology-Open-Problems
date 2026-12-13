@@ -1,6 +1,6 @@
 draft_marginal	origin	repository_id	source	scope
-m9	project	P10	../solved/P10/README.md	Project reconstruction; the SH direction is certified in Lean and the converse uses Gruenhage (2008).
-m10	project	P11	../solved/P11/README.md	Project reconstruction using Gruenhage (2008), with audited structural lemmas.
+m9	project	P10	../solved/P10/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
+m10	project	P11	../solved/P11/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
 m11	external	P12	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m12	external	P13	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m13	external	P14	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
@@ -10,7 +10,7 @@ m16	external	P17	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8
 m17	project	P18	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m18	project	P19	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m19	project	P20	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m21	project	P22	../solved/P22/README.md	Project reconstruction of published Proposition 4.3 with Lean-verified refinement core; no priority claim.
+m21	project	P22	../solved/P22/README.md	Both directions Lean-audited conditional on ordered branch model and tree/line equivalence; full square refinement proved (run 49136588345); no priority claim.
 m22	project	P23	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m25	project	P26	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m26	project	P27	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
