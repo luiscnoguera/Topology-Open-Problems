@@ -1,4 +1,5 @@
 draft_marginal	origin	repository_id	source	scope
+m5	project	P6	../solved/P6/README.md	Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). Written ZFC proof with Lean core.
 m9	project	P10	../solved/P10/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
 m10	project	P11	../solved/P11/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
 m11	external	P12	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.

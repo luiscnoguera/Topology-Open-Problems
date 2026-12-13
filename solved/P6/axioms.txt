@@ -1,0 +1,4 @@
+'Insertion.atBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.stepCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.insertMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Insertion.realInsertion' depends on axioms: [propext, Classical.choice, Quot.sound]

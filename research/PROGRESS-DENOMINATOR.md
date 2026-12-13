@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 42 |
+| Project, including credited transfers and derived answers | 43 |
 | External, without project duplicates | 32 |
-| Not yet classified as resolved here | 1,539 |
+| Not yet classified as resolved here | 1,538 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -40,3 +40,5 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 - P1004 is chapter 60, Q1.4, m1396. The equivariant-completion answer indexed as P995 matches m970, not draft marginal 995.
 
 The repository distinguishes new project arguments and transfers from prior answers. External entries include conditional or independence answers when that is the recorded scope; they are not all affirmative or negative ZFC theorems.
+
+Chapter 1 Q5 is printed P6, draft m5. Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most).

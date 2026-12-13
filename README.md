@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 42 project resolutions, 32 external decisions, and 1,539 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 43 project resolutions, 32 external decisions, and 1,538 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -14,6 +14,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 | Problem | Result |
 |---|---|
+| [P6](solved/P6/README.md) | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). |
 | [P10](solved/P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
 | [P11](solved/P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
 | [P18](solved/P18/README.md) — off-diagonal separability | A compact lexicographic counterexample |

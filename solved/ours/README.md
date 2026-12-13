@@ -2,6 +2,7 @@
 
 | Problem | Contribution | Verification |
 |---|---|---|
+| [P6](../P6/README.md) | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). | [Lean core](../P6/Insertion.lean#L44) |
 | [P10](../P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P10_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |
 | [P11](../P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [`P11_book`](../../research/lean-completion/MonotoneBook.lean) — both directions, conditional on Gruenhage (2008), Theorem 5.1; [clean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759). |
 | [P18](../P18/README.md) | A compact lexicographic counterexample | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |

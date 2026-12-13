@@ -173,7 +173,8 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | ID | Chapter question | Topic | Status |
 |---|---|---|---|
 | P1–P3 | Q1 | Perfect GO-spaces, local density and metrizability | Literature audit pending |
-| P4–P6 | Q3–Q5 | Cleavability and divisibility | Literature audit pending |
+| P4–P5 | Q3–Q4 | Cleavability and divisibility | Literature audit pending |
+| [P6](solved/P6/README.md) | Q5 | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). | Project, ZFC |
 | P7–P9 | Q6–Q7 | Compact spaces cleavable over ordered spaces | Literature audit pending |
 | P10 | Q8(1) | Perfect mL GO separable? | Equivalent to SH; project reconstruction using Gruenhage (2008); [archive](solved/P10/README.md) |
 | P11 | Q8(2) | Hereditarily mL GO separable? | Equivalent to SH; project reconstruction using Gruenhage (2008); [archive](solved/P11/README.md) |
