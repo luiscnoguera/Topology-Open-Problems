@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 64 project resolutions, 48 external-only decisions, and 1,501 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 66 project resolutions, 48 external-only decisions, and 1,499 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -62,7 +62,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P1007](solved/P1007/README.md) | Alternative coarse characterization of asymptotic dimension by an integer-valued metric. No preservation of the original topology is claimed. |
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes |
 | [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample |
+| [m116](solved/m116/README.md) — Ch. 5 Q8, C*- versus C-embedding of infinite products | Affirmative in ZFC: delayed two-channel tail oscillation yields continuous domination. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49163402558). |
 | [m117](solved/m117/README.md) — Ch. 5 Q9, countable-product C-embedding | Affirmative: dominated finite-coordinate approximations and uniform correction. [Audited Lean kernel](solved/m117/WeightedCylinder.lean) · [axioms](solved/m117/axioms.txt). |
+| [m118](solved/m118/README.md) — Ch. 5 Q10, P^γ-embedding of products | Affirmative in ZFC for every infinite γ, by m116 and the book's proved transfer. |
 | [m129](solved/m129/README.md) — Ch. 6 Q1, double-arrow square | Affirmative in ZFC: exact rank 4, and finite powers have exact rank 2^r; [audited generic-fibre proof](solved/m129/GenericFibres.lean). |
 | [m130](solved/m130/README.md) — Ch. 6 Q2, ordered square rank | Negative in ZFC: a compact LOTS of exact rank 3 has square in LΣ(≤7), not LΣ(9). [Lean kernel](solved/m130/GraphCarriers.lean) · [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159659705). |
 | [m141](solved/m141/README.md) — Ch. 6 Q13, finite-valued USC images | Negative in ZFC via the three-point quotient of Avilés–Krupski's compactum. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |

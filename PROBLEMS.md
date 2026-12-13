@@ -568,4 +568,6 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 
 | Marginal | Exact scope | Answer |
 |---|---|---|
+| [m116](solved/m116/README.md) | Draft p.37, Q8. Countable product C*-embedding implies C-embedding? | Affirmative in ZFC; written proof and [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49163402558). |
 | [m117](solved/m117/README.md) | Draft p. 38, Q9. Finite initial subproducts are C-embedded and the full subproduct is U^ω-embedded. | Affirmative in ZFC: the full subproduct is C-embedded. Written proof and two independently audited Lean estimates. |
+| [m118](solved/m118/README.md) | Draft p.38, Q10. C*-embedding plus finite P^γ-embedding implies P^γ-embedding? | Affirmative for all infinite γ; m116 and the book's transfer. |
