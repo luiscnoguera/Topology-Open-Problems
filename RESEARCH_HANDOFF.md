@@ -1,5 +1,21 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-13 — Lean completion audit: P10 and P11
+
+Luis Noguera's project reconstruction, using Gruenhage (2008), Theorem 5.1. Both directions of Chapter 1 Q8(i) (draft m9 / printed P10) and Q8(ii) (draft m10 / printed P11) are now checked by `LeanCompletion.P10_book` and `LeanCompletion.P11_book` in [MonotoneBook.lean](research/lean-completion/MonotoneBook.lean). The parameter `Gruenhage51` is exactly the published first-countable Lindelöf GO-space theorem, not a new Lean axiom. The proof derives the counterexample direction on any nonseparable CCC LOTS, without assuming a compact completion, and transfers actual subspace monotone Lindelöfness to hereditary Lindelöf traces. Reuses SouslinRepair, MonotoneCompression, HereditaryCompression and OrderedCategory. No relative-consistency assertion is formalized. Classification: Lean proof with explicit external mathematical dependency.
+
+Audit: [49136121759](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136121759), SHA `80f4333fcd06df5a7fef31c471b5d7d0ca4b3fe0`, job 151150161964; both conclusions have only propext, Classical.choice, Quot.sound. Reproduction from the audited SHA with Lean/Mathlib v4.19.0:
+
+```sh
+lake update # only if the checkout lacks lake-manifest.json
+lake exe cache get
+mkdir -p .lake/build/lib/lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean
+lake env lean -DwarningAsError=true research/lean-completion/MonotoneBook.lean
+```
+
+The resolution counter is unchanged. The remaining audit is on research/lean-completion-audit; do not promote failing or unverified statements.
+
 ## Current status: P76 published as a sufficient-condition answer
 
 [Chapter 3, Q16(1), draft m75](solved/P76/README.md) now has a solution in the main index and is counted once. The new sequential-mask theorem is archived byte-identically from the [successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49083346831). It is paired with the earlier fixed-target clopen-basis theorem. Historical notes below describing P76 as partial predate this decision; the stronger classification of every individual pair remains open.
