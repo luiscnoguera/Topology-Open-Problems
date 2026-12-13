@@ -21,14 +21,21 @@ The reduced classification below is based on the repository solution indexes, no
 
 ## Resolutions recorded for numbered items
 
-| Category | Repository identifier → marginal number in the supplied draft | Count |
-|---|---|---:|
-| Project, including transfers | P18 → 17; P19 → 18; P20 → 19; P23 → 22; P26 → 25; P27 → 26; P29 → 28; P31 → 30; P35 → 34; P49 → 48; P53 → 52; P54 → 53; P55 → 54; P56 → 55; P57 → 56; P62 → 61; P63 → 62; P72 → 71; P73 → 72; P82 → 82; P83 → 83; P1004 → 1396; P1011 → 1403/1404/1405/1406; P1012 → 1410 | 27 |
-| External, without project duplicates | P10 → 9; P11 → 10; P12 → 11; P13 → 12; P14 → 13; P15 → 14; P16 → 15; P17 → 16; P22 → 21; P30 → 29; P32 → 31; P52 → 51; P64 → 63; P65 → 64; P66 → 65; P67 → 66; Malykhin → 420; P995 → 970; P1002 → 1394; P1003 → 1395; P1006 → 1398; P1007 → 1399; P1009 → 1401 | 23 |
-| Not yet classified as resolved here | All remaining numbered items | 1563 |
+The [resolution ledger](progress-resolutions.tsv) is the source of the totals below. Each marginal occurs once. The ledger builds on the [December 13 pending-inventory snapshot](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f13dc0d643c85beec17bde3c4a09825f37531a41/research/pending-inventory), which remains an archival snapshot rather than the current counter.
 
-Identifiers are matched by statement, not by number alone. For example, the Lviv product bound indexed in the repository as P1004 is chapter 60, Q1.4, marginal 1396 in this copy. The dimension-preserving equivariant-completion question answered by [van Mill](https://doi.org/10.1007/s00605-008-0024-8) and indexed as P995 corresponds to chapter 43, Q2.10, marginal 970 in this copy. The supplied copy's marginal 995 is a different question. Published conditional or independence results are recorded with their scope in the [external index](../solved/previous/README.md).
+| Category | Count |
+|---|---:|
+| Project, including credited transfers and derived answers | 37 |
+| External, without project duplicates | 35 |
+| Not yet classified as resolved here | 1,541 |
+| Total numbered draft items | 1,613 |
 
-The two real-harmonic fan answers match the second and third clauses of chapter 3, Q13 (draft marginals 71 and 72). The associated P70 sufficient-condition note is not counted here.
+### Crosswalk checks
 
-P82 and P83 are the first two questions in printed chapter 4, p. 24, with matching draft marginals 82 and 83. Each contributes one project resolution.
+- [Chapter 3, draft Q5–6](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=27): P58 → m57 and P59 → m58.
+- [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is credited to earlier literature; its alternative fan witness does not add a second count. P75 → m74 is external. P76 → m75 remains partial and is not counted.
+- On the same draft page, the three clauses of Q17 are P79 → m78 (real harmonicity), P80 → m79 (real consonance), and P81 → m80 (real concordance). They are three distinct marginal items, even though the first proof reuses the other two.
+- P82 and P83 correspond to m81 and m82, respectively. Their chapter and wording, rather than the printed margin alone, fix this match.
+- P1004 is chapter 60, Q1.4, m1396. The equivariant-completion answer indexed as P995 matches m970, not draft marginal 995.
+
+The repository distinguishes new project arguments and transfers from prior answers. External entries include conditional or independence answers when that is the recorded scope; they are not all affirmative or negative ZFC theorems.

@@ -4,7 +4,7 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 28 project resolutions, 23 external decisions, and 1,562 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 37 project resolutions, 35 external decisions, and 1,541 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
