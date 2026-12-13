@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 52 |
-| External, without project duplicates | 46 |
-| Not yet classified as resolved here | 1,515 |
+| External, without project duplicates | 51 |
+| Not yet classified as resolved here | 1,510 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -69,3 +69,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 68 draft p.729 Q13 is m1593. [Affirmative answer](../solved/m1593/README.md), six audited diagonal recovery lemmas and credited classical metrization; counted once as project transfer.
 
 - Chapter 68 draft Q10 is m1590: [affirmative answer](../solved/m1590/README.md), five audited kernel declarations; counted once.
+
+- Chapter 6: m131, m132, m133, m134 and m139 (printed 134, 135, 136, 137 and 142). Five verified external answers, with exact-rank convention retained.

@@ -32,6 +32,16 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
 
+- [m131](../m131/README.md), Ch. 6 Q3: For an almost disjoint family of cardinality aleph_1 the square is LΣ(3), not LΣ(4) (exact finite rank). F. Casarrubias Segura, O. Okunev, C. G. Paniagua Ramírez, Some results on LΣ(κ)-spaces, Comment. Math. Univ. Carolin. 49 (2008), 667–675, Theorem 1.9.
+
+- [m132](../m132/README.md), Ch. 6 Q4: Affirmative in ZFC: every LΣ(≤n) topological group for finite n has countable network. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7.
+
+- [m133](../m133/README.md), Ch. 6 Q5: Affirmative in ZFC: if Cp(X) is LΣ(≤n) for finite n, then X has countable network. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7 and its stated application to Problem 5.
+
+- [m134](../m134/README.md), Ch. 6 Q6: Negative in ZFC, even for separable Rosenthal compacta. A. Avilés and M. Krupski, Some examples concerning LΣ(≤ω) and metrizably fibered compacta, Israel J. Math. 271 (2026), 155–186, Example A; author preprint arXiv:2307.05271v2, Lemma 3.2 and Theorem 3.3.
+
+- [m139](../m139/README.md), Ch. 6 Q11: Negative in ZFC: finite exact rank implies countable tightness. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Theorem 9.
+
 - [m334](../m334/README.md), Ch. 13 Q10: Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 
 - [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.
