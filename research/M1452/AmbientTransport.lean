@@ -1,5 +1,5 @@
 import Mathlib
-open Set
+open Set MeasureTheory
 namespace CantorTransport
 
 def Rigid {X : Type*} [TopologicalSpace X] (A : Set X) : Prop :=
@@ -53,3 +53,39 @@ end CantorTransport
 #print axioms CantorTransport.rigid_image
 #print axioms CantorTransport.transportedSubcarrier
 #print axioms CantorTransport.commonDimensionDifferentInvariant
+
+namespace CantorTransport
+
+theorem patchDimensionBound {X Y : Type*} [EMetricSpace X] [EMetricSpace Y]
+    (f : X → Y) (P : ℕ → Set X) (d : ENNReal)
+    (hL : ∀ n, ∃ K : NNReal, LipschitzOnWith K f (P n))
+    (hP : ∀ n, dimH (P n) ≤ d) :
+    dimH (f '' (⋃ n, P n)) ≤ d := by
+  rw [Set.image_iUnion, dimH_iUnion]
+  apply iSup_le
+  intro n
+  obtain ⟨K,hK⟩ := hL n
+  exact hK.dimH_image_le.trans (hP n)
+
+theorem spectrumGlue {X : Type*} [EMetricSpace X] (A T : Set X)
+    (h : X ≃ₜ X) (s d : ENNReal) (hT : T ⊆ A)
+    (hD : dimH (h '' T) = s)
+    (hrest : dimH (h '' (A \ T)) ≤ d) (hds : d ≤ s) :
+    dimH (h '' A) = s := by
+  have hsplit : A = T ∪ (A \ T) := by
+    ext x
+    constructor
+    · intro hx
+      by_cases ht : x ∈ T
+      · exact Or.inl ht
+      · exact Or.inr ⟨hx,ht⟩
+    · rintro (ht | ht)
+      · exact hT ht
+      · exact ht.1
+  conv_lhs => rw [hsplit, Set.image_union, dimH_union, hD]
+  exact max_eq_left (hrest.trans hds)
+
+end CantorTransport
+
+#print axioms CantorTransport.patchDimensionBound
+#print axioms CantorTransport.spectrumGlue

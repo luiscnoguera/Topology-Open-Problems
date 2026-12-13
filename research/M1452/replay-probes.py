@@ -16,7 +16,7 @@ for match in re.finditer(r"Try this: exact\s+([\s\S]*?)\n'([A-Za-z]+)' (?:depend
     header=re.search(r"theorem "+name+r"\s[\s\S]*? := by\n",source).group(0)
     blocks.append(header+"  exact "+term.replace("\n","\n  ")+"\n#print axioms "+name)
     replayed.append(name)
-out.write_text("import Mathlib\nopen Set Filter Topology\n\n"+"\n\n".join(blocks)+"\n")
+out.write_text("import Mathlib\nopen Set Filter Topology MeasureTheory\n\n"+"\n\n".join(blocks)+"\n")
 if not replayed:
     print("No explicit successful term found; detector abstention, not a certificate.")
     sys.exit(1)
