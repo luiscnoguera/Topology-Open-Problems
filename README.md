@@ -6,9 +6,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 52 project resolutions, 51 external decisions, and 1,510 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 58 project resolutions, 45 external-only decisions, and 1,510 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
-<sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
+<sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
 ## Our solutions
 
@@ -40,8 +40,10 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P58 — classes closed under greatest splitting](solved/P58-P59/README.md) | Exact description by class intervals with a hitting condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 | [P59 — class membership and admissibility](solved/P58-P59/README.md) | Exact description by class intervals with an evaluation condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
+| [P65–P67](solved/P65-P67/README.md) | Negative via a common target ℕ ⊔ S and a target-retract proof using a published base counterexample. |
 | [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. [`familyCounterexample`](solved/P68/Detector.lean#L358). |
 | [P70 — sufficient real-function conditions](solved/P70/README.md) | Compact generation gives a sufficient condition for all three real properties asked for. [Proof in Lean](solved/P70/P70Book.lean). |
+| [P71](solved/P71/README.md) | Alternative affirmative answer via the project’s sequential fan. |
 | [P72](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — point-countable type | Affirmative in ZFC: the sequential fan is real-harmonic but not of point-countable type. |
 | [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
 | [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. [`classification`](solved/P74/Classification.lean#L12). |
@@ -55,7 +57,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P83](solved/P82-P83/P83-COLUMNS.md) — point-countable cs*-networks | Negative in ZFC: a Fréchet column space without the uncountable fan. |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
+| [P1003](solved/P1003/README.md) | Alternative product proof via P1004’s ordinal obstruction calculus. |
 | [P1004](solved/P1004/README.md) — products and transfinite dimension | An explicit uniform ordinal bound |
+| [P1007](solved/P1007/README.md) | Alternative coarse characterization of asymptotic dimension by an integer-valued metric. No preservation of the original topology is claimed. |
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes |
 | [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
@@ -70,6 +74,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 | Problem | Result |
 |---|---|
+| [P4 — separable metric cleavability](https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf#page=9) | Bennett–Byerly–Lutzer, Proposition 4.1: cozero-divisibility characterization. |
 | [P12](solved/P12/README.md) — compact Souslin line | Affirmative if a Souslin line exists |
 | [P13](solved/P13/README.md) — Souslin line that is not monotonically Lindelöf | Negative, Gruenhage (2008) |
 | [P14](solved/P14/README.md) — heredity of monotone Lindelöfness | Affirmative in ZFC |
@@ -80,8 +85,8 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P32](solved/P32/README.md) — wcU metrizability | Affirmative, van Wouwe (1979) and Gruenhage–Zenor (2009) |
 | [P52](solved/P52/README.md) — universal bound on extent | Negative, Song (2003) |
 | [P64 — trivial concordance for finite targets](solved/P64/README.md) | Negative, Jordan (2012): the discrete two-point space is not a universal target |
-| [P65–P67 — trivial concordance](solved/P65-P67/README.md) | Negative: the target ℕ ⊔ S refutes all three variants; reconstruction of known results |
-| [P71 — non-locally-compact real-harmonic example](solved/P71/README.md) | Affirmative; Jordan (2010) and the fan witness already used for P72–P73. |
+| [P65–P67 — trivial concordance](https://doi.org/10.1016/j.topol.2011.12.010) | Negative by Jordan’s range-universality classification. |
+| [P71 — non-locally-compact real-harmonic example](solved/P71/README.md) | Affirmative, [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002). The project fan proof is listed separately. |
 | [P75 — real-concordant nonconsonant example](solved/P75/README.md) | Affirmative, Francis Jordan (2011). |
 | [m100](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — paracompactness | Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3. |
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |

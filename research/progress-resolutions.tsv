@@ -36,12 +36,12 @@ m58	project	P59	../solved/P58-P59/README.md	Exact class-interval characterizatio
 m61	project	P62	https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137063523/job/151153168129	Book-level classification/counterexample audited in Lean with internal witness; no external mathematical dependency.
 m62	project	P63	https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137063523/job/151153168129	Book-level classification/counterexample audited in Lean with internal witness; no external mathematical dependency.
 m63	external	P64	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m64	external	P65	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m65	external	P66	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m66	external	P67	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m64	project	P65	../solved/P65-P67/README.md	Unified target-retract proof; Jordan (2012) separately credited.
+m65	project	P66	../solved/P65-P67/README.md	Unified target-retract proof; Jordan (2012) separately credited.
+m66	project	P67	../solved/P65-P67/README.md	Unified target-retract proof; Jordan (2012) separately credited.
 m67	project	P68	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P68/README.md	Negative for any proposed target; integrated P68 proof.
 m69	project	P70	../solved/P70/README.md	The book asks for sufficient conditions; the audited sufficient theorem supplies all three answers.
-m70	external	P71	https://www.sciencedirect.com/science/article/pii/S016686410900426X	Jordan (2010) gives a real-harmonic non-locally compact example; the project's sequential fan also answers this first clause. See the fast-scan P71 note.
+m70	project	P71	../solved/P71/README.md	Alternative proof via the sequential fan; Jordan (2010) separately credited.
 m71	project	P72	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m72	project	P73	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m73	project	P74	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P74/README.md	Sharp uniform target criterion for the implication, plus the anchored-domain criterion recorded as P74.
@@ -82,10 +82,10 @@ m1025	external	m1025	../solved/m1025/README.md	Affirmative in ZFC. L. Nguyen Van
 m1026	external	m1026	../solved/m1026/README.md	Affirmative in ZFC for every integer n >= 4 (in fact every positive n). L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 2.
 m1031	external	m1031	../solved/m1031/README.md	Affirmative in ZFC; Longyun Ding, On surjectively universal Polish groups (2012), Theorem 3.4 of arXiv:1109.2283; Polish open mapping theorem gives topological quotient groups.
 m1394	external	P1002	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m1395	external	P1003	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m1395	project	P1003	../solved/P1003/README.md	Alternative proof via P1004; Bell–Nagórko separately credited.
 m1396	project	P1004	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m1398	external	P1006	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m1399	external	P1007	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m1399	project	P1007	../solved/P1007/README.md	Alternative integer-metric proof for the coarse question; Sawicki separately credited.
 m1401	external	P1009	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m1403	project	P1011	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m1404	project	P1011	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.

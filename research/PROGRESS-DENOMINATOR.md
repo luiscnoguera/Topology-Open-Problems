@@ -25,8 +25,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 52 |
-| External, without project duplicates | 51 |
+| Project, including credited transfers and derived answers | 58 |
+| External only (no project answer counted) | 45 |
 | Not yet classified as resolved here | 1,510 |
 | Total numbered draft items | 1,613 |
 
@@ -35,12 +35,12 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 - [Chapter 1, draft Q15](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15) is m23, printed P24. [Split ladders](../solved/P24/README.md).
 - [Chapter 1, draft Q19](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=16) uses m27 for [P28](../solved/P28/README.md) and m28 for [P29](../solved/P29/README.md). The analytic corollary adds no item.
 - [Chapter 3, draft Q5–6](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=27): P58 → m57 and P59 → m58.
-- [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is credited to earlier literature; its alternative fan witness does not add a second count. P75 → m74 is external. P76 → m75 is counted once as a verified answer by sufficient domain conditions to Q16(1); no all-pairs classification is claimed.
+- [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is counted once under the project for its alternative fan proof; Jordan’s published answer remains listed separately. P75 → m74 is external. P76 → m75 is counted once as a verified answer by sufficient domain conditions to Q16(1); no all-pairs classification is claimed.
 - On the same draft page, the three clauses of Q17 are P79 → m78 (real harmonicity), P80 → m79 (real consonance), and P81 → m80 (real concordance). They are three distinct marginal items, even though the first proof reuses the other two.
 - P82 and P83 correspond to m81 and m82, respectively. Their chapter and wording, rather than the printed margin alone, fix this match.
 - P1004 is chapter 60, Q1.4, m1396. The equivariant-completion answer indexed as P995 matches m970, not draft marginal 995.
 
-The repository distinguishes new project arguments and transfers from prior answers. External entries include conditional or independence answers when that is the recorded scope; they are not all affirmative or negative ZFC theorems.
+The [both-proof index](DUAL-SOLUTIONS.md) records distinct project and published arguments. Both may appear in the visible indexes, but each marginal counts once, in the project category when a distinct project proof is included. External entries include conditional or independence answers when that is the recorded scope; they are not all affirmative or negative ZFC theorems.
 
 Chapter 1 Q5 is printed P6, draft m5. Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most).
 

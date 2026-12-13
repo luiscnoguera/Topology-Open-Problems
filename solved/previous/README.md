@@ -1,6 +1,8 @@
 # Solutions from the literature and independence results
 
-Previously published solutions are credited to their authors. The entries below follow their order of appearance in the book. The P54–P55 references credit the published counterexample used in the project's indexed transfer. The project reconstructions of P10, P11 and P22 are in [Our solutions](../ours/README.md), with their published dependencies credited there.
+Previously published solutions are credited to their authors. The [both-proof index](../../research/DUAL-SOLUTIONS.md) links distinct arguments in both catalogs. The entries below follow their order of appearance in the book. The P54–P55 references credit the published counterexample used in the project's indexed transfer. The project reconstructions of P10, P11 and P22 are in [Our solutions](../ours/README.md), with their published dependencies credited there.
+
+- [P4](https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf#page=9): Bennett–Byerly–Lutzer, Proposition 4.1 gives the cozero-divisibility characterization. [Project order criterion](../P4/README.md).
 
 - [P12–P14](../derived/RelationalCertificates/MonotoneCovering.md): three literature-based answers using Gruenhage (2008), Theorem 5.1. P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
 
@@ -22,7 +24,7 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [P65–P67 — trivial concordance](../P65-P67/README.md): three negative answers, published prior art Escardó–Lawson–Simpson (2004) and Jordan (2012), with the exact target-retract reconstruction. See handoff for formal boundary.
 
-- [P71](../P71/README.md): non-locally-compact real-harmonic example; see Jordan (2010) and the independent fan deduction.
+- [P71](../P71/README.md): non-locally-compact real-harmonic example, [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002). The project fan proof is listed separately.
 
 - [P75](../P75/README.md): affirmative, Jordan (2011); sourced to the published result, not counted as project work.
 
