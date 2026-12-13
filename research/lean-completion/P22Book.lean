@@ -31,7 +31,7 @@ theorem square_hereditarily_paracompact
   have hRm (p q : T × T) (h1 : q.1≤p.1) (h2 : q.2≤p.2) : R p⊆R q :=
     fun _ hx => ⟨hm _ _ h1 hx.1,hm _ _ h2 hx.2⟩
   let P (p : T × T) : Prop := ∃ i : I, R p ⊆ U i
-  let M : Set (T × T) := {p ∈ Minimal P | (R p).Nonempty}
+  let M : Set (T × T) := {p ∈ MinimalRectangles.Minimal P | (R p).Nonempty}
   have hM : Anti M := fun p hp q hq => minimal_anti P p hp.1 q hq.1
   have hcov (x : S) : ∃ p : M, x∈R p.val := by
     obtain ⟨i,hxi⟩ := mem_iUnion.mp (hcover.symm ▸ mem_univ x)
@@ -67,7 +67,7 @@ theorem square_hereditarily_paracompact
       intro q r he
       apply Subtype.ext
       apply Subtype.ext
-      exact congrArg Subtype.val he
+      exact congrArg (fun z : A => z.val) he
     letI : Countable B := hf.countable
     exact Set.to_countable B
   obtain ⟨V,hV,hVc,hVlf⟩ := locally_finite_of_shrunk_star_countable
