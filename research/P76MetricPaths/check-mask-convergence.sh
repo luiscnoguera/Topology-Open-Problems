@@ -17,7 +17,7 @@ python3 - "$tmp/mask.log" <<'PY'
 import pathlib,re,sys
 log=pathlib.Path(sys.argv[1]).read_text()
 assert "sorryAx" not in log
-names="mem_finiteMask finiteMask_clopen tail_clopen tail_mono tail_union sequential_masking sequential_activation core_regional_thinning sequential_consonant".split()
+names="mem_finiteMask finiteMask_clopen tail_clopen tail_mono tail_union sequential_masking recuts_converge regional_convergent_masks sequential_activation core_regional_thinning sequential_consonant".split()
 for name in names:
     label="P76MaskConvergence."+name
     m=re.search("'"+re.escape(label)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
