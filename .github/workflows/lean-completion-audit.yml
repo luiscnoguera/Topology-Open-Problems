@@ -1,0 +1,48 @@
+name: Lean completion audit
+on:
+  push:
+    branches: ['research/lean-completion-audit']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Clean independent replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .lake/build/lib/lean
+          lake env lean --version
+          git rev-parse HEAD
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean 2>&1 | tee /tmp/relational.log
+          for f in research/lean-completion/*Book.lean; do
+            lake env lean -DwarningAsError=true "$f" 2>&1 | tee -a /tmp/book.log
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s = Path('/tmp/book.log').read_text()
+          for name in ['LeanCompletion.P10_book','LeanCompletion.P11_book']:
+              assert name in s, name
+          for line in s.splitlines():
+              if 'depends on axioms:' in line:
+                  tail = line.split('depends on axioms:',1)[1].strip()
+                  assert tail.startswith('[') and tail.endswith(']'), line
+                  assert set(x.strip() for x in tail[1:-1].split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, line
+          assert 'sorryAx' not in s
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: completion-replay
+          path: /tmp/*.log
