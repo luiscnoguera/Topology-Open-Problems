@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 48 |
-| External, without project duplicates | 33 |
-| Not yet classified as resolved here | 1,532 |
+| External, without project duplicates | 38 |
+| Not yet classified as resolved here | 1,527 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -53,3 +53,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 60 draft p.655 Q3.9 is m1414. [Negative transfer](../solved/m1414/README.md) from van Douwen's countable regular crowded nodec space, with five Lean-audited steps; counted once as a project transfer, not as a new existence theorem.
 
 - Chapter 60 draft p.655 Q3.6 is m1411 (printed 1013), containing both AM and AD clauses. [One countable-group counterexample](../solved/m1411/README.md) answers both, counted once; credited transfer, not a new nodec existence theorem.
+
+- Chapter 44 draft p.439 Q6–8 are m1004–m1006; draft p.444 Q27–28 are m1025–m1026. Five distinct published answers, not the similarly numbered repository P1004/P1006. See [literature index](../solved/previous/README.md).

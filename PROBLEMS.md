@@ -484,3 +484,13 @@ The fixed-link intrinsic derivative inheritance lemma is false, not a remaining 
 
 ## P23 — 2026-12-12
 Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all dense Euclidean G-delta subsets of R with lower-limit topology. [Proof and audit](solved/P23/README.md), [exact candidate 4602b11](https://github.com/luiscnoguera/Topology-Open-Problems/commit/4602b114d5f021d6b2c3e72e8e104d123b14340b), [CI 48940947955](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955). Five real-coordinate theorems audited, standard axioms only; Cantor grids, compact split intervals, continuity and homeomorphism written. No priority or independent review claim. P24–P25 not resolved by this result.
+
+## Chapter 44 — verified external decisions (2026-12-13)
+
+| Draft marginal | Exact question | Answer | Primary theorem |
+|---|---|---|---|
+| [m1004](solved/m1004/README.md) | Ch. 44 Q6, draft p. 439: Divisibility of Iso(U) | Negative in ZFC: an isometry has no n-th root for any integer n > 1. | [Theorem 5.3](https://math.univ-lyon1.fr/~melleray/NoteBeerSheva3.pdf) |
+| [m1005](solved/m1005/README.md) | Ch. 44 Q7, draft p. 439: Generic minimal almost periodicity | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is minimally almost periodic. | [Theorems 1.4 and 6.3](https://arxiv.org/abs/1107.1698) |
+| [m1006](solved/m1006/README.md) | Ch. 44 Q8, draft p. 439: Generic extreme amenability | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. | [Theorems 1.4 and 6.3](https://arxiv.org/abs/1107.1698) |
+| [m1025](solved/m1025/README.md) | Ch. 44 Q27, draft p. 444: Oscillation stability of the Urysohn sphere | Affirmative in ZFC. | [Theorem 1](https://arxiv.org/abs/0710.2884) |
+| [m1026](solved/m1026/README.md) | Ch. 44 Q28, draft p. 444: Oscillation stability for finite integer distances | Affirmative in ZFC for every integer n >= 4 (in fact every positive n). | [Theorem 2](https://arxiv.org/abs/0710.2884) |

@@ -46,6 +46,16 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [m997](https://arxiv.org/abs/math/0606373), Ch. 43 Q7.7 — metrizable enveloping semigroups: Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book.
 
+- [m1004](../m1004/README.md), Ch. 44 Q6: Negative in ZFC: an isometry has no n-th root for any integer n > 1. J. Melleray, Some geometric and dynamical properties of the Urysohn space, Topology and its Applications 155 (2008), 1531–1560, Theorem 5.3.
+
+- [m1005](../m1005/README.md), Ch. 44 Q7: Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is minimally almost periodic. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3.
+
+- [m1006](../m1006/README.md), Ch. 44 Q8: Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3.
+
+- [m1025](../m1025/README.md), Ch. 44 Q27: Affirmative in ZFC. L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 1.
+
+- [m1026](../m1026/README.md), Ch. 44 Q28: Affirmative in ZFC for every integer n >= 4 (in fact every positive n). L. Nguyen Van Thé and N. W. Sauer, The Urysohn sphere is oscillation stable, Geometric and Functional Analysis 19 (2009), 536–557, Theorem 2.
+
 - [P1002](../P1002/README.md): Wu–Zhu–Radul (2022). Project reconstruction: Pending.
 
 - [P1003](../P1003/README.md): Bell–Nagórko (2018), earlier work by Satkiewicz. Project reconstruction: Complete Lean reconstruction.

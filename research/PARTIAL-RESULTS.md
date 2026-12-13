@@ -99,3 +99,5 @@ List it under the original problem, with its exact scope. Link its written proof
 [Two-route obstacles for P60 and P48; next Baire-one candidate](next-closures-20261213.md). Both remain unresolved here. P25 paused at `bd8d54e`. Completed entries: [m1407](../solved/m1407/README.md), external negative result, and [m1414](../solved/m1414/README.md), complete credited nodec-space transfer. Neither changes the scope of earlier results.
 
 - [Next closure pass](next-closures-20261213b.md): m1411 answered by countable-group embedding; P61 external theorem citation with proof caveat, m95 and m1412 pending exact bridges. P25 remains paused.
+
+- [Closure pass c](next-closures-20261213c.md): five published Urysohn-group/metric answers; m1412, P48, P1010, m95 and P60 remain unresolved here.
