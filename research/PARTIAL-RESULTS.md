@@ -136,3 +136,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass o](next-closures-20261213o.md): m1463 affirmative via uniform compact slices, audited; m1451 negative total-volume consequence of published theorems; remaining m1464–m1468 scope boundaries.
 
 - [m1458](M1458-FinitelyGenerated.md): only trivial group in the finitely generated case; full countable-group classification remains open here. [m1451 independent reconstruction](../solved/m1451/FiniteSeparation.md), two Lean kernels and one detector replay, no recount.
+
+- [Pass p](next-closures-20261213p.md): m1461 local finite trace criterion and canonical beta N parameter, written with independent audit pending; m1451 and m1463 preserved without recounting.
