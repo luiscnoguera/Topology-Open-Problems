@@ -278,4 +278,360 @@ theorem prime_consonant {E : Type u} (p : E) : Consonant (Prime E p) := by
     · intro G hG hsub
       exact hH.2.1 _ hFH G hG hsub
 
+
+abbrev Labels (I : Type u) := Prime (Option (ℕ × I)) none
+
+def infinity {I : Type u} : Labels I := none
+
+def tagged {I : Type u} (n : ℕ) (i : I) : Labels I := some (n,i)
+
+def block (I : Type u) (n : ℕ) : Set (Labels I) := range (tagged n)
+
+def row {I : Type u} (x : Labels I) : ℕ :=
+  match (show Option (ℕ × I) from x) with
+  | none => 0
+  | some a => a.1
+
+theorem infinity_not_block {I : Type u} (n : ℕ) :
+    (infinity : Labels I) ∉ block I n := by
+  rintro ⟨i,hi⟩
+  change some (n,i) = none at hi
+  exact Option.noConfusion hi
+
+theorem row_block {I : Type u} {n : ℕ} {b : Labels I} (hb : b ∈ block I n) :
+    row b = n := by
+  obtain ⟨i,rfl⟩ := hb
+  rfl
+
+theorem block_not_countable (I : Type u) [Uncountable I] (n : ℕ) :
+    ¬ (block I n).Countable := by
+  intro h
+  apply Set.not_countable_univ (α := I)
+  have hi : Function.Injective (tagged (I := I) n) := by
+    intro a b hab
+    exact congrArg Prod.snd (Option.some.inj hab)
+  have he : (tagged (I := I) n) ⁻¹' block I n = (univ : Set I) :=
+    eq_univ_of_forall (fun i => ⟨i,rfl⟩)
+  rw [← he]
+  exact h.preimage hi
+
+/-- Upper topology: at infinity only finitely many blocks may be missed
+beyond a countable exceptional set. -/
+def FineOpen {I : Type u} (W : Set (Labels I)) : Prop :=
+  infinity ∈ W → ∃ F : Finset ℕ, ∃ C : Set (Labels I), C.Countable ∧
+    ∀ n ∉ F, block I n ⊆ W ∪ C
+
+theorem fine_univ {I : Type u} : FineOpen (univ : Set (Labels I)) := by
+  intro _
+  exact ⟨∅,∅,countable_empty,fun _ _ => by simp⟩
+
+theorem fine_inter {I : Type u} {V W : Set (Labels I)}
+    (hV : FineOpen V) (hW : FineOpen W) : FineOpen (V ∩ W) := by
+  classical
+  intro hp
+  obtain ⟨F,C,hC,hFV⟩ := hV hp.1
+  obtain ⟨G,D,hD,hGW⟩ := hW hp.2
+  refine ⟨F ∪ G,C ∪ D,hC.union hD,?_⟩
+  intro n hn x hx
+  have hf : n ∉ F := fun h => hn (Finset.mem_union.mpr (Or.inl h))
+  have hg : n ∉ G := fun h => hn (Finset.mem_union.mpr (Or.inr h))
+  rcases hFV n hf hx with hv | hc
+  · rcases hGW n hg hx with hw | hd
+    · exact Or.inl ⟨hv,hw⟩
+    · exact Or.inr (Or.inr hd)
+  · exact Or.inr (Or.inl hc)
+
+theorem base_fine {I : Type u} {V : Set (Labels I)} (hV : IsOpen V) :
+    FineOpen V := by
+  intro hp
+  refine ⟨∅,Vᶜ,(prime_open none V).mp hV hp,?_⟩
+  intro n _ x _
+  by_cases hx : x ∈ V
+  · exact Or.inl hx
+  · exact Or.inr hx
+
+/-- The two layers have the same label, but a lower open membership
+forces upper open membership. -/
+def Layer (I : Type u) := Labels I × Bool
+
+def low {I : Type u} (b : Labels I) : Layer I := (b,false)
+def high {I : Type u} (b : Labels I) : Layer I := (b,true)
+def label {I : Type u} (y : Layer I) : Labels I := y.1
+
+instance layerTopology (I : Type u) : TopologicalSpace (Layer I) where
+  IsOpen O := IsOpen (low ⁻¹' O) ∧ FineOpen (high ⁻¹' O) ∧
+    low ⁻¹' O ⊆ high ⁻¹' O
+  isOpen_univ := ⟨isOpen_univ,fine_univ,subset_rfl⟩
+  isOpen_inter V W hV hW :=
+    ⟨hV.1.inter hW.1,fine_inter hV.2.1 hW.2.1,
+      fun x hx => ⟨hV.2.2 hx.1,hW.2.2 hx.2⟩⟩
+  isOpen_sUnion C hC := by
+    refine ⟨?_,?_,?_⟩
+    · have he : low ⁻¹' ⋃₀ C = ⋃ V : C, low ⁻¹' V.val := by
+        ext x
+        constructor
+        · intro hx
+          obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+          exact mem_iUnion.mpr ⟨⟨V,hV⟩,hxV⟩
+        · intro hx
+          obtain ⟨V,hxV⟩ := mem_iUnion.mp hx
+          exact mem_sUnion.mpr ⟨V.val,V.property,hxV⟩
+      rw [he]
+      exact isOpen_iUnion (fun V : C => (hC V.val V.property).1)
+    · intro hp
+      obtain ⟨V,hV,hpV⟩ := mem_sUnion.mp hp
+      obtain ⟨F,D,hD,hF⟩ := (hC V hV).2.1 hpV
+      refine ⟨F,D,hD,?_⟩
+      intro n hn x hx
+      rcases hF n hn hx with hxV | hxD
+      · exact Or.inl (mem_sUnion.mpr ⟨V,hV,hxV⟩)
+      · exact Or.inr hxD
+    · intro x hx
+      obtain ⟨V,hV,hxV⟩ := mem_sUnion.mp hx
+      exact mem_sUnion.mpr ⟨V,hV,(hC V hV).2.2 hxV⟩
+
+theorem label_low {I : Type u} : Function.RightInverse (@low I) label := fun _ => rfl
+
+theorem low_cont {I : Type u} : Continuous (@low I) :=
+  continuous_def.mpr (fun _ h => h.1)
+
+theorem label_cont {I : Type u} : Continuous (@label I) := by
+  apply continuous_def.mpr
+  intro V hV
+  exact ⟨hV,base_fine hV,subset_rfl⟩
+
+theorem layer_clopen {I : Type u} (C : Set (Layer I)) (hCo : IsOpen C)
+    (hCc : IsClosed C) : ∃ V : Set (Labels I), IsOpen V ∧ C = label ⁻¹' V := by
+  let V := low ⁻¹' C
+  refine ⟨V,hCo.1,?_⟩
+  have hrev : high ⁻¹' C ⊆ low ⁻¹' C := by
+    intro b hb
+    by_contra hn
+    exact ((hCc.isOpen_compl).2.2 hn) hb
+  ext y
+  rcases y with ⟨b,i⟩
+  cases i
+  · rfl
+  · exact ⟨fun h => hrev h,fun h => hCo.2.2 h⟩
+
+theorem layer_mask_tests (I : Type u) : ConstantClopenTests (Layer I) :=
+  section_clopen_tests label low label_cont low_cont label_low
+    (prime_consonant (none : Option (ℕ × I))) layer_clopen
+
+/-- Clopen separation from a finite set of labels, even at infinity. -/
+theorem finite_label_separation {I : Type u} (L : Set (Labels I)) (hL : L.Finite)
+    (b : Labels I) (hb : b ∉ L) :
+    ∃ V : Set (Labels I), IsOpen V ∧ IsClosed V ∧ L ⊆ V ∧ b ∉ V := by
+  by_cases hp : b = infinity
+  · refine ⟨L,?_,?_,subset_rfl,hb⟩
+    · exact (prime_open none L).mpr (fun h => (hb (hp.symm ▸ h)).elim)
+    · apply isOpen_compl_iff.mp
+      exact (prime_open none Lᶜ).mpr (fun _ => by simpa using hL.countable)
+  · refine ⟨{b}ᶜ,?_,?_,?_,by simp⟩
+    · exact (prime_open none _).mpr (fun _ => by simpa using countable_singleton b)
+    · apply isOpen_compl_iff.mp
+      rw [compl_compl]
+      exact (prime_open none _).mpr (fun h => (hp (mem_singleton_iff.mp h).symm).elim)
+    · intro x hx he
+      exact hb ((mem_singleton_iff.mp he) ▸ hx)
+
+theorem label_image_finite {I : Type u} (A : Set (Layer I)) (hA : IsCompact A) :
+    (label '' A).Finite :=
+  prime_compact_finite (none : Option (ℕ × I)) _ (hA.image label_cont)
+
+theorem finite_label_preimage {I : Type u} (L : Set (Labels I)) (hL : L.Finite) :
+    (label ⁻¹' L : Set (Layer I)).Finite := by
+  have he : (label ⁻¹' L : Set (Layer I)) = low '' L ∪ high '' L := by
+    ext y
+    rcases y with ⟨b,i⟩
+    cases i
+    · constructor
+      · intro h
+        exact Or.inl ⟨b,h,rfl⟩
+      · rintro (⟨x,hx,rfl⟩ | ⟨x,hx,he⟩)
+        · exact hx
+        · cases he
+    · constructor
+      · intro h
+        exact Or.inr ⟨b,h,rfl⟩
+      · rintro (⟨x,hx,he⟩ | ⟨x,hx,rfl⟩)
+        · cases he
+        · exact hx
+  rw [he]
+  exact (hL.image low).union (hL.image high)
+
+theorem hull_finite {I : Type u} (A : Set (Layer I)) (hA : IsCompact A) :
+    (Hull A).Finite := by
+  apply (finite_label_preimage (label '' A) (label_image_finite A hA)).subset
+  intro y hy
+  by_contra hn
+  obtain ⟨V,hVo,hVc,hsub,hbad⟩ :=
+    finite_label_separation (label '' A) (label_image_finite A hA) (label y) hn
+  have hm : Mask A (label ⁻¹' V) :=
+    ⟨hVo.preimage label_cont,hVc.preimage label_cont,
+      fun x hx => hsub ⟨x,hx,rfl⟩⟩
+  exact hbad (hy _ hm)
+
+theorem layer_traces (I : Type u) : TraceConsonant (Layer I) := by
+  intro A hA
+  letI : Finite (Hull A) := (hull_finite A hA).to_subtype
+  exact finite_consonant
+
+def upper (I : Type u) : Set (Layer I) := range high
+
+def Good (I : Type u) : Set (Set (Layer I)) :=
+  {O | IsOpen O ∧ high infinity ∈ O ∧
+    ∀ n : ℕ, ∃ b ∈ block I n, high b ∈ O}
+
+theorem upper_open (I : Type u) : IsOpen (upper I) := by
+  have hlow : low ⁻¹' upper I = ∅ := by
+    ext b
+    constructor
+    · rintro ⟨a,he⟩
+      cases he
+    · simp
+  have hhigh : high ⁻¹' upper I = univ := eq_univ_of_forall (fun b => ⟨b,rfl⟩)
+  exact ⟨by rw [hlow]; exact isOpen_empty,by rw [hhigh]; exact fine_univ,
+    by rw [hlow]; exact empty_subset _⟩
+
+theorem good_compact (I : Type u) [Uncountable I] : CompactFamily (Good I) := by
+  classical
+  refine ⟨fun O h => h.1,?_,?_⟩
+  · intro O hO V hV hOV
+    exact ⟨hV,hOV hO.2.1,fun n => by
+      obtain ⟨b,hb,hbo⟩ := hO.2.2 n
+      exact ⟨b,hb,hOV hbo⟩⟩
+  · intro C hC hUC
+    obtain ⟨O,hOC,hpO⟩ := mem_sUnion.mp hUC.2.1
+    obtain ⟨F,D,hD,hFD⟩ := (hC O hOC).2.1 hpO
+    have hex (n : F) : ∃ V ∈ C, ∃ b ∈ block I n.val, high b ∈ V := by
+      obtain ⟨b,hb,hbu⟩ := hUC.2.2 n.val
+      obtain ⟨V,hVC,hbV⟩ := mem_sUnion.mp hbu
+      exact ⟨V,hVC,b,hb,hbV⟩
+    choose V hVC hV using hex
+    let G : Finset (Set (Layer I)) := insert O (F.attach.image V)
+    have hGC (T : Set (Layer I)) (hT : T ∈ G) : T ∈ C := by
+      rcases Finset.mem_insert.mp hT with rfl | hT
+      · exact hOC
+      · obtain ⟨n,_,rfl⟩ := Finset.mem_image.mp hT
+        exact hVC n
+    refine ⟨G,hGC,isOpen_sUnion (fun T hT => hC T (hGC T hT)),?_,?_⟩
+    · exact mem_sUnion.mpr ⟨O,Finset.mem_insert_self _ _,hpO⟩
+    · intro n
+      by_cases hn : n ∈ F
+      · let k : F := ⟨n,hn⟩
+        obtain ⟨b,hb,hbV⟩ := hV k
+        exact ⟨b,hb,mem_sUnion.mpr ⟨V k,Finset.mem_insert_of_mem
+          (Finset.mem_image.mpr ⟨k,Finset.mem_attach _ _,rfl⟩),hbV⟩⟩
+      · have hex' : ∃ b ∈ block I n, b ∉ D := by
+          by_contra h
+          apply block_not_countable I n
+          apply hD.mono
+          intro b hb
+          by_contra hbd
+          exact h ⟨b,hb,hbd⟩
+        obtain ⟨b,hb,hbd⟩ := hex'
+        rcases hFD n hn hb with hbo | hbad
+        · exact ⟨b,hb,mem_sUnion.mpr ⟨O,Finset.mem_insert_self _ _,hbo⟩⟩
+        · exact (hbd hbad).elim
+
+theorem upper_good (I : Type u) [Uncountable I] : upper I ∈ Good I := by
+  haveI : Nonempty I := inferInstance
+  let i : I := Classical.choice (inferInstance : Nonempty I)
+  exact ⟨upper_open I,⟨infinity,rfl⟩,fun n =>
+    ⟨tagged n i,⟨i,rfl⟩,⟨tagged n i,rfl⟩⟩⟩
+
+def omitBlock (I : Type u) (n : ℕ) : Set (Layer I) := high '' (block I n)ᶜ
+
+theorem omit_open (I : Type u) (n : ℕ) : IsOpen (omitBlock I n) := by
+  have hl : low ⁻¹' omitBlock I n = ∅ := by
+    ext b
+    constructor
+    · rintro ⟨a,_,he⟩
+      cases he
+    · simp
+  have hh : high ⁻¹' omitBlock I n = (block I n)ᶜ := by
+    ext b
+    constructor
+    · rintro ⟨a,ha,he⟩
+      have hab : a = b := congrArg label he
+      exact hab ▸ ha
+    · intro hb
+      exact ⟨b,hb,rfl⟩
+  refine ⟨by rw [hl]; exact isOpen_empty,?_,by rw [hl]; exact empty_subset _⟩
+  rw [hh]
+  intro _
+  refine ⟨{n},∅,countable_empty,?_⟩
+  intro m hm b hb
+  apply Or.inl
+  intro hbad
+  exact hm (Finset.mem_singleton.mpr ((row_block hb).symm.trans (row_block hbad)))
+
+theorem omit_bad (I : Type u) (n : ℕ) : omitBlock I n ∉ Good I := by
+  intro h
+  obtain ⟨b,hb,a,ha,he⟩ := h.2.2 n
+  have hab : a = b := congrArg label he
+  exact ha (hab.symm ▸ hb)
+
+theorem no_generator (I : Type u) [Uncountable I] :
+    ¬ ∃ K : Set (Layer I), IsCompact K ∧ K ⊆ upper I ∧
+      ∀ G : Set (Layer I), IsOpen G → K ⊆ G → G ∈ Good I := by
+  rintro ⟨K,hK,hKU,hgen⟩
+  obtain ⟨n,hn⟩ := ((label_image_finite K hK).image row).exists_not_mem
+  have hsub : K ⊆ omitBlock I n := by
+    intro y hy
+    obtain ⟨b,rfl⟩ := hKU hy
+    refine ⟨b,?_,rfl⟩
+    intro hb
+    exact hn ⟨b,⟨high b,hy,rfl⟩,row_block hb⟩
+  exact omit_bad I n (hgen _ (omit_open I n) hsub)
+
+/-- No compact A, not even a different choice of A, can activate the core. -/
+theorem all_cores_fail (I : Type u) [Uncountable I]
+    (A : Set (Layer I)) (hA : IsCompact A) :
+    upper I ∉ Core (Good I) A := by
+  intro h
+  exact no_generator I (trace_recover (Good I) (good_compact I)
+    A (upper I) h (layer_traces I A hA))
+
+theorem layer_not_consonant (I : Type u) [Uncountable I] : ¬ Consonant (Layer I) :=
+  fun h => no_generator I (h (Good I) (good_compact I) (upper I) (upper_good I))
+
+/-- Discrete two-point target. -/
+def Two := Bool
+instance : TopologicalSpace Two := ⊥
+instance : DiscreteTopology Two := ⟨rfl⟩
+
+theorem layer_two_consonant (I : Type u) :
+    coTopology (Layer I) Two = isTopology (Layer I) Two := by
+  apply (clopen_tests_iff (true : Two) (false : Two) {true}
+    (isOpen_discrete _) (by simp) (by simp)
+    (fun f hf W _ => (isClosed_discrete W).preimage hf)).mpr
+  exact layer_mask_tests I
+
+/-- Explicit ZFC instance: powerset of N is uncountable. -/
+theorem counterexample :
+    ∃ (Y : Type) (_t : TopologicalSpace Y),
+      @coTopology Y Two _t inferInstance = @isTopology Y Two _t inferInstance ∧
+      @TraceConsonant Y _t ∧ ¬ @Consonant Y _t := by
+  exact ⟨Layer (Set ℕ),inferInstance,layer_two_consonant _,
+    layer_traces _,layer_not_consonant _⟩
+
+#print axioms section_clopen_tests
+#print axioms finite_consonant
+#print axioms prime_compact_finite
+#print axioms prime_consonant
+#print axioms block_not_countable
+#print axioms layer_clopen
+#print axioms layer_mask_tests
+#print axioms hull_finite
+#print axioms layer_traces
+#print axioms good_compact
+#print axioms upper_good
+#print axioms no_generator
+#print axioms all_cores_fail
+#print axioms layer_not_consonant
+#print axioms layer_two_consonant
+#print axioms counterexample
+
 end P76TraceCounterexample
