@@ -9,10 +9,9 @@ log=report["stdout"]+"\n"+report["stderr"]
 names=["removeMaskClosed","removeMaskOpen","removeInvisible"]
 blocks=[]
 replayed=[]
-for name in names:
-    match=re.search(r"Try this: exact\s+([\s\S]*?)\n'"+name+r"' (?:depends on axioms: (\[[^\n]*\])|does not depend on any axioms)",log)
-    if not match or "sorryAx" in (match.group(2) or ""): continue
-    term=match.group(1)
+for match in re.finditer(r"Try this: exact\s+([\s\S]*?)\n'([A-Za-z]+)' (?:depends on axioms: (\[[^\n]*\])|does not depend on any axioms)",log):
+    term,name,axioms=match.groups()
+    if name not in names or "sorryAx" in (axioms or ""): continue
     if "error:" in term or "Try this:" in term or re.search(r"\b(?:sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b",term): continue
     header=re.search(r"theorem "+name+r"\s[\s\S]*? := by\n",source).group(0)
     blocks.append(header+"  exact "+term.replace("\n","\n  ")+"\n#print axioms "+name)

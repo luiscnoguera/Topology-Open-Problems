@@ -143,7 +143,7 @@ theorem core_trace (H : Set (Set X)) (hH : CompactFamily H)
     refine ⟨hR.1,?_⟩
     intro C hC
     have hmask : Mask A (C \ D) :=
-      ⟨hC.1.inter hDc.isOpen_compl,hC.2.1.inter hDo.isClosed_compl,
+      ⟨IsOpen.sdiff hC.1 hDc,IsClosed.sdiff hC.2.1 hDo,
         fun x hx => ⟨hC.2.2 hx,hDa x hx⟩⟩
     have hm := (core_le H A hR.2).2 (C \ D) hmask
     apply hH.2.1 _ hm _ (hR.1.inter hC.1)
@@ -192,7 +192,8 @@ theorem traceFamily_compact (J : Set (Set X)) (hJ : CompactFamily J)
     have hy : y ∈ j ⁻¹' V := hxV
     have hyO : y ∈ O := heV ▸ hy
     have hyP := hOP hyO
-    exact he.symm ▸ hyP
+    change y ∈ (Subtype.val : S → X) ⁻¹' G
+    rwa [he]
   · intro C hC hmem
     let Q : Set (Set X) := {G | IsOpen G ∧ j ⁻¹' G ∈ C}
     have hQ (G : Set X) (hG : G ∈ Q) : IsOpen G := hG.1
@@ -206,7 +207,9 @@ theorem traceFamily_compact (J : Set (Set X)) (hJ : CompactFamily J)
         obtain ⟨O,hO,hxO⟩ := mem_sUnion.mp hx
         obtain ⟨G,hG,heG⟩ := isOpen_induced_iff.mp (hC O hO)
         have hGC : j ⁻¹' G ∈ C := heG.symm ▸ hO
-        exact mem_sUnion.mpr ⟨G,⟨hG,hGC⟩,heG.symm ▸ hxO⟩
+        have hxG : x ∈ (Subtype.val : S → X) ⁻¹' G := by
+          rwa [heG]
+        exact mem_sUnion.mpr ⟨G,⟨hG,hGC⟩,hxG⟩
     have hQJ : ⋃₀ Q ∈ J := (trace_exact J S hs _ (isOpen_sUnion hQ)).mp (he.symm ▸ hmem)
     obtain ⟨F,hF,hFJ⟩ := hJ.2.2 Q hQ hQJ
     let E : Finset (Set S) := F.image (fun G => j ⁻¹' G)
