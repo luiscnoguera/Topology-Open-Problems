@@ -27,7 +27,8 @@ theorem square_hereditarily_paracompact
   have hRo (p : T × T) : IsOpen (R p) :=
     ((ho p.1).prod (ho p.2)).preimage continuous_subtype_val
   have hRc (p : T × T) : IsClosed (R p) :=
-    ((hc p.1).prod (hc p.2)).preimage continuous_subtype_val
+    Topology.IsInducing.isClosed_preimage inducing_subtype_val (C p.1 ×ˢ C p.2)
+      (IsClosed.prod (hc p.1) (hc p.2))
   have hRm (p q : T × T) (h1 : q.1≤p.1) (h2 : q.2≤p.2) : R p⊆R q :=
     fun _ hx => ⟨hm _ _ h1 hx.1,hm _ _ h2 hx.2⟩
   let P (p : T × T) : Prop := ∃ i : I, R p ⊆ U i
