@@ -653,3 +653,17 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 - [m295](solved/m295/README.md) — Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group.
 - [m296](solved/m296/README.md) — Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model.
 - [m298](solved/m298/README.md) — Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests.
+
+## Compact traces and Banach spaces
+
+- [m167](solved/m167/README.md) — Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions.
+- [m188](solved/m188/README.md) — Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction.
+- [m1140](solved/m1140/README.md) — Ch. 50 Q7.1. Yes by Pfitzner’s boundary theorem.
+- [m1141](solved/m1141/README.md) — Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors.
+- [m1142](solved/m1142/README.md) — Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation.
+- [m1143](solved/m1143/README.md) — Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions.
+- [m1152](solved/m1152/README.md) — Ch. 52 Q5(a). Yes consistently, by Brech–Koszmider in the Cohen model.
+- [m1153](solved/m1153/README.md) — Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider.
+- [m1154](solved/m1154/README.md) — Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
+- [m1155](solved/m1155/README.md) — Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets.
+- [m1161](solved/m1161/README.md) — Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern.

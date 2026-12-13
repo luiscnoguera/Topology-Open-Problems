@@ -60,6 +60,8 @@
 | [m141](../m141/README.md) | Negative: finite-valued USC image of an LΣ(≤ω) compactum need not belong to LΣ(≤ω) | [Two Lean kernels and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904); written geometry and credited Avilés–Krupski dependency. |
 | [m142](../m142/README.md) | Negative: compact metrizable-valued USC images; the same three-point counterexample | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m144](../m144/README.md) | Affirmative upward absoluteness via finite closed cores and well-founded trees; dense metrizability corollary | [Two Lean kernels and one focused detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217); forcing argument written. |
+| [m167](../m167/README.md) | Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions. | Written |
+| [m188](../m188/README.md) | Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction. | [Written + Lean lemma](../../research/Compact-trace-audit.md) |
 | [m229](../m229/README.md) | Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers. | Written |
 | [m239](../m239/README.md) | Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. | [Written + Lean core](../../research/Selection-audit.md) |
 | [m240](../m240/README.md) | Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. | [Written + Lean core](../../research/Selection-audit.md) |
@@ -69,6 +71,11 @@
 | [m298](../m298/README.md) | Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. | Written |
 | [m300](../m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. | Written |
 | [m421](../m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. | [Lean core](../m421/Blocks.lean) |
+| [m1141](../m1141/README.md) | Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors. | Written |
+| [m1142](../m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. | [Written + Lean lemma](../../research/Compact-trace-audit.md) |
+| [m1143](../m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. | [Written + Lean lemma](../../research/Compact-trace-audit.md) |
+| [m1155](../m1155/README.md) | Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets. | [Written + Lean lemma](../../research/Compact-trace-audit.md) |
+| [m1161](../m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. | [Written + Lean lemma](../../research/Compact-trace-audit.md) |
 | [m1411](../m1411/README.md) | Negative in ZFC for both AM and AD, one countable abelian group; credited van Douwen input | [Four Lean declarations, replay job](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |
 | [m1407](../m1407/README.md) | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. | [Existing audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943) |
 | [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |

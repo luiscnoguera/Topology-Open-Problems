@@ -162,3 +162,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [P25 / m24](P25-FiniteWalks.md) · Finite walks with uniform alternation bounds recover a connected order directly. Simultaneous bounds under elementary projections remain open.
 
 - [Chapter 9 m245 and m270](Selection-audit.md) · CH obstruction to Borel additivity and negative answers to the five τ-source clauses only. Both marginals remain pending.
+
+- [Scope checks](Compact-trace-audit.md) · m168 without regularity and the unrestricted tactic problems m204–m206 remain in the queue. P25 still requires simultaneous alternation bounds.

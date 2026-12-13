@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 93 project resolutions, 59 external-only decisions, and 1,461 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 100 project resolutions, 63 external-only decisions, and 1,450 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -74,6 +74,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m141](solved/m141/README.md) — Ch. 6 Q13, finite-valued USC images | Negative in ZFC via the three-point quotient of Avilés–Krupski's compactum. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m142](solved/m142/README.md) — Ch. 6 Q14, compact metrizable-valued USC images | Negative in ZFC by the same counterexample; shared written proof and audited kernels. |
 | [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
+| [m167](solved/m167/README.md) | Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions. |
+| [m188](solved/m188/README.md) | Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction. |
 | [m229](solved/m229/README.md) | Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers. |
 | [m239](solved/m239/README.md) | Ch. 9 Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. |
 | [m240](solved/m240/README.md) | Ch. 9 Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. |
@@ -83,6 +85,11 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m298](solved/m298/README.md) | Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. |
 | [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
+| [m1141](solved/m1141/README.md) | Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors. |
+| [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
+| [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |
+| [m1155](solved/m1155/README.md) | Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets. |
+| [m1161](solved/m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
@@ -171,6 +178,10 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1031](solved/m1031/README.md) — Ch. 44 Q33, co-universal Polish group | Affirmative in ZFC; Ding (2012), Theorem 3.4 of arXiv:1109.2283. |
 | [P1002](solved/P1002/README.md) — realization of ordinals | Affirmative, Wu–Zhu–Radul (2022) |
 | [P1009](solved/P1009/README.md) — pseudometric extension | Negative, Repovš–Zarichnyi (2012) |
+| [m1140](solved/m1140/README.md) | Ch. 50 Q7.1. Yes by Pfitzner’s boundary theorem. |
+| [m1152](solved/m1152/README.md) | Ch. 52 Q5(a). Yes consistently, by Brech–Koszmider in the Cohen model. |
+| [m1153](solved/m1153/README.md) | Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider. |
+| [m1154](solved/m1154/README.md) | Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem. |
 | [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
 | [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
 | [m1447](solved/m1447/README.md) — Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |

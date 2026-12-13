@@ -35,3 +35,9 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - [m298](../solved/m298/README.md). Brendle's CH theorem and Miller's perfect-tree proof provide the set-level antecedent. Our rectangle selection controls all bounded integer expressions jointly. The book itself points to the weaker open consequence of m231. No priority claim.
 
 - [m229](../solved/m229/README.md). Brendle under CH and the classical small-cardinal argument in Miller imply the literal book answer. We prove the simultaneous subgroup strengthening using m298. Miller Question 5 requests a larger cardinality when CH fails.
+
+### Compact traces
+
+- [m1141](../solved/m1141/README.md). Mykhaylyuk and Pol give the binary counterexample. Our regular-open lifts show that both factors can be extremally disconnected.
+- [m1161](../solved/m1161/README.md). Koszmider and Shelah prove the result even for weaker hypotheses. We preserve infinitely many whole terms of an arbitrary prescribed antichain inside every signed pattern.
+- [m188](../solved/m188/README.md) uses Chapter 8 Theorem 19 as input to the hyperspace, power and incidence tests. The published equivalence is credited as a dependency.

@@ -978,3 +978,7 @@ m299, m300, m421, m423 and m505 are in the ledger. The last is explicitly answer
 From 52889b1e1ac9d031674f6917b3a73c42c9f4e77a. [Audit and limits](research/Selection-audit.md). Use m239 for an open γ pair with a coordinate escape map, m227 for the published Borel example, m295 for closed subgroup traces and m298 for simultaneous Borel tests on integer words. In m298 the perfect rectangles must handle several variables, including the possibility of equal generators via coefficient collection. The construction proves existence, leaving preservation for arbitrary Borel γ-sets (m238) open here. Do not infer m245 from open-cover additivity or count m270 from part (2) alone.
 
 [m229](solved/m229/README.md) asks for uncountable size. MA gives an ℵ₁-sized subgroup example using m298 at CH and the direct σ-centered selector otherwise. Keep the continuum-size variant separate.
+
+## Compact traces and Banach spaces · 2026-12-13
+
+From f1584a17f742da29b39abe6a7feb6183e58e6d1b. [Evidence and limits](research/Compact-trace-audit.md). Reuse m1142 for compact pointwise closures via finite incompatibility of open cuts, m1143 for lifting Baire maps to the Stone space of regular opens, and m1155 for families of finite lists that can vary with the test set. Do not replace the lists by one sequence of atomic measures. In m1161 the signed patterns contain infinitely many entire terms of any prescribed disjoint sequence. m1152 and m1153 share a model. m1154 requires a different nonuniversality theorem.

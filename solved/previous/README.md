@@ -83,6 +83,10 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
 
+- [m1140](../m1140/README.md) — Ch. 50 Q7.1. Yes by Pfitzner’s boundary theorem.
+- [m1152](../m1152/README.md) — Ch. 52 Q5(a). Yes consistently, by Brech–Koszmider in the Cohen model.
+- [m1153](../m1153/README.md) — Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider.
+- [m1154](../m1154/README.md) — Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
 - [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
 - [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
 - [m1447](../m1447/README.md), Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets: Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.
