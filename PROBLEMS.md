@@ -522,3 +522,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | Marginal | Exact question | Answer | Proof |
 |---|---|---|---|
 | m1591 | Ch. 68 Q11, draft p.728, regular open compact image of an aleph-zero space | Negative in ZFC, even finite-to-one between countable regular zero-dimensional spaces | [Written counterexample and Lean kernel](solved/m1591/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49153458457) |
+
+## Chapter 68 — m1593
+
+| Marginal | Exact question | Answer | Proof |
+|---|---|---|---|
+| m1593 | Ch. 68 Q13, draft p.729, regular k-space with sigma-CF quasi-base | Affirmative in ZFC: sequential diagonal recovery and classical metrization | [Proof and Lean kernel](solved/m1593/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49154089306/job/151207454199) |

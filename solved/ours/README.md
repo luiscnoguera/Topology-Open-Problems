@@ -50,6 +50,7 @@
 | [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |
 | [m1585](../m1585/README.md) | Negative in ZFC via compact exhaustion and diagonal selection; classical source theorem credited | [Three Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544) |
 | [m1591](../m1591/README.md) | Negative in ZFC; open finite-to-one regular countable image without countable k-network | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49153458457) |
+| [m1593](../m1593/README.md) | Affirmative in ZFC, regular k-space with sigma-CF quasi-base is metrizable | [Six Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49154089306/job/151207454199) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 

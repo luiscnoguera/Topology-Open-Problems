@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 50 |
+| Project, including credited transfers and derived answers | 51 |
 | External, without project duplicates | 46 |
-| Not yet classified as resolved here | 1,517 |
+| Not yet classified as resolved here | 1,516 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -65,3 +65,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 44 draft p.444 Q33 is m1031. Ding's published existence theorem for surjectively universal Polish groups settles this marginal, counted once externally.
 
 - Chapter 68 draft p.728 Q11 is m1591. [Negative answer](../solved/m1591/README.md) by finite-fibre thickening and branch diagonal; counted once as a project answer with five audited kernel lemmas.
+
+- Chapter 68 draft p.729 Q13 is m1593. [Affirmative answer](../solved/m1593/README.md), six audited diagonal recovery lemmas and credited classical metrization; counted once as project transfer.
