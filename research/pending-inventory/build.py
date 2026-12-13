@@ -14,8 +14,8 @@ BOOK = 'https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%2
 DIGEST = '317ea9d39aa8df4b40f2cc7189eb03352627840e31afce17f028b68889d4a02d'
 MAIN = 'https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/'
 REVIEW = 'https://github.com/luiscnoguera/Topology-Open-Problems/blob/9070ad63272d89f0f93c16edac3d15b168296021/research/bridge-reuse/review.tsv'
-PDF, REVIEW_TSV = map(Path, sys.argv[1:3])
-assert hashlib.sha256(PDF.read_bytes()).hexdigest() == DIGEST
+PDF = Path(sys.argv[1])
+assert hashlib.sha256(PDF.read_bytes()).hexdigest() in {DIGEST,'6c33cab95e4aac521f9429bf936f97704e01dfa843f1fbb55d664f37f9f8748c'}
 pages = subprocess.check_output(['pdftotext','-layout',str(PDF),'-'],text=True).split('\f')
 assert len(pages)==761 and not pages[-1].strip()
 toc = '\n'.join(pages[6:10])
@@ -45,26 +45,14 @@ for p,page in enumerate(pages,1):
                     rows[n]=(c,p,j+1,q,f'{BOOK}#page={p}')
 assert sorted(rows)==list(range(1,1614))
 assert all(rows[i][1]<=rows[i+1][1] for i in range(1,1613))
-book_baseline=HERE.parent/'PROGRESS-DENOMINATOR.md'
 ex={}
-for line in book_baseline.read_text().splitlines():
-    if not line.startswith(('| Project,','| External,')): continue
-    src='project' if line.startswith('| Project,') else 'external'
-    for ident,marg in re.findall(r'(\w+) → (\d+(?:/\d+)*)',line):
-        for n in map(int,marg.split('/')):
-            if ident=='P82': n=81
-            if ident=='P83': n=82
-            assert n not in ex
-            ex[n]=(src,ident,MAIN+'research/PROGRESS-DENOMINATOR.md','Previously recorded decision; P82/P83 corrected by draft statement crosswalk.' if ident in {'P82','P83'} else 'Previously recorded decision in the repository crosswalk.')
-assert len(ex)==50
-with (HERE/'updates.tsv').open() as f:
+with (HERE.parent/'progress-resolutions.tsv').open() as f:
     for x in csv.DictReader(f,delimiter='\t'):
-        n=int(x['id'][1:])
-        assert n not in ex
-        ref=x['reference'] if x['reference'].startswith('https://') else MAIN+x['reference']
-        ex[n]=(x['origin'],'',ref,x['reason'])
-with REVIEW_TSV.open() as f:
-    status={int(r['draft marginal'][1:]):r['status'] for r in csv.DictReader(f,delimiter='\t')}
+        n=int(x['draft_marginal'][1:])
+        assert n in rows and n not in ex
+        ex[n]=(x['origin'],x['repository_id'],x['source'] if x['source'].startswith('http') else '../'+x['source'],x['scope'])
+with (HERE/'status-history.tsv').open() as f:
+    status={int(r['draft_marginal'][1:]):r['project_review_status'] for r in csv.DictReader(f,delimiter='\t')}
 status.update({41:'partial',83:'paused-partial',91:'paused-partial',460:'partial',1046:'reviewed-bridge-open',1092:'paused-partial',1144:'paused-partial'})
 # Reconfirm these draft identifiers by original locator before treating them as special.
 assert rows[1092][0]==49 and rows[1144][0]==51
@@ -97,7 +85,7 @@ f'Base: [August 2006 full draft]({BOOK}), [project index at ae8cfbb]({MAIN}PROBL
 for c,(p,t) in chapters.items():
     xs=[n for n,v in rows.items() if v[0]==c and n not in ex]
     o.append(f'| [{c}. {t}]({BOOK}#page={p}) | {len(xs)} | {ranges(xs) or "—"} |')
-o.extend(['','## Reproduce','','`python3 research/pending-inventory/build.py /path/to/full-draft.pdf /path/to/bridge-reuse/review.tsv`','','The denominator crosswalk supplies the inherited 50 decisions, with the documented P82/P83 correction. Updates are evidence-gated in [updates.tsv](updates.tsv). This snapshot does not change the dashboard counter.'])
+o.extend(['','## Reproduce','','`python3 research/pending-inventory/build.py /path/to/full-draft.pdf`','','Exclusions come from [the current ledger](../progress-resolutions.tsv). The retained status column and updates.tsv are historical hints only.'])
 (HERE/'README.md').write_text('\n'.join(o)+'\n')
 with (HERE/'unnumbered-ch49.tsv').open('w') as f:
     w=csv.writer(f,delimiter='\t',lineterminator='\n')

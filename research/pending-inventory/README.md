@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,548 numbered items retained out of 1,613**. Removed 31 recorded project items and 34 recorded externally answered items without double counting.
+**1,475 numbered items retained out of 1,613**. Removed 84 recorded project items and 54 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -14,19 +14,19 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 
 | Chapter | Retained | Draft marginals retained |
 |---|---:|---|
-| [1. Selected ordered space problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=13) | 12 | m1–m8, m20, m23–m24, m27 |
+| [1. Selected ordered space problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=13) | 7 | m1–m2, m6–m8, m20, m24 |
 | [2. Problems on star-covering properties](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19) | 17 | m32–m33, m35–m47, m49–m50 |
-| [3. Function space topologies](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=25) | 11 | m57–m60, m68–m69, m74–m75, m78–m80 |
+| [3. Function space topologies](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=25) | 3 | m59–m60, m68 |
 | [4. Spaces and mappings: special networks](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=33) | 23 | m83–m99, m102–m107 |
-| [5. Extension problems of real-valued continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | 21 | m108–m128 |
-| [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 18 | m129–m146 |
-| [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 33 | m147–m179 |
+| [5. Extension problems of real-valued continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | 18 | m108–m115, m119–m128 |
+| [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 7 | m135–m138, m140, m145–m146 |
+| [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 31 | m147–m176, m178 |
 | [8. Topological games and Ramsey theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=71) | 33 | m180–m212 |
-| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 99 | m213–m301, m303–m312 |
+| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 94 | m213–m217, m219–m229, m232–m233, m236–m301, m303–m312 |
 | [10. Introduction: Twenty problems in set-theoretic topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=121) | 0 | — |
 | [11. Thin-tall spaces and cardinal sequences](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=125) | 6 | m313–m318 |
 | [12. Sequential order](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=135) | 6 | m319–m324 |
-| [13. On D-Spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=139) | 10 | m325–m334 |
+| [13. On D-Spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=139) | 9 | m325–m333 |
 | [14. The fourth head of βN](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=145) | 7 | m335–m341 |
 | [15. Are stratifiable spaces M1 ?](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=153) | 10 | m342–m351 |
 | [16. Perfect compacta and basis problems in topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=161) | 18 | m352–m369 |
@@ -57,7 +57,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 65 | m871–m875, m877–m936 |
 | [42. Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=415) | 25 | m937–m961 |
 | [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 35 | m962–m969, m971–m996, m998 |
-| [44. Forty-plus annotated questions about large topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=447) | 45 | m999–m1043 |
+| [44. Forty-plus annotated questions about large topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=447) | 39 | m999–m1003, m1007–m1024, m1027–m1030, m1032–m1043 |
 | [45. Minimal flows](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=461) | 10 | m1044–m1053 |
 | [46. The dynamics of tiling spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=471) | 16 | m1054–m1069 |
 | [47. Open problems in complex dynamics and “complex” topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=477) | 8 | m1070–m1077 |
@@ -73,20 +73,20 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [57. Classical dimension theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=631) | 25 | m1315–m1339 |
 | [58. Questions on weakly infinite-dimensional spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=643) | 35 | m1340–m1374 |
 | [59. Some problems in the dimension theory of compacta](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=653) | 18 | m1375–m1392 |
-| [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 29 | m1393, m1397, m1400, m1402, m1407–m1409, m1411–m1432 |
+| [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 26 | m1393, m1397, m1400, m1402, m1408–m1409, m1412–m1413, m1415–m1432 |
 | [61. Problems from the Bizerte–Sfax–Tunis Seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=673) | 9 | m1433–m1441 |
-| [62. Cantor set problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=679) | 17 | m1442–m1458 |
-| [63. Problems from the Galway Topology Colloquium](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=683) | 37 | m1459–m1495 |
+| [62. Cantor set problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=679) | 6 | m1442–m1444, m1449–m1450, m1458 |
+| [63. Problems from the Galway Topology Colloquium](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=683) | 29 | m1459–m1460, m1462, m1465–m1473, m1475, m1477–m1479, m1481–m1484, m1486–m1487, m1489–m1495 |
 | [64. The lattice of quasi-uniformities](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=695) | 7 | m1496–m1502 |
 | [65. Topology in North Bay: some problems in continuum theory, dimension theory and selections](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=701) | 27 | m1503–m1529 |
 | [66. Moscow questions on topological algebra](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=715) | 41 | m1530–m1570 |
 | [67. Some problems from George Mason University](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=731) | 9 | m1571–m1579 |
-| [68. Some problems on generalized metrizable spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=735) | 12 | m1580–m1582, m1585–m1593 |
-| [69. Problems from the Madrid Department of Geometry and Topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=741) | 13 | m1594–m1606 |
+| [68. Some problems on generalized metrizable spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=735) | 7 | m1580–m1582, m1587–m1589, m1592 |
+| [69. Problems from the Madrid Department of Geometry and Topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=741) | 8 | m1594–m1596, m1598–m1602 |
 | [70. Cardinal sequences and universal spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=747) | 7 | m1607–m1613 |
 
 ## Reproduce
 
-`python3 research/pending-inventory/build.py /path/to/full-draft.pdf /path/to/bridge-reuse/review.tsv`
+`python3 research/pending-inventory/build.py /path/to/full-draft.pdf`
 
-The denominator crosswalk supplies the inherited 50 decisions, with the documented P82/P83 correction. Updates are evidence-gated in [updates.tsv](updates.tsv). This snapshot does not change the dashboard counter.
+Exclusions come from [the current ledger](../progress-resolutions.tsv). The retained status column and updates.tsv are historical hints only.
