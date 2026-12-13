@@ -91,7 +91,7 @@ def Schroeder2009 : Prop :=
   ∃ t : TopologicalSpace C(ℕ → ℕ,ℕ),
     (∀ B : Set C(ℕ → ℕ,ℕ), t.IsOpen Bᶜ ↔
       ∀ f : C(ℕ → ℕ,ℕ), ∀ g : ℕ → C(ℕ → ℕ,ℕ),
-        (∀ n, g n∈B) → Tendsto g atTop (𝓝 f) → f∈B) ∧
+        (∀ n, g n∈B) → Tendsto g atTop (@nhds C(ℕ → ℕ,ℕ) ContinuousMap.compactOpen f) → f∈B) ∧
     ¬ @RegularSpace C(ℕ → ℕ,ℕ) t
 
 theorem baire_splitting_nonregular (h : Schroeder2009) :
