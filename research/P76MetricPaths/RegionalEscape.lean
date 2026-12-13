@@ -95,9 +95,11 @@ def running (E : ℕ → Set X) : ℕ → Set X
   | 0 => ∅
   | n+1 => running E n ∪ E n
 
+omit [TopologicalSpace X] in
 theorem running_mono (E : ℕ → Set X) : Monotone (running E) :=
   monotone_nat_of_le_succ (fun _ => subset_union_left)
 
+omit [TopologicalSpace X] in
 theorem running_contains (E : ℕ → Set X) (n : ℕ) : E n ⊆ running E (n+1) :=
   subset_union_right
 
@@ -279,6 +281,7 @@ theorem shrink_test [RegularSpace X] (H : Set (Set X)) (hH : CompactFamily H)
       exact mem_sUnion.mpr ⟨V,⟨hV.2,hcl⟩,hV.1⟩
   obtain ⟨T,hTC,hTH⟩ := hH.2.2 C (fun _ h => h.1) (hUnion.symm ▸ hU)
   refine ⟨⋃₀ (↑T : Set (Set X)),hTH,?_⟩
+  clear hTH
   induction T using Finset.induction_on with
   | empty => simp
   | @insert V T hVT ih =>
