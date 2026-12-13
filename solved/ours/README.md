@@ -86,6 +86,9 @@
 [Equality of extension constants, P1010 / Repovš–Zarichnyi Question 5.1](../derived/P1010Equality/README.md): negative, lambda=1 < Lambda=15/14, Lean verified. The original book question's general comparison remains unresolved. Independent review pending.
 
 | [m1597](../m1597/README.md) | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. | Written; no Lean claim. |
+| [m1603](../m1603/README.md) | Q10. Both movable and nonmovable Hausdorff limits occur with the same homotopy types, by attaching lifted arcs. | Written proof · Lean kernel |
+| [m1605](../m1605/README.md) | Q12. Negative. A Boolean group can have a discontinuous character although every strict refinement makes all characters continuous. | Written proof · Lean kernel |
+| [m1606](../m1606/README.md) | Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces. | Written proof · Lean kernel |
 
 ### Complete variants of questions (not counted as full numbered resolutions)
 

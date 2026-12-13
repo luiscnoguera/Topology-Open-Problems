@@ -624,7 +624,10 @@ Exact unrestricted minimum five; exact countably infinite bottleneck number thre
 ## Chapter 69 — exact literature answers
 
 - [m1597](solved/m1597/README.md), Q4 — Fixed point indices of planar continuous maps: Negative by project direct polar-map counterexample; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
+- [m1603](solved/m1603/README.md) — Q10. Both movable and nonmovable Hausdorff limits occur with the same homotopy types, by attaching lifted arcs.
 - [m1604](solved/m1604/README.md), Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
+- [m1605](solved/m1605/README.md) — Q12. Negative. A Boolean group can have a discontinuous character although every strict refinement makes all characters continuous.
+- [m1606](solved/m1606/README.md) — Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces.
 
 
 ## Proof attribution correction

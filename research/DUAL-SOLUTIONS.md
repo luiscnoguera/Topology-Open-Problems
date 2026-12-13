@@ -17,3 +17,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 | m53–m54 (P54–P55) | [Project sequentialization bridge](../solved/P54-P55/README.md). | [Schröder (2009)](https://doi.org/10.1017/S0960129509990065), published nonregularity. |
 
 A dependency alone is not a separate answer. In P54–P55 Schröder supplies the counterexample and the project proves its transfer to the book topology. Both contributions are credited without calling them independent counterexamples. Recompiling the published argument in Lean does not on its own establish a distinct proof.
+
+### m1605 · Chapter 69 Q12
+
+[Project proof](../solved/m1605/README.md) by open kernels and a prescribed dual hyperplane. The general existence theorem already appears in Chasco–Martín-Peinador–Tarieladze (1999), Proposition 1.14 and Remark 5, and yields the negative answer on taking any initial example with a discontinuous character. No claim that they stated the later question.

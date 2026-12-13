@@ -1,0 +1,20 @@
+id	topic	pdf_page	use
+Ch10-P1	Efimov	121	Cross-check chapter 18; do not count it twice.
+Ch10-P2	Sequential order	121	Cross-check chapter 12.
+Ch10-P3	Perfectly normal compact spaces	121	Cross-check chapter 16.
+Ch10-P4	Three-element basis problem	121	Cross-check chapter 16 and draft marginal m353.
+Ch10-P5	Cellularity of homogeneous compacta	121	Cross-check chapter 21.
+Ch10-P6	Convergent sequences in homogeneous compacta	122	Cross-check chapter 21.
+Ch10-P7	Normal linearly Lindelöf spaces	122	Cross-check chapter 26.
+Ch10-P8	Small Dowker space	122	Cross-check chapter 27.
+Ch10-P10	Extremally disconnected groups	122	Keep the exact ZFC question separate from conditional examples.
+Ch10-P11	Extremally disconnected images of N*	122	Cross-check chapter 24.
+Ch10-P12	Homeomorphism of remainders	122	Cross-check chapter 24.
+Ch10-P13	Scarborough–Stone	122	Cross-check chapter 29.
+Ch10-P14	Lindelöf D-space problem	122	Cross-check chapter 13.
+Ch10-P15	Ceder stratifiability question	122	Cross-check chapter 15.
+Ch10-P16	Nyikos countable compactness question	122	Cross-check chapter 25.
+Ch10-P17	Small diagonal	122	Keep the compact Hausdorff scope distinct from ordered-space special cases.
+Ch10-P18	Weak selection and weak orderability	122	Cross-check chapter 17.
+Ch10-P19	Completely separable MAD families	122	Cross-check chapter 19.
+Ch10-P20	Michael product problem	122	Cross-check any consistency or ZFC answer against the literal question.

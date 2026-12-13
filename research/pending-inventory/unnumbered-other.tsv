@@ -1,0 +1,15 @@
+id	pdf_page	locator	scope
+Ch17-Q1	171	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=171	Broad selection question introducing the chapter; use numbered variants for exact research goals.
+Ch17-Q13	177	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=177	Clopen pi-base under the stated selection hypothesis.
+Ch18-P5	191	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=191	c-set question preceding the weaker numbered 2-set question m398.
+Ch18-P7	191	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=191	Maximal elements of nowhere-dense sets in the stated order.
+Ch24-P1-prime	217	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=217	Boolean-algebra variant of m427; separate only in foundational scope stated there.
+Ch25-P1-prime	228	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=228	Consistency variant about omega-boundedness.
+Ch28-P7-prime	255	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=255	Covering-tree refinement of Problem 7; prime is flattened by PDF text extraction.
+Ch38-Q4	374	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=374	Left-to-right uniform discreteness in functionally balanced groups.
+Ch51-Appendix-P1	571	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=571	Open-ended application program, not a single yes/no conjecture.
+Ch51-Appendix-P2	571	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=571	Open-ended PDE application question.
+Ch51-Appendix-P3	571	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=571	Open-ended ODE application question.
+Ch56-Q3.6	613	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=613	Absorption in the stated universal ANR group class.
+Ch56-Q3.7	613	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=613	Absorption or manifold question for the stated metrizable group class.
+Ch63-Q4.1	691	https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=691	Open-ended request about a compatible choice of topology for continuity.

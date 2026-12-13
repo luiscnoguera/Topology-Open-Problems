@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 81 |
+| Project, including credited transfers and derived answers | 84 |
 | External only (no project answer counted) | 54 |
-| Not yet classified as resolved here | 1,478 |
+| Not yet classified as resolved here | 1,475 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -102,3 +102,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 69 m1597 and m1604: published complete classifications, including source exceptions to periodicity in m1597 and the finite-group convention in m1604. Count each once; m1597 is now project for its direct counterexample, m1604 remains external.
 
 - Attribution correction: m29, m1398, m1407, m1451, m1597 transferred to project. 81 project / 54 external-only / 1478 unclassified; 135 distinct marginal decisions unchanged. See [review](PROOF-ATTRIBUTION-REVIEW.md).
+
+- Chapter 69 Q10, Q12 and Q13 (m1603, m1605 and m1606) bring the ledger to 84 project + 54 external = 138 distinct, with 1,475 [remaining](pending-inventory/remaining.tsv). The current download has SHA-256 6c33cab95e4aac521f9429bf936f97704e01dfa843f1fbb55d664f37f9f8748c. The index builder accepts both snapshots.

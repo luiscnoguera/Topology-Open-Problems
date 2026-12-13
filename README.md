@@ -6,9 +6,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 81 project resolutions, 54 external-only decisions, and 1,478 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 84 project resolutions, 54 external-only decisions, and 1,475 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
-<sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
+<sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
 ## Our solutions
 
@@ -92,8 +92,10 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). |
 | [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). |
 | [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). |
-
 | [m1597](solved/m1597/README.md) — fixed point indices | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. |
+| [m1603](solved/m1603/README.md) | Q10. Both movable and nonmovable Hausdorff limits occur with the same homotopy types, by attaching lifted arcs. Written proof with Lean kernel. |
+| [m1605](solved/m1605/README.md) | Q12. Negative. A Boolean group can have a discontinuous character although every strict refinement makes all characters continuous. Written proof with Lean kernel. |
+| [m1606](solved/m1606/README.md) | Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces. Written proof with Lean kernel. |
 
 ### Exact project answers to individual clauses (not counted as full numbered resolutions)
 

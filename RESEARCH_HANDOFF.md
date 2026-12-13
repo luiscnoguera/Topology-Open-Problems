@@ -958,3 +958,9 @@ Run bash solved/P77-P78/check.sh with the pinned Mathlib checkout. The independe
 ## Owner's proof attribution rule
 
 Classification is by mathematical proof contribution, not by first publication. The current indices and ledger supersede historical classification entries. [Proof attribution review](research/PROOF-ATTRIBUTION-REVIEW.md). No new theorem priority is claimed by reclassification.
+
+## Chapter 69 · Madrid recovery
+
+Luis Noguera. Base 4f7827e84d35828df611b82fc13f052d4ee5599d. Q10, Q12 and Q13 are written project proofs. See [audit record](research/Madrid-audit.md). For m1603 use the height coordinate to keep the net path embedded, then ANR extension to recover a genuine retract. For m1605 Remark 5 covers arbitrary compatible topologies. For m1606 keep both failure trees. The [queue](research/pending-inventory/README.md) is now generated from the ledger. Rebuild after any change. P25 stays paused.
+
+Do not infer m1602 from m1603. Attaching arcs preserves homotopy types and supplies neither a domination between consecutive members nor an infinite strict chain. Even a sequence of pairwise different dominated types does not provide these arrows.
