@@ -72,11 +72,21 @@ Identify a,b iff f(a)=f(b) and h(a)=h(b). The classes are compact by (C1), and t
 
 For the adversarial example, take h=p with horizontal finite-prefix codes on X. Noncompact fibers are discrete in their horizontal root coordinate with finite vertical multiplicities, so the compact recovery condition holds. Compact fibers have a single code. In general a selection of such coordinates remains to be constructed. Section 2 shows why replacing compact recovery by injectivity on the countable fibers is too strong.
 
+### Equivalent local budget test on compact subsets
+
+Let K be a nonempty compact metric space and h:K→Z continuous with Z Hausdorff. The image h[K] is countable if and only if every nonempty closed L⊂K has a nonempty relatively open subset on which h is constant. For the forward implication, apply Baire to L and the countably many closed point preimages. For the reverse implication, an uncountable h[K] is compact metrizable (as a Hausdorff continuous image of a compact metric space), so it contains a nonempty perfect compact P. Take a minimal closed L⊂h^(-1)(P) mapping onto P, using Zorn's lemma: the intersection of a decreasing chain of closed surjective subsets still meets each point preimage by compactness. If a nonempty relatively open O⊂L has constant image z, then the proper compact subset L\O maps onto a closed subset of P containing P\{z}. Since P has no isolated points, that image is all of P, contradicting minimality. This establishes the claimed equivalence. It is an alternative to the binary splitting-tree criterion and explains exactly what local stabilization must mean. It does not construct such coordinates from the mixed hypotheses.
+
 ## 4. Audit boundary and exact open step
 
-P84CoordinateRecovery.lean states the proposed stratum assertion and the actual compatible compact relation assertion as propositions (not theorems), and contains a proof candidate for closed coordinate saturation. No theorem claiming an unconditional solution is asserted.
+P84CoordinateRecovery.lean states the proposed stratum assertion and the actual compatible compact relation assertion as propositions (not existence theorems). It contains the direct saturation proof and its integrated conditional perfect-factor and second-countable metrization theorems. P84BaireBudget.lean formalizes the generic vertical Baire argument for constant sections. The concrete infinite gadget construction, Kuratowski–Ulam obstruction, numerical multiplicity bound and local budget equivalence above remain written arguments.
 
-Local environment checks: command -v lean and command -v lake returned no path; Node is present, but git ls-remote failed because github.com could not be resolved. The repository was read through the GitHub connector. The detector guide's pinned revision is 16f177aeb6c95e46960547de080a3ec3c0bcb098. No detector run or local independent Lean replay occurred. The mathematical results in this manuscript are written proofs, not kernel-certified declarations.
+Local environment checks: command -v lean and command -v lake returned no path; git ls-remote failed because github.com could not be resolved. Accordingly the branch-scoped .github/workflows/p84-coordinate-audit.yml uses GitHub Actions for real Lean and detector executions. The detector is pinned to 16f177aeb6c95e46960547de080a3ec3c0bcb098 in its own detached worktree; Lean 4.19.0 and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b were verified in the logs.
+
+* Run [49054381903](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49054381903), SHA 1b8ad3765b588a2de2dc64c64c8f319551a6b7ab: independent replay of closed_coordinate_saturation succeeded, with warnings as errors and exactly propext, Classical.choice and Quot.sound.
+* Run [49054743268](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49054743268), SHA fa5774b6f3ae4d54e8e188c79e921788099275e2: integrated declarations printed their standard axiom reports, but verification failed because of unused section variables in coordinateCollapse_eq_iff. The correction is commit 5d46c944c4445aeb55319743801aa19431e38ecc; do not count the failed run as a certificate.
+* In that same run the detector executed the exact mixed-fiber relation goal using bridge_discover and --frontier-report with no proposed relation or answer lemma. The frozen input is P84CoordinateSelectionGoal.lean. Actual detector result: exit 1, classification abstention, routes [], budget=false; no candidate term survived. Its elaborator diagnostic mentions sorryAx because the goal failed, which is explicitly rejected as a certificate. No .olean from that open goal is used or imported. The report is preserved in [artifact 16651221268](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49054743268/artifacts/16651221268). The proposed compact Zorn-subset rule did not unify with the desired setoid; this is not a mathematical impossibility result or a minimal missing premise. The local budget test above uses the compact minimal-surjection idea only where its hypotheses are actually satisfied.
+
+The branch workflow audits all four coordinate declarations and the two Baire budget declarations on the checked-out SHA; consult the final run and its log for the exact certificate status.
 
 Replay from a repository checkout using its pinned toolchain:
     export P84_BUILD="$(mktemp -d)"
@@ -84,8 +94,9 @@ Replay from a repository checkout using its pinned toolchain:
       export LEAN_PATH="$P84_BUILD:$LEAN_PATH"
       lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84CompactCapture.olean" research/P84/P84CompactCapture.lean &&
       lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84TransitiveContact.olean" research/P84/P84TransitiveContact.lean &&
-      lean --root=research/P84 -DwarningAsError=true research/P84/P84CoordinateRecovery.lean
+      lean --root=research/P84 -DwarningAsError=true research/P84/P84CoordinateRecovery.lean &&
+      lean --root=research/P84 -DwarningAsError=true research/P84/P84BaireBudget.lean
     '
-Inspect printed axioms; no sorryAx or extra axioms accepted. The exact input for a future detector attempt is the coordinate-selection goal, not another replay of the already certified transitive-contact theorem.
+Inspect printed axioms; no sorryAx or extra axioms accepted. The detector input remains the coordinate-selection goal, not another replay of the already certified transitive-contact theorem.
 
 **Remaining bridge:** construct a continuous coordinate (or a more general compact-class equivalence) with compact recovery on every countable noncompact fiber and countably many codes on every compact fiber, permitting unbounded merging on the countable fibers, from the mixed closed-map hypotheses alone. Neither the automatic transitive-stratum route nor singleton-preserving cuts can deliver it in full generality. No new claim about the unrestricted original P84 is made.
