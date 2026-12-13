@@ -35,10 +35,44 @@ jobs:
           python - <<'PY'
           import re
           text = open("p84-axioms.log").read()
-          name = "P84CoordinateRecovery.closed_coordinate_saturation"
-          match = re.search(r"'" + re.escape(name) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
-          assert match, f"Missing axiom report for {name}"
-          assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}
+          for suffix in ("closed_coordinate_saturation", "coordinateCollapse_eq_iff", "coordinate_perfect_factor", "coordinate_metrizable_factor_of_secondCountable"):
+              name = "P84CoordinateRecovery." + suffix
+              match = re.search(r"'" + re.escape(name) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+              assert match, f"Missing axiom report for {name}"
+              assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}, match.group(0)
           assert "sorryAx" not in text
-          print("P84 coordinate saturation: replay and axiom allowlist passed.")
+          print("P84 coordinate factor: all four named declarations replayed and axiom-audited.")
           PY
+  detector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run frozen goal in detached detector worktree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          GOAL="$(realpath research/P84/P84CoordinateSelectionGoal.lean)"
+          git fetch --no-tags origin 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          git worktree add --detach ../topology-bridge 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          cd ../topology-bridge
+          test "$(git rev-parse HEAD)" = 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          git rev-parse HEAD
+          lake exe cache get
+          lake env lean --version
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report "$GOAL" > "$GITHUB_WORKSPACE/p84-frontier.json"
+          code=$?
+          set -e
+          echo "DETECTOR_EXIT=$code"
+          cat "$GITHUB_WORKSPACE/p84-frontier.json"
+          test -s "$GITHUB_WORKSPACE/p84-frontier.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p84-coordinate-frontier
+          path: p84-frontier.json
