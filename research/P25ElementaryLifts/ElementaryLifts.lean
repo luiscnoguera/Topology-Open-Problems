@@ -27,6 +27,7 @@ theorem protected_pair [T2Space X] (q : X → Y)
     (x y : X) (hxy : x ≠ y) (he : q x = q y) :
     ∃ P Q : Set X, IsOpen P ∧ IsOpen Q ∧ x ∈ P ∧ y ∈ Q ∧
       ∀ a ∈ P, ∀ b ∈ Q, q a = q b → q a = q x := by
+  classical
   obtain ⟨U,V,hU,hV,hx,hy,hd⟩ := t2_separation hxy
   have hx' := hH.1 x U hU hx
   have hy' := hH.1 y V hV hy
@@ -35,15 +36,17 @@ theorem protected_pair [T2Space X] (q : X → Y)
   by_contra hn
   obtain ⟨p,W,hWo,hp,hdis,hcover⟩ := ha (q x) (q a) hn
   have hxW : x ∉ W := fun h => Set.disjoint_left.mp hdis h (by simp)
-  have hyW : y ∉ W := fun h => Set.disjoint_left.mp hdis h (by simpa [he])
+  have hyW : y ∉ W := fun h => Set.disjoint_left.mp hdis h (mem_singleton_iff.mpr he.symm)
   have hap : a ∈ H p W := hcover (by simp)
   have hbp : b ∈ H p W := hcover (by simp [hab])
   have hpU : p ∈ U := by
-    by_contra hpU
-    exact Set.disjoint_left.mp (hH.2 x p U W hU hWo hx hp hxW hpU) haP hap
+    by_cases h : p ∈ U
+    · exact h
+    · exact False.elim (Set.disjoint_left.mp (hH.2 x p U W hU hWo hx hp hxW h) haP hap)
   have hpV : p ∈ V := by
-    by_contra hpV
-    exact Set.disjoint_left.mp (hH.2 y p V W hV hWo hy hp hyW hpV) hbQ hbp
+    by_cases h : p ∈ V
+    · exact h
+    · exact False.elim (Set.disjoint_left.mp (hH.2 y p V W hV hWo hy hp hyW h) hbQ hbp)
   exact Set.disjoint_left.mp hd hpU hpV
 
 /-- Compactness of the equal-label relation turns local protection into
@@ -112,6 +115,7 @@ theorem fully_closed_factor [CompactSpace X] [T2Space Y]
 
 /-- One protected visit per label: all other visits use a continuous
 section. Fully closedness makes large insertions locally finite at cuts. -/
+omit [TopologicalSpace Y] in
 theorem one_visit_control (q : X → Y) (hf : FullyClosed q)
     {L : Type*} [TopologicalSpace L] [T1Space L]
     (f : L → Y) (s : Y → X) (hs : Continuous (s ∘ f))
