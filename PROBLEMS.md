@@ -562,3 +562,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 |---|---|---|---|
 | m177 | Ch. 7 Q26 first clause: extraresolvable but not maximally resolvable | Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv). | [Scope and primary source](solved/m177/README.md) |
 | m179 | Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. | [Scope and primary source](solved/m179/README.md) |
+
+## Chapter 5 — countable product extension
+
+| Marginal | Exact scope | Answer |
+|---|---|---|
+| [m117](solved/m117/README.md) | Draft p. 38, Q9. Finite initial subproducts are C-embedded and the full subproduct is U^ω-embedded. | Affirmative in ZFC: the full subproduct is C-embedded. Written proof and two independently audited Lean estimates. |

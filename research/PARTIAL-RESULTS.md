@@ -125,4 +125,4 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass j](next-closures-20261213j.md): m135–m138 precise remaining obligations; m141 and m142 closed with a shared audited kernel; m144 written upward absoluteness argument on a separate research branch, not counted pending audit.
 
 
-- [2026-12-13 pass k](next-closures-20261213k.md): external closures m177 and m179; m168 and m178 scope boundaries; chapter 5 m117 proof candidate, not counted.
+- [2026-12-13 pass k](next-closures-20261213k.md): external closures m177 and m179; m168 and m178 scope boundaries; [m117](../solved/m117/README.md) subsequently audited and integrated as an affirmative answer.

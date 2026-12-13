@@ -1,0 +1,6 @@
+Independent Lean replay
+Verified source commit: b835c713f4a091afcffb0b86cb1145afce73abf8
+Mathlib: c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean: 4.19.0; warnings as errors; exit 0.
+'DominatedCylinder.badIndexExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominatedCylinder.convexError' depends on axioms: [propext, Classical.choice, Quot.sound]
