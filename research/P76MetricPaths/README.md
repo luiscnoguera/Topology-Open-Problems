@@ -52,3 +52,19 @@ Conversely, if a distinguishing path exists, reverse it if necessary and compose
 ## Verification status
 
 The written argument is complete relative to the published Q dissonance theorem. The Lean source is a candidate, not a compiled certificate. The current execution container has Node but neither Lean nor Lake; git ls-remote failed DNS resolution for github.com. The GitHub connector does permit branch writes. No detector run, no search result and no new axiom audit is claimed. See the probe and replay instructions in this directory. The existing imported theorems retain their previous audit status.
+
+## Individual-domain consequence
+
+For every nonempty path-connected completely regular domain Y, the implication in P76 holds exactly when Y is consonant or Z admits a distinguishing path. This follows in both directions without the rational-line input: if Z admits such a path use path_domain_detector; otherwise the singleton-evaluation argument applies to Y itself, so Y is always Z-harmonic and the implication is equivalent to consonance of Y. The same equivalence applies to P74's implication on this family. In particular if Y is a path-connected metrizable dissonant space, its detecting targets are exactly those described above. The empty domain is consonant, so the equivalence extends to it. This is an exact fixed-pair classification on a new domain family; outside complete regularity and path connectedness the general P76 question remains.
+
+## Reproduction commands
+
+In the configured research checkout, run:
+
+    bash research/P76MetricPaths/check.sh
+
+In a separate checkout of detector commit 16f177aeb6c95e46960547de080a3ec3c0bcb098, with its pinned Mathlib cache:
+
+    node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/research/P76MetricPaths/Probe.lean
+
+The probe tests compact image transport in the retract argument. The handwritten candidate uses IsCompact.image; it is not a detector-discovered term. The commands are provided for reproduction, not reported as executed.
