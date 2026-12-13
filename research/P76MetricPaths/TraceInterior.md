@@ -46,7 +46,7 @@ Use the following familiar topological property, stated explicitly to avoid rely
     (M) The intersection map O(Y)_Scott × O(Y)_Scott → O(Y)_Scott
         is jointly continuous at (U,Y) for every open U.
 
-Full joint Scott continuity of intersection suffices. Also Scott topology commuting with the binary ordered-lattice product suffices: intersection is monotone and preserves directed joins on the ordered product (a shared index dominates the two indices for each point), hence Scott-continuous there. No regularity is used. Literature: Jordan–Mynard, Core compactness and diagonality in spaces of open sets (https://doi.org/10.4995/agt.2011.1648 or journal page https://polipapers.upv.es/index.php/AGT/article/view/1648); Dolecki–Mynard, When is the Isbell topology a group topology? (https://arxiv.org/abs/1002.2886). We explicitly require (M), not merely separate Scott continuity or an unqualified equivalence with infraconsonance in every separation class.
+Full joint Scott continuity of intersection suffices. Also Scott topology commuting with the binary ordered-lattice product suffices: intersection is monotone and preserves directed joins on the ordered product (a shared index dominates the two indices for each point), hence Scott-continuous there. No regularity is used. Literature: Jordan–Mynard, Core compactness and diagonality in spaces of open sets (journal page https://polipapers.upv.es/index.php/AGT/article/view/1648); Dolecki–Mynard, When is the Isbell topology a group topology? (https://arxiv.org/abs/1002.2886). We explicitly require (M), not merely separate Scott continuity or an unqualified equivalence with infraconsonance in every separation class.
 
 Let H,U be the original test. By (M) choose compact families J0,M0 with U∈J0, Y∈M0, and V∩O∈H whenever V∈J0 and O∈M0.
 
@@ -73,6 +73,53 @@ A more precise mask-only form replaces (M) and C_Z by joint continuity at (U,Y) 
 
 where Clop(Y)_k is identified with C_k(Y,2) via characteristic functions. At Y the neighbourhood basis is exactly {C clopen:A⊆C} for compact A: negative tests at the constant 1 are vacuous. Thus this mixed continuity is equivalent to existence of a compact A with U∈J_A for each H,U. It follows from (M)+C_2 (or C_Z for nonindiscrete Z) by the preceding construction. Conversely it implies C_2 by the exact constant-clopen criterion, and with (T) implies C(Y). Necessity of mixed continuity follows from a compact generator at V∩C, in particular at (U,Y). This gives the sharper exact two-obligation factorization C(Y) iff mixed continuity at (U,Y) for all U AND (T), without any target hypothesis. For an indiscrete Z (including empty), C_Z(Y) is automatic, so it cannot activate the mask step; the fixed-target implication then is C(Y) itself. For general nonindiscrete Z this is a sufficient route using just its binary masks, not a claim that all its observations factor through q.
 
+### 3.1 Initial topology of compact-code traces: an exact structural equivalence
+
+For each compact A let r_A:O(Y)→O(S_A) be the trace restriction. It is Scott-continuous because it preserves arbitrary unions and inclusion. Let tau_tr be the initial topology on O(Y) induced by all r_A into their Scott spaces. Then tau_tr⊆sigma_Y, with no assumption on Y.
+
+**Proposition.** The following are equivalent:
+
+(i) mixed masking continuity at all (U,Y);
+(ii) for each H,U∈H there is compact A with U∈J_A;
+(iii) tau_tr=sigma_Y.
+
+The equivalence of (i) and (ii) was proved above from the neighbourhood basis of Clop(Y)_k at Y. For (ii)⇒(iii), J_A is a trace pullback of a Scott-open family on S_A by §2, contains U, and lies in H. For (iii)⇒(ii), choose a finite intersection of inverse images of Scott-open trace families containing U and contained in H. If their compact labels are A_1,...,A_n, use A=union_i A_i (the empty union is allowed). Each S_{A_i}⊆S_A, since S_A=q^{-1}q[A]=union_i S_{A_i}; restrictions O(S_A)→O(S_{A_i}) are Scott-continuous. The finite intersection thus equals the pullback J of one Scott-open family on S_A. It contains U and is contained in H. Because every mask C⊇A contains S_A, membership in J survives intersection with C. Hence J⊆P_A and U∈J_A.
+
+This also identifies J_A as the LARGEST Scott-open family contained in H which is saturated under restriction to S_A. Indeed any such J⊆H satisfies J⊆P_A by trace equality after masking, hence J⊆J_A. The reverse is section 2. No compact generator was used in proving the equivalences (i)-(iii).
+
+Consequently the exact decomposition C(Y) iff (tau_tr=sigma_Y) AND (T) expresses the obstruction in terms of an initial topology of independently defined restriction maps and consonance on the original closed traces. Under C_Z, (M) supplies the first factor. This is not a definition of a recoverable trace in terms of the desired K. The first factor is a compatibility property of an inverse system of open-set lattices, while the second concerns ordinary topology on its closed subspaces.
+
+### 3.2 Return to the fixed general target: replace the binary mask algebra
+
+The finite-removal argument actually works for a family F_A of open masks containing A, provided:
+
+* Y∈F_A and F_A is downward directed under inclusion;
+* for every x outside S_A=intersection F_A, there is an open neighbourhood E of x and a member C∈F_A disjoint from E.
+
+These are elementary independent conditions on masks; the second implies S_A closed. The clopen masks have both. For a finite selection of off-trace neighbourhoods E_i, each has an avoiding mask C_i. The union D of the E_i need not be closed or clopen. Given any mask C, choose a SINGLE smaller mask C' contained in C∩C_1∩...∩C_n by directedness. Then (R∪D)∩C'=R∩C'⊆R∩C. This replaces the C\D identity in §2. The rest (translation of Scott families, trace saturation, trace family, compact generator) is identical. In particular (M) activates the interior whenever C_Z supplies A and F_A consists of preimages under maps equal to p on A for the fixed target open D.
+
+There is a concrete target-dependent construction, not defined by recoverability. Fix p∈D⊆Z open with some r∉D. Suppose Z has continuous maps mu:Z×Z→Z and eta:Z→Z satisfying
+
+    mu(p,p)=p, mu^{-1}(D)⊆D×D,
+    eta(p)=p, closure_Z(eta^{-1}D)⊆D.
+
+For each compact A⊆Y take ALL masks
+
+    F_A={g^{-1}(D): g:Y→Z continuous, g|A=p}.
+
+The constant p gives Y. For two such masks use mu(g,h) to get a common refinement. For a mask g^{-1}D, the mask (eta∘g)^{-1}D has closure in g^{-1}D: continuity implies closure_Y(g^{-1}(eta^{-1}D))⊆g^{-1}(closure_Z(eta^{-1}D)). Therefore each outside point of the intersection has an open neighbourhood disjoint from a mask. Write S^Z_A for this closed hull, which retains all the inner topology of the points that the target cannot remove.
+
+The constant_observation lemma of DirectObservation, applied to M0 at Y, supplies a compact A such that ALL F_A lie in M0. Therefore the same activation by (M), interior reconstruction, and closed-heredity argument prove the exact target-sensitive decomposition
+
+    C(Y) iff C_Z(Y) AND (M) AND
+         [for every compact A⊆Y, S^Z_A is consonant].
+
+Both directions hold without any separation premise on Y. This is sufficient for the P76 implication under the two structural domain factors. For Z without these operations, the binary subfamily of masks (p on a clopen, r off it) is still available for every nonindiscrete Z, giving (3).
+
+Examples of gates: Z=discrete 2 with p=1,D={1}, mu=min and eta=id; Z=R with p=1,D=(1/2,∞), mu=min, eta(t)=2t−1; Z=[0,1] with D=(1/2,1], mu=min and eta(t)=max(0,2t−1). In the last two examples the hull is A on a completely regular Hausdorff Y (a compact A is closed and every outside point can be separated by a continuous scalar equal to 1 on A and 0 at the point). Since every binary mask also belongs to F_A, S^Z_A⊆S^2_A, so the new trace criterion can be strictly easier than the binary one: on the known connected dissonant metrizable spine, a singleton has S^R_A=A but S^2_A=Y. This is a control for information loss, not a claim that the spine satisfies M or C_R. The classical real-target theorem is stronger on completely regular domains and remains the preferred proof there.
+
+The general mask-family lemma and these gates are written proofs in this session, not claimed formalized by the clopen candidate.
+
 ## 4. Dual obstruction: what can and cannot be directed
 
 Suppose H,U has no compact generator and C_Z(Y) holds. Let B_U consist of bad opens contained in U. Each compact K⊆U lies in a member of B_U (intersect a bad open containing K with U). B_U is lower and closed under directed unions. It cannot be directed, nor can it contain a directed subfamily cofinal for all compact tests: the singleton tests imply the union is U, so directed closure would make U bad. This pinpoints the false inference in trying to direct all original failures.
@@ -90,6 +137,8 @@ Concrete diagnostic: take the compact convergent sequence Y={0}∪{1/n:n≥1}, A
 ## 5. Controls and scope
 
 Clopen-base domains: S is the saturation of A for the original topology, hence compact (any open cover of S covers A, and a finite union covering A covers S). So (T) is automatic, even non-T0. The earlier clopen detector yields C(Y) under C_Z(Y), hence (M). Locally compact domains and the earlier perfect-cut, label-first and CE results yield (M)+(T) whenever their hypotheses and C_Z(Y) hold, by necessity in (3). We are not claiming that (M)+(T) follows unconditionally from each earlier domain premise without the target antecedent.
+
+Noncircularity of (M)+(T) without C_Z: Francis Jordan constructed a completely regular countable infraconsonant nonconsonant space with exactly one nonisolated point (Topology Appl. 158 (2011), 1695–1698, https://doi.org/10.1016/j.topol.2011.05.035). Such a T1 prime space has a clopen basis, hence (T) holds by compact saturation; (M) follows from the known equivalence of infraconsonance with joint Scott intersection for completely regular spaces (Jordan–Mynard, Core compactness and diagonality, Theorem 3.1 in the published paper). Thus (M)+(T) do not imply C(Y) by themselves. The new factorization correctly excludes C_2(Y) here. This is a published control, not a new example or a new proof of the earlier clopen theorem.
 
 Strict non-CE control with a nontrivial code: Y=Cantor×ell^2 (real infinite-dimensional Hilbert space). It is completely metrizable, hence consonant by the classical Dolecki–Greco–Lechicki theorem. Its clopens are pulled back from Cantor because each Hilbert fibre is connected, so the code image identifies with Cantor and each compact-label trace is L×ell^2, complete metrizable. Thus (T) also follows directly. The code is not perfect (noncompact fibres) and not closed (take a sequence of distinct labels b_n→b and the closed set {(b_n,n e_1):n≥1}, whose label image misses its limit). (M) follows from the known consonance, not a new proof of completeness. CE fails at every point: a singleton A forces every mask to include its whole Hilbert fibre, and CE would force a relative open neighbourhood of the point inside a compact K intersected with that closed fibre, impossible in infinite-dimensional Hilbert space. This verifies the exact decomposition does not exclude consonant domains outside CE, but is not a novel claim that this known completely metrizable domain is consonant.
 
