@@ -115,3 +115,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [m1588 obstruction](next-closures-20261213g.md#next-candidate-m1588-not-counted): the point-infinite-to-singleton intersection step of Lin's decomposition argument fails for arbitrary carrier networks; HCP selection proves countably compact finiteness but does not yet produce a sigma-closed-discrete exceptional set. No closure counted.
 
 - [Pass h](next-closures-20261213h.md): m1590 affirmative, vertical traces and compact carrier recovery; five integrated declarations and two detector replays.
+
+- [Pass h, m1588 and m1589](next-closures-20261213h.md): closed exceptional incidence layers without a tightness bound; global sigma-closed-discrete recovery remains missing. m1589 requires discrete closed refinements retaining countably compact carriers. No further marginal counted.
