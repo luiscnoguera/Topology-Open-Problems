@@ -28,9 +28,25 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [P75](../P75/README.md): affirmative, Jordan (2011); sourced to the published result, not counted as project work.
 
+- [m100](https://doi.org/10.1016/j.topol.2010.04.010), Ch. 4 Q15 — paracompactness: Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3.
+
+- [m101](https://doi.org/10.1016/j.topol.2010.04.010), Ch. 4 Q15 — meta-Lindelöfness: Affirmative in ZFC: the paracompactness result yields this separate clause.
+
+- [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
+
 - [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.
 
+- [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf), Ch. 23 Q4 — metrizability of countable Fréchet groups: Affirmative consistency answer, Hrušák–Ramos-García (2014).
+
+- [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214), chainability under the three weakened conditions: Negative: Hoehn’s span-zero non-chainable plane continuum.
+
+- [m657](https://arxiv.org/abs/1409.6324), circle-likeness of homogeneous plane continua: Affirmative by the Hoehn–Oversteegen classification.
+
+- [m876](https://arxiv.org/abs/1510.03604), closed embeddings in finite-dimensional groups: Negative, Banakh–Zdomskyy.
+
 - [P995](../P995/README.md): van Mill (2009). Project reconstruction: Pending.
+
+- [m997](https://arxiv.org/abs/math/0606373), Ch. 43 Q7.7 — metrizable enveloping semigroups: Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book.
 
 - [P1002](../P1002/README.md): Wu–Zhu–Radul (2022). Project reconstruction: Pending.
 
@@ -41,3 +57,7 @@ Previously published solutions are credited to their authors. The entries below 
 - [P1007](../P1007/README.md): Sawicki (2013), coarse and topological remetrization. Project reconstruction: Alternative coarse integer-valued characterization, Complete Lean reconstruction.
 
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
+
+- [m1583](https://doi.org/10.1016/j.topol.2009.04.038), Ch. 68 Q3 — biquotient sequence-covering maps: Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition.
+
+- [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).

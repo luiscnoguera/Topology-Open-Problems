@@ -64,19 +64,31 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P15](solved/P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) |
 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
+| [P22](solved/P22/README.md) — hereditary paracompactness off the diagonal | Equivalent to the existence of a Souslin tree, by Gruenhage's argument. |
+| [P30](solved/P30/README.md) — Aronszajn lines without Souslin suborders | Affirmative in ZFC using Todorčević's gamma Countryman lines. |
 | [P32](solved/P32/README.md) — wcU metrizability | Affirmative, van Wouwe (1979) and Gruenhage–Zenor (2009) |
 | [P52](solved/P52/README.md) — universal bound on extent | Negative, Song (2003) |
 | [P64 — trivial concordance for finite targets](solved/P64/README.md) | Negative, Jordan (2012): the discrete two-point space is not a universal target |
 | [P65–P67 — trivial concordance](solved/P65-P67/README.md) | Negative: the target ℕ ⊔ S refutes all three variants; reconstruction of known results |
 | [P71 — non-locally-compact real-harmonic example](solved/P71/README.md) | Affirmative; Jordan (2010) and the fan witness already used for P72–P73. |
 | [P75 — real-concordant nonconsonant example](solved/P75/README.md) | Affirmative, Francis Jordan (2011). |
+| [m100](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — paracompactness | Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3. |
+| [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
+| [m302](https://arxiv.org/abs/1208.5424) — the partition pseudointersection number | Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities. |
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
+| [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
+| [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214) — chainability under the three weakened conditions | Negative: Hoehn’s span-zero non-chainable plane continuum. |
+| [m657](https://arxiv.org/abs/1409.6324) — circle-likeness of homogeneous plane continua | Affirmative by the Hoehn–Oversteegen classification. |
+| [m876](https://arxiv.org/abs/1510.03604) — closed embeddings in finite-dimensional groups | Negative, Banakh–Zdomskyy. |
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
+| [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [P1002](solved/P1002/README.md) — realization of ordinals | Affirmative, Wu–Zhu–Radul (2022) |
 | [P1003](solved/P1003/README.md) — asymptotic property C | Affirmative, Bell–Nagórko (2018) |
 | [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative, Higes–Mitra (2008); Lviv problem numbering |
 | [P1007](solved/P1007/README.md) — metric characterization of asdim | Earlier result by Sawicki (2013); alternative integer-valued characterization |
 | [P1009](solved/P1009/README.md) — pseudometric extension | Negative, Repovš–Zarichnyi (2012) |
+| [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
+| [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).
 

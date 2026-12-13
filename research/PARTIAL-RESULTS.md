@@ -31,12 +31,6 @@ This index collects the partial results formerly on the front page and substanti
 
 ## Function spaces and maps
 
-### P70: Sufficient conditions for real-harmonicity
-
-- **Applications of compact-parameter recovery.** [Written sufficient conditions](../solved/P72-P73/README.md#related-sufficient-conditions-p70).
-  - **Bridge.** Under the indicated compact-generation assumptions, greatest-splitting openness equals openness in the compact-open topology. Lean: [`compactly_generated_natural_eq`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P72-P73/CompactParameterRecovery.lean#L55).
-- This is a sufficient-condition result, not a new numbered closure.
-
 ### P76: Extensions beyond the sufficient-condition answer
 
 - The book answer is now in [solved/P76](../solved/P76/README.md). An exhaustive classification of individual domain–target pairs is still not established.
@@ -101,6 +95,8 @@ This index collects the partial results formerly on the front page and substanti
 - **Arbitrary dimension with additional control.** [Written gluing with bounded clock increments](P1144-moving-sections.md).
   - **Time control.** A common clock for finitely many compatible one-sided increment bounds. Lean: [`common_clock`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/P1144TransverseClocks.lean#L77).
 - **Remaining:** closure in arbitrary dimension without added assumptions.
+
+[Statement-by-statement promotion audit](PARTIAL-RESULTS-AUDIT.md).
 
 ## Adding a result
 
