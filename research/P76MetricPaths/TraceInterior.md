@@ -1,0 +1,102 @@
+# P76: recover the Scott interior on the clopen information trace
+
+Luis Noguera — mathematical proof, Lean candidate pending replay.
+Base ab1edf0e19ef8e2814c151dd4bc42fa7176fd11d, verified initial branch head.
+Scope: Chapter 3, Problem 16(1), p.20, fixed Z and individual Y. Use DirectObservation.md (constant-clopen test and its exact discrete-target converse) as a lemma, not as the new proof. No numbered closure.
+
+## 1. Information code and the closed trace
+
+Let B be the image of the continuous evaluation map q:Y→2^{Clop(Y)}, q(y)=(1_C(y))_C, with the subspace topology of the product of discrete two-point spaces. No closedness, openness, quotient-map property, injectivity or perfectness of q is assumed. Every clopen of Y is the inverse image of a coordinate clopen; conversely pullbacks of clopens are clopen. Fix a compact A⊆Y, put L=q[A] and S=q^{-1}L. L is compact closed in the Hausdorff B, S closed in Y. Moreover
+
+    S = intersection {C clopen in Y : A⊆C}.                (1)
+
+Indeed if q(x)∉L, use the clopen base of B and compactness of L to choose a clopen neighbourhood of L missing q(x), then pull it back. Alternatively for each a∈A choose a clopen containing a but not x and take a finite union. The hull in (1) is closed for any A; compactness of A is needed to identify it with the inverse image of its image rather than the inverse image of the closure of its image. The trace S retains the original subspace topology, not the coded topology. A and L are fixed throughout the reconstruction.
+
+## 2. Trace-interior reconstruction lemma (the new finite recomposition)
+
+Fix a compact family H of opens of Y. Define
+
+    P_A = {V open : V∩C∈H for EVERY clopen C⊇A},
+    J_A = int_Scott(P_A).
+
+Do not suppose P_A Scott-open. The interior is the union of all compact families contained in P_A. This changes the object carrying the test, not its definition.
+
+**Lemma.** For every A (even noncompact, using its clopen hull S), and opens V,G in Y,
+
+    V∈J_A and V∩S⊆G  ==>  G∈J_A.                          (2)
+
+Proof. Cover V by G and the clopen sets disjoint from A which cover V\G, using (1) in its hull form. Scott openness and upward closure of J_A yield a finite selection of this cover whose union belongs to J_A. Write D for the union of the selected clopens other than G, allowing D=∅. Thus D is clopen, D∩A=∅ and G∪D∈J_A.
+
+Let J'={R open : R∪D∈J_A}. This is Scott-open, since union with a fixed open preserves inclusion and nonempty directed unions. It contains G. For each R∈J' and each clopen C⊇A, the single mask C\D is clopen and contains A. Since R∪D∈J_A⊆P_A,
+
+    (R∪D)∩(C\D) = R∩(C\D) ∈ H.
+
+By upward closure R∩C∈H. This works for all C with the SAME finite D. Hence J'⊆P_A, so J'⊆J_A and G∈J_A. No compactness of S or closure of q is used. This is finite recomposition of the discarded pieces, not CE (no local compact carriers for those pieces are constructed).
+
+**Trace family.** For the subspace S let T be the family of relative opens which are traces of members of J_A. By (2), membership of an ambient open G in J_A is equivalent to membership of G∩S in T. T is Scott-open: upward closure follows by lifting a relative open to an ambient open and applying (2). For a family of relative opens whose union belongs to T, choose an ambient open lift of each, take their union, use (2) to deduce this union lies in J_A, and select finitely many by Scott openness. Their traces have union in T. This argument includes the empty family, with empty union; it does not require a continuous choice of lifts. Equivalently one can use the largest open extension (Y\S)∪O, which preserves nonempty directed unions, since S is closed.
+
+**Recovery.** If U∈J_A and S is consonant, apply consonance of S to T at U∩S. It gives a compact K⊆U∩S such that all relative open neighbourhoods of K belong to T. The inclusion S→Y is continuous, so K is compact in Y. For any ambient open G⊇K, its trace is in T, whence G∈J_A⊆P_A⊆H (use C=Y). This is the exact original generator, including every open G containing K. No need to control V∩C⊆G as a set or to assume any neighbourhood of a point is compact.
+
+In particular, it suffices to find an A with U∈J_A, not to make the full family P_A Scott-open.
+
+## 3. Independent activation: joint Scott intersection
+
+Use the following familiar topological property, stated explicitly to avoid relying on variants of infraconsonance:
+
+    (M) The intersection map O(Y)_Scott × O(Y)_Scott → O(Y)_Scott
+        is jointly continuous at (U,Y) for every open U.
+
+Full joint Scott continuity of intersection suffices. Also Scott topology commuting with the binary ordered-lattice product suffices: intersection is monotone and preserves directed joins on the ordered product (a shared index dominates the two indices for each point), hence Scott-continuous there. No regularity is used. Literature: Jordan–Mynard, Core compactness and diagonality in spaces of open sets (https://doi.org/10.4995/agt.2011.1648 or journal page https://polipapers.upv.es/index.php/AGT/article/view/1648); Dolecki–Mynard, When is the Isbell topology a group topology? (https://arxiv.org/abs/1002.2886). We explicitly require (M), not merely separate Scott continuity or an unqualified equivalence with infraconsonance in every separation class.
+
+Let H,U be the original test. By (M) choose compact families J0,M0 with U∈J0, Y∈M0, and V∩O∈H whenever V∈J0 and O∈M0.
+
+For Z=discrete 2 and C_2(Y), apply the previous constant-clopen criterion to M0 at Y. It supplies one compact A such that every clopen C⊇A belongs to M0. Hence J0⊆P_A, so U∈J_A. In general for fixed nonindiscrete Z use the necessary direction of the same constant-clopen test from C_Z(Y). This uses Z-consonance only once to obtain A, before the trace construction. We do NOT assert U∈J_A for every possible previous observation A.
+
+Define another structural property, independent of H:
+
+    (T) For each compact A⊆Y, the subspace q^{-1}(q[A])
+        with its original topology is consonant.
+
+This is consonance of the compact-label traces, not their compactness or local compactness. It may be verified by standard sufficient criteria for consonance of the traces. It is also equivalent to existence, for every compact A, of a compact L'⊆B containing q[A] with q^{-1}L' consonant: the smaller trace is closed in the larger, and closed subspaces of consonant spaces are consonant (proof below). This permits a cofinal collection of compact labels.
+
+**Exact decomposition.** For every space Y and every fixed nonindiscrete Z,
+
+    C(Y) iff [C_Z(Y) AND (M) AND (T)].                    (3)
+
+Sufficiency: activate the interior by (M) and C_Z(Y), use (T) and section 2 to recover K inside the original U. Necessity: C(Y) implies C_Z(Y) by consonance_all_targets. It implies even global joint Scott continuity of intersection: at V∩W∈H choose compact K⊆V∩W generating H, then both factors can use the Scott-open family of opens containing K. It implies (T) because consonance is closed-hereditary without separation hypotheses. To prove the latter, let S closed in Y, H_S compact on S, and O∈H_S. Lift H_S by restriction of ambient opens, which preserves unions and inclusion. Choose ambient U with trace O; consonance of Y gives K⊆U compact generating the lifted test. K∩S is compact, contained in O. For any relative open G containing K∩S, take ambient open G' with trace G and add Y\S. This contains K and still has trace G, so G∈H_S.
+
+Under the antecedent C_Z(Y), ordinary consonance is therefore equivalent to two separately stated structural conditions (M)+(T). This is a sufficient domain condition and an exact conditional factorization, not a classification of either property by simpler invariants and not a necessary condition for the vacuous material implication when C_Z(Y) fails.
+
+A more precise mask-only form replaces (M) and C_Z by joint continuity at (U,Y) of
+
+    O(Y)_Scott × Clop(Y)_k → O(Y)_Scott, (V,C)↦V∩C,
+
+where Clop(Y)_k is identified with C_k(Y,2) via characteristic functions. At Y the neighbourhood basis is exactly {C clopen:A⊆C} for compact A: negative tests at the constant 1 are vacuous. Thus this mixed continuity is equivalent to existence of a compact A with U∈J_A for each H,U. It follows from (M)+C_2 (or C_Z for nonindiscrete Z) by the preceding construction. Conversely it implies C_2 by the exact constant-clopen criterion, and with (T) implies C(Y). Necessity of mixed continuity follows from a compact generator at V∩C, in particular at (U,Y). This gives the sharper exact two-obligation factorization C(Y) iff mixed continuity at (U,Y) for all U AND (T), without any target hypothesis. For an indiscrete Z (including empty), C_Z(Y) is automatic, so it cannot activate the mask step; the fixed-target implication then is C(Y) itself. For general nonindiscrete Z this is a sufficient route using just its binary masks, not a claim that all its observations factor through q.
+
+## 4. Dual obstruction: what can and cannot be directed
+
+Suppose H,U has no compact generator and C_Z(Y) holds. Let B_U consist of bad opens contained in U. Each compact K⊆U lies in a member of B_U (intersect a bad open containing K with U). B_U is lower and closed under directed unions. It cannot be directed, nor can it contain a directed subfamily cofinal for all compact tests: the singleton tests imply the union is U, so directed closure would make U bad. This pinpoints the false inference in trying to direct all original failures.
+
+The corrected dual object is mask saturation
+
+    B^A = {V open : for SOME clopen C⊇A, V∩C∉H}.
+
+It is lower and contains the original bad opens. Its Scott closure has complement J_A, exactly the interior construction of section 2. That complement is trace-saturated by (2); thus the closed hull of mask-saturated failures is also trace-saturated. This is a genuine directed closure of failures with the appropriate equivalence imposed, not a directed subfamily absorbing all compacts of U. For any A activated by (M), U∉cl_Scott B^A. Its closed bad trace family in O(S) is the complement of T. For every compact K⊆U∩S, choose an ambient bad G⊇K. Since P_A⊆H, G∉J_A, hence G∩S is a bad trace containing K. Thus a dissonant U produces a single dissonant trace U∩S. Under (T) this is impossible. This is the contrapositive of the reconstruction lemma; do not count it as an independent third solution.
+
+The single fixed Isbell test used to choose A is the previous constant-clopen test at M0,Y, with fixed target open D separating p,r. No varying H, anchor or target open is used for different observations. Without (M) we cannot guarantee that this A has U in J_A, even when C_Z holds; a failure of joint masking continuity involves variable V as well as C, and does not itself contradict continuity of Isbell tests on C(Y,Z). This is the first remaining independent obstruction.
+
+Concrete diagnostic: take the compact convergent sequence Y={0}∪{1/n:n≥1}, A={0}, H={opens meeting Y\{0}} and U=Y\{0}. Every clopen containing A meets U, so U∈P_A. But U is the increasing union of its finite initial segments, each failing P_A by choosing its clopen complement as mask. Thus U∉J_A, even though Y is compact Hausdorff and consonant. The missing step is precisely the passage from separate masking to a jointly stable neighbourhood, not a failure of consonance. Choosing A through (M), rather than reusing an arbitrary admissible A, is essential.
+
+## 5. Controls and scope
+
+Clopen-base domains: S is the saturation of A for the original topology, hence compact (any open cover of S covers A, and a finite union covering A covers S). So (T) is automatic, even non-T0. The earlier clopen detector yields C(Y) under C_Z(Y), hence (M). Locally compact domains and the earlier perfect-cut, label-first and CE results yield (M)+(T) whenever their hypotheses and C_Z(Y) hold, by necessity in (3). We are not claiming that (M)+(T) follows unconditionally from each earlier domain premise without the target antecedent.
+
+Strict non-CE control with a nontrivial code: Y=Cantor×ell^2 (real infinite-dimensional Hilbert space). It is completely metrizable, hence consonant by the classical Dolecki–Greco–Lechicki theorem. Its clopens are pulled back from Cantor because each Hilbert fibre is connected, so the code image identifies with Cantor and each compact-label trace is L×ell^2, complete metrizable. Thus (T) also follows directly. The code is not perfect (noncompact fibres) and not closed (take a sequence of distinct labels b_n→b and the closed set {(b_n,n e_1):n≥1}, whose label image misses its limit). (M) follows from the known consonance, not a new proof of completeness. CE fails at every point: a singleton A forces every mask to include its whole Hilbert fibre, and CE would force a relative open neighbourhood of the point inside a compact K intersected with that closed fibre, impossible in infinite-dimensional Hilbert space. This verifies the exact decomposition does not exclude consonant domains outside CE, but is not a novel claim that this known completely metrizable domain is consonant.
+
+The original P76 is resolved under (M)+(T) for a nonindiscrete fixed Z, with an exact factorization of the conclusion under C_Z(Y). It remains open how to infer (M), or the sharper mixed continuity, from C_Z(Y) together with simpler conditions on the traces, or to replace (T) by tractable invariants for general nonconsonant fibres. A connected domain has S=Y for nonempty A; no binary coding can prove its consonance without additional information about Y. Do not present (3) as a solution of the unrestricted problem.
+
+## 6. Verification
+
+Previous audit run 49076707220, job 150962284107, failed at DirectObservation.lean lines 92–95 due to ambiguous indicator (Set.indicator vs FunctionCertificates.indicator) and dependent goals. Its output reported the permitted axioms for constant_observation and the other unaffected declarations; the whole file failed and three reports contained sorryAx. Commit 3145d0a6672b462cf54e2bf505883cd83c6f0481 qualifies the indicator; success of that repair must be checked on its own exact SHA. No old failed file is treated as certified.
+
+Local environment: cwd /, lean and lake not found, git ls-remote returned 128 with DNS failure. The new Lean source implements the hull form, finite removal and trace-family proof, not the binary-cube topology itself. No local compiler or detector output is claimed. Main and counter untouched.
