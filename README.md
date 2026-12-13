@@ -31,6 +31,7 @@ On the m460 auxiliary goal, automatic selection recovered the proof once the pre
 | [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior |
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
 | [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. |
+| [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |

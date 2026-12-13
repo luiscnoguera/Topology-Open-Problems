@@ -109,7 +109,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P59 | 17 | 6 | Class membership + restricted admissibility | EXAMINED — unknown |
 | P60 | 17 | 7 regular | Isbell regularity | EXAMINED — unknown for regular target |
 | P61 | 17 | 7 Tychonoff | Isbell Tychonoff | PUBLISHED AFFIRMATIVE — Dolecki–Mynard Thm 2.10; formalization not done |
-| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | CLOSED, literature-assisted formal classification — targets containing Sierpinski exactly; green Lean iff, Q dissonance external. [Proof](solved/P62-P63/README.md) |
+| P62 | 18 | 8 locally finite containing S; general detector | Consonance detection | CLOSED, literature-assisted formal classification — targets containing Sierpinski exactly; original Lean iff with external witness, now [instantiated internally](solved/P74/Classification.lean). [Proof](solved/P62-P63/README.md) |
 | P63 | 18 | 8 Alexandroff | Consonance detection | CLOSED, literature-assisted classification — precisely non-partition Alexandroff targets; see P62 |
 | P64 | 18 | 9 finite; general trivial concordance | Universal target concordance | SOLVED NEGATIVE IN LITERATURE — discrete two-point target violates Jordan (2012) classification; [proof](solved/P64/README.md) |
 | P65 | 19 | 9 locally finite | Universal target concordance | SOLVED NEGATIVE — published Example 5.12 and reconstructed common counterexample [P65–P67](solved/P65-P67/README.md) |
@@ -121,7 +121,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P71 | 20 | 13 non-locally compact | Real-harmonic example, completely regular | PUBLISHED EXAMPLE LEAD — Jordan 2010; erratum must check |
 | P72 | 20 | 13 not point-countable type | Real-harmonic example | SOLVED IN ZFC — [countable sequential fan](solved/P72-P73/README.md); written proof and Lean core |
 | P73 | 20 | 13 not q-space | Real-harmonic example | SOLVED IN ZFC — [countable sequential fan](solved/P72-P73/README.md); written proof and Lean core |
-| P74 | 20 | 14 | Z-harmonic implies consonant | PARTIAL — real target with completely regular domain, Prop 2.4 |
+| P74 | 20 | 14 | Z-harmonic implies consonant | INTERNAL-FORMAL-PROOF-VERIFIED — for all domains iff Z contains a Sierpiński subspace. Additional equivalence for domains with a point having only the whole space as open neighborhood. [Proof](solved/P74/README.md) |
 | P75 | 20 | 15 | Completely regular R-concordant nonconsonant | PUBLISHED AFFIRMATIVE — Jordan 2011 abstract/review; full proof not acquired |
 | P76 | 20 | 16(1) | Z-consonant implies consonant | PARTIAL — complete clopen-basis-domain family, targets precisely nonindiscrete for universal detection (Q witness external); Sierpinski targets work for unrestricted domains, R for completely regular domains (published); [proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/main/solved/derived/RelationalCertificates/P76Clopen.md), CI 48615372454 |
 | P77 | 20 | 16(2) | Z-concordant implies concordant | PARTIAL — complete metric-domain characterization for R and targets having R as continuous retract; [proof](solved/derived/RelationalCertificates/P77MetricConcordance.md) |

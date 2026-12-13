@@ -2,6 +2,8 @@
 
 Status (2026-12-10): complete classification for unrestricted domains; integrated conditional-on-known-witness theorem verified in Lean. The classical nonconsonance of Q is a cited external result, not yet internally formalized.
 
+The [P74 follow-up](../P74/README.md) now supplies a fully formal alternative dissonant space. The theorem [P74.consonanceDetectors](../P74/Classification.lean) discharges the witness premise of this classification without using dissonance of the rationals.
+
 ## Printed scope and three near-closure candidates
 
 [Published preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf), printed pp. 18–20 (PDF indices 30–32) checked against screenshots. Q8/P62–63 asks for targets Z for which Z-consonance implies consonance, in particular locally finite containing Sierpinski and Alexandroff targets. No separation condition on the domain X is imposed. Q16(1)/P76 instead fixes Z and seeks conditions on X. Distinguish these quantifiers.
