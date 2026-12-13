@@ -207,4 +207,79 @@ theorem finite_observation_survives {I : Type*} {C : I → Set Y}
 #print axioms escaping_rows
 #print axioms finite_observation_survives
 
+
+/-- A direction in the hull at a foreign label has a row of original
+addresses whose label closure misses the final target label. -/
+theorem hull_row [T2Space Y] {Z : Type*} [MetricSpace Z]
+    {A : Y → Set Z} {y z : Y} {b : Z} (hzy : z ≠ y)
+    (hb : b ∈ Hull A z) {ε : ℝ} (hε : 0 < ε) :
+    ∃ R : Set Y, z ∈ closure R ∧ y ∉ closure R ∧
+      ∀ w ∈ R, ∃ c ∈ A w, dist c b < ε := by
+  rcases hb with hb | hb
+  · refine ⟨{z}, subset_closure (mem_singleton z), ?_, ?_⟩
+    · rw [isClosed_singleton.closure_eq]
+      exact fun h => hzy (Set.mem_singleton_iff.mp h).symm
+    · intro w hw
+      have he : w = z := Set.mem_singleton_iff.mp hw
+      subst w
+      exact ⟨b, hb, by simpa only [dist_self] using hε⟩
+  · obtain ⟨u, v, huv, hu, hv⟩ := hb
+    have hm : ∀ᶠ n in atTop, u n ≠ y :=
+      hu (isClosed_singleton.isOpen_compl.mem_nhds hzy)
+    have hd : ∀ᶠ n in atTop, dist (v n) b < ε :=
+      hv (Metric.ball_mem_nhds b hε)
+    obtain ⟨N, hN⟩ := eventually_atTop.mp (hm.and hd)
+    let ψ : ℕ → ℕ := fun n => n + N
+    have hψ : Tendsto ψ atTop atTop := tendsto_add_atTop_nat N
+    let R := range (u ∘ ψ)
+    have ht : Tendsto (u ∘ ψ) atTop (𝓝 z) := hu.comp hψ
+    refine ⟨R, mem_closure_of_tendsto ht
+      (Eventually.of_forall fun n => ⟨n, rfl⟩), ?_, ?_⟩
+    · have hC : IsClosed (insert z R) := ht.isCompact_insert_range.isClosed
+      intro h
+      have hmem := closure_minimal (subset_insert z R) hC h
+      rcases Set.mem_insert_iff.mp hmem with he | ⟨n, hn⟩
+      · exact hzy he.symm
+      · exact (hN (ψ n) (by dsimp [ψ]; omega)).1 hn
+    · rintro w ⟨n, rfl⟩
+      exact ⟨v (ψ n), (huv (ψ n)).2,
+        (hN (ψ n) (by dsimp [ψ]; omega)).2⟩
+
+/-- Full idempotence of foreign sequential saturation. No strong Frechet
+property, countability of the initial sets, or continuity of seeds. -/
+theorem hull_idempotent [T2Space Y] [FrechetUrysohnSpace Y]
+    {Z : Type*} [MetricSpace Z] (A : Y → Set Z) :
+    Hull (Hull A) = Hull A := by
+  funext y
+  ext a
+  constructor
+  · rintro (ha | ha)
+    · exact ha
+    · right
+      obtain ⟨u, v, huv, hu, hv⟩ := ha
+      let ε (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+      have hε : ∀ n, 0 < ε n := fun n => by dsimp [ε]; positivity
+      have htε : Tendsto ε atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
+      have hr : ∀ n, ∃ R : Set Y, u n ∈ closure R ∧ y ∉ closure R ∧
+          ∀ w ∈ R, ∃ c ∈ A w, dist c (v n) < ε n :=
+        fun n => hull_row (huv n).1 (huv n).2 (hε n)
+      choose R hR havoid hpoint using hr
+      obtain ⟨w, k, hw, hk, hkw⟩ := escaping_rows u R hu hR havoid
+      have hchoose : ∀ n, ∃ c ∈ A (w n), dist c (v (k n)) < ε (k n) :=
+        fun n => hpoint (k n) (w n) (hkw n)
+      choose c hc hdist using hchoose
+      refine ⟨w, c, fun n => ⟨?_, hc n⟩, hw, ?_⟩
+      · intro he
+        exact havoid (k n) (he ▸ subset_closure (hkw n))
+      · have hvk : Tendsto (v ∘ k) atTop (𝓝 a) := hv.comp hk
+        apply hvk.congr_dist
+        apply squeeze_zero (fun _ => dist_nonneg) _ (htε.comp hk)
+        intro n
+        simpa only [Function.comp_apply, dist_comm] using (hdist n).le
+  · intro ha
+    exact Or.inl ha
+
+#print axioms hull_row
+#print axioms hull_idempotent
+
 end P84HilbertAddresses
