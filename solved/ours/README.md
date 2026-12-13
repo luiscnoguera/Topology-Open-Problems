@@ -48,6 +48,7 @@
 | [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 | [m1411](../m1411/README.md) | Negative in ZFC for both AM and AD, one countable abelian group; credited van Douwen input | [Four Lean declarations, replay job](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |
 | [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |
+| [m1585](../m1585/README.md) | Negative in ZFC via compact exhaustion and diagonal selection; classical source theorem credited | [Three Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
@@ -59,4 +60,3 @@
 
 [P1008 vector-space variant](../derived/P1008Vector/README.md): negative proof verified in Lean. Original left-invariant group question remains unresolved here.
 
-| [m1585](../m1585/README.md) | Negative in ZFC via compact exhaustion and diagonal selection; classical source theorem credited | [Three Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544) |
