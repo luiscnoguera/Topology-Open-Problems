@@ -1,0 +1,16 @@
+id	origin	reference	reason
+m67	project	solved/P68/README.md	Negative for any proposed target; integrated P68 proof.
+m73	project	solved/P74/README.md	Sharp uniform target criterion for the implication, plus the anchored-domain criterion recorded as P74.
+m76	project	solved/P77-P78/README.md	P77 exact criterion under the hypothesis and fixed-target characterization.
+m77	project	solved/P77-P78/README.md	P78 exact criterion under the hypothesis and fixed-target characterization.
+m70	external	https://www.sciencedirect.com/science/article/pii/S016686410900426X	Jordan (2010) gives a real-harmonic non-locally compact example; the project's sequential fan also answers this first clause. See the fast-scan P71 note.
+m100	external	https://doi.org/10.1016/j.topol.2010.04.010	Liu–Lin Corollary 3.3 and the two hypothesis transfers in bridge-reuse batch 02 imply paracompactness for the exact question.
+m101	external	https://doi.org/10.1016/j.topol.2010.04.010	The same paracompactness result implies the separate meta-Lindelöf clause.
+m302	external	https://arxiv.org/abs/1208.5424	The book gives p ≤ p_p ≤ t; Malliaris–Shelah prove p=t, hence p_p=t.
+m424	external	https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf	Theorem 1.5 answers the exact consistency question even without its extra sequence condition.
+m653	external	https://www.impan.pl/shop/en/publication/transaction/download/product/89214	Hoehn's span-zero non-chainable plane continuum has all three input properties; the author explicitly identifies this question.
+m657	external	https://arxiv.org/abs/1409.6324	Hoehn–Oversteegen classify homogeneous nondegenerate plane continua as precisely the three standard types, all recorded as circle-like in this book paragraph.
+m876	external	https://arxiv.org/abs/1510.03604	Banakh–Zdomskyy answer the closed-embedding question negatively; the printed chapter also explicitly flags the answer.
+m997	external	https://arxiv.org/abs/math/0606373	Glasner–Megrelishvili–Uspenskij give the exact equivalence; already noted in the book footnote.
+m1583	external	https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
+m1584	external	https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
