@@ -49,6 +49,7 @@
 | [m1411](../m1411/README.md) | Negative in ZFC for both AM and AD, one countable abelian group; credited van Douwen input | [Four Lean declarations, replay job](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |
 | [m1414](../m1414/README.md) | Negative in ZFC; transfer from van Douwen (1993), no priority claim | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146958913) |
 | [m1585](../m1585/README.md) | Negative in ZFC via compact exhaustion and diagonal selection; classical source theorem credited | [Three Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544) |
+| [m1590](../m1590/README.md) | Affirmative in ZFC, strong Sigma-star product with the unit interval implies strong Sigma factor | [Five Lean declarations and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49155520816) |
 | [m1591](../m1591/README.md) | Negative in ZFC; open finite-to-one regular countable image without countable k-network | [Five Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49153458457) |
 | [m1593](../m1593/README.md) | Affirmative in ZFC, regular k-space with sigma-CF quasi-base is metrizable | [Six Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49154089306/job/151207454199) |
 

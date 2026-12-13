@@ -528,3 +528,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | Marginal | Exact question | Answer | Proof |
 |---|---|---|---|
 | m1593 | Ch. 68 Q13, draft p.729, regular k-space with sigma-CF quasi-base | Affirmative in ZFC: sequential diagonal recovery and classical metrization | [Proof and Lean kernel](solved/m1593/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49154089306/job/151207454199) |
+
+## Chapter 68 — m1590
+
+| Marginal | Exact question | Answer | Proof |
+|---|---|---|---|
+| m1590 | Ch. 68 Q10, draft p.728, strong Sigma-star product with [0,1] | Affirmative in ZFC via vertical traces and compact carriers | [Written proof and Lean kernel](solved/m1590/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49155520816) |
