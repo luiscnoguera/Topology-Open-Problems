@@ -6,7 +6,7 @@ report=json.loads(pathlib.Path(sys.argv[1]).read_text())
 source=pathlib.Path(sys.argv[2]).read_text()
 out=pathlib.Path(sys.argv[3])
 log=report["stdout"]+"\n"+report["stderr"]
-names=["closedProjectedTest","closedCorePoint"]
+names=["compactProjectedTest","closedImageCompact"]
 blocks=[]
 replayed=[]
 for match in re.finditer(r"Try this: exact\s+([\s\S]*?)\n'([A-Za-z]+)' (?:depends on axioms: (\[[^\n]*\])|does not depend on any axioms)",log):

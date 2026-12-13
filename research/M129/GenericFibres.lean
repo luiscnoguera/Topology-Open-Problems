@@ -8,9 +8,9 @@ set_option warningAsError true
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
+omit [TopologicalSpace X] in
 /-- A generic label in any prescribed nonempty open region avoids the
 frontiers of a countable family of closed projected tests. -/
-omit [TopologicalSpace X] in
 theorem generic_label [BaireSpace Y] (F : ℕ → Set Y)
     (hF : ∀ n, IsClosed (F n)) (W : Set Y)
     (hW : IsOpen W) (hne : W.Nonempty) :
@@ -19,7 +19,7 @@ theorem generic_label [BaireSpace Y] (F : ℕ → Set Y)
     refine dense_iInter_of_isOpen (fun _ => isClosed_frontier.isOpen_compl) ?_
     intro n y
     rw [closure_compl, interior_frontier (hF n)]
-    exact mem_univ _
+    simp
   obtain ⟨w,hw⟩ := hne
   obtain ⟨y,hy,hg⟩ := mem_closure_iff.mp (hd w) W hW hw
   refine ⟨y,hy,?_⟩
@@ -69,9 +69,9 @@ theorem fibre_in_carrier [T1Space X] (q : X → Y) (y : Y)
   have hyN : y ∈ q '' N n := ⟨x,hnK hx,hqx⟩
   exact hnU (forced_fibre q y ha (N n) (hN n) (hg n hyN) hz) (mem_singleton z)
 
+omit [TopologicalSpace X] [TopologicalSpace Y] in
 /-- The closed-carrier theorem has a literal finite-cardinality lower
 bound, not merely an obstruction to an arbitrary chosen presentation. -/
-omit [TopologicalSpace X] [TopologicalSpace Y] in
 theorem finite_lower_bound (q : X → Y) (y : Y) (K : Set X)
     (hK : K.Finite) (hsub : q ⁻¹' {y} ⊆ K)
     (k : ℕ) (e : Fin k → X) (he : Function.Injective e)

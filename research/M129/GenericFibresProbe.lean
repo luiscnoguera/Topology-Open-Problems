@@ -1,12 +1,12 @@
 import Mathlib
 open Set Topology
-theorem closedProjectedTest {X Y : Type*} [TopologicalSpace X] [CompactSpace X]
-    [TopologicalSpace Y] [T2Space Y] (q : X → Y) (hq : Continuous q)
-    (C : Set X) (hC : IsClosed C) : IsClosed (q '' C) := by
+theorem compactProjectedTest {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] (q : X → Y) (hq : Continuous q)
+    (C : Set X) (hC : IsCompact C) : IsCompact (q '' C) := by
   show_term bridge_discover
-#print axioms closedProjectedTest
+#print axioms compactProjectedTest
 
-theorem closedCorePoint {X : Type*} [TopologicalSpace X]
-    (C : Set X) (hC : IsClosed C) (x : X) (hx : x ∈ closure C) : x ∈ C := by
+theorem closedImageCompact {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    (C : Set Y) (hC : IsCompact C) : IsClosed C := by
   show_term bridge_discover
-#print axioms closedCorePoint
+#print axioms closedImageCompact
