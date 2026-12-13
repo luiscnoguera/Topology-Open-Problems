@@ -243,7 +243,7 @@ theorem regional_convergent_masks (hk : CompactClopenDetection X)
     (hC : ∀ n, Mask A (C n)) (D : Set X) (hD : Mask A D)
     (hc : MaskConverges C D) :
     ∃ N : ℕ, ∀ n ≥ N, (W ∩ P76RegionalEscape.running E n) ∩ C n ∈ H := by
-  let Q := closure W \\ ⋃ n, E n
+  let Q := closure W \ ⋃ n, E n
   have hQd : Disjoint Q (Hull A) := by
     apply Set.disjoint_left.mpr
     intro x hx hs
