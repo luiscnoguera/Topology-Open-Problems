@@ -44,3 +44,40 @@ end TailBudget
 #print axioms TailBudget.splitTailBudget
 #print axioms TailBudget.firstCrossing
 #print axioms TailBudget.recoverDominant
+
+
+namespace TailBudget
+
+def anchoredTruncation {α : ℕ → Type*} (x b : ∀ i, α i) (n : ℕ) :
+    ∀ i, α i := fun i => if i < n then x i else b i
+
+theorem anchoredTerm {α : ℕ → Type*} (w : ℕ → (∀ i, α i) → ℝ)
+    (φ : ∀ i, α i → ℝ) (x b : ∀ i, α i) (n i : ℕ)
+    (hw : ∀ i x y, (∀ j < i, x j = y j) → w i x = w i y)
+    (hb : ∀ i, φ i (b i) = 0) :
+    w i (anchoredTruncation x b n) * φ i (anchoredTruncation x b n i) =
+    if i < n then w i x * φ i (x i) else 0 := by
+  by_cases hi : i < n
+  · have he : w i (anchoredTruncation x b n) = w i x :=
+      hw i _ _ (fun j hj => by simp [anchoredTruncation, lt_trans hj hi])
+    simp [hi,he,anchoredTruncation]
+  · simp [anchoredTruncation,hi,hb]
+
+theorem anchoredSeries {α : ℕ → Type*} (w : ℕ → (∀ i, α i) → ℝ)
+    (φ : ∀ i, α i → ℝ) (x b : ∀ i, α i) (n : ℕ)
+    (hw : ∀ i x y, (∀ j < i, x j = y j) → w i x = w i y)
+    (hb : ∀ i, φ i (b i) = 0) :
+    (∑' i, w i (anchoredTruncation x b n) * φ i (anchoredTruncation x b n i)) =
+    ∑ i ∈ Finset.range n, w i x * φ i (x i) := by
+  classical
+  rw [tsum_eq_sum (s := Finset.range n) (fun i hi => by
+    have hn : ¬ i < n := fun h => hi (Finset.mem_range.mpr h)
+    rw [anchoredTerm w φ x b n i hw hb, if_neg hn])]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [anchoredTerm w φ x b n i hw hb, if_pos (Finset.mem_range.mp hi)]
+
+end TailBudget
+
+#print axioms TailBudget.anchoredTerm
+#print axioms TailBudget.anchoredSeries
