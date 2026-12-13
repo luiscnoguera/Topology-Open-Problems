@@ -96,7 +96,15 @@ theorem prime_compact_finite {E : Type u} (p : E) (K : Set (Prime E p))
     (hK : IsCompact K) : K.Finite := by
   classical
   by_contra hn
-  obtain ⟨S,hSK,hSc,hSi⟩ := (show K.Infinite from hn).exists_subset_countable_infinite
+  let e := (show K.Infinite from hn).natEmbedding K
+  let f : ℕ → Prime E p := fun n => (e n).val
+  have hf : Function.Injective f := fun _ _ h => e.injective (Subtype.ext h)
+  let S := range f
+  have hSK : S ⊆ K := by
+    rintro x ⟨n,rfl⟩
+    exact (e n).property
+  have hSc : S.Countable := countable_range f
+  have hSi : S.Infinite := infinite_range_of_injective hf
   let T := S \ {(show Prime E p from p)}
   have hTc : T.Countable := hSc.mono diff_subset
   have hpT : (show Prime E p from p) ∉ T := by simp [T]
@@ -148,8 +156,13 @@ theorem prime_consonant {E : Type u} (p : E) : Consonant (Prime E p) := by
         ∃ O : Set (Prime E p), (F.Finite ∧ F ⊆ S) →
           IsOpen O ∧ b ∈ O ∧ F ⊆ O ∧ O ⊆ U ∧ O ∉ H := by
       by_cases hf : F.Finite ∧ F ⊆ S
-      · obtain ⟨G,hGo,hKG,hGH⟩ := hbad (insert b F) (hf.1.insert b)
-          (by intro x hx; rcases Set.mem_insert_iff.mp hx with rfl | hx; exact hbU; exact (hf.2 hx).1)
+      · have hsub : insert b F ⊆ U := by
+          intro x hx
+          rcases Set.mem_insert_iff.mp hx with he | hx
+          · rw [he]
+            exact hbU
+          · exact (hf.2 hx).1
+        obtain ⟨G,hGo,hKG,hGH⟩ := hbad (insert b F) (hf.1.insert b) hsub
         refine ⟨G ∩ U,fun _ => ⟨hGo.inter (hH.1 U hU),?_,?_,inter_subset_right,?_⟩⟩
         · exact ⟨hKG (Set.mem_insert _ _),hbU⟩
         · intro x hx
@@ -221,8 +234,9 @@ theorem prime_consonant {E : Type u} (p : E) : Consonant (Prime E p) := by
       have hsub : V ∪ F ⊆ O F := by
         intro x hx
         rcases hx with hx | hx
-        · by_contra h
-          exact hx.2 (hmiss ⟨hx.1,h⟩)
+        · by_cases h : x ∈ O F
+          · exact h
+          · exact False.elim (hx.2 (hmiss ⟨hx.1,h⟩))
         · exact ho.2.2.1 hx
       intro h
       exact ho.2.2.2.2 (hH.2.1 _ h _ ho.1 hsub)
@@ -258,7 +272,10 @@ theorem prime_consonant {E : Type u} (p : E) : Consonant (Prime E p) := by
   · let C : Set (Set (Prime E p)) := {G | ∃ x ∈ U, G = {x}}
     have hCo (G : Set (Prime E p)) (hG : G ∈ C) : IsOpen G := by
       obtain ⟨x,hx,rfl⟩ := hG
-      exact (prime_open p _).mpr (fun h => (hbU ((mem_singleton_iff.mp h).symm ▸ hx)).elim)
+      apply (prime_open p _).mpr
+      intro h
+      have he : b = x := mem_singleton_iff.mp h
+      exact (hbU (by rw [he]; exact hx)).elim
     have he : ⋃₀ C = U := by
       ext x
       constructor
@@ -428,7 +445,7 @@ theorem finite_label_separation {I : Type u} (L : Set (Labels I)) (hL : L.Finite
     · apply isOpen_compl_iff.mp
       exact (prime_open none Lᶜ).mpr (fun _ => by simpa using hL.countable)
   · refine ⟨{b}ᶜ,?_,?_,?_,by simp⟩
-    · exact (prime_open none _).mpr (fun _ => by simpa using countable_singleton b)
+    · exact (prime_open none _).mpr (fun _ => by simp)
     · apply isOpen_compl_iff.mp
       rw [compl_compl]
       exact (prime_open none _).mpr (fun h => (hp (mem_singleton_iff.mp h).symm).elim)
@@ -448,15 +465,21 @@ theorem finite_label_preimage {I : Type u} (L : Set (Labels I)) (hL : L.Finite) 
     · constructor
       · intro h
         exact Or.inl ⟨b,h,rfl⟩
-      · rintro (⟨x,hx,rfl⟩ | ⟨x,hx,he⟩)
-        · exact hx
-        · cases he
+      · rintro (⟨x,hx,hxy⟩ | ⟨x,hx,hxy⟩)
+        all_goals
+          change b ∈ L
+          have hxb : x = b := congrArg label hxy
+          rw [← hxb]
+          exact hx
     · constructor
       · intro h
         exact Or.inr ⟨b,h,rfl⟩
-      · rintro (⟨x,hx,he⟩ | ⟨x,hx,rfl⟩)
-        · cases he
-        · exact hx
+      · rintro (⟨x,hx,hxy⟩ | ⟨x,hx,hxy⟩)
+        all_goals
+          change b ∈ L
+          have hxb : x = b := congrArg label hxy
+          rw [← hxb]
+          exact hx
   rw [he]
   exact (hL.image low).union (hL.image high)
 
@@ -614,6 +637,18 @@ theorem counterexample :
     ∃ (Y : Type) (_t : TopologicalSpace Y),
       @coTopology Y Two _t inferInstance = @isTopology Y Two _t inferInstance ∧
       @TraceConsonant Y _t ∧ ¬ @Consonant Y _t := by
+  haveI : Uncountable (Set ℕ) := by
+    apply uncountable_iff_forall_not_surjective.mpr
+    intro f hf
+    obtain ⟨n,hn⟩ := hf {k : ℕ | k ∉ f k}
+    by_cases h : n ∈ f n
+    · have hd : n ∈ {k : ℕ | k ∉ f k} := by
+        rw [← hn]
+        exact h
+      exact hd h
+    · apply h
+      rw [hn]
+      exact h
   exact ⟨Layer (Set ℕ),inferInstance,layer_two_consonant _,
     layer_traces _,layer_not_consonant _⟩
 
