@@ -15,6 +15,7 @@ m18	project	P19	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8c
 m19	project	P20	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m21	project	P22	../solved/P22/README.md	Both directions Lean-audited conditional on ordered branch model and tree/line equivalence; full square refinement proved (run 49136588345); no priority claim.
 m22	project	P23	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m23	project	P24	../solved/P24/README.md	Negative in ZFC by splitting ordinal ladders. Every compact subset is metrizable Gδ, yet there is no base of countable order. Written proof with two Lean cores.
 m25	project	P26	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m26	project	P27	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m27	project	P28	../solved/P28/README.md	ZFC classification by monotone real quotients. Written extraction and Lean reconstruction.

@@ -25,13 +25,14 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 45 |
+| Project, including credited transfers and derived answers | 46 |
 | External, without project duplicates | 32 |
-| Not yet classified as resolved here | 1,536 |
+| Not yet classified as resolved here | 1,535 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
 
+- [Chapter 1, draft Q15](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15) is m23, printed P24. [Split ladders](../solved/P24/README.md).
 - [Chapter 1, draft Q19](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=16) uses m27 for [P28](../solved/P28/README.md) and m28 for [P29](../solved/P29/README.md). The analytic corollary adds no item.
 - [Chapter 3, draft Q5–6](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=27): P58 → m57 and P59 → m58.
 - [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is credited to earlier literature; its alternative fan witness does not add a second count. P75 → m74 is external. P76 → m75 is counted once as a verified answer by sufficient domain conditions to Q16(1); no all-pairs classification is claimed.

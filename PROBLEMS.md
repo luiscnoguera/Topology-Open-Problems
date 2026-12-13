@@ -190,7 +190,8 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P20 | Q12 | Lindelöf nonmetrizable LOTS with countable rectangular off-diagonal cover | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative in ZFC); published ingredients; [proof](solved/P20/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
 | P22 | Q13 (second) | Souslin space hereditarily paracompact off the diagonal | Equivalent to existence of a Souslin tree (relative independence); project reconstruction of published Proposition 4.3; [archive](solved/P22/README.md); partial Lean reconstruction CI 48446470147 |
 | P23 | Ch. 1, Q14, printed p.5 | Irrational Sorgenfrey line Scott-domain representable? | AFFIRMATIVE — [complete written construction](solved/P23/README.md), [exact endpoint-retention Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955); independent review pending |
-| P24–P25 | Q15–Q16 | Compact subsets and Hahn–Mazurkiewicz | Partial reductions; literature audit pending |
+| [P24](solved/P24/README.md) | Q15 | Compact subsets and BCO | Negative in ZFC by split ladders |
+| P25 | Q16 | Hahn–Mazurkiewicz | Literature audit pending |
 | P26 | Q17 | Hereditary weak perfection of GO-spaces | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); [archive](solved/P26/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | P27–P29 | Q18–Q19 | Small diagonal, branch-space representations | [P27](solved/P27/README.md), [P28](solved/P28/README.md), [P29](solved/P29/README.md) |
 | P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; published existence + verified reduction); [archive](solved/P30/README.md) |

@@ -1,0 +1,5 @@
+'Ladder.trapped' does not depend on any axioms
+'Ladder.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.escape_of_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.noBCO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.compact_code' depends on axioms: [propext, Classical.choice, Quot.sound]

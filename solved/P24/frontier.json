@@ -1,0 +1,21 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 41718.11909,
+  "routes": [],
+  "diagnostics": [
+    {
+      "category": "elaboration",
+      "message": "/workspace/scratch/c7f827f097c0/c/solved/P24/Probe.lean:5:37: error: frontier abstained; budget=false; diagnostics=[zorn_le_nonempty₀: tactic 'apply' failed, failed to unify"
+    },
+    {
+      "category": "instance",
+      "message": "/workspace/scratch/c7f827f097c0/c/solved/P24/Probe.lean:8:74: error: frontier abstained; budget=false; diagnostics=[IsEmpty.false: failed to synthesize"
+    }
+  ],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "abstention",
+  "stdout": "/workspace/scratch/c7f827f097c0/c/solved/P24/Probe.lean:5:37: error: frontier abstained; budget=false; diagnostics=[zorn_le_nonempty₀: tactic 'apply' failed, failed to unify\n   ∃ m, ?x ≤ m ∧ Maximal (fun x => x ∈ ?s) m\n with\n   ∃ n, C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ W → b ∈ W → ∃ n, C n ⊆ W\n ⊢ ∃ n, C ,\n TopologicalSpace.isOpen_biUnion_countable: tactic 'apply' failed, failed to unify\n   ∃ (T : Set ?ι), T ⊆ ?I ∧ T.Countable ∧ ⋃ i ∈ T, ?s i = ⋃ i ∈ ?I, ?s i\n with\n   ∃ (n : ℕ), C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ ,\n zorn_subset_nonempty: tactic 'apply' failed, failed to unify\n   ∃ (m : Set ?α), ?x ⊆ m ∧ Maximal (fun x => x ∈ ?S) m\n with\n   ∃ (n : ℕ), C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ W → b ∈ W → ∃ n, ,\n zorn_superset_nonempty: tactic 'apply' failed, failed to unify\n   ∃ (m : Set ?α), m ⊆ ?x ∧ Minimal (fun x => x ∈ ?S) m\n with\n   ∃ (n : ℕ), C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ W → b ∈ W → ∃ n, ,\n zorn_le₀: tactic 'apply' failed, failed to unify\n   ∃ m, Maximal (fun x => x ∈ ?s) m\n with\n   ∃ n, C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ W → b ∈ W → ∃ n, C n ⊆ W\n ⊢ ∃ n, C n ⊆ U ∪ V,\n zorn_le_nonempty₀: tactic 'apply' failed, failed to unify\n   ∃ m, ?x ≤ m ∧ Maximal (fun x => x ∈ ?s) m\n with\n   ∃ n, C n ⊆ U ∪ V\n X : Type\n inst✝ : TopologicalSpace X\n a b : X\n U V : Set X\n hu : IsOpen U\n hv : IsOpen V\n ha : a ∈ U\n hb : b ∈ V\n C : ℕ → Set X\n shrink : ∀ (W : Set X), IsOpen W → a ∈ W → b ∈ W → ∃ n, C n ⊆ W\n ⊢ ∃ n, C ]\n/workspace/scratch/c7f827f097c0/c/solved/P24/Probe.lean:8:74: error: frontier abstained; budget=false; diagnostics=[IsEmpty.false: failed to synthesize\n   IsEmpty ?α\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.,\n false_of_nontrivial_of_subsingleton: failed to synthesize\n   Subsingleton ?α\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.,\n not_preirreducible_nontrivial_t2: failed to synthesize\n   T2Space ?X\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.,\n LT.lt.false: failed to synthesize\n   Preorder ?α\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.,\n PrincipalSeg.irrefl: failed to synthesize\n   IsWellOrder ?α ?r\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.,\n IsEmpty.false: failed to synthesize\n   IsEmpty ?α\n \n Additional diagnostic information may be available using the `set_option diagnostics true` command.]\n",
+  "stderr": ""
+}
