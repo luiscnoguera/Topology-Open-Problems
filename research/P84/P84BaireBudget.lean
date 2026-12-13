@@ -45,7 +45,7 @@ theorem dense_constantSection_interiors [BaireSpace B] [BaireSpace K]
     Dense (⋃ i : {i : I // (V i).Nonempty},
       interior (ConstantSection H (V i))) := by
   apply hS.dense_iUnion_interior_of_closed hdS
-    (fun i => isClosed_constantSection hH (V i))
+    (fun (i : {i : I // (V i).Nonempty}) => isClosed_constantSection hH (V i.1))
   intro x hx
   let g : K → T := fun c => H (x,c)
   have hg : Continuous g :=
