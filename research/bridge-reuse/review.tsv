@@ -4,7 +4,7 @@ m78	P79	P80-return + P81-rectangles	audited-certificate-composition	Use the same
 m79	P80	P56/P57-style witnesses	conditional-scope-review	The branch already gives integrated Lean under its explicit return-certificate interpretation; do not count a second result or replace it with compact Hausdorff probes.
 m80	P81	P53P57-rectangular-closure	conditional-scope-review	Rectangular saturation reused in integrated candidate. Need decide whether certificate class answers the intended map condition; compact-parameter transfer alone is insufficient.
 m70	P71	P72P73-fan	already-known-transfer	Same harmonic fan has no compact neighborhood at its vertex since every neighborhood meets all arms and compacta meet finitely many. Existing fast-scan proof; literature lead Jordan.
-m67	P68	P62P63-strict-pair + P65P67-retract	blocked-exact	Sierpinski test is for consonance, not concordance. Generic-point domain excludes T1 targets; arbitrary non-T1 targets require new proof.
+m67	P68	P62P63-strict-pair + P65P67-retract	proved-negative-lean	Chapter 3 Q10. No fixed target or set-indexed family detects concordance. The co-small T1 domain is harmonic for every listed target and fails self-concordance. See P68/Detector.lean and P68/README.md.
 m75	P76	P62P63-strict-pair	verified-scope-only	All domains when target has strict pair; clopen-base family otherwise has its own classification. Remaining target/domain combinations not covered.
 m76	P77	P65P67-retract	verified-scope-only	Metric domains and real or real-retract targets already handled; no direct generalization to arbitrary spaces.
 m77	P78	P62P63-strict-pair + P65P67-retract	blocked-exact	Harmonicity requires both topological equalities. The strict-pair detector recovers only consonance, not concordance.

@@ -93,3 +93,7 @@ Used as reference, not as newly solved problems.
 ## Follow-up from 0369f790
 
 [Transfer proofs and next lemmas](transfer/README.md) cover m1580 (shrinking finite graph obstructions), m1581–m1582 (local Helly repair), m96–m99 (ownership and finite preceding covers) and m1204 (uniform oscillation on an ordinal tail). These are partial results. See the separate detector report and integrated search-free audit there.
+
+## P68 · Chapter 3, Problem 10 · draft m67
+
+[Negative answer and full proof](P68/README.md) from the previously blocked P65–P67 transfer. For every set-indexed family of targets there is a single T₁ domain harmonic for each listed target but failing self-concordance. [Integrated Lean proof](P68/Detector.lean), [audit](P68/axioms.txt) and [reproduction](P68/check.sh). This supersedes the T₁-target restriction for the unrestricted domain question. The domain is non-Hausdorff. The harmonic corollary alone is not a classification for Problem 16(3).
