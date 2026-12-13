@@ -1,6 +1,5 @@
 import Mathlib
 open Set
-theorem traceIntersectionBridge {I : Type*} (p : Filter I) [Filter.NeBot p]
-    {A : Set I} (hA : A ∈ p) : A.Nonempty := by
-  show_term bridge_frontier [Filter.nonempty_of_mem]
+theorem traceIntersectionBridge {I : Type*} {A B : Set I} (hA : A.Nonempty) (hAB : A ⊆ B) : B.Nonempty := by
+  show_term bridge_frontier [Set.Nonempty.mono]
 #print axioms traceIntersectionBridge

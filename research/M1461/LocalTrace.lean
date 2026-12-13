@@ -33,7 +33,7 @@ theorem uniqueLimit {I X : Type*} (p : Filter I) [Filter.NeBot p]
     f = g := by
   funext x
   by_contra hne
-  have hp : 0 < |g x - f x| := abs_pos.mpr (sub_ne_zero.mpr hne.symm)
+  have hp : 0 < |g x - f x| := abs_pos.mpr (sub_ne_zero.mpr (fun h => hne h.symm))
   obtain ⟨A,hA,ha⟩ := hf x (|g x - f x| / 2) (by linarith)
   have hb := uniformTransfer p d f g A x (|g x - f x| / 2) hA ha (hg x)
   linarith
