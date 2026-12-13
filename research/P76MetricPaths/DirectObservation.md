@@ -161,4 +161,4 @@ Detector input (separate checkout of 16f177aeb6c95e46960547de080a3ec3c0bcb098):
 
 The two probes test compact cutting by a closed trace and finite compatible mask intersection. No detector output is claimed.
 
-A branch-only GitHub Actions workflow was added in commit 72698dc8abc01297f6f839523b90ff1f7ae66aa2 to attempt the requested Lean audit without modifying main. The exact-commit push-run query returned an empty list. This is an audit attempt, not an observed running or successful audit.
+A branch-only GitHub Actions workflow was added in commit 72698dc8abc01297f6f839523b90ff1f7ae66aa2 to attempt the requested Lean audit without modifying main. The first exact-commit push-run query returned an empty list; a later query found [run 49076707220](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49076707220), job 150962284107, in progress. Checkout and Lean installation succeeded, mathlib fetch was in progress, and the actual candidate replay was pending at that observation. No certification or axiom report has been obtained. The workflow is restricted to this research branch. The local isolated replay also returned 127 (no checkout / Lean).
