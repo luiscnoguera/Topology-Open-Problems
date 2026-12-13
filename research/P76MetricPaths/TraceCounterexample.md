@@ -1,0 +1,81 @@
+# P76: a ZFC counterexample to selection without (M)
+
+Luis Noguera — written counterexample; formal audit status recorded separately.
+Starting point b114b81a435ba0d6cafef83fc7084b61adc5cc6e, verified initial branch head.
+Use certified core at 92a5bd45e46dd83bb060dd5bba4ed8ce5c83d1f0 (run 49078370376).
+Scope: Chapter 3, Problem 16(1), fixed target, arbitrary individual domain. No claim of a complete solution of P76.
+
+## 1. Answer to the precise pending question
+
+In ZFC there is a T0 (not T1) space Y such that C_2(Y), every compact clopen-code trace of Y is finite and consonant, but Y is not consonant. In fact a fixed Scott-open H and U in H fail U∈int_Scott(P_A) for EVERY compact A. Thus the missing implication C_2(Y)+(T) ⇒ tau_tr=sigma_Y is false. The example addresses arbitrary domains as requested; it does not settle the same question restricted to Hausdorff or regular domains.
+
+## 2. Two topologies on one set
+
+Choose an uncountable set I (for example P(N)). Let D=N×I, D_n={n}×I, E=D disjoint union {∞}.
+
+B: points of D are isolated; opens containing ∞ have countable complement in D.
+
+X: points of D are isolated; opens containing ∞ may omit a countable subset of D and subsets of finitely many entire blocks D_n. Equivalently their complements are contained in C∪union_{n∈F}D_n for C countable and F finite.
+
+Both prescriptions are topologies: the respective ideals of omitted sets are downward closed and finite-union closed; in an arbitrary union containing ∞ use a member containing ∞. The identity f:X→B is continuous. Both spaces are Hausdorff with a clopen basis. In B every singleton of D is clopen, and every open containing ∞ is clopen. These distinguish all labels.
+
+Every compact of B is finite: if infinite, choose a countably infinite subset of its isolated points; this is closed in B and discrete, contradicting compactness as a closed subset of the compact. Therefore every compact of X is finite by continuity of f.
+
+### B is consonant
+
+For H Scott-open in O(B), U∈H: if ∞∉U, use the singleton cover and finite selection to get a finite open member of H contained in U, hence a compact generator.
+
+If ∞∈U and no finite subset of U generates H, for each finite F⊆U\{∞} choose O_F open with {∞}∪F⊆O_F⊆U and O_F∉H (intersect the chosen bad neighbourhood with U). U\O_F is countable. Construct E_0=∅ and E_{k+1}=E_k∪union{U\O_F:F finite subset of E_k}. Every E_k is countable and contained in U\{∞}; the set of finite subsets of a countable set is countable. E_*=union_k E_k is countable. V=U\E_* is open, contains ∞. Every finite F⊆E_* lies in some E_k, so U\O_F⊆E_* and V∪F⊆O_F. Hence V∪F∉H. These opens form a directed family with union U, contradicting Scott openness. Thus some finite subset generates H. This proof is entirely in ZFC.
+
+### X is dissonant
+
+H_X={V open in X: ∞∈V and V∩D_n≠∅ for all n}. It is upward closed. If a union is in H_X, pick a member containing ∞. By the definition of X, it meets all blocks except possibly finitely many: an uncountable block outside the finitely many excluded blocks cannot be contained in the countable omission. Add one member meeting each exceptional block. This gives a finite subunion in H_X, proving Scott openness.
+
+X∈H_X but no compact K⊆X generates it: K is finite; choose n with K∩D_n=∅. X\D_n is open, contains K, and misses D_n, hence is bad.
+
+## 3. The two-layer domain and its exact clopen code
+
+As a set take Y=E×{0,1}. Write l(b)=(b,0), h(b)=(b,1), and q(b,i)=b. Declare O open in Y iff its lower trace V=l^{-1}O is open in B, its upper trace W=h^{-1}O is open in X, and V⊆W. These three conditions are preserved by finite intersections and arbitrary unions, so this is a topology. l:B→Y is continuous; h:X→Y is an open embedding, since every open W of X appears as (∅,W). q:Y→B is continuous, since f is continuous and q^{-1}V has traces (V,V). Also q∘l=id_B.
+
+If O is clopen, its complementary traces obey E\V⊆E\W, so W⊆V and V=W. Conversely q^{-1}V is clopen for every clopen V of B. Thus all clopens of Y are exactly pullbacks of clopens of B. They separate labels but never the two points at one label. The lower-to-upper specialization relation is l(b)∈O ⇒ h(b)∈O for every open O, and upper-layer opens distinguish the two points; distinct labels are separated by clopens. Hence Y is T0, not T1. The canonical code has exactly the q-fibres, and its image topology identifies with B because B has a clopen basis.
+
+For any compact A⊆Y, q[A] is compact in B, hence finite. Therefore its closed clopen hull S_A=q^{-1}(q[A]) is finite (two points per label); equality follows by clopen separation of each outside label from the finite set of labels. Every finite space is consonant: every open U is itself compact and is a generator of any upward family containing U. This verifies (T) in full. In fact all compact subsets of Y are finite.
+
+## 4. C_2(Y), for every test, not just the witness
+
+Let H Scott-open in O(Y), U∈H. Define M={V open in B: U∩q^{-1}V∈H}. It is Scott-open by preservation of arbitrary unions and inclusions under U∩q^{-1}(-), and B∈M.
+
+By consonance of B choose compact L⊆B generating M at B. Its continuous lift A=l[L] is compact. For any clopen C⊇A in Y, C=q^{-1}V for V clopen in B, and L⊆V; hence V∈M, i.e. U∩C∈H. This is exactly ConstantClopenTests Y. The certified clopen_tests_iff at discrete 2 proves C_2(Y). No openness, closedness or perfectness of q is used.
+
+## 5. A single fixed test rules out all choices of A
+
+Use U=h[X] (the full upper layer), and H={O open in Y: h^{-1}O∈H_X}. Restriction preserves unions, inclusions and openness, so H is Scott-open, U∈H. For every compact K⊆U, K finite, choose n whose block does not meet q[K]. The upper open G=h[X\D_n] contains K but G∉H. Thus Y is dissonant, with this explicit H,U.
+
+Direct route: the old constant-anchor test does succeed. For A={l(∞)}, any clopen C containing A has co-countable labels containing ∞ and meets every uncountable block; thus U∩C∈H and U∈P_A. More precisely for compact A, U∈P_A iff ∞∈q[A]: if ∞ is missing, the finite label set q[A] is clopen in B and its pullback is a mask making U fail the test.
+
+Joint selection fails for every A, not just the one above. Fix ANY compact A, L=q[A] finite. Choose n with L∩D_n=∅. For each finite F⊆D_n define
+
+    V_F = h[(E\D_n) ∪ F],
+    C_F = q^{-1}(E\F).
+
+V_F is open in Y (upper open omitting part of one block), C_F clopen (finite F of isolated labels), A⊆C_F, and
+
+    V_F∩C_F = h[E\D_n] ∉ H.
+
+Thus V_F∈B^A (mask-saturated bad opens) for every F. The V_F themselves form an increasing directed family indexed by finite subsets of D_n, whose union is U. Hence U∈cl_Scott(B^A), equivalently U∉int_Scott(P_A), for every compact A. In fact one directed-union step suffices; we have NOT assumed the original bad opens directed. These V_F need not themselves be bad for H (when F nonempty they are good); only their individual masked intersections are bad. This is the exact failed inference in the direct and dual routes.
+
+The certified trace_recover would also yield a contradiction to the explicit no-generator test if any A had U∈Core H A, because all Hull A are consonant. The explicit directed witness makes the failure independent of that theorem.
+
+To see tau_tr≠sigma_Y without (M): each finite intersection of trace-open neighbourhoods of U has support on finitely many finite label traces. Choose a block avoiding their combined labels. G=h[E\D_n] has exactly the same trace as U on all the selected traces, so lies in the same initial-topology neighbourhood but is not in H. Thus H is not open in tau_tr. Alternatively use the certified recovery and the written initial-topology equivalence from TraceInterior.md.
+
+This is a counterexample to the full proposed implication, not a diagnostic involving an arbitrarily poorly chosen A. The convergent-sequence control of the previous round can be repaired by choosing a point inside U; here every compact observation can be defeated by a fresh block. No larger compact can contain witnesses from all infinitely many blocks, since q[A] is finite.
+
+## 6. Other fixed targets
+
+The counterexample even works for every target Z with symmetric specialization: for points a,b, if every open containing a contains b, then every open containing b contains a. This includes all T1 targets (R, [0,1], discrete 2), all indiscrete targets, and also the empty target.
+
+For a continuous g:Y→Z and an open W in Z, the specialization l(b)≤h(b) implies g(l(b))∈W iff g(h(b))∈W by symmetry. Hence g^{-1}W=q^{-1}((g∘l)^{-1}W). To prove C_Z(Y), take H, f, W with f^{-1}W∈H, and M={V open in B:q^{-1}V∈H}. This is Scott-open; (f∘l)^{-1}W∈M. Consonance of B gives a compact K contained in that open generating M. The single observation [l[K],W] at f forces (g∘l)^{-1}W∈M for every continuous g that passes it, and hence g^{-1}W∈H. The archived compression criterion yields C_Z(Y). If no maps exist the condition is vacuous. This does not contradict the real-valued detector on completely regular domains: Y is not T1.
+
+For a target admitting a pair with strict specialization (equivalently containing a Sierpinski subspace), the certified P62–P63 detector already proves C_Z⇒C on arbitrary domains, with or without (T). Therefore the implication over the ENTIRE class of domains satisfying (T) holds for exactly those fixed targets containing a Sierpinski subspace. This is a consequence of the counterexample, not a replacement of the individual-domain question by universal target classification. The classification of detecting individual domains for other targets remains open.
+
+No unrestricted P76 closure. No changes to main or solved counter.
