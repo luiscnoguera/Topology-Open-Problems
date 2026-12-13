@@ -53,23 +53,29 @@ jobs:
           cp research/M141/FiniteQuotientProbe.lean detector/Probe.lean
           cd detector
           lake exe cache get
-          node research/BridgeProIntake.mjs --frontier-report Probe.lean > /tmp/bridge.json
+          status=0
+          node research/BridgeProIntake.mjs --frontier-report "$PWD/Probe.lean" > /tmp/bridge.json || status=$?
           cat /tmp/bridge.json
           python3 - <<'PY'
           import json,re,pathlib
           r=json.load(open('/tmp/bridge.json'))
           s=r['stdout']+'\n'+r['stderr']
-          m=re.search(r"Try this: exact\s+([\s\S]*?)\n'compactRestrictionClosed' (?:depends on axioms: \[[^\n]*\]|does not depend on any axioms)",s)
-          assert m
-          t=m.group(1)
-          assert not re.search(r'\b(sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b',t)
-          h=pathlib.Path('Probe.lean').read_text().split('  show_term bridge_discover')[0]
-          pathlib.Path('Replay.lean').write_text(h+'  exact '+t.replace('\n','\n  ')+'\n#print axioms compactRestrictionClosed\n')
+          source=pathlib.Path('Probe.lean').read_text()
+          blocks=[]
+          for n in ['compactRestrictionImage','compactRestrictionClosed']:
+              m=re.search(r"Try this: exact\s+([^\n]+)\n'"+n+r"' (?:depends on axioms: \[[^\n]*\]|does not depend on any axioms)",s)
+              assert m,n
+              t=m.group(1)
+              assert not re.search(r'\b(sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b',t)
+              h=re.search(r"theorem "+n+r"\s[\s\S]*? := by\n",source).group(0)
+              blocks.append(h+'  exact '+t+'\n#print axioms '+n+'\n')
+          pathlib.Path('Replay.lean').write_text('import Mathlib\nopen Set Topology\n'+'\n'.join(blocks))
           PY
           lake env lean -DwarningAsError=true Replay.lean | tee /tmp/replay
           python3 - <<'PY'
           import re
           s=open('/tmp/replay').read()
-          m=re.search(r"'compactRestrictionClosed' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
-          assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}
+          for n in ['compactRestrictionImage','compactRestrictionClosed']:
+              m=re.search("'"+n+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},n
           PY
