@@ -554,6 +554,7 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m141](solved/m141/README.md) | 144 | Q13, finite-valued USC images of LΣ(≤ω) | Negative in ZFC; written proof and [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m142](solved/m142/README.md) | 145 | Q14, compact metrizable-valued USC images of LΣ(≤ω) | Negative in ZFC; shared counterexample and audit. |
 | [m143](solved/m143/README.md) | 146 | Q15, Alexandroff duplicate preserving LΣ(≤ω) in canonical draft | Affirmative, Theorem 3.1 (2008); if printed conclusion literally reads <ω, negative by infinite power of double arrow. |
+| [m144](solved/m144/README.md) | 147 | Q16, absoluteness of compact LΣ(<ω) | Affirmative in the exact upward convention of Theorem 5.6; two Lean kernels and [detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
 
 
 ## Chapter 7 — externally resolved draft marginals (2026-12-13)

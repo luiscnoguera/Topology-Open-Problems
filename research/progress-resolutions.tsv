@@ -67,6 +67,7 @@ m139	external	m139	../solved/m139/README.md	Negative in ZFC: finite exact rank i
 m141	project	m141	../solved/m141/README.md	Negative ZFC counterexample via endpoint quotient; two abstract kernels and two detector replays, audit 49161159904; Avilés–Krupski dependency.
 m142	project	m142	../solved/m142/README.md	Negative ZFC answer by same finite-valued counterexample to compact metrizable-valued USC preservation; shared audit 49161159904.
 m143	external	m143	../solved/m143/README.md	Affirmative for the canonical draft LΣ(≤ω) conclusion, Casarrubias Segura–Okunev–Paniagua Ramírez (2008), Theorem 3.1. Literal <ω variant in accessible printed extract is negative by the countably infinite double-arrow power; see edition caveat. Count once.
+m144	project	m144	../solved/m144/README.md	Affirmative in ZFC in the upward Wallman interpretation of Theorem 5.6; well-founded closed-core tree; two Lean kernels and one focused detector replay (49162823217); complete written forcing argument.
 m177	external	m177	../solved/m177/README.md	Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv).
 m179	external	m179	../solved/m179/README.md	Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable.
 m218	external	m218	../solved/m218/README.md	Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6.

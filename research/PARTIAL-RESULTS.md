@@ -126,3 +126,5 @@ List it under the original problem, with its exact scope. Link its written proof
 
 
 - [2026-12-13 pass k](next-closures-20261213k.md): external closures m177 and m179; m168 and m178 scope boundaries; [m117](../solved/m117/README.md) subsequently audited and integrated as an affirmative answer.
+
+- [Pass l](next-closures-20261213l.md): m144 integrated with audited core and detector; dense metrizability for compact finite-carrier spaces; m116/m118 shared obstruction; m108 relative-consistency literature.
