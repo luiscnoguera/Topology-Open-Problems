@@ -59,7 +59,7 @@ P58–P59 now have their [exact class-interval characterization](solved/P58-P59/
 
 ## What belongs in the main README
 
-The README on `main` is an index of completed mathematical results. List the project’s complete solutions under “Our solutions” and previous answers under “Solutions from the literature.” Keep partial results off the front page. File them under the original problem in the [dependency tree](research/PARTIAL-RESULTS.md), with the exact statement, its prerequisites, and a link to each certified Lean declaration beside the claim it proves. Mark written-only arguments and distinguish proved cases from the remaining obligation. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.
+The README on `main` is an index of completed mathematical results. List complete project-developed proofs, distinct alternative arguments, and substantive project adaptations under “Our solutions,” even when the conclusion was known. Use “Solutions from the literature” only for literature-only answers. Cite the earlier result and shared methods in the manuscript and [proof provenance index](research/DUAL-SOLUTIONS.md); do not duplicate project entries in the external-only catalog. A proof of a restricted clause must be labelled as such, not counted as a full new resolution. Mere Lean translation or direct citation is not by itself a distinct mathematical proof. Keep partial results off the front page. File them under the original problem in the [dependency tree](research/PARTIAL-RESULTS.md), with the exact statement, its prerequisites, and a link to each certified Lean declaration beside the claim it proves. Mark written-only arguments and distinguish proved cases from the remaining obligation. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.
 
 ## Current certified status — 2026-12-10
 
@@ -953,3 +953,8 @@ Local clean verification against the archived RelationalCertificates source on b
 [Proof and scope](solved/P77-P78/README.md) · [Lean](solved/P77-P78/Domain.lean) · [34 axiom reports](solved/P77-P78/axioms.txt). Based on main 3126bd492584c477c1e250706e1866694c724e89. The target Y × S recovers joint evaluation through a moving coordinate and the P62 indicator. All-target concordance is equivalent to corecompactness. All-target harmonicity is equivalent to a compact neighborhood basis without separation hypotheses. P53 supplies the obstruction for failed antecedents at the prescribed Z. This complements the earlier metric result and preserves P68 because the product target varies with Y.
 
 Run bash solved/P77-P78/check.sh with the pinned Mathlib checkout. The independent probe at detector 16f177a recovered two continuity terms. The second used a deprecated spelling corrected in replay. This is a local Lean audit, with no claim of historical priority or external peer review.
+
+
+## Owner's proof attribution rule
+
+Classification is by mathematical proof contribution, not by first publication. The current indices and ledger supersede historical classification entries. [Proof attribution review](research/PROOF-ATTRIBUTION-REVIEW.md). No new theorem priority is claimed by reclassification.

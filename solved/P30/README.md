@@ -1,6 +1,6 @@
 # P30 — Lindelöf Aronszajn line without a Souslin subline
 
-**Answer: affirmative in ZFC, from prior published ingredients.** The obstruction argument below has been formally checked; the published construction is not separately formalized.
+**Answer: affirmative in ZFC — project chain-fibre obstruction proof using published existence ingredients.** The obstruction argument below has been formally checked; the published construction is not separately formalized.
 
 Original question: Bennett–Lutzer, *Open Problems in Topology II* (2007), Q20 (first), printed p. 6, marginal number 30. [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf).
 
@@ -21,3 +21,7 @@ Together these prove the original existence statement using Todorčević's examp
 ## Lean verification
 
 [RelationalCertificates.lean](../derived/RelationalCertificates/RelationalCertificates.lean), namespace ChainCompression: chain_large_fibers_countable, ccc_sigmaChains_countable, sigmaChains_suborder, no_uncountable_ccc_suborder. All four audits passed [CI 48451712296](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48451712296), exact source blob 896ecf4406589da1b5e53d45f7b644df729a48fb. Standard axioms only. The existence of the gamma Countryman lines is literature input, not a Lean existence proof. The gamma-to-Lindelöf wrapper `ChainCompression.gamma_lindelof` also passed [CI 48452236510](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48452236510); all five audited statements are in exact archived blob 3b36fc521e4fc4182f0be7ab6e7b075fb4af27f2. The published existence construction remains literature input.
+
+## Attribution
+
+The project's direct CCC vertical-fibre counting argument excludes Souslin suborders. Todorčević's existence theorem and the classical Countryman/Souslin incompatibility are credited prior mathematics. No priority claim. Indexed in Our solutions.

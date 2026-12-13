@@ -14,5 +14,5 @@ Next try exact universal-family questions with an intrinsic compact-carrier or s
 
 ## Independent follow-up
 
-- m1451: [connected-port proof and audit](../solved/m1451/FiniteSeparation.md), run 49166251531. Retain external-only category because the direct literature consequence was independently integrated.
+- m1451: [connected-port proof and audit](../solved/m1451/FiniteSeparation.md), run 49166251531. Attribution corrected subsequently: the independent connected-port argument belongs to Our solutions, with the direct literature consequence retained as a reference; count once.
 - m1458: [finitely generated complement groups are trivial](M1458-FinitelyGenerated.md) by Scott compact core, Alexander duality, half-lives-half-dies, Schoenflies and van Kampen. Full countable-group classification not resolved; no Lean claim.

@@ -1,6 +1,6 @@
 # m1407 — scattered compacta and separately continuous means
 
-**Answer: no in ZFC. Previously published result; not a new project discovery.**
+**Answer: no in ZFC. Project proof with a modified local-capture step; prior result credited to Banakh–Bonnet–Kubiś.**
 Book: Chapter 60, draft Question 3.2, marginal 1407, draft printed p.654, [PDF page 664](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=664). The published chapter uses the corresponding mean-operation question; the draft marginal is the unique counting key. The question does not assume associativity.
 
 Primary source: T. Banakh, R. Bonnet and W. Kubiś, *Means on scattered compacta*, Topological Algebra and its Applications 2 (2014), 5–10, [DOI](https://doi.org/10.2478/taa-2014-0002), [author preprint](https://arxiv.org/abs/1309.2401), Lemma 1 and Theorem 1. The two-variable result rules out separate continuity and hence also joint continuity.
@@ -17,4 +17,4 @@ For a > a0, an active ordinal is one for which m(c,a) differs from a for some c 
 
 ## Formal boundary
 
-[MeanCore.lean](MeanCore.lean): local_capture, capture_closure, club_collision and inactive_unique. [CI 49146560943](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943), source 851b0c80c9e1624d9e6614766be000ef758e8d79: all four reports passed, no sorryAx; only propext, Classical.choice, Quot.sound (inactive_unique has no axioms). The original compactification existence and club arithmetic are credited mathematical inputs; the full external theorem is not claimed to be formalized. Count m1407 once as external.
+[MeanCore.lean](MeanCore.lean): local_capture, capture_closure, club_collision and inactive_unique. [CI 49146560943](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943), source 851b0c80c9e1624d9e6614766be000ef758e8d79: all four reports passed, no sorryAx; only propext, Classical.choice, Quot.sound (inactive_unique has no axioms). The original compactification existence and club arithmetic are credited mathematical inputs; the full external theorem is not claimed to be formalized. Count m1407 once as a project proof with a published antecedent. The original theorem and club framework are not claimed as new.

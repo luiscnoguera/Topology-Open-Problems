@@ -156,12 +156,12 @@ Audit date: 2026-12-09. Source: [Pearl, Open Problems in Topology II (2007)](htt
 | P1004 | Ch. 60, Lviv seminar | Uniform countable ordinal bound for product trasdim when both factors have trasdim at most a prescribed countable ordinal | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); LITERATURE-STATUS-UNVERIFIED | [Original chapter](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); [archived proof and Lean](solved/P1004/README.md); [main CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183); awaiting independent review and prior-art assessment |
 | P1001 | Ch. 60, Lviv (accessible version) | Union inequality for asymptotic large inductive dimension asInd | STATUS-UNVERIFIED | [Source](https://doi.org/10.4064/cm106-1-5); Saturation and comparison with asdim; needs a Higson separator bridge |
 | P1005 | Ch. 60, Lviv (accessible version) | Compare asymptotic Dind and other asymptotic dimensions | STATUS-UNVERIFIED | [Source](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); Corona cover certificates; definitions require further audit |
-| P1006 (LVIV-NAGATA) | Ch. 60, Lviv (accessible version) | Coarse equivalence to a proper Nagata N2_n metric | EXTERNAL-PROOF-LOCATED; INTERNAL-FORMAL-PROOF-VERIFIED; NUMBERING-CROSSWALK-PENDING | [Source](https://arxiv.org/abs/0812.1641); [Archived proof and Lean](solved/P1006/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
+| P1006 (LVIV-NAGATA) | Ch. 60, Lviv (accessible version) | Coarse equivalence to a proper Nagata N2_n metric | PROJECT PROPER-TARGET ADAPTATION VERIFIED; PUBLISHED METHOD CREDITED; PRINTED NUMBERING CAVEAT | [Source](https://arxiv.org/abs/0812.1641); [Archived proof and Lean](solved/P1006/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663) |
 | P1007 | Ch. 60, Lviv (accessible version) | Metric characterization of finite asymptotic dimension | EXTERNAL-CHARACTERIZATION-LOCATED; INTERNAL-FORMAL-PROOF-VERIFIED (coarse interpretation); PRINTED-NUMBERING-PENDING | [Source](https://arxiv.org/abs/1309.2775); Sawicki prior art; [alternative integer metric proof](solved/P1007/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48380853882); original topology not asserted |
 | P1008 | Ch. 60, Lviv (accessible version) | Linear extension of metrics to invariant metrics on a free topological group | STATUS-UNVERIFIED | [Source](https://arxiv.org/abs/1202.1381); Metric cone, equivariance, group actions; don't identify with compact-group result |
 | P1009 | Ch. 60, Lviv (accessible version) | Continuous linear extension of Lipschitz pseudometrics on closed subsets of compact metric spaces | SOLVED-ZFC (negative) | [Source](https://doi.org/10.5486/pmd.2012.4913); Repovs–Zarichnyi (2012), Theorem 4.1; reconstruction pending |
 | P1010 | Ch. 60, Lviv (accessible version) | Compare Lipschitz function and pseudometric extension constants | EQUALITY-CONJECTURE-REFUTED-IN-LEAN; GENERAL-COMPARISON-UNRESOLVED | [Source](https://arxiv.org/abs/1207.2952); [Exact simplex counterexample (lambda=1, Lambda=15/14)](solved/derived/P1010Equality/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48395155343) |
-| m1407 | Ch. 60, Q3.2, draft p.654 | Separately continuous means on scattered compact Hausdorff spaces | SOLVED-ZFC (negative, prior literature) | [Proof and audited transfer](solved/m1407/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943) |
+| m1407 | Ch. 60, Q3.2, draft p.654 | Separately continuous means on scattered compact Hausdorff spaces | SOLVED-ZFC (negative, project modified proof with published antecedent) | [Proof and audited transfer](solved/m1407/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943) |
 | P1011 | Ch. 60, Lviv (accessible version) | Transfer topological properties of compact inverse semigroups from Clifford/semilattice pieces | (a),(c) verified negative; (b) VERIFIED GENERAL AFFIRMATIVE; (d) six-class written negative with partial formal bridges | [Source](https://www.academia.edu/79534214/Problems_from_the_Lviv_topological_seminar); Investigate fibers and decompositions; four subquestions must be separated |
 | P1012 | Ch. 60, Lviv | Countably compact WAC space not AC | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); LITERATURE-STATUS-UNVERIFIED | [Proof and Lean](solved/P1012/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 | m1411 | Ch. 60, draft Q3.6, p.655 | Does countable tightness of a topological group imply AM or AD? | NEGATIVE in ZFC for both clauses, one countable abelian group; published existence input, audited closure transfer | [Proof](solved/m1411/README.md); [replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49148434213/job/151189468772) |
@@ -197,7 +197,7 @@ Numbers checked against the printed marginal numbering in the publisher preview.
 | P25 | Q16 | Hahn–Mazurkiewicz | Literature audit pending |
 | P26 | Q17 | Hereditary weak perfection of GO-spaces | INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); [archive](solved/P26/README.md), [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | P27–P29 | Q18–Q19 | Small diagonal, branch-space representations | [P27](solved/P27/README.md), [P28](solved/P28/README.md), [P29](solved/P29/README.md) |
-| P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; published existence + verified reduction); [archive](solved/P30/README.md) |
+| P30 | Q20 (first) | Lindelöf Aronszajn line with no Souslin subline | SOLVED-ZFC (affirmative; project CCC chain-fibre proof + published existence); [archive](solved/P30/README.md) |
 | P31 | Q20 (second) | Full-height Souslin subtree by pruning | INTERNAL-FORMAL-PROOF-VERIFIED (structural theorem; written crosswalk); [archive](solved/P31/README.md) |
 | P32 | Q21 | Metrizability of a LOTS with sigma-closed-discrete dense set and wcU function | SOLVED-ZFC (affirmative, van Wouwe 1979 + Gruenhage–Zenor 2009); separable case Lean verified; [archive](solved/P32/README.md) |
 
@@ -213,7 +213,7 @@ This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by
 
 ## Provenance
 
-[Project-developed complete proof](solved/ours/README.md): P1004. [Previously published solutions and independence results](solved/previous/README.md): P1003, P1006, P1007, P1002, P995, P1009 and Malykhin. Derived results have separate scope and provenance.
+[Project-developed complete proof](solved/ours/README.md): P1004. [Previously published solutions and independence results](solved/previous/README.md): P1002, P995, P1009 and Malykhin; P1003, P1006 and P1007 have project proofs with published antecedents indexed in Our solutions. Derived results have separate scope and provenance.
 
 **P1008 vector variant:** project-developed negative proof, [verified archive](solved/derived/P1008Vector/README.md). Nonabelian left-invariant version remains unresolved in this project.
 
@@ -600,7 +600,7 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 
 | Marginal | Question | Decision |
 |---|---|---|
-| [m1451](solved/m1451/README.md) | Ch.62 Q10, total hyperbolic volume | Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed. |
+| [m1451](solved/m1451/README.md) | Ch.62 Q10, total hyperbolic volume | Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Project independent finite-separation proof; classical input and literature route credited. |
 | [m1461](solved/m1461/README.md) | Ch.63 Q1.3, characterize separable continuous function universals | Necessary and sufficient intrinsic finite uniform trace criterion, [audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431); no classical class characterization claimed. |
 | [m1463](solved/m1463/README.md) | Ch.63 Q1.5, metrizability from compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). |
 | [m1464](solved/m1464/README.md) | Ch.63 Q1.6, characterize Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. |
@@ -623,5 +623,10 @@ Exact unrestricted minimum five; exact countably infinite bottleneck number thre
 
 ## Chapter 69 — exact literature answers
 
-- [m1597](solved/m1597/README.md), Q4 — Fixed point indices of planar continuous maps: Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
+- [m1597](solved/m1597/README.md), Q4 — Fixed point indices of planar continuous maps: Negative by project direct polar-map counterexample; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
 - [m1604](solved/m1604/README.md), Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
+
+
+## Proof attribution correction
+
+See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified m29, m1398, m1407, m1451 and m1597 as project contributions without changing any mathematical answer or marginal total. Earlier status references are superseded by the current ledger.
