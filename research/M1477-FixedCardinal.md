@@ -4,7 +4,9 @@ Chapter 63 draft p.679 Q2.7. [Original](https://carmamaths.org/resources/jon/Pre
 
 Write b(kappa) for the least size of a selection of spaces of cardinality kappa comparable by embedding with every space of that cardinality. For all infinite spaces without a fixed cardinality, five is optimal by the argument in [pass r](next-closures-20261213r.md) and the Ginsburg–Sands theorem. The fixed-cardinality problem is different.
 
-## Countable case: 3 <= b(aleph_0) <= 5
+## Countable case: b(aleph_0) = 3
+
+**Update:** the exact upper bound of three is established in [the new universal-space proof](../solved/m1477/README.md), with audit 49169731353. The earlier lower-bound proof is retained below.
 
 The upper bound is Ginsburg–Sands, *Minimal infinite topological spaces*, Amer. Math. Monthly 86 (1979), 574–576, [paper](https://www.cs.umd.edu/~gasarch/TOPICS/ramseyinf/MinInfTop.pdf).
 
@@ -24,4 +26,4 @@ No single representative can contain all of these Hausdorff types as subspaces: 
 
 If 2^(<kappa)=kappa, the full binary tree of height kappa has size kappa and 2^kappa branches of size kappa, with pairwise intersections of size <kappa. The T_B construction above works with finite sets replaced by sets of cardinality <kappa. Finite unions of small sets are small, including for singular kappa. Arbitrary intersections use one proper closed set and its finite generator list as before. Every subspace of size kappa has a subspace of size kappa with co-small topology (either in one branch or the whole subspace). It cannot be Hausdorff. The same counting and comparison argument proves b(kappa)>=3 under the stated cardinal arithmetic assumption.
 
-The exact b(aleph_0) and b(kappa) have not been determined. These bounds do not establish a full classification or justify counting m1477. No priority claim.
+The exact b(aleph_0) is three; b(kappa) for arbitrary uncountable kappa has not been determined. These bounds do not establish a full classification or justify counting m1477. No priority claim.

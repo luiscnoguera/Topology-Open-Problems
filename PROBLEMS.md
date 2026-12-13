@@ -613,3 +613,8 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1480](solved/m1480/README.md) | Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
 | [m1485](solved/m1485/README.md) | Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
 | [m1488](solved/m1488/README.md) | Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
+
+
+### m1477 — two exact project answers, with remaining arbitrary-cardinal question
+
+Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Proof](solved/m1477/README.md) and [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). No full numbered resolution counted.

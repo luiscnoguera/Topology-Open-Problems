@@ -86,6 +86,12 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). |
 | [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). |
 
+### Exact project answers to individual clauses (not counted as full numbered resolutions)
+
+| Book question | Proved result |
+|---|---|
+| [m1477](solved/m1477/README.md) — Ch. 63 Q2.7, bottleneck cross sections | Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). |
+
 ## Solutions from the literature
 
 
