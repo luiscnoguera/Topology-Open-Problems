@@ -213,6 +213,25 @@ theorem universal_metric (hQ : ¬ Consonant rationalLine)
       fun h Y _ hh => (detecting_sufficient h).mp hh⟩,
     ⟨nec,fun h Y _ hh => (detecting_sufficient h).mp hh.1⟩⟩
 
+theorem individual_chain [CompletelyRegularSpace X] (b : X) (hb : RealChain b) :
+    ((coTopology X Z = isTopology X Z → Consonant X) ↔
+      Consonant X ∨ DetectingPath Z) ∧
+    (((coTopology X Z = isTopology X Z ∧ Concordant X Z) → Consonant X) ↔
+      Consonant X ∨ DetectingPath Z) := by
+  have nec (h : (coTopology X Z = isTopology X Z ∧ Concordant X Z) → Consonant X) :
+      Consonant X ∨ DetectingPath Z := by
+    by_cases hz : DetectingPath Z
+    · exact Or.inr hz
+    · exact Or.inl (h (chain_harmonic b hb hz))
+  have suff (h : Consonant X ∨ DetectingPath Z)
+      (he : coTopology X Z = isTopology X Z) : Consonant X := by
+    rcases h with hx | hz
+    · exact hx
+    · exact (detecting_sufficient hz).mp he
+  exact ⟨⟨fun h => nec (fun hh => h hh.1),suff⟩,
+    ⟨nec,fun h hh => suff h hh.1⟩⟩
+
+#print axioms individual_chain
 #print axioms endpoint_membership
 #print axioms chain_membership
 #print axioms chain_harmonic
