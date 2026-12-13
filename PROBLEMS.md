@@ -604,6 +604,7 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1461](solved/m1461/README.md) | Ch.63 Q1.3, characterize separable continuous function universals | Necessary and sufficient intrinsic finite uniform trace criterion, [audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431); no classical class characterization claimed. |
 | [m1463](solved/m1463/README.md) | Ch.63 Q1.5, metrizability from compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). |
 | [m1464](solved/m1464/README.md) | Ch.63 Q1.6, characterize Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. |
+| [m1476](solved/m1476/README.md) | Ch.63 Q2.6, restrict realizations to a nice family | Affirmative geometric answer in ZFC: a fixed Hausdorff-dimension-zero Cantor carrier plus one interval preserves the entire embeddability quotient; Borel-only representations are impossible in general. |
 
 ## Chapter 63 — exact published answers, pass r
 

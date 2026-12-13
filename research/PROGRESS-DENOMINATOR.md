@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 74 |
+| Project, including credited transfers and derived answers | 75 |
 | External only (no project answer counted) | 57 |
-| Not yet classified as resolved here | 1,482 |
+| Not yet classified as resolved here | 1,481 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -94,3 +94,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 63 m1464 (draft p.676 Q1.6): exact functional iff characterization by countable oscillation families and closed compact-cube parameter reconstruction; audit 49167430213. No claim of m1465 metrizability.
 
 - Chapter 63 m1480 (Q3.3) is answered by the published monotone shrinking characterization; m1485 and m1488 (Q3.8, Q3.11) by Rudin's Dowker space with normal square, Szeptycki (2010). Three distinct marginals, all external.
+
+- Chapter 63 m1476 (draft p.678 Q2.6): fixed geometric family P(D) plus one interval preserves the entire mutual-embeddability quotient; Borel-only alternative is negative by the credited published representation theorem. Count once, audit 49168756461.

@@ -142,3 +142,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass q](next-closures-20261213q.md): m1464 integrated; full-function local oscillation criterion and separable case of m1465, general metrizability not proved.
 
 - [Pass r](next-closures-20261213r.md): exact external answers m1480, m1485, m1488; m1465 realcompact case and m1477 first-clause five-element lower bound, not counted.
+
+- [Pass s](next-closures-20261213s.md): m1476 integrated, fixed null carrier plus interval and Borel obstruction. [m1477 fixed-cardinal bounds](M1477-FixedCardinal.md): three to five for countable spaces, not counted as full closure.
