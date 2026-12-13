@@ -1,0 +1,30 @@
+# Branch-local audit for the new P84 bridge; does not modify main.
+name: P84 fiber code audit
+on:
+  push:
+    branches: [research-p84-dense-contact-chains]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: true
+      - name: Replay the bridge independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          export P84_BUILD="$(mktemp -d)"
+          lake env bash -c '
+            export LEAN_PATH="$P84_BUILD:$LEAN_PATH"
+            lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84CompactCapture.olean" research/P84/P84CompactCapture.lean
+            lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84TransitiveContact.olean" research/P84/P84TransitiveContact.lean
+            lean --root=research/P84 -DwarningAsError=true research/P84/P84FiberCode.lean
+          ' | tee p84-audit.log
+          if grep -E 'sorryAx|depends on axioms:.*(sorryAx|ofReduceBool)' p84-audit.log; then exit 1; fi
