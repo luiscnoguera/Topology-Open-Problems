@@ -107,3 +107,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Closure pass e](next-closures-20261213e.md): five external decisions in Chapter 9; written compact-exhaustion specialization for m1587 and monothetic embedding observation for m1413; no general closure for either.
 
 - [Closure pass f](next-closures-20261213f.md): exact external m1031; m1592 strong literature lead, m1580/m1591/m1593 recovery obligations not counted.
+
+- [Closure pass g](next-closures-20261213g.md): m1591 closed negatively by a finite-fibre example, with five audited declarations; m1592 remains a bibliographic lead.

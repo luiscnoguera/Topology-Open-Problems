@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 49 project resolutions, 46 external decisions, and 1,518 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 50 project resolutions, 46 external decisions, and 1,517 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -61,6 +61,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
 | [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). |
+| [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). |
 
 ## Solutions from the literature
 

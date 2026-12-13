@@ -516,3 +516,9 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | Marginal | Exact question | Answer | Primary theorem |
 |---|---|---|---|
 | [m1031](solved/m1031/README.md) | Ch. 44 Q33, draft p.444: co-universal Polish group | Affirmative in ZFC, prior literature | [Ding, Theorem 3.4](https://arxiv.org/abs/1109.2283) |
+
+## Chapter 68 — m1591
+
+| Marginal | Exact question | Answer | Proof |
+|---|---|---|---|
+| m1591 | Ch. 68 Q11, draft p.728, regular open compact image of an aleph-zero space | Negative in ZFC, even finite-to-one between countable regular zero-dimensional spaces | [Written counterexample and Lean kernel](solved/m1591/README.md); [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49153458457) |
