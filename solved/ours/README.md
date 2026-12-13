@@ -60,6 +60,7 @@
 | [m141](../m141/README.md) | Negative: finite-valued USC image of an LΣ(≤ω) compactum need not belong to LΣ(≤ω) | [Two Lean kernels and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904); written geometry and credited Avilés–Krupski dependency. |
 | [m142](../m142/README.md) | Negative: compact metrizable-valued USC images; the same three-point counterexample | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m144](../m144/README.md) | Affirmative upward absoluteness via finite closed cores and well-founded trees; dense metrizability corollary | [Two Lean kernels and one focused detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217); forcing argument written. |
+| [m229](../m229/README.md) | Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers. | Written |
 | [m239](../m239/README.md) | Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. | [Written + Lean core](../../research/Selection-audit.md) |
 | [m240](../m240/README.md) | Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. | [Written + Lean core](../../research/Selection-audit.md) |
 | [m244](../m244/README.md) | Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH. | [Written + Lean core](../../research/Selection-audit.md) |

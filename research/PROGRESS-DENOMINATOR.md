@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 92 |
+| Project, including credited transfers and derived answers | 93 |
 | External only (no project answer counted) | 59 |
-| Not yet classified as resolved here | 1,462 |
+| Not yet classified as resolved here | 1,461 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -108,3 +108,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapters 9, 23 and 29 add m300 and m421 as project proofs and m299, m423 and m505 as external answers. Now 86 + 57 = 143, with 1,470 remaining. P25 (m24) remains partial.
 
 - Chapter 9 adds six project answers (m239, m240, m244, m295, m296, m298) and two external (m227, m241). Total 92 + 59 = 151 with 1,462 remaining. m227 is only setting (j), individually numbered in the draft. m245 and m270 remain pending.
+
+- m229 adds the uncountable-size answer as printed. Total 93 project and 59 external, 152 distinct decisions and 1,461 remaining.

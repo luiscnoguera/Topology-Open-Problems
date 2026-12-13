@@ -976,3 +976,5 @@ m299, m300, m421, m423 and m505 are in the ledger. The last is explicitly answer
 ## Chapter 9 · Products and subgroups
 
 From 52889b1e1ac9d031674f6917b3a73c42c9f4e77a. [Audit and limits](research/Selection-audit.md). Use m239 for an open γ pair with a coordinate escape map, m227 for the published Borel example, m295 for closed subgroup traces and m298 for simultaneous Borel tests on integer words. In m298 the perfect rectangles must handle several variables, including the possibility of equal generators via coefficient collection. The construction proves existence, leaving preservation for arbitrary Borel γ-sets (m238) open here. Do not infer m245 from open-cover additivity or count m270 from part (2) alone.
+
+[m229](solved/m229/README.md) asks for uncountable size. MA gives an ℵ₁-sized subgroup example using m298 at CH and the direct σ-centered selector otherwise. Keep the continuum-size variant separate.

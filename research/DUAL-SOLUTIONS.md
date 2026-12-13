@@ -33,3 +33,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - [m244](../solved/m244/README.md). Zdomskyy's Miller-model theorem supplies the positive product input. The project includes an explicit mixed-pair ω-cover obstruction in the opposite model. The published Theorem 4.2 also implies this failure.
 - [m295](../solved/m295/README.md) and [m296](../solved/m296/README.md). Weiss, Theorems 2 and 9. Alternative proofs use a closed prefix-coded rectangle and almost disjoint integer supports, respectively. The latter keeps Weiss's model and scale strategy.
 - [m298](../solved/m298/README.md). Brendle's CH theorem and Miller's perfect-tree proof provide the set-level antecedent. Our rectangle selection controls all bounded integer expressions jointly. The book itself points to the weaker open consequence of m231. No priority claim.
+
+- [m229](../solved/m229/README.md). Brendle under CH and the classical small-cardinal argument in Miller imply the literal book answer. We prove the simultaneous subgroup strengthening using m298. Miller Question 5 requests a larger cardinality when CH fails.

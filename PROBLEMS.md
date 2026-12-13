@@ -645,6 +645,7 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 ## Chapter 9 · Selection principles
 
 - [m227](solved/m227/README.md) — Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2.
+- [m229](solved/m229/README.md) — Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers.
 - [m239](solved/m239/README.md) — Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product.
 - [m240](solved/m240/README.md) — Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239.
 - [m241](solved/m241/README.md) — Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy.
