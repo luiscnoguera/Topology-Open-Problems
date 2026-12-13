@@ -9,7 +9,7 @@ m7	blocked-exact
 m8	written-restricted-target
 m20	blocked-exact
 m23	blocked-exact
-m24	not-yet-classified
+m24	partial
 m27	verified-scope-only
 m32	not-yet-classified
 m33	blocked-exact
@@ -253,8 +253,6 @@ m295	not-yet-classified
 m296	not-yet-classified
 m297	not-yet-classified
 m298	not-yet-classified
-m299	not-yet-classified
-m300	not-yet-classified
 m301	not-yet-classified
 m303	not-yet-classified
 m304	not-yet-classified
@@ -373,9 +371,7 @@ m416	not-yet-classified
 m417	not-yet-classified
 m418	not-yet-classified
 m419	not-yet-classified
-m421	not-yet-classified
 m422	not-yet-classified
-m423	not-yet-classified
 m425	not-yet-classified
 m426	not-yet-classified
 m427	not-yet-classified
@@ -456,7 +452,6 @@ m501	not-yet-classified
 m502	not-yet-classified
 m503	not-yet-classified
 m504	not-yet-classified
-m505	not-yet-classified
 m506	not-yet-classified
 m507	not-yet-classified
 m508	not-yet-classified
