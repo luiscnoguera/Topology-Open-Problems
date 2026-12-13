@@ -138,3 +138,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [m1458](M1458-FinitelyGenerated.md): only trivial group in the finitely generated case; full countable-group classification remains open here. [m1451 independent reconstruction](../solved/m1451/FiniteSeparation.md), two Lean kernels and one detector replay, no recount.
 
 - [Pass p](next-closures-20261213p.md): m1461 local finite trace criterion and canonical beta N parameter, integrated after successful independent Lean kernel audit; m1451 and m1463 preserved without recounting.
+
+- [Pass q](next-closures-20261213q.md): m1464 integrated; full-function local oscillation criterion and separable case of m1465, general metrizability not proved.

@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 73 |
+| Project, including credited transfers and derived answers | 74 |
 | External only (no project answer counted) | 54 |
-| Not yet classified as resolved here | 1,486 |
+| Not yet classified as resolved here | 1,485 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -90,3 +90,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - m1451 (Ch.62 Q10) is a direct literature deduction for total volume of complete hyperbolic metrics; external category, not claimed to be a new proof in the literature. m1463 (Ch.63 Q1.5) is a project proof of metrizability by uniform slices; manuscript marginal 1005 is not repository P1005. Audit 49166130578. Count once each.
 
 - Chapter 63 m1461, Q1.3: complete necessary and sufficient intrinsic finite-trace characterization, not identification with a classical named class. Count once. Independent Lean audit 49166854260.
+
+- Chapter 63 m1464 (draft p.676 Q1.6): exact functional iff characterization by countable oscillation families and closed compact-cube parameter reconstruction; audit 49167430213. No claim of m1465 metrizability.
