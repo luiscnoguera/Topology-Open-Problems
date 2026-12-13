@@ -14,6 +14,15 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificat
 lake env lean -DwarningAsError=true research/lean-completion/MonotoneBook.lean
 ```
 
+
+### P22 — verified conditional reconstruction (printed P22, draft m21, Chapter 1 Q13 second clause)
+
+[LeanCompletionP22.P22_book](research/lean-completion/P22Book.lean) proves the existence of a nonseparable hereditarily Lindelöf GO-space hereditarily paracompact off its diagonal iff an abstract Souslin tree exists, under the explicit tree/line equivalence and the ordered branch model construction preceding Proposition 4.3 in Bennett–Lutzer–Rudin, *Lines, Trees, and Branch Spaces* (argument credited to Gary Gruenhage). In particular, the maximal-branch carrier, clopen cylinder complements, CCC, nonseparability, coordinatewise well-founded descent, trace rectangle countability and local finiteness for **arbitrary subspaces of the square** are internal. The remaining ordered branch model construction is not internally proved. No independence proof is claimed.
+
+Audit [49136588345](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136588345), job 151151647186, SHA `0f3e882ab10d4bb8adc3b01d16548a792965148c`: standard axioms only. Reproduce using the P10/P11 commands above and then `lake env lean -DwarningAsError=true research/lean-completion/P22Book.lean`. The pinned separate detector checkout `16f177aeb6c95e46960547de080a3ec3c0bcb098` was actually executed in [run 49136622672](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49136622672), job 151151752175: closed trace solved by `Topology.IsInducing.isClosed_preimage inducing_subtype_val (A ×ˢ B) (IsClosed.prod ha hb)`; product descent search failed with `isDefEqStuck`, and the manual proof is audited. The detector replacement of the closed trace term is being independently replayed on the research branch; the integrated source is the earlier successful manual version until that replay passes.
+
+P62/P63: the internal witness in `P74.consonanceDetectors` has been re-audited by run 49136622672, job 151151752576, SHA `e903651aefc40fe6911fa10d39f25dbc00ee4be9`. Reproduce via `bash solved/P74/check.sh`. The rational nonconsonance premise is not needed. The concrete Sierpinski-copy crosswalk and Alexandrov counterexample have separate research candidates, not yet certified.
+
 The resolution counter is unchanged. The remaining audit is on research/lean-completion-audit; do not promote failing or unverified statements.
 
 ## Current status: P76 published as a sufficient-condition answer
