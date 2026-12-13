@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 72 project resolutions, 54 external-only decisions, and 1,487 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 73 project resolutions, 54 external-only decisions, and 1,486 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -77,6 +77,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1454](solved/m1454/README.md) — Ch. 62 Q12: minimum dimension of rigid Cantor sets | Affirmative in ZFC; minimum 1 in R³, attained by ambient realization. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1455](solved/m1455/README.md) — Ch. 62 Q13 first clause: different genus, same Hausdorff dimension | Affirmative in ZFC; genus-one and genus-two examples both have ambient images of dimension 1. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1456](solved/m1456/README.md) — Ch. 62 Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. [Written proof and audited dimension kernel](solved/m1452/README.md). |
+| [m1461](solved/m1461/README.md) — Ch. 63 Q1.3, separable continuous function universals | Exact iff criterion via countably many continuous functions and compatible finite local uniform tests; canonical subspace of beta N. [Independent Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431). |
 | [m1463](solved/m1463/README.md) — Ch. 63 Q1.5, compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166130578). |
 | [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). |
 | [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). |
