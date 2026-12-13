@@ -1,0 +1,9 @@
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'P81CoverColor.packet_iff_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverColor.presentation_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverBook.compactFamily_coverClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverBook.coverClosed_compactFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverBook.colored_iff_scottSeparates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverBook.qcoverColor_iff_qrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P81CoverBook.P81_cover_book' depends on axioms: [propext, Classical.choice, Quot.sound]
