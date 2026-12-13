@@ -146,3 +146,19 @@ The original question is answered under the new direct domain condition and redu
 The book page was checked in the draft PDF, p.20 (zero-index page 29), Problem 16(1), not Problem 8 (the universal-target question). The real-valued completely regular case is known: Dolecki–Mynard, When is the Isbell topology a group topology?, Prop.2.4 (https://arxiv.org/abs/1002.2886). Ordinary consonance of regular Cech-complete spaces and dissonance of Q are classical (Dolecki–Greco–Lechicki 1995, Costantini–Watson 1998). No priority claim is made for the abstract closure formulation or the new sufficient criterion without a fuller literature review.
 
 Runtime checked in this session: cwd /, no Lean or Lake executable; git ls-remote failed DNS for github.com; bash research/P76MetricPaths/check-label-first.sh returned 127 (no local checkout). No detector execution, successful compilation or new axiom verification. The new candidate code imports only archived RelationalCertificates, not the uncompiled prior candidates. The written closure-operator theorem, local structural condition, and exact constant-rule reduction are mathematical proofs; do not label them Lean-certified. Main and solved count unchanged.
+
+### Reproduction and remote-audit attempt
+
+[DirectObservation.lean](DirectObservation.lean) formalizes the constant-anchor compression, its exact converse for clopen-observable pairs, the constructive compact-escape condition and common-mask finite-union proof, and the two exact Scott-closed-family comparisons (the closed-family version of the generation theorem). The set-valued generation operators and the product example are proved in the manuscript, not separately formalized as Lean definitions here. There are 15 candidate axiom reports. No candidate has been certified.
+
+Run the isolated replay with the repository's pinned Lean 4.19.0 and mathlib commit c44e0c8ee63ca166450922a373c7409c5d26b00b:
+
+    bash research/P76MetricPaths/check-direct-observation.sh
+
+Detector input (separate checkout of 16f177aeb6c95e46960547de080a3ec3c0bcb098):
+
+    node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/research/P76MetricPaths/DirectObservationProbe.lean
+
+The two probes test compact cutting by a closed trace and finite compatible mask intersection. No detector output is claimed.
+
+A branch-only GitHub Actions workflow was added in commit 72698dc8abc01297f6f839523b90ff1f7ae66aa2 to attempt the requested Lean audit without modifying main. The exact-commit push-run query returned an empty list. This is an audit attempt, not an observed running or successful audit.
