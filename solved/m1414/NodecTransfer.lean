@@ -21,8 +21,9 @@ theorem discrete_closed (hc : Crowded X) (hn : Nodec X) (A : Set X)
     IsClosed A := by
   classical
   apply hn
-  apply Set.eq_empty_iff_forall_notMem.mpr
-  intro z hz
+  ext z
+  simp only [mem_empty_iff_false, iff_false]
+  intro hz
   obtain ⟨x,hxI,hxA⟩ := mem_closure_iff.mp (interior_subset hz)
     (interior (closure A)) isOpen_interior hz
   obtain ⟨U,hU,hxU,hUA⟩ := hA x hxA
