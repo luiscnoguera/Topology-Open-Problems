@@ -31,6 +31,7 @@ jobs:
             lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84CompactCapture.olean" research/P84/P84CompactCapture.lean
             lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84TransitiveContact.olean" research/P84/P84TransitiveContact.lean
             lean --root=research/P84 -DwarningAsError=true research/P84/P84CoordinateRecovery.lean
+            lean --root=research/P84 -DwarningAsError=true research/P84/P84BaireBudget.lean
           ' | tee p84-axioms.log
           python - <<'PY'
           import re
@@ -40,8 +41,13 @@ jobs:
               match = re.search(r"'" + re.escape(name) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
               assert match, f"Missing axiom report for {name}"
               assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}, match.group(0)
+          for suffix in ("isClosed_constantSection", "dense_constantSection_interiors"):
+              name = "P84BaireBudget." + suffix
+              match = re.search(r"\x27" + re.escape(name) + r"\x27 (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+              assert match, f"Missing axiom report for {name}"
+              assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}, match.group(0)
           assert "sorryAx" not in text
-          print("P84 coordinate factor: all four named declarations replayed and axiom-audited.")
+          print("P84 coordinate factor: all six named declarations replayed and axiom-audited.")
           PY
   detector:
     runs-on: ubuntu-latest
