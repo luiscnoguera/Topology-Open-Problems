@@ -116,8 +116,7 @@ theorem one_visit_control (q : X → Y) (hf : FullyClosed q)
     {L : Type*} [TopologicalSpace L] [T1Space L]
     (f : L → Y) (s : Y → X) (hs : Continuous (s ∘ f))
     (hqs : Function.RightInverse s q) (visit : Y → L)
-    (hv : ∀ y, f (visit y) = y)
-    (t : L) (O V : Set X) (hO : IsOpen O) (hV : IsOpen V)
+    (t : L) (O V : Set X) (hV : IsOpen V)
     (htV : s (f t) ∈ V) (hVO : closure V ⊆ O)
     (hvc : IsCompact (closure V)) (hoc : IsCompact Oᶜ) :
     ∃ N : Set L, IsOpen N ∧ t ∈ N ∧
@@ -141,6 +140,44 @@ theorem one_visit_control (q : X → Y) (hf : FullyClosed q)
   rcases hvisit with h | h
   · exact hu.2 ⟨⟨f u,hlabel,h.symm⟩,hut⟩
   · exact hxo (h ▸ hVO (subset_closure hsV))
+
+/-- A single boundary point of each fibre gives a continuous section.
+The fibre is closed and the set outside its interior is the boundary. -/
+theorem section_from_ports (q : X → Y) (s : Y → X)
+    (hqs : Function.RightInverse s q) (hc : IsClosedMap q)
+    (hp : ∀ y : Y, (q ⁻¹' {y}) \ interior (q ⁻¹' {y}) ⊆ {s y}) :
+    Continuous s := by
+  classical
+  apply continuous_def.mpr
+  intro O hO
+  rw [isOpen_iff_mem_nhds]
+  intro y hy
+  let K : Set X := q ⁻¹' {y}
+  let V : Set X := O ∪ interior K
+  have hVo : IsOpen V := hO.union isOpen_interior
+  have hKV : K ⊆ V := by
+    intro x hx
+    by_cases h : x ∈ interior K
+    · exact Or.inr h
+    · have he : x = s y := mem_singleton_iff.mp (hp y ⟨hx,h⟩)
+      exact Or.inl (he.symm ▸ hy)
+  let N : Set Y := (q '' Vᶜ)ᶜ
+  have hNo : IsOpen N := (hc _ hVo.isClosed_compl).isOpen_compl
+  have hyN : y ∈ N := by
+    rintro ⟨x,hx,he⟩
+    exact hx (hKV (by simpa [K] using he))
+  apply Filter.mem_of_superset (hNo.mem_nhds hyN)
+  intro z hz
+  by_cases he : z = y
+  · exact he.symm ▸ hy
+  · have hsV : s z ∈ V := by
+      by_contra hn
+      exact hz ⟨s z,hn,hqs z⟩
+    rcases hsV with h | h
+    · exact h
+    · have hsK : s z ∈ K := interior_subset h
+      have hzq : q (s z) = y := by simpa [K] using hsK
+      exact (he ((hqs z).symm.trans hzq)).elim
 
 /-- Interleaving arrivals into an ordered source cannot have two
 different limits. This is the abstract obstruction to monotone lifts. -/
@@ -178,6 +215,7 @@ theorem interleaved_images {L : Type*} [LinearOrder L] [TopologicalSpace L]
 #print axioms model_fully_closed
 #print axioms fully_closed_factor
 #print axioms one_visit_control
+#print axioms section_from_ports
 #print axioms interleaved_lub
 #print axioms interleaved_images
 
