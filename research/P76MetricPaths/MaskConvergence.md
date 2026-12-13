@@ -57,6 +57,19 @@ Hence the mixed intersection map is continuous on O(Y)_Scott×P0 for each compac
 
 Neither product k-space nor sequentiality is an assertion of countable simultaneous separation. The compact-parameter variant is a written extension; the Lean module treats the sequential variant using the exact neighbourhood bases rather than defining separate function-space topology instances.
 
+
+### A stronger test-specific obstruction: infinite restriction complexity on a compact
+
+Under (KC) and the same E1, W, A and recuts of §2, an all-bad sequence of masks C_n MUST have infinitely many distinct restrictions on at least one compact K⊆Y. No product k-space or sequentiality assumption is needed for this assertion.
+
+Suppose instead that for each compact K the set {C_n∩K:n∈N} is finite. Take the closure P* of the characteristic functions of these masks in the compact pointwise cube 2^Y (Tychonoff in ZFC). Its restrictions on each K lie in that same finite set: restriction to 2^K is continuous in the pointwise topologies, and a finite subset of a Hausdorff cube is closed. Thus every member of P* is a global clopen by (KC), since each restriction agrees with one of the original masks. All its members contain A by the closed singleton conditions.
+
+Furthermore the pointwise and compact-open topologies agree on P*. For each compact K there are finitely many possible restrictions; a finite set of points of K distinguishing every pair of different restrictions makes equality with any one restriction a relatively pointwise-open condition on P*. These conditions are precisely the compact-open neighbourhood basis from §1. Therefore P* is a compact subfamily of P=Clop(Y)_k.
+
+By the fixed-A E1 argument in §2, every C∈P* satisfies (W∩union_n E_n)∩C∈H. For each C some finite recut passes H, by Scott openness. For each n the good masks G_n={C∈P*:W∩R_n∩C∈H} form a relatively open subset of P*: use the compact-parameter mixed continuity just proved, at the fixed W∩R_n. They increase and cover the compact P*. Hence one G_N=P*. This contradicts the chosen bad mask C_N∈P*. QED.
+
+Equivalently, for every actual selection of one failure mask at each recut, there exists a compact K on which those masks have infinitely many distinct binary restrictions. The new conclusion controls only real failures, not arbitrary countable closed omissions. It is stronger than the absence of a convergent subsequence. The compact K is extracted after the sequence of failures, and may depend on that sequence; adding this K to A blocks all masks that fail to contain it, but a universal finite or compact sequence of such repairs has NOT been proved. This compact-restriction theorem is a written consequence of the compact-parameter argument, not separately Lean-formalized.
+
 ## 4. Returning to the regional construction, with the corrected order
 
 Choose A jointly by §3 FIRST, so U∈Core(H,A). In a regular space apply the certified shrink_test to the Scott-open family Core(H,A), producing W∈Core(H,A) with cl W⊆U. Now fix F=cl W (or any larger closed region). The new recuts are genuinely robust at this same A, even without E1: for any open cover E_n of W∩S_A, the union G=W∩union_n E_n has W∩S_A⊆G. By the certified core_trace, G∈Core(H,A). The finite-union Scott property of Core and running_mono give some W∩R_n∈Core(H,A)⊆P_A. The cover can even be arbitrary, with a finite subfamily selected instead of running unions.
