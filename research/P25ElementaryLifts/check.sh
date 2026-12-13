@@ -9,7 +9,7 @@ python3 - "$tmp/check.log" <<'PY'
 import pathlib,re,sys
 log=pathlib.Path(sys.argv[1]).read_text()
 assert "sorryAx" not in log
-names="protected_pair finite_crossings model_fully_closed fully_closed_factor one_visit_control interleaved_lub interleaved_images".split()
+names="protected_pair finite_crossings model_fully_closed fully_closed_factor one_visit_control section_from_ports interleaved_lub interleaved_images".split()
 for name in names:
     label="P25ElementaryLifts."+name
     m=re.search("'"+re.escape(label)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
