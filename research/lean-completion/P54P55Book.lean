@@ -7,8 +7,9 @@ set_option warningAsError true
 
 universe u
 
-noncomputable def neighborhoodTest {Y : Type u} (B : ℕ → Set Y) (y : Y) (n : ℕ) : Set Y :=
-  if y ∈ B n then B n else univ
+noncomputable def neighborhoodTest {Y : Type u} (B : ℕ → Set Y) (y : Y) (n : ℕ) : Set Y := by
+  classical
+  exact if y ∈ B n then B n else univ
 
 noncomputable def nestedTests {Y : Type u} (B : ℕ → Set Y) (y : Y) : ℕ → Set Y
   | 0 => neighborhoodTest B y 0
