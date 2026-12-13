@@ -1,0 +1,110 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 24750.332894,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β}, s.Countable → t.Countable → (s ×ˢ t).Countable",
+          "rule": "Set.Countable.prod",
+          "module": "(some Mathlib.Data.Set.Countable)",
+          "conclusion": "(range f ×ˢ range g).Countable",
+          "arguments": [
+            "ℝ",
+            "ℝ",
+            "range f",
+            "range g",
+            "hf",
+            "hg"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "(range f ×ˢ range g).Countable",
+      "first": null,
+      "context": [
+        {
+          "type": "Type",
+          "name": "X"
+        },
+        {
+          "type": "X → ℝ",
+          "name": "f"
+        },
+        {
+          "type": "X → ℝ",
+          "name": "g"
+        },
+        {
+          "type": "(range f).Countable",
+          "name": "hf"
+        },
+        {
+          "type": "(range g).Countable",
+          "name": "hg"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "(range f ×ˢ range g).Countable"
+    },
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u} {β : Type v} {s : Set α}, s.Countable → ∀ (f : α → β), (f '' s).Countable",
+          "rule": "Set.Countable.image",
+          "module": "(some Mathlib.Data.Set.Countable)",
+          "conclusion": "(rep '' s).Countable",
+          "arguments": [
+            "A",
+            "Set ℝ",
+            "s",
+            "hs",
+            "rep"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 1,
+      "goal": "(rep '' s).Countable",
+      "first": null,
+      "context": [
+        {
+          "type": "Type",
+          "name": "A"
+        },
+        {
+          "type": "Set A",
+          "name": "s"
+        },
+        {
+          "type": "s.Countable",
+          "name": "hs"
+        },
+        {
+          "type": "A → Set ℝ",
+          "name": "rep"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 4,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "(rep '' s).Countable"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u} {β : Type v} {s : Set α} {t : Set β}, s.Countable → t.Countable → (s ×ˢ t).Countable\",\"rule\":\"Set.Countable.prod\",\"module\":\"(some Mathlib.Data.Set.Countable)\",\"conclusion\":\"(range f ×ˢ range g).Countable\",\"arguments\":[\"ℝ\",\"ℝ\",\"range f\",\"range g\",\"hf\",\"hg\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"(range f ×ˢ range g).Countable\",\"first\":null,\"context\":[{\"type\":\"Type\",\"name\":\"X\"},{\"type\":\"X → ℝ\",\"name\":\"f\"},{\"type\":\"X → ℝ\",\"name\":\"g\"},{\"type\":\"(range f).Countable\",\"name\":\"hf\"},{\"type\":\"(range g).Countable\",\"name\":\"hg\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact Countable.prod hf hg\nBRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u} {β : Type v} {s : Set α}, s.Countable → ∀ (f : α → β), (f '' s).Countable\",\"rule\":\"Set.Countable.image\",\"module\":\"(some Mathlib.Data.Set.Countable)\",\"conclusion\":\"(rep '' s).Countable\",\"arguments\":[\"A\",\"Set ℝ\",\"s\",\"hs\",\"rep\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":1,\"goal\":\"(rep '' s).Countable\",\"first\":null,\"context\":[{\"type\":\"Type\",\"name\":\"A\"},{\"type\":\"Set A\",\"name\":\"s\"},{\"type\":\"s.Countable\",\"name\":\"hs\"},{\"type\":\"A → Set ℝ\",\"name\":\"rep\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":4,\"applicationDiagnostics\":[]}\nTry this: exact Countable.image hs rep\n",
+  "stderr": ""
+}

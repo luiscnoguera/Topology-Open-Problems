@@ -1,0 +1,13 @@
+'QuotientBridge.recoverOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.omitSiblings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.P28_of_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.forceCompatible' does not depend on any axioms
+'QuotientBridge.exactOfTwoRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.countJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.countLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.countParts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientBridge.backToP29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BranchCategory.CountableFrontier.P28_countable_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
