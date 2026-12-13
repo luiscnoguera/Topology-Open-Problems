@@ -154,3 +154,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass w](next-closures-20261213w.md): m1475 extended to every Hausdorff space of infinite weight lambda and cardinality 2^lambda by closed graph cores. Full arbitrary-space classification still open in this project; new formal audit not yet confirmed.
 
 - [Pass w](next-closures-20261213w.md): exact published m1597 and m1604; m1605 unrestricted negative written proof, uncounted pending formal and provenance checks.
+
+- [Finite-remainder action and network refinement](next-closures-20261213-action-network.md): m1495 exact compact Hausdorff finite-derived-set variant, both audit jobs passed; m1475 graph-core audit confirmed and network extension. Both are project proofs, not external-only or full marginal closures.
