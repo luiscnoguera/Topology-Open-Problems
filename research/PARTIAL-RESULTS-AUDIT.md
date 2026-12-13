@@ -6,7 +6,7 @@ This review covers all 14 original entries in the [partial-results tree](PARTIAL
 
 | Entry | What the book needs | Audit decision |
 |---|---|---|
-| P28 / m27 | Classify all real subsets with the specified ordered-tree branch representation (Ch. 1 Q19, first question). | Retain. The countable classification and uncountable examples do not classify arbitrary uncountable subsets. |
+| P28 / m27 | Classify all real subsets with the specified ordered-tree branch representation (Ch. 1 Q19, first question). | [Resolved in ZFC](../solved/P28/README.md) by monotone quotient coordinates. The reconstruction is verified in Lean and the extraction is written. |
 | P34 / m33 | A ccc pseudocompact space that is not 2-starcompact, or impossibility (Ch. 2 Q2). | Retain. The quotient examples break trace lifting, not 2-starcompactness of their targets. |
 | P42 / m41 | Identify all levels with a strict star-refinement jump (Ch. 2 Q7). | Retain. A jump at level 3 is established; higher levels are not classified. |
 | P70 / m69 | Give sufficient conditions for the three real-valued properties (Ch. 3 Q12). | [Already answered and counted](../solved/P70/README.md); removed its stale partial entry. |

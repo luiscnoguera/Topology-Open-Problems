@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 41 project resolutions, 32 external decisions, and 1,540 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 42 project resolutions, 32 external decisions, and 1,539 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -23,6 +23,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. |
 | [P26](solved/P26/README.md) — heredity of weak perfection in GO-spaces | Affirmative in ZFC, even for GO-subspaces of weakly perfect T₁ spaces |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
+| [P28](solved/P28/README.md) — branch orders excluding a copy in each node | ZFC classification by countably many monotone quotients with closed joint image. [Lean reconstruction](solved/P28/Quotients.lean#L475) |
 | [P29](solved/P29/README.md) — representation by countable trees | ZFC characterization: removing a countable subset leaves a Gδ subset of ℝ |
 | [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
