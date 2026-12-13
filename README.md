@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 49 project resolutions, 40 external decisions, and 1,524 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 49 project resolutions, 45 external decisions, and 1,519 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -83,6 +83,11 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m100](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — paracompactness | Affirmative in ZFC in both alternatives, using Liu–Lin (2010), Corollary 3.3. |
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
 | [m302](https://arxiv.org/abs/1208.5424) — the partition pseudointersection number | Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities. |
+| [m218](solved/m218/README.md) — Ch. 9 Problem 3.1, Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6. |
+| [m230](solved/m230/README.md) — Ch. 9 Problem 5.1, Gerlits–Nagy δ versus γ | Independent for sets of reals, relative to ZFC consistency. S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1. |
+| [m231](solved/m231/README.md) — Ch. 9 Problem 5.2, Increasing unions of γ-sets | Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8. |
+| [m234](solved/m234/README.md) — Ch. 9 Problem 6.2 (first clause), Fσ heredity of Sfin(Γ,Ω) | Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4. |
+| [m235](solved/m235/README.md) — Ch. 9 Problem 6.2 (second clause), Fσ heredity of S1(Γ,Ω) | Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4. |
 | [m334](solved/m334/README.md) — Ch. 13 Q10, Countable unions of D-spaces | Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1. |
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |

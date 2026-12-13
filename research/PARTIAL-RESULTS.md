@@ -103,3 +103,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Closure pass c](next-closures-20261213c.md): five published Urysohn-group/metric answers; m1412, P48, P1010, m95 and P60 remain unresolved here.
 
 - [Closure pass d](next-closures-20261213d.md): m1585 negative via audited diagonal compact-exhaustion transfer; m334 and m1586 exact literature answers; m1587 and m109 remain pending.
+
+- [Closure pass e](next-closures-20261213e.md): five external decisions in Chapter 9; written compact-exhaustion specialization for m1587 and monothetic embedding observation for m1413; no general closure for either.

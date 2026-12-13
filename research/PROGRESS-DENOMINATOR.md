@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 49 |
-| External, without project duplicates | 40 |
-| Not yet classified as resolved here | 1,524 |
+| External, without project duplicates | 45 |
+| Not yet classified as resolved here | 1,519 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -59,3 +59,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Ch.13 Q10 (draft p.131) is m334; Ch.68 Q6 (draft p.727) is m1586. Two exact external answers, Gerlits–Juhász–Szentmiklóssy (2005) and Smolin (2024).
 
 - Ch.68 Q5 (draft p.727), m1585: [negative answer](../solved/m1585/README.md) using compact exhaustion and diagonal selection, project proof with classical dependency credited and no priority claim.
+
+- Chapter 9: m218 (Problem 3.1), m230–231 (Problems 5.1–5.2), and m234–235 (both clauses of Problem 6.2) are distinct external decisions; the two independence results are not unconditional counterexamples.

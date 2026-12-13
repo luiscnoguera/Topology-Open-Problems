@@ -500,3 +500,13 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 - [m1586](solved/m1586/README.md), Ch. 68 Q6, draft p.727: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. [Theorem 4 (preprint)](https://doi.org/10.1007/s10474-024-01474-3).
 
 - [m1585](solved/m1585/README.md), Ch. 68 Q5, draft p.727: negative in ZFC; no continuous surjection from a connected locally compact paracompact Hausdorff space onto the countable real product. [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544).
+
+## Chapter 9 — verified external decisions
+
+| Draft marginal | Question | Answer | Reference |
+|---|---|---|---|
+| [m218](solved/m218/README.md) | Problem 3.1: Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. | [A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6.](https://arxiv.org/abs/0910.4063) |
+| [m230](solved/m230/README.md) | Problem 5.1: Gerlits–Nagy δ versus γ | Independent for sets of reals, relative to ZFC consistency. | [S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1.](https://arxiv.org/abs/2111.05049) |
+| [m231](solved/m231/README.md) | Problem 5.2: Increasing unions of γ-sets | Affirmative in ZFC. | [F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.](https://arxiv.org/abs/0906.5136) |
+| [m234](solved/m234/README.md) | Problem 6.2 (first clause): Fσ heredity of Sfin(Γ,Ω) | Affirmative in ZFC. | [T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.](https://arxiv.org/abs/0906.5136) |
+| [m235](solved/m235/README.md) | Problem 6.2 (second clause): Fσ heredity of S1(Γ,Ω) | Affirmative in ZFC. | [T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.](https://arxiv.org/abs/0906.5136) |

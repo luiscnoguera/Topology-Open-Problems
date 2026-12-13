@@ -76,3 +76,15 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [m1586](../m1586/README.md), Ch. 68 Q6: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.
 
+
+## Chapter 9 — selection principles
+
+- [m218](../m218/README.md), Problem 3.1: Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6.
+
+- [m230](../m230/README.md), Problem 5.1: Independent for sets of reals, relative to ZFC consistency. S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1.
+
+- [m231](../m231/README.md), Problem 5.2: Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.
+
+- [m234](../m234/README.md), Problem 6.2 (first clause): Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
+
+- [m235](../m235/README.md), Problem 6.2 (second clause): Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
