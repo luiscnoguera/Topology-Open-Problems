@@ -36,3 +36,8 @@ Previously published solutions are credited to their authors.
 
 
 - [P54–P55](../P54-P55/README.md): both negative in ZFC, Schröder (2009), DOI 10.1017/S0960129509990065. P53 rectangular-to-sequential transfer certified; published nonregularity is an external theorem.
+
+## Chapter 3: real-valued functions
+
+- [P71](../P71/README.md): non-locally-compact real-harmonic example; see Jordan (2010) and the independent fan deduction.
+- [P75](../P75/README.md): affirmative, Jordan (2011); sourced to the published result, not counted as project work.

@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## Chapter 3 archive audit: previously unlisted answers
+
+P58–P59 now have their [exact class-interval characterization](solved/P58-P59/README.md) and audited Lean file in main. P70 has an [integrated sufficient condition](solved/P70/README.md) addressing all three real-valued properties; it is a derived answer to an open-ended request, not a necessity claim. P79 and P80 have full-scope map-certificate answers [here](solved/P79/README.md) and [here](solved/P80/README.md); P79 uses one common source for both certificates, not a pair of unrelated presentations. [Replay](research/check-archived-function-solutions.sh) · [local axiom report](research/archived-function-solutions-axioms.txt). P71 is indexed through the already archived fan witness and published antecedent; P75 is credited to Jordan's published answer. P76 remains partial. No counter or snapshot was changed.
+
 ## P81: full-scope certificate characterization archived
 
 [Proof](solved/P81/README.md). The integrated Lean theorem `P81CoverBook.P81_cover_book` answers the real-concordance clause of Chapter 3, Question 17 for any topological destination, via continuous surjections from regular locally compact Hausdorff sources. Finite colors encode failure of a common observer packet; cover trees replace Scott-open families. [Audit](solved/P81/P81CoverBook-axioms.txt), [replay](solved/P81/check.sh), [research checkpoint](https://github.com/luiscnoguera/Topology-Open-Problems/commit/564f9b11e51eea5ee77a780dc7b1022c5066db46). This is an explicit certificate class, not a classical quotient characterization. The graphic counter and frozen inventory snapshots are unchanged.

@@ -1,0 +1,6 @@
+Lean 4.19.0, Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b; warnings as errors.
+'P70Book.P70_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassRecovery.P58_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassRecovery.P59_book' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HarmonicCertificate.P79_common_presentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P80Return.P80_book' depends on axioms: [propext, Classical.choice, Quot.sound]

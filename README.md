@@ -26,6 +26,8 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. [`classification`](solved/P74/Classification.lean#L12). |
 | [P77 — concordance](solved/P77-P78/README.md) | For a Z-concordant domain, concordance is equivalent to corecompactness. [`P77_assuming`](solved/P77-P78/Domain.lean#L520). |
 | [P78 — harmonicity](solved/P77-P78/README.md) | For a Z-harmonic domain, harmonicity is equivalent to having a basis of compact neighborhoods at every point. [`P78_assuming`](solved/P77-P78/Domain.lean#L524). |
+| [P79 — real harmonicity](solved/P79/README.md) | Full-scope characterization by a common source map satisfying both certificates. [Proof in Lean](solved/P79/P79CommonPresentation.lean). |
+| [P80 — real consonance](solved/P80/README.md) | Full-scope characterization by return-patch maps. [Proof in Lean](solved/P80/P80ReturnPatches.lean). |
 | [P81 — real concordance](solved/P81/README.md) | Exact characterization for arbitrary spaces by maps from regular locally compact sources, using finite colors and cover-tree certificates. [`P81_cover_book`](solved/P81/P81CoverBook.lean#L162). |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
@@ -33,11 +35,14 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
 | [P56](solved/P56/README.md) — given-class test spaces | Exact characterization by mutual saturation and cofinal bad profiles, for both splitting and admissibility. Arbitrary fixed Y,Z; Lean book-level equivalence. [`P56_book`](solved/P56/P56P57Certificates.lean#L649). |
 | [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. [`P57_book`](solved/P56/P56P57Certificates.lean#L657). |
+| [P58 — classes closed under greatest splitting](solved/P58-P59/README.md) | Exact description by class intervals with a hitting condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
+| [P59 — class membership and admissibility](solved/P58-P59/README.md) | Exact description by class intervals with an evaluation condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. |
 | [P53](solved/P53/README.md) — greatest splitting topology | Direct finite-rectangle open-set criterion and exact saturation closure; certified derived characterization, based on P57 and classical continuous convergence. [`open_test`](solved/P53/P53RectangularClosure.lean#L19), [`closure_formula`](solved/P53/P53RectangularClosure.lean#L45). |
 | [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. [Lean bridge: `natural_closed_iff_compact_sequences`](solved/P54-P55/P54SequentialTransfer.lean#L172). |
 | [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. [Lean bridge: `natural_closed_iff_compact_sequences`](solved/P54-P55/P54SequentialTransfer.lean#L172). |
 | [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
+| [P70 — sufficient real-function conditions](solved/P70/README.md) | Compact generation gives a sufficient condition for all three real properties asked for. [Proof in Lean](solved/P70/P70Book.lean). |
 | [P72](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — point-countable type | Affirmative in ZFC: the sequential fan is real-harmonic but not of point-countable type. |
 | [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
 | [P82](solved/P82-P83/P82-ESSENTIAL.md) — compact-covering s-images | Affirmative in ZFC via essential finite neighborhood covers. |
@@ -66,6 +71,8 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 | [P14](solved/P14/README.md) — heredity of monotone Lindelöfness | Affirmative in ZFC |
 | [P52](solved/P52/README.md) — universal bound on extent | Negative, Song (2003) |
 | [P64 — trivial concordance for finite targets](solved/P64/README.md) | Negative, Jordan (2012): the discrete two-point space is not a universal target |
+| [P71 — non-locally-compact real-harmonic example](solved/P71/README.md) | Affirmative; Jordan (2010) and the fan witness already used for P72–P73. |
+| [P75 — real-concordant nonconsonant example](solved/P75/README.md) | Affirmative, Francis Jordan (2011). |
 | [P65–P67 — trivial concordance](solved/P65-P67/README.md) | Negative: the target ℕ ⊔ S refutes all three variants; reconstruction of known results |
 
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).

@@ -55,3 +55,13 @@ Lean reconstructions of known results are formalization contributions, not new s
 - [P64](P64/README.md): negative, Jordan (2012), discrete two-point target; published classification application, not a new solution.
 
 
+
+## Additional audited Chapter 3 answers
+
+| Problem | Answer |
+|---|---|
+| [P58 — classes closed under greatest splitting](P58-P59/README.md) | Exact description by class intervals with a hitting condition. [Proof in Lean](P58-P59/ClassRecovery.lean). |
+| [P59 — class membership and admissibility](P58-P59/README.md) | Exact description by class intervals with an evaluation condition. [Proof in Lean](P58-P59/ClassRecovery.lean). |
+| [P70 — sufficient real-function conditions](P70/README.md) | Compact generation gives a sufficient condition for all three real properties asked for. [Proof in Lean](P70/P70Book.lean). |
+| [P79 — real harmonicity](P79/README.md) | Full-scope characterization by a common source map satisfying both certificates. [Proof in Lean](P79/P79CommonPresentation.lean). |
+| [P80 — real consonance](P80/README.md) | Full-scope characterization by return-patch maps. [Proof in Lean](P80/P80ReturnPatches.lean). |
