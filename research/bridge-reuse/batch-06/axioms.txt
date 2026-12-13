@@ -1,0 +1,2 @@
+'compact_lift_closed_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'compact_lift_finite_cover_interior' depends on axioms: [propext, Classical.choice, Quot.sound]

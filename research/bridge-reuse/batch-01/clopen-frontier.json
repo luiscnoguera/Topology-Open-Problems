@@ -1,0 +1,17 @@
+{
+  "status": 1,
+  "elapsed_ms": 26357,
+  "classification": "inspect-individual-candidates",
+  "term": null,
+  "routes": [
+    {
+      "rules": [
+        "continuous_pi"
+      ],
+      "pending": [
+        "∀ (i : ℕ), Continuous fun a => (U i).boolIndicator a"
+      ],
+      "budget_reached": false
+    }
+  ]
+}

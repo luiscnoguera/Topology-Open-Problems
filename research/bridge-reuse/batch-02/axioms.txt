@@ -1,0 +1,5 @@
+'BridgeReuseBatch02.countable_trace_layer_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeReuseBatch02.countable_live_compact_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeReuseBatch02.isGDelta_of_countably_closed_local_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

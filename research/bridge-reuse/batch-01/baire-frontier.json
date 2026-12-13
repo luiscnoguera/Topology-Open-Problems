@@ -1,0 +1,15 @@
+{
+  "status": 0,
+  "elapsed_ms": 26064,
+  "classification": "inspect-individual-candidates",
+  "term": "exact nonempty_interior_of_iUnion_of_closed hc hU",
+  "routes": [
+    {
+      "rules": [
+        "nonempty_interior_of_iUnion_of_closed"
+      ],
+      "pending": [],
+      "budget_reached": false
+    }
+  ]
+}

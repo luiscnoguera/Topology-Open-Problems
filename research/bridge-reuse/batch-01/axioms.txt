@@ -1,0 +1,4 @@
+'BridgeReuse.real_cleavability_iff_countable_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeReuse.uncountable_range_of_dense_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'countable_closed_cover_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clopen_code_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

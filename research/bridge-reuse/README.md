@@ -11,7 +11,7 @@ question prose are not republished here. The old input preparation verifies
 the PDF hash and applies the statement-level draft m81/m82 correction for
 P82/P83. This experiment retains those 1,563 distinct unresolved-in-the-index
 locator rows. A locator can share context with a distinct lettered subquestion.
-The twenty-six entries in review.tsv are separately annotated where needed.
+Entries in review.tsv are separately annotated where needed.
 
 ```sh
 git fetch origin main:refs/remotes/origin/main research-fifty-recovery-triangles:refs/remotes/origin/research-fifty-recovery-triangles
@@ -101,3 +101,14 @@ evidence references, and rebuild [the remaining candidate queue](queue.tsv).
 The next pass should prefer its unreviewed contract leads and record
 concrete matches or mismatches in review.tsv, rather than repeating this
 automated scan.
+
+## Reviewed follow-up batches
+
+- [Batch 01](batch-01/README.md): ordered-space questions, exact known consistency transfer, formal clopen coding, and compact real-target cleavage.
+- [Batch 02](batch-02/README.md): compact traces and both published answers to Chapter 4 Q15.
+- [Batch 03](batch-03/README.md): weak separation, ordered basis types and countable networks.
+- [Batch 04](batch-04/README.md): exact published consistency answer for Chapter 23 Q4 and a Dowker rank certificate.
+- [Batch 05](batch-05/README.md): group topologies, function-space obstruction, and compact lifts versus metric presentations.
+- [Batch 06](batch-06/README.md): two published answers on sequence-covering maps, plus network and star-covering subcases.
+
+The six follow-up batches reviewed 48 distinct pending IDs in parallel. Their [assignment](batch-plan.tsv) is disjoint. Reference results, restricted deductions, and detector replays are separated in the ledger; no automatic closure, main-branch edit, or solved-count increment was made.
