@@ -81,7 +81,7 @@ For a regular Y (without any Hausdorff axiom), impose the geometric cofinal-anch
 (RCE) For each closed F⊆Y and each compact A0⊆Y there is a compact A⊇A0
       such that Eω holds for F,A and F∩Hull A is Lindelöf.
 
-One may instead require it for a chosen family of closed regions F with the property that every open U is covered by interiors of its members contained in U, closed under finite unions. For any given H,U one needs only the specific F selected below and the local shrink condition on its trace, not (RCE) for all F.
+One may instead require it for a chosen family of closed regions F with the property that every open U is covered by interiors of its members contained in U, closed under finite unions and containing the empty region. In that version choose finitely many such interiors whose union W belongs to H, and let F be the union of the corresponding closed regions; cl W⊆F⊆U. The remainder of the proof is unchanged. For any given H,U one needs only this F and the local shrink condition on its trace, not (RCE) for all F. Note that the all-closed-F version of (RCE) is equivalent to the cofinal condition just for F=Y (closed subsets of Lindelöf traces are Lindelöf). It is the regional-basis version and the local activation lemma that avoid that stronger global condition.
 
 **Regional detector.** If Y is regular, satisfies (RCE) and (T) (consonance of all compact-code traces), then for any fixed nonindiscrete Z, C_Z(Y) iff C(Y).
 
@@ -138,3 +138,23 @@ This example checks that the new sufficient condition is not simply a disguised 
 The new bridge answers the user's concrete request for a joint Scott neighbourhood using local escape. The general P76 classification of detecting individual domains remains open. The first stronger lemma not proved here: can one replace the relative countable compatibility E2 (for a suitably enlarged compact A) by ordinary local closedness E1 alone, assuming only C_2 and (T), perhaps with regional Lindelöf traces and local shrinking? The proof of regional_thinning pinpoints the gap: each bad finite recut has a mask C_n; E1 separates one closed escape at a time but does not by itself supply a common mask avoiding the countably many F\C_n. The convergent-sequence control shows that E1 does not imply E2 for an arbitrary fixed A; it is not a counterexample to this stronger cofinal question. No assertion of impossibility or general necessity is made.
 
 Written proof and example above are independent of Lean audit. RegionalEscape.lean formalizes the projection-to-mask bridge, the split, countable thinning, actual Scott family, joint activation and reuse of trace_recover. The book's general P76 remains open; do not modify main or the solved counter.
+
+
+## 8. Exact Lean and detector verification
+
+Local environment: no lean or lake in PATH; git ls-remote failed with DNS error (exit 128). All reported formal executions were performed in the branch-specific remote workflow, with Lean 4.19.0 and mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+
+First run 49081079660: the countable regional_thinning theorem had only the allowed axioms, but the whole file failed due to unused-variable lint, an extra intro in a finite-union induction, and a dependent membership premise in the shrink induction. The three initially composite detector probes abstained. The intermediate patch at 6f63ef1eda99682a677a7fcfbb0832f01df25cc4 refined the detector premises to the actual locally established facts and fixed the finite-union binder. The final source SHA **1b07d8fe94507b491dbd6b0eb9707b17098b9228** also repaired the remaining lints/induction dependency.
+
+**Final integrated audit passed:** [run 49081377242](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49081377242), replay job 150976939821. The source compiled without the detector and all 14 requested P76RegionalEscape named reports passed the exact axiom allowlist (propext, Classical.choice, Quot.sound; running_contains uses no axioms). In particular regional_escape_from_projection, escape_from_two_parts, escape_to_two_parts, regional_thinning, regionalCore_compact, regional_activation, cofinal_activation and regional_detector passed. The replay imports the previously certified RelationalCertificates, DirectObservation and TraceInterior source. No sorryAx in the final named reports.
+
+**Final detector audit passed:** same run, job 150976940114, pinned independent detector checkout 16f177aeb6c95e46960547de080a3ec3c0bcb098. The three refined probes were found using bridge_discover and all three explicit terms independently recompiled with Mathlib alone:
+- closedRegionEscape: IsClosed.sdiff hW hE
+- localClosureBound: closure_mono hsub
+- closedLindelofTrace: IsLindelof.of_isClosed_subset hL hclosed hsub
+
+Each replay uses only the allowed axioms. The refined probe premises are supplied by elementary local arguments in the integrated proof, not extra structural hypotheses of its theorem. This verifies the three library bridges, not automatic discovery of the entire Scott argument.
+
+Reproduce with bash research/P76MetricPaths/check-regional-escape.sh. The branch-only workflow also runs the detector via node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/RegionalEscapeProbe.lean and replays explicit terms with replay-regional-probes.py.
+
+Formal scope: the closed-region version, local shrinking lemma, projection-to-mask implication (given a clopen neighbourhood refinement), equivalence of the two mask obligations, full Scott-neighbourhood construction and global cofinal detector are certified. The geometric reverse interpretation via the canonical cube, P-set equivalence, compact-trace finite specialization, restricted regional-basis version, zero-set refinement and Hilbert/Cantor example are written proofs, not separately Lean-certified in this session. No general P76 closure. Main and counter untouched.
