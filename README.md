@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 74 project resolutions, 54 external-only decisions, and 1,485 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 74 project resolutions, 57 external-only decisions, and 1,482 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -146,6 +146,9 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m1448](solved/m1448/README.md) — Ch. 62 Q7: infinite differences in Bing–Whitehead constructions | Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6. |
 | [m1451](solved/m1451/README.md) — Ch. 62 Q10, total hyperbolic volume | Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed. |
 | [m1457](solved/m1457/README.md) — Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group | Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion. |
+| [m1480](solved/m1480/README.md) — Ch. 63 Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
+| [m1485](solved/m1485/README.md) — Ch. 63 Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
+| [m1488](solved/m1488/README.md) — Ch. 63 Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
 | [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |

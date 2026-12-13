@@ -140,3 +140,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass p](next-closures-20261213p.md): m1461 local finite trace criterion and canonical beta N parameter, integrated after successful independent Lean kernel audit; m1451 and m1463 preserved without recounting.
 
 - [Pass q](next-closures-20261213q.md): m1464 integrated; full-function local oscillation criterion and separable case of m1465, general metrizability not proved.
+
+- [Pass r](next-closures-20261213r.md): exact external answers m1480, m1485, m1488; m1465 realcompact case and m1477 first-clause five-element lower bound, not counted.

@@ -93,6 +93,9 @@ Previously published solutions are credited to their authors. The [both-proof in
 - [m1448](../m1448/README.md), Ch. 62 Q7: infinite differences in Bing–Whitehead constructions: Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6.
 - [m1451](../m1451/README.md), Ch. 62 Q10: Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed.
 - [m1457](../m1457/README.md), Ch. 62 Q14: inequivalent rigid Cantor sets with same complement fundamental group: Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion.
+- [m1480](../m1480/README.md), Ch. 63 Q3.3: a monotone covering version of countable paracompactness: Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4).
+- [m1485](../m1485/README.md), Ch. 63 Q3.8: a normal space with Dowker square in ZFC: Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact.
+- [m1488](../m1488/README.md), Ch. 63 Q3.11: a Dowker space with Dowker square: Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
 
 - [m1583](https://doi.org/10.1016/j.topol.2009.04.038), Ch. 68 Q3 — biquotient sequence-covering maps: Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition.
 

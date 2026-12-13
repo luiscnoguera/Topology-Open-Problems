@@ -604,3 +604,11 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1461](solved/m1461/README.md) | Ch.63 Q1.3, characterize separable continuous function universals | Necessary and sufficient intrinsic finite uniform trace criterion, [audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431); no classical class characterization claimed. |
 | [m1463](solved/m1463/README.md) | Ch.63 Q1.5, metrizability from compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). |
 | [m1464](solved/m1464/README.md) | Ch.63 Q1.6, characterize Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. |
+
+## Chapter 63 — exact published answers, pass r
+
+| Marginal | Original question | Decision |
+|---|---|---|
+| [m1480](solved/m1480/README.md) | Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
+| [m1485](solved/m1485/README.md) | Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
+| [m1488](solved/m1488/README.md) | Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
