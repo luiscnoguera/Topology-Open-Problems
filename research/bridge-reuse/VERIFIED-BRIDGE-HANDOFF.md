@@ -89,3 +89,7 @@ Used as reference, not as newly solved problems.
 - Six batch dossiers: [01](batch-01/README.md), [02](batch-02/README.md), [03](batch-03/README.md), [04](batch-04/README.md), [05](batch-05/README.md), [06](batch-06/README.md). Replay logs are in each batch's `axioms.txt`.
 - Pin detector `16f177aeb6c95e46960547de080a3ec3c0bcb098`. Use `bridge_discover` with the exact Lean subgoal and then rebuild the explicit proof term without the tactic. An abstention is not a falsity proof. Examples passing independent replay include Baire closed-cover interior (01), finite-to-countable traces (02), split closure minimality (04), and compact closed residue (06).
 - The six exact literature matches are **audit** tasks; the original-scope research work is the unresolved part of C. Keep `main` and the solved counter untouched unless separately approved.
+
+## Follow-up from 0369f790
+
+[Transfer proofs and next lemmas](transfer/README.md) cover m1580 (shrinking finite graph obstructions), m1581–m1582 (local Helly repair), m96–m99 (ownership and finite preceding covers) and m1204 (uniform oscillation on an ordinal tail). These are partial results. See the separate detector report and integrated search-free audit there.

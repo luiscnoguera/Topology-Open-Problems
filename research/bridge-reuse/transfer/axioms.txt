@@ -1,0 +1,12 @@
+'BridgeReuseBatch02.countable_trace_layer_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeReuseBatch02.countable_live_compact_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BridgeReuseBatch02.isGDelta_of_countably_closed_local_pieces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'compactCover_quotient_of_sequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'projectionTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'closedCarrierTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'meshFragment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cofinalParameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'noTriangleStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'closedStrataRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]

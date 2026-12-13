@@ -1,0 +1,301 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 32319.327276,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s",
+          "rule": "IsCompact.isClosed",
+          "module": "(some Mathlib.Topology.Separation.Hausdorff)",
+          "conclusion": "IsClosed (Prod.snd '' B)",
+          "arguments": [
+            "Z",
+            "inst✝¹",
+            "inst✝",
+            "Prod.snd '' B",
+            "IsCompact.image hB continuous_snd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\n  IsCompact s → Continuous f → IsCompact (f '' s)",
+          "rule": "IsCompact.image",
+          "module": "(some Mathlib.Topology.Compactness.Compact)",
+          "conclusion": "IsCompact (Prod.snd '' B)",
+          "arguments": [
+            "I × Z",
+            "Z",
+            "instTopologicalSpaceProd",
+            "inst✝¹",
+            "B",
+            "Prod.snd",
+            "hB",
+            "continuous_snd"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y], Continuous Prod.snd",
+          "rule": "continuous_snd",
+          "module": "(some Mathlib.Topology.Constructions.SumProd)",
+          "conclusion": "Continuous Prod.snd",
+          "arguments": [
+            "I",
+            "Z",
+            "inst✝²",
+            "inst✝¹"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 1,
+      "goal": "IsClosed (Prod.snd '' B)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "I"
+        },
+        {
+          "type": "Type u_2",
+          "name": "Z"
+        },
+        {
+          "type": "TopologicalSpace I",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "TopologicalSpace Z",
+          "name": "inst._@._stdin._hyg.12325"
+        },
+        {
+          "type": "T2Space Z",
+          "name": "inst._@._stdin._hyg.12328"
+        },
+        {
+          "type": "Set (I × Z)",
+          "name": "B"
+        },
+        {
+          "type": "IsCompact B",
+          "name": "hB"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 37,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\n  IsClosed (Set.restrict ?S '' ?s)\nwith\n  IsClosed (Prod.snd '' B)\nI : Type u_1\nZ : Type u_2\ninst✝² : TopologicalSpace I\ninst✝¹ : TopologicalSpace Z\ninst✝ : T2Space Z\nB : Set (I × Z)\nhB : IsCompact B\n⊢ IsClosed (Prod.snd '' B)"
+        },
+        {
+          "category": "elaboration",
+          "message": "IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\n  IsClosed ((fun x => x ?i) '' ?s)\nwith\n  IsClosed (Prod.snd '' B)\nI : Type u_1\nZ : Type u_2\ninst✝² : TopologicalSpace I\ninst✝¹ : TopologicalSpace Z\ninst✝ : T2Space Z\nB : Set (I × Z)\nhB : IsCompact B\n⊢ IsClosed (Prod.snd '' B)"
+        },
+        {
+          "category": "instance",
+          "message": "IsCompact.preimage_continuous: failed to synthesize\n  T2Space (I × Z → Prop)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "instance",
+          "message": "isClosed_discrete: failed to synthesize\n  DiscreteTopology Z\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "instance",
+          "message": "Topology.RelCWComplex.isClosedBase: failed to synthesize\n  Topology.RelCWComplex ?C (Prod.snd '' B)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "elaboration",
+          "message": "IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\n  IsClosed (Set.restrict ?S '' ?s)\nwith\n  IsClosed (Prod.snd '' B)\nI : Type u_1\nZ : Type u_2\ninst✝² : TopologicalSpace I\ninst✝¹ : TopologicalSpace Z\ninst✝ : T2Space Z\nB : Set (I × Z)\nhB : IsCompact B\n⊢ IsClosed (Prod.snd '' B)"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "IsClosed (Prod.snd '' B)"
+    },
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u} {s₁ s₂ : Set X} [inst : TopologicalSpace X], IsClosed s₁ → IsClosed s₂ → IsClosed (s₁ ∩ s₂)",
+          "rule": "IsClosed.inter",
+          "module": "(some Mathlib.Topology.Basic)",
+          "conclusion": "IsClosed (K ∩ D)",
+          "arguments": [
+            "X",
+            "K",
+            "D",
+            "inst✝¹",
+            "?m.88731 closedCarrierTrace hK hD",
+            "hD"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "IsClosed K"
+      ],
+      "localUses": 1,
+      "goal": "IsClosed (K ∩ D)",
+      "first": "IsClosed K",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12352"
+        },
+        {
+          "type": "T2Space X",
+          "name": "inst._@._stdin._hyg.12355"
+        },
+        {
+          "type": "Set X",
+          "name": "K"
+        },
+        {
+          "type": "Set X",
+          "name": "D"
+        },
+        {
+          "type": "IsCompact K",
+          "name": "hK"
+        },
+        {
+          "type": "IsClosed D",
+          "name": "hD"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": true,
+      "attempts": 512,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "continuousOn_apply: tactic 'apply' failed, failed to unify\n  ContinuousOn (fun (p : (i : ?ι) → ?π i) => p ?i) ?s\nwith\n  ContinuousOn (fun (x : X) => x) K\ncase hf\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ ContinuousOn (fun x => x) K"
+        },
+        {
+          "category": "elaboration",
+          "message": "continuousOn_const: tactic 'apply' failed, failed to unify\n  ContinuousOn (fun x => ?c) ?s\nwith\n  ContinuousOn (fun x => x) K\ncase hf\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ ContinuousOn (fun x => x) K"
+        },
+        {
+          "category": "elaboration",
+          "message": "LocallyFinite.continuousOn_iUnion: tactic 'apply' failed, failed to unify\n  ContinuousOn ?g (⋃ i, ?f i)\nwith\n  ContinuousOn (fun x => x) K\ncase hf\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ ContinuousOn (fun x => x) K"
+        },
+        {
+          "category": "elaboration",
+          "message": "IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\n  IsClosed (Set.restrict ?S '' ?s)\nwith\n  IsClosed K\ncase hs\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ IsClosed K"
+        },
+        {
+          "category": "elaboration",
+          "message": "IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\n  IsClosed ((fun x => x ?i) '' ?s)\nwith\n  IsClosed K\ncase hs\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ IsClosed K"
+        },
+        {
+          "category": "elaboration",
+          "message": "ContinuousMap.isClosed_setOf_mapsTo: tactic 'apply' failed, failed to unify\n  IsClosed {f | Set.MapsTo ⇑f ?s ?t}\nwith\n  IsClosed K\ncase hs\nX : Type u_1\ninst✝¹ : TopologicalSpace X\ninst✝ : T2Space X\nK D : Set X\nhK : IsCompact K\nhD : IsClosed D\n⊢ IsClosed K"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "IsClosed (K ∩ D)"
+    },
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s",
+          "rule": "IsCompact.isClosed",
+          "module": "(some Mathlib.Topology.Separation.Hausdorff)",
+          "conclusion": "IsClosed (f '' L)",
+          "arguments": [
+            "Y",
+            "inst✝¹",
+            "inst✝",
+            "f '' L",
+            "IsCompact.image hL hf"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\n  IsCompact s → Continuous f → IsCompact (f '' s)",
+          "rule": "IsCompact.image",
+          "module": "(some Mathlib.Topology.Compactness.Compact)",
+          "conclusion": "IsCompact (f '' L)",
+          "arguments": [
+            "M",
+            "Y",
+            "inst✝²",
+            "inst✝¹",
+            "L",
+            "f",
+            "hL",
+            "hf"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "IsClosed (f '' L)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "M"
+        },
+        {
+          "type": "Type u_2",
+          "name": "Y"
+        },
+        {
+          "type": "TopologicalSpace M",
+          "name": "inst._@._stdin._hyg.12378"
+        },
+        {
+          "type": "TopologicalSpace Y",
+          "name": "inst._@._stdin._hyg.12381"
+        },
+        {
+          "type": "T2Space Y",
+          "name": "inst._@._stdin._hyg.12384"
+        },
+        {
+          "type": "M → Y",
+          "name": "f"
+        },
+        {
+          "type": "Set M",
+          "name": "L"
+        },
+        {
+          "type": "Continuous f",
+          "name": "hf"
+        },
+        {
+          "type": "IsCompact L",
+          "name": "hL"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 9,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\n  IsClosed (Set.restrict ?S '' ?s)\nwith\n  IsClosed (f '' L)\nM : Type u_1\nY : Type u_2\ninst✝² : TopologicalSpace M\ninst✝¹ : TopologicalSpace Y\ninst✝ : T2Space Y\nf : M → Y\nL : Set M\nhf : Continuous f\nhL : IsCompact L\n⊢ IsClosed (f '' L)"
+        },
+        {
+          "category": "elaboration",
+          "message": "IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\n  IsClosed ((fun x => x ?i) '' ?s)\nwith\n  IsClosed (f '' L)\nM : Type u_1\nY : Type u_2\ninst✝² : TopologicalSpace M\ninst✝¹ : TopologicalSpace Y\ninst✝ : T2Space Y\nf : M → Y\nL : Set M\nhf : Continuous f\nhL : IsCompact L\n⊢ IsClosed (f '' L)"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "IsClosed (f '' L)"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s\",\"rule\":\"IsCompact.isClosed\",\"module\":\"(some Mathlib.Topology.Separation.Hausdorff)\",\"conclusion\":\"IsClosed (Prod.snd '' B)\",\"arguments\":[\"Z\",\"inst✝¹\",\"inst✝\",\"Prod.snd '' B\",\"IsCompact.image hB continuous_snd\"]},{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\\n  IsCompact s → Continuous f → IsCompact (f '' s)\",\"rule\":\"IsCompact.image\",\"module\":\"(some Mathlib.Topology.Compactness.Compact)\",\"conclusion\":\"IsCompact (Prod.snd '' B)\",\"arguments\":[\"I × Z\",\"Z\",\"instTopologicalSpaceProd\",\"inst✝¹\",\"B\",\"Prod.snd\",\"hB\",\"continuous_snd\"]},{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y], Continuous Prod.snd\",\"rule\":\"continuous_snd\",\"module\":\"(some Mathlib.Topology.Constructions.SumProd)\",\"conclusion\":\"Continuous Prod.snd\",\"arguments\":[\"I\",\"Z\",\"inst✝²\",\"inst✝¹\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":1,\"goal\":\"IsClosed (Prod.snd '' B)\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"I\"},{\"type\":\"Type u_2\",\"name\":\"Z\"},{\"type\":\"TopologicalSpace I\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"TopologicalSpace Z\",\"name\":\"inst._@._stdin._hyg.12325\"},{\"type\":\"T2Space Z\",\"name\":\"inst._@._stdin._hyg.12328\"},{\"type\":\"Set (I × Z)\",\"name\":\"B\"},{\"type\":\"IsCompact B\",\"name\":\"hB\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":37,\"applicationDiagnostics\":[\"IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\\n  IsClosed (Set.restrict ?S '' ?s)\\nwith\\n  IsClosed (Prod.snd '' B)\\nI : Type u_1\\nZ : Type u_2\\ninst✝² : TopologicalSpace I\\ninst✝¹ : TopologicalSpace Z\\ninst✝ : T2Space Z\\nB : Set (I × Z)\\nhB : IsCompact B\\n⊢ IsClosed (Prod.snd '' B)\",\"IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\\n  IsClosed ((fun x => x ?i) '' ?s)\\nwith\\n  IsClosed (Prod.snd '' B)\\nI : Type u_1\\nZ : Type u_2\\ninst✝² : TopologicalSpace I\\ninst✝¹ : TopologicalSpace Z\\ninst✝ : T2Space Z\\nB : Set (I × Z)\\nhB : IsCompact B\\n⊢ IsClosed (Prod.snd '' B)\",\"IsCompact.preimage_continuous: failed to synthesize\\n  T2Space (I × Z → Prop)\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\",\"isClosed_discrete: failed to synthesize\\n  DiscreteTopology Z\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\",\"Topology.RelCWComplex.isClosedBase: failed to synthesize\\n  Topology.RelCWComplex ?C (Prod.snd '' B)\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\",\"IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\\n  IsClosed (Set.restrict ?S '' ?s)\\nwith\\n  IsClosed (Prod.snd '' B)\\nI : Type u_1\\nZ : Type u_2\\ninst✝² : TopologicalSpace I\\ninst✝¹ : TopologicalSpace Z\\ninst✝ : T2Space Z\\nB : Set (I × Z)\\nhB : IsCompact B\\n⊢ IsClosed (Prod.snd '' B)\"]}\nTry this: exact IsCompact.isClosed (IsCompact.image hB continuous_snd)\nresearch/bridge-reuse/transfer/Goals.lean:10:12: error: BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u} {s₁ s₂ : Set X} [inst : TopologicalSpace X], IsClosed s₁ → IsClosed s₂ → IsClosed (s₁ ∩ s₂)\",\"rule\":\"IsClosed.inter\",\"module\":\"(some Mathlib.Topology.Basic)\",\"conclusion\":\"IsClosed (K ∩ D)\",\"arguments\":[\"X\",\"K\",\"D\",\"inst✝¹\",\"?m.88731 closedCarrierTrace hK hD\",\"hD\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[\"IsClosed K\"],\"localUses\":1,\"goal\":\"IsClosed (K ∩ D)\",\"first\":\"IsClosed K\",\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12352\"},{\"type\":\"T2Space X\",\"name\":\"inst._@._stdin._hyg.12355\"},{\"type\":\"Set X\",\"name\":\"K\"},{\"type\":\"Set X\",\"name\":\"D\"},{\"type\":\"IsCompact K\",\"name\":\"hK\"},{\"type\":\"IsClosed D\",\"name\":\"hD\"}],\"classification\":\"research-hypothesis\",\"budgetReached\":true,\"attempts\":512,\"applicationDiagnostics\":[\"continuousOn_apply: tactic 'apply' failed, failed to unify\\n  ContinuousOn (fun (p : (i : ?ι) → ?π i) => p ?i) ?s\\nwith\\n  ContinuousOn (fun (x : X) => x) K\\ncase hf\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ ContinuousOn (fun x => x) K\",\"continuousOn_const: tactic 'apply' failed, failed to unify\\n  ContinuousOn (fun x => ?c) ?s\\nwith\\n  ContinuousOn (fun x => x) K\\ncase hf\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ ContinuousOn (fun x => x) K\",\"LocallyFinite.continuousOn_iUnion: tactic 'apply' failed, failed to unify\\n  ContinuousOn ?g (⋃ i, ?f i)\\nwith\\n  ContinuousOn (fun x => x) K\\ncase hf\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ ContinuousOn (fun x => x) K\",\"IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\\n  IsClosed (Set.restrict ?S '' ?s)\\nwith\\n  IsClosed K\\ncase hs\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ IsClosed K\",\"IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\\n  IsClosed ((fun x => x ?i) '' ?s)\\nwith\\n  IsClosed K\\ncase hs\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ IsClosed K\",\"ContinuousMap.isClosed_setOf_mapsTo: tactic 'apply' failed, failed to unify\\n  IsClosed {f | Set.MapsTo ⇑f ?s ?t}\\nwith\\n  IsClosed K\\ncase hs\\nX : Type u_1\\ninst✝¹ : TopologicalSpace X\\ninst✝ : T2Space X\\nK D : Set X\\nhK : IsCompact K\\nhD : IsClosed D\\n⊢ IsClosed K\"]}\nBRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s\",\"rule\":\"IsCompact.isClosed\",\"module\":\"(some Mathlib.Topology.Separation.Hausdorff)\",\"conclusion\":\"IsClosed (f '' L)\",\"arguments\":[\"Y\",\"inst✝¹\",\"inst✝\",\"f '' L\",\"IsCompact.image hL hf\"]},{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\\n  IsCompact s → Continuous f → IsCompact (f '' s)\",\"rule\":\"IsCompact.image\",\"module\":\"(some Mathlib.Topology.Compactness.Compact)\",\"conclusion\":\"IsCompact (f '' L)\",\"arguments\":[\"M\",\"Y\",\"inst✝²\",\"inst✝¹\",\"L\",\"f\",\"hL\",\"hf\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"IsClosed (f '' L)\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"M\"},{\"type\":\"Type u_2\",\"name\":\"Y\"},{\"type\":\"TopologicalSpace M\",\"name\":\"inst._@._stdin._hyg.12378\"},{\"type\":\"TopologicalSpace Y\",\"name\":\"inst._@._stdin._hyg.12381\"},{\"type\":\"T2Space Y\",\"name\":\"inst._@._stdin._hyg.12384\"},{\"type\":\"M → Y\",\"name\":\"f\"},{\"type\":\"Set M\",\"name\":\"L\"},{\"type\":\"Continuous f\",\"name\":\"hf\"},{\"type\":\"IsCompact L\",\"name\":\"hL\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":9,\"applicationDiagnostics\":[\"IsCompact.isClosed_image_restrict: tactic 'apply' failed, failed to unify\\n  IsClosed (Set.restrict ?S '' ?s)\\nwith\\n  IsClosed (f '' L)\\nM : Type u_1\\nY : Type u_2\\ninst✝² : TopologicalSpace M\\ninst✝¹ : TopologicalSpace Y\\ninst✝ : T2Space Y\\nf : M → Y\\nL : Set M\\nhf : Continuous f\\nhL : IsCompact L\\n⊢ IsClosed (f '' L)\",\"IsClosed.isClosed_image_eval: tactic 'apply' failed, failed to unify\\n  IsClosed ((fun x => x ?i) '' ?s)\\nwith\\n  IsClosed (f '' L)\\nM : Type u_1\\nY : Type u_2\\ninst✝² : TopologicalSpace M\\ninst✝¹ : TopologicalSpace Y\\ninst✝ : T2Space Y\\nf : M → Y\\nL : Set M\\nhf : Continuous f\\nhL : IsCompact L\\n⊢ IsClosed (f '' L)\"]}\nTry this: exact IsCompact.isClosed (IsCompact.image hL hf)\n",
+  "stderr": ""
+}
