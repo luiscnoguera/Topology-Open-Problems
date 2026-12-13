@@ -1,0 +1,73 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 30592.63778,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] {s : Set ι} {f : ι → Set X},\n  s.Countable → (∀ i ∈ s, IsLindelof (f i)) → IsLindelof (⋃ i ∈ s, f i)",
+          "rule": "Set.Countable.isLindelof_biUnion",
+          "module": "(some Mathlib.Topology.Compactness.Lindelof)",
+          "conclusion": "IsLindelof (⋃ i ∈ s, F i)",
+          "arguments": [
+            "X",
+            "I",
+            "inst✝",
+            "s",
+            "F",
+            "hs",
+            "hf"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "IsLindelof (⋃ i ∈ s, F i)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type",
+          "name": "X"
+        },
+        {
+          "type": "Type",
+          "name": "I"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "Set I",
+          "name": "s"
+        },
+        {
+          "type": "s.Countable",
+          "name": "hs"
+        },
+        {
+          "type": "I → Set X",
+          "name": "F"
+        },
+        {
+          "type": "∀ i ∈ s, IsLindelof (F i)",
+          "name": "hf"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "IsLindelof (⋃ i ∈ s, F i)"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u} {ι : Type u_1} [inst : TopologicalSpace X] {s : Set ι} {f : ι → Set X},\\n  s.Countable → (∀ i ∈ s, IsLindelof (f i)) → IsLindelof (⋃ i ∈ s, f i)\",\"rule\":\"Set.Countable.isLindelof_biUnion\",\"module\":\"(some Mathlib.Topology.Compactness.Lindelof)\",\"conclusion\":\"IsLindelof (⋃ i ∈ s, F i)\",\"arguments\":[\"X\",\"I\",\"inst✝\",\"s\",\"F\",\"hs\",\"hf\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"IsLindelof (⋃ i ∈ s, F i)\",\"first\":null,\"context\":[{\"type\":\"Type\",\"name\":\"X\"},{\"type\":\"Type\",\"name\":\"I\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"Set I\",\"name\":\"s\"},{\"type\":\"s.Countable\",\"name\":\"hs\"},{\"type\":\"I → Set X\",\"name\":\"F\"},{\"type\":\"∀ i ∈ s, IsLindelof (F i)\",\"name\":\"hf\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact Countable.isLindelof_biUnion hs hf\n",
+  "stderr": ""
+}

@@ -1,0 +1,8 @@
+'Slice.fiberCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.testSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.deletedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.fromTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.P21_ccc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.P21_sh' depends on axioms: [propext, Classical.choice, Quot.sound]

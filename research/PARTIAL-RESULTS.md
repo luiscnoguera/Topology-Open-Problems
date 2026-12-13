@@ -6,6 +6,11 @@ This index collects the partial results formerly on the front page and substanti
 
 ## Order and covering properties
 
+### P21: Point-countable bases for ordered spaces
+
+- **Affirmative ccc case in ZFC.** [P21_ccc](P21Slices/Slice.lean#L172) uses P19 cuts and the ccc compression from P10–P11 and P22. Under SH, [P21_sh](P21Slices/Slice.lean#L176) gives a countable base.
+- **Exact reduction.** It remains to find a subspace off the diagonal with open projection and Lindelöf sections meeting each available side arbitrarily closely. [Proof and obstruction](P21Slices/README.md) · [Sufficiency](P21Slices/Slice.lean#L106).
+
 ### P34: Two-starcompactness and countable traces
 
 - **Skeletal presentation case.** A skeletal compact product presentation lifts the countable traces of a dense feebly compact subspace. [Written proof](P34-gated-and-skeletal-quotients.md#A-sufficient-condition-using-the-actual-pseudocompact-subspace).
@@ -93,3 +98,5 @@ This index collects the partial results formerly on the front page and substanti
 ## Adding a result
 
 List it under the original problem, with its exact scope. Link its written proof and, for each certified statement, the Lean declaration beside the statement. Link reused results as children or cross-references. Keep failed routes only when a proved obstruction explains what they rule out. To promote a result to the front page, verify that it answers the original question rather than an auxiliary lemma or a restricted case.
+
+[P21 · simultaneous sheets](P21Lift/README.md) handles locally Lindelöf orders and a convex quotient case in ZFC. The general question remains open here.

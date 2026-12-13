@@ -1,0 +1,2 @@
+'P21Lift.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P21Lift.build' depends on axioms: [propext, Classical.choice, Quot.sound]
