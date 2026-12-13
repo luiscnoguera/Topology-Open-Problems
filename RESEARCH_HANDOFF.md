@@ -2,7 +2,7 @@
 
 ## What belongs in the main README
 
-The README on `main` is an index of completed mathematical results. List the project’s complete solutions under “Our solutions” and partial results in a separate section, with a short statement of scope and a proof link. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.
+The README on `main` is an index of completed mathematical results. List the project’s complete solutions under “Our solutions” and previous answers under “Solutions from the literature.” Keep partial results off the front page. File them under the original problem in the [dependency tree](research/PARTIAL-RESULTS.md), with the exact statement, its prerequisites, and a link to each certified Lean declaration beside the claim it proves. Mark written-only arguments and distinguish proved cases from the remaining obligation. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.
 
 ## Current certified status — 2026-12-10
 

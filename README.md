@@ -8,14 +8,6 @@ We solve problems from *Open Problems in Topology II* and reuse proof tools acro
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
-## Mathematical Bridge Detector
-
-Find Mathlib lemmas for a concrete Lean goal, inspect a missing premise, or test whether a reformulation loses information. In the frontier runner, `by show_term bridge_discover` selects Mathlib rules automatically; `--frontier-report` shows where a candidate route stops.
-
-[User guide: setup, commands, examples and proof replay](research/BRIDGE-DETECTOR-GUIDE.md) · [Detector branch](https://github.com/luiscnoguera/Topology-Open-Problems/tree/research-astra-bridge-next) · [Pinned revision](https://github.com/luiscnoguera/Topology-Open-Problems/commit/16f177aeb6c95e46960547de080a3ec3c0bcb098)
-
-On the m460 auxiliary goal, automatic selection recovered the proof once the prefix-closure inclusion was given and identified that inclusion when it was withheld. It did not construct the separating set or solve m460. In the small independent holdout, the new and original tactics both replayed 5/5 positives; neither accepted the wrong-map negative.
-
 ## Our solutions
 
 | Problem | Result |
@@ -30,20 +22,20 @@ On the m460 auxiliary goal, automatic selection recovered the proof once the pre
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes |
 | [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior |
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
-| [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. |
-| [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. |
-| [P77 — concordance](solved/P77-P78/README.md) | For a Z-concordant domain, concordance is equivalent to corecompactness. |
-| [P78 — harmonicity](solved/P77-P78/README.md) | For a Z-harmonic domain, harmonicity is equivalent to having a basis of compact neighborhoods at every point. |
+| [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. [`familyCounterexample`](solved/P68/Detector.lean#L358). |
+| [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. [`classification`](solved/P74/Classification.lean#L12). |
+| [P77 — concordance](solved/P77-P78/README.md) | For a Z-concordant domain, concordance is equivalent to corecompactness. [`P77_assuming`](solved/P77-P78/Domain.lean#L520). |
+| [P78 — harmonicity](solved/P77-P78/README.md) | For a Z-harmonic domain, harmonicity is equivalent to having a basis of compact neighborhoods at every point. [`P78_assuming`](solved/P77-P78/Domain.lean#L524). |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
 | [P35 — pseudocompact groups](solved/P35/README.md) | Every Hausdorff pseudocompact group is 2-starcompact |
 | [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
 | [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
-| [P56](solved/P56/README.md) — given-class test spaces | Exact characterization by mutual saturation and cofinal bad profiles, for both splitting and admissibility. Arbitrary fixed Y,Z; Lean book-level equivalence. |
-| [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. |
+| [P56](solved/P56/README.md) — given-class test spaces | Exact characterization by mutual saturation and cofinal bad profiles, for both splitting and admissibility. Arbitrary fixed Y,Z; Lean book-level equivalence. [`P56_book`](solved/P56/P56P57Certificates.lean#L649). |
+| [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. [`P57_book`](solved/P56/P56P57Certificates.lean#L657). |
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. |
-| [P53](solved/P53/README.md) — greatest splitting topology | Direct finite-rectangle open-set criterion and exact saturation closure; certified derived characterization, based on P57 and classical continuous convergence. |
-| [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. |
-| [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. |
+| [P53](solved/P53/README.md) — greatest splitting topology | Direct finite-rectangle open-set criterion and exact saturation closure; certified derived characterization, based on P57 and classical continuous convergence. [`open_test`](solved/P53/P53RectangularClosure.lean#L19), [`closure_formula`](solved/P53/P53RectangularClosure.lean#L45). |
+| [P54](solved/P54-P55/README.md) — regularity of the greatest splitting topology | Negative in ZFC. The project's Lean-certified sequentialization bridge applies Schröder's 2009 counterexample to the book question. [Lean bridge: `natural_closed_iff_compact_sequences`](solved/P54-P55/P54SequentialTransfer.lean#L172). |
+| [P55](solved/P54-P55/README.md) — Tychonoffness of the greatest splitting topology | Negative in ZFC by the same transfer: the target is discrete and Tychonoff, but Schröder's function space is not regular. [Lean bridge: `natural_closed_iff_compact_sequences`](solved/P54-P55/P54SequentialTransfer.lean#L172). |
 | [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. |
 | [P72](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — point-countable type | Affirmative in ZFC: the sequential fan is real-harmonic but not of point-countable type. |
 | [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
@@ -79,55 +71,13 @@ On the m460 auxiliary goal, automatic selection recovered the proof once the pre
 
 The remaining questions are not necessarily open: their status still needs review. Malykhin's independence result is listed separately from affirmative or negative answers in ZFC.
 
-## Reusable proof tools
+## Mathematical Bridge Detector
 
-### Saturation and obstruction witnesses
+Find Mathlib lemmas for a concrete Lean goal, inspect a missing premise, or test whether a reformulation loses information. In the frontier runner, `by show_term bridge_discover` selects Mathlib rules automatically; `--frontier-report` shows where a candidate route stops.
 
-For fixed spaces $Y,Z$, let $M=C(Y,Z)$. A labelled partition $(E_f)_{f\in M}$ of a test space represents a family of functions. For open $V\subseteq Y$ and $W\subseteq Z$, put $R(V,W)=\{f\in M:f[V]\subseteq W\}$. Joint continuity is an exact local test: at a point labelled by $f$, for each $y$ and each open $W$ containing $f(y)$, some open neighbourhood $V$ of $y$ has the point in the interior of the union of the cells with labels in $R(V,W)$.
+[User guide: setup, commands, examples and proof replay](research/BRIDGE-DETECTOR-GUIDE.md) · [Detector branch](https://github.com/luiscnoguera/Topology-Open-Problems/tree/research-astra-bridge-next) · [Pinned revision](https://github.com/luiscnoguera/Topology-Open-Problems/commit/16f177aeb6c95e46960547de080a3ec3c0bcb098)
 
-- **Splitting: saturate a one-step rule.** For a class $\mathcal A$ of test spaces, let $D_{\mathcal A}(B)$ add to $B\subseteq M$ the labels of points in the closure of the cells labelled from $B$, using jointly continuous families in $\mathcal A$. The closed sets of the greatest $\mathcal A$-splitting topology are exactly the fixed sets of this rule. Iterate until stable, taking unions at limit stages. Compare the resulting closures, not the first steps: mutual containment of each first step in the other saturation is enough and is necessary.
-- **Admissibility: preserve witnesses of failure.** For a labelled partition, its open profile is the topology of sets of labels whose cell unions are open. If the partition fails the local rectangle test, it witnesses failure for every topology contained in its profile. Equality of the failure tests is therefore equivalent to mutual cofinality, under inclusion, of the two collections of bad profiles. Equality of the splitting closures does not by itself establish this.
+## Research index
 
-| Where it was used | What the tool recovers |
-|---|---|
-| [P56: a given class](solved/P56/README.md) | Compare the singleton class $\{X\}$ to the given class by mutual saturation and mutual cofinality of bad profiles. Together these give an exact test for both predicates. |
-| [P57: all spaces](solved/P57/README.md) | Replace unrestricted auxiliary spaces in the splitting step by finite intersections of rectangular blocks meeting $B$, with a single choice of blocks. A space with one distinguished point realizes the witness. For admissibility, every failure reduces to a bad centered filter that the specified $X$ must detect. |
-| [P57 → P53: direct greatest splitting topology](solved/P53/README.md) | For arbitrary spaces $Y,Z$, a set $U$ is open exactly when every centered simultaneous rectangular choice at every $f\in U$ has a finite block intersection contained in $U$. Closure is the saturation of the rectangular step. [Lean proof](solved/P53/P53RectangularClosure.lean); this is a corollary of the certified P57 lemma and classical continuous convergence, not a basis of open rectangles or a claim of admissibility. |
-| [P53 → P54–P55: countable compression](solved/P54-P55/README.md) | For a countably based domain and discrete target, compress centered rectangular FIP to a sequence of actual maps by selecting one witness per basis element. Local eventual constancy equals compact-open sequential convergence; saturating this step gives the sequentialization. [Lean](solved/P54-P55/P54SequentialTransfer.lean). Applies Schröder's published nonregularity example; not a claim of arbitrary sequentialization or regularity. |
-
-The proof reuses the distinction between one step and full closure illustrated by [P1012](solved/P1012/README.md), and the strategy from [P62–P63](solved/P62-P63/README.md) of reducing a universal test to explicit witnesses. These are transfers of ideas, not applications of either theorem as a premise. Saturation and one-point test spaces have precedents; see the [literature review and exact scope](solved/P56/AUDIT.md).
-
-### Ranked endpoint retention in ordered compact carriers
-
-**Operation.** Keep compact intervals in a split linear order with one endpoint constrained to a right-closed, right-interpolating set at a chosen precision level. Require the whole real projection to lie in a decreasing open stage, with a strict width budget tending to zero. For a centered nonempty family, unbounded levels force a zero-width intersection in the target; bounded levels retain one level arbitrarily near the endpoint infimum, preserving its containment and budget. This returns a legal interval, not just a point in an ambient completion. Interior enlargement and compactness then provide the separate way-below approximation.
-
-| Transfer | Output and limitation |
-|---|---|
-| [P29: nested closed-cell containment](solved/P29/README.md) and [P18: split-order witnesses](solved/P18/README.md), together with Duke–Lutzer's published compact interval model → [P23](solved/P23/README.md) | A Scott domain for any dense Euclidean Gδ subset of the real line in the lower-limit topology. The rank-retention bridge is [verified in Lean](solved/P23/P23RankedSplit.lean). The construction of right-interpolating endpoint sets and the Scott topology bridge are written proofs. It does not imply arbitrary Gδ heredity of Scott-domain representability. |
-
-### Ranked closed strata and tangent-score recovery
-
-For a boundary coordinate $y$ and an upper-half-plane point $(u,v)$, use the score $s_y=((u-y)^2+v^2)/(2v)$. The tangent neighborhood test is $s_y<r$. Increasing closed strata subordinate to arbitrary positive radii are exactly the Δ-set property. A square-distance height budget excludes earlier strata, a stagewise local height floor prevents boundary accumulation, and finitely many exceptional stages can be combined with a uniform tail bound. Dyadic bins ensure interior local finiteness; controlled relative perturbation preserves boundary avoidance when selecting from an arbitrary dense set.
-
-[P23 ranked separation and P54–P55 countable compression → P49](solved/P49/README.md): [seven verified score and recovery lemmas](solved/P49/P49TangentCompression.lean); the full geometric reconstruction is written. The branch-cylinder analogue for almost-disjoint families is not a solution of the general Ψ-space question.
-
-[Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md)
-
-## Partial results
-
-These results settle a family of cases or a related question, not the full numbered problem.
-
-| Problem | Result |
-|---|---|
-| [P28 — well-orders and their duals](solved/derived/RelationalCertificates/P28WellOrders.md) | Complete classification of this family: the two-point order and the types ω and ω* are excluded; a singleton uses the empty tree |
-| [P28 — classification of countable real orders](solved/derived/RelationalCertificates/P28CountableClassification.md) | A nonempty countable order is representable exactly when it is scattered and not of type 2, ω, or ω*; a singleton uses the empty tree |
-| [P28 — Bernstein sets rigid under order embeddings](solved/derived/RelationalCertificates/P28RigidBernstein.md) | In ZFC, some Bernstein sets have a nondegenerate two-level representation, although none admits a tree with all nodes countable |
-| [P76 — domains with a clopen base](solved/derived/RelationalCertificates/P76Clopen.md) | The targets that detect consonance throughout this family are exactly the non-indiscrete spaces |
-| [P28 — finite sums of ordinal blocks and their duals](solved/derived/RelationalCertificates/P28FiniteMixedSums.md) | Exactly 2, ω, and ω* are excluded; a singleton uses the empty tree |
-| [P76 — completely regular domains and targets with a path with distinguishable endpoints](solved/derived/RelationalCertificates/P76ScalarMasks.md) | Z-consonance is equivalent to consonance when the target admits a path with topologically distinguishable endpoints |
-| [P1010 — equality conjecture](solved/derived/P1010Equality/README.md) | Exact counterexample: λ = 1 and Λ = 15/14. The general comparison question remains open here |
-| [P365 — common quotient](research/ch16-common-quotient-and-P28-cofinal.md) | If a product of compact Hausdorff spaces is perfect, every common Hausdorff quotient of its factors is metrizable |
-| [Ch. 49, Q5.6 — SIPKP](research/Ch49-SIPKP-plaque-transport.md) | Relative base and radius correction for smooth Whitney strata on regular bands. [Fixed-link derivative inheritance fails](research/Ch49-SIPKP-link-obstruction.md). Relative ambient extension on the links remains open. |
-| [P1144 — approximation of solution spaces](research/P1144-moving-sections.md) | [Scalar closure](research/P1144-ordered-barriers.md) and arbitrary-dimensional gluing under bounded clock increments. Local closure already excludes the annular degree obstruction. Arbitrary-dimensional closure without extra assumptions remains open. |
-
-[More derived results](solved/derived/README.md) · [Certificate framework](research/common-certificate-framework.md)
+- [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
+- [Reusable proof tools](research/PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md).
