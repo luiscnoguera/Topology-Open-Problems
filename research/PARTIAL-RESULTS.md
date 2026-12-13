@@ -111,3 +111,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Closure pass g](next-closures-20261213g.md): m1591 closed negatively by a finite-fibre example, with five audited declarations; m1592 remains a bibliographic lead.
 
 - [m1593](../solved/m1593/README.md) closed affirmatively: uniform compact-trace diagonal yields Frechet-Urysohn and first countability, then CF interiors; six audited declarations. See [pass g](next-closures-20261213g.md).
+
+- [m1588 obstruction](next-closures-20261213g.md#next-candidate-m1588-not-counted): the point-infinite-to-singleton intersection step of Lin's decomposition argument fails for arbitrary carrier networks; HCP selection proves countably compact finiteness but does not yet produce a sigma-closed-discrete exceptional set. No closure counted.
