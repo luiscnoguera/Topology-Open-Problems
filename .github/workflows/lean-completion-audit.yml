@@ -27,6 +27,9 @@ jobs:
           git rev-parse HEAD
           git -C .lake/packages/mathlib rev-parse HEAD
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean 2>&1 | tee /tmp/relational.log
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P56P57Certificates.olean solved/P56/P56P57Certificates.lean > /tmp/p56.log 2>&1
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P53RectangularClosure.olean solved/P53/P53RectangularClosure.lean > /tmp/p53.log 2>&1
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/P54SequentialTransfer.olean solved/P54-P55/P54SequentialTransfer.lean > /tmp/p54transfer.log 2>&1
           status=0
           for f in research/lean-completion/*Book.lean; do
             lake env lean -DwarningAsError=true "$f" 2>&1 | tee -a /tmp/book.log || status=1
@@ -36,7 +39,7 @@ jobs:
           import re
           from pathlib import Path
           s = Path('/tmp/book.log').read_text()
-          for name in ['LeanCompletion.P10_book','LeanCompletion.P11_book','LeanCompletionP22.P22_book']:
+          for name in ['LeanCompletion.P10_book','LeanCompletion.P11_book','LeanCompletionP22.P22_book','LeanCompletionP54.P54_book','LeanCompletionP54.P55_book']:
               assert name in s, name
           for line in s.splitlines():
               if 'depends on axioms:' in line:
