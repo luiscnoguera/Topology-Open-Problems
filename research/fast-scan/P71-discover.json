@@ -1,0 +1,58 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 22612.857447000002,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u_3} {inst : TopologicalSpace X} [self : WeaklyLocallyCompactSpace X] (x : X), ∃ s, IsCompact s ∧ s ∈ 𝓝 x",
+          "rule": "WeaklyLocallyCompactSpace.exists_compact_mem_nhds",
+          "module": "(some Mathlib.Topology.Defs.Filter)",
+          "conclusion": "∃ K, IsCompact K ∧ K ∈ 𝓝 p",
+          "arguments": [
+            "X",
+            "inst✝¹",
+            "instWeaklyLocallyCompactSpaceOfLocallyCompactSpace",
+            "p"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 0,
+      "goal": "∃ K, IsCompact K ∧ K ∈ 𝓝 p",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12321"
+        },
+        {
+          "type": "LocallyCompactSpace X",
+          "name": "inst._@._stdin._hyg.12324"
+        },
+        {
+          "type": "X",
+          "name": "p"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 3,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "∃ K, IsCompact K ∧ K ∈ 𝓝 p"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u_3} {inst : TopologicalSpace X} [self : WeaklyLocallyCompactSpace X] (x : X), ∃ s, IsCompact s ∧ s ∈ 𝓝 x\",\"rule\":\"WeaklyLocallyCompactSpace.exists_compact_mem_nhds\",\"module\":\"(some Mathlib.Topology.Defs.Filter)\",\"conclusion\":\"∃ K, IsCompact K ∧ K ∈ 𝓝 p\",\"arguments\":[\"X\",\"inst✝¹\",\"instWeaklyLocallyCompactSpaceOfLocallyCompactSpace\",\"p\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":0,\"goal\":\"∃ K, IsCompact K ∧ K ∈ 𝓝 p\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12321\"},{\"type\":\"LocallyCompactSpace X\",\"name\":\"inst._@._stdin._hyg.12324\"},{\"type\":\"X\",\"name\":\"p\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":3,\"applicationDiagnostics\":[]}\nTry this: exact exists_compact_mem_nhds p\n'localCompactnessBridge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": ""
+}

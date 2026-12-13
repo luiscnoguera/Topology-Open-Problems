@@ -1,0 +1,7 @@
+'FanRecovery.no_compact_vertex_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FanRecovery.fan_not_locally_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastScanP42.iterStar_shift' does not depend on any axioms
+'FastScanP42.split_point_any' depends on axioms: [propext, Quot.sound]
+'FastScanP42.point_finite_any_half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FastScanP42.metacompact_half_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'m302_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,62 @@
+{
+  "bookLocators": 1613,
+  "excludedRecorded": 50,
+  "rows": 1613,
+  "distinctMarginalScans": 1563,
+  "reviewedAdditional": 50,
+  "requests": 1939,
+  "failedRequests": 0,
+  "rawRoutes": [
+    "P92",
+    "P85",
+    "P86",
+    "P60"
+  ],
+  "coverage": {
+    "unsupported-intake": 1606,
+    "scoped-search": 7
+  },
+  "thin": 24,
+  "newClosures": 0,
+  "rowsWithCatalogueRequests": 1603,
+  "rowsWithCatalogueHits": 1595,
+  "rowsWithNoCatalogueRequest": [
+    "m116",
+    "m197",
+    "m198",
+    "m251",
+    "m273",
+    "m300",
+    "m302",
+    "m349",
+    "m1267",
+    "m1280"
+  ],
+  "thinLocators": [
+    "m42",
+    "m116",
+    "m247",
+    "m251",
+    "m252",
+    "m271",
+    "m273",
+    "m274",
+    "m280",
+    "m299",
+    "m300",
+    "m302",
+    "m303",
+    "m349",
+    "m403",
+    "m437",
+    "m438",
+    "m808",
+    "m809",
+    "m810",
+    "m1263",
+    "m1333",
+    "m1402",
+    "m1479"
+  ],
+  "reviewedFollowUp": "See README for the separate mathematical check of P71 and the P42 extension."
+}

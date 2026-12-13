@@ -1,0 +1,312 @@
+[
+  {
+    "id": "m116",
+    "query": "countable product C embedding property p omega",
+    "hits": [
+      {
+        "kind": "lean_source_unverified",
+        "name": "PropertyCBridge.P1003_product",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/P1003/PropertyCBridge.lean#L138"
+      },
+      {
+        "kind": "kernel_replayed_local",
+        "name": "M460Stone.cHull_countable",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/f8b356c87a35620662e5aabcf9985820f9a69a83/research/M460Stone.lean#L24"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AddUnits.isEmbedding_embedProduct",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/Constructions.lean#L92"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "BranchCategory.CountableFrontier.rat_interval_embedding",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/RelationalCertificates/RelationalCertificates.lean#L9616"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "BranchCategory.CountableFrontier.rat_interval_embedding",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/432342b03f7c89ac78057233336b24c8b3b9e8aa/RelationalCertificates.lean#L9616"
+      }
+    ]
+  },
+  {
+    "id": "m197",
+    "query": "Tychonoff Banach Mazur game Ck omega gamma covers ONE strategy Gruenhage",
+    "hits": [
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Ordinal.toGame_one",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Game/Ordinal.lean#L171"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "SetTheory.Game.birthday_one",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Game/Birthday.lean#L224"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Surreal.one_toGame",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Surreal/Basic.lean#L389"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Ordinal.one_toPGame_leftMoves_default_eq",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Game/Ordinal.lean#L86"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Ordinal.one_toPGame_moveLeft",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Game/Ordinal.lean#L96"
+      }
+    ]
+  },
+  {
+    "id": "m198",
+    "query": "Tychonoff Banach Mazur game Ck omega gamma covers TWO strategy Gruenhage",
+    "hits": [
+      {
+        "kind": "kernel_replayed_local",
+        "name": "SharpRecovery.weakly_lindelof_two_half",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/SharpRecovery.lean#L51"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Ordinal.preOmega_ofNat",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Aleph.lean#L143"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.omega_refinement_transfer",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L200"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "SetTheory.Game.birthday_ofNat",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Game/Birthday.lean#L219"
+      },
+      {
+        "kind": "kernel_replayed_local",
+        "name": "SharpRecovery.point_finite_three_to_two_half",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/db08f769dbab5bffbf1aa5791beacc12a3fa8ef4/research/SharpRecovery.lean#L99"
+      }
+    ]
+  },
+  {
+    "id": "m251",
+    "query": "selection principles omega gamma tau covers",
+    "hits": [
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.omega_refinement_transfer",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L200"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.clopen_gamma_continuous_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L314"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.clopen_omega_continuous_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L297"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.gamma_refinement_transfer",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L210"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.indicator_gamma_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L69"
+      }
+    ]
+  },
+  {
+    "id": "m273",
+    "query": "selection principles omega covers S1 groupable omega covers",
+    "hits": [
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.clopen_omega_continuous_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L297"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.indicator_omega_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L54"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.omega_refinement_transfer",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L200"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.open_omega_function_iff",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L169"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "SelectionMatrices.threshold_small",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SelectionMatrices/SelectionMatrices.lean#L92"
+      }
+    ]
+  },
+  {
+    "id": "m300",
+    "query": "pseudointersection number linear refinement cardinal p star",
+    "hits": [
+      {
+        "kind": "lean_source_unverified",
+        "name": "MinimalRectangles.star_countable_rectangle_refinement",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/RelationalCertificates/RelationalCertificates.lean#L303"
+      },
+      {
+        "kind": "lean_source_unverified",
+        "name": "MinimalRectangles.star_countable_rectangle_refinement",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/432342b03f7c89ac78057233336b24c8b3b9e8aa/RelationalCertificates.lean#L303"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Cardinal.mk_pNat",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Basic.lean#L588"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "StarConvex.is_linear_image",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Star.lean#L199"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "StarConvex.is_linear_preimage",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Star.lean#L209"
+      }
+    ]
+  },
+  {
+    "id": "m302",
+    "query": "pseudointersection tower numbers cardinal p kappa hierarchy Malliaris Shelah",
+    "hits": [
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Cardinal.mk_pNat",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Basic.lean#L588"
+      },
+      {
+        "kind": "project_open_statement",
+        "name": "6. Conditional cardinal conclusions and first missing lemma",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/8b0f8332cb9f9173bf9331c35b8032bff893736a/research/M460NegativeCoverRecovery.md#L58-L60"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Cardinal.inductionOn",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Defs.lean#L98"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Cardinal.inductionOn₂",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Defs.lean#L102"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "Cardinal.inductionOn₃",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/SetTheory/Cardinal/Defs.lean#L107"
+      }
+    ]
+  },
+  {
+    "id": "m349",
+    "query": "stratifiability compact open Ck irrationals M1 space",
+    "hits": [
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AddSubgroup.instFiniteQuotientSubtypeMemOpenAddSubgroupOfIsTopologicalAddGroupOfCompactSpace",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/OpenSubgroup.lean#L328"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "IsOpen.locallyCompactSpace",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/LocallyCompact.lean#L214"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "IsOpenQuotientMap.locallyCompactSpace",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/LocallyCompact.lean#L173"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "IsOpenQuotientMap.weaklyLocallyCompactSpace",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Compactness/LocallyCompact.lean#L45"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "RestrictedProduct.instWeaklyLocallyCompactSpaceCofiniteOfFactForallIsOpenOfCompactSpaceElem",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Topology/Algebra/RestrictedProduct.lean#L722"
+      }
+    ]
+  },
+  {
+    "id": "m1267",
+    "query": "absolute retracts hyperspaces compacta Au Ac Av Vietoris",
+    "hits": [
+      {
+        "kind": "lean_source_unverified",
+        "name": "MatrixUnitCube.P1011_ac_counterexample",
+        "source": "https://github.com/luiscnoguera/Topology-Open-Problems/blob/2a541f863bc2a530321d2126f8b196db94dc71de/solved/derived/SourceOrbits/SourceOrbits.lean#L1594"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AbsoluteValue.Completion.extensionEmbedding_dist_eq_of_comp",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Field/WithAbs.lean#L95"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AbsoluteValue.Completion.extensionEmbedding_of_comp_coe",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Field/WithAbs.lean#L90"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AbsoluteValue.Completion.isClosedEmbedding_extensionEmbedding_of_comp",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Field/WithAbs.lean#L112"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AbsoluteValue.Completion.isometry_extensionEmbedding_of_comp",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Normed/Field/WithAbs.lean#L106"
+      }
+    ]
+  },
+  {
+    "id": "m1280",
+    "query": "James tree Banach spaces classes W isomorphism",
+    "hits": [
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AffineEquiv.wOppSide_map_iff",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Side.lean#L115"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AffineEquiv.wSameSide_map_iff",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Side.lean#L81"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AffineSubspace.SOppSide.not_wSameSide",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Side.lean#L563"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AffineSubspace.SOppSide.trans_wOppSide",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Side.lean#L519"
+      },
+      {
+        "kind": "mathlib_imported_theorem",
+        "name": "AffineSubspace.SOppSide.trans_wSameSide",
+        "source": "https://github.com/leanprover-community/mathlib4/blob/c44e0c8ee63ca166450922a373c7409c5d26b00b/Mathlib/Analysis/Convex/Side.lean#L511"
+      }
+    ]
+  }
+]
