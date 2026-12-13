@@ -56,6 +56,8 @@ Previously published solutions are credited to their authors. The entries below 
 
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
 
+- [m1407](../m1407/README.md), Ch. 60 Q3.2: negative, Banakh–Bonnet–Kubiś (2014); four decisive steps independently Lean-audited, classical compactification and club facts credited.
+
 - [m1583](https://doi.org/10.1016/j.topol.2009.04.038), Ch. 68 Q3 — biquotient sequence-covering maps: Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition.
 
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).

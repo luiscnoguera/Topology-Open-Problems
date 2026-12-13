@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 46 project resolutions, 32 external decisions, and 1,535 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 46 project resolutions, 33 external decisions, and 1,534 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -92,6 +92,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative, Higes–Mitra (2008); Lviv problem numbering |
 | [P1007](solved/P1007/README.md) — metric characterization of asdim | Earlier result by Sawicki (2013); alternative integer-valued characterization |
 | [P1009](solved/P1009/README.md) — pseudometric extension | Negative, Repovš–Zarichnyi (2012) |
+| [m1407](solved/m1407/README.md) — Ch. 60 Q3.2, scattered compact means | Negative in ZFC, even for separate continuity; Banakh–Bonnet–Kubiś (2014). [Lean core](solved/m1407/MeanCore.lean) |
 | [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 

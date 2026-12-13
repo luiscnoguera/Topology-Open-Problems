@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="750" height="95" viewBox="0 0 750 95" role="img" aria-labelledby="title desc">
 <title id="title">Progress across 1,613 numbered draft items</title>
-<desc id="desc">46 project resolutions, 32 external decisions, 1,535 not yet classified as resolved in the repository.</desc>
+<desc id="desc">46 project resolutions, 33 external decisions, 1,534 not yet classified as resolved in the repository.</desc>
 <defs><clipPath id="track"><rect y="12" width="750" height="26" rx="6"/></clipPath></defs>
-<g clip-path="url(#track)"><rect y="12" width="750" height="26" fill="#2563eb"/><rect y="12" width="21.38872" height="26" fill="#16803c"/><rect x="21.38872" y="12" width="14.87911" height="26" fill="#7c3aed"/></g>
+<g clip-path="url(#track)"><rect y="12" width="750" height="26" fill="#2563eb"/><rect y="12" width="21.38872" height="26" fill="#16803c"/><rect x="21.38872" y="12" width="15.34408" height="26" fill="#7c3aed"/></g>
 <g font-family="system-ui, sans-serif" fill="#fff" font-weight="650" text-anchor="middle">
 <rect y="52" width="205" height="31" rx="6" fill="#16803c"/><text x="102.5" y="72" font-size="13">Our solutions · 2.852% (46)</text>
-<rect x="213" y="52" width="205" height="31" rx="6" fill="#7c3aed"/><text x="315.5" y="72" font-size="13">External · 1.984% (32)</text>
-<rect x="426" y="52" width="324" height="31" rx="6" fill="#2563eb"/><text x="588" y="72" font-size="13">No closure recorded here · 95.164% (1,535)</text>
+<rect x="213" y="52" width="205" height="31" rx="6" fill="#7c3aed"/><text x="315.5" y="72" font-size="13">External · 2.046% (33)</text>
+<rect x="426" y="52" width="324" height="31" rx="6" fill="#2563eb"/><text x="588" y="72" font-size="13">No closure recorded here · 95.102% (1,534)</text>
 </g>
 </svg>
