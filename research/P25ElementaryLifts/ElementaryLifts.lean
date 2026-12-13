@@ -20,6 +20,7 @@ def MNOperator (H : X → Set X → Set X) : Prop :=
   (∀ x y U V, IsOpen U → IsOpen V → x ∈ U → y ∈ V →
     x ∉ V → y ∉ U → Disjoint (H x U) (H y V))
 
+omit [TopologicalSpace Y] in
 /-- A pair of points in one fibre has protected open rectangles:
 a second fibre cannot visit both of the protected regions. -/
 theorem protected_pair [T2Space X] (q : X → Y)
@@ -113,9 +114,9 @@ theorem fully_closed_factor [CompactSpace X] [T2Space Y]
       exact ⟨x,hy,rfl⟩
   rwa [he A,he B] at hfin
 
+omit [TopologicalSpace Y] in
 /-- One protected visit per label: all other visits use a continuous
 section. Fully closedness makes large insertions locally finite at cuts. -/
-omit [TopologicalSpace Y] in
 theorem one_visit_control (q : X → Y) (hf : FullyClosed q)
     {L : Type*} [TopologicalSpace L] [T1Space L]
     (f : L → Y) (s : Y → X) (hs : Continuous (s ∘ f))
