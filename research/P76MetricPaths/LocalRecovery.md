@@ -13,7 +13,7 @@ Let q:Y→B be continuous and onto. Write (SL) for the following local condition
 
 This is precisely the statement that the continuous order embedding q^{-1}:O(B)→O(Y) is a topological embedding for the Scott topologies. Continuity follows because inverse image preserves inclusion and arbitrary unions; injectivity follows from surjectivity. The local lift is exactly the subspace-topology condition. Equivalently, every H is the inverse image of one compact family on Y: take the union of all the local lifts for H. Arbitrary unions of Scott-open families are Scott-open. Each V∈H belongs to the pulled back union and no V outside H does.
 
-Assume C_Z(Y), and fix f:B→Z, W open in Z and f^{-1}W∈H. Apply (SL) at V=f^{-1}W. The composite f∘q passes [L,W], so finite compact-open observations (K_j,W_j) on Y suffice by compresses_iff_topologies. On B use (q[K_j],W_j); these are compact by continuity. If g passes these, g∘q passes [L,W], so q^{-1}(g^{-1}W)∈L and g^{-1}W∈H. Thus C_Z(B). This is exactly the finite observation transport in compresses_descend; the equivalent global lift formulation permits applying it verbatim.
+Assume C_Z(Y), and fix f:B→Z, W open in Z and f^{-1}W∈H. Apply (SL) at V=f^{-1}W. The composite f∘q passes [L,W], so finite compact-open observations (K_j,W_j) on Y suffice by compresses_iff_topologies. On B use (q[K_j],W_j); these are compact by continuity. If g passes these, g∘q passes [L,W], so q^{-1}(g^{-1}W)∈L and g^{-1}W∈H. Thus C_Z(B). This is exactly the finite-observation transport in compresses_descend, with its exactness premise needed only for compact families. The local-lift candidate below repeats that short transport with exactness on compact families; the open-map candidate imports compresses_descend verbatim.
 
 **Concrete sufficient property A: q is open.** For every H take L={U open in Y:q[U]∈H}. Direct image preserves unions and inclusions, and q[U] is open. Hence L is compact (transport_compact/image_family). Surjectivity gives q[q^{-1}V]=V; the exact lift identity holds without compact fibres. This proof applies even to empty spaces/targets.
 
@@ -73,6 +73,34 @@ For any fixed nonindiscrete target Z,
 
 Indeed C_Z(Y) descends to C_Z(B) by §1; choose an open of Z distinguishing two points and apply the archived clopen_domain_detector on B; §2 lifts C(B) to C(Y). The converse is consonance_all_targets (P62–P63). The implication is a sufficient domain condition for the original P76, not a universal classification of targets. For a fixed indiscrete target, including the empty space, C_Z(Y) holds automatically, and the implication is equivalent to C(Y). Targets admitting a distinguishing path already fall under the previous path_domain_detector on completely regular spaces; no such path is needed here.
 
+
+## 3.1 A single two-sided proper-cut condition, without openness of q
+
+The descent also follows from the same proper cuts if their image interiors cover B:
+
+    (IC) B = union {int_B(q[A]) : A is a proper cut for q}.
+
+Fix H compact on B and V∈H. By (IC) the open sets V∩int_B(q[A]) cover V. Select finitely many with union in H and put A equal to the union of their proper cuts. Set D=int_B(q[A]). Upward closure gives V∩D∈H. For open U⊆Y define
+
+    T_A(U)=D \ q[A\U].
+
+T_A(U) is open: A\U is closed and contained in the proper cut A. It is monotone. For any family of opens U_i, compactness of A∩q^{-1}{b} for b∈D gives
+
+    T_A(union_i U_i) = union_{F finite} T_A(union_{i∈F} U_i).
+
+This is the old upper-family argument restricted to the chosen carrier. It does not force compactness of the whole fibres. Consequently L={U open in Y:T_A(U)∈H} is Scott-open: if a union passes, apply the finite-union property of H to the right side, then unite the finitely many finite index sets and use monotonicity.
+
+For every open W⊆B,
+
+    T_A(q^{-1}W)=D∩W,
+
+since each b∈D belongs to q[A]. Therefore q^{-1}V∈L, and q^{-1}W∈L implies D∩W∈H, hence W∈H. This is exactly the local lift (SL).
+
+**Corollary (two-sided proper-cut presentation).** For a regular domain Y and a continuous surjection q onto a clopen-base space B, it suffices that the interiors of proper cuts cover Y and the interiors of their images cover B. No global open map, closed map, section or compact-fibre condition is required. This includes the previous perfect-map case (A=Y) and the open-map case above (image interiors cover B by openness). This corollary is written only in this round.
+
+As a control showing the map hypotheses really differ, let E={0}∪{1/n:n≥1} and let C be the disjoint sum of two compact convergent sequences formed by the even and odd terms of E, retaining a separate limit in each. Let r:C→E identify the two limits and map every isolated point to its original term. This is continuous and closed, but is not open: a small neighborhood of just one limit has image missing infinitely many terms of the other sequence. It has no continuous local section at 0: every section must choose the two alternating sequences, which cannot converge in the disjoint sum to either limit. For Y=Q×C×R and B=Q×E use q(a,c,t)=(a,r(c)). This q is continuous onto, not open, and has no local continuous section at any (a,0) (restrict a putative section to the slice {a}×E near 0 and project it to C). The closed cuts Q×C×[-n,n] are proper and have image all of B: the restricted map is the product of the identity of Q with a perfect map from the compact C×[-n,n] to the Hausdorff E; closedness follows by the compact-fibre tube argument. Their interiors cover Y. The closed lines {a}×{c}×R again rule out every perfect presentation onto a clopen-base space. This example checks the genuine enlargement even when the new map is neither open nor locally split.
+
+
 ## 4. Strict expansion: no perfect presentation, not merely a bad q
 
 Take Y=B×R with B any nonempty regular space with a clopen base, q the projection. It is continuous, open, surjective. Every strip A_n=B×[-n,n], n≥1, is closed and proper: projection of any closed subset of A_n is closed by compactness of [-n,n] (the tube argument), and its fibres are compact intervals. The interiors of A_n cover Y. No fibre of q is compact.
@@ -90,3 +118,21 @@ For this dissonant example the new detector implies Y is not 2-consonant. Indepe
 ## 6. Verification status
 
 This session read the four requested checkpoint files and detector guide; the branch head initially matched exactly. Node v22.16.0 is installed; lean and lake are absent. git ls-remote to GitHub failed with DNS resolution error. Both requested bash commands were attempted locally and exited 127 because the checkout files were unavailable. No Lean compilation or bridge_discover run occurred. Repository writes use the GitHub connector. New proof kernels and probes are candidates, not certificates; no new axiom audit, detector trace, or numbered closure is claimed. Main and the counter remain unchanged.
+
+### Reproduction of the new kernels
+
+* [LocalRecovery.lean](LocalRecovery.lean): candidate declarations `scott_descend`, `open_descend`, `properCut_compact`, `proper_shrink`, `consonant_cut_ascent`, `scott_cut_clopen_detector` and `open_cut_clopen_detector` (14 expected axiom reports in total). The local-section case and the two-sided proper-cut corollary are written only.
+* [LocalRecoveryProbe.lean](LocalRecoveryProbe.lean): unexecuted probes for the saturated image identity, closed difference and compact closed cut.
+* [check-local-recovery.sh](check-local-recovery.sh): ordinary replay, warnings as errors and standard-axiom allowlist, with no search tactic.
+
+Run in the configured research checkout:
+
+    bash research/P76MetricPaths/check.sh
+    bash research/P76MetricPaths/check-components.sh
+    bash research/P76MetricPaths/check-local-recovery.sh
+
+In the independent detector checkout pinned to 16f177aeb6c95e46960547de080a3ec3c0bcb098:
+
+    node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/research/P76MetricPaths/LocalRecoveryProbe.lean
+
+No output file or success trace is claimed; the terms are handwritten.
