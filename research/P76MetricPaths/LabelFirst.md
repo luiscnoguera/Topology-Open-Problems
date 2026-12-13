@@ -94,3 +94,18 @@ In fact the requested pair (1)+(2) itself forces relative local compactness of f
 LabelFirst.lean first states recovery_from_two_tests, then the countable uniformization, compact trace construction and combined detector. The countable-open-intersection and compact-finite hypotheses are explicit; the mathematical deduction of compact-finite from Hausdorff P-space and the example are written, not claimed as formal certificates. The fibre assumptions are expressed using the standard ambient-open formulations of relative compact neighbourhoods and countable subcovers of closed fibre traces. No answer-dependent proper-carrier premise.
 
 This session verified the branch head, read LocalRecovery.md and LocalRecovery.lean, and attempted bash research/P76MetricPaths/check-local-recovery.sh. It exited 127 because the checkout does not exist in the execution environment. lean and lake are absent; Node v22.16.0 is present; git ls-remote failed DNS for github.com. No Lean compilation, bridge_discover execution, frontier trace or axiom audit took place. The previous source remains unchanged. Candidate handwritten Lean and unexecuted probes are not certified. No numbered closure; main and counter untouched.
+
+### Replay
+
+The theorem order is recovery_from_two_tests → uniform_thinning → compact_trace_neighbour / finite_trace_cover → closed_trace_recovers → label_first_pair → consonant_label_first → label_first_detector. There are 12 requested axiom reports, not 12 certified declarations.
+
+In the configured research checkout:
+
+    bash research/P76MetricPaths/check-local-recovery.sh
+    bash research/P76MetricPaths/check-label-first.sh
+
+In the separate detector checkout at 16f177aeb6c95e46960547de080a3ec3c0bcb098, with the pinned Mathlib cache:
+
+    node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/research/P76MetricPaths/LabelFirstProbe.lean
+
+The three probes ask for compact closure-trace control, closedness of the escape image, and disjointness of L from the closure of the escape image. The direct candidate has no detector tactic. Its axiom allowlist is propext, Classical.choice, Quot.sound. Neither replay nor detector has been executed successfully.
