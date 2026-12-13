@@ -7,13 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          use-mathlib-cache: true
-          build: false
-          test: false
-          lint: false
+      - name: Install pinned Lean and prepare Mathlib
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake update
+          lake exe cache get
       - name: Independent proof and axiom audit
         shell: bash
         run: |
@@ -34,16 +36,20 @@ jobs:
         with:
           ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
           path: detector
-      - uses: leanprover/lean-action@v1
-        with:
-          auto-config: false
-          use-mathlib-cache: true
-          build: false
-          test: false
-          lint: false
+      - name: Install pinned Lean and prepare Mathlib
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd detector
+          lean --version
+          lake update
+          lake exe cache get
       - name: Discover and independently replay
         shell: bash
         run: |
+          set -o pipefail
           cp research/M141/FiniteQuotientProbe.lean detector/Probe.lean
           cd detector
           lake exe cache get
