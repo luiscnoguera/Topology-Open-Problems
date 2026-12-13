@@ -25,15 +25,18 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean --version
           git rev-parse HEAD
+          git -C .lake/packages/mathlib rev-parse HEAD
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RelationalCertificates.olean solved/derived/RelationalCertificates/RelationalCertificates.lean 2>&1 | tee /tmp/relational.log
+          status=0
           for f in research/lean-completion/*Book.lean; do
-            lake env lean -DwarningAsError=true "$f" 2>&1 | tee -a /tmp/book.log
+            lake env lean -DwarningAsError=true "$f" 2>&1 | tee -a /tmp/book.log || status=1
           done
+          test "$status" = 0
           python3 - <<'PY'
           import re
           from pathlib import Path
           s = Path('/tmp/book.log').read_text()
-          for name in ['LeanCompletion.P10_book','LeanCompletion.P11_book']:
+          for name in ['LeanCompletion.P10_book','LeanCompletion.P11_book','LeanCompletionP22.P22_book']:
               assert name in s, name
           for line in s.splitlines():
               if 'depends on axioms:' in line:
@@ -47,3 +50,70 @@ jobs:
         with:
           name: completion-replay
           path: /tmp/*.log
+  p62-p74:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Replay actual P62-P63 and P74 conclusions
+        run: bash solved/P74/check.sh | tee /tmp/p74.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p62-p74-replay
+          path: /tmp/p74.log
+  detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: bridge
+      - name: Install pinned detector environment
+        working-directory: bridge
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Discover real P22 obligations
+        working-directory: bridge
+        shell: bash
+        run: |
+          cat > research/next/CompletionProbe.lean <<'LEAN'
+          open Set
+          theorem p22_closed_trace {X : Type*} [TopologicalSpace X]
+              (A B : Set X) (S : Set (X × X))
+              (ha : IsClosed A) (hb : IsClosed B) :
+              IsClosed ((Subtype.val : S → X × X) ⁻¹' (A ×ˢ B)) := by
+            show_term bridge_discover
+          #print axioms p22_closed_trace
+          LEAN
+          cat > research/next/CompletionDescent.lean <<'LEAN'
+          theorem p22_product_descent {T : Type*} [PartialOrder T]
+              (hw : WellFounded ((· < ·) : T → T → Prop)) :
+              WellFounded (fun q p : T × T => q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p) := by
+            show_term bridge_discover
+          #print axioms p22_product_descent
+          LEAN
+          set +e
+          for file in CompletionProbe CompletionDescent; do
+            node research/BridgeProIntake.mjs --lean-frontier "research/next/$file.lean" 2>&1 | tee "/tmp/$file.log"
+            echo "exit=${PIPESTATUS[0]}" | tee -a "/tmp/$file.log"
+            node research/BridgeProIntake.mjs --frontier-report "research/next/$file.lean" 2>&1 | tee "/tmp/$file-report.log"
+            echo "exit=${PIPESTATUS[0]}" | tee -a "/tmp/$file-report.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: detector-obligations
+          path: /tmp/Completion*.log
