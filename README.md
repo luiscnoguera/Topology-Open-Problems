@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 62 project resolutions, 46 external-only decisions, and 1,505 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 62 project resolutions, 48 external-only decisions, and 1,503 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Distinct project and published proofs may appear in both tables; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -106,6 +106,8 @@ Entries in each section follow their order of appearance in the book; unnumbered
 | [m134](solved/m134/README.md) — Ch. 6 Q6, Rosenthal compacta and LΣ(≤ω) | Negative in ZFC, even for separable Rosenthal compacta. A. Avilés and M. Krupski, Some examples concerning LΣ(≤ω) and metrizably fibered compacta, Israel J. Math. 271 (2026), 155–186, Example A; author preprint arXiv:2307.05271v2, Lemma 3.2 and Theorem 3.3. |
 | [m139](solved/m139/README.md) — Ch. 6 Q11, Tightness of finite-rank Lindelöf Sigma spaces | Negative in ZFC: finite exact rank implies countable tightness. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Theorem 9. |
 | [m143](solved/m143/README.md) — Ch. 6 Q15, Alexandroff duplicate | Affirmative for draft LΣ(≤ω), Casarrubias–Okunev–Paniagua (2008), Theorem 3.1. Literal printed <ω variant discussed separately. |
+| [m177](solved/m177/README.md) — Ch. 7 Q26 first clause: extraresolvable but not maximally resolvable | Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv). |
+| [m179](solved/m179/README.md) — Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. |
 | [m334](solved/m334/README.md) — Ch. 13 Q10, Countable unions of D-spaces | Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1. |
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |

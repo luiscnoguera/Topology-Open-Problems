@@ -26,8 +26,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 62 |
-| External only (no project answer counted) | 46 |
-| Not yet classified as resolved here | 1,505 |
+| External only (no project answer counted) | 48 |
+| Not yet classified as resolved here | 1,503 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -75,3 +75,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 6 m129 (printed 132) is the exact-rank question, solved by generic-fibre recovery. m130 (printed 133) is answered negatively by the three-port order whose square has carriers of size at most seven. m143 (printed 146) counted externally for the canonical draft; the literal alternative conclusion <ω in the accessible printed extract is separately disproved by the infinite power. Neither version is counted twice.
 
 - Chapter 6 m141 and m142 (printed 144 and 145): two exact negative answers sharing one finite-valued counterexample, with two Lean kernels and two detector replays (49161159904). Each marginal counted once; published nonmembership dependency credited separately.
+
+- Chapter 7 draft p. 56: m177 (Q26 first clause) and m179 (Q27) counted externally; m178 remains uncounted. Printed global numbers not independently checked.

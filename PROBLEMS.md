@@ -554,3 +554,11 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m141](solved/m141/README.md) | 144 | Q13, finite-valued USC images of LΣ(≤ω) | Negative in ZFC; written proof and [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m142](solved/m142/README.md) | 145 | Q14, compact metrizable-valued USC images of LΣ(≤ω) | Negative in ZFC; shared counterexample and audit. |
 | [m143](solved/m143/README.md) | 146 | Q15, Alexandroff duplicate preserving LΣ(≤ω) in canonical draft | Affirmative, Theorem 3.1 (2008); if printed conclusion literally reads <ω, negative by infinite power of double arrow. |
+
+
+## Chapter 7 — externally resolved draft marginals (2026-12-13)
+
+| Marginal | Draft question | Status | Source |
+|---|---|---|---|
+| m177 | Ch. 7 Q26 first clause: extraresolvable but not maximally resolvable | Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv). | [Scope and primary source](solved/m177/README.md) |
+| m179 | Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. | [Scope and primary source](solved/m179/README.md) |
