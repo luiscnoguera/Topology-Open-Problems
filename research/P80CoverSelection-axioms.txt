@@ -1,0 +1,7 @@
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'P80CoverSelection.coverTree_sound' depends on axioms: [propext, Quot.sound]
+'P80CoverSelection.coverTree_closed' depends on axioms: [propext, Quot.sound]
+'P80CoverSelection.assignment_iff_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P80CoverSelection.coverClosed_iff_directedClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P80CoverSelection.assignment_iff_directed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
