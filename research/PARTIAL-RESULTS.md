@@ -37,11 +37,9 @@ This index collects the partial results formerly on the front page and substanti
   - **Bridge.** Under the indicated compact-generation assumptions, greatest-splitting openness equals openness in the compact-open topology. Lean: [`compactly_generated_natural_eq`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P72-P73/CompactParameterRecovery.lean#L55).
 - This is a sufficient-condition result, not a new numbered closure.
 
-### P76: When a fixed target detects consonance
+### P76: Extensions beyond the sufficient-condition answer
 
-- **Clopen-base domains.** A target with an open distinguishing two points detects consonance in this family; the universal converse uses a nonconsonant clopen-base witness. Lean: [`clopen_domain_detector`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/RelationalCertificates.lean#L8918), [`clopen_universal_detector`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/RelationalCertificates.lean#L8992). [Written proof](../solved/derived/RelationalCertificates/P76Clopen.md).
-- **Completely regular domains.** A path with topologically distinguishable endpoints suffices for the detection equivalence. Lean: [`path_domain_detector`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/RelationalCertificates.lean#L9404). [Written proof](../solved/derived/RelationalCertificates/P76ScalarMasks.md).
-- **Remaining:** general domain conditions for arbitrary fixed targets.
+- The book answer is now in [solved/P76](../solved/P76/README.md). An exhaustive classification of individual domain–target pairs is still not established.
 
 ### P80: Further strengthening beyond the book answer
 

@@ -41,6 +41,7 @@ m71	project	P72	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8c
 m72	project	P73	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m73	project	P74	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P74/README.md	Sharp uniform target criterion for the implication, plus the anchored-domain criterion recorded as P74.
 m74	external	P75	https://doi.org/10.1016/j.topol.2011.05.035	Affirmative, Francis Jordan (2011); no project duplicate.
+m75	project	P76	https://github.com/luiscnoguera/Topology-Open-Problems/blob/091c8fd6bc1e63388e3fa119331e28ae7f1866a5/research/P76MetricPaths/MaskConvergence.lean#L355	Verified sufficient domain criteria for Chapter 3 Q16(1), not an all-pairs classification.
 m76	project	P77	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P77-P78/README.md	P77 exact criterion under the hypothesis and fixed-target characterization.
 m77	project	P78	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P77-P78/README.md	P78 exact criterion under the hypothesis and fixed-target characterization.
 m78	project	P79	../solved/P79/README.md	Full-scope same-map certificate for real harmonicity.

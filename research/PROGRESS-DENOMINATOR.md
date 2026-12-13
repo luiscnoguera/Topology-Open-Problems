@@ -25,15 +25,15 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 37 |
+| Project, including credited transfers and derived answers | 38 |
 | External, without project duplicates | 35 |
-| Not yet classified as resolved here | 1,541 |
+| Not yet classified as resolved here | 1,540 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
 
 - [Chapter 3, draft Q5–6](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=27): P58 → m57 and P59 → m58.
-- [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is credited to earlier literature; its alternative fan witness does not add a second count. P75 → m74 is external. P76 → m75 remains partial and is not counted.
+- [Chapter 3, draft p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30): P70 → m69 (the question asks for sufficient conditions, not a necessary-and-sufficient test). P71 → m70 is credited to earlier literature; its alternative fan witness does not add a second count. P75 → m74 is external. P76 → m75 is counted once as a verified answer by sufficient domain conditions to Q16(1); no all-pairs classification is claimed.
 - On the same draft page, the three clauses of Q17 are P79 → m78 (real harmonicity), P80 → m79 (real consonance), and P81 → m80 (real concordance). They are three distinct marginal items, even though the first proof reuses the other two.
 - P82 and P83 correspond to m81 and m82, respectively. Their chapter and wording, rather than the printed margin alone, fix this match.
 - P1004 is chapter 60, Q1.4, m1396. The equivariant-completion answer indexed as P995 matches m970, not draft marginal 995.

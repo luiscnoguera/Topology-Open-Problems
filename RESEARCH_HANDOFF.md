@@ -1,5 +1,10 @@
 # Research handoff — 2026-12-09
 
+## Current status: P76 published as a sufficient-condition answer
+
+[Chapter 3, Q16(1), draft m75](solved/P76/README.md) now has a solution in the main index and is counted once. The new sequential-mask theorem is archived byte-identically from the [successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49083346831). It is paired with the earlier fixed-target clopen-basis theorem. Historical notes below describing P76 as partial predate this decision; the stronger classification of every individual pair remains open.
+
+
 ## Chapter 3 archive audit: previously unlisted answers
 
 P58–P59 now have their [exact class-interval characterization](solved/P58-P59/README.md) and audited Lean file in main. P70 has an [integrated sufficient condition](solved/P70/README.md) addressing all three real-valued properties; it is a derived answer to an open-ended request, not a necessity claim. P79 and P80 have full-scope map-certificate answers [here](solved/P79/README.md) and [here](solved/P80/README.md); P79 uses one common source for both certificates, not a pair of unrelated presentations. [Replay](research/check-archived-function-solutions.sh) · [local axiom report](research/archived-function-solutions-axioms.txt). P71 is indexed through the already archived fan witness and published antecedent; P75 is credited to Jordan's published answer. P76 remains partial. No counter or snapshot was changed.
