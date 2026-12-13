@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 48 |
+| Project, including credited transfers and derived answers | 49 |
 | External, without project duplicates | 40 |
-| Not yet classified as resolved here | 1,525 |
+| Not yet classified as resolved here | 1,524 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -57,3 +57,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 44 draft p.439 Q6–8 are m1004–m1006; draft p.444 Q27–28 are m1025–m1026. Five distinct published answers, not the similarly numbered repository P1004/P1006. See [literature index](../solved/previous/README.md).
 
 - Ch.13 Q10 (draft p.131) is m334; Ch.68 Q6 (draft p.727) is m1586. Two exact external answers, Gerlits–Juhász–Szentmiklóssy (2005) and Smolin (2024).
+
+- Ch.68 Q5 (draft p.727), m1585: [negative answer](../solved/m1585/README.md) using compact exhaustion and diagonal selection, project proof with classical dependency credited and no priority claim.

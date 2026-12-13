@@ -58,3 +58,5 @@
 ### Complete variants of questions (not counted as full numbered resolutions)
 
 [P1008 vector-space variant](../derived/P1008Vector/README.md): negative proof verified in Lean. Original left-invariant group question remains unresolved here.
+
+| [m1585](../m1585/README.md) | Negative in ZFC via compact exhaustion and diagonal selection; classical source theorem credited | [Three Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544) |

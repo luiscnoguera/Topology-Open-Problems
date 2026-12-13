@@ -498,3 +498,5 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 - [m334](solved/m334/README.md), Ch. 13 Q10, draft p.131: Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. [Theorem 2.1](https://www.dml.cz/handle/10338.dmlcz/119560).
 
 - [m1586](solved/m1586/README.md), Ch. 68 Q6, draft p.727: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. [Theorem 4 (preprint)](https://doi.org/10.1007/s10474-024-01474-3).
+
+- [m1585](solved/m1585/README.md), Ch. 68 Q5, draft p.727: negative in ZFC; no continuous surjection from a connected locally compact paracompact Hausdorff space onto the countable real product. [CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49150416544).

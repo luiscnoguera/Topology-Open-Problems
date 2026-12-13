@@ -101,3 +101,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Next closure pass](next-closures-20261213b.md): m1411 answered by countable-group embedding; P61 external theorem citation with proof caveat, m95 and m1412 pending exact bridges. P25 remains paused.
 
 - [Closure pass c](next-closures-20261213c.md): five published Urysohn-group/metric answers; m1412, P48, P1010, m95 and P60 remain unresolved here.
+
+- [Closure pass d](next-closures-20261213d.md): m1585 negative via audited diagonal compact-exhaustion transfer; m334 and m1586 exact literature answers; m1587 and m109 remain pending.
