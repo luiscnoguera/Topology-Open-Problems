@@ -1,0 +1,53 @@
+name: P84 pinned detector frontier
+on:
+  push:
+    branches: [research-p84-dense-contact-chains]
+    paths:
+      - '.github/workflows/p84-detector-frontier.yml'
+      - 'research/P84/detector/P84MixedCodeGoal.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+          persist-credentials: false
+      - name: Prepare pinned detector environment
+        working-directory: detector
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Run independent frontier search
+        working-directory: detector
+        shell: bash
+        run: |
+          cp ../target/research/P84/detector/P84MixedCodeGoal.lean research/next/P84MixedCodeGoal.lean
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report research/next/P84MixedCodeGoal.lean > p84-frontier.json 2>&1
+          result=$?
+          set -e
+          cat p84-frontier.json
+          echo "FRONTIER_EXIT=$result"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p84-frontier
+          path: detector/p84-frontier.json
