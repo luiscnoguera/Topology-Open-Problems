@@ -11,3 +11,8 @@ Base 402a7d35187da497f955a3998ddf83be972c3daf; P25 remains paused. Integrated [m
 - m1467: published consistency for zero-dimensional compacta does not settle all compacta. m1468: published consistency examples do not settle ZFC. Do not count.
 
 Next try exact universal-family questions with an intrinsic compact-carrier or sigma-locally finite bridge, then move to a different chapter if two routes fail.
+
+## Independent follow-up
+
+- m1451: [connected-port proof and audit](../solved/m1451/FiniteSeparation.md), run 49166251531. Retain external-only category because the direct literature consequence was independently integrated.
+- m1458: [finitely generated complement groups are trivial](M1458-FinitelyGenerated.md) by Scott compact core, Alexander duality, half-lives-half-dies, Schoenflies and van Kampen. Full countable-group classification not resolved; no Lean claim.

@@ -9,3 +9,7 @@ If a complete hyperbolic metric on M had finite volume, the classical thick-thin
 Therefore every complete hyperbolic metric on a Cantor complement has infinite total volume. The class is nonempty by Juan Souto and Matthew Stover, *A Cantor set with hyperbolic complement*, Conformal Geometry and Dynamics 17 (2013), 58–67, Theorem 1.1, [arXiv:1205.4668](https://arxiv.org/abs/1205.4668), DOI 10.1090/S1088-4173-2013-00249-X. Total hyperbolic volume is constant on the domain in the question and cannot distinguish its classes.
 
 This concerns total volume of complete metrics, not the volume of a convex core, renormalized volume, or incomplete metrics. No claim that the paper by Souto and Stover explicitly answers Q10; this is a short deduction from the cited classical results. Classified with the literature-derived answers rather than as original research. No Lean formalization claimed.
+
+## Independent connected-port reconstruction
+
+A second written proof directly builds arbitrarily many disjoint neighborhoods of clopen pieces of the Cantor remainder, avoiding the end-space identification. [Proof and audit](FiniteSeparation.md). Its two Lean kernels and one focused detector replay passed [CI 49166251531](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166251531). The existing external-only classification remains unchanged; no duplicate count.
