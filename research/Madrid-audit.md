@@ -6,3 +6,5 @@ Luis Noguera. Original locators checked against the full draft, PDF pages 744–
 * [49175769242](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49175769242), 5cb37cf77f1c4c2681c861e9ad08ce4e404cbf90, passed. Checks these four and Madrid.impossible_degree. The script checks each axiom list against propext, Classical.choice and Quot.sound.
 
 The shape expansion, ANR extension, Boolean dual construction, maximality, matrix representation and tree equivalence are written mathematics. No full Lean certification or priority claim.
+
+Integrated SHA 1cfbd12f8941bf173d79dde3ae370d248683466b. Both five-declaration replays passed, [49176027652](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49176027652) and [49176041238](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49176041238).

@@ -156,3 +156,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass w](next-closures-20261213w.md): exact published m1597 and m1604; m1605 subsequently [completed](../solved/m1605/README.md) with corrected provenance. [m1603](../solved/m1603/README.md) and [m1606](../solved/m1606/README.md) are also complete written results.
 
 - [Finite-remainder action and network refinement](next-closures-20261213-action-network.md): m1495 exact compact Hausdorff finite-derived-set variant, both audit jobs passed; m1475 graph-core audit confirmed and network extension. Both are project proofs, not external-only or full marginal closures.
+
+- [m1602](M1602-Rank.md) — all fixed-rank representation and twisted homology tests stabilize uniformly. The unrestricted sequence question remains open here.

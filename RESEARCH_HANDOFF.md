@@ -963,4 +963,6 @@ Classification is by mathematical proof contribution, not by first publication. 
 
 Luis Noguera. Base 4f7827e84d35828df611b82fc13f052d4ee5599d. Q10, Q12 and Q13 are written project proofs. See [audit record](research/Madrid-audit.md). For m1603 use the height coordinate to keep the net path embedded, then ANR extension to recover a genuine retract. For m1605 Remark 5 covers arbitrary compatible topologies. For m1606 keep both failure trees. The [queue](research/pending-inventory/README.md) is now generated from the ledger. Rebuild after any change. P25 stays paused.
 
-Do not infer m1602 from m1603. Attaching arcs preserves homotopy types and supplies neither a domination between consecutive members nor an infinite strict chain. Even a sequence of pairwise different dominated types does not provide these arrows.
+Do not infer m1602 from m1603. Attaching arcs preserves homotopy types and supplies neither a domination between consecutive members nor the required sequence of adjacent changes. Even a sequence of pairwise different dominated types does not provide these arrows.
+
+[m1602](research/M1602-Rank.md) now has a uniform fixed-rank obstruction. A repeating sequence needs only a mutually dominating pair of different types. Do not assume strict domination.
