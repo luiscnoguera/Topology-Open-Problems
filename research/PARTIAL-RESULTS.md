@@ -132,3 +132,5 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Pass m](next-closures-20261213m.md): m116/m118 integrated; the delayed two-channel tail-oscillation construction resolves the domination obstruction from pass l. Extra anchored-series audit completed (49163557587).
 
 - [Pass n](next-closures-20261213n.md): five external Chapter 62 answers; m1452–m1456 integrated with a shared full ambient Hausdorff-spectrum proof and audited dimension kernels; the open-ended clauses concern global dimension values.
+
+- [Pass o](next-closures-20261213o.md): m1463 affirmative via uniform compact slices, audited; m1451 negative total-volume consequence of published theorems; remaining m1464–m1468 scope boundaries.

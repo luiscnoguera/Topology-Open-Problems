@@ -594,3 +594,11 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1456](solved/m1456/README.md) | Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. |
 
 [Shared written proof](solved/m1452/README.md); [Lean and detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49165365677). The smooth cubical construction and cited geometric-topology inputs are written mathematics, not end-to-end Lean theorems. The two open-ended questions are classified in the sense of global Hausdorff-dimension values.
+
+
+## Chapter 62–63 — pass o
+
+| Marginal | Question | Decision |
+|---|---|---|
+| [m1451](solved/m1451/README.md) | Ch.62 Q10, total hyperbolic volume | Negative for complete hyperbolic metrics: all such Cantor complements have infinite total volume, by the Cantor end space and the finite-volume cusp theorem. Direct literature consequence; no novel construction claimed. |
+| [m1463](solved/m1463/README.md) | Ch.63 Q1.5, metrizability from compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). |

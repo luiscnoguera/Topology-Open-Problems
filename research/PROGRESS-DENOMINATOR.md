@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 71 |
-| External only (no project answer counted) | 53 |
-| Not yet classified as resolved here | 1,489 |
+| Project, including credited transfers and derived answers | 72 |
+| External only (no project answer counted) | 54 |
+| Not yet classified as resolved here | 1,487 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -86,3 +86,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 62: m1445, m1446, m1447, m1448, m1457 externally answered. m1448 is recorded with the exact tail-matching convention of Theorem 2.5. Each marginal counted once, no project originality attributed.
 
 - Chapter 62 m1452–m1456, draft p.671 Q11–Q13: five distinct numbered items, one shared ambient-spectrum proof. The m1453/m1456 classification concerns global Hausdorff-dimension values only. Published realization and existence inputs credited; five Lean kernels and one focused replay in CI 49165365677. Count each once.
+
+- m1451 (Ch.62 Q10) is a direct literature deduction for total volume of complete hyperbolic metrics; external category, not claimed to be a new proof in the literature. m1463 (Ch.63 Q1.5) is a project proof of metrizability by uniform slices; manuscript marginal 1005 is not repository P1005. Audit 49166130578. Count once each.
