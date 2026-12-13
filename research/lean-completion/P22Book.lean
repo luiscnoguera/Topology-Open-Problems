@@ -182,3 +182,87 @@ theorem branch_ccc {T : Type} [PartialOrder T] [TopologicalSpace (Branch T)]
 #print axioms branch_nonseparable
 #print axioms branch_ccc
 end LeanCompletionP22
+
+namespace LeanCompletionP22
+open Set Topology BranchCategory HereditaryCompression SouslinRepair
+set_option autoImplicit false
+set_option warningAsError true
+
+theorem cylinder_closed {T : Type} [PartialOrder T] [TopologicalSpace (Branch T)]
+    (ho : ∀ t : T, IsOpen (Cylinder t)) (t : T) : IsClosed (Cylinder t) := by
+  apply isOpen_compl_iff.mp
+  have he : (Cylinder t)ᶜ = ⋃ j : {j : T | ¬ Compatible t j}, Cylinder j.val := by
+    ext x
+    constructor
+    · intro hx
+      rcases x.property.2 t with ht | ⟨j,hj,hinc⟩
+      · exact False.elim (hx ht)
+      · exact mem_iUnion.mpr ⟨⟨j,hinc⟩,hj⟩
+    · intro hx ht
+      obtain ⟨j,hj⟩ := mem_iUnion.mp hx
+      exact j.property (x.property.1 t ht j.val hj)
+  rw [he]
+  exact isOpen_iUnion (fun j => ho j.val)
+
+/-- Abstract Souslin tree: uncountable, with countable chains and
+antichains and well-ordered countable predecessor sets. -/
+structure SouslinTreeData (T : Type) [PartialOrder T] : Prop where
+  tree : TreeLike T
+  wf : WellFounded ((· < ·) : T → T → Prop)
+  uncountable : ¬ Countable T
+  lower : ∀ t : T, (Iic t).Countable
+  chain : ∀ A : Set T, (∀ a∈A, ∀ b∈A, a≤b ∨ b≤a) → A.Countable
+  anti : ∀ A : Set T, (∀ a∈A, ∀ b∈A, a≤b → a=b) → A.Countable
+
+def SouslinTreeExists : Prop :=
+  ∃ (T : Type) (_ : PartialOrder T), SouslinTreeData T
+
+/-- The remaining literature input concerns the ordered branch model,
+not paracompactness, cellularity, hereditary Lindelöfness or density.
+Those properties are derived below. -/
+def NiceBranchModel : Prop :=
+  ∃ (T : Type) (_ : PartialOrder T), SouslinTreeData T ∧
+    ∃ (_ : LinearOrder (Branch T)) (_ : TopologicalSpace (Branch T)) (_ : T1Space (Branch T)),
+      ConvexLocal (Branch T) ∧
+      (∀ t : T, IsOpen (Cylinder t)) ∧
+      (∀ x : Branch T, ∀ O : Set (Branch T), IsOpen O → x∈O →
+        ∃ t, x∈Cylinder t ∧ Cylinder t⊆O)
+
+def OffDiagonalParacompact (X : Type) [TopologicalSpace X] : Prop :=
+  ∀ S : Set (X × X), (∀ p∈S, p.1≠p.2) → ParacompactSpace S
+
+/-- Chapter 1, Q13 second clause, draft m21 / printed P22.
+Souslin space is represented as a nonseparable hereditarily Lindelöf GO-space. -/
+def P22Statement : Prop :=
+  ∃ (X : Type) (_ : LinearOrder X) (_ : TopologicalSpace X) (_ : T1Space X),
+    ConvexLocal X ∧ (∀ A : Set X, LindelofTrace A) ∧
+      ¬ SeparableWitness X ∧ OffDiagonalParacompact X
+
+theorem P22_from_model (hModel : NiceBranchModel) : P22Statement := by
+  obtain ⟨T,_,hT,_,_,_,hGO,ho,hb⟩ := hModel
+  have hccc := branch_ccc hT.tree hT.anti hb
+  refine ⟨Branch T,inferInstance,inferInstance,inferInstance,hGO,
+    ccc_go_hereditary hGO hccc,branch_nonseparable hT.uncountable ho hT.chain,?_⟩
+  intro S _
+  exact square_hereditarily_paracompact Cylinder ho (cylinder_closed ho)
+    (cylinder_mono hT.tree) cylinder_meet hT.anti hT.lower (product_wellFounded hT.wf) hb S
+
+theorem P22_implies_notSH (h : P22Statement) : ¬ SouslinLOTS.{0} := by
+  rintro hSH
+  obtain ⟨X,_,_,_,hGO,hHL,hn,_⟩ := h
+  exact hn (SH_lots_to_go hSH hGO (hereditary_trace_ccc hHL))
+
+/-- Conditional only on the classical tree/line equivalence and the
+integer-sibling ordered branch model construction in Bennett–Lutzer–Rudin
+before Proposition 4.3. Not a formal relative consistency proof. -/
+theorem P22_book
+    (hTreeSH : SouslinTreeExists ↔ ¬ SouslinLOTS.{0})
+    (hModify : SouslinTreeExists → NiceBranchModel) :
+    P22Statement ↔ SouslinTreeExists :=
+  ⟨fun h => hTreeSH.mpr (P22_implies_notSH h),fun h => P22_from_model (hModify h)⟩
+
+#print axioms cylinder_closed
+#print axioms P22_from_model
+#print axioms P22_implies_notSH
+#print axioms P22_book
+end LeanCompletionP22
