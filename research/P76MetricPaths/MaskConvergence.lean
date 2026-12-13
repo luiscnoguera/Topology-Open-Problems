@@ -45,7 +45,8 @@ theorem mem_finiteMask (C : ℕ → Set X) (D : Set X) (m N : ℕ) (x : X) :
         refine ⟨hD,?_⟩
         intro n hn hmn
         by_cases he : n = N
-        · rwa [he]
+        · rw [he]
+          exact hx.2
         · exact hall n (by omega) hmn
       · intro hx
         exact ⟨ih.mpr ⟨hx.1,fun n hn hmn => hx.2 n (by omega) hmn⟩,
