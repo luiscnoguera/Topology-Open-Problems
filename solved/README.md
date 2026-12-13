@@ -8,9 +8,12 @@ The project developed and verified the Lean proofs for P1004, P1012, P19, and P1
 
 | Problem | Result | Lean status |
 |---|---|---|
+| [P10](P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Affirmative direction and structural lemmas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125); converse uses the published theorem. |
+| [P11](P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Structural reductions](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493); the full equivalence is written. |
 | [P18](P18/README.md) — off-diagonal separability | A compact lexicographic counterexample | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | [P19](P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | [P20](P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| [P22](P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Refinement core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48449352359); the branch-space construction is imported. |
 | [P26](P26/README.md) — heredity of weak perfection | Affirmative in ZFC | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | [P27 — small diagonal](P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |
 | [P29](P29/README.md) — countable trees | Characterization by a Gδ set and countably many exceptions | [Verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48476586732), for nonempty sets |

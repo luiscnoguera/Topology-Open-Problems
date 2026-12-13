@@ -2,9 +2,12 @@
 
 | Problem | Contribution | Verification |
 |---|---|---|
+| [P10](../P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Affirmative direction and structural lemmas](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48470528125); converse uses the published theorem. |
+| [P11](../P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). | [Structural reductions](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493); the full equivalence is written. |
 | [P18](../P18/README.md) | A compact lexicographic counterexample | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | [P19](../P19/README.md) | No dense Lindelöf off-diagonal subspace of a Souslin space | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | [P20](../P20/README.md) | Affirmative in ZFC, combining two published results | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| [P22](../P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Refinement core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48449352359); the branch-space construction is imported. |
 | [P23 — Scott domain for irrational Sorgenfrey line](../P23/README.md) | Affirmative in ZFC by ranked split intervals; complete written construction | [Endpoint-retention core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48940947955) |
 | [P26](../P26/README.md) | Heredity of weak perfection in GO-spaces | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48463471888) |
 | [P27 — small diagonal](../P27/README.md) | Affirmative by transfer to the order topology | [Transfer verified](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48480162033); metrization follows from published results |

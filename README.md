@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 38 project resolutions, 35 external decisions, and 1,540 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 41 project resolutions, 32 external decisions, and 1,540 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>Project transfers count here once, with their sources credited. The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -14,9 +14,12 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 | Problem | Result |
 |---|---|
+| [P10](solved/P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
+| [P11](solved/P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
 | [P18](solved/P18/README.md) — off-diagonal separability | A compact lexicographic counterexample |
 | [P19](solved/P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal |
 | [P20](solved/P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results |
+| [P22](solved/P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. |
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. |
 | [P26](solved/P26/README.md) — heredity of weak perfection in GO-spaces | Affirmative in ZFC, even for GO-subspaces of weakly perfect T₁ spaces |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology |
@@ -56,15 +59,12 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 | Problem | Result |
 |---|---|
-| [P10](solved/P10/README.md) — separability of monotonically Lindelöf perfect GO-spaces | Equivalent to the Souslin hypothesis |
-| [P11](solved/P11/README.md) — separability of hereditarily monotonically Lindelöf GO-spaces | Equivalent to the Souslin hypothesis |
 | [P12](solved/P12/README.md) — compact Souslin line | Affirmative if a Souslin line exists |
 | [P13](solved/P13/README.md) — Souslin line that is not monotonically Lindelöf | Negative, Gruenhage (2008) |
 | [P14](solved/P14/README.md) — heredity of monotone Lindelöfness | Affirmative in ZFC |
 | [P15](solved/P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) |
 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
-| [P22](solved/P22/README.md) — hereditary paracompactness off the diagonal | Equivalent to the existence of a Souslin tree, by Gruenhage's argument. |
 | [P30](solved/P30/README.md) — Aronszajn lines without Souslin suborders | Affirmative in ZFC using Todorčević's gamma Countryman lines. |
 | [P32](solved/P32/README.md) — wcU metrizability | Affirmative, van Wouwe (1979) and Gruenhage–Zenor (2009) |
 | [P52](solved/P52/README.md) — universal bound on extent | Negative, Song (2003) |

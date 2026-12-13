@@ -1,16 +1,14 @@
 # Solutions from the literature and independence results
 
-Previously published solutions are credited to their authors. The entries below follow their order of appearance in the book. The P54–P55 references credit the published counterexample used in the project's indexed transfer.
+Previously published solutions are credited to their authors. The entries below follow their order of appearance in the book. The P54–P55 references credit the published counterexample used in the project's indexed transfer. The project reconstructions of P10, P11 and P22 are in [Our solutions](../ours/README.md), with their published dependencies credited there.
 
-- [P10–P14](../derived/RelationalCertificates/MonotoneCovering.md): five literature-based answers from Gruenhage (2008), Theorem 5.1. P10/P11 equivalent to SH, P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
+- [P12–P14](../derived/RelationalCertificates/MonotoneCovering.md): three literature-based answers using Gruenhage (2008), Theorem 5.1. P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
 
 - [P15](../P15/README.md): Negative, Gruenhage (2008), Lean reconstruction pending.
 
 - [P16](../P16/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
 
 - [P17](../P17/README.md): Affirmative, Gruenhage (2008), Lean reconstruction pending.
-
-- [P22](../P22/README.md): conditional equivalence with Souslin-tree existence, Proposition 4.3 of *Lines, Trees, and Branch Spaces* (Gruenhage argument); minimal-rectangle core formally verified, full branch construction not formalized.
 
 - [P30](../P30/README.md): affirmative in ZFC using Todorčević's 1995 gamma Countryman lines (Theorems 6, 8); exclusion of Souslin suborders and gamma-to-Lindelöf formally verified. Published existence construction not formalized.
 

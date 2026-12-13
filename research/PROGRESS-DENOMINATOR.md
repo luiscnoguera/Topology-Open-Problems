@@ -17,7 +17,7 @@ ids = {i for a, b in re.findall(tag, s)
 assert ids == set(range(1, 1614))
 ```
 
-The reduced classification below is based on the repository solution indexes, not a completed literature audit of all 70 chapters. The remainder is labelled **not yet classified as resolved here**, never simply unsolved. Project transfers are counted in the project column only, preserving published attribution. The chapter 49 results Q5.3 and Q5.5 stay in the project index but are not in these percentages, because neither has a marginal number in the supplied copy. The four clauses of the repository's grouped P1011 each have a marginal number in this source and therefore count as four numbered items for this bar only.
+The reduced classification below is based on the repository solution indexes, not a completed literature audit of all 70 chapters. The remainder is labelled **not yet classified as resolved here**, never simply unsolved. Project transfers and documented reconstructions designated for Our solutions are counted in the project column only, preserving published attribution. P10 (m9), P11 (m10), and P22 (m21) are credited project reconstructions, not claims of discovery or new independence results. The chapter 49 results Q5.3 and Q5.5 stay in the project index but are not in these percentages, because neither has a marginal number in the supplied copy. The four clauses of the repository's grouped P1011 each have a marginal number in this source and therefore count as four numbered items for this bar only.
 
 ## Resolutions recorded for numbered items
 
@@ -25,8 +25,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 38 |
-| External, without project duplicates | 35 |
+| Project, including credited transfers and derived answers | 41 |
+| External, without project duplicates | 32 |
 | Not yet classified as resolved here | 1,540 |
 | Total numbered draft items | 1,613 |
 
