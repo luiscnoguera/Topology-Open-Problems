@@ -1,0 +1,69 @@
+name: m141 m142 finite quotient audit
+on:
+  push:
+    branches: [research-m141-m142-finite-quotient]
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Independent proof and axiom audit
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true research/M141/FiniteQuotient.lean | tee /tmp/axioms
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/axioms').read()
+          for n in ['FiniteQuotient.boundedRelation_closed','FiniteQuotient.compact_factor']:
+              m=re.search("'"+re.escape(n)+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+              assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}, n
+          PY
+  detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-mathlib-cache: true
+          build: false
+          test: false
+          lint: false
+      - name: Discover and independently replay
+        shell: bash
+        run: |
+          cp research/M141/FiniteQuotientProbe.lean detector/Probe.lean
+          cd detector
+          lake exe cache get
+          node research/BridgeProIntake.mjs --frontier-report Probe.lean > /tmp/bridge.json
+          cat /tmp/bridge.json
+          python3 - <<'PY'
+          import json,re,pathlib
+          r=json.load(open('/tmp/bridge.json'))
+          s=r['stdout']+'\n'+r['stderr']
+          m=re.search(r"Try this: exact\s+([\s\S]*?)\n'compactRestrictionClosed' (?:depends on axioms: \[[^\n]*\]|does not depend on any axioms)",s)
+          assert m
+          t=m.group(1)
+          assert not re.search(r'\b(sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b',t)
+          h=pathlib.Path('Probe.lean').read_text().split('  show_term bridge_discover')[0]
+          pathlib.Path('Replay.lean').write_text(h+'  exact '+t.replace('\n','\n  ')+'\n#print axioms compactRestrictionClosed\n')
+          PY
+          lake env lean -DwarningAsError=true Replay.lean | tee /tmp/replay
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/replay').read()
+          m=re.search(r"'compactRestrictionClosed' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'}
+          PY
