@@ -582,3 +582,15 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1447](solved/m1447/README.md) | Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |
 | [m1448](solved/m1448/README.md) | Q7: infinite differences in Bing–Whitehead constructions | Affirmative in ZFC; Garity–Repovš–Wright–Željko (2011), Theorem 2.5 and Remark 2.6. |
 | [m1457](solved/m1457/README.md) | Q14: inequivalent rigid Cantor sets with same complement fundamental group | Affirmative in ZFC, even rigid and simply connected; Garity–Repovš, Theorem 1.2 and following discussion. |
+
+## Chapter 62 — project answers (2026-12-13)
+
+| Marginal | Question | Decision |
+|---|---|---|
+| [m1452](solved/m1452/README.md) | Q11 first clause: different dimensions of rigid Cantor sets | Affirmative in ZFC; every rigid ambient class in R³ realizes all dimensions in [1,3]. |
+| [m1453](solved/m1453/README.md) | Q11 second clause: dimensional detection of rigidity | Exact global dimension spectrum: below 1 excludes rigidity; every s in [1,3] occurs both rigidly and nonrigidly, even among wild sets. |
+| [m1454](solved/m1454/README.md) | Q12: minimum dimension of rigid Cantor sets | Affirmative in ZFC; minimum 1 in R³, attained by ambient realization. |
+| [m1455](solved/m1455/README.md) | Q13 first clause: different genus, same Hausdorff dimension | Affirmative in ZFC; genus-one and genus-two examples both have ambient images of dimension 1. |
+| [m1456](solved/m1456/README.md) | Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. |
+
+[Shared written proof](solved/m1452/README.md); [Lean and detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49165365677). The smooth cubical construction and cited geometric-topology inputs are written mathematics, not end-to-end Lean theorems. The two open-ended questions are classified in the sense of global Hausdorff-dimension values.

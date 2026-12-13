@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 66 |
+| Project, including credited transfers and derived answers | 71 |
 | External only (no project answer counted) | 53 |
-| Not yet classified as resolved here | 1,494 |
+| Not yet classified as resolved here | 1,489 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -84,3 +84,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 5 m116 and m118 (draft Q8 and Q10): two exact affirmative answers sharing one new proof and the book's credited transfer; audit 49163402558. Count each marginal once. m117 remains its separate Q9 result.
 
 - Chapter 62: m1445, m1446, m1447, m1448, m1457 externally answered. m1448 is recorded with the exact tail-matching convention of Theorem 2.5. Each marginal counted once, no project originality attributed.
+
+- Chapter 62 m1452–m1456, draft p.671 Q11–Q13: five distinct numbered items, one shared ambient-spectrum proof. The m1453/m1456 classification concerns global Hausdorff-dimension values only. Published realization and existence inputs credited; five Lean kernels and one focused replay in CI 49165365677. Count each once.
