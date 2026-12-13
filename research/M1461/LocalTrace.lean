@@ -2,11 +2,11 @@ import Mathlib
 open Set
 namespace LocalTrace
 
-theorem jointWitness {I : Type*} (p : Filter I) [NeBot p]
+theorem jointWitness {I : Type*} (p : Filter I) [Filter.NeBot p]
     {A B : Set I} (hA : A ∈ p) (hB : B ∈ p) : (A ∩ B).Nonempty := by
-  exact Filter.nonempty_of_mem (inter_mem hA hB)
+  exact Filter.nonempty_of_mem (Filter.inter_mem hA hB)
 
-theorem uniformTransfer {I X : Type*} (p : Filter I) [NeBot p]
+theorem uniformTransfer {I X : Type*} (p : Filter I) [Filter.NeBot p]
     (d : I → X → ℝ) (f g : X → ℝ) (A : Set I) (x : X) (r : ℝ)
     (hA : A ∈ p) (hf : ∀ i ∈ A, |d i x - f x| ≤ r)
     (hg : ∀ ε : ℝ, 0 < ε → ∃ B ∈ p, ∀ i ∈ B, |d i x - g x| ≤ ε) :
@@ -26,7 +26,7 @@ theorem uniformTransfer {I X : Type*} (p : Filter I) [NeBot p]
   dsimp [ε] at hb
   linarith
 
-theorem uniqueLimit {I X : Type*} (p : Filter I) [NeBot p]
+theorem uniqueLimit {I X : Type*} (p : Filter I) [Filter.NeBot p]
     (d : I → X → ℝ) (f g : X → ℝ)
     (hf : ∀ x ε, 0 < ε → ∃ A ∈ p, ∀ i ∈ A, |d i x - f x| ≤ ε)
     (hg : ∀ x ε, 0 < ε → ∃ A ∈ p, ∀ i ∈ A, |d i x - g x| ≤ ε) :
