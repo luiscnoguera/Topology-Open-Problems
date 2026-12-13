@@ -153,3 +153,8 @@ The initial TraceInterior audit (run 49077992349) failed on two subtype membersh
 Detector job 150967524056, same run: pinned independent detector checkout 16f177aeb6c95e46960547de080a3ec3c0bcb098, bridge_discover via --frontier-report. Discovered IsClosed.sdiff and IsOpen.sdiff; both explicit terms independently recompiled without the finder. The third probe, (R ∪ D) ∩ (C \\ D) ⊆ R ∩ C, returned frontier abstained (budget=false; detector exit 1). The integrated proof handles this inclusion directly. The successful detector job verifies the two extracted terms, not a successful search for all three goals.
 
 Scope: the certified module implements the clopen hull, Scott interior, finite removal, induced trace family and compact recovery, and the implication/equivalence under explicit MeetTop and TraceConsonant hypotheses. The binary-cube identification, necessity of the closed-trace condition, initial-topology characterization, target-dependent directed-mask generalization and examples are written mathematical proofs, not separately Lean-certified in this round. Local environment lacks Lean/Lake and direct Git DNS; compilation and discovery executed in the branch-specific GitHub Actions jobs. No unrestricted P76 closure; main and counter untouched.
+
+
+## Subsequent resolution of the pending selection implication
+
+The proposed implication C_2(Y)+(T) ⇒ tau_tr=sigma_Y is **false**, even for completely regular Hausdorff Y with all compact-code traces compact. See [TraceCounterexample.md](TraceCounterexample.md) for the full ZFC construction and the fixed test whose Scott core fails for every compact A. The certified conditional reconstruction above remains valid; do not remove MeetTop by asserting this disproved implication. No general P76 closure.
