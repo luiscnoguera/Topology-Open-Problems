@@ -1,0 +1,84 @@
+name: P84 relative code audit
+on:
+  push:
+    branches: [research-p84-relative-clopen-codes]
+    paths:
+      - 'research/P84/P84RelativeClopenCodes.lean'
+      - 'research/P84/detector/P84ClopenSelectionGoal.lean'
+      - '.github/workflows/p84-relative-code-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Independent replay, warnings as errors
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean --root=research/P84 -DwarningAsError=true research/P84/P84RelativeClopenCodes.lean | tee p84-relative-audit.log
+          python3 - <<'PY'
+          import re
+          s = open("p84-relative-audit.log").read()
+          names = ["proper_of_compact_inverse", "no_proper_complete_code", "finite_code_image_of_constant_tail", "tagged_closed_embedding", "tagged_compact_inverse", "global_pool_obstruction"]
+          for name in names:
+              m = re.search(r"'P84RelativeClopenCodes\." + name + r"' depends on axioms:\s*\[([^\]]*)\]", s)
+              assert m is not None, name
+              assert set(a.strip() for a in m.group(1).split(",") if a.strip()) <= {"propext", "Classical.choice", "Quot.sound"}, m.group(1)
+          assert "sorryAx" not in s
+          PY
+  frontier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+          persist-credentials: false
+      - name: Prepare pinned detector environment
+        working-directory: detector
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          if [ ! -f lake-manifest.json ]; then lake update; fi
+          lake exe cache get
+      - name: Narrowed clopen selection search
+        working-directory: detector
+        shell: bash
+        run: |
+          cp ../target/research/P84/detector/P84ClopenSelectionGoal.lean research/next/P84ClopenSelectionGoal.lean
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report research/next/P84ClopenSelectionGoal.lean > p84-clopen-frontier.json 2>&1
+          result=$?
+          set -e
+          cat p84-clopen-frontier.json
+          echo "FRONTIER_EXIT=$result"
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p84-clopen-frontier
+          path: detector/p84-clopen-frontier.json
