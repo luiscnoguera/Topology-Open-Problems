@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,461 numbered items retained out of 1,613**. Removed 93 recorded project items and 59 recorded externally answered items without double counting.
+**1,450 numbered items retained out of 1,613**. Removed 100 recorded project items and 63 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -20,8 +20,8 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [4. Spaces and mappings: special networks](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=33) | 23 | m83–m99, m102–m107 |
 | [5. Extension problems of real-valued continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | 18 | m108–m115, m119–m128 |
 | [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 7 | m135–m138, m140, m145–m146 |
-| [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 31 | m147–m176, m178 |
-| [8. Topological games and Ramsey theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=71) | 33 | m180–m212 |
+| [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 30 | m147–m166, m168–m176, m178 |
+| [8. Topological games and Ramsey theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=71) | 32 | m180–m187, m189–m212 |
 | [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 83 | m213–m217, m219–m226, m228, m232–m233, m236–m238, m242–m243, m245–m294, m297, m301, m303–m312 |
 | [10. Introduction: Twenty problems in set-theoretic topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=121) | 0 | — |
 | [11. Thin-tall spaces and cardinal sequences](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=125) | 6 | m313–m318 |
@@ -63,9 +63,9 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [47. Open problems in complex dynamics and “complex” topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=477) | 8 | m1070–m1077 |
 | [48. The topology and dynamics of flows](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=487) | 7 | m1078–m1084 |
 | [49. Computational topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=501) | 40 | m1085–m1124 |
-| [50. Non-smooth Analysis, Optimisation theory and Banach space theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=557) | 19 | m1125–m1143 |
+| [50. Non-smooth Analysis, Optimisation theory and Banach space theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=557) | 15 | m1125–m1139 |
 | [51. Topological structures of ordinary differential equations](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=569) | 2 | m1144–m1145 |
-| [52. The interplay between compact spaces and the Banach spaces of their continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=575) | 26 | m1146–m1171 |
+| [52. The interplay between compact spaces and the Banach spaces of their continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=575) | 21 | m1146–m1151, m1156–m1160, m1162–m1171 |
 | [53. Tightness and t-equivalence](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=589) | 33 | m1172–m1204 |
 | [54. Topological problems in nonlinear and functional analysis](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=593) | 11 | m1205–m1215 |
 | [55. Twenty questions on metacompactness in function spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=601) | 20 | m1216–m1235 |
