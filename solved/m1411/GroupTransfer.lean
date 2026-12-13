@@ -85,7 +85,7 @@ theorem embedded_no_frechet (hc : M1414.Crowded X) (hn : M1414.Nodec X)
   refine ⟨(embedded_no_discrete hc hn hf x).1,?_⟩
   rintro ⟨S,hS,hF,hcl⟩
   letI : FrechetUrysohnSpace S := hF
-  have hD : DiscreteTopology S := discreteTopology_iff_isOpen_singleton.mpr
+  have hD : DiscreteTopology S := singletons_open_iff_discrete.mp
     (frechet_discrete hc hn hf S (hS.trans (image_subset_range _ _)))
   exact (embedded_no_discrete hc hn hf x).2 ⟨S,hS,hD,hcl⟩
 
