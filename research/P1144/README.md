@@ -22,6 +22,8 @@
 
 **Noncommuting refinement:** [Young area recovery](YoungAreaRecovery.md) proves gluing for saturated two-step group fibers with uniform time Hölder control above 1/2. The [finite trace](BridgeAreaTrace.json) detects the signed-area loss, and shrinking loops show why the first level alone fails at exponent 1/2.
 
+**Exact timed splicing on invariant fibers:** [InvariantClockSplicing](InvariantClockSplicing.md) removes Hölder control and any group law for complete invariant-fiber homeomorphism transports on time-dependent saturated covers. The stage schedule gives genuine finite chart pieces, with the same invariant label selecting the clock in both directions. The unrestricted simultaneous marking problem remains open.
+
 ## Composition register
 
 | Output | Input actually needed next | Result |
