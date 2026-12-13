@@ -93,3 +93,17 @@ For a continuous g:Y→Z and an open W in Z, the specialization l(b)≤h(b) impl
 For a target admitting a pair with strict specialization (equivalently containing a Sierpinski subspace), the certified P62–P63 detector already proves C_Z⇒C on arbitrary domains, with or without (T). Therefore the implication over the ENTIRE class of domains satisfying (T) holds for exactly those fixed targets containing a Sierpinski subspace. This is a consequence of the counterexample, not a replacement of the individual-domain question by universal target classification. The classification of detecting individual domains for other targets remains open.
 
 No unrestricted P76 closure. No changes to main or solved counter.
+
+
+## 8. Formal verification boundary
+
+Local runtime: no lean or lake in PATH, and git ls-remote failed DNS (128). The full handwritten two-layer candidate is TraceCounterexample.lean, with explicit definitions of the prime base, its countable diagonal proof, the block upper topology, the clopen pullback, the finite trace and the fixed no-generator test. It imports the audited TraceInterior module. The stronger interval construction is written mathematics only.
+
+Remote audit [49079743240](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49079743240), exact source commit 70c591d74d0a01b7245f4160f2639f91a3241369: detector job 150971817188 succeeded. All three probes discovered explicit terms and replayed them independently with Mathlib alone:
+- sectionCompactLift: IsCompact.image hL hs
+- finiteDoubleTrace: Finite.union (Finite.image s hL) (Finite.image t hL)
+- countableOmission: Countable.union hC hD
+
+All three independent reports use only propext, Classical.choice, Quot.sound. The integrated proof job 150971816982 was still in progress (Mathlib fetched, compilation started) when this observation was recorded. Do not claim the entire counterexample is Lean-certified before a successful integrated audit.
+
+Reproduction: bash research/P76MetricPaths/check-trace-counterexample.sh with Lean 4.19.0 and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Detector: use the separate pinned checkout 16f177aeb6c95e46960547de080a3ec3c0bcb098 and run node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/TraceCounterexampleProbe.lean, followed by replay-counterexample-probes.py. Both are run by the branch-only workflow.
