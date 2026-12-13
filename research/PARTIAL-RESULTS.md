@@ -94,7 +94,8 @@ This index collects the partial results formerly on the front page and substanti
   - **Uniform shadow estimate.** A one-sided $2a$ barrier gap and an $a/10$ offset yield error at most $21a/10$. Lean: [`uniform_shadow`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/P1144OrderedBarriers.lean#L10).
 - **Arbitrary dimension with additional control.** [Written gluing with bounded clock increments](P1144-moving-sections.md).
   - **Time control.** A common clock for finitely many compatible one-sided increment bounds. Lean: [`common_clock`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/P1144TransverseClocks.lean#L77).
-- **Remaining:** closure in arbitrary dimension without added assumptions.
+- **Noncommuting invariant fibers.** The written Young-area argument glues local approximants on saturated covers for two-step group fibers with uniform time Hölder exponent above $1/2$. The threshold example refutes first-level transport recovery at $1/2$, not P1144. [Written theorem and control](https://github.com/luiscnoguera/Topology-Open-Problems/blob/086cee764c6c015e4e5730769a8c63cb83039146/research/P1144/YoungAreaRecovery.md) · [Lean algebra source](https://github.com/luiscnoguera/Topology-Open-Problems/blob/086cee764c6c015e4e5730769a8c63cb83039146/research/P1144AreaCore.lean).
+- **Remaining:** choose a single compatible family of approximants for arbitrary local chart data without added assumptions. The planar routing criteria require a joint choice of windows and board that local closure alone has not supplied. [Latest dependency tree](https://github.com/luiscnoguera/Topology-Open-Problems/blob/086cee764c6c015e4e5730769a8c63cb83039146/research/P1144/README.md).
 
 [Statement-by-statement promotion audit](PARTIAL-RESULTS-AUDIT.md).
 
