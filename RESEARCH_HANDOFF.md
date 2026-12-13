@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## P81: full-scope certificate characterization archived
+
+[Proof](solved/P81/README.md). The integrated Lean theorem `P81CoverBook.P81_cover_book` answers the real-concordance clause of Chapter 3, Question 17 for any topological destination, via continuous surjections from regular locally compact Hausdorff sources. Finite colors encode failure of a common observer packet; cover trees replace Scott-open families. [Audit](solved/P81/P81CoverBook-axioms.txt), [replay](solved/P81/check.sh), [research checkpoint](https://github.com/luiscnoguera/Topology-Open-Problems/commit/564f9b11e51eea5ee77a780dc7b1022c5066db46). This is an explicit certificate class, not a classical quotient characterization. The graphic counter and frozen inventory snapshots are unchanged.
+
 ## What belongs in the main README
 
 The README on `main` is an index of completed mathematical results. List the project’s complete solutions under “Our solutions” and previous answers under “Solutions from the literature.” Keep partial results off the front page. File them under the original problem in the [dependency tree](research/PARTIAL-RESULTS.md), with the exact statement, its prerequisites, and a link to each certified Lean declaration beside the claim it proves. Mark written-only arguments and distinguish proved cases from the remaining obligation. Track certificates, Lean status, runs, fixes, and pending work here in the handoff rather than repeating them in the README. Preserve citations and the limits of each result.

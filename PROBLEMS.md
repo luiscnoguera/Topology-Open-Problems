@@ -128,7 +128,7 @@ All 17 local question blocks checked at printed pp.16–20, preview PDF indices 
 | P78 | 20 | 16(3) | Z-harmonic implies harmonic | INTERNAL-FORMAL-PROOF-VERIFIED — A basis of compact neighborhoods under Z-harmonicity. Exact fixed-target criterion including the vacuous case. [Proof](solved/P77-P78/README.md) |
 | P79 | 20 | 17 harmonic | Map characterization from regular locally compact source | EXAMINED — unknown |
 | P80 | 20 | 17 consonant | Map characterization from regular locally compact source | PARTIAL — real-consonant iff consonant on completely regular spaces; Q-covering bridge |
-| P81 | 20 | 17 concordant | Map characterization from regular locally compact source | EXAMINED — unknown |
+| P81 | 20 | 17 concordant | Map characterization from regular locally compact source | INTERNAL-FORMAL-PROOF-VERIFIED — Exact cover-and-color map characterization for arbitrary destinations. [Proof](solved/P81/README.md) · [Lean](solved/P81/P81CoverBook.lean#L162) |
 
 P8 and P9 general characterization clauses have no separate marginal ID; track them under C03-Q8-general and C03-Q9-general respectively. P70 has three separately tracked objectives (harmonic, consonant, concordant) in the certificate notes. P62/P63 and P64–67 number assignment follows order of printed variants; general clauses remain distinct. All literature audits are provisional except the explicitly matching published claims; not all 29 have independent literature searches. Historical initial audit; see subsequent P65–P67 closure and P68 partial result below.
 

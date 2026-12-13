@@ -27,6 +27,7 @@
 | [P73 — q-spaces](../P72-P73/README.md) | ZFC witness: the same fan is not a q-space | Written proof; [Lean core](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48995246123) |
 | [P82 — compact-covering s-images](../P82-P83/P82-ESSENTIAL.md) | Affirmative in ZFC through point-countable essential covers and compact refinement | Complete written proof; [Lean core and independent review](../P82-P83/README.md) |
 | [P83 — point-countable cs*-networks](../P82-P83/P83-COLUMNS.md) | Negative in ZFC via a Fréchet column space without any uncountable sequential fan subspace | Complete written proof; [Lean core and independent review](../P82-P83/README.md) |
+| [P81 — real concordance](../P81/README.md) | Exact map characterization with no separation assumptions on the destination | [Integrated Lean theorem](../P81/P81CoverBook.lean#L162) · [audit](../P81/P81CoverBook-axioms.txt) |
 
 [Derived results](../derived/README.md) are listed separately from complete solutions to problems in the book.
 
