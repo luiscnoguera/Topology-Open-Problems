@@ -6,6 +6,11 @@ This index collects the partial results formerly on the front page and substanti
 
 ## Order and covering properties
 
+### P21: Point-countable bases for ordered spaces
+
+- **Affirmative ccc case in ZFC.** [P21_ccc](P21Slices/Slice.lean#L172) uses P19 cuts and the ccc compression from P10–P11 and P22. Under SH, [P21_sh](P21Slices/Slice.lean#L176) gives a countable base.
+- **Exact reduction.** It remains to find a subspace off the diagonal with open projection and Lindelöf sections meeting each available side arbitrarily closely. [Proof and obstruction](P21Slices/README.md) · [Sufficiency](P21Slices/Slice.lean#L106).
+
 ### P34: Two-starcompactness and countable traces
 
 - **Skeletal presentation case.** A skeletal compact product presentation lifts the countable traces of a dense feebly compact subspace. [Written proof](P34-gated-and-skeletal-quotients.md#A-sufficient-condition-using-the-actual-pseudocompact-subspace).

@@ -1,0 +1,167 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 1,
+  "elapsedMs": 31805.285707000003,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y},\n  Continuous f → ∀ (s : Set Y), IsOpen s → IsOpen (f ⁻¹' s)",
+          "rule": "Continuous.isOpen_preimage",
+          "module": "(some Mathlib.Topology.Defs.Basic)",
+          "conclusion": "IsOpen (p '' W)",
+          "arguments": [
+            "X",
+            "S → Prop",
+            "inst✝",
+            "Pi.topologicalSpace",
+            "fun x a => a ∈ W ∧ p a = x",
+            "?m.95837 readSlice p hp W hw",
+            "Exists",
+            "?m.95838 readSlice p hp W hw"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [
+        "IsOpen Exists",
+        "Continuous fun x a => a ∈ W ∧ p a = x"
+      ],
+      "localUses": 0,
+      "goal": "IsOpen (p '' W)",
+      "first": "IsOpen Exists",
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "S"
+        },
+        {
+          "type": "Type u_2",
+          "name": "X"
+        },
+        {
+          "type": "TopologicalSpace S",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12325"
+        },
+        {
+          "type": "S → X",
+          "name": "p"
+        },
+        {
+          "type": "IsOpenMap p",
+          "name": "hp"
+        },
+        {
+          "type": "Set S",
+          "name": "W"
+        },
+        {
+          "type": "IsOpen W",
+          "name": "hw"
+        }
+      ],
+      "classification": "research-hypothesis",
+      "budgetReached": true,
+      "attempts": 512,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "Pi.continuous_restrict: tactic 'apply' failed, failed to unify\n  Continuous (Set.restrict ?S)\nwith\n  Continuous fun x a => a ∈ W ∧ p a = x\ncase self\nS : Type u_1\nX : Type u_2\ninst✝¹ : TopologicalSpace S\ninst✝ : TopologicalSpace X\np : S → X\nhp : IsOpenMap p\nW : Set S\nhw : IsOpen W\n⊢ Continuous fun x a => a ∈ W ∧ p a = x"
+        },
+        {
+          "category": "instance",
+          "message": "ContinuousOn.continuous_of_mulTSupport_subset: failed to synthesize\n  One (S → Prop)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "instance",
+          "message": "ContinuousOn.continuous_of_tsupport_subset: failed to synthesize\n  Zero (S → Prop)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        },
+        {
+          "category": "elaboration",
+          "message": "Pi.continuous_precomp': tactic 'apply' failed, failed to unify\n  Continuous fun (f : (i : ?ι) → ?π i) j => f (?φ j)\nwith\n  Continuous fun (x : X) a => a ∈ W ∧ p a = x\ncase self\nS : Type u_1\nX : Type u_2\ninst✝¹ : TopologicalSpace S\ninst✝ : TopologicalSpace X\np : S → X\nhp : IsOpenMap p\nW : Set S\nhw : IsOpen W\n⊢ Continuous fu"
+        },
+        {
+          "category": "elaboration",
+          "message": "Pi.continuous_precomp: tactic 'apply' failed, failed to unify\n  Continuous fun (x : ?ι → ?X) => x ∘ ?φ\nwith\n  Continuous fun (x : X) a => a ∈ W ∧ p a = x\ncase self\nS : Type u_1\nX : Type u_2\ninst✝¹ : TopologicalSpace S\ninst✝ : TopologicalSpace X\np : S → X\nhp : IsOpenMap p\nW : Set S\nhw : IsOpen W\n⊢ Continuous fun x a => a ∈"
+        },
+        {
+          "category": "instance",
+          "message": "WeakSpace.isOpen_of_isOpen: failed to synthesize\n  Module ?𝕜 (S → Prop)\n\nAdditional diagnostic information may be available using the `set_option diagnostics true` command."
+        }
+      ],
+      "remaining": [
+        "Continuous fun x a => a ∈ W ∧ p a = x"
+      ],
+      "conditionalConclusion": "IsOpen (p '' W)"
+    },
+    {
+      "steps": [
+        {
+          "signature": "∀ {α : Type u} {β : Type v} {s : Set α} {t : (a : α) → a ∈ s → Set β},\n  s.Countable → (∀ (a : α) (ha : a ∈ s), (t a ha).Countable) → (⋃ a, ⋃ (h : a ∈ s), t a h).Countable",
+          "rule": "Set.Countable.biUnion",
+          "module": "(some Mathlib.Data.Set.Countable)",
+          "conclusion": "(⋃ x ∈ s, V x).Countable",
+          "arguments": [
+            "S",
+            "I",
+            "s",
+            "fun a h => V a",
+            "hs",
+            "hv"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "(⋃ x ∈ s, V x).Countable",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "S"
+        },
+        {
+          "type": "Type u_2",
+          "name": "I"
+        },
+        {
+          "type": "TopologicalSpace S",
+          "name": "inst._@._stdin._hyg.12349"
+        },
+        {
+          "type": "Set S",
+          "name": "s"
+        },
+        {
+          "type": "s.Countable",
+          "name": "hs"
+        },
+        {
+          "type": "S → Set I",
+          "name": "V"
+        },
+        {
+          "type": "∀ x ∈ s, (V x).Countable",
+          "name": "hv"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 5,
+      "applicationDiagnostics": [],
+      "remaining": [],
+      "conditionalConclusion": "(⋃ x ∈ s, V x).Countable"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "/workspace/scratch/c7f827f097c0/a/research/P21Slices/Probe.lean:4:36: error: BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {f : X → Y},\\n  Continuous f → ∀ (s : Set Y), IsOpen s → IsOpen (f ⁻¹' s)\",\"rule\":\"Continuous.isOpen_preimage\",\"module\":\"(some Mathlib.Topology.Defs.Basic)\",\"conclusion\":\"IsOpen (p '' W)\",\"arguments\":[\"X\",\"S → Prop\",\"inst✝\",\"Pi.topologicalSpace\",\"fun x a => a ∈ W ∧ p a = x\",\"?m.95837 readSlice p hp W hw\",\"Exists\",\"?m.95838 readSlice p hp W hw\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[\"IsOpen Exists\",\"Continuous fun x a => a ∈ W ∧ p a = x\"],\"localUses\":0,\"goal\":\"IsOpen (p '' W)\",\"first\":\"IsOpen Exists\",\"context\":[{\"type\":\"Type u_1\",\"name\":\"S\"},{\"type\":\"Type u_2\",\"name\":\"X\"},{\"type\":\"TopologicalSpace S\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12325\"},{\"type\":\"S → X\",\"name\":\"p\"},{\"type\":\"IsOpenMap p\",\"name\":\"hp\"},{\"type\":\"Set S\",\"name\":\"W\"},{\"type\":\"IsOpen W\",\"name\":\"hw\"}],\"classification\":\"research-hypothesis\",\"budgetReached\":true,\"attempts\":512,\"applicationDiagnostics\":[\"Pi.continuous_restrict: tactic 'apply' failed, failed to unify\\n  Continuous (Set.restrict ?S)\\nwith\\n  Continuous fun x a => a ∈ W ∧ p a = x\\ncase self\\nS : Type u_1\\nX : Type u_2\\ninst✝¹ : TopologicalSpace S\\ninst✝ : TopologicalSpace X\\np : S → X\\nhp : IsOpenMap p\\nW : Set S\\nhw : IsOpen W\\n⊢ Continuous fun x a => a ∈ W ∧ p a = x\",\"ContinuousOn.continuous_of_mulTSupport_subset: failed to synthesize\\n  One (S → Prop)\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\",\"ContinuousOn.continuous_of_tsupport_subset: failed to synthesize\\n  Zero (S → Prop)\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\",\"Pi.continuous_precomp': tactic 'apply' failed, failed to unify\\n  Continuous fun (f : (i : ?ι) → ?π i) j => f (?φ j)\\nwith\\n  Continuous fun (x : X) a => a ∈ W ∧ p a = x\\ncase self\\nS : Type u_1\\nX : Type u_2\\ninst✝¹ : TopologicalSpace S\\ninst✝ : TopologicalSpace X\\np : S → X\\nhp : IsOpenMap p\\nW : Set S\\nhw : IsOpen W\\n⊢ Continuous fu\",\"Pi.continuous_precomp: tactic 'apply' failed, failed to unify\\n  Continuous fun (x : ?ι → ?X) => x ∘ ?φ\\nwith\\n  Continuous fun (x : X) a => a ∈ W ∧ p a = x\\ncase self\\nS : Type u_1\\nX : Type u_2\\ninst✝¹ : TopologicalSpace S\\ninst✝ : TopologicalSpace X\\np : S → X\\nhp : IsOpenMap p\\nW : Set S\\nhw : IsOpen W\\n⊢ Continuous fun x a => a ∈\",\"WeakSpace.isOpen_of_isOpen: failed to synthesize\\n  Module ?𝕜 (S → Prop)\\n\\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\"]}\nBRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {α : Type u} {β : Type v} {s : Set α} {t : (a : α) → a ∈ s → Set β},\\n  s.Countable → (∀ (a : α) (ha : a ∈ s), (t a ha).Countable) → (⋃ a, ⋃ (h : a ∈ s), t a h).Countable\",\"rule\":\"Set.Countable.biUnion\",\"module\":\"(some Mathlib.Data.Set.Countable)\",\"conclusion\":\"(⋃ x ∈ s, V x).Countable\",\"arguments\":[\"S\",\"I\",\"s\",\"fun a h => V a\",\"hs\",\"hv\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"(⋃ x ∈ s, V x).Countable\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"S\"},{\"type\":\"Type u_2\",\"name\":\"I\"},{\"type\":\"TopologicalSpace S\",\"name\":\"inst._@._stdin._hyg.12349\"},{\"type\":\"Set S\",\"name\":\"s\"},{\"type\":\"s.Countable\",\"name\":\"hs\"},{\"type\":\"S → Set I\",\"name\":\"V\"},{\"type\":\"∀ x ∈ s, (V x).Countable\",\"name\":\"hv\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":5,\"applicationDiagnostics\":[]}\nTry this: exact Countable.biUnion hs hv\n",
+  "stderr": ""
+}
