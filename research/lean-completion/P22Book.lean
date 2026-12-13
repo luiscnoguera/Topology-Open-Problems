@@ -80,3 +80,105 @@ theorem square_hereditarily_paracompact
 
 #print axioms square_hereditarily_paracompact
 end LeanCompletionP22
+
+namespace LeanCompletionP22
+open Set Topology MinimalRectangles BranchCategory HereditaryCompression SouslinRepair
+set_option autoImplicit false
+set_option warningAsError true
+universe u
+
+/-- Product descent is a consequence of ordinary tree well-foundedness. -/
+theorem product_wellFounded {T : Type u} [PartialOrder T]
+    (hw : WellFounded ((· < ·) : T → T → Prop)) :
+    WellFounded (fun q p : T × T => q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p) := by
+  let R := fun q p : T × T => q.1≤p.1 ∧ q.2≤p.2 ∧ q≠p
+  have h : ∀ a b : T, Acc R (a,b) := by
+    intro a
+    induction a using hw.induction with
+    | h a iha =>
+      intro b
+      induction b using hw.induction with
+      | h b ihb =>
+        apply Acc.intro
+        rintro ⟨c,d⟩ ⟨hc,hd,hne⟩
+        by_cases he : c=a
+        · subst c
+          exact ihb d (lt_of_le_of_ne hd (fun he => hne (Prod.ext rfl he)))
+        · exact iha c (lt_of_le_of_ne hc he) d
+  exact ⟨fun p => h p.1 p.2⟩
+
+def Branch (T : Type) [PartialOrder T] := {M : Set T // MaxChain M}
+def Cylinder {T : Type} [PartialOrder T] (t : T) : Set (Branch T) :=
+  {b | t∈b.val}
+
+theorem cylinder_mono {T : Type} [PartialOrder T] (hT : TreeLike T)
+    (a b : T) (hab : a≤b) : Cylinder b⊆Cylinder a :=
+  fun x hx => maximal_downward hT x.property hx hab
+
+theorem cylinder_meet {T : Type} [PartialOrder T] (a b : T)
+    (h : (Cylinder a∩Cylinder b).Nonempty) : a≤b ∨ b≤a := by
+  obtain ⟨x,hxa,hxb⟩ := h
+  exact x.property.1 a hxa b hxb
+
+theorem cylinder_nonempty {T : Type} [PartialOrder T] (t : T) :
+    (Cylinder t).Nonempty := by
+  obtain ⟨M,hM,ht⟩ := BranchCategory.FiniteMixedSums.chain_through t
+  exact ⟨⟨M,hM⟩,ht⟩
+
+/-- A countable dense family of branches would cover all the nodes,
+contrary to uncountability, because every individual branch is countable. -/
+theorem branch_nonseparable {T : Type} [PartialOrder T] [TopologicalSpace (Branch T)]
+    (hu : ¬ Countable T) (ho : ∀ t : T, IsOpen (Cylinder t))
+    (hchain : ∀ A : Set T, (∀ a∈A, ∀ b∈A, a≤b ∨ b≤a) → A.Countable) :
+    ¬ SeparableWitness (Branch T) := by
+  rintro ⟨D,hD,hd⟩
+  letI : Countable D := hD.to_subtype
+  have hcount : (⋃ b : D, b.val.val).Countable :=
+    Set.countable_iUnion (fun b => hchain _ b.val.property.1)
+  have he : (⋃ b : D, b.val.val) = (univ : Set T) := by
+    apply Set.eq_univ_of_forall
+    intro t
+    obtain ⟨x,hx⟩ := cylinder_nonempty t
+    obtain ⟨y,hy,hyD⟩ := mem_closure_iff.mp (hd x) (Cylinder t) (ho t) hx
+    exact mem_iUnion.mpr ⟨⟨y,hyD⟩,hy⟩
+  rw [he] at hcount
+  exact hu (Set.countable_univ_iff.mp hcount)
+
+/-- Antichains in the tree bound cellularity of the actual branch space. -/
+theorem branch_ccc {T : Type} [PartialOrder T] [TopologicalSpace (Branch T)]
+    (hT : TreeLike T)
+    (ha : ∀ A : Set T, (∀ a∈A, ∀ b∈A, a≤b → a=b) → A.Countable)
+    (hb : ∀ x : Branch T, ∀ O : Set (Branch T), IsOpen O → x∈O →
+      ∃ t, x∈Cylinder t ∧ Cylinder t⊆O) : ConePruning.CCC (Branch T) := by
+  classical
+  intro A hA hd
+  have hpick (O : A) : ∃ t : T, Cylinder t⊆O.val := by
+    obtain ⟨x,hx⟩ := (hA _ O.property).2
+    obtain ⟨t,_,ht⟩ := hb x O.val (hA _ O.property).1 hx
+    exact ⟨t,ht⟩
+  choose f hf using hpick
+  have hinj : Function.Injective f := by
+    intro O P he
+    by_contra hn
+    have hn' : O.val≠P.val := fun h => hn (Subtype.ext h)
+    obtain ⟨x,hx⟩ := cylinder_nonempty (f O)
+    exact Set.disjoint_left.mp (hd O.property P.property hn') (hf O hx) (hf P (he ▸ hx))
+  have hc : (range f).Countable := ha _ (by
+    rintro _ ⟨O,rfl⟩ _ ⟨P,rfl⟩ hOP
+    by_contra hn
+    have hn' : O.val≠P.val := fun h => hn (congrArg f (Subtype.ext h))
+    obtain ⟨x,hx⟩ := cylinder_nonempty (f P)
+    exact Set.disjoint_left.mp (hd O.property P.property hn')
+      (hf O (cylinder_mono hT _ _ hOP hx)) (hf P hx))
+  letI : Countable (range f) := hc.to_subtype
+  let g : A → range f := fun O => ⟨f O,mem_range_self O⟩
+  letI : Countable A := (show Function.Injective g from
+    fun O P h => hinj (congrArg Subtype.val h)).countable
+  exact Set.to_countable A
+
+#print axioms product_wellFounded
+#print axioms cylinder_mono
+#print axioms cylinder_nonempty
+#print axioms branch_nonseparable
+#print axioms branch_ccc
+end LeanCompletionP22
