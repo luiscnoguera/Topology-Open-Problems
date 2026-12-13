@@ -21,7 +21,7 @@ theorem infiniteEndObstruction {E ι : Type*} [Infinite E] [Finite ι]
   let g : E → ι := fun e => (f e).val 0
   have hg : Function.Injective g := initialComponentInjective.comp hf
   letI : Finite E := Finite.of_injective g hg
-  exact (not_finite E) inferInstance
+  exact not_finite E
 
 end EndVolume
 #print axioms EndVolume.persistentValue

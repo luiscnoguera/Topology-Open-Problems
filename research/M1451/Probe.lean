@@ -1,5 +1,5 @@
 import Mathlib
-theorem finiteEndBridge {E I : Type*} [Finite I] (f : E → I)
-    (hf : Function.Injective f) : Finite E := by
-  show_term bridge_frontier [Finite.of_injective]
+theorem finiteEndBridge {E I J : Type*} (f : E → I) (g : I → J)
+    (hf : Function.Injective f) (hg : Function.Injective g) : Function.Injective (g ∘ f) := by
+  show_term bridge_frontier [Function.Injective.comp]
 #print axioms finiteEndBridge
