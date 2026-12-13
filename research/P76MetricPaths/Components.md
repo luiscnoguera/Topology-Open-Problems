@@ -76,17 +76,15 @@ This proof handles non-T0 Z and empty Z; factorization is observational, not equ
 
 For regular Y, C(Y) iff C(B) for perfect q. This invariance/inverse-invariance is known in the literature ([A note on consonance of G-delta subsets](https://www.researchgate.net/publication/242993985_A_note_on_consonance_of_G_d_subsets)); here is a direct proof to keep the precise dependencies explicit.
 
-Descent follows from section 4 for S using P62–63. For ascent first recall closed heredity: if A is closed in a consonant space B, lift a compact family H on A to {V open in B : V∩A in H}. Take a compact generator K in an ambient open extending the tested open. K∩A is compact and generates H, since any open O in A containing K∩A can be extended by union with B\A to an ambient open containing K.
+Descent follows from section 4 for S using P62–63. For ascent take H compact on Y, U in H. Regularity gives a cover of U by open sets with closures contained in U; H selects a finite union V in H with A=cl V⊆U. Instead of restricting the quotient to q[A], work directly on B with the compact family
 
-Now take H compact on Y, U in H. Regularity gives a cover of U by open sets with closures contained in U; H selects a finite union V in H with A=cl V⊆U. Put D=q[A], a closed subspace of B and hence consonant. The restricted map q_A:A→D is perfect. On D use the compact family
+    M={O open in B : V∩q^{-1}(O) in H}.
 
-    M={O open in D : V∩q^{-1}(O) in H}.
+The operation O↦V∩q^{-1}O preserves arbitrary unions, inclusions and openness. M contains B. Consonance of B gives compact L⊆B such that every open superset of L belongs to M. Put K=A∩q^{-1}L. It is compact by the compact-preimage argument of section 4 and closedness of A, and lies in U. For every open O' in Y containing K, the set
 
-Here V∩q^{-1}O is open in Y: q(V)⊆D, so an ambient open extension of O gives the same intersection. M contains D. Consonance gives compact L⊆D such that every open superset of L belongs to M. Put K=A∩q^{-1}L. It is compact, lies in U, and for every open O' in Y containing K, the set
+    T = B \ q[A\O']
 
-    T = D \ q[A\O']
-
-is open in D, contains L and satisfies V∩q^{-1}T⊆O'. Thus T∈M implies O'∈H. K generates H at U.
+is open because q is closed and A\O' is closed in Y. It contains L: if b∈L had a preimage x∈A outside O', then x∈K⊆O', a contradiction. Also V∩q^{-1}T⊆O'. Thus T∈M implies O'∈H. K generates H at U. This shorter proof does not need a separate closed-heredity theorem or a quotient restricted to a closed subspace.
 
 ## 6. Return to the actual P76: a structural domain condition
 
@@ -109,3 +107,16 @@ In particular this covers regular spaces whose path-component quotient is perfec
 Explicitly reused: compresses_iff_topologies, consonance_all_targets, sierpinski_topology_detector, consonant_open_embedding, clopen_domain_detector, path_domain_detector, and the P74 splitting bounds and singleton evaluation mechanism. The written perfect invariance argument is classical, not claimed as original; the contribution is its combination with the fixed-target finite observation transfer, the exact finite-subsum reduction, and the precise failure tests. Literature priority not established.
 
 This run could not execute Lean or bridge_discover: Node is installed, Lean and Lake are absent, and git ls-remote to GitHub failed DNS resolution. The connector supports repository writes only; no new detector result, axiom audit or end-to-end compilation is claimed. See Components.lean for candidate proof kernels and ComponentProbe.lean for the unexecuted search input. The main branch and solved counter are untouched. General P76 outside the proved families remains open; in particular, a general nonperfect component quotient and general finite intercomponent compatibility are not classified.
+
+### Reproduction
+
+Candidate declarations: [compresses_of_finite_pieces and z_consonant_retract](Components.lean); [upper_finite, upper_family and z_consonant_perfect_descends](Components.lean); [compact_preimage, consonant_perfect_preimage and perfect_clopen_detector](PerfectRecovery.lean); [harmonic_open_chain_cover, individual_open_chain_cover and empty cases](OpenPaths.lean). The full written finite-subsum iff uses the elementary clopen retraction; the written observational ascent of section 4 is not formalized here. Do not label any candidate as audited.
+
+    bash research/P76MetricPaths/check.sh
+    bash research/P76MetricPaths/check-components.sh
+
+Separate detector checkout (16f177aeb6c95e46960547de080a3ec3c0bcb098 with the pinned Mathlib cache):
+
+    node research/BridgeProIntake.mjs --frontier-report /absolute/path/to/research/P76MetricPaths/ComponentProbe.lean
+
+The new probes address openness of the upper observation and compactness of a closed cut. The terms in the candidate source are handwritten; no trace was produced by the detector. The original Core is unchanged.
