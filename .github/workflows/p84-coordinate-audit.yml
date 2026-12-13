@@ -1,0 +1,44 @@
+name: P84 coordinate recovery audit
+on:
+  push:
+    branches: [research-p84-contact-strata-obstruction]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned mathlib cache
+        run: |
+          lean --version
+          lake exe cache get
+      - name: Independent replay and axiom allowlist
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD
+          export P84_BUILD="$(mktemp -d)"
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$P84_BUILD:$LEAN_PATH"
+            lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84CompactCapture.olean" research/P84/P84CompactCapture.lean
+            lean --root=research/P84 -DwarningAsError=true -o "$P84_BUILD/P84TransitiveContact.olean" research/P84/P84TransitiveContact.lean
+            lean --root=research/P84 -DwarningAsError=true research/P84/P84CoordinateRecovery.lean
+          ' | tee p84-axioms.log
+          python - <<'PY'
+          import re
+          text = open("p84-axioms.log").read()
+          name = "P84CoordinateRecovery.closed_coordinate_saturation"
+          match = re.search(r"'" + re.escape(name) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+          assert match, f"Missing axiom report for {name}"
+          assert set((match.group(1) or "").replace(",", " ").split()) <= {"propext", "Classical.choice", "Quot.sound"}
+          assert "sorryAx" not in text
+          print("P84 coordinate saturation: replay and axiom allowlist passed.")
+          PY
