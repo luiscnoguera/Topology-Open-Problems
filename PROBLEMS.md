@@ -494,3 +494,7 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m1006](solved/m1006/README.md) | Ch. 44 Q8, draft p. 439: Generic extreme amenability | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. | [Theorems 1.4 and 6.3](https://arxiv.org/abs/1107.1698) |
 | [m1025](solved/m1025/README.md) | Ch. 44 Q27, draft p. 444: Oscillation stability of the Urysohn sphere | Affirmative in ZFC. | [Theorem 1](https://arxiv.org/abs/0710.2884) |
 | [m1026](solved/m1026/README.md) | Ch. 44 Q28, draft p. 444: Oscillation stability for finite integer distances | Affirmative in ZFC for every integer n >= 4 (in fact every positive n). | [Theorem 2](https://arxiv.org/abs/0710.2884) |
+
+- [m334](solved/m334/README.md), Ch. 13 Q10, draft p.131: Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. [Theorem 2.1](https://www.dml.cz/handle/10338.dmlcz/119560).
+
+- [m1586](solved/m1586/README.md), Ch. 68 Q6, draft p.727: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. [Theorem 4 (preprint)](https://doi.org/10.1007/s10474-024-01474-3).

@@ -57,6 +57,7 @@ m82	project	P83	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8c
 m100	external		https://doi.org/10.1016/j.topol.2010.04.010	Liu–Lin Corollary 3.3 and the two hypothesis transfers in bridge-reuse batch 02 imply paracompactness for the exact question.
 m101	external		https://doi.org/10.1016/j.topol.2010.04.010	The same paracompactness result implies the separate meta-Lindelöf clause.
 m302	external		https://arxiv.org/abs/1208.5424	The book gives p ≤ p_p ≤ t; Malliaris–Shelah prove p=t, hence p_p=t.
+m334	external	m334	../solved/m334/README.md	Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 m420	external	Malykhin	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m424	external		https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf	Theorem 1.5 answers the exact consistency question even without its extra sequence condition.
 m653	external		https://www.impan.pl/shop/en/publication/transaction/download/product/89214	Hoehn's span-zero non-chainable plane continuum has all three input properties; the author explicitly identifies this question.
@@ -85,3 +86,4 @@ m1411	project	m1411	../solved/m1411/README.md	Negative in ZFC for both AM and AD
 m1414	project	m1414	../solved/m1414/README.md	Negative in ZFC; transfer from van Douwen (1993), classical existence credited; five Lean-audited closure witness declarations, no priority claim.
 m1583	external		https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
 m1584	external		https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
+m1586	external	m1586	../solved/m1586/README.md	Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.
