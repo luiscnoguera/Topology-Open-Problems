@@ -337,7 +337,84 @@ def p63(t):
               "The discrete target is Alexandrov, yet equality does not force consonance.")
     return s.im
 
-EPISODES={"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
+def m621(t):
+    s=Scene("m621","DEFORMATION RETRACTIONS",t,45)
+    th=1.5 if t<10 else 1.5+.7*ease((t-10)/9)
+    u=th/2
+    a=2.22
+    p=.28
+    if t>=20:
+        b=ease((t-22)/12)
+        a=math.acos((1-b)*math.cos(a)+b*math.cos(p-u))
+    x,y,r=376,352,188
+    pos=lambda z:(x+r*math.cos(z),y-r*math.sin(z))
+    s.d.ellipse((x-r,y-r,x+r,y+r),outline=GRID,width=4)
+    z,w=pos(u+a),pos(u-a)
+    s.line(z,w,COL[2],3)
+    s.dot(*pos(p),9,COL[3]);s.text(572,276,"p",25,COL[3])
+    for xy,c in [(z,COL[0]),(w,COL[1])]:s.dot(*xy,13,c)
+    s.text(374,582,"Unordered points on S¹",23,GREY)
+    s.line((686,353),(1111,353),GREY,4)
+    for xx in (686,1111):s.dot(xx,353,6,WHITE)
+    s.text(898,284,"Allowed sums in the fiber zw = v",23)
+    s.text(686,394,"−2u",24,GREY);s.text(1111,394,"2u",24,GREY)
+    if t>=10:
+        s.dot(898.5+212.5*math.cos(a),353,13,COL[0])
+    if t>=20:
+        target=898.5+212.5*math.cos(p-u)
+        s.line((target,326),(target,381),COL[3],3)
+        s.text(898,456,"Target sum:  p + v/p",25,COL[3])
+    if t<10:
+        s.head("Encode each pair by its product and sum")
+        s.cap("The pair is recovered as the two roots of T² − (z+w)T + zw.",
+              "Singletons count as repeated roots.")
+    elif t<20:
+        s.head("At fixed product, the sums fill a segment")
+        s.cap("Write v = u² with |u| = 1. The pairs are u exp(±iα), with sum 2u cos α.",
+              "The diagram shows the segment in coordinates along u.")
+    elif t<36:
+        s.head("Slide along the segment, keeping the product")
+        s.cap("Interpolate the sum to p + v/p. The pair stays on the circle throughout.",
+              "Pairs that already contain p are fixed. The formula uses no choice of square root.")
+    else:
+        s.head("A retraction without contractibility")
+        s.cap("This is a strong deformation retraction onto the pairs containing p.",
+              "The original circle has fundamental group ℤ and is not contractible.")
+    return s.im
+
+def m1414(t):
+    s=Scene("m1414","COUNTABLE REGULAR AM SPACES",t,43)
+    pts=[(240+77*i+((i*37)%42),210+((j*61+i*19)%310)) for i in range(10) for j in range(4)]
+    anchor=(640,366)
+    if t<13:
+        s.head("Start with a crowded nodec space")
+        s.box((112,174,1168,547),GREY)
+        for i,(x,y) in enumerate(pts):s.dot(x,y,5,COL[0] if i%5 else COL[1])
+        s.text(640,568,"Schematic view: the drawing is not the topology",18,GREY)
+        s.cap("Van Douwen’s countable regular example has no isolated points.",
+              "Its other key property: every nowhere dense subset is closed.")
+    elif t<29:
+        s.head("A sequence cannot reach a new limit")
+        for j in range(8):
+            x=anchor[0]+400*.72**j
+            if t-13>.72*j:s.dot(x,366,8,COL[0])
+        s.dot(*anchor,13,COL[1]);s.text(640,415,"x outside the range",23,COL[1])
+        if t>20:
+            s.box((662,309,1094,395),COL[2]);s.text(891,272,"Discrete range",24,COL[2])
+        s.cap("In a Hausdorff space a sequence converging outside its range has a discrete range.",
+              "A discrete subset is nowhere dense here, hence closed. It cannot approach x.")
+    else:
+        s.head("No metrizable subset can witness the closure")
+        s.box((174,182,1106,547),GREY)
+        for i,(x,y) in enumerate(pts):
+            if math.hypot(x-640,y-366)>28:s.dot(x,y,6,COL[0] if i%6==0 else GREY)
+        s.dot(*anchor,14,COL[1]);s.text(640,414,"x",23,COL[1])
+        s.text(640,566,"Take A = X without x",27)
+        s.cap("Crowdedness puts x in the closure of A. Metrizable subspaces must be discrete here.",
+              "Every such subset of A is closed, so none has x in its closure. AM fails.")
+    return s.im
+
+EPISODES={"m621":(m621,45),"m1414":(m1414,43),"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
