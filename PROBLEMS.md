@@ -1,3 +1,7 @@
+## 2026-12-14 — Finite coefficient recovery (m1234)
+
+[m1234](solved/m1234/README.md): affirmative in ZFC, with a stronger hereditary conclusion for arbitrary compact ordinal intervals. TBE-OP-2719 credited. [Clean audit 49413984580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580) at c0615f72 for finite_dominated, finite_observers, support_test. The ordinal argument is written. Seven further ordinal-cover consequences and the dual sequential-layer criteria are preserved in the research branch, not counted here.
+
 ## 2026-12-14 — Two-bit reconstruction and uniform descent (m834)
 
 - [m821 two-bit compression](solved/derived/StoneDescent/COMPACTION.md): three types encoded by two bits per type; four Boolean rules reconstruct all twelve incidences, with optimality for this coding task. No additional marginal.

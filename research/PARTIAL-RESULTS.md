@@ -253,3 +253,10 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 - m834 now has a [written full criterion and audited kernel](../solved/m834/README.md).
 - [m832 written relative criterion](TwoEdgeRecovery/APP-EXPONENTIATION.md): dedicated audit outstanding; not counted.
 - [m826, m830, m833 remaining notes](TwoEdgeRecovery/REMAINING.md): no unrestricted closure.
+
+## Finite coefficient and ordinal cut recovery
+
+- m1234: [integrated dense hereditary result](../solved/m1234/README.md).
+- m1224: [local finite-point readers and products](https://github.com/luiscnoguera/Topology-Open-Problems/blob/c722b9c1bd39317735752a2bae496fb45f4718eb/research/FiniteCoefficientRecovery/LOCAL-READERS.md), sufficient class only.
+- m1201/m1202: [written dual sequential-layer candidates](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f60345d66c4fc2f62e5c08e8340625805acef9fc/research/FiniteCoefficientRecovery/README.md), pending separate audit.
+- m1216, m1218, m1219, m1226, m1227, m1233, m1235: [written credited ordinal-cut reconstruction](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3b4457b315b472d93717b8b54781e1c3a4b16d4a/research/FiniteCoefficientRecovery/ORDINAL-CUTS.md), pending separate project audit, not counted here. The earlier external Lean proof is explicitly credited.

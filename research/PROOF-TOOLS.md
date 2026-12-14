@@ -47,3 +47,7 @@ For m821, every target chain has a finite incidence witness, yet every merge of 
 ## Two-bit incidence and two-edge recovery
 
 [Exact two-bit decoder](../solved/derived/StoneDescent/COMPACTION.md): two coordinates distinguish three incidence types, four Boolean functions recover both rows. [Uniform descent](../solved/m834/README.md): one common middle witness restores the square axiom, while a tagged missing-edge chain detects failure. [Lean kernel](../solved/derived/TwoEdgeRecovery/TwoEdgeCore.lean), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524). The [one-probe numerical dependent product](TwoEdgeRecovery/APP-EXPONENTIATION.md) is a separate written m832 candidate.
+
+## Finite coefficient rank recovery
+
+Injectively rank rational coefficients by natural numbers, with zero rank for zero. A point of finite support dominates only finitely many coefficient tables. Continuous coordinate readers make the rank tests open, and intersecting the corresponding neighborhoods with cover members gives hereditary metacompactness of the rational span. [m1234](../solved/m1234/README.md), [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580).
