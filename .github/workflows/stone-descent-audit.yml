@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/stone-descent-20261214]
     paths:
-      - 'research/StoneDescent/StoneCore.lean'
+      - 'research/StoneDescent/*.lean'
       - '.github/workflows/stone-descent-audit.yml'
   workflow_dispatch:
 permissions:
@@ -27,4 +27,5 @@ jobs:
         run: |
           set -o pipefail
           lake env lean -DwarningAsError=true research/StoneDescent/StoneCore.lean 2>&1 | tee /tmp/stone.log
+          lake env lean -DwarningAsError=true research/StoneDescent/FactorCore.lean 2>&1 | tee -a /tmp/stone.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/stone.log
