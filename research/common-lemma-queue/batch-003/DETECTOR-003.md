@@ -1,0 +1,7 @@
+# Detector run 003 — completed
+Run [49224652714](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49224652714), job 151434040032, commit 5117711b63e6db6432491b0201df8df88a73df55, [artifact 16722308872](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49224652714/artifacts/16722308872). Lean 4.19.0, mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. All four goals elaborated. 
+- ProbeUniformCarriers: exit 1, abstention, no routes, failed unification with IsCompact.elim_directed_family_closed. Needs uniform selector on all compact traces; finite capture alone does not give it.
+- ProbeUniqueCarriers: exit 1, abstention, no routes, failed unification with Set.exists_set_mem_of_union_eq_top. Needs countable continuous carrier coding, not a discrete refinement.
+- ProbeExceptionalClosed: exit 1, partial frontier Topology.IsInducing.isClosed_preimage leaves IsClosed A (original goal) and inducing identity; circular, no term. Missing in m1588 itself: k-space hypothesis.
+- ProbeFiniteTraceClosed: exit 0, explicit term `Finite.isClosed hS` (Set.Finite.isClosed), no remaining goals; independently recompiled without detector using warningAsError and axiom audit [propext, Classical.choice, Quot.sound]. This certifies a local step, not CL-002/003/005 or m1588.
+Do not count an abstention or workflow success as theorem certification. Exact sources and JSON are preserved.
