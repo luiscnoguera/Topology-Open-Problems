@@ -209,3 +209,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Stationary and cofinal recovery — m634, m636, m637, m702, m703
 
 [Manuscript](PrefixRecovery/README.md). m634 requires (K) for all permutation maps. m636: exact connectedness and dimension <=1 for two continuous interval maps. m637: common forward/inverse modulus controls permit approximate conjugacy recovery; effective modulus selection not supplied; skew tent example obstructs piecewise differentiability. m702: necessary nondense-branch restrictions, not within-class transitivity; m703: general approximating automorphisms still missing. None counted by this round.
+
+## Symmetric stage recovery (m603–m605, m616, m618)
+
+[Written manuscript](SymmetricStageRecovery/README.md). m605 is complete and recorded separately. m603 and m604: tree-like candidates excluded, but the printed hypotheses do not ensure tree-likeness. m616: canonical arc correspondence is continuous iff the dendroid is a dendrite; arbitrary homeomorphisms remain unclassified here. m618: finite-to-one quotient avoidance transfer proved, product avoidance hypothesis not established. Published affirmative answer credited, not promoted. [Audit 49370138247](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49370138247) verifies three local Lean declarations and an independent detector replay; not the full topology.

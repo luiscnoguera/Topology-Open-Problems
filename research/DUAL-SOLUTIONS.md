@@ -4,6 +4,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
+| m605 | [Finite-set stage and intersection recovery](../solved/m605/README.md). | E. Castañeda-Alvarado and J. Sánchez-Martínez, *On the Unicoherence of F_n(X) and SF_m^n(X) of Continua*, Topology Proceedings 42 (2013), 309–326, pp.320–321. |
 | m610 | [Separated-chart and circle-retract reconstruction](../solved/m610/README.md). | G. Acosta, R. Hernández-Gutiérrez and V. Martínez-de-la-Vega, *Dendrites and symmetric products*, Glasnik Mat. 44 (2009), 195–210, Theorem 5.1. |
 | m613 | [Dense manifold and boundary reconstruction](../solved/m613/README.md). | A. Illanes and J. M. Martínez-Montejano, *Compactifications of [0,∞) with unique hyperspace F_n(X)*, Glasnik Mat. 44 (2009), 457–478, Theorem 2.2. |
 | m634 | [Stabilized Markov vertex component proof](../solved/m634/README.md). | Robbie A. Beane, [*Inverse limits of permutation maps*](https://scholarsmine.mst.edu/doctoral_dissertations/1885/), PhD dissertation (2008), Theorem 2.2 as reported in Ingram–Mahavier (2012), §3.8.2. |
