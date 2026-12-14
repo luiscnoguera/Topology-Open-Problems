@@ -1,0 +1,45 @@
+name: m1198 dual tests Lean audit
+on:
+  push:
+    branches: [research-m1198-dual-tests-20261213]
+    paths:
+      - 'research/M1198DualTests.lean'
+      - '.github/workflows/dual-tests-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          lake env lean -DwarningAsError=true research/M1198DualTests.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          s = open("audit.log").read()
+          names = ["vanishes_invisible","fibre_recovery","reconstruction"]
+          for name in names:
+              m = re.search(r"'DualTests\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              if f"'DualTests.{name}' does not depend on any axioms" in s:
+                  continue
+              if not m:
+                  raise SystemExit("Missing axiom report: "+name)
+              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              if not axioms <= {"propext","Classical.choice","Quot.sound"}:
+                  raise SystemExit("Unexpected axioms: "+str(axioms))
+          print("Three expected declarations audited")
+          PY
