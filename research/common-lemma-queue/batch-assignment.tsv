@@ -310,7 +310,7 @@ m404	009	20	195	unread	not examined
 m405	009	20	195	unread	not examined	
 m406	009	20	196	unread	not examined	
 m407	009	20	196	unread	not examined	
-m408	009	20	196	unread	not examined	
+m408	009	20	196	cross-read	pista sin reducción	Rapid exact-question comparison: Cofinal Kurepa family and S(kappa) equivalence; m451 asks existence on R, not same conclusion. See RAPID-SCREEN-TRANSFERS.md.
 m409	009	20	198	unread	not examined	
 m410	009	20	198	unread	not examined	
 m411	009	20	198	unread	not examined	
@@ -349,7 +349,7 @@ m447	010	25	230	unread	not examined
 m448	010	25	231	unread	not examined	
 m449	010	25	231	unread	not examined	
 m450	010	25	232	unread	not examined	
-m451	010	25	233	unread	not examined	
+m451	010	25	233	cross-read	pista sin reducción	Rapid exact-question comparison: Cofinal Kurepa family on R; m408 equivalence general cardinal, no construction supplied. See RAPID-SCREEN-TRANSFERS.md.
 m452	010	25	233	unread	not examined	
 m453	010	26	235	unread	not examined	
 m454	010	26	238	unread	not examined	
@@ -414,7 +414,7 @@ m513	011	30	272	unread	not examined
 m514	011	30	272	unread	not examined	
 m516	011	30	272	unread	not examined	
 m517	011	30	272	unread	not examined	
-m518	011	30	272	unread	not examined	
+m518	011	30	272	cross-read	pista sin reducción	Rapid exact-question comparison: Alias of m548: identical FPP question for homogeneous tree-like continua. One original proof task, no CL. See RAPID-SCREEN-TRANSFERS.md.
 m519	011	30	272	unread	not examined	
 m520	011	30	273	unread	not examined	
 m521	011	30	273	unread	not examined	
@@ -442,7 +442,7 @@ m544	012	31	276	unread	not examined
 m545	012	31	277	unread	not examined	
 m546	012	31	277	unread	not examined	
 m547	012	31	277	unread	not examined	
-m548	012	31	277	unread	not examined	
+m548	012	31	277	cross-read	pista sin reducción	Rapid exact-question comparison: Alias of m518: identical FPP question for homogeneous tree-like continua. One original proof task, no CL. See RAPID-SCREEN-TRANSFERS.md.
 m549	012	31	278	unread	not examined	
 m550	012	31	278	unread	not examined	
 m551	012	31	279	unread	not examined	
@@ -458,8 +458,8 @@ m560	012	31	282	unread	not examined
 m561	012	31	283	unread	not examined	
 m562	012	31	283	unread	not examined	
 m563	012	31	283	unread	not examined	
-m564	012	31	284	unread	not examined	
-m565	012	31	284	unread	not examined	
+m564	012	31	284	cross-read	pista sin reducción	Rapid exact-question comparison: Tree-like continuum FPP interval product; distinct from hyperspace F_n in m593. See RAPID-SCREEN-TRANSFERS.md.
+m565	012	31	284	cross-read	pista sin reducción	Rapid exact-question comparison: Uniquely arcwise connected continuum FPP interval product; no shared proof with m593. See RAPID-SCREEN-TRANSFERS.md.
 m566	012	31	284	unread	not examined	
 m567	013	31	284	unread	not examined	
 m568	013	31	285	unread	not examined	
@@ -484,13 +484,13 @@ m586	013	32	294	unread	not examined
 m587	013	32	294	unread	not examined	
 m588	013	32	294	unread	not examined	
 m589	013	32	294	unread	not examined	
-m590	013	32	294	unread	not examined	
+m590	013	32	294	cross-read	pista sin reducción	Rapid exact-question comparison: Circle-like continuum F_n FPP; distinct from interval product. See RAPID-SCREEN-TRANSFERS.md.
 m591	013	32	295	unread	not examined	
-m592	013	32	295	unread	not examined	
-m593	013	32	295	unread	not examined	
-m594	013	32	295	unread	not examined	
-m595	013	32	295	unread	not examined	
-m596	013	32	295	unread	not examined	
+m592	013	32	295	cross-read	pista sin reducción	Rapid exact-question comparison: Existential 1-dimensional FPP continuum with some F_n non-FPP; not derived from product counterexample. See RAPID-SCREEN-TRANSFERS.md.
+m593	013	32	295	cross-read	pista sin reducción	Rapid exact-question comparison: Tree-like FPP continuum F_n; distinct from m564 interval product. See RAPID-SCREEN-TRANSFERS.md.
+m594	013	32	295	cross-read	pista sin reducción	Rapid exact-question comparison: Different finite hyperspace indices F_n,F_m; no monotonicity proof. See RAPID-SCREEN-TRANSFERS.md.
+m595	013	32	295	cross-read	pista sin reducción	Rapid exact-question comparison: FPP X and F2 but not F3; stronger specific witness than general index gap. See RAPID-SCREEN-TRANSFERS.md.
+m596	013	32	295	cross-read	pista sin reducción	Rapid exact-question comparison: C(X) FPP -> C_n(X) FPP; distinct hyperspace domain. See RAPID-SCREEN-TRANSFERS.md.
 m597	013	32	295	unread	not examined	
 m598	013	32	295	unread	not examined	
 m599	013	32	295	unread	not examined	
@@ -744,7 +744,7 @@ m867	019	40	396	unread	not examined
 m868	020	40	397	unread	not examined	
 m869	020	40	397	unread	not examined	
 m870	020	40	397	unread	not examined	
-m871	020	41	401	unread	not examined	
+m871	020	41	401	cross-read	pista sin reducción	Rapid exact-question comparison: Triple dimension equality for countable-network groups; m1536 counterexample ind!=dim refutes it, reverse not proved. See RAPID-SCREEN-TRANSFERS.md.
 m872	020	41	401	unread	not examined	
 m873	020	41	401	unread	not examined	
 m874	020	41	401	unread	not examined	
@@ -848,7 +848,7 @@ m973	022	43	436	unread	not examined
 m974	022	43	436	unread	not examined	
 m975	022	43	436	unread	not examined	
 m976	022	43	436	unread	not examined	
-m977	022	43	436	unread	not examined	
+m977	022	43	436	cross-read	pista sin reducción	Rapid exact-question comparison: Alias of m1029: universal topological group of every infinite weight. m1030 uncountable follow-up. See RAPID-SCREEN-TRANSFERS.md.
 m978	022	43	437	unread	not examined	
 m979	022	43	437	unread	not examined	
 m980	022	43	437	unread	not examined	
@@ -860,7 +860,7 @@ m985	022	43	440	unread	not examined
 m986	022	43	440	unread	not examined	
 m987	022	43	440	unread	not examined	
 m988	022	43	440	unread	not examined	
-m989	022	43	440	unread	not examined	
+m989	022	43	440	cross-read	pista sin reducción	Rapid exact-question comparison: Kechris nonabelian Polish quotient representation, same mechanism as m1032; abelian case cited known there. See RAPID-SCREEN-TRANSFERS.md.
 m990	023	43	440	unread	not examined	
 m991	023	43	441	unread	not examined	
 m992	023	43	441	unread	not examined	
@@ -894,9 +894,9 @@ m1023	023	44	453	unread	not examined
 m1024	023	44	453	unread	not examined	
 m1027	023	44	454	unread	not examined	
 m1028	023	44	454	unread	not examined	
-m1029	023	44	454	unread	not examined	
-m1030	023	44	454	unread	not examined	
-m1032	023	44	454	unread	not examined	
+m1029	023	44	454	cross-read	pista sin reducción	Rapid exact-question comparison: Alias of m977: universal topological group of every infinite weight. See RAPID-SCREEN-TRANSFERS.md.
+m1030	023	44	454	cross-read	pista sin reducción	Rapid exact-question comparison: Uncountable-weight follow-up of m977/1029. Affirmative every infinite weight suffices; countable case known. See RAPID-SCREEN-TRANSFERS.md.
+m1032	023	44	454	cross-read	pista sin reducción	Rapid exact-question comparison: Kechris all Polish quotient representation; abelian case known per chapter, nonabelian m989 remaining. See RAPID-SCREEN-TRANSFERS.md.
 m1033	023	44	455	unread	not examined	
 m1034	023	44	455	unread	not examined	
 m1035	023	44	455	unread	not examined	
@@ -911,7 +911,7 @@ m1044	024	45	462	unread	not examined
 m1045	024	45	463	unread	not examined	
 m1046	024	45	463	unread	not examined	
 m1047	024	45	464	unread	not examined	
-m1048	024	45	465	unread	not examined	
+m1048	024	45	465	cross-read	pista sin reducción	Rapid exact-question comparison: Classification of transitive Anosov flow 3-manifolds; not general m1078 without transitivity theorem. See RAPID-SCREEN-TRANSFERS.md.
 m1049	024	45	466	unread	not examined	
 m1050	024	45	466	unread	not examined	
 m1051	024	45	466	unread	not examined	
@@ -930,7 +930,7 @@ m1073	024	47	481	unread	not examined
 m1074	024	47	481	unread	not examined	
 m1075	024	47	481	unread	not examined	
 m1077	024	47	485	unread	not examined	
-m1078	024	48	488	unread	not examined	
+m1078	024	48	488	cross-read	pista sin reducción	Rapid exact-question comparison: Classification of arbitrary Anosov flow 3-manifolds; m1048 narrower. See RAPID-SCREEN-TRANSFERS.md.
 m1079	024	48	489	unread	not examined	
 m1080	024	48	490	unread	not examined	
 m1081	024	48	490	unread	not examined	
@@ -1079,7 +1079,7 @@ m1240	028	56	609	unread	not examined
 m1241	028	56	610	unread	not examined	
 m1242	028	56	610	unread	not examined	
 m1243	028	56	610	unread	not examined	
-m1244	028	56	610	unread	not examined	
+m1244	028	56	610	cross-read	pista sin reducción	Rapid exact-question comparison: False CP tag: M_n denotes n-meager ideals, not M1-spaces. See RAPID-SCREEN-TRANSFERS.md.
 m1245	028	56	611	unread	not examined	
 m1246	028	56	611	unread	not examined	
 m1247	028	56	611	unread	not examined	
@@ -1150,7 +1150,7 @@ m1311	030	56	627	unread	not examined
 m1312	030	56	627	unread	not examined	
 m1313	030	56	627	unread	not examined	
 m1314	030	56	627	unread	not examined	
-m1315	030	57	632	unread	not examined	
+m1315	030	57	632	cross-read	pista sin reducción	Rapid exact-question comparison: Cosmic spaces ind/dim gap; metric group subclass m1535 only lower bounds. See RAPID-SCREEN-TRANSFERS.md.
 m1316	030	57	632	unread	not examined	
 m1317	030	57	632	unread	not examined	
 m1318	030	57	633	unread	not examined	
@@ -1164,7 +1164,7 @@ m1325	030	57	635	unread	not examined
 m1326	030	57	635	unread	not examined	
 m1327	030	57	636	unread	not examined	
 m1328	030	57	636	unread	not examined	
-m1329	030	57	636	unread	not examined	
+m1329	030	57	636	cross-read	pista sin reducción	Rapid exact-question comparison: Paracompact product dimension inequality; m1541 different assumptions. See RAPID-SCREEN-TRANSFERS.md.
 m1330	030	57	636	unread	not examined	
 m1331	030	57	636	unread	not examined	
 m1332	030	57	637	unread	not examined	
@@ -1178,7 +1178,7 @@ m1339	030	57	640	unread	not examined
 m1340	030	58	644	unread	not examined	
 m1341	030	58	644	unread	not examined	
 m1342	030	58	644	unread	not examined	
-m1343	030	58	644	unread	not examined	
+m1343	030	58	644	cross-read	pista sin reducción	Rapid exact-question comparison: False lexical pair with m326: paracompact w-C-space -> C-space is not D-space property. See RAPID-SCREEN-TRANSFERS.md.
 m1344	030	58	644	unread	not examined	
 m1345	030	58	644	unread	not examined	
 m1346	031	58	645	unread	not examined	
@@ -1282,13 +1282,13 @@ m1471	033	63	688	unread	not examined
 m1472	033	63	688	unread	not examined	
 m1473	033	63	688	unread	not examined	
 m1475	033	63	688	unread	not examined	
-m1477	033	63	689	unread	not examined	
+m1477	033	63	689	cross-read	pista sin reducción	Rapid exact-question comparison: Question is embeddingwise comparability; CP tag from following discussion. See RAPID-SCREEN-TRANSFERS.md.
 m1478	033	63	689	unread	not examined	
 m1479	033	63	689	unread	not examined	
 m1481	033	63	690	unread	not examined	
 m1482	033	63	690	unread	not examined	
 m1483	033	63	690	unread	not examined	
-m1484	033	63	690	unread	not examined	
+m1484	033	63	690	cross-read	pista sin reducción	Rapid exact-question comparison: Consistent perfectly normal manifold with Dowker square, not CL-009 input. See RAPID-SCREEN-TRANSFERS.md.
 m1486	033	63	690	unread	not examined	
 m1487	033	63	690	unread	not examined	
 m1489	033	63	691	unread	not examined	
@@ -1314,11 +1314,11 @@ m1509	034	65	705	unread	not examined
 m1514	034	65	706	unread	not examined	
 m1515	034	65	707	unread	not examined	
 m1516	034	65	708	unread	not examined	
-m1517	034	65	708	unread	not examined	
+m1517	034	65	708	cross-read	pista sin reducción	Rapid exact-question comparison: Dimension of metric compact product containing Menger cube, not CL-009. See RAPID-SCREEN-TRANSFERS.md.
 m1518	034	65	708	unread	not examined	
 m1519	034	65	709	unread	not examined	
-m1520	034	65	710	unread	not examined	
-m1521	034	65	710	unread	not examined	
+m1520	034	65	710	cross-read	pista sin reducción	Rapid exact-question comparison: Affirmative consistency follows from Fremlin m352: finite metric fibers + local connectedness + ccc give metrizability; no extra pending theorem. See RAPID-SCREEN-TRANSFERS.md.
+m1521	034	65	710	cross-read	pista sin reducción	Rapid exact-question comparison: Fremlin consistency alias m352 if two-to-one means at most two; convention check pending. See RAPID-SCREEN-TRANSFERS.md.
 m1522	034	65	710	unread	not examined	
 m1524	034	65	710	unread	not examined	
 m1525	034	65	711	unread	not examined	
@@ -1330,12 +1330,12 @@ m1531	034	66	716	unread	not examined
 m1532	034	66	717	unread	not examined	
 m1533	034	66	717	unread	not examined	
 m1534	034	66	717	unread	not examined	
-m1535	034	66	717	unread	not examined	
-m1536	034	66	717	unread	not examined	
+m1535	034	66	717	cross-read	pista sin reducción	Rapid exact-question comparison: Metric groups ind/dim gap, not all cosmic spaces. See RAPID-SCREEN-TRANSFERS.md.
+m1536	034	66	717	cross-read	pista sin reducción	Rapid exact-question comparison: ind!=dim countable-network group counterexample implies negative m871; not converse. See RAPID-SCREEN-TRANSFERS.md.
 m1537	034	66	717	unread	not examined	
 m1539	034	66	718	unread	not examined	
 m1540	034	66	718	unread	not examined	
-m1541	034	66	718	unread	not examined	
+m1541	034	66	718	cross-read	pista sin reducción	Rapid exact-question comparison: Pseudocompact/countably compact product dimension inequality; not same as m1329 paracompact product. See RAPID-SCREEN-TRANSFERS.md.
 m1543	034	66	719	unread	not examined	
 m1544	034	66	719	unread	not examined	
 m1545	034	66	719	unread	not examined	
@@ -1346,7 +1346,7 @@ m1549	035	66	720	unread	not examined
 m1550	035	66	721	unread	not examined	
 m1551	035	66	721	unread	not examined	
 m1552	035	66	723	unread	not examined	
-m1553	035	66	723	unread	not examined	
+m1553	035	66	723	cross-read	pista sin reducción	Rapid exact-question comparison: False CP tag: M_n-retral classes, not M1. See RAPID-SCREEN-TRANSFERS.md.
 m1554	035	66	724	unread	not examined	
 m1555	035	66	724	unread	not examined	
 m1556	035	66	724	unread	not examined	
@@ -1358,9 +1358,9 @@ m1561	035	66	725	unread	not examined
 m1562	035	66	725	unread	not examined	
 m1563	035	66	725	unread	not examined	
 m1564	035	66	726	unread	not examined	
-m1565	035	66	726	unread	not examined	
-m1566	035	66	726	unread	not examined	
-m1567	035	66	726	unread	not examined	
+m1565	035	66	726	cross-read	pista sin reducción	Rapid exact-question comparison: Compact function-space subspace Eberlein question; adjacent commentary triggered CP tag. See RAPID-SCREEN-TRANSFERS.md.
+m1566	035	66	726	cross-read	pista sin reducción	Rapid exact-question comparison: Ck(K\X) stratifiability; CL-009 only applies after stratifiability, not to this missing step. See RAPID-SCREEN-TRANSFERS.md.
+m1567	035	66	726	cross-read	pista sin reducción	Rapid exact-question comparison: Productivity of Ck-stratifiability; CL-009 does not provide it. See RAPID-SCREEN-TRANSFERS.md.
 m1568	035	66	727	unread	not examined	
 m1569	035	66	727	unread	not examined	
 m1570	035	66	727	unread	not examined	
@@ -1371,7 +1371,7 @@ m1574	035	67	732	unread	not examined
 m1575	035	67	732	unread	not examined	
 m1576	035	67	733	unread	not examined	
 m1577	035	67	733	unread	not examined	
-m1579	035	67	734	unread	not examined	
+m1579	035	67	734	cross-read	pista sin reducción	Rapid exact-question comparison: Topological vector-space basic homogeneity; adjacent chapter triggered CP tag. See RAPID-SCREEN-TRANSFERS.md.
 m1580	035	68	736	unread	not examined	
 m1581	035	68	736	unread	not examined	
 m1582	035	68	736	unread	not examined	
