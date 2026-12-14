@@ -1,0 +1,41 @@
+marginal	batch	chapter	pdf_page_one_based	read_state	status	note
+m318	007	11	129	read	pista sin reducción	m317 consistency witness implies m318 by disjoint sum of omega1 copies; original-to-original transfer, not an independent CL.
+m319	007	12	135	read	pista sin reducción	Finite sequential order hierarchy: inspected known partial constructions; no ZFC witness beyond stated bounds.
+m320	007	12	135	read	pista sin reducción	Sequential compact rank question; scattered finite rank not supplied by existing candidates.
+m321	007	12	136	read	pista sin reducción	Consistency of compact sequential order omega1 with not-CH; no model construction isolated.
+m322	007	12	136	read	pista sin reducción	Sequential orders under b=c or s=c; finite/high orders not transferred by any existing CL.
+m323	007	12	136	read	pista sin reducción	Need preservation of prescribed sequential order under scattered modification; no rank recovery lemma.
+m324	007	12	137	read	pista sin reducción	Regular sequentially compact space of given countable sequential order; compactness and rank must be controlled together.
+m325	007	13	140	read	lista para ensamblar (CH; preprint por auditar)	Hereditary Lindelof non-D under CH (both variants); Tsaban arXiv:2609.08039v3 Thm1.1; batch-007/D-SPACE-EXTERNAL.md.
+m326	007	13	140	read	lista para ensamblar (CH; preprint por auditar)	CH witness paracompact non-D; Tsaban arXiv:2609.08039v3 Thm1.1; batch-007/D-SPACE-EXTERNAL.md.
+m327	007	13	140	read	lista para ensamblar (CH; preprint por auditar)	CH witness subparacompact and metacompact non-D; existence relative to CH, not ZFC; Tsaban arXiv:2609.08039v3 Thm1.1; batch-007/D-SPACE-EXTERNAL.md.
+m328	007	13	140	read	lista para ensamblar (CH; preprint por auditar)	CH witness countably metacompact and weak theta-refinable; Tsaban arXiv:2609.08039v3 Thm1.1; batch-007/D-SPACE-EXTERNAL.md.
+m329	007	13	140	read	pista sin reducción	CH hereditarily Lindelof non-D witness not shown sigma-metrizable; CL-008 retired.
+m330	007	13	140	read	lista para ensamblar (CH; preprint por auditar)	CH witness screenable Tychonoff non-D; Tsaban arXiv:2609.08039v3 Thm1.1; batch-007/D-SPACE-EXTERNAL.md.
+m331	007	13	140	read	pista sin reducción	CH witness gives l=e on infinite subspaces; literal finite-subspace convention must be checked; D-SPACE-EXTERNAL.md.
+m332	007	13	141	read	pista sin reducción	CH witness not shown homeomorphic to Cp(X); CL-008 retired.
+m333	007	13	141	read	pista sin reducción	Union of exactly two D-subspaces; no such decomposition of CH witness proved.
+m335	007	14	145	read	pista sin reducción	Nontrivial N* selfmap in ZFC; lifting/forcing not supplied by CL-006.
+m336	007	14	146	read	pista sin reducción	Nonseparable extremally disconnected image; cannot transfer merely from nontrivial selfmap.
+m337	007	14	146	read	pista sin reducción	Nontrivial copy of N*; no common construction with image problems.
+m338	007	14	147	read	pista sin reducción	Maps between remainders of countable locally compact spaces; no uniform lifting criterion.
+m339	007	14	148	read	pista sin reducción	Exactly n-to-one nontrivial map; fiber cardinality constraint not inherited from arbitrary maps.
+m340	007	14	149	read	pista sin reducción	Extremally disconnected image of zero-set; extending to entire remainder unproved.
+m341	007	14	149	read	pista sin reducción	Rectangle Boolean algebra Stone image; CL-006 concerns different quotient hypotheses.
+m342	007	15	154	read	reducción directa condicional	CL-009: M3 to mu via countable mosaical base, then Mizokami M1.
+m343	007	15	156	read	reducción directa condicional	CL-009: M3 to mu via countable mosaical base.
+m344	007	15	157	read	pista sin reducción	Perfect image of arbitrary mu-space need not fall within stratifiable input of CL-009.
+m345	007	15	157	read	reducción directa condicional	CL-009: stratifiable mu and dimension zero give M0; both variants.
+m346	007	15	157	read	reducción directa condicional	CL-009: stratifiable mu perfect image of M0, hence closed image too.
+m347	007	15	157	read	reducción directa condicional	CL-009: cited Mizokami dimension/CP base-boundary theorem; source audit before main.
+m348	007	15	157	read	reducción directa condicional	CL-009: perfect M0 image implies EM3; Oka dim=Ind; external preprint lead not double-counted.
+m349	007	15	158	read	lista para ensamblar (ZFC)	Tamano, Topology Proceedings 32 (2008), 277–290, Thm1: Ck(X) M1 for Polish X.
+m350	007	15	158	read	pista sin reducción	WAP question distinct from M1 and mu; new literature lead not audited.
+m351	007	15	158	read	lista para ensamblar (ZFC; comprobación del texto completo)	Reznichenko 2008 DOI 10.1016/j.topol.2007.04.030, abstract exact for separable metric X; full theorem proof audit pending.
+m352	007	16	161	read	pista sin reducción	Fremlin order-2 metric quotient under (*); original problem, not a new CL. PERFECT-TRANSFERS.md.
+m353	007	16	161	read	pista sin reducción	All regular first-countable spaces, not merely perfect compacta; no extension of quotient criterion.
+m354	007	16	162	read	pista sin reducción	Conditional on m352 under (*): Stone-Weierstrass countable factor coordinates force one metrizable factor. PERFECT-TRANSFERS.md.
+m355	007	16	162	read	pista sin reducción	Conditional on m352: inverse-image components of countable base give countable base by local connectedness and ccc.
+m356	007	16	163	read	pista sin reducción	Convexity question in ZFC; consistency implication from (*) would not suffice.
+m357	007	16	163	read	pista sin reducción	Uncountable Sorgenfrey subspace not implied by order-2 map.
+m358	007	16	163	read	pista sin reducción	Conditional on m352: finite fibers metrizable.
