@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 114 project resolutions, 66 external-only decisions, and 1,433 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 114 project resolutions, 67 external-only decisions, and 1,432 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -210,6 +210,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1578](solved/m1578/README.md) — Ch. 67 Q8 | Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |
+| [m1598](solved/m1598/README.md) — Ch. 69 Problem 5 | Periodic in dimension three for isolated invariant fixed points; arbitrary Dold sequences in dimensions at least three without invariant isolation. Published results with a project Lean audit of product iteration and isolation. |
 | [m1604](solved/m1604/README.md) — Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups | Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8. |
 
 [Index of our solutions](solved/ours/README.md) · [Index of solutions from the literature](solved/previous/README.md).

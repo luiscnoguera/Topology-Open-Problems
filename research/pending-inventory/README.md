@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,433 numbered items retained out of 1,613**. Removed 114 recorded project items and 66 recorded externally answered items without double counting.
+**1,432 numbered items retained out of 1,613**. Removed 114 recorded project items and 67 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -82,7 +82,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [66. Moscow questions on topological algebra](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=715) | 38 | m1531–m1537, m1539–m1541, m1543–m1570 |
 | [67. Some problems from George Mason University](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=731) | 8 | m1571–m1577, m1579 |
 | [68. Some problems on generalized metrizable spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=735) | 7 | m1580–m1582, m1587–m1589, m1592 |
-| [69. Problems from the Madrid Department of Geometry and Topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=741) | 8 | m1594–m1596, m1598–m1602 |
+| [69. Problems from the Madrid Department of Geometry and Topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=741) | 7 | m1594–m1596, m1599–m1602 |
 | [70. Cardinal sequences and universal spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=747) | 7 | m1607–m1613 |
 
 ## Reproduce

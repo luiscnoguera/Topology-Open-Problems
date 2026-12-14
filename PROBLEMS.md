@@ -715,3 +715,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 65 — m1523
 
 - [m1523](solved/m1523/README.md), Problem 5.5: Equivalent to the Suslin Hypothesis: project countable-frontier verification of the published ray compactification counterexample, with the published metrizability theorem for the affirmative direction. Daniel–Nikiel–Treybig–Tuncali–Tymchatyn (2005) and Banakh–Fedorchuk–Nikiel–Tuncali (2010) credited. Four audited core lemmas; independence and compactification existence external. Literal question without local connectedness. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49201285687).
+
+
+## Chapter 69 — m1598
+
+- [m1598](solved/m1598/README.md): Periodic in dimension three for isolated invariant fixed points; arbitrary Dold sequences in dimensions at least three without invariant isolation. Published results with a project Lean audit of product iteration and isolation. Literature-only mathematical answer; [audited product kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49202511511).
