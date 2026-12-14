@@ -1,0 +1,67 @@
+name: Common lemma queue detector batch 004
+on:
+  push:
+    branches: ['research/common-lemma-queue-20261214']
+    paths:
+      - 'research/common-lemma-queue/batch-004/Probe*.lean'
+      - '.github/workflows/common-lemma-queue-004.yml'
+permissions:
+  contents: read
+jobs:
+  frontier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch detector dependencies
+        working-directory: detector
+        run: lake exe cache get
+      - name: Discover, preserve frontiers, replay explicit terms without tactic
+        working-directory: detector
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/common-frontiers"
+          for probe in "$GITHUB_WORKSPACE"/target/research/common-lemma-queue/batch-004/Probe*.lean; do
+            name=$(basename "$probe" .lean)
+            report="$RUNNER_TEMP/common-frontiers/$name.json"
+            status=0
+            node research/BridgeProIntake.mjs --frontier-report "$probe" > "$report" || status=$?
+            echo "$name detector exit: $status"
+            cat "$report"
+            python3 - "$report" "$probe" "$RUNNER_TEMP/common-frontiers/$name-Replay.lean" <<'PY' | tee "$RUNNER_TEMP/common-frontiers/$name-replay.txt"
+          import json,pathlib,re,subprocess,sys
+          report=json.loads(pathlib.Path(sys.argv[1]).read_text())
+          source=pathlib.Path(sys.argv[2]).read_text()
+          out=pathlib.Path(sys.argv[3])
+          log=report.get("stdout","")+"\n"+report.get("stderr","")
+          name=re.search(r"theorem (\w+)",source).group(1)
+          match=re.search(r"Try this: exact\s+([\s\S]*?)\n'"+name+r"' (?:depends on axioms: (\[[^\n]*\])|does not depend on any axioms)",log)
+          if not match:
+              print("No explicit term available: not certified.")
+              sys.exit(0)
+          term,axioms=match.groups()
+          if "sorryAx" in (axioms or "") or re.search(r"\b(?:sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b",term):
+              raise SystemExit("Rejected term")
+          out.write_text(source.replace("show_term bridge_discover","exact "+term.replace("\n","\n  ")))
+          p=subprocess.run(["lake","env","lean","-DwarningAsError=true",str(out.resolve())],capture_output=True,text=True)
+          print(p.stdout+p.stderr)
+          assert p.returncode==0
+          m=re.search("'"+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",p.stdout)
+          assert m and set((m.group(1) or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"}
+          print("Independent replay passed:",name)
+          PY
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: common-lemma-frontiers-batch-004
+          path: ${{ runner.temp }}/common-frontiers
