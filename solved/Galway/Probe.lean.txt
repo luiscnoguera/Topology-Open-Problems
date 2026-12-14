@@ -1,0 +1,5 @@
+open Set
+example {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
+    (s : Set X) (f : X → Y) (hc : IsCompact s) (hf : Continuous f) :
+    IsClosed (f '' s) := by
+  bridge_frontier [IsCompact.isClosed, IsCompact.image]

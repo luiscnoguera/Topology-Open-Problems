@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 100 |
+| Project, including credited transfers and derived answers | 104 |
 | External only (no project answer counted) | 63 |
-| Not yet classified as resolved here | 1,450 |
+| Not yet classified as resolved here | 1,446 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -112,3 +112,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - m229 adds the uncountable-size answer as printed. Total 93 project and 59 external, 152 distinct decisions and 1,461 remaining.
 
 - Chapters 7, 8, 50 and 52 add seven project arguments and four literature-only answers. The two parts of Chapter 52 Q5 have separate draft numbers but share one published example. Total 100 + 63 = 163, leaving 1,450.
+
+- Chapter 63 Q4.2 and Q4.3, m1492–1495, [component and action tests](../solved/Galway/README.md). Four project items. The older finite remainder result adds no separate count.

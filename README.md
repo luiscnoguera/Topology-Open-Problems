@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 100 project resolutions, 63 external-only decisions, and 1,450 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 104 project resolutions, 63 external-only decisions, and 1,446 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -122,7 +122,8 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 | Book question | Proved result |
 |---|---|
 | [m1477](solved/m1477/README.md) — Ch. 63 Q2.7, bottleneck cross sections | Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). |
-| [m1495](solved/m1495/README.md) — Ch. 63 Q4.3, finite nonisolated remainder | Exact finite-defect criterion and classification modulo finite differences; finite-group actions always admit invariant compact Hausdorff topologies. [Kernel and detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173238870). Not a full marginal classification. |
+| [m1492–1494](solved/Galway/README.md) — Ch. 63 Q4.2 | Countable tables and transfinite predecessor counts characterize realization of arbitrary self-maps on compact metric spaces, the line and Euclidean spaces. Written proof with Lean kernels. |
+| [m1495](solved/Galway/README.md) — Ch. 63 Q4.3 | Finite patterns and stabilizer multiplicities characterize compact Hausdorff and compact metrizable realizations of group actions. [Finite remainder refinement](solved/m1495/README.md). |
 
 ## Solutions from the literature
 

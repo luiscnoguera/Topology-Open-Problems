@@ -1,0 +1,100 @@
+{
+  "schema": "bridge-lean-run.v1",
+  "status": 0,
+  "elapsedMs": 21477.600280000002,
+  "routes": [
+    {
+      "steps": [
+        {
+          "signature": "∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s",
+          "rule": "IsCompact.isClosed",
+          "module": "(some Mathlib.Topology.Separation.Hausdorff)",
+          "conclusion": "IsClosed (f '' s)",
+          "arguments": [
+            "Y",
+            "inst✝¹",
+            "inst✝",
+            "f '' s",
+            "IsCompact.image hc hf"
+          ]
+        },
+        {
+          "signature": "∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\n  IsCompact s → Continuous f → IsCompact (f '' s)",
+          "rule": "IsCompact.image",
+          "module": "(some Mathlib.Topology.Compactness.Compact)",
+          "conclusion": "IsCompact (f '' s)",
+          "arguments": [
+            "X",
+            "Y",
+            "inst✝²",
+            "inst✝¹",
+            "s",
+            "f",
+            "hc",
+            "hf"
+          ]
+        }
+      ],
+      "schema": "lean-frontier.v1",
+      "pending": [],
+      "localUses": 2,
+      "goal": "IsClosed (f '' s)",
+      "first": null,
+      "context": [
+        {
+          "type": "Type u_1",
+          "name": "X"
+        },
+        {
+          "type": "Type u_2",
+          "name": "Y"
+        },
+        {
+          "type": "TopologicalSpace X",
+          "name": "inst._@._stdin._hyg.12322"
+        },
+        {
+          "type": "TopologicalSpace Y",
+          "name": "inst._@._stdin._hyg.12325"
+        },
+        {
+          "type": "T2Space Y",
+          "name": "inst._@._stdin._hyg.12328"
+        },
+        {
+          "type": "Set X",
+          "name": "s"
+        },
+        {
+          "type": "X → Y",
+          "name": "f"
+        },
+        {
+          "type": "IsCompact s",
+          "name": "hc"
+        },
+        {
+          "type": "Continuous f",
+          "name": "hf"
+        }
+      ],
+      "classification": "term-awaiting-replay",
+      "budgetReached": false,
+      "attempts": 9,
+      "applicationDiagnostics": [
+        {
+          "category": "elaboration",
+          "message": "IsCompact.isClosed: tactic 'apply' failed, failed to unify\n  ∀ [inst : T2Space ?X] {s : Set ?X}, IsCompact s → IsClosed s\nwith\n  IsCompact (f '' s)\ncase hs\nX : Type u_1\nY : Type u_2\ninst✝² : TopologicalSpace X\ninst✝¹ : TopologicalSpace Y\ninst✝ : T2Space Y\ns : Set X\nf : X → Y\nhc : IsCompact s\nhf : Continuous f\n⊢ IsCompa"
+        }
+      ],
+      "remaining": [],
+      "conditionalConclusion": "IsClosed (f '' s)"
+    }
+  ],
+  "diagnostics": [],
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "lean": "4.19.0",
+  "classification": "inspect-individual-candidates",
+  "stdout": "BRIDGE_JSON {\"steps\":[{\"signature\":\"∀ {X : Type u_1} [inst : TopologicalSpace X] [inst_1 : T2Space X] {s : Set X}, IsCompact s → IsClosed s\",\"rule\":\"IsCompact.isClosed\",\"module\":\"(some Mathlib.Topology.Separation.Hausdorff)\",\"conclusion\":\"IsClosed (f '' s)\",\"arguments\":[\"Y\",\"inst✝¹\",\"inst✝\",\"f '' s\",\"IsCompact.image hc hf\"]},{\"signature\":\"∀ {X : Type u} {Y : Type v} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {s : Set X} {f : X → Y},\\n  IsCompact s → Continuous f → IsCompact (f '' s)\",\"rule\":\"IsCompact.image\",\"module\":\"(some Mathlib.Topology.Compactness.Compact)\",\"conclusion\":\"IsCompact (f '' s)\",\"arguments\":[\"X\",\"Y\",\"inst✝²\",\"inst✝¹\",\"s\",\"f\",\"hc\",\"hf\"]}],\"schema\":\"lean-frontier.v1\",\"pending\":[],\"localUses\":2,\"goal\":\"IsClosed (f '' s)\",\"first\":null,\"context\":[{\"type\":\"Type u_1\",\"name\":\"X\"},{\"type\":\"Type u_2\",\"name\":\"Y\"},{\"type\":\"TopologicalSpace X\",\"name\":\"inst._@._stdin._hyg.12322\"},{\"type\":\"TopologicalSpace Y\",\"name\":\"inst._@._stdin._hyg.12325\"},{\"type\":\"T2Space Y\",\"name\":\"inst._@._stdin._hyg.12328\"},{\"type\":\"Set X\",\"name\":\"s\"},{\"type\":\"X → Y\",\"name\":\"f\"},{\"type\":\"IsCompact s\",\"name\":\"hc\"},{\"type\":\"Continuous f\",\"name\":\"hf\"}],\"classification\":\"term-awaiting-replay\",\"budgetReached\":false,\"attempts\":9,\"applicationDiagnostics\":[\"IsCompact.isClosed: tactic 'apply' failed, failed to unify\\n  ∀ [inst : T2Space ?X] {s : Set ?X}, IsCompact s → IsClosed s\\nwith\\n  IsCompact (f '' s)\\ncase hs\\nX : Type u_1\\nY : Type u_2\\ninst✝² : TopologicalSpace X\\ninst✝¹ : TopologicalSpace Y\\ninst✝ : T2Space Y\\ns : Set X\\nf : X → Y\\nhc : IsCompact s\\nhf : Continuous f\\n⊢ IsCompa\"]}\n",
+  "stderr": ""
+}

@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,450 numbered items retained out of 1,613**. Removed 100 recorded project items and 63 recorded externally answered items without double counting.
+**1,446 numbered items retained out of 1,613**. Removed 104 recorded project items and 63 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -76,7 +76,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 26 | m1393, m1397, m1400, m1402, m1408–m1409, m1412–m1413, m1415–m1432 |
 | [61. Problems from the Bizerte–Sfax–Tunis Seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=673) | 9 | m1433–m1441 |
 | [62. Cantor set problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=679) | 6 | m1442–m1444, m1449–m1450, m1458 |
-| [63. Problems from the Galway Topology Colloquium](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=683) | 29 | m1459–m1460, m1462, m1465–m1473, m1475, m1477–m1479, m1481–m1484, m1486–m1487, m1489–m1495 |
+| [63. Problems from the Galway Topology Colloquium](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=683) | 25 | m1459–m1460, m1462, m1465–m1473, m1475, m1477–m1479, m1481–m1484, m1486–m1487, m1489–m1491 |
 | [64. The lattice of quasi-uniformities](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=695) | 7 | m1496–m1502 |
 | [65. Topology in North Bay: some problems in continuum theory, dimension theory and selections](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=701) | 27 | m1503–m1529 |
 | [66. Moscow questions on topological algebra](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=715) | 41 | m1530–m1570 |

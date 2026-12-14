@@ -110,7 +110,8 @@
 
 - [m143 — literal printed-extract variant](../m143/README.md#edition-and-notation-control): independent finite-carrier counterexample; canonical draft answer remains literature-only.
 
-- [m1495 — finite nonisolated remainder](../m1495/README.md): original finite-defect characterization and finite-group consequence; [three audited Lean lemmas and independent detector replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173238870). Classical special cases credited. Not a full marginal closure.
+- [m1492–1494](../Galway/README.md) · Countable tables and predecessor matching for arbitrary self-maps. Written proof with Lean kernels.
+- [m1495](../Galway/README.md) · Compact Hausdorff and compact metric action tests. [Finite remainder refinement](../m1495/README.md).
 
 - [m1472–m1473 — universal-order transfer and quotient obstruction](../../research/M1472-M1473-Transfer.md): project written proofs for the specified classes, not full classifications; no fresh Lean audit.
 - [m1475 — hereditary representation at larger Hausdorff cardinals](../../research/M1475/README.md): closed-graph extension for Hausdorff spaces with an infinite network of cardinal lambda and size 2^lambda; [audited graph-core bridge](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173244200). Not the full arbitrary-space question.

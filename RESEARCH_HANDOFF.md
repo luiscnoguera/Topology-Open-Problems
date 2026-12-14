@@ -982,3 +982,7 @@ From 52889b1e1ac9d031674f6917b3a73c42c9f4e77a. [Audit and limits](research/Selec
 ## Compact traces and Banach spaces · 2026-12-13
 
 From f1584a17f742da29b39abe6a7feb6183e58e6d1b. [Evidence and limits](research/Compact-trace-audit.md). Reuse m1142 for compact pointwise closures via finite incompatibility of open cuts, m1143 for lifting Baire maps to the Stone space of regular opens, and m1155 for families of finite lists that can vary with the test set. Do not replace the lists by one sequence of atomic measures. In m1161 the signed patterns contain infinitely many entire terms of any prescribed disjoint sequence. m1152 and m1153 share a model. m1154 requires a different nonuniversality theorem.
+
+## 2026-12-13 · Galway Q4.2–4.3
+
+[Written characterizations and local verification](solved/Galway/README.md) for m1492–1495 from base 0cba4e2. Reuse stable predecessor counts with matched spines for noninjective maps, and simultaneous finite pattern realization with stabilizer multiplicities for actions. Five Lean kernels including an independent replay. The older m1495 finite remainder result is a refinement. P25 still needs simultaneous bounds.
