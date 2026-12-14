@@ -120,6 +120,4 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m231](../m231/README.md), Problem 5.2: Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.
 
-- [m234](../m234/README.md), Problem 6.2 (first clause): Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.
 
-- [m235](../m235/README.md), Problem 6.2 (second clause): Affirmative in ZFC. T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Corollary 2.4.

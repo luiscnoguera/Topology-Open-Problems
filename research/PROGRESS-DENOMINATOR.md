@@ -27,8 +27,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 111 |
-| External only (no project answer counted) | 68 |
+| Project, including credited transfers and derived answers | 113 |
+| External only (no project answer counted) | 66 |
 | Not yet classified as resolved here | 1,434 |
 | Total numbered draft items | 1,613 |
 
@@ -118,3 +118,5 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 ## Chapter 52 · Operators on C(K)
 
 Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163/README.md), [m1164](../solved/m1164/README.md). [m1168](../solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](../solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
+
+- Attribution follow-up: m234 and m235 now have direct project proofs with the prior published result credited. The earlier external classification is historical; both are counted in the project column only. Total distinct decisions unchanged.

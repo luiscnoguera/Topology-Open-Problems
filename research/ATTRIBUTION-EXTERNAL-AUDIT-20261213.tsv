@@ -21,8 +21,8 @@ m218	retain-external	Exact published selection-property theorems and models, no 
 m227	retain-external	Published counterexample or consistency theorem; no project proof of the needed setting.
 m230	retain-external	Exact published selection-property theorems and models, no alternative construction in current manuscript.
 m231	retain-external	Exact published selection-property theorems and models, no alternative construction in current manuscript.
-m234	new-proof-pending	Previously literature-only; new direct diagonal padding proof in research-attribution-padding-20261213, awaiting strict Lean audit; do not move yet.
-m235	new-proof-pending	Previously literature-only; new direct diagonal padding proof in research-attribution-padding-20261213, awaiting strict Lean audit; do not move yet.
+m234	project-new-alternative	Affirmative in ZFC; project direct diagonal closed-layer padding and finite-exclusion recovery proof. Prior published answer: Orenshtein–Tsaban (2011), Corollary 2.4. Four Lean-audited core lemmas; full selection argument written. Audit 49197665092 passed.
+m235	project-new-alternative	Affirmative in ZFC; project direct diagonal closed-layer padding and finite-exclusion recovery proof. Prior published answer: Orenshtein–Tsaban (2011), Corollary 2.4. Four Lean-audited core lemmas; full selection argument written. Audit 49197665092 passed.
 m241	retain-external	Published counterexample or consistency theorem; no project proof of the needed setting.
 m299	retain-external	Book inequalities plus Malliaris–Shelah's p=t; no separate proof.
 m302	retain-external	Book inequalities plus Malliaris–Shelah's p=t; no separate proof.

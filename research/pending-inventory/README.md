@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,434 numbered items retained out of 1,613**. Removed 111 recorded project items and 68 recorded externally answered items without double counting.
+**1,434 numbered items retained out of 1,613**. Removed 113 recorded project items and 66 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 

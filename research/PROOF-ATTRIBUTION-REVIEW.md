@@ -35,3 +35,7 @@ The total is unchanged: 101 project / 66 literature-only becomes **106 project /
 m420 moves to project for the distinct m421 CH construction, with published methods and positive consistency theorem credited; no new resolution counted. m234 and m235 have fresh diagonal padding arguments in research; do not reclassify until the strict audit passes. m1504 separately records a new literature-only answer. The shared-credit policy means contribution-specific attribution and prior publication credit, not retroactive coauthorship or priority.
 
 After this commit: 111 project / 68 external-only / 1,434 unclassified; 179 distinct marginal decisions. The redistribution alone leaves the old total 178 unchanged; m1504 adds one.
+
+### Follow-up: new direct proofs integrated
+
+m234 and m235 now have a written proof by diagonal closed-layer padding and finite exclusion, avoiding the general linear σ-additivity theorem of Orenshtein–Tsaban. Their published Corollary 2.4 remains credited. [Strict audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49197665092) passed for four core lemmas; the complete selection argument is written. The original 68-row review now has three project entries (m420 existing construction; m234 and m235 new alternative proofs), 65 retained literature-only entries; with newly recorded m1504 there are **113 project / 66 external-only / 1,434 pending, 179 distinct decisions**.

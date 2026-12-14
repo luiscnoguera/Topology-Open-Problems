@@ -707,3 +707,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 
 - [m420](solved/C23-MALYKHIN/README.md): Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. Reclassified from external-only; no new marginal counted. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875).
 - [m1504](solved/m1504/README.md): Affirmative in ZFC: for finite-dimensional compacta, Dydak–Levin (2009), Corollary 4.8, gives RP² as absolute extensor when dim_Z₂ X≤1. Literature-only.
+
+### Chapter 9 attribution update
+
+- [m234](solved/m234/README.md) and [m235](solved/m235/README.md): Affirmative in ZFC; project direct diagonal closed-layer padding and finite-exclusion recovery proof. Prior published answer: Orenshtein–Tsaban (2011), Corollary 2.4. Four Lean-audited core lemmas; full selection argument written. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49197665092). Reclassified from literature-only without adding new numbered resolutions.
