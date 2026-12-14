@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 110 project resolutions, 68 external-only decisions, and 1,435 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 111 project resolutions, 68 external-only decisions, and 1,434 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -86,6 +86,7 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m296](solved/m296/README.md) | Ch. 9 Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model. |
 | [m298](solved/m298/README.md) | Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. |
 | [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
+| [m420](solved/C23-MALYKHIN/README.md) — Ch. 23 Problem 1 (Malykhin) | Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875). |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |
 | [m532](solved/m532/README.md) — Ch. 30, Problem 25 | Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum inputs credited. |
@@ -169,7 +170,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m177](solved/m177/README.md) — Ch. 7 Q26 first clause: extraresolvable but not maximally resolvable | Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv). |
 | [m179](solved/m179/README.md) — Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. |
 | [m334](solved/m334/README.md) — Ch. 13 Q10, Countable unions of D-spaces | Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1. |
-| [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
 | [m505](solved/m505/README.md) | Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992). |
 | [m515](solved/m515/README.md) — Ch. 30, Conjecture 8 | Negative in ZFC: Illanes (2017), Theorem 2.1 and chainable examples with R²-subcontinua, refutes the connected-neighborhood conjecture even without requiring the neighborhoods to be open. |
@@ -201,6 +201,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1480](solved/m1480/README.md) — Ch. 63 Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
 | [m1485](solved/m1485/README.md) — Ch. 63 Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
 | [m1488](solved/m1488/README.md) — Ch. 63 Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
+| [m1504](solved/m1504/README.md) — Ch. 65 Problem 2.2 | Affirmative in ZFC: for finite-dimensional compacta, Dydak–Levin (2009), Corollary 4.8, gives RP² as absolute extensor when dim_Z₂ X≤1. |
 | [m1512](solved/m1512/README.md) — Ch. 65 Problem 3.3 | Affirmative in ZFC: Gutev–Valov (2009), Theorem 1.1, gives disjoint closed sections of the open surjection. |
 | [m1513](solved/m1513/README.md) — Ch. 65 Problem 3.4 | Affirmative in ZFC: Gutev–Valov (2009), Corollary 4.3, gives a compact-valued upper semicontinuous proper multiselection. |
 | [m1530](solved/m1530/README.md) — Ch. 66 Q1.3 | Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. |

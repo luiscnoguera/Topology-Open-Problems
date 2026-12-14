@@ -702,3 +702,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 
 - [m1510](solved/m1510/README.md), Ch. 65 Problem 3.1: Affirmative in ZFC: finite binary observation recovery in compact fibres gives a continuous surjective factor over the interval. [Shared successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); published splitting input credited.
 - [m1511](solved/m1511/README.md), Ch. 65 Problem 3.2: Affirmative in ZFC: a uniformly convergent binary series gives a continuous function surjective on every compact perfect fibre. [Shared successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); published splitting input credited.
+
+## Attribution review and Chapter 65 additional answer
+
+- [m420](solved/C23-MALYKHIN/README.md): Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. Reclassified from external-only; no new marginal counted. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875).
+- [m1504](solved/m1504/README.md): Affirmative in ZFC: for finite-dimensional compacta, Dydak–Levin (2009), Corollary 4.8, gives RP² as absolute extensor when dim_Z₂ X≤1. Literature-only.

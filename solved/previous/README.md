@@ -49,7 +49,6 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m334](../m334/README.md), Ch. 13 Q10: Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 
-- [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.
 
 - [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf), Ch. 23 Q4 — metrizability of countable Fréchet groups: Affirmative consistency answer, Hrušák–Ramos-García (2014).
 
@@ -101,6 +100,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1488](../m1488/README.md), Ch. 63 Q3.11: a Dowker space with Dowker square: Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
 
 
+- [m1504](../m1504/README.md) — Ch. 65 Problem 2.2. Affirmative in ZFC: for finite-dimensional compacta, Dydak–Levin (2009), Corollary 4.8, gives RP² as absolute extensor when dim_Z₂ X≤1. [Source](https://doi.org/10.2140/agt.2009.9.549).
 - [m1512](../m1512/README.md) — Ch. 65 Problem 3.3. Affirmative in ZFC: Gutev–Valov (2009), Theorem 1.1, gives disjoint closed sections of the open surjection. [Source](https://doi.org/10.4064/fm205-2-1).
 - [m1513](../m1513/README.md) — Ch. 65 Problem 3.4. Affirmative in ZFC: Gutev–Valov (2009), Corollary 4.3, gives a compact-valued upper semicontinuous proper multiselection. [Source](https://doi.org/10.4064/fm205-2-1).
 - [m1530](../m1530/README.md) — Ch. 66 Q1.3. Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. [Source](https://doi.org/10.1017/fmp.2025.5).

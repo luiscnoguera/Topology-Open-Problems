@@ -1,0 +1,69 @@
+marginal	decision	basis_at_review
+m12	retain-external	Exact Gruenhage answer; structural reduction also recorded; prior audit found no distinct full proof.
+m14	retain-external	Direct Gruenhage metrizability or monotone Lindelöf theorem; no alternative archived.
+m15	retain-external	Direct Gruenhage metrizability or monotone Lindelöf theorem; no alternative archived.
+m16	retain-external	Direct Gruenhage metrizability or monotone Lindelöf theorem; no alternative archived.
+m31	retain-external	P32 separable case audited, general case remains a literature chain.
+m51	retain-external	P52 LayeredRepair and discrete-star transfer audited; existence at arbitrary extent remains Song's published construction.
+m63	retain-external	Jordan's published finite-target classification application or explicit example; no alternate witness.
+m74	retain-external	Jordan's published finite-target classification application or explicit example; no alternate witness.
+m100	retain-external	Prior attribution review: Liu–Lin explicitly give the theorem chain for both clauses.
+m101	retain-external	Prior attribution review: Liu–Lin explicitly give the theorem chain for both clauses.
+m131	retain-external	Individual source guides identify exact published rank/network/tightness or counterexample results; no alternate proof recorded.
+m132	retain-external	Individual source guides identify exact published rank/network/tightness or counterexample results; no alternate proof recorded.
+m133	retain-external	Individual source guides identify exact published rank/network/tightness or counterexample results; no alternate proof recorded.
+m134	retain-external	Individual source guides identify exact published rank/network/tightness or counterexample results; no alternate proof recorded.
+m139	retain-external	Individual source guides identify exact published rank/network/tightness or counterexample results; no alternate proof recorded.
+m143	retain-external	Canonical draft affirmative is published; separate literal printed-extract negative project variant already indexed, edition discrepancy retained. New network formulation recovers same single-upper-point construction as Theorem 3.1, not a distinct new proof.
+m177	retain-external	Published resolvability constructions, no new witness.
+m179	retain-external	Published resolvability constructions, no new witness.
+m218	retain-external	Exact published selection-property theorems and models, no alternative construction in current manuscript.
+m227	retain-external	Published counterexample or consistency theorem; no project proof of the needed setting.
+m230	retain-external	Exact published selection-property theorems and models, no alternative construction in current manuscript.
+m231	retain-external	Exact published selection-property theorems and models, no alternative construction in current manuscript.
+m234	new-proof-pending	Previously literature-only; new direct diagonal padding proof in research-attribution-padding-20261213, awaiting strict Lean audit; do not move yet.
+m235	new-proof-pending	Previously literature-only; new direct diagonal padding proof in research-attribution-padding-20261213, awaiting strict Lean audit; do not move yet.
+m241	retain-external	Published counterexample or consistency theorem; no project proof of the needed setting.
+m299	retain-external	Book inequalities plus Malliaris–Shelah's p=t; no separate proof.
+m302	retain-external	Book inequalities plus Malliaris–Shelah's p=t; no separate proof.
+m334	retain-external	Published initial-compactness theorem, no new D-space argument.
+m420	project-reclassification	MOVE: existing m421 project CH counterexample directly covers the separable problem; published positive consistency model credited.
+m424	retain-external	Only affirmative consistency is asked; Hrušák–Ramos-García theorem supplies it directly; m421's CH counterexample is not a proof of that consistency.
+m505	retain-external	Published counterexample or consistency theorem; no project proof of the needed setting.
+m515	retain-external	Published counterexample/classification; no distinct project proof in the reviewed records.
+m522	retain-external	Project Lean formalization of Lipham's exact transversal method; no separate proof of the existence/cardinal construction.
+m653	retain-external	Published counterexample/classification; no distinct project proof in the reviewed records.
+m657	retain-external	Published counterexample/classification; no distinct project proof in the reviewed records.
+m876	retain-external	Published counterexample/classification; no distinct project proof in the reviewed records.
+m970	retain-external	Read legacy proof/verification guides: summaries of published constructions, not complete alternative proofs.
+m997	retain-external	Exact Glasner–Megrelishvili–Uspenskij equivalence already noted in book.
+m1004	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1005	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1006	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1025	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1026	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1031	retain-external	Published Urysohn/Polish group theorems and direct standard consequences; no distinct project construction or proof archived.
+m1140	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1152	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1153	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1154	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1162	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1164	retain-external	Published Banach-space constructions/theorems; convention and elementary density/clopen transfers recorded, not independent constructions.
+m1394	retain-external	Read legacy proof/verification guides: summaries of published constructions, not complete alternative proofs.
+m1401	retain-external	Read legacy proof/verification guides: summaries of published constructions, not complete alternative proofs.
+m1445	retain-external	Published geometric constructions; scope guides only. No new project proof.
+m1446	retain-external	Published geometric constructions; scope guides only. No new project proof.
+m1447	retain-external	Published geometric constructions; scope guides only. No new project proof.
+m1448	retain-external	Published geometric constructions; scope guides only. No new project proof.
+m1457	retain-external	Published geometric constructions; scope guides only. No new project proof.
+m1480	retain-external	Good–Haynes equivalence and Rudin–Szeptycki normal square; standard complement/closed-heredity consequences do not constitute a distinct proof of the difficult step.
+m1485	retain-external	Good–Haynes equivalence and Rudin–Szeptycki normal square; standard complement/closed-heredity consequences do not constitute a distinct proof of the difficult step.
+m1488	retain-external	Good–Haynes equivalence and Rudin–Szeptycki normal square; standard complement/closed-heredity consequences do not constitute a distinct proof of the difficult step.
+m1512	retain-external	Published Bula theorem directly used as splitting input for project m1510/1511; extracting endpoints back would not independently establish that splitting.
+m1513	retain-external	Published Michael pair; m1510/1511 does not establish upper semicontinuity of a compact-valued selection on a nonclosed graph.
+m1530	retain-external	Exact published group/metrizability results; no alternate archived.
+m1538	retain-external	Exact published group/metrizability results; no alternate archived.
+m1578	retain-external	Exact published group/metrizability results; no alternate archived.
+m1584	retain-external	Direct published generalized metrization results; no project construction in these entries.
+m1586	retain-external	Direct published generalized metrization results; no project construction in these entries.
+m1604	retain-external	Published coarse classification; finite-factor convention and elementary locally-finite reduction documented; no alternate classification.

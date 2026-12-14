@@ -27,3 +27,11 @@ Checked the 66 external-only ledger rows at `1ceb9f325a6755f82c2512727fc09bd71a7
 Kept P13 external because Gruenhage explicitly states its answer. Kept m100 and m101 external: Liu and Lin state the two clauses of this exact question and point out the theorem chain. P32 and P52 retain upper-layer or restricted certified work, but not a separate book-scope proof. m143 retains its separate printed-variant project entry; it does not replace the canonical draft's published answer. The other external entries were not promoted solely because an author name was absent from an index row or a Lean helper existed. No new certification was run; applicable previous successful audits remain linked.
 
 The total is unchanged: 101 project / 66 literature-only becomes **106 project / 61 literature-only**, still 167 distinct numbered answers. No priority claim.
+
+## Third pass: all 68 literature-only rows at b8cfffbcb82fdfd2106e092c88a54a27220a237c
+
+[Per-marginal audit](ATTRIBUTION-EXTERNAL-AUDIT-20261213.tsv): reviewed all 68 ledger entries, fetched their 59 linked individual dossiers where available (including legacy proof guides), and used recorded source crosswalks and prior audit for the nine direct-reference rows. Targeted primary-source comparisons for ambiguous cases include the book's m420/421 distinction, m143, m424 and the m234/235 proof. This covers the documented main catalog, not all unmerged branches, every historical commit, or an exhaustive re-reading of all published papers.
+
+m420 moves to project for the distinct m421 CH construction, with published methods and positive consistency theorem credited; no new resolution counted. m234 and m235 have fresh diagonal padding arguments in research; do not reclassify until the strict audit passes. m1504 separately records a new literature-only answer. The shared-credit policy means contribution-specific attribution and prior publication credit, not retroactive coauthorship or priority.
+
+After this commit: 111 project / 68 external-only / 1,434 unclassified; 179 distinct marginal decisions. The redistribution alone leaves the old total 178 unchanged; m1504 adds one.
