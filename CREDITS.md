@@ -1,21 +1,21 @@
 # Credits
 
-Luis Noguera’s *Topology Open Problems* research project thanks the authors whose constructions, theorems, and proof methods are used in [Our solutions](solved/ours/README.md). The project also credits Elliott Pearl for editing *Open Problems in Topology II* (Elsevier, 2007) and the chapter authors for posing and documenting the questions. The [book and edition crosswalk](research/PROGRESS-DENOMINATOR.md) explains the identifiers below.
+I thank the authors whose constructions, theorems, and proof methods I draw on in [Our solutions](solved/ours/README.md). I also thank Elliott Pearl for editing *Open Problems in Topology II* (Elsevier, 2007) and the chapter authors for posing and documenting the questions. The [book and edition crosswalk](research/PROGRESS-DENOMINATOR.md) explains the identifiers below.
 
-A published theorem, an earlier answer, and a project reconstruction are different contributions. We credit each in its own role. The entries below point to the proofs, where the precise theorem, bibliographic source, and extent of any Lean verification are documented. See also the [parallel-proof index](research/DUAL-SOLUTIONS.md) for earlier answers alongside project proofs, the [literature-only index](solved/previous/README.md) for answers without a project proof, and [Lean and mathlib](https://leanprover-community.github.io/) for the formal tools and their contributors.
+A published theorem, an earlier answer, and a project reconstruction are different contributions. I’ve linked each credit to the relevant proof, where I document the source, how I used it, and what was verified in Lean. I also thank the [Lean and mathlib contributors](https://leanprover-community.github.io/) for the tools I use to verify proofs. See the [parallel-proof index](research/DUAL-SOLUTIONS.md) for earlier answers alongside project proofs, the [literature-only index](solved/previous/README.md) for answers without a project proof.
 
 ## General and set-theoretic topology
 
-| Authors | What the project uses or credits | Solutions |
+| Authors | What I used or credit | Solutions |
 |---|---|---|
-| Bennett, Byerly and Lutzer | Earlier cozero characterization of cleavability; the project gives an order criterion. | [P4](solved/P4/README.md) |
+| Bennett, Byerly and Lutzer | Earlier cozero characterization of cleavability; I give an order criterion. | [P4](solved/P4/README.md) |
 | Gary Gruenhage | Published monotone-covering theorem and the construction from a Souslin tree used in the reconstruction. | [P10–P14](solved/derived/RelationalCertificates/MonotoneCovering.md), [P22](solved/P22/README.md) |
 | Bennett and Lutzer | Published ingredients for the off-diagonal rectangle covering argument. | [P20](solved/P20/README.md) |
 | Felix Hausdorff | Classical decomposition of scattered countable linear orders. | [P28](solved/P28/README.md) |
 | Stevo Todorčević | Existence results used in the Countryman/Souslin argument. | [P30](solved/P30/README.md) |
-| Matthias Schröder | Published nonregular function-space example; the project verifies its transfer. | [P54–P55](solved/P54-P55/README.md) |
+| Matthias Schröder | Published nonregular function-space example; I verify its transfer. | [P54–P55](solved/P54-P55/README.md) |
 | Szymon Dolecki and Frédéric Mynard | Arens-contour example, compact family and row argument used to obtain the two-valued Isbell counterexample. | [m59–m60](solved/m60/README.md) |
-| Martín Escardó, Jimmie Lawson and Alex Simpson; Francis Jordan | Published discrete-target witness and range-universal classification; the project uses a retract transfer and records the prior classification separately. Jordan is also credited for the earlier harmonic-space result. | [P65–P67](solved/P65-P67/README.md), [P71](solved/P71/README.md) |
+| Martín Escardó, Jimmie Lawson and Alex Simpson; Francis Jordan | Published discrete-target witness and range-universal classification; I use a retract transfer and record the prior classification separately. Jordan is also credited for the earlier harmonic-space result. | [P65–P67](solved/P65-P67/README.md), [P71](solved/P71/README.md) |
 | [Haruto Ohta and Kaori Yamazaki](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | Published implication from Q8 to Q10, used to transfer the extension theorem. | [m116–m118](solved/m116/README.md) |
 | Antonio Avilés and M. Krupski | Baire-category avoidance of projected boundaries and the Rosenthal compactum used in the finite-quotient counterexample. | [m129](solved/m129/README.md), [m141](solved/m141/README.md), [m142](solved/m142/README.md) |
 | Kazimierz Kuratowski | Countable partial-graph decomposition behind the split-square construction. | [m130](solved/m130/README.md) |
@@ -31,7 +31,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 
 ## Continua, dynamics and geometry
 
-| Authors | What the project uses or credits | Solutions |
+| Authors | What I used or credit | Solutions |
 |---|---|---|
 | Bronisław Knaster | Bucket-handle continuum used as the base example. | [m532](solved/m532/README.md) |
 | H. R. Morton; Patricia Pellicer-Covarrubias | Symmetric products of the circle; published hyperspace recovery for finite graphs. | [m621](solved/m621/README.md), [m622](solved/m622/README.md), [m623](solved/m623/README.md) |
@@ -39,7 +39,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | Bruno Duchesne, Nicolas Monod and Phillip Wesolek | Branch-order reconstruction antecedents for the countable dendrite classification. | [m691](solved/m691/README.md), [m692](solved/m692/README.md) |
 | Charatonik and collaborators; Charatonik and Krupski; Gordon Whyburn | Dendroid retractions and means; light-map and pointed arc-lifting inputs. See the manuscripts for the individual sources and author spellings. | [Dendroid manuscripts](research/FiniteTables/Dendroids.md), [m693–m694](research/ArcLifting/README.md) |
 | Peter Collas and David Klein; Tao Li and Xiangdong Ye | Classical interval dynamics and the published theorem for chain recurrence on trees. | [m699–m701](research/CantorOrbits/README.md) |
-| Verónica Martínez-de-la-Vega and Christopher Mouron | Published infinite-branch direction; the project gives the finite-skeleton proof separately. | [m704–m705](research/BranchSkeleton/README.md) |
+| Verónica Martínez-de-la-Vega and Christopher Mouron | Published infinite-branch direction; I give the finite-skeleton proof separately. | [m704–m705](research/BranchSkeleton/README.md) |
 | Jack Goodykoontz; Sam Nadler and L. E. Ward | Smooth-fan and selection antecedents. | [Dendroid manuscripts](research/FiniteTables/Dendroids.md) |
 | Janusz Nikiel and Edward Tymchatyn; Jozef Bobok, P. Marciňa, Pavel Pyrih and B. Vejnar | Published endpoint and shore-set examples credited alongside the labelled reconstructions. | [m747, m750](research/LabelledFolds/README.md) |
 | Pavel Pyrih and Benjamin Vejnar; Jan P. Boroński | Published half-homogeneous indecomposable circle-like continuum and independent answer. | [m756](solved/m756/README.md) |
@@ -47,15 +47,15 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | Edward Effros; Janusz Prajs and Keith Whittington | Small-homeomorphism theorem and the theory of ample subcontinua. | [m802](solved/m802/README.md) |
 | K. A. Mihailova | Nonseparability result for a subgroup of a product of free groups used in an alternative action argument. | [m1042](solved/m1042/README.md) |
 | Marston Morse and Gustav Hedlund; Lorenzo Sadun and Robert F. Williams; Alex Clark and Lorenzo Sadun; Marcy Barge, Johannes Kellendonk and Scott Schmieding; John Hunton and James J. Walton | Sturmian coding, tiling-space and torus-bundle constructions, fibration and eigenvalue antecedents. The specific input is stated in each proof. | [m1056](solved/m1056/README.md), [m1057](solved/m1057/README.md), [m1059](solved/m1059/README.md), [m1060](solved/m1060/README.md) |
-| J.-Y. Lee and Boris Solomyak | Expansion-spectrum and rigidity comparison, not an input establishing the project’s criterion. | [m1066](solved/m1066/README.md) |
+| J.-Y. Lee and Boris Solomyak | Expansion-spectrum and rigidity comparison, not an input establishing my criterion. | [m1066](solved/m1066/README.md) |
 | Juan Souto and Matthew Stover | Existence of a Cantor set with hyperbolic complement. | [m1451](solved/m1451/README.md) |
 | Jussi Väisälä; T. B. Rushing; Olga Frolkina; Dennis Garity, Dušan Repovš and David Wright; Alastair Fletcher, Daniel Stoertz and Vyron Vellis; Matjaž Željko | Ambient dimension realization, wild/tame dimension bounds, and published rigid or prescribed-genus Cantor examples. | [m1452–m1456](solved/m1452/README.md) |
 | Taras Banakh, Vitalij Fedorchuk, Janusz Nikiel and Murat Tuncali | Published metrization of Suslinian continua under SH. | [m1523](solved/m1523/README.md) |
-| Luis Hernández-Corbato and Francisco R. Ruiz del Portal | Published classification of fixed-point index sequences, distinguished from the project’s direct example. | [m1597](solved/m1597/README.md) |
+| Luis Hernández-Corbato and Francisco R. Ruiz del Portal | Published classification of fixed-point index sequences, distinguished from my direct example. | [m1597](solved/m1597/README.md) |
 
 ## Function spaces, algebra and covering properties
 
-| Authors | What the project uses or credits | Solutions |
+| Authors | What I used or credit | Solutions |
 |---|---|---|
 | Volodymyr Mykhaylyuk and Roman Pol | Published separately continuous counterexample to joint continuity. | [m1141](solved/m1141/README.md) |
 | Frigyes Riesz and Alexandre Grothendieck | Representation and weak compactness criteria underlying the measure argument. | [m1155](solved/m1155/README.md) |
@@ -74,12 +74,12 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | Paul Gartside and Evgenii Reznichenko; Fritz Rothberger | Polish function-space characterizations and λ-set ingredients. | [m1566](solved/m1566/README.md), [m1567](solved/m1567/README.md) |
 | Shou Lin, Kedian Li and Ying Ge | Published network/mapping result credited by the written transfer. | [m1583](solved/m1583/README.md) |
 | Takemi Mizokami | Metrization from a σ-CF base. | [m1593](solved/m1593/README.md) |
-| Tal Orenshtein and Boaz Tsaban | Published linear σ-additivity result; the project gives a different closed-layer argument. | [m234](solved/m234/README.md), [m235](solved/m235/README.md) |
+| Tal Orenshtein and Boaz Tsaban | Published linear σ-additivity result; I give a different closed-layer argument. | [m234](solved/m234/README.md), [m235](solved/m235/README.md) |
 | T. Weiss and the authors identified in the additivity manuscript | Published coding and cover-to-additivity inputs for the real-line/Cantor transfers. | [m308–m311](solved/m308-m311/README.md) |
 
 ## Proof-by-proof sources
 
-This index covers all 189 numbered project entries at the time of this review. It links to the original attribution notes, including for proofs that use only standard facts or other project lemmas. Omission from the summary table does not imply priority or absence of earlier work. For new solutions, record the method’s author, source, and role in the solution before adding its credit here.
+I’ve indexed all 189 numbered entries as of this review. I link to each proof’s attribution notes, including for proofs that use only standard facts or lemmas already established in this repository. Omission from the summary table does not imply priority or absence of earlier work. For new solutions, record the method’s author, source, and role in the solution before adding its credit here.
 
 [m3 (P4)](solved/P4/README.md) · [m4 (P5)](solved/P5/README.md) · [m5 (P6)](solved/P6/README.md) · [m9 (P10)](solved/P10/README.md) · [m10 (P11)](solved/P11/README.md) · [m11 (P12)](solved/P12/README.md) · [m13 (P14)](solved/P14/README.md) · [m17 (P18)](solved/P18/README.md) · [m18 (P19)](solved/P19/README.md) · [m19 (P20)](solved/P20/README.md) · [m21 (P22)](solved/P22/README.md) · [m22 (P23)](solved/P23/README.md)
 
