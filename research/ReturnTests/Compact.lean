@@ -1,5 +1,10 @@
 import Mathlib
 open Set Filter Topology
+theorem passClosedTest {X : Type*} [MetricSpace X] {S : Set X} (hs : IsClosed S)
+    {u : ℕ → X} {x : X} (h : Tendsto u atTop (𝓝 x)) (he : ∀ᶠ n in atTop, u n ∈ S) :
+    x ∈ S := by
+  exact IsClosed.mem_of_frequently_of_tendsto hs (Eventually.frequently he) h
+#print axioms passClosedTest
 
 theorem recoverParameter {X : Type*} [MetricSpace X] {K : Set X}
     (hc : IsCompact K) (C : ℕ → Set X) (closed : ∀ i, IsClosed (C i))
@@ -7,14 +12,14 @@ theorem recoverParameter {X : Type*} [MetricSpace X] {K : Set X}
     ∃ x ∈ K, ∀ i, x ∈ C i := by
   choose u hu ht using tests
   obtain ⟨x, hx, φ, hφ, hlim⟩ := hc.tendsto_subseq hu
-  refine ⟨x, hx, fun i => (closed i).mem_of_tendsto hlim ?_⟩
+  refine ⟨x, hx, fun i => passClosedTest (closed i) hlim ?_⟩
   filter_upwards [eventually_ge_atTop i] with n hn
   exact ht (φ n) i (hn.trans (hφ.id_le n))
 
 #print axioms recoverParameter
 
 -- The coefficient in degree q of a twisted commutation relation.
-theorem detectPhase {X G : Type*} [AddCommGroup G] (act : G → X → X)
+theorem detectPhase {X G : Type*} [AddCommGroup G] [DecidableEq G] (act : G → X → X)
     (f : X → ℂ) (χ : G → ℂ) :
     (∀ q : G, ∀ g : G, ∀ x : X,
       (if g - q = 0 then f (act q x) else 0) =
