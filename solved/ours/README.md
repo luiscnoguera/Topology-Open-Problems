@@ -119,6 +119,8 @@
 | [m732](../m732/README.md) | Ch. 35 Problem 38. The same clique criterion for smooth dendroids, without internality or associativity. |
 | [m735](../m735/README.md) | Ch. 35 Problem 40. Selectible dendroids characterized by controlled vertex choices on proximity-connected subsets. |
 | [m736](../m736/README.md) | Ch. 35 Problem 40. Fan case of the internal finite selection criterion. |
+| [m747](../m747/README.md) | Affirmative in ZFC: a closed folded interval-label quotient has a non-Borel endpoint transversal; saturated cuts verify hereditary unicoherence. Nikiel–Tymchatyn (1991), Example 5, credited. Complete written reconstruction; four shared Lean kernels and independent detector replay. | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279); written topology and descriptive-set theory. |
+| [m750](../m750/README.md) | Negative in ZFC: alternating vanishing folds over dense label sets give disjoint closed shore subsets whose union is not shore. Bobok–Marciňa–Pyrih–Vejnar (2014), Example 14, credited. Complete written reconstruction; shared audited cut kernels. | [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279); written quotient and shore arguments. |
 | [m751](../m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
 | [m753](../m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
 | [m754](../m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |

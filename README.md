@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 174 project resolutions, 70 external-only decisions, and 1,369 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 176 project resolutions, 70 external-only decisions, and 1,367 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -133,6 +133,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m732](solved/m732/README.md) | Ch. 35 Problem 38. The same clique criterion for smooth dendroids, without internality or associativity. |
 | [m735](solved/m735/README.md) | Ch. 35 Problem 40. Selectible dendroids characterized by controlled vertex choices on proximity-connected subsets. |
 | [m736](solved/m736/README.md) | Ch. 35 Problem 40. Fan case of the internal finite selection criterion. |
+| [m747](solved/m747/README.md) | Ch. 35 Problem 49. Affirmative in ZFC: a labelled interval quotient with a non-Borel endpoint set. Nikiel–Tymchatyn (1991) credited; saturated-cut reconstruction. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279). |
+| [m750](solved/m750/README.md) | Ch. 35 Problem 51. Negative in ZFC: two disjoint closed shore sets with nonshore union by alternating folds. Bobok–Marciňa–Pyrih–Vejnar (2014) credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279). |
 | [m751](solved/m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
 | [m753](solved/m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
 | [m754](solved/m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |
