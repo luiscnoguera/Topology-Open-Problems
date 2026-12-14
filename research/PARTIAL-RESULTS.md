@@ -172,3 +172,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ### Chapter 46 Q14–15
 
 [Pure discrete spectrum and remaining source checks](ReturnTests/Pisot.md).
+
+## Separated observations — Chapter 32
+
+- [m614, m622, m623: complete answers and scope boundaries](SeparatedObservations/README.md). The m614 chart does not establish the converse in m607 (the published product result has its own range restrictions); the other two answers share the marked-point estimate. No m607, m605, m613 closure recorded by this pass.

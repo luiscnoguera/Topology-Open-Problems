@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,377 numbered items retained out of 1,613**. Removed 166 recorded project items and 70 recorded externally answered items without double counting.
+**1,374 numbered items retained out of 1,613**. Removed 169 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -45,7 +45,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [29. The Scarborough–Stone problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259) | 2 | m506–m507 |
 | [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 23 | m508–m514, m516–m521, m523–m531, m533 |
 | [31. An update on the elusive fixed-point property](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=275) | 38 | m534–m571 |
-| [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 53 | m572–m624 |
+| [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 50 | m572–m613, m615–m621, m624 |
 | [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 22 | m625–m646 |
 | [34. Indecomposable continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=315) | 39 | m647–m652, m654–m656, m658–m687 |
 | [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 53 | m688–m708, m710–m715, m717–m720, m724, m727–m731, m733–m734, m737–m750 |
