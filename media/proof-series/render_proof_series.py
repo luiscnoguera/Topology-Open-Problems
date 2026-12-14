@@ -258,7 +258,86 @@ def m1593(t):
               "Local finiteness of trace types passes to interiors. Mizokami’s criterion gives a metric.")
     return s.im
 
-EPISODES={"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
+def p62(t):
+    s=Scene("P62","CONSONANCE DETECTORS",t,42)
+    if t<12:
+        s.head("Encode an open set with two points")
+        s.box((126,199,697,529),GREY)
+        s.d.ellipse((199,236,566,485),fill="#15384b",outline=COL[0],width=3)
+        s.text(383,356,"U",49,COL[0]);s.text(645,495,"X",27,GREY)
+        s.dot(998,266,15,COL[0]);s.dot(998,457,15,COL[1])
+        s.text(1047,266,"p",35,COL[0]);s.text(1047,457,"q",35,COL[1])
+        s.arrow((449,313),(968,266),COL[0],4)
+        if t>2:s.arrow((587,459),(968,457),COL[1],4)
+        s.cap("In the Sierpiński pair, an open can contain p without q, never q without p.",
+              "Send U to p and its complement to q. The indicator fᵤ is continuous.")
+    elif t<27:
+        s.head("Compress finitely many tests into one compact")
+        s.d.ellipse((199,190,1080,506),fill="#122e3b",outline=COL[0],width=3)
+        s.text(646,220,"U",32,COL[0])
+        for i,(x,y) in enumerate([(410,338),(640,397),(864,327)]):
+            if t-12>i*1.8:
+                s.box((x-89,y-42,x+89,y+42),COL[i],"#081216")
+                s.text(x,y,("K₁","K₂","K₃")[i],31,COL[i])
+        if t>19:
+            s.line((399,466),(878,466),GREY,2)
+            s.text(640,553,"K = union of the compact sets tested on the p side",26)
+        s.cap("If Isbell equals compact-open, a finite compact-open test fits inside the Isbell test at fᵤ.",
+              "Tests that distinguish p from q force their compact sets to lie inside U.")
+    else:
+        s.head("Every open enlargement passes the test")
+        for i,(xy,c) in enumerate([((139,171,914,528),COL[2]),((291,211,1002,497),COL[0]),((505,300,775,418),COL[1])]):
+            s.d.ellipse(xy,fill=("#211c35",None,"#31271f")[i],outline=c,width=3)
+        s.text(641,361,"K",48,COL[1]);s.text(880,262,"U",32,COL[0]);s.text(255,275,"V",28,COL[2])
+        s.text(640,560,"K ⊆ V  ⇒  fᵥ passes  ⇒  V belongs to the compact family",26)
+        s.cap("The same compact K works for every open V containing it.",
+              "That is consonance. Without a strict pair, the anchored counterexample in P63 defeats detection.")
+    return s.im
+
+def p63(t):
+    s=Scene("P63","ALEXANDROV TARGETS",t,44)
+    if t<14:
+        s.head("An open projection with no compact lift")
+        for i,x in enumerate(range(263,1030,125)):
+            s.line((x,265),(x,471),GREY,2)
+            for j in range(5):
+                if j<min(5,1+int(t*.85)):s.dot(x,274+40*j,6,COL[0] if i%2==0 else COL[2])
+            s.dot(x,509,8,WHITE)
+        s.text(640,209,"One uncountable fiber per Cantor label",28)
+        s.text(640,554,"Open projection onto Cantor space",26)
+        s.cap("Basic rectangles allow countably many second coordinates to be omitted.",
+              "Every countable set is closed, so an infinite compact would contain an infinite closed discrete set.")
+    elif t<24:
+        s.head("The compact-family test cannot have a generator")
+        s.line((185,505),(1095,505),GREY,3)
+        for i,x in enumerate(range(235,1100,117)):s.dot(x,505,8,COL[2])
+        for x,y in [(352,332),(585,271),(819,389)]:
+            s.dot(x,y,14,COL[1]);s.arrow((x,y+21),(x,490),COL[1])
+        s.text(640,211,"The compact family: opens meeting every fiber",28)
+        s.cap("The Cantor base is compact, so finitely many open images suffice.",
+              "A compact generator would have to meet every fiber. A finite set cannot.")
+    elif t<36:
+        s.head("Add one point that forces all values to agree")
+        s.box((199,226,656,513),COL[0],"#112431");s.text(427,354,"X",53,COL[0])
+        s.dot(741,354,16,COL[1]);s.text(741,403,"b",31,COL[1])
+        s.box((149,192,788,549),GREY)
+        end=1008
+        s.dot(end,297,15,COL[2]);s.dot(end,465,15,GREY)
+        s.arrow((762,354),(end-20,305),COL[1],4)
+        s.arrow((526,328),(end-20,297),COL[0],4)
+        s.text(1101,223,"Discrete target",20,GREY)
+        s.cap("X stays open, so Y = X ∪ {b} is still nonconsonant.",
+              "The only open neighborhood of b is Y: continuity into a discrete target forces a constant map.")
+    else:
+        s.head("One point already determines every open test")
+        s.box((136,244,536,475),COL[0],"#13252f");s.text(336,345,"Isbell",37);s.text(336,405,"test the open preimage",22)
+        s.box((744,244,1144,475),COL[1],"#302115");s.text(944,345,"Compact-open",37);s.text(944,405,"test the singleton {b}",22)
+        s.text(640,355,"=",44,COL[2])
+        s.cap("Every nontrivial Isbell test is the compact-open test at b.",
+              "The discrete target is Alexandrov, yet equality does not force consonance.")
+    return s.im
+
+EPISODES={"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)

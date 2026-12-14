@@ -8,6 +8,8 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 
 - [m117, extending continuous functions](m117-visual-proof.mp4): frozen coordinates, a weighted error budget, and uniform corrections.
 - [m1593, sigma-CF quasi-bases](m1593-visual-proof.mp4): finite compact traces yield a single convergent diagonal and eventually an open base.
+- [P62, Sierpiński detection](P62-visual-proof.mp4): an indicator turns finitely many tests into a compact generator.
+- [P63, an Alexandrov counterexample](P63-visual-proof.mp4): a single added point makes open-preimage tests unable to detect nonconsonance.
 
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
