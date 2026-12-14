@@ -1,5 +1,7 @@
 # m130 — finite LΣ rank does not multiply for linearly ordered spaces
 
+[Watch the m130 visual proof: Why exact finite rank does not multiply](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6b9edda012d25db795d136a80f376f60148514e3/media/proof-series/m130-visual-proof.mp4)
+
 **Complete written negative answer in ZFC; five Lean kernel declarations audited.** Chapter 6, Problem 2, draft p.48, marginal m130, printed 133. [Draft PDF page 58](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=58). The question asks whether a linearly ordered LΣ(n)-space always has square in exact rank LΣ(n²). We construct a compact LOTS of exact rank 3 whose square belongs to LΣ(≤7). No CH, and no claim of priority.
 
 ## 1. The space and its exact rank
