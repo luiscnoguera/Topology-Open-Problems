@@ -27,4 +27,5 @@ jobs:
         run: |
           set -o pipefail
           lake env lean -DwarningAsError=true research/CutCapture/CutCore.lean 2>&1 | tee /tmp/cut.log
+          lake env lean -DwarningAsError=true research/CutCapture/MarginalCore.lean 2>&1 | tee -a /tmp/cut.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/cut.log
