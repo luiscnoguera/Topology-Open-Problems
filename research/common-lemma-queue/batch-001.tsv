@@ -1,0 +1,25 @@
+marginal	chapter	draft_question	pdf_page_one_based	read_status	status	obligation_or_note
+m1	1	Q1	13	draft visually checked	pista sin reducción	Maurice consistency; special Baire reduction in literature, no independent shared target established
+m2	1	Q2	13	draft visually checked	pista sin reducción	Shi transfer from sigma-closed-discrete dense set; verify exact cardinal consistency scope before assigning m1 dependency
+m6	1	Q6 general	14	draft visually checked	sin puente encontrado	compact cleavability; scattered nontrivial fibers result only restricted
+m7	1	Q6 zero-dimensional	14	draft visually checked	sin puente encontrado	restriction of m6; no independent common construction
+m8	1	Q7	14	draft visually checked	pista sin reducción	embedding into homogeneous LOTS stronger than orderability; restricted literature
+m20	1	Q13 first	15	draft visually checked	pista sin reducción	CCC/Lindelof partial cases; no transfer to general LOTS
+m24	1	Q16	15	draft visually checked	pista sin reducción	P25 finite walks; paused; elementary submodels proof required
+m32	2	Q1	19	draft visually checked	sin puente encontrado	conditional affirmative under b=c not unconditional
+m33	2	Q2	19	draft visually checked	pista sin reducción	skeletal compactification sufficient; split quotient and dense pullback counterexamples
+m35	2	Q4(1)	20	draft visually checked	pista sin reducción	normal star-Lindelof extent; consistent separable example not ZFC
+m36	2	Q4(2)	20	draft visually checked	sin puente encontrado	attainment of continuum not supremum; separable Jones obstruction
+m37	2	Q5 Tychonoff	20	draft visually checked	pista sin reducción	RelativeStar compact carrier equivalence; no classification yet
+m38	2	Q5 normal	20	draft visually checked	pista sin reducción	slice extension fails to ensure normality; no general classification
+m39	2	Q6 extent bound	20	draft visually checked	pista sin reducción	normal star-Lindelof upper bound applies; exact sharp bound not recovered
+m40	2	Q6 ZFC existence	20	draft visually checked	pista sin reducción	consistent Psi example; no ZFC witness
+m41	2	Q7	20	draft visually checked	pista sin reducción	strict 3 vs 5/2 constructed; remaining levels not established
+m42	2	Q8	21	draft visually checked	pista sin reducción	(a)-Dowker existence; countable paracompactness obstruction
+m43	2	Q9 general	21	draft visually checked	reducido a un lema	CL-001; written deduction; positive consistency route; detector pending
+m44	2	Q9 separable	21	draft visually checked	reducido a un lema	CL-001; written deduction; positive consistency route; detector pending
+m45	2	Q10 general	21	draft visually checked	reducido a un lema	CL-001; written deduction; positive consistency route; detector pending
+m46	2	Q10 first-countable CCC	21	draft visually checked	reducido a un lema	CL-001; written deduction; positive consistency route; detector pending
+m47	2	Q11	22	draft visually checked	pista sin reducción	normal/countably paracompact Psi implication; literature partial; no general bridge
+m49	2	Q13 (a)	22	draft visually checked	pista sin reducción	product X x beta X; known compact case; no full criterion
+m50	2	Q13 acc	22	draft visually checked	pista sin reducción	acc implies (a), not general characterization; omega1 obstruction
