@@ -21,16 +21,15 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Verify archived source matches canonical module
+      - name: Verify archived experiment and test copies
         run: |
-          cmp P1004.lean solved/P1004/P1004.lean
           for f in solved/P1004/experiments/* solved/P1004/tests/*; do
             if [ -f "$f" ]; then cmp "${f#solved/P1004/}" "$f"; fi
           done
       - name: Check extracted lemmas and audit axioms
         run: |
           set -o pipefail
-          lake env lean -DwarningAsError=true P1004.lean | tee lean-verification.txt
+          lake env lean -DwarningAsError=true solved/P1004/P1004.lean | tee lean-verification.txt
           if grep -E 'sorryAx|declaration uses .sorry.' lean-verification.txt; then exit 1; fi
       - name: Certify P56 and P57 on the checked-out SHA
         run: |

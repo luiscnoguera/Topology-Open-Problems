@@ -30,10 +30,10 @@ Consequently F(xi)=(xi+1)*xi+xi suffices. All operations are ordinal. Swapping f
 
 ## Formal certificate
 
-- [Archived Lean source](P1004.lean) is byte-for-byte identical to the [canonical importable module](../../P1004.lean). Git blob: 6b4f0ad3e25979218cdfa5a2e00c8e81b2994953.
+- [Canonical Lean module](P1004.lean). Git blob: 6b4f0ad3e25979218cdfa5a2e00c8e81b2994953. The Lake target remains `P1004`.
 - [Definition crosswalk and reproduction](verification.md).
 - Main CI audited 21 theorems including P1004_original, P1004_positive and P1004_uniform. All reported only propext, Classical.choice and Quot.sound, without sorryAx. The auxiliary finite regression suites passed (381116 strict transitions in the largest audit).
-- Reproduce from repository root: lake update; lake exe cache get; lake env lean -DwarningAsError=true P1004.lean. CI checks that the archived copy matches the canonical file.
+- Reproduce from repository root: lake update; lake exe cache get; lake env lean -DwarningAsError=true solved/P1004/P1004.lean.
 
 ## Transfer and scientific limits
 

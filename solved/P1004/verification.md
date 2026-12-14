@@ -31,7 +31,7 @@ Use Lean and mathlib pinned by lean-toolchain and lakefile.toml:
 ```sh
 lake update
 lake exe cache get
-lake env lean -DwarningAsError=true P1004.lean
+lake env lean -DwarningAsError=true solved/P1004/P1004.lean
 python -m unittest discover -s tests -v
 python experiments/test_block_rank.py
 node experiments/block-rank-audit.js
