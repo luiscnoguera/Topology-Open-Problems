@@ -201,3 +201,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## m703 — Near-homeomorphisms for finite branch sets
 
 [Written proof](MarkedBlocks/README.md#m703-partial--all-dendrites-with-finitely-many-ramification-points), reusing the finite skeleton from m704/m705: match the finitely many large target arms, biject the remaining small arms, and interpolate the monotone restrictions into strict interval homeomorphisms. Includes infinite valences. Full classification (infinite branch sets) remains unresolved here. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49336672419) checks the interpolation and compatible-coordinate kernels, not the whole topology.
+
+## Arc-dense skeleton matching: m703 and m702
+
+[Section 7](ArcDenseSkeleton/README.md#7-m703-a-further-partial-result-for-dense-branch-sets) proves the finite-mark approximation equivalence for a monotone surjection of a dendrite with dense branch points. It does not construct those automorphisms for arbitrary f. Finite-branch case remains in MarkedBlocks. m702 dense-branch subclass follows from the known Ważewski classification and finite-mark extension theorem; nondense branch set requires further classification. m691/m692 are complete separate structural answers.
