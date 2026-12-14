@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 130 project resolutions, 70 external-only decisions, and 1,413 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 149 project resolutions, 70 external-only decisions, and 1,394 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -101,6 +101,25 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1056](solved/m1056/README.md) | Ch. 46 Q3. Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006). |
 | [m1057](solved/m1057/README.md) | Ch. 46 Q4. Negative in ZFC: a large multiple of a Penrose Kronecker factor plus a circle map representing a non-eigenfunction cohomology class gives a torus bundle not homotopic to any Kronecker factor. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m1058](solved/m1058/README.md) | Ch. 46 Q5. Negative in ZFC: the same Penrose torus bundle has totally disconnected fibers and the original tiling flow has pure point discrete spectrum. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
+| [m709](solved/m709/README.md) | Ch. 35 Problem 20. Contractions characterized by finite distance graphs with two prescribed boundary layers. |
+| [m716](solved/m716/README.md) | Ch. 35 Problem 26. Hereditary contractibility characterized by stacks over Cauchy sequences of connected samples. |
+| [m721](solved/m721/README.md) | Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints. |
+| [m722](solved/m722/README.md) | Ch. 35 Problem 30. Deformation retractions characterized by finite subset stacks with fixed singleton columns. |
+| [m723](solved/m723/README.md) | Ch. 35 Problem 31. Hyperspace retractions characterized by finite subset colorings with prescribed singleton values. |
+| [m725](solved/m725/README.md) | Ch. 35 Problem 33. Metric continua admitting a mean characterized by full cliques on unordered pairs. |
+| [m726](solved/m726/README.md) | Ch. 35 Problem 33. Dendroid case of the unordered-pair clique criterion, with unrestricted output vertices. |
+| [m732](solved/m732/README.md) | Ch. 35 Problem 38. The same clique criterion for smooth dendroids, without internality or associativity. |
+| [m735](solved/m735/README.md) | Ch. 35 Problem 40. Selectible dendroids characterized by controlled vertex choices on proximity-connected subsets. |
+| [m736](solved/m736/README.md) | Ch. 35 Problem 40. Fan case of the internal finite selection criterion. |
+| [m751](solved/m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
+| [m753](solved/m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
+| [m754](solved/m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |
+| [m758](solved/m758/README.md) | Ch. 36 Problem 3.18. Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction. |
+| [m763](solved/m763/README.md) | Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones. |
+| [m764](solved/m764/README.md) | Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits. |
+| [m771](solved/m771/README.md) | Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors. |
+| [m773](solved/m773/README.md) | Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests. |
+| [m774](solved/m774/README.md) | Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes. |
 | [m1059](solved/m1059/README.md) | Ch. 46 Q6. Negative in ZFC: a marked-block deformation destroys proximality via half-phase drift, even after independent shifts of representatives. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written counterexample. |
 | [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |
 | [m1066](solved/m1066/README.md) | Ch. 46 Q13. Integer near-return criterion for topological weak mixing without FLC. |

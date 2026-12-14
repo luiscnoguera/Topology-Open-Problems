@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 130 |
+| Project, including credited transfers and derived answers | 149 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,413
+| Not yet classified as resolved here | 1,394
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -120,3 +120,7 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163/README.md), [m1164](../solved/m1164/README.md). [m1168](../solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](../solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
 
 - Attribution follow-up: m234 and m235 now have direct project proofs with the prior published result credited. The earlier external classification is historical; both are counted in the project column only. Total distinct decisions unchanged.
+
+### Chapters 35–36
+
+The 19 newly registered marginal numbers cover 16 printed problems. The three double ranges are m725–726 (general and dendroid means), m735–736 (dendroids and fans) and m773–774 (two and arbitrary finite orbit counts). Each range shares an argument. Problem 38 separately asks about smooth dendroids.

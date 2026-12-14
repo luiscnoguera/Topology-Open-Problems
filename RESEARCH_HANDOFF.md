@@ -1001,3 +1001,12 @@ Literature decisions [m1162](solved/m1162/README.md), [m1163](solved/m1163/READM
 - [m1069](solved/m1069/README.md) Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation.
 
 [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49216717181) at b739d5b2766f9a38c411aa1d8172a6b7ac6ab282. Written proofs with Lean cores only. [Pisot scope check](research/ReturnTests/Pisot.md) remains uncounted.
+
+## Chapters 35–36 · Finite distance tests and geometric examples
+
+19 marginal entries in 16 printed problems. The pairs 725–726, 735–736 and 773–774 are printed ranges. The characterizations by nets quantify over all resolutions.
+
+
+[Shared proof](research/FiniteTables/README.md) · [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49218596440) at d6ba82d6ed52d22dc3150ce1a7bd59e6fb7035c8. These results use written topology. See each file for exact scope.
+
+See [chapter 35](research/FiniteTables/Dendroids.md) and [chapter 36](research/FiniteTables/Orbits.md). Do not infer m752 from the remainder criterion: transitivity under the full-revolution reversal hypothesis still needs proof. No transfer from the mean criterion to hyperspace retractions is assumed.

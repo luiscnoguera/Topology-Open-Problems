@@ -771,3 +771,29 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1069](solved/m1069/README.md) Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation.
 
 [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49216717181) at b739d5b2766f9a38c411aa1d8172a6b7ac6ab282. Written proofs with Lean cores only. [Pisot scope check](research/ReturnTests/Pisot.md) remains uncounted.
+
+## Chapters 35–36 · Finite distance tests and geometric examples
+
+19 marginal entries in 16 printed problems. The pairs 725–726, 735–736 and 773–774 are printed ranges. The characterizations by nets quantify over all resolutions.
+
+- [m709](solved/m709/README.md) Ch. 35 Problem 20. Contractions characterized by finite distance graphs with two prescribed boundary layers.
+- [m716](solved/m716/README.md) Ch. 35 Problem 26. Hereditary contractibility characterized by stacks over Cauchy sequences of connected samples.
+- [m721](solved/m721/README.md) Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints.
+- [m722](solved/m722/README.md) Ch. 35 Problem 30. Deformation retractions characterized by finite subset stacks with fixed singleton columns.
+- [m723](solved/m723/README.md) Ch. 35 Problem 31. Hyperspace retractions characterized by finite subset colorings with prescribed singleton values.
+- [m725](solved/m725/README.md) Ch. 35 Problem 33. Metric continua admitting a mean characterized by full cliques on unordered pairs.
+- [m726](solved/m726/README.md) Ch. 35 Problem 33. Dendroid case of the unordered-pair clique criterion, with unrestricted output vertices.
+- [m732](solved/m732/README.md) Ch. 35 Problem 38. The same clique criterion for smooth dendroids, without internality or associativity.
+- [m735](solved/m735/README.md) Ch. 35 Problem 40. Selectible dendroids characterized by controlled vertex choices on proximity-connected subsets.
+- [m736](solved/m736/README.md) Ch. 35 Problem 40. Fan case of the internal finite selection criterion.
+- [m751](solved/m751/README.md) Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching.
+- [m753](solved/m753/README.md) Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test.
+- [m754](solved/m754/README.md) Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets.
+- [m758](solved/m758/README.md) Ch. 36 Problem 3.18. Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction.
+- [m763](solved/m763/README.md) Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones.
+- [m764](solved/m764/README.md) Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits.
+- [m771](solved/m771/README.md) Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors.
+- [m773](solved/m773/README.md) Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests.
+- [m774](solved/m774/README.md) Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes.
+
+[Shared proof](research/FiniteTables/README.md) · [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49218596440) at d6ba82d6ed52d22dc3150ce1a7bd59e6fb7035c8. These results use written topology. See each file for exact scope.

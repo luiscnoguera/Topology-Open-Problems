@@ -87,6 +87,25 @@
 | [m1056](../m1056/README.md) | Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. | [Three audited declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006); written tiling and shape bridges. |
 | [m1057](../m1057/README.md) | Ch. 46 Q4. Negative in ZFC: a large multiple of a Penrose Kronecker factor plus a circle map representing a non-eigenfunction cohomology class gives a torus bundle not homotopic to any Kronecker factor. | [Four audited core declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992); written bundle and cohomology argument. |
 | [m1058](../m1058/README.md) | Ch. 46 Q5. Negative in ZFC: the same Penrose torus bundle has totally disconnected fibers and the original tiling flow has pure point discrete spectrum. | [Four audited core declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992); written bundle and cohomology argument. |
+| [m709](../m709/README.md) | Ch. 35 Problem 20. Contractions characterized by finite distance graphs with two prescribed boundary layers. |
+| [m716](../m716/README.md) | Ch. 35 Problem 26. Hereditary contractibility characterized by stacks over Cauchy sequences of connected samples. |
+| [m721](../m721/README.md) | Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints. |
+| [m722](../m722/README.md) | Ch. 35 Problem 30. Deformation retractions characterized by finite subset stacks with fixed singleton columns. |
+| [m723](../m723/README.md) | Ch. 35 Problem 31. Hyperspace retractions characterized by finite subset colorings with prescribed singleton values. |
+| [m725](../m725/README.md) | Ch. 35 Problem 33. Metric continua admitting a mean characterized by full cliques on unordered pairs. |
+| [m726](../m726/README.md) | Ch. 35 Problem 33. Dendroid case of the unordered-pair clique criterion, with unrestricted output vertices. |
+| [m732](../m732/README.md) | Ch. 35 Problem 38. The same clique criterion for smooth dendroids, without internality or associativity. |
+| [m735](../m735/README.md) | Ch. 35 Problem 40. Selectible dendroids characterized by controlled vertex choices on proximity-connected subsets. |
+| [m736](../m736/README.md) | Ch. 35 Problem 40. Fan case of the internal finite selection criterion. |
+| [m751](../m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
+| [m753](../m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
+| [m754](../m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |
+| [m758](../m758/README.md) | Ch. 36 Problem 3.18. Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction. |
+| [m763](../m763/README.md) | Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones. |
+| [m764](../m764/README.md) | Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits. |
+| [m771](../m771/README.md) | Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors. |
+| [m773](../m773/README.md) | Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests. |
+| [m774](../m774/README.md) | Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes. |
 | [m1059](../m1059/README.md) | Negative in ZFC: prescribed half-phase drift destroys proximality under a deformation of interval tiling hulls. | [Four audited declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written construction, not end-to-end Lean. |
 | [m1061](../m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |
 | [m1066](../m1066/README.md) | Ch. 46 Q13. Integer near-return criterion for topological weak mixing without FLC. |
