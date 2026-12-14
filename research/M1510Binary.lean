@@ -9,6 +9,7 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 def bit (b : Bool) : ℝ := if b then 1 else 0
 
+omit [TopologicalSpace Y] in
 /-- Finite bit realization in compact fibres gives simultaneous realization
 of every infinite binary pattern. -/
 theorem all_bits (f : X → Y) (u : ℕ → X → ℝ)
