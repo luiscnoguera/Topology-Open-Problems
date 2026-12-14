@@ -189,3 +189,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Cantor orbit witness: transfer boundaries
 
 [Common proof and candidate boundaries](CantorOrbits/README.md): m699 and m701 complete; m700 independent Li–Ye transfer. No extra third application of this witness established. m748/m749 still need open maps rather than merely closed quotient maps; m746 remaining fan clauses and m715 selection step unresolved in this pass.
+
+## Arc lifting and fibre separation: transfer boundaries
+
+[Proof and screening notes](ArcLifting/README.md). m693/m694 and m697 have complete written answers. m695/m698 require Wright's corrected monotone-preimage criterion; m696 semi-confluence does not imply the pointed arc-confluence hypothesis; m748/m749 demand open images, not sections. m690/m706 published L0 criterion not independently reconstructed. No further arc-lifting closure.
