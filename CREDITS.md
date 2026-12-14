@@ -36,6 +36,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | Bronisław Knaster | Bucket-handle continuum used as the base example. | [m532](solved/m532/README.md) |
 | H. R. Morton; Patricia Pellicer-Covarrubias | Symmetric products of the circle; published hyperspace recovery for finite graphs. | [m621](solved/m621/README.md), [m622](solved/m622/README.md), [m623](solved/m623/README.md) |
 | W. T. Ingram; Van C. Nall; William S. Mahavier | Related inverse-limit theory and the published stationary obstruction. | [m633](solved/m633/README.md), [m635](solved/m635/README.md) |
+| Robbie A. Beane; W. T. Ingram | Published Kelley theorem for permutation inverse limits (2008) and earlier partial cases; independent stabilized-grid proof. | [m634](solved/m634/README.md) |
 | Bruno Duchesne, Nicolas Monod and Phillip Wesolek | Branch-order reconstruction antecedents for the countable dendrite classification. | [m691](solved/m691/README.md), [m692](solved/m692/README.md) |
 | Charatonik and collaborators; Charatonik and Krupski; Gordon Whyburn | Dendroid retractions and means; light-map and pointed arc-lifting inputs. See the manuscripts for the individual sources and author spellings. | [Dendroid manuscripts](research/FiniteTables/Dendroids.md), [m693–m694](research/ArcLifting/README.md) |
 | Peter Collas and David Klein; Tao Li and Xiangdong Ye | Classical interval dynamics and the published theorem for chain recurrence on trees. | [m699–m701](research/CantorOrbits/README.md) |

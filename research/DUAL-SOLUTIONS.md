@@ -4,6 +4,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
+| m634 | [Stabilized Markov vertex component proof](../solved/m634/README.md). | Robbie A. Beane, [*Inverse limits of permutation maps*](https://scholarsmine.mst.edu/doctoral_dissertations/1885/), PhD dissertation (2008), Theorem 2.2 as reported in Ingram–Mahavier (2012), §3.8.2. |
 | m635 | [Fixed-prefix tail-slice reconstruction](PrefixRecovery/README.md#m635-negative-answer-by-stationary-tail-splicing). | Van C. Nall, *Inverse Limits with Set Valued Functions*, Houston J. Math. 37(4) (2011), 1323–1332, [author repository](https://scholarship.richmond.edu/mathcs-faculty-publications/13/); Ingram–Mahavier (2012), Theorem 186. |
 | m756 | [Atomic-fibre and marked-block reconstruction](MarkedBlocks/README.md). | P. Pyrih and B. Vejnar, *Half-homogeneous indecomposable circle-like continuum*, Topology Appl. 160 (2013), 56–58, DOI 10.1016/j.topol.2012.09.015; independent answer by J. P. Boroński, same volume, 59–62. |
 | m704–m705 | [Finite branch-skeleton reconstruction](BranchSkeleton/README.md), with published infinite direction. | Martínez-de-la-Vega and Mouron, *Monotone Classes of Dendrites*, Can. J. Math. 68 (2016), 675–697, Theorems 1.1 and 8.1, DOI 10.4153/CJM-2015-027-1. |
