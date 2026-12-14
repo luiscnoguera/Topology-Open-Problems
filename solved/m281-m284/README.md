@@ -1,4 +1,12 @@
 # Coordinate covers: Chapter 9, Problem 8.6 (m281–m284)
+
+**Visual proofs**
+
+- [m281: Omega to large](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d3a02555f15e9c0b8f3d2a1542a4bc9296204df/media/proof-series/m281-visual-proof.mp4)
+- [m282: Omega to omega](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d3a02555f15e9c0b8f3d2a1542a4bc9296204df/media/proof-series/m282-visual-proof.mp4)
+- [m283: Tau to tau: relative independence](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d3a02555f15e9c0b8f3d2a1542a4bc9296204df/media/proof-series/m283-visual-proof.mp4)
+- [m284: Tau to gamma](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d3a02555f15e9c0b8f3d2a1542a4bc9296204df/media/proof-series/m284-visual-proof.mp4)
+
 Research reconstruction, Luis Noguera project. Base c8248c347d3dc2232dfb1718294af45442b6bc24. The four IDs were absent from the base resolution ledger. Draft p.101 (PDF page 111) visually checked: https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf . Final edition p.101 (printed 290–293) indexed wording changes first two to open covers ; final screenshot unavailable. The draft's extracted text at lines 4514–4515 reads Split(B_T,B_T) with the marginal marker overprinted on the second B. This corrects the assembly crosswalk, which had read B_Lambda. The two target properties are equivalent. Reference: B. Tsaban, The combinatorics of splittability, APAL 129 (2004), 107–130, DOI 10.1016/j.apal.2003.03.001, https://u.cs.biu.ac.il/~tsaban/Pdf/PublishedBackUp/SplitBU.pdf . Visually checked pp.114,116,117,124–126.
 
 ## Ambient and coordinate construction
