@@ -731,3 +731,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 5 — m108
 
 - [m108](solved/m108/README.md): Negative under CH (Kulesza–Levy–Nyikos, 1991); affirmative in a forcing model obtained from a supercompact cardinal (Barman–Dow–Pichardo-Mendoza, 2011). Relative consistency in both directions, with the stronger hypothesis explicit. Literature-only.
+
+## Chapter 3 — nonregular two-valued Isbell topology
+
+- [m59](solved/m59/README.md): Negative in ZFC: the two-valued Isbell space on the Arens contour is not regular, by the finite-deletion and full-row closure obstruction. Dolecki–Mynard (2010), Theorem 3.6 and Example 3.7, credited for the contour, compact family and row-freeness antecedents. Direct project closure obstruction; no historical priority claim. Six Lean declarations include actual nonregularity of the clopen-code topology; identification with Isbell via countable-cover equivalence and indicator bijection proved in writing. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49209792940).
+- [m60](solved/m60/README.md): Negative in ZFC: the same Isbell space with a discrete two-point target is not Tychonoff. Dolecki–Mynard (2010), Theorem 3.6 and Example 3.7, credited for the contour, compact family and row-freeness antecedents. Direct project closure obstruction; no historical priority claim. Six Lean declarations include actual nonregularity of the clopen-code topology; identification with Isbell via countable-cover equivalence and indicator bijection proved in writing. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49209792940).

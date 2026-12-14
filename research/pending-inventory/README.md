@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,427 numbered items retained out of 1,613**. Removed 118 recorded project items and 68 recorded externally answered items without double counting.
+**1,425 numbered items retained out of 1,613**. Removed 120 recorded project items and 68 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -16,7 +16,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 |---|---:|---|
 | [1. Selected ordered space problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=13) | 7 | m1–m2, m6–m8, m20, m24 |
 | [2. Problems on star-covering properties](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19) | 17 | m32–m33, m35–m47, m49–m50 |
-| [3. Function space topologies](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=25) | 3 | m59–m60, m68 |
+| [3. Function space topologies](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=25) | 1 | m68 |
 | [4. Spaces and mappings: special networks](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=33) | 23 | m83–m99, m102–m107 |
 | [5. Extension problems of real-valued continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | 17 | m109–m115, m119–m128 |
 | [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 7 | m135–m138, m140, m145–m146 |

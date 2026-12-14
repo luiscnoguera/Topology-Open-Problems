@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 118 project resolutions, 68 external-only decisions, and 1,427 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 120 project resolutions, 68 external-only decisions, and 1,425 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -44,6 +44,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [P57](solved/P57/README.md) — universal test spaces | Exact characterization by rectangular FIP saturation and centered-filter witnesses. Both predicates, arbitrary fixed Y,Z; Lean book-level equivalence. [`P57_book`](solved/P56/P56P57Certificates.lean#L657). |
 | [P58 — classes closed under greatest splitting](solved/P58-P59/README.md) | Exact description by class intervals with a hitting condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 | [P59 — class membership and admissibility](solved/P58-P59/README.md) | Exact description by class intervals with an evaluation condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
+| [m59](solved/m59/README.md) | Ch. 3 Problem 7. Negative in ZFC: the two-valued Isbell space on the Arens contour is not regular, by the finite-deletion and full-row closure obstruction. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49209792940). |
+| [m60](solved/m60/README.md) | Ch. 3 Problem 7. Negative in ZFC: the same Isbell space with a discrete two-point target is not Tychonoff. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49209792940). |
 | [P62–P63 — consonance detectors](solved/P62-P63/README.md) | A characterization for domains with no separation assumptions |
 | [P65–P67](solved/P65-P67/README.md) | Negative via a common target ℕ ⊔ S and a target-retract proof using a published base counterexample. |
 | [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. [`familyCounterexample`](solved/P68/Detector.lean#L358). |
