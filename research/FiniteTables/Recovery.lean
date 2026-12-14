@@ -48,3 +48,29 @@ theorem twoOrbits {X : Type*} (R : X → X → Prop) (tag : X → Bool)
     cases hp : tag p <;> cases hq : tag q <;> cases hx : tag x <;> simp_all
 
 #print axioms twoOrbits
+
+-- A single root perturbation works for the whole finite tree.
+theorem treeControl {X I : Type*} [MetricSpace X]
+    (s : Finset I) (A B : I → Set X) (ε : ℝ)
+    (close : ∀ i ∈ s, ∀ a ∈ A i, ∃ b ∈ B i, dist a b < ε) :
+    ∀ a ∈ ⋃ i ∈ s, A i, ∃ b ∈ ⋃ i ∈ s, B i, dist a b < ε := by
+  intro a ha
+  obtain ⟨i, hi, hai⟩ := Set.mem_iUnion₂.mp ha
+  obtain ⟨b, hb, hd⟩ := close i hi a hai
+  exact ⟨b, Set.mem_iUnion₂.mpr ⟨i, hi, hb⟩, hd⟩
+
+#print axioms treeControl
+
+-- No open set in the endpoint plane inside a closed half-plane meets its diagonal.
+theorem endpointBarrier (U : Set (ℝ × ℝ)) (ho : IsOpen U)
+    (ord : ∀ p ∈ U, p.1 ≤ p.2) (x : ℝ) : (x,x) ∉ U := by
+  intro hx
+  obtain ⟨ε, he, hb⟩ := Metric.isOpen_iff.mp ho (x,x) hx
+  have h : (x + ε/2, x) ∈ Metric.ball (x,x) ε := by
+    rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff]
+    simp only [Real.dist_eq, add_sub_cancel_left, sub_self, abs_zero]
+    exact ⟨by rw [abs_of_pos (by positivity : 0 < ε/2)]; linarith, he⟩
+  have bad : x + ε/2 ≤ x := ord _ (hb h)
+  linarith
+
+#print axioms endpointBarrier
