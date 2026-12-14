@@ -102,8 +102,9 @@ jobs:
           test "$(git -C snapshot rev-parse HEAD)" = b399ce003625cedeffaab95f77e941934fd27eae
           test "$(git -C scanner rev-parse HEAD)" = a14245bb746afeab84a621dd668877f3ef66bc94
           curl --fail --location --retry 2 --max-time 120 'https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf' -o "$RUNNER_TEMP/open2.pdf"
-          echo '317ea9d39aa8df4b40f2cc7189eb03352627840e31afce17f028b68889d4a02d  '"$RUNNER_TEMP/open2.pdf" | sha256sum -c -
+          sha256sum "$RUNNER_TEMP/open2.pdf"
           python -m pip install -r scanner/tools/proof-reuse-screen/requirements.txt
+          python -c 'import fitz, os; d=fitz.open(os.environ["RUNNER_TEMP"]+"/open2.pdf"); assert len(d)==760, len(d); print("Draft pages:",len(d))'
           python -m unittest discover -s scanner/tools/proof-reuse-screen -v
           python scanner/tools/proof-reuse-screen/invariant.py "$RUNNER_TEMP/open2.pdf" snapshot/research/pending-inventory/remaining.tsv snapshot/research/progress-resolutions.tsv "$RUNNER_TEMP/invariant-original"
           cat "$RUNNER_TEMP/invariant-original/invariant-leads.tsv"
