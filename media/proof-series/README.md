@@ -13,6 +13,11 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m621, marked pairs on a circle](m621-visual-proof.mp4): deform the sum along its segment at fixed product.
 - [m1414, countable regular non-AM space](m1414-visual-proof.mp4): the nodec property prevents metrizable witnesses from reaching a new closure point.
 
+- [m59, Isbell regularity](m59-visual-proof.mp4): finite indicators converge to a full row outside a fixed neighborhood.
+- [m60, Isbell complete regularity](m60-visual-proof.mp4): the same closure obstruction also rules out the Tychonoff conclusion.
+- [m141, finite-valued upper semicontinuous maps](m141-visual-proof.mp4): identify endpoint variants, then use the inverse quotient as a three-valued multimap.
+- [m142, compact metrizable-valued upper semicontinuous maps](m142-visual-proof.mp4): the same inverse quotient has compact metrizable values.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
