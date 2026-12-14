@@ -1,0 +1,42 @@
+marginal	chapter	draft_question	pdf_page_one_based	read_status	status	obligation_or_note
+m68	3	Q11	29	draft visually checked	sin puente encontrado	Consonance versus complete metrizability; consistent examples not ZFC; no shared construction
+m83	4	Q3	35	draft visually checked	pista sin reducción	P84 address-presentation partial (paused); countable fibres not recovered
+m84	4	Q4	35	draft visually checked	pista sin reducción	Foged sigma-HCP characterization; point-countable network upgrade missing
+m85	4	Q5	36	draft visually checked	sin puente encontrado	Closed g-metrizable presentation; converse not obtained
+m86	4	Q6	36	draft visually checked	pista sin reducción	k-semistratifiable to sigma-CP k-network is opposite direction from CL-002
+m87	4	Q7	36	draft visually checked	pista sin reducción	Paracompact upgrade known sufficient; not supplied by hypotheses
+m88	4	Q8(1)	36	draft visually checked	pista sin reducción	No closed S_omega; sigma-locally finite restricted case; cannot assume
+m89	4	Q8(2)	36	draft visually checked	sin puente encontrado	Need sigma-CP weak base, not merely sigma-CP k-network
+m90	4	Q9	36	draft visually checked	pista sin reducción	Frechet compact trace theorem reused in CL-002, not full weak-base question
+m91	4	Q10	36	draft visually checked	pista sin reducción	P92 competing fibres compact-case partial; no exact selection
+m92	4	Q11	37	draft visually checked	pista sin reducción	CL-002 gives k-semistratification not g-metrizability; HCP stronger global route known false
+m93	4	Q12 meta-Lindelof	37	draft visually checked	reducido a un lema	CL-002: k-semistratification and cited Lin result
+m94	4	Q12 sigma-space	37	draft visually checked	reducido a un lema	CL-002: k-semistratification gives sigma-space
+m95	4	Q13 both clauses	37	draft visually checked	reducido a un lema	CL-002 via metrizable compact traces of weak base; both clauses
+m96	4	Q14(a)	38	draft visually checked	reducido a un lema	CL-003: every closed set G_delta
+m97	4	Q14(b)	38	draft visually checked	reducido a un lema	CL-003: singleton special case
+m98	4	Q14(c) subparacompact	38	draft visually checked	reducido a un lema	CL-003: sigma-discrete closed network refines any open cover
+m99	4	Q14(c) sigma-space	38	draft visually checked	reducido a un lema	CL-003: network is sigma-discrete
+m102	4	Q16(a),(b)	39	draft visually checked	pista sin reducción	Known closed or point-finite case; cannot count both from one restricted result
+m103	4	Q17(1),(2)	40	draft visually checked	pista sin reducción	Tanaka condition known with stronger compact-countable or cs-network assumptions
+m104	4	Q18(1)	41	draft visually checked	pista sin reducción	Property (*) gives 2^c bound not c; weaker clause only
+m105	4	Q18(2)	41	draft visually checked	pista sin reducción	Property (*) sufficient in symmetric case; no derivation from power
+m106	4	Q19(1)	41	draft visually checked	pista sin reducción	Countable determining closed metric cover; locally separable case known, product determination not automatic
+m107	4	Q19(2)	41	draft visually checked	pista sin reducción	Published cardinal axiom and cosmic-carrier subclasses; no exact general characterization
+m109	5	Q2	46	draft visually checked	pista sin reducción	Sorgenfrey square C* vs C; discrete obstruction; no exact bridge
+m110	5	Q3	46	draft visually checked	pista sin reducción	Michael product C* vs C; same type of discrete obstruction but no shared proof
+m111	5	Q4	46	draft visually checked	pista sin reducción	m116 anchored product argument only if one factor has appropriate infinite product structure
+m112	5	Q5	46	draft visually checked	pista sin reducción	General rectangles; m116 affirmative does not imply converse of Q5=>Q8
+m113	5	Q6	47	draft visually checked	pista sin reducción	Paracompact M-factor; special metric results do not establish general
+m114	5	Q7(i)	47	draft visually checked	pista sin reducción	U^omega to C* for stratifiable factor; no general bridge
+m115	5	Q7(ii)	47	draft visually checked	pista sin reducción	C* to U^omega for stratifiable factor; m116 restricted to countable nontrivial products
+m119	5	Q11	49	draft visually checked	pista sin reducción	Test class for M^gamma via AR extension; not obtained
+m120	5	Q12	50	draft visually checked	pista sin reducción	Test class for P^gamma(point-finite) via sigma-complete AR extension; no equivalence established
+m121	5	Q13	50	draft visually checked	sin puente encontrado	Internal pi_P characterization for all closed sets; no new exact criterion
+m122	5	Q14	50	draft visually checked	pista sin reducción	Dugundji operator would suffice; no existence under closed-image hypothesis
+m123	5	Q15	51	draft visually checked	pista sin reducción	Countable closed locally compact decomposition not automatically determining; no shared gluing proof
+m124	5	Q16	51	draft visually checked	pista sin reducción	Stratifiable positive case; paracompact sigma-space extension gap
+m125	5	Q17	52	draft visually checked	reducido a un lema	CL-004: pi_M implies countable LF; apply with P
+m126	5	Q18	52	draft visually checked	reducido a un lema	CL-004: pi_P implies pi_M and P
+m127	5	Q19	52	draft visually checked	reducido a un lema	CL-004: locally finite cozero supports; exact normalization
+m128	5	Q20	53	draft visually checked	pista sin reducción	CH negative printed, ZFC example remains; analytic/cozero separation gap
