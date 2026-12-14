@@ -1,5 +1,7 @@
 # m167 · An algebraic word criterion for absolute resolvability
 
+[Watch the visual proof: Absolute resolvability by finite words](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ba4c4a7435a142899a706da4aac1fd4ca6d93150/media/proof-series/m167-visual-proof.mp4)
+
 Luis Noguera · [Chapter 7 Q20, p. 54](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=64). Characterize algebraically the groups admitting two disjoint subsets simultaneously dense in every admissible group topology.
 
 The paragraph literally says every group topology. With the discrete topology admitted, **no nonempty group** qualifies. The substantive convention excludes the discrete topology, as in the adjoining discussion and the [group coloring literature](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v10i1r28/pdf/). We give an exact word criterion for all nondiscrete Hausdorff group topologies, and the modification for arbitrary nondiscrete group topologies. There is no commutativity or countability restriction.
