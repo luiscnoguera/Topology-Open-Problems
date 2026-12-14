@@ -754,3 +754,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 47 — m1076
 
 - [m1076](solved/m1076/README.md): Complete classification by Devaney–Pilgrim (2009): equal escape-time Sierpinski holes are conjugate on Julia sets exactly when their centers differ by a squared (n−1)st root of unity or its composition with complex conjugation. Published answer, no project novelty claimed.
+
+## Chapter 46 — m1056
+
+- [m1056](solved/m1056/README.md): Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. Barge–Williams and Hunton–Walton credited for the one-dimensional shape and product tiling antecedents. Project finite-dimensional construction and shape verification. Three audited Lean declarations; written geometric, measure-theoretic and shape-theoretic bridges. Parsed author manuscript checked; screenshot endpoints unavailable. No historical priority assertion. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006).
