@@ -8,7 +8,7 @@ theorem preserveDegreeResidue {K : Type*} [Field K] (a b : K) (hb : b ≠ 0) :
 
 theorem phaseMismatch {K : Type*} [Field K] (r s : K) (h0 : r = s)
     (h1 : r + 1 = s) : False := by
-  have h : r + 1 = r + 0 := by simpa [h0] using h1
+  have h : r + 1 = r + 0 := h1.trans (h0.symm.trans (add_zero r).symm)
   exact one_ne_zero (add_left_cancel h)
 
 theorem cyclicKernelAdjustment (p : ℕ) [Fact (Nat.Prime p)] (a b : ZMod p)
