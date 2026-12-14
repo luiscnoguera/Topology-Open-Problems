@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 190 project resolutions, 70 external-only decisions, and 1,353 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 193 project resolutions, 70 external-only decisions, and 1,350 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -112,9 +112,12 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |
 | [m532](solved/m532/README.md) — Ch. 30, Problem 25 | Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum inputs credited. |
+| [m610](solved/m610/README.md) | Ch. 32 Problem 39. Affirmative in ZFC: recover local connectedness and dimension one using separated finite-subset charts; a circle retract contradicts contractibility. Acosta–Hernández-Gutiérrez–Martínez-de-la-Vega credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). |
+| [m613](solved/m613/README.md) | Ch. 32 Problem 42. Affirmative in ZFC: finite-subset charts recover a dense triod-free manifold, and boundary recognition excludes genuine two-ended compactifications. Illanes–Martínez-Montejano credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). |
 | [m633](solved/m633/README.md) | Ch. 33 Problem 9. Necessary-and-sufficient Kelley criterion for ordinary compact metric inverse limits using stable stage images, uniform projected marked-continuum tests and cofinal diagonal recovery. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49349958564). |
 | [m634](solved/m634/README.md) | Ch. 33 Problem 10. Affirmative in ZFC for all permutation maps: stabilized finite Markov vertex counts yield component lifts and cofinal Kelley witnesses. Beane (2008) credited for the published answer; independent written proof. [Direct local Lean check](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49353938976/job/151882472474). |
 | [m635](solved/m635/README.md) | Ch. 33 Problem 11. Negative in ZFC: no stationary upper-semicontinuous interval inverse limit is a 2-cell. Fixed-prefix tail-slice reconstruction of Nall's published result, without a surjectivity assumption. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49349958564). |
+| [m637](solved/m637/README.md) | Ch. 33 Problem 13. Under the stated conjugacy hypothesis, a countable pruned tree of rational PL homeomorphisms constructs a convergent conjugacy sequence (non-effective transfinite selection); the skew tent example disproves piecewise differentiability. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). |
 | [m1141](solved/m1141/README.md) | Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors. |
 | [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
 | [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |

@@ -8,6 +8,9 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 
 | Authors | What I used or credit | Solutions |
 |---|---|---|
+| Gerardo Acosta, Rodrigo Hernández-Gutiérrez, Verónica Martínez-de-la-Vega; Christopher Tuffley | Dendrite recognition, finite-subset circle obstruction and published antecedents. | [m610](solved/m610/README.md) |
+| Alejandro Illanes, Jorge M. Martínez-Montejano; Enrique Castañeda; Karol Borsuk, Stanisław Ulam, Raoul Bott; Douglas Curtis and Nguyen To Nhu; Janusz J. Charatonik | Symmetric-product recognition, finite-subset charts and trace topology. | [m613](solved/m613/README.md) |
+| Yong-Guo Shi and Zhihua Wang | Skew-tent conjugacy and differentiability antecedents. | [m637](solved/m637/README.md) |
 | Bennett, Byerly and Lutzer | Earlier cozero characterization of cleavability; I give an order criterion. | [P4](solved/P4/README.md) |
 | Gary Gruenhage | Published monotone-covering theorem and the construction from a Souslin tree used in the reconstruction. | [P10–P14](solved/derived/RelationalCertificates/MonotoneCovering.md), [P22](solved/P22/README.md) |
 | Bennett and Lutzer | Published ingredients for the off-diagonal rectangle covering argument. | [P20](solved/P20/README.md) |
