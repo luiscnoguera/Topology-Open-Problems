@@ -414,7 +414,107 @@ def m1414(t):
               "Every such subset of A is closed, so none has x in its closure. AM fails.")
     return s.im
 
+def isbell(t, complete=False):
+    s=Scene("m60" if complete else "m59","THE ISBELL TOPOLOGY",t,48)
+    good=COL[0]; bad=COL[1]
+    if t<11:
+        s.head("A point above infinitely many rows")
+        s.dot(640,198,11,WHITE);s.text(640,166,"∞",32)
+        for i in range(5):
+            y=269+64*i; s.text(208,y,f"Row {i+1}",19,GREY)
+            for j in range(9):
+                admitted=i>=1 and j>=((i*2)%4+2)
+                s.dot(309+80*j,y,9,good if admitted and t>3 else GRID)
+            s.text(1055,y,"…",24,GREY)
+        s.cap("Each neighborhood of ∞ contains a tail of every sufficiently late row.",
+              "Arens contour (Dolecki and Mynard). Clopen sets encode two-valued functions.")
+    elif t<25:
+        s.head("One row survives every finite deletion")
+        for i in range(5):
+            y=259+63*i; s.text(234,y,f"Row {i+1}",19,GREY)
+            removal={1,3+i%4}
+            for j in range(9):
+                marked=j in removal
+                active=i>=min(4,int((t-12)/2))
+                s.dot(324+j*75,y,8,bad if marked and active else good)
+            s.text(1055,y,"…",24,GREY)
+        s.text(640,181,"Suppose each row had a finite forbidden deletion",26)
+        s.cap("Delete those finite sets only in rows n ≥ N. The remaining open sets increase to X.",
+              "Compactness of the test makes one stage pass, contradicting its forbidden deletion.")
+    elif t<37:
+        s.head("Finite indicators converge to a full row")
+        k=min(10,max(1,int((t-25)*1.3)+1))
+        for i in range(3):
+            y=228+111*i
+            s.text(212,y,("Finite F","Full row R","Test W")[i],24,GREY)
+            for j in range(10):
+                if i<2:s.dot(336+j*67,y,12,good if i==1 or j<k else GRID)
+            if i<2:s.text(1060,y,"…",24,GREY)
+        s.text(654,450,"W requires the complement to meet every row.",27,bad)
+        s.cap("Every finite indicator of R passes the chosen neighborhood test at zero.",
+              "Positive tests need only finitely many points; negative tests inherit the complement.")
+    else:
+        s.head("The Isbell space need not be Tychonoff" if complete else "The Isbell space need not be regular")
+        s.box((228,201,958,518),good,"#091721");s.text(278,243,"W",34,good)
+        s.box((436,282,831,448),COL[2]);s.text(641,318,"arbitrary neighborhood O",25,COL[2])
+        s.dot(600,386,14,WHITE);s.text(600,424,"0",22)
+        s.dot(1050,365,15,bad);s.text(1050,411,"indicator of R",22,bad)
+        s.arrow((790,361),(1021,365),COL[2])
+        s.text(1049,290,"in closure of O",19,bad)
+        s.cap("Every O has a full-row indicator in its closure, but W excludes every full row.",
+              ("Failure of regularity also rules out the book’s Tychonoff conclusion." if complete else
+               "There is no neighborhood of zero whose closure stays inside W."))
+    return s.im
+
+def quotient(t, metric=False):
+    s=Scene("m142" if metric else "m141","UPPER SEMICONTINUOUS IMAGES",t,46)
+    def disk(x,y,r,variant=-1):
+        s.d.ellipse((x-r,y-r,x+r,y+r),fill="#0f2435",outline=GREY,width=2)
+        s.d.arc((x-r,y-r,x+r,y+r),180,360,fill=COL[0],width=6)
+        for i in (-1,1):
+            filled=(i==-1 and variant==1) or (i==1 and variant==2)
+            s.dot(x+i*r,y,7,COL[1] if filled else BG,COL[1])
+    if t<15:
+        s.head("Collapse the endpoint ambiguity")
+        for i,x in enumerate((290,640,990)):
+            disk(x,342,118,i)
+            s.text(x,511,("Neither endpoint","Left endpoint","Right endpoint")[i],24)
+        if t>5:s.text(640,169,"One center  •  One open semicircle  •  Up to three variants",24,COL[0])
+        s.cap("Record the disk and its open boundary semicircle as an indicator on the plane.",
+              "Avilés and Krupski’s compact space Y distinguishes the permitted endpoint variants.")
+    elif t<30:
+        s.head("Countably many probes suffice in each center fiber")
+        disk(394,350,145)
+        for j in range(23):
+            a=2*math.pi*j/23+.08
+            s.dot(394+145*math.cos(a),350+145*math.sin(a),4,COL[3])
+        if t>17:
+            s.arrow((569,350),(713,350),COL[0])
+            for j in range(6):
+                s.box((747+j*53,312,790+j*53,379),GREY)
+                s.text(768+j*53,345,"1" if j<3 else "0",25,COL[0],"m")
+            s.text(894,427,"a countable binary code",22)
+            s.text(894,479,"same code ⇒ same quotient point",21,COL[3])
+        s.cap("Three differing coordinates certify that two indicators are not equivalent; the relation is closed.",
+              "At a fixed center, a dense countable set of probes distinguishes different open semicircles.")
+    else:
+        s.head("A three-point multimap breaks preservation" if not metric else "Even compact metrizable values do not suffice")
+        s.box((134,210,430,510),COL[0],"#0c1422");s.box((851,210,1147,510),COL[1],"#15131c")
+        s.text(282,250,"Quotient X",28,COL[0]);s.text(999,250,"Original Y",28,COL[1])
+        s.dot(282,371,14,COL[0])
+        for i,y in enumerate((322,371,420)):
+            if t>30+1.3*i:s.arrow((303,371),(978,y),COL[2],2)
+            s.dot(999,y,12,COL[1])
+        s.text(282,475,"X belongs to LΣ(≤ω)",19)
+        s.text(999,475,"Y does not",22)
+        s.text(625,297,"inverse fibers of q",23,COL[2])
+        s.cap("The center map gives X a presentation with compact metrizable fibers.",
+              ("The inverse of the closed quotient is onto and upper semicontinuous. Finite values are compact metrizable." if metric else
+               "The inverse of the closed quotient is onto and upper semicontinuous, with at most three points per value."))
+    return s.im
+
 EPISODES={"m621":(m621,45),"m1414":(m1414,43),"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
+EPISODES.update({"m59":(isbell,48),"m60":(lambda t:isbell(t,True),48),"m141":(quotient,46),"m142":(lambda t:quotient(t,True),46)})
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
@@ -427,7 +527,7 @@ def main():
         sheet.save(a.contact_sheet)
     args=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}",
           "-r",str(FPS),"-i","-","-an","-c:v","libx264","-preset","fast","-crf","23",
-          "-pix_fmt","yuv420p","-movflags","+faststart","-metadata","artist=Luis Noguera",str(out)]
+          "-threads","2","-pix_fmt","yuv420p","-movflags","+faststart","-metadata","artist=Luis Noguera",str(out)]
     with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:
         for i in range(dur*FPS):proc.stdin.write(f(i/FPS).tobytes())
         proc.stdin.close()
