@@ -1,0 +1,2649 @@
+{
+  "allowed_slot_sorts": [
+    "closed_policy",
+    "block_kind",
+    "goal",
+    "scope"
+  ],
+  "seeds": [
+    {
+      "id": "m709",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    },
+    {
+      "id": "m722",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    },
+    {
+      "id": "m756",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "cyclic_inverse_limit"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ]
+    },
+    {
+      "id": "m758",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "finite_graph"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ]
+    },
+    {
+      "id": "m704",
+      "term": [
+        "proof",
+        "skeleton_recovery",
+        [
+          "object",
+          "marked_arc_incidence"
+        ],
+        [
+          "preserved",
+          "branch_and_edge_incidence"
+        ],
+        [
+          "control",
+          "finite_incidence_and_null_arms"
+        ],
+        [
+          "reconstruct",
+          "extend_piecewise",
+          [
+            "goal",
+            "homeomorphism_type"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m705",
+      "term": [
+        "proof",
+        "skeleton_recovery",
+        [
+          "object",
+          "marked_arc_incidence"
+        ],
+        [
+          "preserved",
+          "branch_and_edge_incidence"
+        ],
+        [
+          "control",
+          "finite_incidence_and_null_arms"
+        ],
+        [
+          "reconstruct",
+          "extend_piecewise",
+          [
+            "goal",
+            "homeomorphism_type"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m691",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "local_marked_cell"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m692",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "global_self_embedding"
+          ]
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "m559",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Disk-like continuum",
+      "direction": "equivalent counterexample test",
+      "obligation": "Realize or rule out tables with one positive terminal displacement margin at arbitrarily fine scales for a disk-like continuum.",
+      "control": false
+    },
+    {
+      "id": "m560",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Hereditarily decomposable continuum containing no simple closed curve",
+      "direction": "equivalent counterexample test",
+      "obligation": "Same terminal test as m559; realize or exclude it for this different class.",
+      "control": false
+    },
+    {
+      "id": "m621",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier F_2(X); target the embedded copy of X consisting of sets containing p; require X noncontractible",
+      "direction": "sufficient counterexample route",
+      "obligation": "Obtain the stationary deformation while X is noncontractible. Audit the existing fixed-product interpolation on the circle.",
+      "control": false
+    },
+    {
+      "id": "m714",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "A dendroid with a Q-point",
+      "direction": "equivalent counterexample test",
+      "obligation": "Build a dendroid with a Q-point that passes the contraction test, or show the Q-point excludes a common-control schedule. Use the book's definition of a Q-point.",
+      "control": false
+    },
+    {
+      "id": "m715",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Pointwise smooth dendroid; quantify over each nonempty subcontinuum before choosing the modulus",
+      "direction": "equivalent affirmative criterion",
+      "obligation": "Derive the contraction schedule from pointwise smoothness on every subcontinuum, or exhibit a pointwise smooth dendroid with a subcontinuum failing it.",
+      "control": false
+    },
+    {
+      "id": "m802",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier C(X) for a homogeneous metric continuum; target the family of ample subcontinua",
+      "direction": "sufficient affirmative route",
+      "obligation": "First verify the target is closed for this encoding; then obtain the stationary deformation. Audit continuity of the moving Whitney minimum and the expansion in the existing route.",
+      "control": false
+    },
+    {
+      "id": "m716",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "All nonempty subcontinua of a dendroid",
+      "direction": "known criterion",
+      "obligation": "Use per-subcontinuum common control and the sampling lemma, not a modulus uniform over all subcontinua.",
+      "control": true
+    },
+    {
+      "id": "m678",
+      "term": [
+        "proof",
+        "recover_shape_retract"
+      ],
+      "wrapper": "Hereditarily indecomposable continuum",
+      "direction": "negative routing control",
+      "obligation": "The problem requests shape/ordinary retracts, not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m688",
+      "term": [
+        "proof",
+        "recover_epsilon_retract"
+      ],
+      "wrapper": "Dendroid and epsilon",
+      "direction": "negative routing control",
+      "obligation": "An epsilon-retraction is not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m776",
+      "term": [
+        "proof",
+        "recover_sphere_recognition"
+      ],
+      "wrapper": "Continuum",
+      "direction": "negative routing control",
+      "obligation": "Recognition of a sphere is not this finite homotopy criterion.",
+      "control": false
+    },
+    {
+      "id": "m755",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "arc_like_inverse_limit"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Indecomposable arc-like half-homogeneous continuum",
+      "direction": "conditional structural transfer",
+      "obligation": "Construct compatible automorphisms transitive within each intrinsic stratum; cyclic rotations are unavailable.",
+      "control": false
+    },
+    {
+      "id": "m757",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hereditarily_locally_connected"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "HLC half-homogeneous nonfinite graph",
+      "direction": "conditional structural transfer",
+      "obligation": "Construct a valid HLC carrier and both orbit proofs; pseudo-arc fibres do not qualify.",
+      "control": false
+    },
+    {
+      "id": "m752",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "ray_remainder"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Ray compactification with circle remainder and reversal points",
+      "direction": "conditional structural transfer",
+      "obligation": "Control reversals and extend required symmetries; a solenoid rotation is not a ray reversal.",
+      "control": false
+    },
+    {
+      "id": "m765",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m766",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m767",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m768",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m769",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m770",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m772",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m695",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "noninjective_maps_and_nondense_marks"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "monotone_preimage"
+          ]
+        ]
+      ],
+      "wrapper": "Monotone preimage question",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "The embedding extension requires arc-dense marks and injectivity; neither is furnished by a monotone quotient.",
+      "control": false
+    },
+    {
+      "id": "m698",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "noninjective_maps_and_nondense_marks"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "monotone_preimage"
+          ]
+        ]
+      ],
+      "wrapper": "Monotone preimage characterization",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "Need a different lifting construction, not extension of a prescribed gap-free injection.",
+      "control": false
+    },
+    {
+      "id": "m633",
+      "term": [
+        "proof",
+        "cofinal_hyperspace_recovery",
+        [
+          "object",
+          "pointed_stage_continua"
+        ],
+        [
+          "preserved",
+          "projected_containment_and_Hausdorff_bounds"
+        ],
+        [
+          "control",
+          "unbounded_stage_diagonal_compactness"
+        ],
+        [
+          "reconstruct",
+          "compatible_inverse_limit_witness"
+        ]
+      ],
+      "wrapper": "Ordinary compact metric inverse limit",
+      "direction": "conditional research route",
+      "obligation": "Prove the two directions of (K), especially recovery of nonliftable stage witnesses.",
+      "control": false
+    },
+    {
+      "id": "m634",
+      "term": [
+        "proof",
+        "cofinal_hyperspace_recovery",
+        [
+          "object",
+          "pointed_stage_continua"
+        ],
+        [
+          "preserved",
+          "projected_containment_and_Hausdorff_bounds"
+        ],
+        [
+          "control",
+          "unbounded_stage_diagonal_compactness"
+        ],
+        [
+          "reconstruct",
+          "compatible_inverse_limit_witness"
+        ]
+      ],
+      "wrapper": "Permutation maps",
+      "direction": "conditional research route",
+      "obligation": "Establish (K) for the full class, not just equivalence.",
+      "control": false
+    },
+    {
+      "id": "m635",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "stationary_closed_relation"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "exclude_disk"
+          ]
+        ]
+      ],
+      "wrapper": "Stationary usc interval inverse limit",
+      "direction": "conditional research route",
+      "obligation": "Use fixed-prefix tail insertion and nonseparation of disk by zero-dimensional sets.",
+      "control": false
+    },
+    {
+      "id": "m636",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "stationary_closed_relation"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "finite_block_connectedness"
+          ]
+        ]
+      ],
+      "wrapper": "Union of two continuous interval maps",
+      "direction": "conditional research route",
+      "obligation": "Identify stable state set and derive intersection-graph criterion.",
+      "control": false
+    },
+    {
+      "id": "m637",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "arbitrary_conjugacy"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "conjugacy"
+          ]
+        ]
+      ],
+      "wrapper": "Conjugacy of interval maps",
+      "direction": "conditional research route",
+      "obligation": "No stationary tail splice constructs conjugacy.",
+      "control": false
+    },
+    {
+      "id": "m605",
+      "term": [
+        "proof",
+        "symmetric_stage_recovery",
+        [
+          "object",
+          "cofinal_finite_sets"
+        ],
+        [
+          "preserved",
+          "finite_cardinality_and_projected_membership"
+        ],
+        [
+          "control",
+          "tree_like_finite_stages"
+        ],
+        [
+          "reconstruct",
+          "inverse_limit",
+          [
+            "goal",
+            "Recover unicoherence by stage intersections"
+          ]
+        ]
+      ],
+      "wrapper": "Chapter 32, exact scope in manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Recover unicoherence by stage intersections",
+      "control": false
+    },
+    {
+      "id": "m618",
+      "term": [
+        "proof",
+        "closed_set_avoidance",
+        [
+          "object",
+          "compact_marked_fibre"
+        ],
+        [
+          "preserved",
+          "connected_neighborhood_avoids_preimage"
+        ],
+        [
+          "control",
+          "finite_fibre_and_product_crossing"
+        ],
+        [
+          "reconstruct",
+          "closed_quotient_transport"
+        ]
+      ],
+      "wrapper": "Exact clause inspected or conditional lead; see manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Prove crossing and small obstacle avoidance",
+      "control": false
+    },
+    {
+      "id": "m601",
+      "term": [
+        "proof",
+        "closed_set_avoidance",
+        [
+          "object",
+          "compact_marked_fibre"
+        ],
+        [
+          "preserved",
+          "connected_neighborhood_avoids_preimage"
+        ],
+        [
+          "control",
+          "surjection_of_C"
+        ],
+        [
+          "reconstruct",
+          "closed_quotient_transport"
+        ]
+      ],
+      "wrapper": "Exact clause inspected or conditional lead; see manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Construct surjection",
+      "control": false
+    },
+    {
+      "id": "m602",
+      "term": [
+        "proof",
+        "closed_set_avoidance",
+        [
+          "object",
+          "compact_marked_fibre"
+        ],
+        [
+          "preserved",
+          "connected_neighborhood_avoids_preimage"
+        ],
+        [
+          "control",
+          "surjection_of_C"
+        ],
+        [
+          "reconstruct",
+          "closed_quotient_transport"
+        ]
+      ],
+      "wrapper": "Exact clause inspected or conditional lead; see manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Construct surjection",
+      "control": false
+    },
+    {
+      "id": "m381",
+      "term": [
+        "proof",
+        "closed_set_avoidance",
+        [
+          "object",
+          "compact_marked_fibre"
+        ],
+        [
+          "preserved",
+          "connected_neighborhood_avoids_preimage"
+        ],
+        [
+          "control",
+          "selection_not_avoidance"
+        ],
+        [
+          "reconstruct",
+          "closed_quotient_transport"
+        ]
+      ],
+      "wrapper": "Exact clause inspected or conditional lead; see manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Construct weak selection",
+      "control": false
+    },
+    {
+      "id": "m382",
+      "term": [
+        "proof",
+        "closed_set_avoidance",
+        [
+          "object",
+          "compact_marked_fibre"
+        ],
+        [
+          "preserved",
+          "connected_neighborhood_avoids_preimage"
+        ],
+        [
+          "control",
+          "selection_not_avoidance"
+        ],
+        [
+          "reconstruct",
+          "closed_quotient_transport"
+        ]
+      ],
+      "wrapper": "Exact clause inspected or conditional lead; see manuscript",
+      "direction": "conditional; no automatic solution",
+      "obligation": "Construct weak selection",
+      "control": false
+    },
+    {
+      "id": "m582",
+      "term": [
+        "proof",
+        "normalized_affine_chart",
+        [
+          "object",
+          "unlabelled_compact_subset"
+        ],
+        [
+          "preserved",
+          "extrema_and_positive_span"
+        ],
+        [
+          "reconstruct",
+          "compact_product_factorization"
+        ]
+      ],
+      "wrapper": "Chapter 32; exact scope and countercontrol in manuscript",
+      "direction": "conditional; not automatic solution",
+      "obligation": "compact_product_factorization",
+      "control": false
+    },
+    {
+      "id": "m600",
+      "term": [
+        "proof",
+        "normalized_affine_chart",
+        [
+          "object",
+          "unlabelled_compact_subset"
+        ],
+        [
+          "preserved",
+          "additional_noninterval_or_fixed_point_hypothesis"
+        ],
+        [
+          "reconstruct",
+          "missing_noninterval_recognition_or_fixed_point"
+        ]
+      ],
+      "wrapper": "Chapter 32; exact scope and countercontrol in manuscript",
+      "direction": "conditional; not automatic solution",
+      "obligation": "missing_noninterval_recognition_or_fixed_point",
+      "control": false
+    },
+    {
+      "id": "m576",
+      "term": [
+        "proof",
+        "whitney_level_recovery",
+        [
+          "object",
+          "marked_continuum_family"
+        ],
+        [
+          "preserved",
+          "different_required_hypothesis"
+        ],
+        [
+          "reconstruct",
+          "missing_witness"
+        ]
+      ],
+      "wrapper": "Chapter 32; exact scope and countercontrol in manuscript",
+      "direction": "conditional; not automatic solution",
+      "obligation": "missing_witness",
+      "control": false
+    },
+    {
+      "id": "m606",
+      "term": [
+        "proof",
+        "whitney_level_recovery",
+        [
+          "object",
+          "marked_continuum_family"
+        ],
+        [
+          "preserved",
+          "planarity_and_strict_nested_level"
+        ],
+        [
+          "reconstruct",
+          "sliding_window_triod_persistence"
+        ]
+      ],
+      "wrapper": "Chapter 32; exact scope and countercontrol in manuscript",
+      "direction": "conditional; not automatic solution",
+      "obligation": "sliding_window_triod_persistence",
+      "control": false
+    },
+    {
+      "id": "m581",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "regular_component_profile_and_low_dimensional_polyhedra"
+        ],
+        [
+          "reconstruct",
+          "exclude_nonarc_product"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "exclude_nonarc_product",
+      "control": false
+    },
+    {
+      "id": "m577",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m578",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m579",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m580",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m584",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m607",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m611",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m612",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m615",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m616",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m702",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m703",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m759",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m760",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m761",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m762",
+      "term": [
+        "proof",
+        "local_germ_transport",
+        [
+          "object",
+          "intrinsic_branch_singleton"
+        ],
+        [
+          "preserved",
+          "local_germ"
+        ],
+        [
+          "control",
+          "different_or_missing_marked_germ"
+        ],
+        [
+          "reconstruct",
+          "new_recognition_or_transport_obligation"
+        ]
+      ],
+      "wrapper": "Exact scope in manuscript",
+      "direction": "conditional; not automatic proof",
+      "obligation": "new_recognition_or_transport_obligation",
+      "control": false
+    },
+    {
+      "id": "m603",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "m603"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_product_halves_and_disconnected_overlap"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m604",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "m604"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_product_halves_and_disconnected_overlap"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m590",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m591",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m592",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m593",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m594",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m595",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m617",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m619",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m620",
+      "term": [
+        "proof",
+        "cyclic_cover_recovery",
+        [
+          "object",
+          "cofinal_graph_projections"
+        ],
+        [
+          "preserved",
+          "primitive_circle_degree"
+        ],
+        [
+          "control",
+          "cyclic_phase_obstruction",
+          [
+            "scope",
+            "additional_hypotheses"
+          ]
+        ],
+        [
+          "reconstruct",
+          "missing_exact_witness"
+        ]
+      ],
+      "wrapper": "Exact or conditional route; see manuscript",
+      "direction": "research only until reviewed",
+      "obligation": "Separate primitive coordinate preservation from cyclic phase obstruction",
+      "control": false
+    },
+    {
+      "id": "m510",
+      "term": [
+        "proof",
+        "approximate_fold_lift",
+        [
+          "object",
+          "coordinate_interval_maps"
+        ],
+        [
+          "preserved",
+          "separation_margin"
+        ],
+        [
+          "control",
+          "KM_and_dimension_bound",
+          [
+            "scope",
+            "m510"
+          ]
+        ],
+        [
+          "reconstruct",
+          "inverse_limit_embedding"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m511",
+      "term": [
+        "proof",
+        "approximate_fold_lift",
+        [
+          "object",
+          "coordinate_interval_maps"
+        ],
+        [
+          "preserved",
+          "separation_margin"
+        ],
+        [
+          "control",
+          "KM_and_dimension_bound",
+          [
+            "scope",
+            "m511"
+          ]
+        ],
+        [
+          "reconstruct",
+          "inverse_limit_embedding"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m512",
+      "term": [
+        "proof",
+        "approximate_fold_lift",
+        [
+          "object",
+          "coordinate_interval_maps"
+        ],
+        [
+          "preserved",
+          "separation_margin"
+        ],
+        [
+          "control",
+          "KM_and_dimension_bound",
+          [
+            "scope",
+            "m512"
+          ]
+        ],
+        [
+          "reconstruct",
+          "inverse_limit_embedding"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m513",
+      "term": [
+        "proof",
+        "approximate_fold_lift",
+        [
+          "object",
+          "coordinate_interval_maps"
+        ],
+        [
+          "preserved",
+          "separation_margin"
+        ],
+        [
+          "control",
+          "KM_and_dimension_bound",
+          [
+            "scope",
+            "m513"
+          ]
+        ],
+        [
+          "reconstruct",
+          "inverse_limit_embedding"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m514",
+      "term": [
+        "proof",
+        "approximate_fold_lift",
+        [
+          "object",
+          "coordinate_interval_maps"
+        ],
+        [
+          "preserved",
+          "separation_margin"
+        ],
+        [
+          "control",
+          "KM_and_dimension_bound",
+          [
+            "scope",
+            "m514"
+          ]
+        ],
+        [
+          "reconstruct",
+          "inverse_limit_embedding"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m647",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m647"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m648",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m648"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m649",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m649"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m650",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m650"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m651",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m651"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m652",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m652"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m663",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m663"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m664",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m664"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m665",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m665"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m666",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m666"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m667",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m667"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m668",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m668"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    },
+    {
+      "id": "m675",
+      "term": [
+        "proof",
+        "synchronized_light_pullback",
+        [
+          "object",
+          "marked_scalar_equalities"
+        ],
+        [
+          "preserved",
+          "common_height"
+        ],
+        [
+          "control",
+          "compactness_and_light_fibres",
+          [
+            "scope",
+            "m675"
+          ]
+        ],
+        [
+          "reconstruct",
+          "connected_pullback"
+        ]
+      ],
+      "wrapper": "Scoped proof or rejected transfer in manuscript",
+      "direction": "research annotation; not an automatic solution",
+      "obligation": "Exact scope and missing hypotheses in manuscript",
+      "control": false
+    }
+  ]
+}
