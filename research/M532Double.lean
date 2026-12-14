@@ -4,10 +4,12 @@ open Set Topology
 
 namespace M532
 
+set_option linter.unusedSectionVars false
+
 variable {K : Type*} [TopologicalSpace K] [T2Space K] [CompactSpace K]
 variable (g : K → ℝ) (hg : Continuous g)
 
-def Double := {z : K × ℝ // z.2 = 0 ∨ z.2 = g z.1}
+abbrev Double := {z : K × ℝ // z.2 = 0 ∨ z.2 = g z.1}
 
 def p (z : Double g) : K := z.val.1
 def a (x : K) : Double g := ⟨(x, 0), Or.inl rfl⟩
@@ -16,6 +18,7 @@ def b (x : K) : Double g := ⟨(x, g x), Or.inr rfl⟩
 theorem cp : Continuous (p g) := continuous_fst.comp continuous_subtype_val
 theorem ca : Continuous (a g) :=
   (continuous_id.prodMk continuous_const).subtype_mk _
+include hg in
 theorem cb : Continuous (b g) :=
   (continuous_id.prodMk hg).subtype_mk _
 
@@ -42,6 +45,7 @@ theorem b_not_a (x : K) (hx : g x ≠ 0) : b g x ∉ range (a g) := by
   subst y
   exact hx (congrArg (fun z : Double g => z.val.2) h.symm)
 
+include hg in
 theorem compact_double : CompactSpace (Double g) := by
   constructor
   have h : (univ : Set (Double g)) = range (a g) ∪ range (b g) :=
@@ -49,6 +53,7 @@ theorem compact_double : CompactSpace (Double g) := by
   rw [h]
   exact (isCompact_range (ca g)).union (isCompact_range (cb g hg))
 
+include hg in
 theorem open_p : IsOpenMap (p g) := by
   intro U hU
   have h : p g '' U = (a g ⁻¹' U) ∪ (b g ⁻¹' U) := by
@@ -66,9 +71,11 @@ theorem open_p : IsOpenMap (p g) := by
 
 /-- A compact subset with empty interior cannot project onto the base:
 each of its closed sheet traces has empty interior. -/
+include hg in
 theorem projection_proper (hd : Dense {x | g x ≠ 0})
     {W : Set (Double g)} (hc : IsCompact W) (hi : interior W = ∅)
     [Nonempty K] : p g '' W ≠ univ := by
+  classical
   have hbclosed : IsClosed (range (b g)) := (isCompact_range (cb g hg)).isClosed
   have haclosed : IsClosed (range (a g)) := (isCompact_range (ca g)).isClosed
   have hA : interior (a g ⁻¹' W) = ∅ := by
@@ -124,12 +131,14 @@ def ProperRel (x y : K) : Prop :=
 def Tendril {X : Type*} [TopologicalSpace X] (x y : X) : Prop :=
   ∃ A : Set X, IsCompact A ∧ IsPreconnected A ∧ interior A = ∅ ∧ x ∈ A ∧ y ∈ A
 
+include hg in
 theorem tendril_projects [Nonempty K] (hd : Dense {x | g x ≠ 0})
     {x y : Double g} (h : Tendril x y) : ProperRel (p g x) (p g y) := by
   obtain ⟨W, hc, hp, hi, hx, hy⟩ := h
   exact ⟨p g '' W, hc.image (cp g), hp.image _ (cp g).continuousOn,
     projection_proper g hg hd hc hi, mem_image_of_mem _ hx, mem_image_of_mem _ hy⟩
 
+include hg in
 theorem lift_small (hsmall : ∀ A : Set K, IsCompact A → IsPreconnected A →
     A ≠ univ → interior A = ∅)
     {A : Set K} (hc : IsCompact A) (hp : IsPreconnected A) (hne : A ≠ univ) :
@@ -137,6 +146,7 @@ theorem lift_small (hsmall : ∀ A : Set K, IsCompact A → IsPreconnected A →
   rw [← (open_p g hg).preimage_interior_eq_interior_preimage (cp g),
     hsmall A hc hp hne, preimage_empty]
 
+include hg in
 theorem tendril_lifts
     (hsmall : ∀ A : Set K, IsCompact A → IsPreconnected A →
       A ≠ univ → interior A = ∅)
@@ -148,10 +158,6 @@ theorem tendril_lifts
   have hxyz := htrans _ _ _ h hxz
   obtain ⟨A, hAc, hAp, hAn, hxA, hzA⟩ := hxyz
   obtain ⟨B, hBc, hBp, hBn, hyB, hzB⟩ := hxz
-  have hsym : ProperRel (p g x) (p g y) := h
-  have hBA : ProperRel (p g y) (p g x) := by
-    obtain ⟨C, hc, hp, hn, hx, hy⟩ := hsym
-    exact ⟨C, hc, hp, hn, hy, hx⟩
   have hproperUnion : A ∪ B ≠ univ := by
     intro he
     have hi := interior_union_isClosed_of_interior_empty hAc.isClosed
@@ -159,7 +165,7 @@ theorem tendril_lifts
     rw [he, interior_univ, hsmall A hAc hAp hAn] at hi
     exact (Set.nonempty_iff_ne_empty.mp ⟨p g x, mem_univ _⟩) hi
   have hcupc : IsCompact (A ∪ B) := hAc.union hBc
-  have hcupp : IsPreconnected (A ∪ B) := hAp.union' ⟨z, hzA, hzB⟩ hBp
+  have hcupp : IsPreconnected (A ∪ B) := IsPreconnected.union' ⟨z, hzA, hzB⟩ hAp hBp
   let C := A ∪ B
   let W := a g '' C ∪ b g '' C
   have hzC : z ∈ C := Or.inl hzA
@@ -182,6 +188,7 @@ theorem tendril_lifts
     · exact Or.inr (mem_image_of_mem _ hw)
   exact ⟨W, hWc, hWp, hi, hmem x (Or.inl hxA), hmem y (Or.inr hyB)⟩
 
+include hg in
 theorem m532_double [Nonempty K] [ConnectedSpace K]
     (hd : Dense {x | g x ≠ 0})
     (hsmall : ∀ A : Set K, IsCompact A → IsPreconnected A →
@@ -211,8 +218,8 @@ theorem m532_double [Nonempty K] [ConnectedSpace K]
     subset_antisymm (subset_univ _) (fun x _ => cover g x)
   have hconn : IsConnected (univ : Set (Double g)) := by
     rw [← hcov]
-    exact ⟨ha.nonempty.mono subset_union_left, ha.isPreconnected.union' hglue hb.isPreconnected⟩
-  obtain ⟨w, hw, hwg⟩ := (dense_iff_inter_open.mp hd) univ isOpen_univ univ_nonempty
+    exact ⟨ha.nonempty.mono subset_union_left, IsPreconnected.union' hglue ha.isPreconnected hb.isPreconnected⟩
+  obtain ⟨w, _, hwg⟩ := (dense_iff_inter_open.mp hd) univ isOpen_univ univ_nonempty
   have hna : range (a g) ≠ univ := by
     intro he
     exact b_not_a g w hwg (he.symm ▸ mem_univ _)
