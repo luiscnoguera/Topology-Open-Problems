@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 184 project resolutions, 70 external-only decisions, and 1,359 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 185 project resolutions, 70 external-only decisions, and 1,358 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -146,6 +146,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m751](solved/m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
 | [m753](solved/m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
 | [m754](solved/m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |
+| [m756](solved/m756/README.md) | Ch. 36 P3.13. Affirmative in ZFC: an indecomposable circle-like continuum has exactly two orbits. Credited Pyrih–Vejnar cyclic pseudo-arc-block reconstruction with atomic fibre recovery and compatible rotations. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49336672419). |
 | [m758](solved/m758/README.md) | Ch. 36 Problem 3.18. Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction. |
 | [m763](solved/m763/README.md) | Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones. |
 | [m764](solved/m764/README.md) | Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits. |

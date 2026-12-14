@@ -132,6 +132,7 @@
 | [m751](../m751/README.md) | Ch. 36 Problem 3.6. Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching. |
 | [m753](../m753/README.md) | Ch. 36 Problem 3.8. Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test. |
 | [m754](../m754/README.md) | Ch. 36 Problem 3.9. Pointed 2-homogeneity characterized by two simultaneous marks on finite nets. |
+| [m756](../m756/README.md) | Ch. 36 P3.13. Affirmative in ZFC: an indecomposable circle-like continuum has exactly two orbits. Credited Pyrih–Vejnar cyclic pseudo-arc-block reconstruction with atomic fibre recovery and compatible rotations. | [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49336672419); complete written reconstruction. |
 | [m758](../m758/README.md) | Ch. 36 Problem 3.18. Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction. |
 | [m763](../m763/README.md) | Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones. |
 | [m764](../m764/README.md) | Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits. |

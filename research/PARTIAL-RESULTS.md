@@ -197,3 +197,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Finite branch-skeleton recovery
 
 [Common proof](BranchSkeleton/README.md): m704/m705 complete as a credited reconstruction of the finite direction plus published infinite-direction theorem. m703 still needs uniform approximation of each given monotone map rather than a homeomorphism of the two spaces; no full classification inferred. m702/m706/m695/m698 require different arguments.
+
+## m703 — Near-homeomorphisms for finite branch sets
+
+[Written proof](MarkedBlocks/README.md#m703-partial--all-dendrites-with-finitely-many-ramification-points), reusing the finite skeleton from m704/m705: match the finitely many large target arms, biject the remaining small arms, and interpolate the monotone restrictions into strict interval homeomorphisms. Includes infinite valences. Full classification (infinite branch sets) remains unresolved here. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49336672419) checks the interpolation and compatible-coordinate kernels, not the whole topology.
