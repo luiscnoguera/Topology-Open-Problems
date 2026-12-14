@@ -51,3 +51,4 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - [m423](../solved/m423/README.md): the project selects a convergent diagonal meeting every row. The [Hrušák–Ramos-García model](https://doi.org/10.1016/j.aim.2014.05.009) supplies metrizability, not a new project consistency theorem.
 - [m1163](../solved/m1163/README.md): project dense-coordinate transfer to ℓ∞; Schlackow supplies the separable connected compactum and the weak multiplication theorem.
 - [m1583](../solved/m1583/README.md): project compact-remainder and universal sequence-sum reconstruction. [Lin–Li–Ge (2013)](https://math.uh.edu/~hjm/Vol39-4.html) credited for the published characterization.
+- [m532](../solved/m532/README.md): project double along a separator, with open projection and closed sheet traces. [Mouron–Ordoñez (2016)](https://doi.org/10.1016/j.topol.2016.07.017) gave the earlier negative answer. No historical priority claim.

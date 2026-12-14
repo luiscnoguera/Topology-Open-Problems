@@ -677,3 +677,8 @@ Literature decisions [m1162](solved/m1162/README.md) and [m1164](solved/m1164/RE
 ### Proof attribution cross-check
 
 The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes project-developed transfers from literature-only decisions. [P12](solved/P12/README.md), [P14](solved/P14/README.md), [m423](solved/m423/README.md), [m1163](solved/m1163/README.md), [m1583](solved/m1583/README.md) are indexed under Our solutions without adding new marginal numbers.
+
+## Chapter 30 — two further decisions
+
+- [m515](solved/m515/README.md), Conjecture 8: Negative in ZFC: Illanes (2017), Theorem 2.1 and chainable examples with R²-subcontinua, refutes the connected-neighborhood conjecture even without requiring the neighborhoods to be open. Literature-only.
+- [m532](solved/m532/README.md), Problem 25: Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. Project construction with [successful Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum existence and composant facts remain written dependencies. Prior answer credited to Mouron–Ordoñez.

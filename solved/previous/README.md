@@ -54,6 +54,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf), Ch. 23 Q4 — metrizability of countable Fréchet groups: Affirmative consistency answer, Hrušák–Ramos-García (2014).
 
 - [m505](../m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
+- [m515](../m515/README.md) — Ch. 30, Conjecture 8. Negative in ZFC: Illanes (2017), Theorem 2.1 and chainable examples with R²-subcontinua, refutes the connected-neighborhood conjecture even without requiring the neighborhoods to be open. [Illanes (2017)](https://doi.org/10.1016/j.topol.2017.08.029).
 - [m522](../m522/README.md) — Ch. 30, Problem 15. Affirmative in ZFC: David Lipham constructs a completely regular widely connected space of size 2^κ for every infinite κ. [Lipham (2017)](https://arxiv.org/abs/1611.02303).
 - [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214), chainability under the three weakened conditions: Negative: Hoehn’s span-zero non-chainable plane continuum.
 

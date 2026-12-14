@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 106 project resolutions, 62 external-only decisions, and 1,445 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 107 project resolutions, 63 external-only decisions, and 1,443 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -88,6 +88,7 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |
+| [m532](solved/m532/README.md) — Ch. 30, Problem 25 | Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum inputs credited. |
 | [m1141](solved/m1141/README.md) | Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors. |
 | [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
 | [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |
@@ -168,6 +169,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
 | [m505](solved/m505/README.md) | Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992). |
+| [m515](solved/m515/README.md) — Ch. 30, Conjecture 8 | Negative in ZFC: Illanes (2017), Theorem 2.1 and chainable examples with R²-subcontinua, refutes the connected-neighborhood conjecture even without requiring the neighborhoods to be open. |
 | [m522](solved/m522/README.md) — Ch. 30, Problem 15 | Affirmative in ZFC: David Lipham constructs a completely regular widely connected space of size 2^κ for every infinite κ. |
 | [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214) — chainability under the three weakened conditions | Negative: Hoehn’s span-zero non-chainable plane continuum. |
 | [m657](https://arxiv.org/abs/1409.6324) — circle-likeness of homogeneous plane continua | Affirmative by the Hoehn–Oversteegen classification. |

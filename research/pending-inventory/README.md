@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,445 numbered items retained out of 1,613**. Removed 106 recorded project items and 62 recorded externally answered items without double counting.
+**1,443 numbered items retained out of 1,613**. Removed 107 recorded project items and 63 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -43,7 +43,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [27. Small Dowker spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=243) | 20 | m476–m495 |
 | [28. Reflection of topological properties to ℵ1](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=251) | 9 | m496–m504 |
 | [29. The Scarborough–Stone problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259) | 2 | m506–m507 |
-| [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 25 | m508–m521, m523–m533 |
+| [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 23 | m508–m514, m516–m521, m523–m531, m533 |
 | [31. An update on the elusive fixed-point property](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=275) | 38 | m534–m571 |
 | [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 53 | m572–m624 |
 | [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 22 | m625–m646 |
