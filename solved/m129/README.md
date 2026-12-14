@@ -1,5 +1,7 @@
 # m129 — exact finite rank of powers of the double arrow
 
+**[Watch the geometric proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/d247b1b1ad5aa3259b232778bac01c5712ca9570/media/m129/m129-double-arrow-3d-en.mp4)** (40 s, English, 3D).
+
 **Affirmative in ZFC; complete written proof with five Lean-audited kernel declarations.** No claim of priority. Chapter 6, Problem 1, draft p.48, marginal m129, printed 132. [Draft PDF page 58](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=58). The definition on p.47 makes LΣ(4) an EXACT rank: LΣ(≤4) minus LΣ(≤3). The upper bound alone does not answer the question.
 
 ## Reused tools
