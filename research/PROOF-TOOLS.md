@@ -51,3 +51,7 @@ For m821, every target chain has a finite incidence witness, yet every merge of 
 ## Finite coefficient rank recovery
 
 Injectively rank rational coefficients by natural numbers, with zero rank for zero. A point of finite support dominates only finitely many coefficient tables. Continuous coordinate readers make the rank tests open, and intersecting the corresponding neighborhoods with cover members gives hereditary metacompactness of the rational span. [m1234](../solved/m1234/README.md), [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580).
+
+## Finite endpoint recovery and rank shrinking
+
+A finite family of small-oscillation intervals controls pointwise tests at their endpoints. Four errors bound the oscillation between any two points using the observed function; compact cluster recovery then forces continuity of the recovered center. Rank shrinking converts an increasing cover into a point-finite one. [Seven credited ordinal consequences](../solved/derived/OrdinalCutRecovery/README.md), [local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580). [Written ordered-product extension](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md).

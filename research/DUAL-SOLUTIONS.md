@@ -5,6 +5,13 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
 | m1234 | [Biorthogonal rank recovery, hereditary extension](../solved/m1234/README.md) | [Topology by Example, TBE-OP-2719](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2719.html), prior online Lean proof, no priority claim. |
+| m1216 | [Written ordinal-cut reconstruction](../solved/m1216/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1218 | [Written ordinal-cut reconstruction](../solved/m1218/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1219 | [Written ordinal-cut reconstruction](../solved/m1219/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1226 | [Written ordinal-cut reconstruction](../solved/m1226/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1227 | [Written ordinal-cut reconstruction](../solved/m1227/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1233 | [Written ordinal-cut reconstruction](../solved/m1233/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
+| m1235 | [Written ordinal-cut reconstruction](../solved/m1235/README.md). | [TBE-OP-0223 consequences](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0223/Consequences.html); Dow–Junnila–Pelant (1997) input. |
 | m583 | [Explicit radial model and finite-star recognition](../solved/m583/README.md), using the published recognition theorem. | A. Illanes, V. Martínez-de-la-Vega and D. Michalik, *Symmetric products as cones, Peano curves*, Houston J. Math. 45 (2019), 1187–1195. |
 | m605 | [Finite-set stage and intersection recovery](../solved/m605/README.md). | E. Castañeda-Alvarado and J. Sánchez-Martínez, *On the Unicoherence of F_n(X) and SF_m^n(X) of Continua*, Topology Proceedings 42 (2013), 309–326, pp.320–321. |
 | m606 | [Whitney sliding-window reconstruction](../solved/m606/README.md). | S. López and N. Ordoñez, *Continua X for Which C(X) Has a Plane Neighborhood at the Top*, Topology Proceedings 44 (2014), 151–159, Theorem 5.1. |

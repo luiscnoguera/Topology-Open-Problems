@@ -259,4 +259,6 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 - m1234: [integrated dense hereditary result](../solved/m1234/README.md).
 - m1224: [local finite-point readers and products](https://github.com/luiscnoguera/Topology-Open-Problems/blob/c722b9c1bd39317735752a2bae496fb45f4718eb/research/FiniteCoefficientRecovery/LOCAL-READERS.md), sufficient class only.
 - m1201/m1202: [written dual sequential-layer candidates](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f60345d66c4fc2f62e5c08e8340625805acef9fc/research/FiniteCoefficientRecovery/README.md), pending separate audit.
-- m1216, m1218, m1219, m1226, m1227, m1233, m1235: [written credited ordinal-cut reconstruction](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3b4457b315b472d93717b8b54781e1c3a4b16d4a/research/FiniteCoefficientRecovery/ORDINAL-CUTS.md), pending separate project audit, not counted here. The earlier external Lean proof is explicitly credited.
+- m1216, m1218, m1219, m1226, m1227, m1233, m1235: now [integrated with a scoped local audit](../solved/derived/OrdinalCutRecovery/README.md).
+
+- m1228/m1229: [ordered-product extension](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md) proves countable metacompactness of Cp of arbitrary products of compact LOTS, bounded-layer equivalence for those products, and two-point linear extension for closed subsets of compact LOTS. General problems remain open here.

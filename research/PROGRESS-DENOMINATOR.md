@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 217 |
+| Project, including credited transfers and derived answers | 224 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,326
+| Not yet classified as resolved here | 1,319
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -139,3 +139,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 39: m834 (Q14) is the two-edge uniform effective-descent criterion. [Proof](../solved/m834/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524). The m821 two-bit compression adds no marginal. m832 remains uncounted pending its separate audit. Ledger: 216 project + 70 external-only = 286 distinct; 1,327 pending.
 
 - Chapter 55 m1234, Problem 19: one project answer (credited generalized reconstruction); [audit 49413984580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580).
+
+- Chapter 55: seven additional credited ordinal-cut answers m1216, m1218, m1219, m1226, m1227, m1233, m1235, [shared audit 49415137580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580). m1234 already counted once. Totals 224 project + 70 external, 1319 retained.

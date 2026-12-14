@@ -1,3 +1,7 @@
+## 2026-12-14 — Ordinal cut recovery (m1216, m1218, m1219, m1226, m1227, m1233, m1235)
+
+Seven exact credited answers using one metacompact ordinal Cp example. [Shared written proof](solved/derived/OrdinalCutRecovery/README.md) and [audit 49415137580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580) at 894d6121 (endpoint error bounds and conditional rank shrinking; not end-to-end topology). Dow–Junnila–Pelant and Topology by Example TBE-OP-0223 credited. m1234 already counted, not duplicated. The new ordered-product theorem and m1228/m1229 transfers remain [written research](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md); m1201/m1202 await separate audit.
+
 ## 2026-12-14 — Finite coefficient recovery (m1234)
 
 [m1234](solved/m1234/README.md): affirmative in ZFC, with a stronger hereditary conclusion for arbitrary compact ordinal intervals. TBE-OP-2719 credited. [Clean audit 49413984580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580) at c0615f72 for finite_dominated, finite_observers, support_test. The ordinal argument is written. Seven further ordinal-cover consequences and the dual sequential-layer criteria are preserved in the research branch, not counted here.
