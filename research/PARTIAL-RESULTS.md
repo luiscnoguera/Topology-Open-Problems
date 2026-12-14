@@ -281,3 +281,7 @@ m1225, m1228, m1232 are now [integrated with scoped audit](../solved/derived/Dya
 ## Chapter 55 remaining scope
 
 m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restricted bounded-layer notes. [Weighted iteration and interior recovery](https://github.com/luiscnoguera/Topology-Open-Problems/blob/0fec2069284525e8a7e10d76d971defee2df19fe/research/FiniteCoefficientRecovery/ITERATION-AND-ADDITIVITY.md) gives closed labelled finite-power embeddings into double Cp and the Baire-domain closed-additivity reduction, not answers to the eight remaining questions.
+
+## Stone edge round
+
+[m1498](../solved/m1498/README.md) recorded as an intrinsic characterization, not a universal coatomistic theorem. [m1499 finite height](StoneEdgeComposition/FINITE-HEIGHT.md) and [m1502 complement counts](StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md) remain partial; [m813](StoneEdgeComposition/GROUP-FAMILY.md) is a written negative candidate awaiting separate audit. Six Chapter 64 marginals remain.

@@ -139,3 +139,7 @@ Clementino–Hofmann, [Triquotient maps via ultrafilter convergence](https://swe
 ### F_sigma recovery
 
 P. Howard, K. Keremedis, J. E. Rubin and H. Rubin, *Disjoint unions of topological spaces and choice*, Theorem 3: classical F_sigma heredity of metacompactness. [m1229](solved/m1229/README.md) reconstructs the cover argument and applies it to bounded function spaces.
+
+## Stone edge composition
+
+De Jager–Künzi, *Atoms, anti-atoms and complements in the lattice of quasi-uniformities* (2006), and *Infima of quasi-uniform anti-atoms* (2006), supply the original questions and earlier structural results. [m1498](solved/m1498/README.md) contributes the explicit Stone joint-edge hull test. [Partial complement counts](research/StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md) use the original principal-preorder setting; no historical priority claim.

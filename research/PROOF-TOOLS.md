@@ -75,3 +75,7 @@ At a positive threshold, the sensitive coordinates of a continuous scalar functi
 ## Closed-layer F_sigma recovery
 
 For increasing closed layers F_n covering A, refine the ambient cover augmented by the complement of F_(n+1), then cut the refinement by the complement of F_n. Every point is retained at its first layer and excluded from all later stages. [m1229](../solved/m1229/README.md), [actual topological cover lemma audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166).
+
+## Stone edge composition
+
+[Joint edge hull](../solved/m1498/README.md): on beta(X²) close a set under the endpoint projection of joint triple ultrafilters whenever both adjacent projections are already present. This is exactly the square axiom. Minimal point hulls detect anti-atom infima. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49422319650). [Finite-height separation](StoneEdgeComposition/FINITE-HEIGHT.md) covers a preorder's complement by finitely many transitive pieces; [finite quotient connectivity](StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md) gives exact counts for two classes of principal equivalences.

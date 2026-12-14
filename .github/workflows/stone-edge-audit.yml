@@ -1,0 +1,32 @@
+name: Stone edge composition audit
+on:
+  push:
+    branches: [research/stone-edge-composition-20261214, main]
+    paths:
+      - 'research/StoneEdgeComposition/*.lean'
+      - 'solved/derived/StoneEdgeComposition/*.lean'
+      - '.github/workflows/stone-edge-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare dependencies
+        run: |
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile Stone edge kernel
+        run: |
+          set -o pipefail
+          if test -f solved/derived/StoneEdgeComposition/StoneEdgeCore.lean; then p=solved/derived/StoneEdgeComposition/StoneEdgeCore.lean; else p=research/StoneEdgeComposition/StoneEdgeCore.lean; fi
+          lake env lean -DwarningAsError=true "$p" 2>&1 | tee /tmp/edge.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/edge.log

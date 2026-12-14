@@ -1,3 +1,7 @@
+## 2026-12-14 — Stone edge composition (m1498)
+
+[m1498](solved/m1498/README.md): Intrinsic criterion for infima of quasi-uniform anti-atoms by joint Stone edge closure and minimal point hulls. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49422319650) certifies six declarations, not the complete written Stone representation and lattice comparison. The universal coatomistic statement is not claimed. [Finite-height m1499](research/StoneEdgeComposition/FINITE-HEIGHT.md), [exact atom counts](research/StoneEdgeComposition/ATOM-COMPLEMENTS.md), [equivalence complement counts](research/StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md), and [m813 candidate](research/StoneEdgeComposition/GROUP-FAMILY.md) remain uncounted. Ledger: 235 project, 70 external-only, 305 distinct, 1,308 retained.
+
 ## 2026-12-14 — Universal finite-convergence forest (m826)
 
 [m826](solved/m826/README.md): Exact characterization of all targets via a single canonical finite-convergence forest and a set-sized fixed-point deletion test. Both implications written with no restriction on the source or target. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765) certifies the fan-topology and negative-profile kernels; no end-to-end formalization or named-class/finite-time classification is claimed. All fourteen numbered Chapter 39 items are now registered. Ledger: 233 project, 70 external-only, 303 distinct, 1,310 pending.

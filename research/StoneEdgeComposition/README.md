@@ -1,0 +1,3 @@
+# Research continuation: Stone edge composition
+
+The general m1498 criterion is now in [solved/derived/StoneEdgeComposition](../../solved/derived/StoneEdgeComposition/README.md). The remaining Chapter 64 questions have not been counted. [Finite-height preorder theorem](FINITE-HEIGHT.md), [atom counts](ATOM-COMPLEMENTS.md), [equivalence counts](EQUIVALENCE-COMPLEMENTS.md), [finite census](FINITE-CENSUS.md), [group family](GROUP-FAMILY.md).
