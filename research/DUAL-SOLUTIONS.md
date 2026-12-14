@@ -44,6 +44,10 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 
 - [m1168](../solved/m1168/README.md). Koszmider–Laustsen supply the space and the scalar-plus-separable theorem, and already cover the single-operator result. The project proves the simultaneous trace equivalence, distortion bound, closure theorem and compact-family obstruction.
 
+### Credited rank reconstruction
+
+- [m172](../solved/m172/README.md): [Anton E. Lipin, Theorem 2.1](https://arxiv.org/abs/2505.18704) supplies the crossing-fibre and rank argument. The project reconstructs the proof at the book's countable Hausdorff/regular question, isolates its weaker intersection invariant, checks four rank kernels in Lean, and distinguishes the T1 variant of m174. No priority claim.
+
 ### Verified transfers and reconstructions recovered from the literature-only index
 
 - [m281–m284](../solved/m281-m284/README.md): the project reconstructs the four exact book answers using coordinate covers and audits the combinatorial core in Lean. [Boaz Tsaban (2004)](https://doi.org/10.1016/j.apal.2003.03.001) supplies the coordinate-cover characterization, analytic ambient result, ultrafilter and tower obstructions, and the consistency model. No priority claim.

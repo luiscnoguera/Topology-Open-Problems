@@ -74,6 +74,7 @@ m142	project	m142	../solved/m142/README.md	Negative ZFC answer by same finite-va
 m143	external	m143	../solved/m143/README.md	Affirmative for the canonical draft LΣ(≤ω) conclusion, Casarrubias Segura–Okunev–Paniagua Ramírez (2008), Theorem 3.1. Literal <ω variant in accessible printed extract is negative by the countably infinite double-arrow power; see edition caveat. Count once.
 m144	project	m144	../solved/m144/README.md	Affirmative in ZFC in the upward Wallman interpretation of Theorem 5.6; well-founded closed-core tree; two Lean kernels and one focused detector replay (49162823217); complete written forcing argument.
 m167	project	m167	../solved/m167/README.md	Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions.
+m172	project	m172	../solved/m172/README.md	Negative in ZFC for countable crowded Hausdorff and regular squares; reconstruction of Lipin (2025), Theorem 2.1, with four audited rank declarations (49236974748).
 m177	external	m177	../solved/m177/README.md	Affirmative in ZFC; Juhász–Shelah–Soukup (2009), Theorems 2–3; Comfort–Hu (2010), Theorem 4.2(iv).
 m179	external	m179	../solved/m179/README.md	Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable.
 m188	project	m188	../solved/m188/README.md	Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction.

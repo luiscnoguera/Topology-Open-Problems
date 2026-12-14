@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 153 project resolutions, 70 external-only decisions, and 1,390 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 154 project resolutions, 70 external-only decisions, and 1,389 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -79,6 +79,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m142](solved/m142/README.md) — Ch. 6 Q14, compact metrizable-valued USC images | Negative in ZFC by the same counterexample; shared written proof and audited kernels. |
 | [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
 | [m167](solved/m167/README.md) | Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions. |
+| [m172](solved/m172/README.md) — Ch. 7 Q23, countable case | Negative in ZFC; Lipin's crossing-fibre rank construction, reconstructed and [four Lean kernels audited](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748). |
 | [m188](solved/m188/README.md) | Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction. |
 | [m229](solved/m229/README.md) | Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers. |
 | [m234](solved/m234/README.md) | Ch. 9 Q6.2 Sfin(Γ,Ω), Fσ heredity. Affirmative in ZFC; direct diagonal padding, with Orenshtein–Tsaban (2011), Corollary 2.4 credited. |

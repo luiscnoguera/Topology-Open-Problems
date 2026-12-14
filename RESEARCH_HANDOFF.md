@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — Rank resolvability, exact m172
+
+[m172](solved/m172/README.md) is negative in ZFC; Lipin's crossing-fibre argument reconstructed, with four audited declarations at b598375a ([run 49236974748](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748)). The [research notes](research/rank-resolvability-m172.md) give a CH countable T1 non-3-resolvable-square construction for m173/m174, and the ZFC negative Hausdorff/regular countable clauses of m174. Do not count either full marginal or m271 yet. m281–m284 unchanged. Counts: 154 project, 70 external-only, 224 distinct, 1,389 not yet classified. Mere literature references do not create entries.
+
 ## 2026-12-14 — Coordinate-cover heredity (m281–m284)
 
 Four project reconstructions, with published arguments and models credited to Tsaban: m281, m282 and m284 negative in ZFC; m283 relatively independent (CH counterexample and Tsaban's positive consistency model). [Written proof and audited core](solved/m281-m284/README.md). First audit 49234238751 passed; explicit detector-term replay passed its compilation step in 49234785197. The conditional m271 construction remains on research/coordinate-heredity-m281-m284, uncounted. CL-007 untouched. Counts: 153 project, 70 external-only, 223 distinct, 1,390 not yet classified.

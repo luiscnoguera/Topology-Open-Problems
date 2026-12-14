@@ -557,6 +557,14 @@ Printed p.5 Q14 (marginal 23, not draft 1022). Affirmative in ZFC; actually all 
 | [m144](solved/m144/README.md) | 147 | Q16, absoluteness of compact LΣ(<ω) | Affirmative in the exact upward convention of Theorem 5.6; two Lean kernels and [detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). |
 
 
+## Chapter 7 — rank reconstruction (2026-12-14)
+
+| Marginal | Exact scope | Answer |
+|---|---|---|
+| [m172](solved/m172/README.md) (printed 175) | Q23 countable Hausdorff and regular variants | Negative in ZFC; complete reconstruction of Lipin's Theorem 2.1 and [four audited rank declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748). |
+
+[m173–m174 research notes](research/rank-resolvability-m172.md): countable Hausdorff and regular clauses of m174 negative in ZFC; T1 example under CH, no full count for either marginal.
+
 ## Chapter 7 — externally resolved draft marginals (2026-12-13)
 
 | Marginal | Draft question | Status | Source |

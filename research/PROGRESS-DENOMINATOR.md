@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 153 |
+| Project, including credited transfers and derived answers | 154 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,390
+| Not yet classified as resolved here | 1,389
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -80,6 +80,7 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - Chapter 6 m141 and m142 (printed 144 and 145): two exact negative answers sharing one finite-valued counterexample, with two Lean kernels and two detector replays (49161159904). Each marginal counted once; published nonmembership dependency credited separately.
 
 - Chapter 7 draft p. 56: m177 (Q26 first clause) and m179 (Q27) counted externally; m178 remains uncounted. Printed global numbers not independently checked.
+- Chapter 7 draft p. 55: m172 (printed 175, Q23 countable clause) is a credited project reconstruction of Lipin's theorem; four audited rank declarations. m173 and m174 remain uncounted: partial separation-axiom answers and CH existence only.
 
 - Chapter 6 m144 (printed 147): project affirmative answer in the exact upward sense of Theorem 5.6, not a claim of downward reflection. Count once; dense-metrizability consequence is not another numbered resolution.
 
