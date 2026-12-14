@@ -87,6 +87,9 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1152](../m1152/README.md) — Ch. 52 Q5(a). Yes consistently, by Brech–Koszmider in the Cohen model.
 - [m1153](../m1153/README.md) — Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider.
 - [m1154](../m1154/README.md) — Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
+- [m1162](../m1162/README.md) — Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample.
+- [m1163](../m1163/README.md) — Ch. 52 Q13. Yes in ZFC by Schlackow’s separable Koszmider compactum.
+- [m1164](../m1164/README.md) — Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism.
 - [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
 - [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
 - [m1447](../m1447/README.md), Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets: Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.

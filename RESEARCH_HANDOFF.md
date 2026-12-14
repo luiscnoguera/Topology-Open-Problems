@@ -982,3 +982,7 @@ From 52889b1e1ac9d031674f6917b3a73c42c9f4e77a. [Audit and limits](research/Selec
 ## Compact traces and Banach spaces · 2026-12-13
 
 From f1584a17f742da29b39abe6a7feb6183e58e6d1b. [Evidence and limits](research/Compact-trace-audit.md). Reuse m1142 for compact pointwise closures via finite incompatibility of open cuts, m1143 for lifting Baire maps to the Stone space of regular opens, and m1155 for families of finite lists that can vary with the test set. Do not replace the lists by one sequence of atomic measures. In m1161 the signed patterns contain infinitely many entire terms of any prescribed disjoint sequence. m1152 and m1153 share a model. m1154 requires a different nonuniversality theorem.
+
+## Chapter 52 · Operators on C(K)
+
+Literature decisions [m1162](solved/m1162/README.md), [m1163](solved/m1163/README.md), [m1164](solved/m1164/README.md). [m1168](solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.

@@ -41,3 +41,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - [m1141](../solved/m1141/README.md). Mykhaylyuk and Pol give the binary counterexample. Our regular-open lifts show that both factors can be extremally disconnected.
 - [m1161](../solved/m1161/README.md). Koszmider and Shelah prove the result even for weaker hypotheses. We preserve infinitely many whole terms of an arbitrary prescribed antichain inside every signed pattern.
 - [m188](../solved/m188/README.md) uses Chapter 8 Theorem 19 as input to the hyperspace, power and incidence tests. The published equivalence is credited as a dependency.
+
+- [m1168](../solved/m1168/README.md). Koszmider–Laustsen supply the space and the scalar-plus-separable theorem, and already cover the single-operator result. The project proves the simultaneous trace equivalence, distortion bound, closure theorem and compact-family obstruction.

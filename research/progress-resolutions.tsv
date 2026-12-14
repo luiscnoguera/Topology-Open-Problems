@@ -162,3 +162,7 @@ m1153	external	m1153	../solved/m1153/README.md	Ch. 52 Q5(b). Yes, the omitted sp
 m1154	external	m1154	../solved/m1154/README.md	Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
 m1155	project	m1155	../solved/m1155/README.md	Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets.
 m1161	project	m1161	../solved/m1161/README.md	Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern.
+m1162	external	m1162	../solved/m1162/README.md	Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample.
+m1163	external	m1163	../solved/m1163/README.md	Ch. 52 Q13. Yes in ZFC by Schlackow’s separable Koszmider compactum.
+m1164	external	m1164	../solved/m1164/README.md	Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism.
+m1168	project	m1168	../solved/m1168/README.md	Ch. 52 Q18. Yes in ZFC. Simultaneous scalar recovery and a common c₀ carrier on weak-operator separable families.

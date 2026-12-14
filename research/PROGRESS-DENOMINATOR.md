@@ -25,9 +25,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 100 |
-| External only (no project answer counted) | 63 |
-| Not yet classified as resolved here | 1,450 |
+| Project, including credited transfers and derived answers | 101 |
+| External only (no project answer counted) | 66 |
+| Not yet classified as resolved here | 1,446 |
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -112,3 +112,7 @@ Chapter 1 Q4 is printed P5, draft m4. Order characterization of divisibility by 
 - m229 adds the uncountable-size answer as printed. Total 93 project and 59 external, 152 distinct decisions and 1,461 remaining.
 
 - Chapters 7, 8, 50 and 52 add seven project arguments and four literature-only answers. The two parts of Chapter 52 Q5 have separate draft numbers but share one published example. Total 100 + 63 = 163, leaving 1,450.
+
+## Chapter 52 · Operators on C(K)
+
+Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163/README.md), [m1164](../solved/m1164/README.md). [m1168](../solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](../solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.

@@ -164,3 +164,7 @@ List it under the original problem, with its exact scope. Link its written proof
 - [Chapter 9 m245 and m270](Selection-audit.md) · CH obstruction to Borel additivity and negative answers to the five τ-source clauses only. Both marginals remain pending.
 
 - [Scope checks](Compact-trace-audit.md) · m168 without regularity and the unrestricted tactic problems m204–m206 remain in the queue. P25 still requires simultaneous alternation bounds.
+
+## Chapter 52 · Operators on C(K)
+
+Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163/README.md), [m1164](../solved/m1164/README.md). [m1168](../solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](../solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
