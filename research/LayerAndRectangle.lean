@@ -2,14 +2,14 @@ import Mathlib
 
 namespace LayerAndRectangle
 
-def height (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+noncomputable def height (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 
 theorem height_step (n : ℕ) :
     height n / (1 + height n) = height (n+1) := by
   unfold height
   push_cast
   have h : (0 : ℝ) ≤ n := by positivity
-  field_simp <;> ring
+  field_simp
 
 theorem layer_step (n : ℕ) (l : ℝ) :
     (l * height n) / (1 + height n) = l * height (n+1) := by
