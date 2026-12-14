@@ -15,7 +15,7 @@ theorem orbit_obstruction {G X : Type*} [Group G] [MulAction G X]
   letI : Finite (G ⧸ MulAction.stabilizer G x) :=
     Finite.of_equiv _ (MulAction.orbitEquivQuotientStabilizer G x)
   have hi : (MulAction.stabilizer G x).FiniteIndex :=
-    Subgroup.finiteIndex_of_finite_quotient _
+    Subgroup.finiteIndex_of_finite_quotient
   have hs : S ⊆ MulAction.stabilizer G x := by
     intro s hS
     exact MulAction.mem_stabilizer_iff.mpr (hfix s hS)
