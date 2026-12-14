@@ -93,3 +93,44 @@ theorem markerReindex {X : Type*}
 #print axioms finitePrefixThreshold
 #print axioms markerReindex
 end CL007Audit
+
+namespace CL007Audit
+open Set
+
+/-- Baire obstruction in explicit countable closed-set form.
+The hypothesis hBaire is the ordinary category consequence for a nonempty
+Baire space, indexed by Nat × Bool. No Luzin-set existence is formalized. -/
+theorem denseColorsNoEventualPredictor {Y : Type*} [TopologicalSpace Y]
+    (target : Y → Bool) (f : ℕ → Y → Bool)
+    (hclosed : ∀ n b, IsClosed {y : Y | f n y = b})
+    (hdense : ∀ (O : Set Y), IsOpen O → O.Nonempty →
+      ∀ b : Bool, ∃ y ∈ O, target y = b)
+    (hBaire : ∀ C : ℕ → Bool → Set Y,
+      (∀ n b, IsClosed (C n b) ∧
+        ∀ O : Set Y, IsOpen O → O.Nonempty → ¬ O ⊆ C n b) →
+      ∃ y : Y, ∀ n b, y ∉ C n b)
+    (hevent : ∀ y : Y, ∃ N : ℕ, ∀ n ≥ N, f n y = target y) :
+    False := by
+  let C : ℕ → Bool → Set Y := fun n b =>
+    ⋂ k : {k : ℕ // n ≤ k}, {y : Y | f k.val y = b}
+  have hC : ∀ n b, IsClosed (C n b) ∧
+      ∀ O : Set Y, IsOpen O → O.Nonempty → ¬ O ⊆ C n b := by
+    intro n b
+    constructor
+    · exact isClosed_iInter (fun k => hclosed k.val b)
+    · intro O ho hne hsub
+      obtain ⟨y, hy, hcolor⟩ := hdense O ho hne (!b)
+      obtain ⟨N, hN⟩ := hevent y
+      have hyC : y ∈ C n b := hsub hy
+      let k : {k : ℕ // n ≤ k} := ⟨max n N, le_max_left _ _⟩
+      have hk : f k.val y = b := Set.mem_iInter.mp hyC k
+      have he : f k.val y = target y := hN (max n N) (le_max_right _ _)
+      have hb : b = !b := hk.symm.trans (he.trans hcolor)
+      cases b <;> simp at hb
+  obtain ⟨y, hy⟩ := hBaire C hC
+  obtain ⟨N, hN⟩ := hevent y
+  apply hy N (target y)
+  exact Set.mem_iInter.mpr (fun k => hN k.val k.property)
+
+#print axioms denseColorsNoEventualPredictor
+end CL007Audit
