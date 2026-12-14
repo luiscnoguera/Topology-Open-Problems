@@ -23,6 +23,11 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m172, countable Hausdorff squares](m172-visual-proof.mp4): each nonempty open set contains a tail of ranks, giving countably many dense colors.
 - [m1411, countable tightness and AM/AD](m1411-visual-proof.mp4): an evaluation embedding transports the missing closure witnesses into a countable group.
 
+- [m116, two-channel tail oscillation](m116-visual-proof.mp4): freeze at two anchors and recover an unbounded majorant from bounded phases.
+- [m118, extending normal covers](m118-visual-proof.mp4): combine the whole-product extension property with finite-prefix covers.
+- [m130, finite rank does not multiply](m130-visual-proof.mp4): one-sided gaps force exact rank three, while partial graphs bound the square by seven.
+- [m1056, polyhedral shape of product Sturmian hulls](m1056-visual-proof.mp4): independent coordinate tilings recover product hulls whose shape is represented by a finite polyhedron.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
