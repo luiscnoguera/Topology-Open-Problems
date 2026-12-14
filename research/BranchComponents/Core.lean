@@ -1,11 +1,13 @@
 import Mathlib
-open Set Topology
+open Set Filter Topology
 
 theorem disjointBranchLabel {A : Type*} (g₀ g₁ : A → A)
     (h : ∀ t, g₀ t ≠ g₁ t) (t : A) (a b : Bool)
     (he : (if a then g₁ t else g₀ t) = (if b then g₁ t else g₀ t)) :
     a = b := by
-  cases a <;> cases b <;> simp_all
+  cases a <;> cases b <;> simp at he ⊢
+  · exact h t he
+  · exact h t he.symm
 
 theorem contractionFibreUnique (c d : ℝ) (hc : 0 ≤ c) (h : c < 1)
     (hd : 0 ≤ d) (hb : ∀ n : ℕ, d ≤ c ^ n) : d = 0 := by
