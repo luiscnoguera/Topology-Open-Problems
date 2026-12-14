@@ -657,9 +657,182 @@ def group_transfer(t):
               "The group is countable, hence countably tight, but fails both AM and AD.")
     return s.im
 
+def tail_phase(t):
+    s=Scene("m116","FROM BOUNDED TO UNBOUNDED EXTENSION",t,53)
+    a,b,c,d=COL[:4]
+    if t<14:
+        s.head("Freeze the tail at two different anchors")
+        for row,y in enumerate((246,378,510)):
+            s.text(197,y,("Original","Anchor 0","Anchor 1")[row],22)
+            for j in range(8):
+                x=325+91*j; col=a if j<4 or not row else COL[row]
+                s.box((x-31,y-30,x+31,y+30),col,"#0c1624")
+                s.text(x,y,("x"+str(j+1)) if j<4 or not row else str(row-1),22,col,"m")
+        s.line((647,187),(647,559),GREY,2)
+        s.text(640,163,"keep the prefix  |  replace the tail",24)
+        s.cap("Continuity on a product gives local uniform convergence of these truncations.",
+              "A delayed budget records the running maximum in increments between zero and one.")
+    elif t<28:
+        s.head("Split the budget into two bounded signals")
+        for i,y in enumerate((279,453)):
+            for j in range(7):
+                x=276+j*118
+                size=(75-(j*29)%65) if i==0 else (16+(j*29)%65)
+                s.box((x,y-size,x+68,y+3),COL[i],COL[i],3)
+            s.text(188,y-16,("P₀","P₁")[i],33,COL[i])
+        s.text(640,516,"The two accumulated phases add to H ≥ |f|.",26)
+        s.text(640,187,"Transmit exp(i P₀) and exp(i P₁), not the unbounded phases.",25)
+        s.cap("Both complex signals extend because their real and imaginary components are bounded.",
+              "On its matching anchor, every omitted term of each signal is exactly zero.")
+    elif t<42:
+        s.head("A large tail leaves a detectable chord")
+        center=(586,368);r=158
+        s.d.ellipse((428,210,744,526),outline=GREY,width=3)
+        theta=min(1.48,(t-28)*.22);p=(744,368);q=(586+r*math.cos(theta),368-r*math.sin(theta))
+        s.line(p,q,b,5);s.dot(*p,12,a);s.dot(*q,12,b)
+        s.text(786,371,"start",21,a)
+        s.text(887,275,"first crossing of 1 radian" if theta>=1 else "accumulating phase",25,b)
+        s.text(640,566,"Phase step ≤ 1, so the first crossing lies in [1, 2].",24)
+        s.cap("If |f| is large, one channel still has a large tail after k = floor(|f|/2).",
+              "Its chord is bounded away from zero before phase wrapping can hide it.")
+    else:
+        s.head("Build a majorant, then extend exactly")
+        boxes=[(157,265,422,443),(507,265,773,443),(858,265,1123,443)]
+        for j,box in enumerate(boxes):
+            s.box(box,COL[j],"#0b1724");x=(box[0]+box[2])/2
+            s.text(x,314,("Detect tails","Bound |f|","Recover f")[j],26)
+            s.text(x,389,("oscillation dₖ","continuous h","h · extension of f/h")[j],20,COL[j])
+            if j:s.arrow((boxes[j-1][2]+8,352),(box[0]-8,352),GREY)
+        s.cap("The extended signals stabilize locally, so only finitely many tail penalties are active nearby.",
+              "Their weighted sum gives h ≥ |f| on A. Extend bounded f/h and multiply back.")
+    return s.im
+
+def cover_transfer(t):
+    s=Scene("m118","EXTENDING NORMAL COVERS IN PRODUCTS",t,45)
+    a,b,c,d=COL[:4]
+    if t<14:
+        s.head("Two inputs for a global normal cover")
+        s.box((165,217,585,489),a,"#091725");s.box((695,217,1115,489),b,"#21150e")
+        s.text(375,279,"Whole product",29,a);s.text(905,279,"Finite prefixes",29,b)
+        s.text(375,364,"C* embedding ⇒ C embedding",23)
+        s.text(905,364,"Pᵞ embedding at each stage",23)
+        s.text(640,543,"Goal: Pᵞ embedding of the entire countable product",26)
+        s.cap("m116 supplies the real-function extension property on the full product.",
+              "Finite stages extend normal covers under the separate hypotheses of Question 10.")
+    elif t<30:
+        s.head("Lift finite-slice covers, then trim")
+        for i in range(3):
+            x=190+i*320
+            s.box((x,210,x+252,503),COL[i],"#101b29")
+            s.text(x+126,255,("Slice A","Cover on X prefix","Pulled-back cover")[i],22)
+            for j in range(3):
+                xx=x+60+j*60; y=368+(-1)**j*37
+                s.box((xx-40,y-33,xx+40,y+33),COL[j],None,18)
+            if i:s.arrow((x-54,363),(x-8,363),GREY)
+        s.text(640,560,"Trim each pullback by the full cozero extension of its U.",24)
+        s.cap("Take a uniformly locally finite cozero refinement, then anchor coordinates beyond each prefix.",
+              "Use the finite-stage extensions. Trimming ensures every trace on A refines its assigned U.")
+    else:
+        s.head("The countable layers cover A")
+        s.box((171,190,1109,542),GREY,"#091427");s.text(1050,228,"X",28)
+        for i in range(4):
+            x=343+i*190
+            s.box((x-115,317-i*12,x+110,442-i*12),COL[i],None,30)
+        s.line((246,378),(1034,378),a,3);s.text(212,378,"A",27,a)
+        s.dot(990,482,10,b);s.text(864,489,"add a cozero set off A",20,b)
+        s.cap("Add a cozero set disjoint from A covering what the lifted layers miss.",
+              "The resulting σ-locally finite cozero cover is normal. Transfer: Ohta and Yamazaki.")
+    return s.im
+
+def rank_square(t):
+    s=Scene("m130","EXACT RANK DOES NOT MULTIPLY",t,47)
+    a,b,c,d=COL[:4]
+    if t<14:
+        s.head("Split a real line, with some isolated middles")
+        s.line((185,430),(1095,430),GREY,3)
+        for i in range(6):
+            x=247+i*156
+            s.line((x,239),(x,429),GRID,3)
+            s.dot(x,263,12,a);s.dot(x,370,12,b)
+            if i in (1,3,4):s.dot(x,317,11,c)
+            s.text(x,470,("⋯","s","⋯","t","u","⋯")[i],24)
+        s.text(640,180,"Each real label has two ports, sometimes a middle.",25)
+        s.cap("The natural label projection gives rank at most three. Rank two must omit a port at each middle.",
+              "A closed network set omitting a port forces a one-sided gap at that label.")
+    elif t<29:
+        s.head("Each network set accounts for countably many gaps")
+        s.line((180,369),(1100,369),GREY,3)
+        for j in range(4):
+            x=327+j*200
+            s.line((x-94,369),(x,369),b,5);s.dot(x,369,11,c);s.dot(x-57,369,7,a)
+            s.text(x,417,f"s{j+1}",19,c,"m")
+        s.text(640,271,"Assign a different rational to each one-sided gap.",26)
+        s.text(640,510,"Countable network × countably many gaps cannot cover the ℵ₁ middles.",22)
+        s.cap("The gaps for a fixed network set and a fixed side give an injection into the rationals.",
+              "So the lexicographic space really has exact rank three.")
+    else:
+        s.head("Seven points suffice on each partial graph")
+        for i in range(3):
+            for j in range(3):
+                x=375+128*j;y=229+124*i
+                active=i!=1 or j==1
+                s.box((x-40,y-39,x+40,y+39),a if i!=1 else c if active else GRID,"#0b1523")
+                s.dot(x,y,13,a if i!=1 else c if active else GRID)
+        for i,label in enumerate(("lower port","middle","upper port")):s.text(283,229+124*i,label,20,GREY,"r","rm")
+        s.text(914,287,"2 × 3 port rectangle",26,a)
+        s.text(914,363,"+ 1 middle pair",26,c)
+        s.text(914,471,"≤ 7, not exact 9",29)
+        s.cap("On each graph, fixing the first label fixes the second. Moving the first approaches one of its ports.",
+              "Countably many such graphs and their transposes cover all double-middle pairs.")
+    return s.im
+
+def tile_shape(t):
+    s=Scene("m1056","QUASIPERIODIC TILING SPACES",t,43)
+    if t<16:
+        s.head("Take products of Sturmian interval tilings")
+        def edges(alpha,lo,n):
+            out=[lo]
+            for j in range(n):
+                bit=math.floor((j+1)*alpha)-math.floor(j*alpha)
+                out.append(out[-1]+(106 if bit else 65))
+            return out
+        xs=edges((math.sqrt(5)-1)/2,273,8);ys=edges(math.sqrt(2)-1,206,4)
+        for i in range(len(xs)-1):
+            for j in range(len(ys)-1):
+                if t>=.45*(i+j):
+                    x,u=xs[i:i+2];y,v=ys[j:j+2]
+                    s.d.rectangle((x,y,u,v),fill=("#1c4f6e","#502e69","#265449","#6f443a")[(u-x>90)*2+(v-y>90)],outline=GREY,width=2)
+        if 7<t<15:
+            s.line((xs[0]-25,(ys[1]+ys[2])/2),(xs[-1]+25,(ys[1]+ys[2])/2),COL[0],4)
+            s.line(((xs[3]+xs[4])/2,ys[0]-22),((xs[3]+xs[4])/2,ys[-1]+20),COL[1],4)
+        s.text(635,173,"Each box is a product of one tile from each coordinate.",23)
+        s.text(640,556,"Schematic two-dimensional product. The construction works in every finite dimension.",20,GREY)
+        s.cap("A coordinate line through tile interiors recovers its labeled interval tiling.",
+              "Independent translations recover the product of the one-dimensional hulls.")
+    elif t<32:
+        s.head("Use equal stages in all coordinates")
+        for i,x in enumerate((307,641,975)):
+            for j,y in enumerate((320,430)):
+                for dx in (-38,38):
+                    s.d.ellipse((x+dx-38,y-31,x+dx+38,y+31),outline=COL[j],width=4)
+                s.dot(x,y,6,WHITE)
+            s.text(x,230,("Stage n","Stage n+1","Stage n+2")[i],25)
+            if i:s.arrow((x-90,375),(x-242,375),GREY)
+        s.text(640,522,"Each arrow is a product of homotopy equivalences.",26)
+        s.cap("A Sturmian hull is represented by inverse stages of a two-loop graph W.",
+              "Paired stages are products of W. The arrows displayed go from later stages to earlier ones.")
+    else:
+        s.head("The shape is a finite polyhedron")
+        s.text(640,327,"Sh(X) = Sh((S¹ ∨ S¹)ᵈ)",52,COL[0],"s")
+        s.text(640,455,"Cartesian products of canonical Sturmian tilings",26)
+        s.cap("In the homotopy category the inverse system becomes the constant system Wᵈ.",
+              "The product hull is also measure-theoretically equivalent to a toral Kronecker action.")
+    return s.im
+
 EPISODES={"m621":(m621,45),"m1414":(m1414,43),"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 EPISODES.update({"m59":(isbell,48),"m60":(lambda t:isbell(t,True),48),"m141":(quotient,46),"m142":(lambda t:quotient(t,True),46)})
 EPISODES.update({"m144":(finite_cores,44),"m167":(group_words,45),"m172":(rank_colors,44),"m1411":(group_transfer,43)})
+EPISODES.update({"m116":(tail_phase,53),"m118":(cover_transfer,45),"m130":(rank_square,47),"m1056":(tile_shape,43)})
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
