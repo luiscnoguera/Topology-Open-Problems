@@ -1761,6 +1761,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "m603"
@@ -1791,6 +1792,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "m604"
@@ -1821,6 +1823,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -1851,6 +1854,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -1881,6 +1885,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -1911,6 +1916,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -1941,6 +1947,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -1971,6 +1978,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -2001,6 +2009,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -2031,6 +2040,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"
@@ -2061,6 +2071,7 @@
         ],
         [
           "control",
+          "cyclic_phase_obstruction",
           [
             "scope",
             "additional_hypotheses"

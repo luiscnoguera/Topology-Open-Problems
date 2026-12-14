@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/CyclicCoverRecovery/Core.lean'
       - 'research/CyclicCoverRecovery/Probe.lean'
+      - 'research/CyclicCoverRecovery/invariant-cases.json'
       - '.github/workflows/cyclic-cover-recovery.yml'
   workflow_dispatch:
 permissions:
