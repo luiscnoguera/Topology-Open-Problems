@@ -267,6 +267,7 @@ def Collision (f : X → Y) (A U : Set X) : Prop :=
 
 /-- Unique lifting at a fixed point is equivalent to the absence of persistent
 binary collisions, with no separation assumptions. -/
+omit [TopologicalSpace Y] in
 theorem binary_cut_iff (f : X → Y) (x : X) :
     (∀ u v : Ultrafilter X, (u : Filter X) ≤ 𝓝 x →
       (v : Filter X) ≤ 𝓝 x → u.map f = v.map f → u = v) ↔
