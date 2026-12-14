@@ -29,4 +29,5 @@ jobs:
           set -o pipefail
           if test -f solved/derived/NegativeProfile/ProfileCore.lean; then p=solved/derived/NegativeProfile/ProfileCore.lean; else p=research/NegativeProfile/ProfileCore.lean; fi
           lake env lean -DwarningAsError=true "$p" 2>&1 | tee /tmp/profile.log
+          lake env lean -DwarningAsError=true "$(dirname "$p")/ForestCore.lean" 2>&1 | tee -a /tmp/profile.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/profile.log
