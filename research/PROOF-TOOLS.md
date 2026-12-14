@@ -79,3 +79,7 @@ For increasing closed layers F_n covering A, refine the ambient cover augmented 
 ## Stone edge composition
 
 [Joint edge hull](../solved/m1498/README.md): on beta(X²) close a set under the endpoint projection of joint triple ultrafilters whenever both adjacent projections are already present. This is exactly the square axiom. Minimal point hulls detect anti-atom infima. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49422319650). [Finite-height separation](StoneEdgeComposition/FINITE-HEIGHT.md) covers a preorder's complement by finitely many transitive pieces; [finite quotient connectivity](StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md) gives exact counts for two classes of principal equivalences.
+
+## Chromatic obstruction and one-bit parity recovery
+
+[Chromatic edge](../solved/m1499/README.md): unbounded chromatic number forces an edge ultrafilter with equal marginals; large girth separates direct from composed edges. Two copies of the same ultrafilter amalgamate to force a non-diagonal endpoint. [Even walks](../solved/m1500/README.md): a shared parity bit forces even concatenation, a shared order-direction bit prevents diagonal collapse. All anti-atoms above the constructed uniformity contain a strictly finer uniformity. [Boolean interval](../solved/derived/ChromaticEdge/BOOLEAN-INTERVAL.md) shows componentwise parity choices recover P(N)/Fin. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49424039280).

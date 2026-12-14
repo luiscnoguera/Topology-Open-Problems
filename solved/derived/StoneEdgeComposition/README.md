@@ -62,3 +62,8 @@ This covers infinite X and finite-dimensional orders, not arbitrary preorders. F
 m1497 asks for nontransitive anti-atoms: the finite case and Ramsey class above do not provide one. m1500 concerns an asymmetric quasi-uniformity strictly between two uniformities; in the dual representation this is a nonsymmetric admissible closed intermediate set. m1501 asks whether complements may be chosen principal-preorder generated; m1502 asks for possible complement counts. The exact dual complement conditions are C∩C'=D and H(C union C')=S. These are reductions, not answers to their existence or spectrum questions. Next test: construct or rule out minimal closed components with equal marginals and a forced cycle of arbitrary length. Preserve credit for known cases.
 
 A second candidate family is Chapter 38: the preprint Peng–Xie–Yang, arXiv:2609.07438 (7 September 2026), claims FSIN=SIN for Hausdorff groups, which if correct directly implies many of m808–m820. That source needs separate proof review; these are not new project discoveries. See ../../../research/StoneEdgeComposition/GROUP-FAMILY.md.
+
+
+## Subsequent closure of the universal question
+
+See [chromatic obstruction](../ChromaticEdge/README.md) (m1499 negative) and [even walks](../ChromaticEdge/EVEN-WALKS.md) (m1500 negative). Not all quasi-uniformities, or even all uniformities, are infima of quasi-uniform anti-atoms. This supersedes earlier open-status statements in this historical proof.

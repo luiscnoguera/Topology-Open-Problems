@@ -285,3 +285,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Stone edge round
 
 [m1498](../solved/m1498/README.md) recorded as an intrinsic characterization, not a universal coatomistic theorem. [m1499 finite height](StoneEdgeComposition/FINITE-HEIGHT.md) and [m1502 complement counts](StoneEdgeComposition/EQUIVALENCE-COMPLEMENTS.md) remain partial; [m813](StoneEdgeComposition/GROUP-FAMILY.md) is a written negative candidate awaiting separate audit. Six Chapter 64 marginals remain.
+
+## Chromatic obstruction round
+
+[m1499](../solved/m1499/README.md) and [m1500](../solved/m1500/README.md) now have complete written negative answers with audited kernels. They supersede the finite-height-only statement for m1499 and the earlier m1498 universal open-status note. m1496, m1497, m1501, m1502 remain uncounted; the m813 group manuscript is unchanged.
