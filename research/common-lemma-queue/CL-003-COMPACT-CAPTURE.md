@@ -40,3 +40,14 @@ The extra incidence graph assumption is NOT supplied by the book. Point-finitene
 For m232,m233,m236,m237, the square implications would iterate by Borel coding of finite powers, with coordinate projections recovering intermediate powers. Heredity then follows from the ordinary Borel-cover S_1 or S_fin property in each finite power and its hereditary character. The common actual selection construction from X alone was not obtained: the finite-hit condition is necessary but not enough to produce the labels. No new equivalent lemma was introduced; no claim that the CH witness disproves those four original questions.
 
 Formal work checks the finite-incidence selection and the discrete-trace component step, not the missing unrestricted graph decomposition. Inspect fresh CI before any claim of certification. No main, queue or resolution count changes.
+
+## 5. Independent Lean audit completed
+
+Commit ee930a1aceb3336304d7630893f66d4a087a110d; [run 49233823331](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49233823331), job 151463790142, completed success. The logs were inspected. `CarrierCore.lean` compiled independently with warnings as errors, no detector imports or sorryAx. Four declarations:
+
+- CL003Audit.disjointIncidenceSequence: propext, Classical.choice, Quot.sound.
+- CL003Audit.subsingletonTraces: no axioms.
+- CL003Audit.everySelectedSubsetClosed: no axioms.
+- CL003Audit.componentClopen: propext, Classical.choice, Quot.sound.
+
+ProbeIncidence ran bridge_discover but exited 1, without a complete replayable term. This is not a detector proof. The four independently compiled declarations are manual proof core, with the T1 trace/determining-cover criterion explicitly assumed. The countable compactness contradiction, metric consequence, enumeration of countable components and four restricted downstream deductions are written proofs, not certified end-to-end in Lean. No marginal has been closed in its unrestricted scope.
