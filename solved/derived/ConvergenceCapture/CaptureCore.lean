@@ -171,6 +171,7 @@ theorem lift_at_iff (g : P → Q) (r : P → X) (x : X) (W : Ultrafilter Q) :
     obtain ⟨Z, hZ, hmap⟩ := (lift_iff_images g (Filter.comap r (𝓝 x)) W).mpr hL
     exact ⟨Z, Filter.map_le_iff_le_comap.mpr hZ, hmap⟩
 
+omit [TopologicalSpace X] in
 theorem image_mem_comap_iff (g : P → Q) (r : P → X) (s : Q → Y)
     (A : Set X) (y : Y) :
     imageAt g r A ∈ Filter.comap s (𝓝 y) ↔ y ∈ interior (good g r s A) := by
@@ -191,6 +192,7 @@ theorem image_mem_comap_iff (g : P → Q) (r : P → X) (s : Q → Y)
     obtain ⟨p, hp, hr⟩ := hq q rfl
     exact ⟨p, hr, hp⟩
 
+omit [TopologicalSpace X] in
 theorem imageAt_unionOf (g : P → Q) (r : P → X) (l : List (Set X)) :
     imageAt g r (unionOf id l) = unionOf (imageAt g r) l := by
   induction l with
