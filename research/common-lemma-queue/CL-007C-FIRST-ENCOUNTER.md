@@ -32,6 +32,23 @@ Fix x,y beyond their finitely many exceptional rows. If either side is finite, e
 
 A stronger localization follows without imposing the shape hypothesis: for arbitrary A,B and BB(X), the same g works eventually on ALL nonempty rows where at least one side is finite or cofinite. Therefore any counterexample to FE on a BB space must retain unbounded first encounters along rows where both codes are infinite and coinfinite. This is a genuine restriction on the residual, not the entire FE assertion. It does not say that each pair has unbounded encounters or that all rows have this shape.
 
+
+## 2bis. Stronger theorem: countable dictionaries modulo finite
+
+The finite/cofinite theorem is a special case of the following result. For each n fix an arbitrary countable dictionary (D_nk)_k of subsets of N, independent of x,y (no effectiveness or definability in n,k is needed since both indices are countable). For a row n and a code S(x)(n), call it represented if its symmetric difference with some D_nk is finite.
+
+Under BB(X), for every pair of Borel codes A,B there is a global g such that for each x,y, eventually in n, if their intersection is nonempty and at least one of the two codes is represented, then there is a common index <=g(n).
+
+Proof. For either S=A,B, on represented rows let k_S(x)(n) be the least k with finite symmetric difference, and let c_S(x)(n) be one plus the maximum of that difference union {0}. On unrepresented rows set both quantities to 0. These are Borel coordinate functions: the finite-difference test is a countable union of countable intersections of membership tests, the least-template test excludes finitely many earlier tests, and each cutoff is defined by countably many membership tests. BB(X) supplies a common eventual bound h(n) for all four sequences (two template indices and two cutoffs). Thus for every x,y eventually, each represented code agrees with some D_nk of k<=h(n) at every j>=h(n).
+
+For either code S define q_S(x)(n) to be the maximum, over all k<=h(n), of the first j>=h(n) belonging to S(x)(n) intersect D_nk, with value 0 for a missing hit. This maximum is finite and Borel as a function of x, coordinate by coordinate. BB(X) bounds q_A and q_B eventually; take g to be the maximum of those two bounds and h.
+
+Fix x,y past all four cutoff and two next-hit exceptions. Suppose a represented side has template D_nk with k<=h(n) and the intersection has a member j. If j<=g(n), done. Otherwise j>=h(n) and agreement of the represented side with D_nk implies j belongs to the opposite side intersect D_nk. Its first such hit at or above h(n) is <=g(n), by the next-hit bound, and belongs to the represented side because it agrees with D_nk there. QED.
+
+Take the dictionary {empty,N} to recover section 2. More generally, any countable collection of equivalence classes modulo finite per row is allowed, including infinitely many infinite coinfinite templates. The theorem proves FE for a pair of codes if for every x,y all but finitely many nonempty rows have at least one represented side. In particular this holds if one code has countably many realized mod-finite types at each row.
+
+For any putative counterexample to FE, this means that for every prescribed row-dependent countable dictionary, there is no global bound on the remaining nonempty rows where BOTH codes evade the dictionary modulo finite (else combine it with the bound proved above). This is an exact restriction on any negative witness; it does not prove that such a witness exists. We have not derived countable dictionaries from Pg(X).
+
 ## 3. Positive theorem: countable separated empty-row patterns
 
 Assume Pg(X). Fix arbitrary Borel A,B. For p=(x,y) define J(p)={n:A(x)(n) intersect B(y)(n)=empty}. Suppose the family J of possible patterns is countable, and for each J0 in J there exists a finite set T_J0 subset N minus J0 meeting every strict superset J1 of J0 that belongs to J. In particular this holds when J is finite or a countable inclusion-antichain. Then FE's conclusion holds for A,B.
