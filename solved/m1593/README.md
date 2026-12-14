@@ -1,5 +1,7 @@
 # m1593 — regular k-spaces with a sigma-CF quasi-base
 
+[Watch the visual proof (English)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/50f6cff64523188b37c2408b65d1db98aa7a6c32/media/proof-series/m1593-visual-proof.mp4): finite compact traces, the convergent diagonal, and metrization (46 s).
+
 **Affirmative answer in ZFC; six Lean-audited kernel declarations.** No priority claim. Book draft Chapter 68, Question 13, p.729, marginal 1593 ([PDF page 739](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=739)). A CF family has only finitely many distinct traces on each compact set. A quasi-base consists of subsets P such that for each open U containing x there exists P with x in int P and P contained in U. No assumption that P is closed or open. The question is whether a regular k-space with a sigma-CF quasi-base is metrizable.
 
 Reuse [P1012](../../solved/P1012/README.md), specifically the compact-closed-test mechanism (CompactApprox.weakAC_iff_compact_closed_tests) and idempotent approximation recovery. Here a new diagonal argument makes sequential closure idempotent, rather than assuming the k'-space condition or trying to commute interiors with compact traces. No added hypothesis.
