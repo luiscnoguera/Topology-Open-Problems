@@ -2,7 +2,7 @@
 
 I thank the authors whose constructions, theorems, and proof methods I draw on in [Our solutions](solved/ours/README.md). I also thank Elliott Pearl for editing *Open Problems in Topology II* (Elsevier, 2007) and the chapter authors for posing and documenting the questions. The [book and edition crosswalk](research/PROGRESS-DENOMINATOR.md) explains the identifiers below.
 
-A published theorem, an earlier answer, and a project reconstruction are different contributions. I’ve linked each credit to the relevant proof, where I document the source, how I used it, and what was verified in Lean. I also thank the [Lean and mathlib contributors](https://leanprover-community.github.io/) for the tools I use to verify proofs. See the [parallel-proof index](research/DUAL-SOLUTIONS.md) for earlier answers alongside project proofs, the [literature-only index](solved/previous/README.md) for answers without a project proof.
+A published theorem, an earlier answer, and a project reconstruction are different contributions. I've linked each credit to the relevant proof, where I document the source, how I used it, and what was verified in Lean. I also thank the [Lean and mathlib contributors](https://leanprover-community.github.io/) for the tools I use to verify proofs. See the [parallel-proof index](research/DUAL-SOLUTIONS.md) for earlier answers alongside project proofs and the [literature-only index](solved/previous/README.md) for answers without a project proof.
 
 ## General and set-theoretic topology
 
@@ -22,7 +22,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | Wiesław Kubiś, Oleg Okunev and Paul Szeptycki | Upward-absoluteness convention and the well-founded-tree method. | [m144](solved/m144/README.md) |
 | Anton E. Lipin | Crossing-fibre construction and rank colouring. | [m172](solved/m172/README.md) |
 | Yinhe Peng, Boaz Tsaban and Lyubomyr Zdomskyy | Selection results and model inputs for the finite-capture deductions. | [m213–m214, m273](solved/m213-m214-m273/README.md) |
-| Arnold Miller, Boaz Tsaban and Lyubomyr Zdomskyy; Richard Laver | Product-separation construction and the consistency theorem for Borel’s conjecture. | [m239](solved/m239/README.md), [m240](solved/m240/README.md), [m244](solved/m244/README.md) |
+| Arnold Miller, Boaz Tsaban and Lyubomyr Zdomskyy; Richard Laver | Product-separation construction and the consistency theorem for Borel's conjecture. | [m239](solved/m239/README.md), [m240](solved/m240/README.md), [m244](solved/m244/README.md) |
 | Boaz Tsaban | Splitting criteria, the coordinate-cover method and the published consistency direction used by the reconstruction. | [m281–m284](solved/m281-m284/README.md) |
 | Tomasz Weiss; Michał Machura, Saharon Shelah and Boaz Tsaban | Published strong-measure-zero constructions and the linear refinement number used in the selection arguments. | [m295](solved/m295/README.md), [m296](solved/m296/README.md), [m300](solved/m300/README.md) |
 | Kenichi Tamano | Published Baire-space function-space construction and oscillation cover. | [m349](solved/m349/README.md) |
@@ -66,7 +66,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 | José M. Higes and Atish Mitra; Damian Sawicki | Laminar metric method and earlier coarse remetrization result. | [P1006](solved/P1006/README.md), [P1007](solved/P1007/README.md) |
 | Taras Banakh, Robert Bonnet and Wiesław Kubiś | Published negative result and club-set method for means on scattered compacta. | [m1407](solved/m1407/README.md) |
 | Lin and Yan | Corollary 8, used to obtain the compact-covering representation from the verified base conditions. | [P82](solved/P82-P83/P82-ESSENTIAL.md) |
-| Haskell P. Rosenthal and G. A. Sokolov | Coordinate criteria for the Eberlein and Gul’ko cases; the Rosenthal case itself is proved directly. | [P1011(d)](solved/P1011/CompactClasses.md) |
+| Haskell P. Rosenthal and G. A. Sokolov | Coordinate criteria for the Eberlein and Gul'ko cases; the Rosenthal case itself is proved directly. | [P1011(d)](solved/P1011/CompactClasses.md) |
 | Eric K. van Douwen | Countable regular crowded nodec space used by the two transfer arguments. | [m1411](solved/m1411/README.md), [m1414](solved/m1414/README.md) |
 | McCluskey, McMaster and Watson | Earlier representation of set inclusion by embeddability. | [m1476](solved/m1476/README.md) |
 | Valentin Gutev and Vesko Valov | Binary splitting, sections and the prior theorem about open maps with the Bula property. | [m1510](solved/m1510/README.md), [m1511](solved/m1511/README.md) |
@@ -79,7 +79,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 
 ## Proof-by-proof sources
 
-I’ve indexed all 189 numbered entries as of this review. I link to each proof’s attribution notes, including for proofs that use only standard facts or lemmas already established in this repository. Omission from the summary table does not imply priority or absence of earlier work. For new solutions, record the method’s author, source, and role in the solution before adding its credit here.
+I've indexed all 189 numbered entries as of this review. I link to each proof's attribution notes, including for proofs that use only standard facts or lemmas already established in this repository. Omission from the summary table does not imply priority or absence of earlier work. For new solutions, record the method's author, source, and role in the solution before adding its credit here.
 
 [m3 (P4)](solved/P4/README.md) · [m4 (P5)](solved/P5/README.md) · [m5 (P6)](solved/P6/README.md) · [m9 (P10)](solved/P10/README.md) · [m10 (P11)](solved/P11/README.md) · [m11 (P12)](solved/P12/README.md) · [m13 (P14)](solved/P14/README.md) · [m17 (P18)](solved/P18/README.md) · [m18 (P19)](solved/P19/README.md) · [m19 (P20)](solved/P20/README.md) · [m21 (P22)](solved/P22/README.md) · [m22 (P23)](solved/P23/README.md)
 
