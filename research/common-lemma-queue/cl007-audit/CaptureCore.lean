@@ -134,3 +134,106 @@ theorem denseColorsNoEventualPredictor {Y : Type*} [TopologicalSpace Y]
 
 #print axioms denseColorsNoEventualPredictor
 end CL007Audit
+
+namespace CL007Audit
+open Set
+
+/-- The first late hit of a sequence of clopen candidates has open fibers. -/
+theorem firstHitOpen {Y : Type*} [TopologicalSpace Y]
+    (A : ℕ → Set Y) (hA : ∀ j, IsOpen (A j) ∧ IsClosed (A j)) :
+    ∀ j, IsOpen {y : Y | y ∈ A j ∧ ∀ i < j, y ∉ A i} := by
+  have hprefix : ∀ j : ℕ, IsOpen {y : Y | ∀ i < j, y ∉ A i} := by
+    intro j
+    induction j with
+    | zero =>
+      have he : {y : Y | ∀ i < 0, y ∉ A i} = univ := by simp
+      rw [he]
+      exact isOpen_univ
+    | succ j ih =>
+      have he : {y : Y | ∀ i < j+1, y ∉ A i} =
+          {y : Y | ∀ i < j, y ∉ A i} ∩ (A j)ᶜ := by
+        ext y
+        constructor
+        · intro h
+          exact ⟨fun i hi => h i (by omega), h j (by omega)⟩
+        · intro h i hi
+          by_cases hij : i = j
+          · subst i
+            exact h.2
+          · exact h.1 i (by omega)
+      rw [he]
+      exact ih.inter (hA j).2.isOpen_compl
+  intro j
+  exact (hA j).1.inter (hprefix j)
+
+/-- Finite errors on selected occurrences alone still imply an eventual
+binary predictor. Late-hit existence is the only covering input here. -/
+theorem selectedLatePredictor {Y : Type*} [TopologicalSpace Y]
+    (A : ℕ → Set Y) (stage : ℕ → ℕ) (label : ℕ → Y → Bool)
+    (target : Y → Bool)
+    (hA : ∀ j, IsOpen (A j) ∧ IsClosed (A j))
+    (hlabel : ∀ j b, IsOpen {y : Y | label j y = b})
+    (hhit : ∀ N y, ∃ j, N ≤ stage j ∧ y ∈ A j)
+    (herror : ∀ y, ∃ M, ∀ j, M ≤ stage j → y ∈ A j → label j y = target y) :
+    ∃ f : ℕ → Y → Bool, (∀ N b, IsClosed {y : Y | f N y = b}) ∧
+      (∀ y, ∃ M, ∀ N ≥ M, f N y = target y) := by
+  classical
+  let B : ℕ → ℕ → Set Y := fun N j => if N ≤ stage j then A j else ∅
+  have hB : ∀ N j, IsOpen (B N j) ∧ IsClosed (B N j) := by
+    intro N j
+    by_cases h : N ≤ stage j
+    · simpa [B, h] using hA j
+    · simp [B, h]
+  have hex : ∀ N y, ∃ j, y ∈ B N j := by
+    intro N y
+    obtain ⟨j, hs, hj⟩ := hhit N y
+    exact ⟨j, by simpa [B, hs] using hj⟩
+  let pick : ℕ → Y → ℕ := fun N y => Nat.find (hex N y)
+  let f : ℕ → Y → Bool := fun N y => label (pick N y) y
+  have hspec : ∀ N y, y ∈ B N (pick N y) := fun N y => Nat.find_spec (hex N y)
+  have hmin : ∀ N y i, i < pick N y → y ∉ B N i := by
+    intro N y i hi
+    exact Nat.find_min (hex N y) hi
+  have hfiber : ∀ N b, IsOpen {y : Y | f N y = b} := by
+    intro N b
+    have he : {y : Y | f N y = b} =
+        ⋃ j : ℕ, ({y : Y | y ∈ B N j ∧ ∀ i < j, y ∉ B N i} ∩
+          {y : Y | label j y = b}) := by
+      ext y
+      constructor
+      · intro hy
+        exact Set.mem_iUnion.mpr ⟨pick N y, ⟨⟨hspec N y, hmin N y⟩, hy⟩⟩
+      · intro hy
+        obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hy
+        have hj' : pick N y = j := by
+          apply le_antisymm
+          · exact Nat.find_min' (hex N y) hj.1.1
+          · by_contra hn
+            exact hj.1.2 _ (Nat.lt_of_not_ge hn) (hspec N y)
+        change label (pick N y) y = b
+        rw [hj']
+        exact hj.2
+    rw [he]
+    exact isOpen_iUnion (fun j => (firstHitOpen (B N) (hB N) j).inter (hlabel j b))
+  refine ⟨f, ?_, ?_⟩
+  · intro N b
+    have he : {y : Y | f N y = b} = ({y : Y | f N y = !b})ᶜ := by
+      ext y
+      change (f N y = b) ↔ ¬ f N y = !b
+      cases b <;> cases f N y <;> decide
+    rw [he]
+    exact (hfiber N (!b)).isClosed_compl
+  · intro y
+    obtain ⟨M, hM⟩ := herror y
+    refine ⟨M, ?_⟩
+    intro N hn
+    have hp := hspec N y
+    have hs : N ≤ stage (pick N y) := by
+      by_contra h
+      simpa [B, h] using hp
+    have hy : y ∈ A (pick N y) := by simpa [B, hs] using hp
+    exact hM _ (le_trans hn hs) hy
+
+#print axioms firstHitOpen
+#print axioms selectedLatePredictor
+end CL007Audit
