@@ -69,6 +69,43 @@ The argument in fact works for any nonempty closed, upward-closed, homeomorphism
 
 Credit: Effros (1965); the chapter's cited [21] for Proposition 3.1; classical Whitney maps and order arcs as above. The new contribution in this checkpoint is the explicit minimum-increment stopping construction and its moving-constraint proof, not the classical inputs. No priority claim; further literature and independent mathematical audit are needed. The proof is complete in writing but not yet certified end-to-end in Lean.
 
+## 4a. Explicit finite reconstruction for m802
+
+This section makes the moving constraints concrete. It does not assume that a candidate finite table is continuous, nor does it hide a global homotopy inside an admissibility definition.
+
+Scale the original compact metric to diameter <=1. Let E_n be finite eta_n-nets, eta_n=2^(-n). Let C_n be the nonempty subsets U of E_n whose graph with edges of length <=3eta_n is connected. The finite-graph lemma in [FiniteTables](../FiniteTables/README.md) proves Hausdorff convergence of these families to C(X) inside the compact hyperspace of nonempty compact subsets. Each actual continuum is within eta_n of a member of C_n (take nodes within eta_n of it). Write alpha_n=sup_{U in C_n} dist_H(U,C(X)); alpha_n->0. This last quantity is used only to prove that sufficiently fine trials exist, not as an oracle or a finite-test predicate.
+
+For finite sets U,V put ex(U,V)=max_{u in U} min_{v in V} d(u,v). Thus ex=0 is exact inclusion, and ex is continuous for Hausdorff distance in both arguments. Use a dense sequence (p_i) in X and the explicit Whitney function
+    mu(K)=sum_{i>=1} 2^(-i)(max_{x in K} d(x,p_i)-min_{x in K} d(x,p_i)).
+It lies in [0,1], is 2-Lipschitz for Hausdorff distance and strictly increases under proper inclusion: choose a dense-sequence point sufficiently close to a new point outside the smaller compactum, so one minimum strictly decreases while no range decreases. Truncate at n to obtain mu_n; the uniform tail bound is eta_n. Normalizing to mu(X)=1 is unnecessary for this construction or for Section 4.
+
+### Finite amplitude constraints
+
+Choose positive rational margins delta_k once, for every k>=1. They can be chosen uniformly over A(X): for each ample K choose a continuum L with a neighborhood of K inside L and d_H(L,K)<1/(4k). Both a smaller neighborhood margin and the outer bound <1/(2k) survive for all sufficiently close K'. Compactness of A(X) gives a finite cover and a common delta_k>0 with N_{2delta_k}(K') contained in such an L, and L contained in N_{1/(2k)}(K').
+
+At cutoff j let A_{j,n} consist of U in C_n such that for each k<=j there is V in C_n with
+    {v in E_n : d(v,U)<=delta_k} subset V
+    and ex(V,U)<=1/k.
+These are explicit finite incidence and metric inequalities. For each fixed j, sufficiently fine n approximate every actual ample K by a passing U within eta_n: use node approximations to K and the above witnesses L; the inner margin absorbs eta_n and the outer bound absorbs 2eta_n. Conversely, if j->infty, n->infty and passing U converge to K, then K is a continuum. For each fixed k extract a convergent sequence of its V-witnesses, yielding a continuum L_k. For every x with d(x,K)<delta_k, nodes tending to x eventually satisfy the inner test and hence x belongs to L_k. The outer test gives ex(L_k,K)<=1/k. This proves K ample by its original definition. Compactness now gives convergence of A_{j,n} to A(X) along sufficiently fine scheduled trials: the lower bound is uniform by the construction and the upper bound by contradiction and subsequences. No map or retraction occurs in the finite amplitude constraints.
+
+### Finite cost and expansion
+
+Set tau_j=1/j. Choose n sufficiently large relative to j that all the preceding lower approximations hold, and alpha_n,eta_n<=tau_j/20. Such levels exist for each j. For U in C_n define
+    P_hat(U)={V in A_{j,n}: ex(U,V)<=tau_j},
+    c_hat(U)=max(0,min_{V in P_hat(U)} (mu_n(V)-mu_n(U))),
+    Q_hat(U,s)={V in C_n: ex(U,V)<=tau_j, mu_n(V)<=mu_n(U)+s+tau_j}.
+Both candidate families are nonempty: E_n itself passes the amplitude tests and covers U; U belongs to Q_hat(U,s) for s>=0. Given a finite time mesh T_n, form W_raw(U,t)=union Q_hat(U,t*c_hat(U)) and choose W(U,t) in C_n minimizing the Hausdorff distance to W_raw (ties arbitrary).
+
+For any moving rows U_j->B along this schedule, choose actual continua B'_j at distance <=alpha_n; B'_j->B. A minimizing ample superset of B'_j can be approximated by a passing V within eta_n. The relaxed inclusion test absorbs alpha_n+eta_n, giving limsup c_hat<=c(B) by continuity of c. Conversely finite minimizers have subsequential compact limits which are ample, contain B and give the opposite bound. Thus c_hat(U_j)->c(B), including when B is ample.
+
+For moving s_j->s, the families Q_hat(U_j,s_j) converge to Q(B,s). For the upper limit use compactness, ex->0 and the vanishing Whitney residual. For the lower limit use the joint Hausdorff continuity of Q from Section 4 to approximate L in Q(B,s) by L'_j in Q(B'_j,s_j), and approximate L'_j by a graph candidate V within eta_n. The inequality slack absorbs the error in ex and in mu_n: the latter is at most 2(alpha_n+eta_n)+2eta_n<tau_j. Compactness gives uniformity over the target family. The union estimate and the nearest-graph rounding now show
+    U_j->B, t_j->t  implies W(U_j,t_j)->F(B,t).
+Compactness also gives uniform convergence over input rows relative to the closest exact continua: otherwise take a subsequence of counterexample rows, contradict the moving-row result and continuity of F.
+
+For each accuracy cutoff m take j,n sufficiently far along this schedule that the uniform approximation errors, including the Hausdorff errors of the sampled families, are small enough for k<=m. The exact F is uniformly continuous on compact C(X)xI: choose one integer b_k so distances below 3/b_k imply output distance <1/(3k). Absorb input and output errors with the scheduling rule (as in Section 1). This yields actual finite tables W satisfying the common modulus for every k<=m, and endpoint, stationary-on-A_{j,n}, inclusion, and final-distance-to-A_{j,n} residuals <=1/m. The table tests use finite Hausdorff distances/excesses and the above finite incidence tests only. The moving rows theorem recovers the exact identities in the limit even when approximate rows lie outside C(X). No finite decision bound on j or n is asserted.
+
+The same relative test applies to m621 using the explicit sum/product model, finite angular nets and the closed equality of products; rounding the explicit stopped interpolation gives the common modulus and vanishing boundary/track errors. It does not require the finite root pairs or tables to agree across scales.
+
 ## 5. m622 and m623 — literature-only exact negative answers
 
 Chapter 32 Problems 51–52 [draft p.299](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=299). Write K(X)={C(p,X): p in X}. Pellicer-Covarrubias, [The hyperspaces K(X), Rocky Mountain J. Math. 35 (2005)](https://doi.org/10.1216/rmjm/1181069752), Lemma 4.7, shows K(X) compact iff X is homeomorphic to K(X), equivalently X has Kelley property. Corollary 5.2 gives this homeomorphism for a locally connected continuum. For a finite connected graph G (including a simple triod), K(G) is compact and homeomorphic to G. If K(X) is homeomorphic to K(G), it is compact, hence X is homeomorphic to K(X) and to G. No counterexample exists, so the conditional indecomposability follow-up is vacuous. Both answers are direct consequences of published results; no project priority or new formal certificate.
