@@ -8,10 +8,10 @@ m277	006	9	110	read	pista sin reducción	Compact times Split(Lambda,Lambda): ope
 m278	006	9	110	read	pista sin reducción	Additivity bounds of Split(Omega,Lambda): no exact cardinal improvement
 m279	006	9	111	read	pista sin reducción	Lower bound u for additivity Split(T,T): no improvement from existing CL
 m280	006	9	111	read	pista sin reducción	Split(Lambda,Lambda) additivity: positive consistency not unconditional
-m281	006	9	111	read	ensamblaje externo	Assembly: Cantor ambient via Tsaban Prop.4.1; ultrafilter subspace coordinate omega-cover fails large splitting; ZFC; ASSEMBLY.md
-m282	006	9	111	read	ensamblaje externo	Assembly: same witness fails omega splitting; ZFC; ASSEMBLY.md
-m283	006	9	111	read	contraejemplo condicional CH	Conditional assembly CH: simple P-point base closed under finite changes, coordinate tau-cover; draft Lambda and printed T; ASSEMBLY.md
-m284	006	9	111	read	ensamblaje externo	Assembly: Cantor ambient and ZFC tower closed under finite changes; no gamma subcover; ASSEMBLY.md
+m281	006	9	111	read	lista para ensamblar (ZFC)	Assembly: Cantor ambient via Tsaban Prop.4.1; ultrafilter subspace coordinate omega-cover fails large splitting; ZFC; ASSEMBLY.md
+m282	006	9	111	read	lista para ensamblar (ZFC)	Assembly: same witness fails omega splitting; ZFC; ASSEMBLY.md
+m283	006	9	111	read	lista para ensamblar (CH; contraejemplo relativo)	Conditional assembly CH: simple P-point base closed under finite changes, coordinate tau-cover; draft Lambda and printed T; ASSEMBLY.md
+m284	006	9	111	read	lista para ensamblar (ZFC)	Assembly: Cantor ambient and ZFC tower closed under finite changes; no gamma subcover; ASSEMBLY.md
 m285	006	9	111	read	pista sin reducción	Finite powers Split(Omega,Omega): CL-007 has selection hypothesis not available, no direct route
 m286	006	9	111	read	pista sin reducción	Finite powers Split(Omega,T): tau ordering and disjoint split not given by CL-007
 m287	006	9	111	read	pista sin reducción	Finite powers Split(T,T): cannot apply omega recovery without controlling tau and distinct labels
