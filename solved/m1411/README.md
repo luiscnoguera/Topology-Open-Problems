@@ -1,5 +1,7 @@
 # m1411 — countable-tightness topological groups and AM / AD
 
+[Watch the visual proof: A countably tight group failing AM and AD](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ba4c4a7435a142899a706da4aac1fd4ca6d93150/media/proof-series/m1411-visual-proof.mp4)
+
 **Answer: negative in ZFC for both clauses.** One countable Hausdorff abelian topological group suffices. Literature-assisted project transfer; no priority claim.
 
 Source: *Open Problems in Topology II*, Chapter 60, draft Question 3.6, p.655 (m1411), printed problem 1013; [draft PDF, page 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665). The AM (respectively AD) condition requires every point in the closure of a set but outside it to belong to the closure of a metrizable (respectively discrete) subset of that set. These subsets need not have compact closure.
