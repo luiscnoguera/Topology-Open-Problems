@@ -692,3 +692,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 66 — m1542
 
 - [m1542](solved/m1542/README.md), Q1.15: Affirmative in ZFC: rectangular cofinal accumulation recovers pseudocompactness of the mixed product, then the Stone–Čech dimension inequality applies. Project reconstruction with Artico et al., Lipparini, Tkachenko, Glicksberg and Morita credited; audited product argument and numerical transfer, not full formalization of classical inputs. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49195162662).
+
+## Chapter 65 — two published decisions
+
+- [m1512](solved/m1512/README.md), Ch. 65 Problem 3.3: Affirmative in ZFC: Gutev–Valov (2009), Theorem 1.1, gives disjoint closed sections of the open surjection. Literature-only.
+- [m1513](solved/m1513/README.md), Ch. 65 Problem 3.4: Affirmative in ZFC: Gutev–Valov (2009), Corollary 4.3, gives a compact-valued upper semicontinuous proper multiselection. Literature-only.

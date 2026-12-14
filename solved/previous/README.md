@@ -101,6 +101,8 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1488](../m1488/README.md), Ch. 63 Q3.11: a Dowker space with Dowker square: Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
 
 
+- [m1512](../m1512/README.md) — Ch. 65 Problem 3.3. Affirmative in ZFC: Gutev–Valov (2009), Theorem 1.1, gives disjoint closed sections of the open surjection. [Source](https://doi.org/10.4064/fm205-2-1).
+- [m1513](../m1513/README.md) — Ch. 65 Problem 3.4. Affirmative in ZFC: Gutev–Valov (2009), Corollary 4.3, gives a compact-valued upper semicontinuous proper multiselection. [Source](https://doi.org/10.4064/fm205-2-1).
 - [m1530](../m1530/README.md) — Ch. 66 Q1.3. Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. [Source](https://doi.org/10.1017/fmp.2025.5).
 - [m1538](../m1538/README.md) — Ch. 66 Q1.11. Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. [Source](https://doi.org/10.4064/fm250720-26-4).
 - [m1578](../m1578/README.md) — Ch. 67 Q8. Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). [Source](https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf).
