@@ -1,7 +1,7 @@
 import Mathlib
 open Set Topology
 
-def squareChart (u v : ℝ) : ℝ × ℝ :=
+noncomputable def squareChart (u v : ℝ) : ℝ × ℝ :=
   (u - min u v / 2, v - min u v / 2)
 
 theorem chartInverse (u v : ℝ) :
