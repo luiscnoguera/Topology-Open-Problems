@@ -22,8 +22,7 @@ theorem index_le {s : ℕ → ℕ} (hs : StrictMono s) (n : ℕ) : n ≤ s n := 
   induction n with
   | zero => omega
   | succ n ih =>
-    have h := hs (Nat.lt_succ_self n)
-    omega
+    exact Nat.succ_le_of_lt (lt_of_le_of_lt ih (hs (Nat.lt_succ_self n)))
 
 theorem rectangular_accumulation {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y]
