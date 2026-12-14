@@ -1,5 +1,7 @@
 # m141 and m142 — finite inverse fibres destroy LΣ(≤ω)
 
+[Watch the visual proof: A finite-valued counterexample](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b017364b80fbebf27001b0415663792afc0e6e35/media/proof-series/m141-visual-proof.mp4)
+
 Status: negative ZFC answer to both numbered questions; complete written counterexample with two Lean-audited abstract kernels and two independent detector replays. No priority claim.
 
 Scope: Chapter 6, draft p.49, Q13–14 (printed 144–145): preservation of LΣ(≤ω) under finite-valued USC maps and compact metrizable-valued USC maps, respectively. Source: https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf . Both answers are negative using one map with at most three points per value.
