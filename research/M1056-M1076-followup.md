@@ -1,0 +1,5 @@
+# Follow-up screening
+
+m1056: first CI 49212763357 accepted limitProductHomeo and orbit_product_closure using standard axioms, but productStageEquiv failed due to the unopened ContinuousMap notation scope. Correction at c03474bac77d1b0bc58163fb4ff1512adcdfb853; retry 49213069006. Do not count until strict success.
+
+m1076: Devaney–Pilgrim (2009), DOI 10.4064/fm202-2-5, gives the full classification; recorded as external. m1077: Devaney's survey, Section 7 and concluding Problem 8, distinguishes examples of other Sierpinski Julia sets but does not establish an exhaustive dynamical classification; do not count. m1054: Kwapisz's Theorem 1.4 still requires the pointed hypothesis, which cannot be dropped merely by translation unless the two basepoints belong to the same leaf. m1064/m1065: the 2020 Vision for Dynamics problem collection continues to ask about strong mixing of the pinwheel; weak mixing does not resolve the questions. m1062: no extension of the two-letter mixing theorem to arbitrary alphabets obtained. No new resolution claimed for these routes. Book and article screenshots returned access errors; parsed sources checked.
