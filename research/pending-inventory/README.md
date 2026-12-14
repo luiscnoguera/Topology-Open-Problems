@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,422 numbered items retained out of 1,613**. Removed 123 recorded project items and 68 recorded externally answered items without double counting.
+**1,420 numbered items retained out of 1,613**. Removed 125 recorded project items and 68 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -59,7 +59,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 35 | m962–m969, m971–m996, m998 |
 | [44. Forty-plus annotated questions about large topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=447) | 38 | m999–m1003, m1007–m1024, m1027–m1030, m1032–m1041, m1043 |
 | [45. Minimal flows](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=461) | 10 | m1044–m1053 |
-| [46. The dynamics of tiling spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=471) | 14 | m1054–m1059, m1061–m1062, m1064–m1069 |
+| [46. The dynamics of tiling spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=471) | 12 | m1054–m1056, m1059, m1061–m1062, m1064–m1069 |
 | [47. Open problems in complex dynamics and “complex” topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=477) | 8 | m1070–m1077 |
 | [48. The topology and dynamics of flows](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=487) | 7 | m1078–m1084 |
 | [49. Computational topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=501) | 40 | m1085–m1124 |
