@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full-width visual proofs for m1585 and m1591; requires Pillow and FFmpeg."""
+"""Full-width visual proofs for project solutions; requires Pillow and FFmpeg."""
 import argparse, math, os, subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -163,7 +163,102 @@ def m1591(t):
               "The source has a countable k-network; its regular open finite-to-one image does not.")
     return s.im
 
-EPISODES={"m1585":(m1585,44),"m1591":(m1591,51)}
+def m117(t):
+    s=Scene("m117","EXTENDING CONTINUOUS FUNCTIONS",t,44)
+    if t<11:
+        s.head("Freeze the tail, keep the first coordinates")
+        n=min(7,2+int(t/1.9))
+        for i in range(10):
+            x=115+113*i;c=COL[0] if i<n else GREY
+            s.box((x-45,251,x+45,337),c,"#101d28" if i<n else None)
+            s.text(x,294,f"a{i+1}" if i<n else f"c{i+1}",27,c)
+        s.text(640,435,"fₙ(a) = f(first n coordinates, then fixed anchors)",29)
+        s.cap("Finite-coordinate extension gives a continuous Fₙ on the full product.",
+              "Inside a sufficiently small cylinder, all late truncations stay close in f-value.")
+    elif t<22:
+        s.head("Give late errors a higher cost")
+        s.line((180,485),(1110,485),GREY); s.line((180,485),(180,185),GREY)
+        s.line((180,351),(1110,351),COL[1],2)
+        s.text(172,351,"ε/2",23,COL[1],anchor="rm")
+        for i,h in enumerate([227,187,152,120,94,70,54,46]):
+            x=270+103*i
+            if (t-11)*2<i:continue
+            s.line((x,485),(x,485-h),COL[0],18)
+            if h>134:s.line((x,351),(x,485-h),COL[1],18)
+            s.text(x,514,str(i+1),17,GREY)
+        s.text(640,568,"g(a) = sum of n × positive excess above ε/2",28)
+        s.cap("Locally only finitely many bars contribute, so the cost g is continuous.",
+              "A continuous majorant h on the full product rules out ε-errors at n > 2h/ε.")
+    elif t<33:
+        s.head("Blend between two safe truncations")
+        val=(t-22)/11; s.line((220,333),(1060,333),GREY,4)
+        for i in range(4):
+            x=220+280*i;s.dot(x,333,10,COL[2]);s.text(x,391,("Fₖ₋₁","Fₖ","Fₖ₊₁","Fₖ₊₂")[i],31)
+        x=435+400*val
+        s.arrow((x,225),(x,310),COL[0],4)
+        s.text(x,200,"t(x)",24,COL[0])
+        s.text(640,520,"Interpolate with t(x) = 1 + 2 max(0,h(x))/ε",29)
+        s.cap("Both neighboring truncations are safe on A. Interpolation agrees at integer boundaries.",
+              "This gives a continuous approximation on the full product, accurate to ε on A.")
+    else:
+        s.head("Let the corrections converge")
+        for j in range(6):
+            x=230+150*j
+            if t-33<j*.9: continue
+            s.line((x,449),(x,449-240*.5**j),COL[j%5],27)
+            s.text(x,490,("1","1/2","1/4","1/8","1/16","…")[j],22)
+        s.text(640,554,"G₀ + H₀ + H₁ + ⋯   restricts exactly to f",29)
+        s.cap("Correct the residual, clipping each correction by its geometric bound.",
+              "The correction series converges uniformly on the ambient product.")
+    return s.im
+
+def m1593(t):
+    s=Scene("m1593","SIGMA-CF QUASI-BASES",t,46)
+    if t<12:
+        s.head("One compact sequence, finitely many traces")
+        s.line((225,360),(1090,360),GREY,3)
+        s.dot(225,360,12,COL[0]);s.text(225,395,"x",25)
+        for j in range(9):
+            x=225+815*.72**j;s.dot(x,360,8,WHITE)
+        for i,(w,c) in enumerate([(480,COL[0]),(330,COL[1]),(210,COL[2])]):
+            if t>1.4+i*1.4: s.box((191,222+23*i,191+w,455-23*i),c)
+        s.text(640,530,"K = {limit} ∪ {sequence terms}",28)
+        s.cap("At a fixed level, only finitely many traces P ∩ K occur.",
+              "Each trace from a P with x in its interior contains a tail. Take one common tail.")
+    elif t<25:
+        s.head("Choose one term from each row")
+        for i in range(5):
+            y=224+68*i;end=375+100*i
+            s.text(end-38,y,f"v{i+1}",22,COL[0]);s.dot(end,y,7,COL[0])
+            for j in range(6):
+                x=end+315*.68**j;s.dot(x,y,7,COL[1] if j==min(i+1,5) and t-12>1.3*i else GREY)
+        s.text(640,574,"Pick aᵢ in Bᵢ(vᵢ): one diagonal converges to x.",25)
+        s.cap("To hit any neighborhood of x, pick a quasi-base member at a fixed level m.",
+              "Eventually vᵢ lies in its interior and i ≥ m, so the chosen aᵢ lies there too.")
+    elif t<35:
+        s.head("Turn sequence tests into neighborhoods")
+        seq=[("Compact traces",COL[0]),("Sequential space",COL[1]),("Fréchet–Urysohn",COL[2]),("Countable local base",COL[3])]
+        for i,(label,c) in enumerate(seq):
+            x=185+303*i
+            if t-25<1.5*i:continue
+            s.box((x-134,275,x+134,350),c,"#111928");s.text(x,312,label,21,c)
+            if i:s.arrow((x-164,312),(x-138,312),GREY)
+        s.text(640,493,"A double sequential closure collapses to a single one.",26)
+        s.cap("Compact subspaces are metrizable; the k-space axiom makes the space sequential.",
+              "The diagonal gives Fréchet–Urysohn, so the Bₙ(x) are actual neighborhoods.")
+    else:
+        s.head("Recover an open base")
+        for i in range(4):
+            x=236+270*i;y=367-25*i
+            if t-35<1.15*i:continue
+            s.box((x-125,y-82,x+125,y+82),COL[i],"#121d2b")
+            s.text(x,y,f"Trace types {i+1}",23,COL[i])
+        s.text(640,545,"Open interiors give a σ-CF base",29)
+        s.cap("Infinitely many local types would yield a convergent sequence with infinitely many traces.",
+              "Local finiteness of trace types passes to interiors. Mizokami’s criterion gives a metric.")
+    return s.im
+
+EPISODES={"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
@@ -182,3 +277,4 @@ def main():
         proc.stdin.close()
         if proc.wait():raise SystemExit("FFmpeg failed")
 if __name__=="__main__":main()
+

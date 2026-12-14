@@ -6,6 +6,9 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m1585, connected quotient images](m1585-visual-proof.mp4): finite reach in the overlap graph gives a compact exhaustion, and a diagonal point escapes every compact in a proposed cover.
 - [m1591, open finite-fiber maps](m1591-visual-proof.mp4): one point per fiber rules out infinite source compacta; a branch and its offshoots defeat a countable target k-network.
 
+- [m117, extending continuous functions](m117-visual-proof.mp4): frozen coordinates, a weighted error budget, and uniform corrections.
+- [m1593, sigma-CF quasi-bases](m1593-visual-proof.mp4): finite compact traces yield a single convergent diagonal and eventually an open base.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
