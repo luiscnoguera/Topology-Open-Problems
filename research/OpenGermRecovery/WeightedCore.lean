@@ -1,7 +1,7 @@
 import Mathlib
 
 open Set Filter
-open scoped ENNReal
+open scoped ENNReal Topology
 
 namespace WeightedRecovery
 
@@ -30,7 +30,12 @@ theorem concentrate {A : Type*} (u : Ultrafilter A) (cost : A → ℝ≥0∞)
     (k r : ℝ≥0∞) (ht : Tendsto cost (u : Filter A) (𝓝 k))
     (h : k < r) : {a | cost a ≤ r} ∈ u := by
   have hm : cost ⁻¹' Set.Iio r ∈ (u : Filter A) := ht (Iio_mem_nhds h)
-  exact Filter.mem_of_superset hm (fun x hx => le_of_lt hx)
+  change {a | cost a ≤ r} ∈ (u : Filter A)
+  apply Filter.mem_of_superset hm
+  intro x hx
+  change cost x < r at hx
+  change cost x ≤ r
+  exact le_of_lt hx
 
 /-- The source projection of a joint witness keeps both coordinates.
 No assumption of uniqueness from the two marginal distributions is made. -/
