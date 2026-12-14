@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 232 |
+| Project, including credited transfers and derived answers | 233 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,311
+| Not yet classified as resolved here | 1,310
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -147,3 +147,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 53: m1201/m1202 credited intrinsic linear sequential-layer answers; [audit 49416615122](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). Totals 229 project + 70 external; 1314 retained.
 
 - Chapter 55: three dyadic answers m1225, m1228, m1232; [audit 49417063475](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475). Totals 232 project + 70 external; 1311 retained.
+
+- Chapter 39: [m826](../solved/m826/README.md) completed by a canonical finite-convergence forest and explicit deletion test; [kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765). All 14 numbered marginal items m821–m834 are now recorded. No duplicate count for intermediate negative-profile and Alexandrov cases. Ledger: 233 project + 70 external-only = 303 distinct; 1,310 pending.

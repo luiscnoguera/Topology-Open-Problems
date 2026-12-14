@@ -1,3 +1,7 @@
+## 2026-12-14 — Universal finite-convergence forest (m826)
+
+[m826](solved/m826/README.md): Exact characterization of all targets via a single canonical finite-convergence forest and a set-sized fixed-point deletion test. Both implications written with no restriction on the source or target. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765) certifies the fan-topology and negative-profile kernels; no end-to-end formalization or named-class/finite-time classification is claimed. All fourteen numbered Chapter 39 items are now registered. Ledger: 233 project, 70 external-only, 303 distinct, 1,310 pending.
+
 ## 2026-12-14 — Dyadic sensitivity recovery (m1225, m1228, m1232)
 
 Three exact answers using the shared dyadic metacompactness theorem, [written proof](solved/derived/DyadicSensitivity/README.md), [six-declaration audit 49417063475](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475). Junnila (2026) credited for hereditary sigma-metacompactness; Dow–Junnila–Pelant (1997) credited for the negative compact input to m1228. No priority or end-to-end Lean claim. No duplicate marginal counts.

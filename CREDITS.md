@@ -131,3 +131,7 @@ Clementino–Hofmann posed the chapter 39 questions; Janelidze–Tholen supply t
 ## Open germs and numerical convergence
 
 Janelidze–Sobral, [Finite preorders and topological descent II](https://rmi.tsu.ge/geo/open_science/annex4_docs_geo/Janelidze-8.pdf), provide the finite kernel-pair criterion discussed in [m830](solved/m830/README.md); the project distinguishes it from bare inverse-image monadicity. Hofmann–Seal, [Exponentiable approach spaces](https://arxiv.org/abs/1304.6862), Theorem 6.1 and initial density of the extended half-line, are credited in [m832](solved/m832/README.md). Clementino–Hofmann, [Effective descent morphisms in categories of lax algebras](https://sweet.ua.pt/dirk/artigos/2004/effdesc.pdf), Theorems 2.1–2.2 and Proposition 2.3, and the standard ultrafilter relation extension, are inputs to [m833](solved/m833/README.md). No historical priority claim.
+
+## Canonical finite-convergence forest
+
+Clementino–Hofmann, [Triquotient maps via ultrafilter convergence](https://sweet.ua.pt/dirk/artigos/2002/triquotient.pdf), Section 4 and Theorem 6.4 (triquotient/Omega equivalence), and Michael's open assignment are inputs to [m826](solved/m826/README.md). The project's contribution is the canonical fan forest, its open functorial comparison, and the target-only deletion criterion. The target-cardinal cutoff in the published tower theorem is not used. No historical priority claim.

@@ -67,3 +67,7 @@ Finite linear observations recover continuous dual forms as finite evaluation co
 ## Finite sensitivity and projection recovery
 
 At a positive threshold, the sensitive coordinates of a continuous scalar function on a Cantor cube are finite. Grouping rational finite approximations by countable labels and sensitive supports gives sigma-point-finite covers. Finite coordinate projections preserve every equality observation of the reference function; compact cluster recovery and rank shrinking upgrade to metacompactness. Quotient pullback transfers to dyadic compacta. [Three written answers](../solved/derived/DyadicSensitivity/README.md), [six-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475).
+
+## Canonical finite-convergence forest and negative certificates
+
+[Universal forest](../solved/m826/README.md): realize each finite joint convergence witness by adjoining a root to a disjoint sum of its child witnesses, with an ultrafilter-large root trace. Every omega-surjection induces an open surjection of these forests. The desired target property reduces to the deletion fixed point of one explicitly constructed forest. No transfinite convergence tower is needed. [Intermediate negative profiles](../solved/derived/NegativeProfile/M826.md) encode omitted witnesses by lower-rank exclusions. [Kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765).

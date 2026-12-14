@@ -273,3 +273,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Dyadic sensitivity: updated status
 
 m1225, m1228, m1232 are now [integrated with scoped audit](../solved/derived/DyadicSensitivity/README.md); earlier candidate and restricted closed-subspace notes are superseded for these marginals. m1224, m1229 and the general product questions remain pending. The counterexample for m1228 uses the published 1997 negative compact theorem.
+
+## Chapter 39 closure
+
+[m826](../solved/m826/README.md) now has an unrestricted target-only characterization using a single canonical forest and a set-sized fixed-point test. This supersedes the earlier restricted Alexandrov and finite-target classification notes as the main answer; they remain historical special cases. m821–m834 are all recorded. No claim of complete literature priority or end-to-end formalization.

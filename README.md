@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 232 project resolutions, 70 external-only decisions, and 1,311 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 233 project resolutions, 70 external-only decisions, and 1,310 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -180,6 +180,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m823](solved/m823/README.md) — Ch. 39 Problem 3 | Exact open-lattice assignment criterion with canonical U#=int K₁(U). [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
 | [m824](solved/m824/README.md) — Ch. 39 | Intrinsic cut-closure criterion for domains where discrete fibrations are local homeomorphisms. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m825](solved/m825/README.md) — Ch. 39 Problem 5 | All finite and omega surjectivity classes via original-topology capture; pullback stability, strictness, sequential obstruction. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
+| [m826](solved/m826/README.md) — Ch. 39 Problem 6 | Exact characterization of all targets via a single canonical finite-convergence forest and a set-sized fixed-point deletion test. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765); complete written proof. |
 | [m827](solved/m827/README.md) — Ch. 39 | Negative in ZFC: a U-3-surjection fails effective descent by losing a prescribed joint ultrafilter. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m828](solved/m828/README.md) — Ch. 39 | Literal question negative; effective descent is the largest pullback-stable subclass, detected by zero-dimensional Hausdorff changes of base. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m829](solved/m829/README.md) — Ch. 39 | Negative in ZFC: a countable zero-dimensional discrete fibration with discrete-fibration Conv image need not be a local homeomorphism. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
