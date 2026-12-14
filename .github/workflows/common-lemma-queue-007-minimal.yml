@@ -51,6 +51,10 @@ jobs:
           term,axioms=match.groups()
           if "sorryAx" in (axioms or "") or re.search(r"\b(?:sorry|admit|bridge_discover|bridge_search|bridge_frontier)\b",term):
               raise SystemExit("Rejected term")
+          # Lean 4.19 diagnostic: the old spelling is deprecated under warningAsError.
+          if re.search(r"\binducing_subtype_val\b", term):
+              print("API migration: inducing_subtype_val -> Topology.IsInducing.subtypeVal")
+              term=re.sub(r"\binducing_subtype_val\b","Topology.IsInducing.subtypeVal",term)
           out.write_text(source.replace("show_term bridge_discover","exact "+term.replace("\n","\n  ")))
           p=subprocess.run(["lake","env","lean","-DwarningAsError=true",str(out.resolve())],capture_output=True,text=True)
           print(p.stdout+p.stderr)
