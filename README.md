@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 158 project resolutions, 70 external-only decisions, and 1,385 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 161 project resolutions, 70 external-only decisions, and 1,382 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -81,12 +81,15 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m167](solved/m167/README.md) | Ch. 7 Q20. Absolute resolvability by two-coloring finite word derivations, with both topology conventions. |
 | [m172](solved/m172/README.md) — Ch. 7 Q23, countable case | Negative in ZFC; Lipin's crossing-fibre rank construction, reconstructed and [four Lean kernels audited](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748). |
 | [m188](solved/m188/README.md) | Ch. 8 Q9. Upper Fell hyperspace criterion in every finite power and a countable box obstruction. |
+| [m213](solved/m213-m214-m273/README.md#m213-both-consistency-directions) | Ch. 9 Q2.1(1). Relative independence: Scheepers versus finite gamma-to-omega selection; Peng's CH counterexample and Miller-model finite-power transfer, credited Peng and Zdomskyy. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
+| [m214](solved/m213-m214-m273/README.md#m214-finite-capture-without-forcing-or-product-assumptions) | Ch. 9 Q2.1(2). Affirmative in ZFC: Hurewicz implies finite gamma-to-omega selection; indexed nested-interval reconstruction, credited Peng and Tsaban. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
 | [m229](solved/m229/README.md) | Ch. 9 Q4.2. Yes for the stated uncountable size under MA. A subgroup of size ℵ₁ with the Borel γ-property in all finite powers. |
 | [m234](solved/m234/README.md) | Ch. 9 Q6.2 Sfin(Γ,Ω), Fσ heredity. Affirmative in ZFC; direct diagonal padding, with Orenshtein–Tsaban (2011), Corollary 2.4 credited. |
 | [m235](solved/m235/README.md) | Ch. 9 Q6.2 S1(Γ,Ω), Fσ heredity. Affirmative in ZFC; direct diagonal padding, with Orenshtein–Tsaban (2011), Corollary 2.4 credited. |
 | [m239](solved/m239/README.md) | Ch. 9 Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. |
 | [m240](solved/m240/README.md) | Ch. 9 Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. |
 | [m244](solved/m244/README.md) | Ch. 9 Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH. |
+| [m273](solved/m213-m214-m273/README.md#m273-reuse-the-project-counterexample-not-a-new-recursion) | Ch. 9 Q7.9. Relative independence: tagged gamma-set union separates omega from grouped omega selection under CH; equality under Borel's conjecture. Credits Miller–Tsaban–Zdomskyy and Laver. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
 | [m281](solved/m281-m284/README.md#m281) | Ch. 9 Q8.6. Negative in ZFC: a free-ultrafilter coordinate cover blocks hereditary omega-to-large splitting. Project reconstruction with credit to Tsaban (2004). |
 | [m282](solved/m281-m284/README.md#m282) | Ch. 9 Q8.6. Negative in ZFC: the same coordinate cover blocks hereditary omega-to-omega splitting. Project reconstruction with credit to Tsaban (2004). |
 | [m283](solved/m281-m284/README.md#m283) | Ch. 9 Q8.6. Relative independence: a counterexample under CH; consistency of hereditariness by Tsaban’s model. Project reconstruction with credit to Tsaban (2004). |

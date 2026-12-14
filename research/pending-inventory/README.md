@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,385 numbered items retained out of 1,613**. Removed 158 recorded project items and 70 recorded externally answered items without double counting.
+**1,382 numbered items retained out of 1,613**. Removed 161 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -22,7 +22,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [6. LΣ(κ)-spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=57) | 7 | m135–m138, m140, m145–m146 |
 | [7. Problems on (ir)resolvability](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=61) | 29 | m147–m166, m168–m171, m173–m176, m178 |
 | [8. Topological games and Ramsey theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=71) | 32 | m180–m187, m189–m212 |
-| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 75 | m213–m217, m219–m226, m228, m232–m233, m236–m238, m242–m243, m245–m280, m285–m294, m297, m301, m303–m307, m312 |
+| [9. Selection principles and special sets of reals](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=101) | 72 | m215–m217, m219–m226, m228, m232–m233, m236–m238, m242–m243, m245–m272, m274–m280, m285–m294, m297, m301, m303–m307, m312 |
 | [10. Introduction: Twenty problems in set-theoretic topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=121) | 0 | — |
 | [11. Thin-tall spaces and cardinal sequences](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=125) | 6 | m313–m318 |
 | [12. Sequential order](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=135) | 6 | m319–m324 |

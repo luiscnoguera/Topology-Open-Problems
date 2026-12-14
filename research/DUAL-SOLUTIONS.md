@@ -79,3 +79,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 ### Chapter 9 · Additive covers
 
 - [m308–m311](../solved/m308-m311/README.md): Weiss (2009, 2014) and Zindulka (2019, 2022; 2026 preprint for binary null-additivity) credited. Project deductions use grouped allocation, bounded-row schedules, Shelah’s block characterization, Weiss’s coding and a three-cylinder binary pullback. No claim of priority; the 2026 preprint is not a proof dependency.
+
+- [m213–m214 and m273](../solved/m213-m214-m273/README.md): project finite-power transfer, indexed nested-interval reconstruction and tagged gamma-set union. [Peng](https://gfs.fields.utoronto.ca/talks/Scheepers-conjecture-and-Scheepers-Diagram), [Tsaban (2024)](https://arxiv.org/abs/2301.13158), [Zdomskyy](https://arxiv.org/abs/1806.10385), Miller–Tsaban–Zdomskyy and Laver credited; no priority claim. [Five audited Lean kernels](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216).
