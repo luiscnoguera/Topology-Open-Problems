@@ -1,5 +1,8 @@
 # P62–P63 (chapter 3, Question 8): exact universal consonance detectors
 
+- [P62 visual proof: Sierpiński detection (42 s)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f1b5c8805f2f6fca14821bed4b5b86241e570f72/media/proof-series/P62-visual-proof.mp4)
+- [P63 visual proof: An Alexandrov counterexample (44 s)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f1b5c8805f2f6fca14821bed4b5b86241e570f72/media/proof-series/P63-visual-proof.mp4)
+
 ## Final Lean verification
 
 [`P62_book`](../P74/Classification.lean#L120) and [`P63_book`](../P74/Classification.lean#L126) verify the Sierpiński detector characterization and the Alexandrov counterexample. Both use the internal P74 witness, with no external mathematical parameter. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137063523/job/151153168129).
