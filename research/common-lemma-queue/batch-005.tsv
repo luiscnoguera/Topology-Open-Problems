@@ -1,0 +1,41 @@
+marginal	batch	chapter	pdf_page_one_based	read_state	status	note
+m222	005	9	105	read	pista sin reducción	Borel-conjecture equivalence: inclusion one way; reverse requires uncountable witness transfer, not CL-007
+m223	005	9	105	read	pista sin reducción	Borel conjecture for Borel omega selection: consistency rather than ZFC construction
+m224	005	9	105	read	pista sin reducción	CH diagram pattern (d): simultaneous positive and negative requirements not reduced
+m225	005	9	105	read	pista sin reducción	CH diagram pattern (e): no same construction verified
+m226	005	9	105	read	pista sin reducción	CH diagram pattern (g): no same construction verified
+m228	005	9	105	read	pista sin reducción	CH diagram pattern (l): no same construction verified
+m232	005	9	106	read	reducción directa condicional	CL-007: Borel omega single-selection powers imply hereditary via finite-power Borel Rothberger characterization
+m233	005	9	106	read	reducción directa condicional	CL-007: Borel omega finite-selection powers imply hereditary via finite-power Borel Menger characterization
+m236	005	9	106	read	reducción directa condicional	CL-007: lift single omega selections by labelled eventual square capture; iterate square and project
+m237	005	9	106	read	reducción directa condicional	CL-007: lift finite omega selections by labelled eventual square capture; iterate square and project
+m238	005	9	106	read	reducción directa condicional	CL-007: lift gamma selections with finite repetitions removed; iterate square and project
+m242	005	9	107	read	pista sin reducción	Product preservation of Hausdorff dimension zero: small-cardinal bound not provided by rectangle capture
+m243	005	9	107	read	pista sin reducción	Consistency question on uncountable gamma sets and dimension-zero product; strong gamma route still needs model
+m245	005	9	107	read	pista sin reducción	Positive consistency of Borel omega finite-selection additivity: CH failure in research/Selection-audit.md does not settle
+m246	005	9	108	read	pista sin reducción	Exact Menger additivity cardinal: lower/upper equality requires cardinal-combinatoric result
+m247	005	9	108	read	pista sin reducción	Additivity S1(Gamma,Gamma)=b: consistent result is weaker than exact ZFC equality
+m248	005	9	108	read	pista sin reducción	Consistency of strict inequality between null and Rothberger additivity: model needed
+m249	005	9	108	read	pista sin reducción	Adjoining D with cardinal <p: gamma selection transfer not supplied by CL-007
+m250	005	9	108	read	pista sin reducción	MA and adjoining D of size aleph1: model-specific transfer not supplied by CL-007
+m251	005	9	108	read	pista sin reducción	Omega-to-tau vs omega-to-gamma subcover: original-to-original implications in batch-006/ASSEMBLY.md
+m252	005	9	108	read	pista sin reducción	Affirmative m251 implies equality by constant sequence and classical gamma equivalence; not direct CL
+m253	005	9	108	read	pista sin reducción	Affirmative m251 implies S1(Omega,T) -> gamma -> Hurewicz; not direct CL
+m254	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m255	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m256	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m257	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m258	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m259	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m260	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m261	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m262	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m263	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m264	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m265	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m266	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m267	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m268	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m269	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m270	005	9	109	read	pista sin reducción	Seven finite-power clauses: m251 affirmative would handle first two; remaining five separate; research/Selection-audit.md
+m271	005	9	109	read	pista sin reducción	Cantor-space tau-star to gamma subcover: linear refinement alone not pseudointersection
