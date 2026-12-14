@@ -41,10 +41,12 @@ theorem subsingletonTraces {X I : Type*}
   intro i x hx y hy
   obtain ⟨n, hn⟩ := hD hx.1
   obtain ⟨m, hm⟩ := hD hy.1
+  have hxn : f n ∈ P i := by rw [hn]; exact hx.2
+  have hym : f m ∈ P i := by rw [hm]; exact hy.2
   rcases lt_trichotomy n m with h | h | h
-  · exact False.elim (hsep n m h i (hn ▸ hx.2) (hm ▸ hy.2))
-  · exact hn.symm.trans (h ▸ hm)
-  · exact False.elim (hsep m n h i (hm ▸ hy.2) (hn ▸ hx.2))
+  · exact False.elim (hsep n m h i hxn hym)
+  · rw [← hn, ← hm, h]
+  · exact False.elim (hsep m n h i hym hxn)
 
 /-- The determining property plus a T1 trace criterion closes every
 subset of the selected range. -/
@@ -60,7 +62,6 @@ The closedness criterion is the determining-cover property, not an
 assumption that the components themselves are open. -/
 theorem componentClopen {X I C : Type*} [TopologicalSpace X]
     (P : I → Set X) (c : I → C)
-    (hcover : ∀ x : X, ∃ i, x ∈ P i)
     (hjoin : ∀ i j, (P i ∩ P j).Nonempty → c i = c j)
     (hdet : ∀ A : Set X,
       (∀ i, A ∩ P i = ∅ ∨ A ∩ P i = P i) → IsClosed A)
@@ -104,7 +105,7 @@ theorem componentClopen {X I C : Type*} [TopologicalSpace X]
       apply hx.1
       have hmem : x ∈ A ∩ P i := by rw [h]; exact hx.2
       exact hmem.1
-  exact ⟨hc, isOpen_compl_iff.mpr hco⟩
+  exact ⟨hc, by simpa only [compl_compl] using hco.isOpen_compl⟩
 
 #print axioms disjointIncidenceSequence
 #print axioms subsingletonTraces
