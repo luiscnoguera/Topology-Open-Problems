@@ -185,3 +185,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Relative-deformation invariant, remaining obligations
 
 - m621 and m802 are now complete written [solutions](InvariantRelative/Proofs.md) with local Lean replay. m559 and m560 require a realization or exclusion theorem for positive terminal displacement; m714 requires exclusion of every contraction (not only a contraction fixing its Q-point); m715 requires compatible global contractions on each subcontinuum. m713 and m737–m739 are newly annotated conditional transfers, not solutions. [Audit and screening notes](InvariantRelative/README.md).
+
+## Cantor orbit witness: transfer boundaries
+
+[Common proof and candidate boundaries](CantorOrbits/README.md): m699 and m701 complete; m700 independent Li–Ye transfer. No extra third application of this witness established. m748/m749 still need open maps rather than merely closed quotient maps; m746 remaining fan clauses and m715 selection step unresolved in this pass.

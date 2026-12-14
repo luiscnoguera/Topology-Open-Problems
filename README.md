@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 176 project resolutions, 70 external-only decisions, and 1,367 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 179 project resolutions, 70 external-only decisions, and 1,364 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -123,6 +123,9 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m621](solved/m621/README.md) — Ch. 32 Problem 50 | Negative in ZFC: S^1 is not contractible yet its marked-pair copy is a strong deformation retract of F_2(S^1), via the explicit symmetric sum/product segment interpolation. Morton (1967) credited; no priority claim. Complete written proof; audited interpolation/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
 | [m622](solved/m622/README.md) | Ch. 32 Problem 51. Negative in ZFC by marked-point inverse Lipschitz recovery and graph isometry; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 | [m623](solved/m623/README.md) | Ch. 32 Problem 52. Negative in ZFC by the same marked-point recovery for every finite connected graph; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
+| [m699](solved/m699/README.md) | Structural characterization in ZFC for the printed Omega(f)=P(f) definition: no nondegenerate dendrite, singleton only if permitted. The classical Collas–Klein interval odometer transfers along an arc retraction. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49326669599). |
+| [m700](solved/m700/README.md) | Negative in ZFC: finite P(f) is closed, so Li–Ye (1999) gives CR(f)=P(f); the written epsilon-chain argument gives Omega(f)⊂CR(f). Independent transfer. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49326669599). |
+| [m701](solved/m701/README.md) | Negative in ZFC: the classical Collas–Klein affine Cantor odometer on an arc has countable P(f) and continuum-sized Omega(f). Explicit digit and gap proof. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49326669599). |
 | [m709](solved/m709/README.md) | Ch. 35 Problem 20. Contractions characterized by finite distance graphs with two prescribed boundary layers. |
 | [m716](solved/m716/README.md) | Ch. 35 Problem 26. Hereditary contractibility characterized by stacks over Cauchy sequences of connected samples. |
 | [m721](solved/m721/README.md) | Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints. |
