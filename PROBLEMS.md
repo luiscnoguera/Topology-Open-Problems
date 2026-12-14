@@ -1,3 +1,13 @@
+## 2026-12-14 — Open germs and weighted joint recovery
+
+[m830](solved/m830/README.md): Exact effective étale descent criteria for arbitrary spaces: bounded open kernel-pair atlases and open-presentation tests for literal monadicity. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040).
+
+[m832](solved/m832/README.md): Exact exponentiability criterion in App for objects and arbitrary morphisms via a single dependent half-line probe and active numerical thresholds. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040).
+
+[m833](solved/m833/README.md): Exact effective descent criterion in App by approximate weighted joint two-edge ultrafilter lifting. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040).
+
+[m826 restricted Alexandrov classification](research/OpenGermRecovery/M826-ALEXANDROV.md) remains partial. Ledger 227 project, 70 external-only, 297 distinct, 1,316 pending. Full proofs written; Lean checks the stated kernels only.
+
 ## 2026-12-14 — Ordinal cut recovery (m1216, m1218, m1219, m1226, m1227, m1233, m1235)
 
 Seven exact credited answers using one metacompact ordinal Cp example. [Shared written proof](solved/derived/OrdinalCutRecovery/README.md) and [audit 49415137580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580) at 894d6121 (endpoint error bounds and conditional rank shrinking; not end-to-end topology). Dow–Junnila–Pelant and Topology by Example TBE-OP-0223 credited. m1234 already counted, not duplicated. The new ordered-product theorem and m1228/m1229 transfers remain [written research](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md); m1201/m1202 await separate audit.

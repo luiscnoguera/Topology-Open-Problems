@@ -1,0 +1,3 @@
+# m833 — Chapter 39 Question 13
+
+A contraction is effective descent in App iff surjective and it satisfies the approximate weighted joint two-edge lifting criterion on threshold convergence graphs. [Both implications and three-layer obstruction](../derived/OpenGermRecovery/APP-DESCENT.md). [Audit scope](../derived/OpenGermRecovery/AUDIT.md). Author/project: Luis Noguera. Published comparison results credited; no priority claim.

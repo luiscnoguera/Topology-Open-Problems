@@ -125,3 +125,7 @@ I've indexed all 189 numbered entries as of this review. I link to each proof's 
 ## Two-edge recovery
 
 Clementino–Hofmann posed the chapter 39 questions; Janelidze–Tholen supply the general effective descent framework used in [m834](solved/m834/README.md). Hofmann–Seal, [Exponentiable approach spaces](https://arxiv.org/abs/1304.6862), Theorem 6.1, supply the published object criterion used in the [m832 relative manuscript](research/TwoEdgeRecovery/APP-EXPONENTIATION.md). No historical priority claim.
+
+## Open germs and numerical convergence
+
+Janelidze–Sobral, [Finite preorders and topological descent II](https://rmi.tsu.ge/geo/open_science/annex4_docs_geo/Janelidze-8.pdf), provide the finite kernel-pair criterion discussed in [m830](solved/m830/README.md); the project distinguishes it from bare inverse-image monadicity. Hofmann–Seal, [Exponentiable approach spaces](https://arxiv.org/abs/1304.6862), Theorem 6.1 and initial density of the extended half-line, are credited in [m832](solved/m832/README.md). Clementino–Hofmann, [Effective descent morphisms in categories of lax algebras](https://sweet.ua.pt/dirk/artigos/2004/effdesc.pdf), Theorems 2.1–2.2 and Proposition 2.3, and the standard ultrafilter relation extension, are inputs to [m833](solved/m833/README.md). No historical priority claim.

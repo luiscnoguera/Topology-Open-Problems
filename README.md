@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 224 project resolutions, 70 external-only decisions, and 1,319 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 227 project resolutions, 70 external-only decisions, and 1,316 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -183,7 +183,10 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m827](solved/m827/README.md) — Ch. 39 | Negative in ZFC: a U-3-surjection fails effective descent by losing a prescribed joint ultrafilter. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m828](solved/m828/README.md) — Ch. 39 | Literal question negative; effective descent is the largest pullback-stable subclass, detected by zero-dimensional Hausdorff changes of base. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m829](solved/m829/README.md) — Ch. 39 | Negative in ZFC: a countable zero-dimensional discrete fibration with discrete-fibration Conv image need not be a local homeomorphism. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
+| [m830](solved/m830/README.md) — Ch. 39 Q10 | Exact effective étale descent criteria for arbitrary spaces: bounded open kernel-pair atlases and open-presentation tests for literal monadicity. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040); complete written proof. |
 | [m831](solved/m831/README.md) — Ch. 39 Q11 | Exact PrTop effective-descent criterion by closed-slice gluing on one fixed Stone space, with a counterexample to lifting alone. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654); complete written topology. |
+| [m832](solved/m832/README.md) — Ch. 39 Q12 | Exact exponentiability criterion in App for objects and arbitrary morphisms via a single dependent half-line probe and active numerical thresholds. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040); complete written proof. |
+| [m833](solved/m833/README.md) — Ch. 39 Q13 | Exact effective descent criterion in App by approximate weighted joint two-edge ultrafilter lifting. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040); complete written proof. |
 | [m834](solved/m834/README.md) — Ch. 39 Q14 | Exact effective-descent criterion in Unif by simultaneous lifting of two adjacent entourage edges. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524); complete written uniformity and categorical argument. |
 | [m1059](solved/m1059/README.md) | Ch. 46 Q6. Negative in ZFC: a marked-block deformation destroys proximality via half-phase drift, even after independent shifts of representatives. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written counterexample. |
 | [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |

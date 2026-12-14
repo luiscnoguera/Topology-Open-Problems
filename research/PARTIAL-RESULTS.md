@@ -262,3 +262,8 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 - m1216, m1218, m1219, m1226, m1227, m1233, m1235: now [integrated with a scoped local audit](../solved/derived/OrdinalCutRecovery/README.md).
 
 - m1228/m1229: [ordered-product extension](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md) proves countable metacompactness of Cp of arbitrary products of compact LOTS, bounded-layer equivalence for those products, and two-point linear extension for closed subsets of compact LOTS. General problems remain open here.
+
+## Open germ round
+
+- [m830](../solved/m830/README.md), [m832](../solved/m832/README.md) and [m833](../solved/m833/README.md) recorded with written proofs and audited kernels.
+- [m826](OpenGermRecovery/M826-ALEXANDROV.md): exact classification when both spaces are Alexandrov (arbitrary branching), but arbitrary source remains unresolved.

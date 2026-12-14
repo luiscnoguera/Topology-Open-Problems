@@ -1,0 +1,3 @@
+# m830 — Chapter 39 Question 10
+
+Exact criteria for both formulations of effective étale descent over arbitrary topological spaces. [Kernel-pair criterion](../derived/OpenGermRecovery/KERNEL-ETALE.md) uses saturated opens and open binary incidence atlases of size at most max(|X|, aleph_0). [Literal monadicity criterion](../derived/OpenGermRecovery/ETALE.md) uses three open tests. [Definition distinction and counterexample](../derived/OpenGermRecovery/DEFINITION-NOTE.md). [Audit scope](../derived/OpenGermRecovery/AUDIT.md). Author/project: Luis Noguera. Published antecedents credited; no priority claim.

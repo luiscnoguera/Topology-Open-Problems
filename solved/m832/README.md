@@ -1,0 +1,3 @@
+# m832 — Chapter 39 Question 12
+
+A contraction f in App is exponentiable iff its explicit dependent product of the extended half-line probe has transitive numerical convergence. The object result of Hofmann–Seal is separately credited. [Full relative proof and threshold formula](../derived/OpenGermRecovery/APP-EXPONENTIATION.md). [Audit scope](../derived/OpenGermRecovery/AUDIT.md). Author/project: Luis Noguera. No historical priority or end-to-end formalization claim.

@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 224 |
+| Project, including credited transfers and derived answers | 227 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,319
+| Not yet classified as resolved here | 1,316
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -141,3 +141,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 55 m1234, Problem 19: one project answer (credited generalized reconstruction); [audit 49413984580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580).
 
 - Chapter 55: seven additional credited ordinal-cut answers m1216, m1218, m1219, m1226, m1227, m1233, m1235, [shared audit 49415137580](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580). m1234 already counted once. Totals 224 project + 70 external, 1319 retained.
+
+- Chapter 39: [m830](../solved/m830/README.md), [m832](../solved/m832/README.md), [m833](../solved/m833/README.md); audited germ/threshold and weighted joint recovery. m826 remains partial. Ledger: 227 project + 70 external-only = 297 distinct; 1,316 pending.
