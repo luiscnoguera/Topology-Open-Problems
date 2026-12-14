@@ -1,6 +1,6 @@
 import Mathlib
 open Set Topology
-theorem polishTailProbe (f : ℕ → ℕ) (n : ℕ) :
-    IsClosed {g : ℕ → ℕ | f n + 1 ≤ g n} := by
+theorem polishTailProbe {α : Type*} [TopologicalSpace α] {s : ℕ → Set α}
+    (h : ∀ n, IsClosed (s n)) : IsClosed (⋂ n, s n) := by
   show_term bridge_discover
 #print axioms polishTailProbe

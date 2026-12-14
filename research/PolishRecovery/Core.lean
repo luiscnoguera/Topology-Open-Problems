@@ -21,7 +21,7 @@ theorem diagonalDominates (g : ℕ → ℕ → ℕ) :
   intro n hn
   have hi : i ∈ Finset.range (n+1) := Finset.mem_range.mpr (by omega)
   have h : g i n ≤ (Finset.range (n+1)).sup (fun j => g j n) :=
-    Finset.le_sup hi
+    Finset.le_sup (f := fun j => g j n) hi
   omega
 #print axioms diagonalDominates
 
