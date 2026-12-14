@@ -5,6 +5,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
 | m605 | [Finite-set stage and intersection recovery](../solved/m605/README.md). | E. Castañeda-Alvarado and J. Sánchez-Martínez, *On the Unicoherence of F_n(X) and SF_m^n(X) of Continua*, Topology Proceedings 42 (2013), 309–326, pp.320–321. |
+| m606 | [Whitney sliding-window reconstruction](../solved/m606/README.md). | S. López and N. Ordoñez, *Continua X for Which C(X) Has a Plane Neighborhood at the Top*, Topology Proceedings 44 (2014), 151–159, Theorem 5.1. |
 | m610 | [Separated-chart and circle-retract reconstruction](../solved/m610/README.md). | G. Acosta, R. Hernández-Gutiérrez and V. Martínez-de-la-Vega, *Dendrites and symmetric products*, Glasnik Mat. 44 (2009), 195–210, Theorem 5.1. |
 | m613 | [Dense manifold and boundary reconstruction](../solved/m613/README.md). | A. Illanes and J. M. Martínez-Montejano, *Compactifications of [0,∞) with unique hyperspace F_n(X)*, Glasnik Mat. 44 (2009), 457–478, Theorem 2.2. |
 | m618 | [Small-obstacle crossing and quotient transport](../solved/m618/README.md). | A. Illanes and J. M. Martínez-Montejano, *Zero-dimensional closed set aposyndesis and symmetric products*, Houston J. Math. 37 (2011), 1333–1346, [journal abstract](https://www.math.uh.edu/~hjm/Vol37-4.html). |
