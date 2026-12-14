@@ -141,86 +141,86 @@ m217	004	9	103	read	pista sin reducción	F_sigma_delta separation: same conditio
 m219	004	9	104	read	pista sin reducción	Menger finite powers size d; no exact universal cardinal witness verified
 m220	004	9	104	read	pista sin reducción	Direct non-dichotomic Menger finite powers not Hurewicz; no exact construction verified
 m221	004	9	104	read	pista sin reducción	Borel-Menger Borel conjecture consistency; no transfer from open-cover properties
-m222	005	9	105	unread	not examined	
-m223	005	9	105	unread	not examined	
-m224	005	9	105	unread	not examined	
-m225	005	9	105	unread	not examined	
-m226	005	9	105	unread	not examined	
-m228	005	9	105	unread	not examined	
-m232	005	9	106	unread	not examined	
-m233	005	9	106	unread	not examined	
-m236	005	9	106	unread	not examined	
-m237	005	9	106	unread	not examined	
-m238	005	9	106	unread	not examined	
-m242	005	9	107	unread	not examined	
-m243	005	9	107	unread	not examined	
-m245	005	9	107	unread	not examined	
-m246	005	9	108	unread	not examined	
-m247	005	9	108	unread	not examined	
-m248	005	9	108	unread	not examined	
-m249	005	9	108	unread	not examined	
-m250	005	9	108	unread	not examined	
-m251	005	9	108	unread	not examined	
-m252	005	9	108	unread	not examined	
-m253	005	9	108	unread	not examined	
-m254	005	9	109	unread	not examined	
-m255	005	9	109	unread	not examined	
-m256	005	9	109	unread	not examined	
-m257	005	9	109	unread	not examined	
-m258	005	9	109	unread	not examined	
-m259	005	9	109	unread	not examined	
-m260	005	9	109	unread	not examined	
-m261	005	9	109	unread	not examined	
-m262	005	9	109	unread	not examined	
-m263	005	9	109	unread	not examined	
-m264	005	9	109	unread	not examined	
-m265	005	9	109	unread	not examined	
-m266	005	9	109	unread	not examined	
-m267	005	9	109	unread	not examined	
-m268	005	9	109	unread	not examined	
-m269	005	9	109	unread	not examined	
-m270	005	9	109	unread	not examined	
-m271	005	9	109	unread	not examined	
-m272	006	9	109	unread	not examined	
-m273	006	9	110	unread	not examined	
-m274	006	9	110	unread	not examined	
-m275	006	9	110	unread	not examined	
-m276	006	9	110	unread	not examined	
-m277	006	9	110	unread	not examined	
-m278	006	9	110	unread	not examined	
-m279	006	9	111	unread	not examined	
-m280	006	9	111	unread	not examined	
-m281	006	9	111	unread	not examined	
-m282	006	9	111	unread	not examined	
-m283	006	9	111	unread	not examined	
-m284	006	9	111	unread	not examined	
-m285	006	9	111	unread	not examined	
-m286	006	9	111	unread	not examined	
-m287	006	9	111	unread	not examined	
-m288	006	9	111	unread	not examined	
-m289	006	9	111	unread	not examined	
-m290	006	9	112	unread	not examined	
-m291	006	9	112	unread	not examined	
-m292	006	9	112	unread	not examined	
-m293	006	9	113	unread	not examined	
-m294	006	9	113	unread	not examined	
-m297	006	9	113	unread	not examined	
-m301	006	9	114	unread	not examined	
-m303	006	9	114	unread	not examined	
-m304	006	9	115	unread	not examined	
-m305	006	9	115	unread	not examined	
-m306	006	9	115	unread	not examined	
-m307	006	9	115	unread	not examined	
-m308	006	9	115	unread	not examined	
-m309	006	9	115	unread	not examined	
-m310	006	9	115	unread	not examined	
-m311	006	9	115	unread	not examined	
-m312	006	9	115	unread	not examined	
-m313	006	11	128	unread	not examined	
-m314	006	11	128	unread	not examined	
-m315	006	11	129	unread	not examined	
-m316	006	11	129	unread	not examined	
-m317	006	11	129	unread	not examined	
+m222	005	9	105	read	pista sin reducción	Borel-conjecture equivalence: inclusion one way; reverse requires uncountable witness transfer, not CL-007
+m223	005	9	105	read	pista sin reducción	Borel conjecture for Borel omega selection: consistency rather than ZFC construction
+m224	005	9	105	read	pista sin reducción	CH diagram pattern (d): simultaneous positive and negative requirements not reduced
+m225	005	9	105	read	pista sin reducción	CH diagram pattern (e): no same construction verified
+m226	005	9	105	read	pista sin reducción	CH diagram pattern (g): no same construction verified
+m228	005	9	105	read	pista sin reducción	CH diagram pattern (l): no same construction verified
+m232	005	9	106	read	reducción directa condicional	CL-007: Borel omega single-selection powers imply hereditary via finite-power Borel Rothberger characterization
+m233	005	9	106	read	reducción directa condicional	CL-007: Borel omega finite-selection powers imply hereditary via finite-power Borel Menger characterization
+m236	005	9	106	read	reducción directa condicional	CL-007: lift single omega selections by labelled eventual square capture; iterate square and project
+m237	005	9	106	read	reducción directa condicional	CL-007: lift finite omega selections by labelled eventual square capture; iterate square and project
+m238	005	9	106	read	reducción directa condicional	CL-007: lift gamma selections with finite repetitions removed; iterate square and project
+m242	005	9	107	read	pista sin reducción	Product preservation of Hausdorff dimension zero: small-cardinal bound not provided by rectangle capture
+m243	005	9	107	read	pista sin reducción	Consistency question on uncountable gamma sets and dimension-zero product; strong gamma route still needs model
+m245	005	9	107	read	pista sin reducción	Positive consistency of Borel omega finite-selection additivity: CH failure in research/Selection-audit.md does not settle
+m246	005	9	108	read	pista sin reducción	Exact Menger additivity cardinal: lower/upper equality requires cardinal-combinatoric result
+m247	005	9	108	read	pista sin reducción	Additivity S1(Gamma,Gamma)=b: consistent result is weaker than exact ZFC equality
+m248	005	9	108	read	pista sin reducción	Consistency of strict inequality between null and Rothberger additivity: model needed
+m249	005	9	108	read	pista sin reducción	Adjoining D with cardinal <p: gamma selection transfer not supplied by CL-007
+m250	005	9	108	read	pista sin reducción	MA and adjoining D of size aleph1: model-specific transfer not supplied by CL-007
+m251	005	9	108	read	pista sin reducción	Omega-to-tau vs omega-to-gamma subcover: original-to-original implications in batch-006/ASSEMBLY.md
+m252	005	9	108	read	pista sin reducción	Affirmative m251 implies equality by constant sequence and classical gamma equivalence; not direct CL
+m253	005	9	108	read	pista sin reducción	Affirmative m251 implies S1(Omega,T) -> gamma -> Hurewicz; not direct CL
+m254	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m255	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m256	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m257	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m258	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m259	005	9	109	read	pista sin reducción	Q7.4 hereditary Borel tau-source variant: Borel extension may lose linear ordering; no common proved recovery; printed numbering differs
+m260	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m261	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m262	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m263	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m264	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m265	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m266	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m267	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m268	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m269	005	9	109	read	pista sin reducción	Q7.5 additivity variant among five open and five Borel tau properties; no matching preservation lemma; verify individual printed mapping before promotion
+m270	005	9	109	read	pista sin reducción	Seven finite-power clauses: m251 affirmative would handle first two; remaining five separate; research/Selection-audit.md
+m271	005	9	109	read	pista sin reducción	Cantor-space tau-star to gamma subcover: linear refinement alone not pseudointersection
+m272	006	9	109	read	pista sin reducción	Ufin(O,T) vs Sfin(Omega,O^tau-gp): tau-star results do not transfer
+m273	006	9	110	read	pista sin reducción	S1(Omega,Omega) vs groupable selection: block control not same as CL-007
+m274	006	9	110	read	pista sin reducción	Ufin(O,Omega) vs omega-groupable large covers: NCF sufficiency not ZFC proof
+m275	006	9	110	read	pista sin reducción	Affirmative m251 implies affirmative via Split(Omega,T) -> gamma -> Split(T,Gamma); not independent lemma
+m276	006	9	110	read	pista sin reducción	Conditional follow-up if m275 negative; no unconditional transfer
+m277	006	9	110	read	pista sin reducción	Compact times Split(Lambda,Lambda): open-cover splitting needs product-specific uniformization
+m278	006	9	110	read	pista sin reducción	Additivity bounds of Split(Omega,Lambda): no exact cardinal improvement
+m279	006	9	111	read	pista sin reducción	Lower bound u for additivity Split(T,T): no improvement from existing CL
+m280	006	9	111	read	pista sin reducción	Split(Lambda,Lambda) additivity: positive consistency not unconditional
+m281	006	9	111	read	ensamblaje externo	Assembly: Cantor ambient via Tsaban Prop.4.1; ultrafilter subspace coordinate omega-cover fails large splitting; ZFC; ASSEMBLY.md
+m282	006	9	111	read	ensamblaje externo	Assembly: same witness fails omega splitting; ZFC; ASSEMBLY.md
+m283	006	9	111	read	contraejemplo condicional CH	Conditional assembly CH: simple P-point base closed under finite changes, coordinate tau-cover; draft Lambda and printed T; ASSEMBLY.md
+m284	006	9	111	read	ensamblaje externo	Assembly: Cantor ambient and ZFC tower closed under finite changes; no gamma subcover; ASSEMBLY.md
+m285	006	9	111	read	pista sin reducción	Finite powers Split(Omega,Omega): CL-007 has selection hypothesis not available, no direct route
+m286	006	9	111	read	pista sin reducción	Finite powers Split(Omega,T): tau ordering and disjoint split not given by CL-007
+m287	006	9	111	read	pista sin reducción	Finite powers Split(T,T): cannot apply omega recovery without controlling tau and distinct labels
+m288	006	9	111	read	pista sin reducción	Union of <b many Cp alpha2 spaces: would follow from positive m289 plus additivity m247; not direct
+m289	006	9	111	read	pista sin reducción	Cp alpha2 vs open gamma selection: clopen/open distinction remains; no CL
+m290	006	9	112	read	pista sin reducción	Cp alpha property vs S1(Gamma,Omega): clopen/open distinction remains
+m291	006	9	112	read	pista sin reducción	Minimal cardinal failure kappa-Frechet Cp: lower bound b does not identify upper bound
+m292	006	9	112	read	pista sin reducción	Products of o-bounded groups: group topology and ZFC quantifier, no transfer from CL-007
+m293	006	9	113	read	pista sin reducción	Consistency/equality Menger- vs Hurewicz-bounded separable metrizable groups: conditional constructions only
+m294	006	9	113	read	pista sin reducción	Analytic group nonabelian Menger vs Hurewicz bounded: abelian results insufficient
+m297	006	9	113	read	pista sin reducción	Menger group size d with stronger exclusion: compare m219; group generation and finite powers not justified
+m301	006	9	114	read	pista sin reducción	Consistency cov(M)<od: cardinal-model question not implied by cover transfer
+m303	006	9	114	read	pista sin reducción	Cardinal inequality for avoiding middles: no improved lower bound
+m304	006	9	115	read	pista sin reducción	Downward finite-max hull characterization of Ufin(O,Omega): combinatorial transfer not proved
+m305	006	9	115	read	pista sin reducción	Continuous-image characterization of nu-set: no equivalence proved
+m306	006	9	115	read	pista sin reducción	Luzin set with specified cardinal gap: model construction required
+m307	006	9	115	read	pista sin reducción	All strong-measure-zero sets meager-additive -> Borel conjecture: no reverse transfer
+m308	006	9	115	read	pista sin reducción	Meager-additive product: literature lead Weiss, exact theorem and metric convention to verify
+m309	006	9	115	read	pista sin reducción	Null-additive product: separate metric/product issue, no CL
+m310	006	9	115	read	pista sin reducción	Meager-additive under binary coding: literature lead Weiss, verify endpoint and dyadic convention
+m311	006	9	115	read	pista sin reducción	Null-additive under binary coding: need fixed map, not mere existence of a homeomorphism
+m312	006	9	115	read	pista sin reducción	Draft section restriction appears absent; literal universal relation trivial, do not settle before printed verification
+m313	006	11	128	read	pista sin reducción	Characterize cardinal sequences height omega2: no general classification
+m314	006	11	128	read	pista sin reducción	Uniform width omega1 and height omega2: weaker bottom-level constructions insufficient
+m315	006	11	129	read	pista sin reducción	One LCS height omega3 with omega1 isolated points would yield shorter initial segments; required existence not proved
+m316	006	11	129	read	pista sin reducción	Bottom omega2 height omega3: separate cardinal constraint
+m317	006	11	129	read	pista sin reducción	Consistency width omega height omega3: topological sums can transfer to width omega1 (m318), not an independent missing CL
 m318	007	11	129	unread	not examined	
 m319	007	12	135	unread	not examined	
 m320	007	12	135	unread	not examined	
