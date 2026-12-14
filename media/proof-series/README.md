@@ -18,6 +18,11 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m141, finite-valued upper semicontinuous maps](m141-visual-proof.mp4): identify endpoint variants, then use the inverse quotient as a three-valued multimap.
 - [m142, compact metrizable-valued upper semicontinuous maps](m142-visual-proof.mp4): the same inverse quotient has compact metrizable values.
 
+- [m144, finite cores under forcing](m144-visual-proof.mp4): a tree of disjoint core witnesses is blocked by its ground-model rank.
+- [m167, absolute resolvability](m167-visual-proof.mp4): finite words generate the tests that a two-coloring must split.
+- [m172, countable Hausdorff squares](m172-visual-proof.mp4): each nonempty open set contains a tail of ranks, giving countably many dense colors.
+- [m1411, countable tightness and AM/AD](m1411-visual-proof.mp4): an evaluation embedding transports the missing closure witnesses into a countable group.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
