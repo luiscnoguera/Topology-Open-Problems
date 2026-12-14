@@ -27,11 +27,11 @@ theorem collision_ultrafilters (f : X → Y) (A : Set X) (x : X)
   have hu : (u : Filter X) ≤ 𝓝 x := by
     change Filter.map Prod.fst (w : Filter (X × X)) ≤ 𝓝 x
     exact (Filter.map_mono hwN).trans
-      (continuous_fst.continuousAt.tendsto (x := (x, x)))
+      (show Tendsto Prod.fst (𝓝 (x, x)) (𝓝 x) from continuous_fst.continuousAt)
   have hv : (v : Filter X) ≤ 𝓝 x := by
     change Filter.map Prod.snd (w : Filter (X × X)) ≤ 𝓝 x
     exact (Filter.map_mono hwN).trans
-      (continuous_snd.continuousAt.tendsto (x := (x, x)))
+      (show Tendsto Prod.snd (𝓝 (x, x)) (𝓝 x) from continuous_snd.continuousAt)
   have heq : u.map f = v.map f := by
     apply Ultrafilter.eq_of_le
     intro B hB
