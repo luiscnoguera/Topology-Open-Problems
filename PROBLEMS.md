@@ -697,3 +697,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 
 - [m1512](solved/m1512/README.md), Ch. 65 Problem 3.3: Affirmative in ZFC: Gutev–Valov (2009), Theorem 1.1, gives disjoint closed sections of the open surjection. Literature-only.
 - [m1513](solved/m1513/README.md), Ch. 65 Problem 3.4: Affirmative in ZFC: Gutev–Valov (2009), Corollary 4.3, gives a compact-valued upper semicontinuous proper multiselection. Literature-only.
+
+## Chapter 65 — compact-fibre binary observations
+
+- [m1510](solved/m1510/README.md), Ch. 65 Problem 3.1: Affirmative in ZFC: finite binary observation recovery in compact fibres gives a continuous surjective factor over the interval. [Shared successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); published splitting input credited.
+- [m1511](solved/m1511/README.md), Ch. 65 Problem 3.2: Affirmative in ZFC: a uniformly convergent binary series gives a continuous function surjective on every compact perfect fibre. [Shared successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); published splitting input credited.
