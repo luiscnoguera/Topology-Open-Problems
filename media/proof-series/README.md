@@ -28,6 +28,11 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m130, finite rank does not multiply](m130-visual-proof.mp4): one-sided gaps force exact rank three, while partial graphs bound the square by seven.
 - [m1056, polyhedral shape of product Sturmian hulls](m1056-visual-proof.mp4): independent coordinate tilings recover product hulls whose shape is represented by a finite polyhedron.
 
+- [m281, omega-to-large](m281-visual-proof.mp4): a free ultrafilter puts a whole point on one side of any division.
+- [m282, omega-to-omega](m282-visual-proof.mp4): that same point defeats even a singleton test for an omega-cover.
+- [m283, tau-to-tau](m283-visual-proof.mp4): CH lets a descending family decide each split; the opposite result is consistent.
+- [m284, tau-to-gamma](m284-visual-proof.mp4): a gamma subcover would produce a pseudointersection of a tower.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
