@@ -230,10 +230,40 @@ theorem selectedLatePredictor {Y : Type*} [TopologicalSpace Y]
     have hp := hspec N y
     have hs : N ≤ stage (pick N y) := by
       by_contra h
-      simpa [B, h] using hp
+      simp [B, h] at hp
     have hy : y ∈ A (pick N y) := by simpa [B, hs] using hp
     exact hM _ (le_trans hn hs) hy
 
 #print axioms firstHitOpen
 #print axioms selectedLatePredictor
+end CL007Audit
+
+namespace CL007Audit
+open Set
+
+/-- A bounded finite code or a cofinite code with a bounded next hit
+suffices to bound the first common element. -/
+theorem finiteOrTailHit (A B : Set ℕ) (h g : ℕ) (hAB : (A ∩ B).Nonempty)
+    (hh : h ≤ g)
+    (hnextA : (∃ j ∈ A, h ≤ j) → ∃ j ∈ A, h ≤ j ∧ j ≤ g)
+    (hnextB : (∃ j ∈ B, h ≤ j) → ∃ j ∈ B, h ≤ j ∧ j ≤ g)
+    (hshape : (∀ j ∈ A, j ≤ h) ∨ (∀ j ∈ B, j ≤ h) ∨
+      (∀ j, h ≤ j → j ∈ A) ∨ (∀ j, h ≤ j → j ∈ B)) :
+    ∃ j ∈ A ∩ B, j ≤ g := by
+  obtain ⟨k, hk⟩ := hAB
+  rcases hshape with ha | hb | ha | hb
+  · exact ⟨k, hk, le_trans (ha k hk.1) hh⟩
+  · exact ⟨k, hk, le_trans (hb k hk.2) hh⟩
+  · by_cases hkg : k ≤ g
+    · exact ⟨k, hk, hkg⟩
+    · have hkh : h ≤ k := le_trans hh (le_of_lt (Nat.lt_of_not_ge hkg))
+      obtain ⟨j, hj, hjh, hjg⟩ := hnextB ⟨k, hk.2, hkh⟩
+      exact ⟨j, ⟨ha j hjh, hj⟩, hjg⟩
+  · by_cases hkg : k ≤ g
+    · exact ⟨k, hk, hkg⟩
+    · have hkh : h ≤ k := le_trans hh (le_of_lt (Nat.lt_of_not_ge hkg))
+      obtain ⟨j, hj, hjh, hjg⟩ := hnextA ⟨k, hk.1, hkh⟩
+      exact ⟨j, ⟨hj, hb j hjh⟩, hjg⟩
+
+#print axioms finiteOrTailHit
 end CL007Audit
