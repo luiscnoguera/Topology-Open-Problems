@@ -1,0 +1,41 @@
+marginal	batch	chapter	pdf_page_one_based	read_state	status	note
+m180	004	8	74	read	pista sin reducción	Undetermined dense-selection game; CL-001 isolated dense set gives II enumeration, not witness
+m181	004	8	75	read	pista sin reducción	Countable irresolvable S1 versus game; adaptive strategy obstruction not equivalent to nonadaptive selection
+m182	004	8	75	read	pista sin reducción	Irresolvability/reaping versus independent dense families; CL-001 not crowded countable
+m183	004	8	77	read	pista sin reducción	Countable nonfirst-countable local selection example; Malykhin connection does not provide required ZFC construction
+m184	004	8	78	read	pista sin reducción	Locally compact Hausdorff point-open game versus meta-Lindelof; not the moving-off game
+m185	004	8	79	read	pista sin reducción	Finite-power gap greater than one; no product-stable witness identified
+m186	004	8	81	read	pista sin reducción	MAD ideal Ramsey requirement; CL-001 bounded rank ideal obstruction not a construction
+m187	004	8	82	read	pista sin reducción	Exact transfer m187 iff m199 via Ch8 Theorems 36–37 and moving-off property; no independent lemma
+m189	004	8	83	read	pista sin reducción	Dense omega selections versus dense selections; MA obstruction, not unconditional construction
+m190	004	8	83	read	pista sin reducción	Dense omega selection versus adaptive game; compare m194 but different legal moves and payoff
+m191	004	8	83	read	pista sin reducción	Souslin line consistency; no ZFC transfer
+m192	004	8	86	read	pista sin reducción	Cardinal j bounds cov(M) and uniformity of strong measure zero; gap remains
+m193	004	8	86	read	pista sin reducción	Lusin witness with compact-omega cover condition; consistency and cover hypotheses must be retained
+m194	004	8	87	read	pista sin reducción	Strong gamma selection versus adaptive n-cover game; diagnostic ProbeAdaptiveGamma, no shared lemma yet
+m195	004	8	88	read	pista sin reducción	Galvin conjecture; existential exponent per lambda does not give prescribed successor exponent
+m196	004	8	89	read	pista sin reducción	Specific successor box-power question; strengthened Galvin-Ulam route only, not a consequence of bare m195
+m197	004	8	89	read	pista sin reducción	General Tychonoff case; local compactness equivalence cannot be applied without hypothesis
+m198	004	8	89	read	pista sin reducción	Local compactness versus general Tychonoff game conditions; no reverse transfer established
+m199	004	8	90	read	pista sin reducción	Exact transfer m199 iff m187 via Ch8 Theorems 36–37, same class locally compact T4
+m200	004	8	90	read	pista sin reducción	Point-open spectrum upper limit; exact length not recovered
+m201	004	8	90	read	pista sin reducción	Intermediate consistent point-open spectrum; cardinal arithmetic retained
+m202	004	8	91	read	pista sin reducción	Arbitrary-space point-open spectrum omega1+1; no exact construction
+m203	004	8	91	read	pista sin reducción	CH omega-cover spectrum; no transfer from point-open game without game equivalence
+m204	004	8	92	read	pista sin reducción	Draft repeats (k+1)-tactic both positively and negatively; printed edition verification required before interpreting hierarchy
+m205	004	8	92	read	pista sin reducción	If intended hierarchy m204 holds for every k, disjoint sum gives full-strategy winner with no finite tactic; see batch-004/TRANSFERS.md
+m206	004	8	92	read	pista sin reducción	Same conditional disjoint-sum transfer as m205; full and perfect strategy conventions must be checked
+m207	004	8	93	read	pista sin reducción	Ideal moving-off game 3-tactic; cannot infer from topological sum argument
+m208	004	8	93	read	pista sin reducción	Countable-finite 2-tactic; distinct game restrictions
+m209	004	8	93	read	pista sin reducción	Coding weak moving-off game versus opponent last move; no uniform coding established
+m210	004	8	95	read	pista sin reducción	Lusin/Ramsey property; distinct witness conditions from m211
+m211	004	8	95	read	pista sin reducción	Lusin/Ramsey gap; no same-witness deduction
+m212	004	8	96	read	pista sin reducción	Polarized partition relation converse; no reduction to dense-selection game
+m213	004	9	102	read	pista sin reducción	Peng 2023 CH counterexample on a set of reals; refutes universal ZFC implication relatively, not unconditional ZFC counterexample; Tsaban 2024 sec.3 and Fields talk
+m214	004	9	102	read	lista para ensamblar	Peng 2023 Theorem 23, Hurewicz implies Sfin(Gamma,Omega); Tsaban 2024 Theorem 3.2 explicit proof; external assembly
+m215	004	9	103	read	pista sin reducción	Hurewicz group generation: CH result is conditional, general statement not recovered
+m216	004	9	103	read	pista sin reducción	Borel separation: conditional Banakh-Zdomskyy example under b=d; check exact real embedding/hull scope before assembly
+m217	004	9	103	read	pista sin reducción	F_sigma_delta separation: same conditional literature lead, not unconditional ZFC witness
+m219	004	9	104	read	pista sin reducción	Menger finite powers size d; no exact universal cardinal witness verified
+m220	004	9	104	read	pista sin reducción	Direct non-dichotomic Menger finite powers not Hurewicz; no exact construction verified
+m221	004	9	104	read	pista sin reducción	Borel-Menger Borel conjecture consistency; no transfer from open-cover properties
