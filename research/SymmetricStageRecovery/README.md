@@ -39,3 +39,7 @@ Formal boundary: local finite cardinality obstruction and separation at later co
 ## Audit and integration
 
 [Audit 49370138247](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49370138247) at 403c25a5bbda870ff256069becd16246f8e02691: all three jobs passed. Replay 151940435054 certified laterCoordinateSeparates (axiom-free), finiteStageBound (standard axioms), recoverIntersection (propext, Quot.sound). Detector 151940434368 independently replayed exact IsCompact.image hK hf. Scanner 151940434944: 14 tests passed, pinned 1349 pending, original 4 structured fits and 3 typed no-fits, extended 16 fits and 11 typed no-fits; five new candidates rejected old templates. Full topology remains written. Only m605 added, not m603,604,616,618. Ledger after integration: 195 project, 70 external-only, 265 distinct, 1348 remaining.
+
+## Subsequent closure of m618
+
+The missing product avoidance hypothesis was proved in [CrossingAvoidance](../CrossingAvoidance/README.md) using two-factor crossings and small disjoint obstacles. The full quotient argument answers [m618](../../solved/m618/README.md) affirmatively for all n≥2. Audit 49373334361 checks local kernels. The earlier partial status above is historical.
