@@ -265,9 +265,9 @@ section BinaryCollision
 def Collision (f : X → Y) (A U : Set X) : Prop :=
   ∃ a ∈ U, ∃ b ∈ U, a ∈ A ∧ b ∉ A ∧ f a = f b
 
+omit [TopologicalSpace Y] in
 /-- Unique lifting at a fixed point is equivalent to the absence of persistent
 binary collisions, with no separation assumptions. -/
-omit [TopologicalSpace Y] in
 theorem binary_cut_iff (f : X → Y) (x : X) :
     (∀ u v : Ultrafilter X, (u : Filter X) ≤ 𝓝 x →
       (v : Filter X) ≤ 𝓝 x → u.map f = v.map f → u = v) ↔
@@ -338,5 +338,106 @@ theorem binary_cut_iff (f : X → Y) (x : X) :
 #print axioms binary_cut_iff
 
 end BinaryCollision
+
+
+section Coupling
+
+variable {S : Type u} {T : Type v}
+
+/-- Lift the marginals of an ultrafilter to a prescribed set whenever
+every large rectangle intersects that set. -/
+theorem joint_of_rectangles (B : Ultrafilter S) (v : Ultrafilter T)
+    (H : Set (S × T))
+    (h : ∀ s ∈ B, ∀ t ∈ v, ∃ a ∈ s, ∃ b ∈ t, (a,b) ∈ H) :
+    ∃ W : Ultrafilter (S × T), W.map Prod.fst = B ∧
+      W.map Prod.snd = v ∧ H ∈ W := by
+  let L := Filter.comap (Prod.fst : S × T → S) (B : Filter S)
+  let R := Filter.comap (Prod.snd : S × T → T) (v : Filter T)
+  let M := (L ⊓ R) ⊓ 𝓟 H
+  have hnb : NeBot M := by
+    refine Filter.neBot_iff.mpr ?_
+    intro hb
+    have he : (∅ : Set (S × T)) ∈ M := Filter.empty_mem_iff_bot.mpr hb
+    obtain ⟨q, hq, k, hk, hqk⟩ := Filter.mem_inf_iff_superset.mp he
+    obtain ⟨s, hs, t, ht, hst⟩ := Filter.mem_inf_iff_superset.mp hq
+    obtain ⟨s', hs', hpre⟩ := Filter.mem_comap.mp hs
+    obtain ⟨t', ht', hpre'⟩ := Filter.mem_comap.mp ht
+    obtain ⟨a, ha, b, hb', hab⟩ := h s' hs' t' ht'
+    have hp : (a,b) ∈ q := hst ⟨hpre ha, hpre' hb'⟩
+    have hHsub : H ⊆ k := hk
+    exact hqk ⟨hp, hHsub hab⟩
+  letI : NeBot M := hnb
+  let W := Ultrafilter.of M
+  have hW : (W : Filter (S × T)) ≤ M := Ultrafilter.of_le M
+  refine ⟨W, ?_, ?_, ?_⟩
+  · apply Ultrafilter.eq_of_le
+    change Filter.map Prod.fst (W : Filter (S × T)) ≤ (B : Filter S)
+    exact Filter.map_le_iff_le_comap.mpr ((hW.trans inf_le_left).trans inf_le_left)
+  · apply Ultrafilter.eq_of_le
+    change Filter.map Prod.snd (W : Filter (S × T)) ≤ (v : Filter T)
+    exact Filter.map_le_iff_le_comap.mpr ((hW.trans inf_le_left).trans inf_le_right)
+  · exact (hW.trans inf_le_right) (Filter.mem_principal_self H)
+
+/-- A partial matching can be avoided by a coupling of any two marginals,
+except for at most one matching edge. -/
+theorem coupling_avoids_matching (B : Ultrafilter S) (v : Ultrafilter T)
+    (D : Set (S × T))
+    (hrow : ∀ a b c, (a,b) ∈ D → (a,c) ∈ D → b = c)
+    (hcol : ∀ a b c, (a,c) ∈ D → (b,c) ∈ D → a = b) :
+    ∃ E : Set (S × T), E.Finite ∧ E ⊆ D ∧
+      ∃ W : Ultrafilter (S × T), W.map Prod.fst = B ∧
+        W.map Prod.snd = v ∧ Dᶜ ∪ E ∈ W := by
+  classical
+  by_cases h : ∀ s ∈ B, ∀ t ∈ v, ∃ a ∈ s, ∃ b ∈ t, (a,b) ∉ D
+  · refine ⟨∅, Set.finite_empty, Set.empty_subset D, ?_⟩
+    obtain ⟨W, hW₁, hW₂, hW⟩ := joint_of_rectangles B v Dᶜ h
+    exact ⟨W, hW₁, hW₂, by simpa using hW⟩
+  · have hn : ∃ s ∈ B, ∃ t ∈ v, ∀ a ∈ s, ∀ b ∈ t, (a,b) ∈ D := by
+      by_contra hn
+      apply h
+      intro s hs t ht
+      by_contra hex
+      apply hn
+      refine ⟨s, hs, t, ht, ?_⟩
+      intro a ha b hb
+      by_contra hbad
+      exact hex ⟨a, ha, b, hb, hbad⟩
+    obtain ⟨s, hs, t, ht, hall⟩ := hn
+    obtain ⟨a, ha⟩ := B.nonempty_of_mem hs
+    obtain ⟨b, hb⟩ := v.nonempty_of_mem ht
+    have he : (a,b) ∈ D := hall a ha b hb
+    have hsa : s ⊆ {a} := by
+      intro a' ha'
+      exact Set.mem_singleton_iff.mpr (hcol a' a b (hall a' ha' b hb) he)
+    have htb : t ⊆ {b} := by
+      intro b' hb'
+      exact Set.mem_singleton_iff.mpr (hrow a b' b (hall a ha b' hb') he)
+    have haB : ({a} : Set S) ∈ B := Filter.mem_of_superset hs hsa
+    have hbv : ({b} : Set T) ∈ v := Filter.mem_of_superset ht htb
+    refine ⟨{(a,b)}, Set.finite_singleton _, ?_, ?_⟩
+    · intro e he'
+      have hEq := Set.mem_singleton_iff.mp he'
+      rwa [hEq]
+    · apply joint_of_rectangles B v
+      intro s' hs' t' ht'
+      obtain ⟨a', hax, has⟩ := B.nonempty_of_mem (Filter.inter_mem haB hs')
+      obtain ⟨b', hbx, hbt⟩ := v.nonempty_of_mem (Filter.inter_mem hbv ht')
+      have hEqA := Set.mem_singleton_iff.mp hax
+      have hEqB := Set.mem_singleton_iff.mp hbx
+      subst a'
+      subst b'
+      exact ⟨a, has, b, hbt, Or.inr rfl⟩
+
+theorem finite_trace_blocks (W : Ultrafilter (S × T)) (D H : Set (S × T))
+    (hD : D ∈ W) (hfree : ∀ E : Set (S × T), E.Finite → E ∉ W)
+    (hfin : (D ∩ H).Finite) : H ∉ W := by
+  intro hH
+  exact hfree _ hfin (Filter.inter_mem hD hH)
+
+#print axioms joint_of_rectangles
+#print axioms coupling_avoids_matching
+#print axioms finite_trace_blocks
+
+end Coupling
 
 end ConvergenceCapture
