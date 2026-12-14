@@ -1,6 +1,7 @@
 import Mathlib
 open Set Topology
-theorem coverProbe {K : Type*} [Field K] {a b : K} (h : a + b = a + 0) :
-    b = 0 := by
+theorem coverProbe {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    {f : A → B} (hf : Continuous f) {K : Set B} (hK : IsClosed K) :
+    IsClosed (f ⁻¹' K) := by
   show_term bridge_discover
 #print axioms coverProbe
