@@ -77,7 +77,7 @@ def allOpen : Fam where
   carrier := {U | cOpen U}
   opens := fun _ h => h
   up := fun _ _ h => h
-  compact := fun u hu _ _ => ⟨0,hu 0⟩
+  compact := fun _ hu _ _ => ⟨0,hu 0⟩
 
 def meet (A B : Fam) : Fam where
   carrier := A.carrier ∩ B.carrier
