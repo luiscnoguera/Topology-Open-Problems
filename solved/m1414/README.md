@@ -1,5 +1,7 @@
 # m1414 — countable regular AM-spaces
 
+[Watch the visual proof (English)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/2c2645c80e30035b25b83e05926cc05fb7e13c5a/media/proof-series/m1414-visual-proof.mp4): why no metrizable subset can witness the missing closure point (43 s).
+
 **Negative in ZFC, literature-assisted project transfer; no priority claim.**
 Book: Chapter 60, draft Question 3.9, marginal 1414, draft printed p.655, [PDF page 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665). The AM property requires that whenever x lies in closure A minus A, there be a metrizable subspace C contained in A with x in closure C; it does NOT require compactness of C or of its closure.
 
