@@ -15,6 +15,8 @@ theorem fan_univ {I A : Type*} [TopologicalSpace A]
     (u : Ultrafilter I) (r : I → A) :
     FanOpen u r Set.univ := by
   constructor <;> simp
+  change (Set.univ : Set I) ∈ (u : Filter I)
+  exact Filter.univ_mem
 
 theorem fan_inter {I A : Type*} [TopologicalSpace A]
     (u : Ultrafilter I) (r : I → A) (U V : Set (Option A))
