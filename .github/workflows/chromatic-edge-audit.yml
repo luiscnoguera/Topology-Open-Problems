@@ -29,4 +29,5 @@ jobs:
           set -o pipefail
           if test -f solved/derived/ChromaticEdge/ChromaticCore.lean; then p=solved/derived/ChromaticEdge/ChromaticCore.lean; else p=research/ChromaticEdge/ChromaticCore.lean; fi
           lake env lean -DwarningAsError=true "$p" 2>&1 | tee /tmp/chromatic.log
+          lake env lean -DwarningAsError=true "$(dirname "$p")/EvenCore.lean" 2>&1 | tee -a /tmp/chromatic.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/chromatic.log
