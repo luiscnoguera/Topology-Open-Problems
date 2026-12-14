@@ -69,9 +69,9 @@ theorem open_p : IsOpenMap (p g) := by
   rw [h]
   exact (hU.preimage (ca g)).union (hU.preimage (cb g hg))
 
+include hg in
 /-- A compact subset with empty interior cannot project onto the base:
 each of its closed sheet traces has empty interior. -/
-include hg in
 theorem projection_proper (hd : Dense {x | g x ≠ 0})
     {W : Set (Double g)} (hc : IsCompact W) (hi : interior W = ∅)
     [Nonempty K] : p g '' W ≠ univ := by
@@ -79,7 +79,8 @@ theorem projection_proper (hd : Dense {x | g x ≠ 0})
   have hbclosed : IsClosed (range (b g)) := (isCompact_range (cb g hg)).isClosed
   have haclosed : IsClosed (range (a g)) := (isCompact_range (ca g)).isClosed
   have hA : interior (a g ⁻¹' W) = ∅ := by
-    by_contra hn
+    apply Classical.byContradiction
+    intro hn
     obtain ⟨x, hx, hxg⟩ := (dense_iff_inter_open.mp hd) _
       isOpen_interior (Set.nonempty_iff_ne_empty.mpr hn)
     let U := (p g ⁻¹' interior (a g ⁻¹' W)) ∩ (range (b g))ᶜ
@@ -87,14 +88,16 @@ theorem projection_proper (hd : Dense {x | g x ≠ 0})
     have hsub : U ⊆ W := by
       intro z hz
       rcases cover g z with ⟨y, rfl⟩ | hzB
-      · exact interior_subset hz.1
+      · have hy : y ∈ interior (a g ⁻¹' W) := hz.1
+        exact (interior_subset hy : y ∈ a g ⁻¹' W)
       · exact (hz.2 hzB).elim
     have hxU : a g x ∈ U := ⟨hx, a_not_b g x hxg⟩
     have := interior_maximal hsub hU hxU
     rw [hi] at this
     exact this
   have hB : interior (b g ⁻¹' W) = ∅ := by
-    by_contra hn
+    apply Classical.byContradiction
+    intro hn
     obtain ⟨x, hx, hxg⟩ := (dense_iff_inter_open.mp hd) _
       isOpen_interior (Set.nonempty_iff_ne_empty.mpr hn)
     let U := (p g ⁻¹' interior (b g ⁻¹' W)) ∩ (range (a g))ᶜ
@@ -103,7 +106,8 @@ theorem projection_proper (hd : Dense {x | g x ≠ 0})
       intro z hz
       rcases cover g z with hzA | ⟨y, rfl⟩
       · exact (hz.2 hzA).elim
-      · exact interior_subset hz.1
+      · have hy : y ∈ interior (b g ⁻¹' W) := hz.1
+        exact (interior_subset hy : y ∈ b g ⁻¹' W)
     have hxU : b g x ∈ U := ⟨hx, b_not_a g x hxg⟩
     have := interior_maximal hsub hU hxU
     rw [hi] at this
