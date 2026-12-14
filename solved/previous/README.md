@@ -85,6 +85,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [P1009](../P1009/README.md): Repovš–Zarichnyi (2012). Project reconstruction: Pending.
 
+- [m1055](../m1055/README.md) — Ch. 46 Q2. Affirmative: finite polyhedral shape of the Penrose tiling space. Kalugin (2005), Corollary 2; Clark–Hunton (2012), Definition 2.4 and Remark 5.3.
 - [m1076](../m1076/README.md) — Ch. 47 Problem 7. Complete classification by Devaney–Pilgrim (2009): equal escape-time Sierpinski holes are conjugate on Julia sets exactly when their centers differ by a squared (n−1)st root of unity or its composition with complex conjugation. [Paper](https://doi.org/10.4064/fm202-2-5).
 - [m1140](../m1140/README.md) — Ch. 50 Q7.1. Yes by Pfitzner’s boundary theorem.
 - [m1152](../m1152/README.md) — Ch. 52 Q5(a). Yes consistently, by Brech–Koszmider in the Cohen model.
