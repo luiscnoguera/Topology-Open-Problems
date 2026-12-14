@@ -1,5 +1,7 @@
 # m1056 — A natural class of quasiperiodic tiling spaces of polyhedral shape
 
+[Watch the m1056 visual proof: The finite polyhedral shape of product Sturmian hulls](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6b9edda012d25db795d136a80f376f60148514e3/media/proof-series/m1056-visual-proof.mp4)
+
 Luis Noguera research program. Chapter 46, Question 3, draft marginal m1056, [book PDF page 472](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=472). The wording is confirmed in Alex Clark's [author manuscript, p.3](https://sites.math.unt.edu/~alexc/Clark.pdf#page=3), marginal 1003: find a natural class of quasiperiodic tiling spaces, metrically equivalent to toral Kronecker actions, all having the shape of a polyhedron. The book PDF was inaccessible and the author-manuscript screenshot returned an error; parsed text and the repository crosswalk were used.
 
 **Affirmative in ZFC:** the class of finite-dimensional Cartesian products of canonical Sturmian cut-and-project tilings (and their invertible linear images). In every dimension d>=1 their translational hulls have the explicit finite polyhedral shape (S^1 wedge S^1)^d. This is a sufficient natural class, not a characterization of all quasiperiodic tilings or an answer to the separate Penrose question m1055.
