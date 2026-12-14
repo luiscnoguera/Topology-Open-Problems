@@ -1,5 +1,7 @@
 # m116 and m118 — Two-channel tail oscillation forces continuous domination
 
+[Watch the m116 visual proof: Recovering unbounded functions from two bounded signals](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6b9edda012d25db795d136a80f376f60148514e3/media/proof-series/m116-visual-proof.mp4)
+
 Affirmative in ZFC: complete written project proof with four independently audited Lean lemmas and one independently replayed focused detector term. Chapter 5 draft p.37 Q8 (m116), p.38 Q10 (m118). Source: https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=47 . All spaces Tychonoff. Each A_i⊂X_i is closed and contains at least two points. Assume A=∏_{i≥1} A_i is C*-embedded in X=∏_{i≥1} X_i. We prove C-embedding without assuming U^ω-embedding, then apply the exact published Q8→Q10 implication. No priority claim; targeted search found no exact previous solution.
 
 ## 1. Anchors and local uniform truncation
