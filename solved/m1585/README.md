@@ -1,5 +1,7 @@
 # m1585 — connected k-spaces and connected locally compact paracompact sources
 
+**[Watch the visual proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/b9e0dc8a5115b266a717d39c4f5fffc14cee1951/media/proof-series/m1585-visual-proof.mp4)** (44 s, English).
+
 Negative in ZFC. Direct transfer of the classical compact-exhaustion argument; no novelty priority claim.
 
 Book: Chapter 68, Question 5, draft p.727, marginal 1585, [PDF page 737](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=737). All spaces in the chapter are Hausdorff. The question asks whether every connected k-space is a quotient image of a connected paracompact locally compact space.
