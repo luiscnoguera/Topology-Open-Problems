@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 118 project resolutions, 67 external-only decisions, and 1,428 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 118 project resolutions, 68 external-only decisions, and 1,427 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -166,6 +166,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m218](solved/m218/README.md) — Ch. 9 Problem 3.1, Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6. |
 | [m230](solved/m230/README.md) — Ch. 9 Problem 5.1, Gerlits–Nagy δ versus γ | Independent for sets of reals, relative to ZFC consistency. S. Bardyla, J. Šupina and L. Zdomskyy, Ideal approach to convergence in functional spaces, Trans. Amer. Math. Soc. 376 (2023), 8495–8528, Theorem 3.1. |
 | [m231](solved/m231/README.md) — Ch. 9 Problem 5.2, Increasing unions of γ-sets | Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8. |
+| [m108](solved/m108/README.md) — Ch. 5 Q1 | Negative under CH (Kulesza–Levy–Nyikos, 1991); affirmative in a forcing model obtained from a supercompact cardinal (Barman–Dow–Pichardo-Mendoza, 2011). Relative consistency in both directions, with the stronger hypothesis explicit. |
 | [m131](solved/m131/README.md) — Ch. 6 Q3, Squares of one-point compactified Psi spaces | For an almost disjoint family of cardinality aleph_1 the square is LΣ(3), not LΣ(4) (exact finite rank). F. Casarrubias Segura, O. Okunev, C. G. Paniagua Ramírez, Some results on LΣ(κ)-spaces, Comment. Math. Univ. Carolin. 49 (2008), 667–675, Theorem 1.9. |
 | [m132](solved/m132/README.md) — Ch. 6 Q4, Finite-rank Lindelöf Sigma topological groups | Affirmative in ZFC: every LΣ(≤n) topological group for finite n has countable network. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7. |
 | [m133](solved/m133/README.md) — Ch. 6 Q5, Countable networks recovered from finite-rank Cp(X) | Affirmative in ZFC: if Cp(X) is LΣ(≤n) for finite n, then X has countable network. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7 and its stated application to Problem 5. |

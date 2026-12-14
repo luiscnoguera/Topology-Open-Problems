@@ -33,6 +33,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m299](../m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 - [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
 
+- [m108](../m108/README.md), Ch. 5 Q1: Negative under CH (Kulesza–Levy–Nyikos, 1991); affirmative in a forcing model obtained from a supercompact cardinal (Barman–Dow–Pichardo-Mendoza, 2011). Relative consistency in both directions, with the stronger hypothesis explicit. [2011 paper](https://doi.org/10.1016/j.topol.2011.06.014).
 - [m131](../m131/README.md), Ch. 6 Q3: For an almost disjoint family of cardinality aleph_1 the square is LΣ(3), not LΣ(4) (exact finite rank). F. Casarrubias Segura, O. Okunev, C. G. Paniagua Ramírez, Some results on LΣ(κ)-spaces, Comment. Math. Univ. Carolin. 49 (2008), 667–675, Theorem 1.9.
 
 - [m132](../m132/README.md), Ch. 6 Q4: Affirmative in ZFC: every LΣ(≤n) topological group for finite n has countable network. O. Okunev and A. Hernández Rendón, On LΣ(n)-spaces: Gδ-points and tightness, Topology Appl. 157 (2010), 1491–1494, Corollary 7.
