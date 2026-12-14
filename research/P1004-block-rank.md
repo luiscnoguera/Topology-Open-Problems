@@ -1,5 +1,7 @@
 # P1004: a quantitative block-rank argument
 
+> To rerun the historical experiments or regression commands below, use the [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939). The Lean proof sources remain in `main`.
+
 **Status (2026-12-09): candidate affirmative proof, awaiting independent mathematical and formal review.** No claim of definitive resolution. The original question is P1004 in Banakh, Bokalo, Guran, Radul and Zarichnyi, [Problems from the Lviv topological seminar](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar), in Pearl (ed.), 2007. It asks for a function from countable ordinals to countable ordinals bounding the dimension of a product uniformly in a common bound on its two factors.
 
 The argument below quantifies the successive-block mechanism in Satkiewicz's 2013 [Weak Fibering Theorem 7 and Product Theorem 9](https://arxiv.org/html/1310.1258#S2.SS2). That paper already contains the tree reformulations and block partition. Bell and Nagórko [2018, Theorem 1.1](https://doi.org/10.2140/agt.2018.18.221) prove qualitative product closure. We do not claim these mechanisms as new. The specific ordinal estimate below is the object of further literature and proof review.

@@ -1,5 +1,7 @@
 # Chapter 49 Q5.3 — minimum joint certificate for two independent persistent cycles
 
+> To rerun the historical experiments or regression commands below, use the [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939). The Lean proof sources remain in `main`.
+
 ## Scope and earlier results
 
 This is the two-class extension of [Ch49RobustPersistence.md](Ch49RobustPersistence.md), not a solution of the full reconstruction question in Blackmore–Peters, Computational topology, Open Problems in Topology II (2007), Q5.3 (author p.513 / preprint p.512). The earlier source audit and precise question are in that note. Reuse PersistenceCertificates.robust_iff and two_fillings, and the existing mesh/fills/dual routines; no reproof of their previously established core. P1144 unchanged.
@@ -62,7 +64,7 @@ Commands from repo root:
 node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
 node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
 ```
-[Joint script](../../../experiments/ch49-joint-persistence.js), [results](../../../experiments/ch49-joint-persistence-results.json).
+[Joint script](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/experiments/ch49-joint-persistence.js), [results](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/experiments/ch49-joint-persistence-results.json).
 
 | model | admissible | reading sets | comparisons | actual independent |
 |---|---:|---:|---:|---:|

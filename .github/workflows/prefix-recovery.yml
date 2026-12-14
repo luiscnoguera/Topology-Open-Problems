@@ -81,37 +81,3 @@ jobs:
             ${{ runner.temp }}/finite-tables-report.json
             ${{ runner.temp }}/CompactReplay.lean
           if-no-files-found: warn
-  scanner:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: target
-      - uses: actions/checkout@v4
-        with:
-          ref: a14245bb746afeab84a621dd668877f3ef66bc94
-          path: scanner
-      - uses: actions/checkout@v4
-        with:
-          ref: f6024053bd7a21b3e95c1b9d901e42650135f939
-          path: snapshot
-      - name: Pinned structural scan
-        run: |
-          set -euo pipefail
-          test "$(git -C snapshot rev-parse HEAD)" = f6024053bd7a21b3e95c1b9d901e42650135f939
-          test "$(git -C scanner rev-parse HEAD)" = a14245bb746afeab84a621dd668877f3ef66bc94
-          curl -fL --retry 2 --max-time 120 'https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf' -o /tmp/open2.pdf
-          python -m pip install -r scanner/tools/proof-reuse-screen/requirements.txt
-          python -m unittest discover -s scanner/tools/proof-reuse-screen -v
-          python scanner/tools/proof-reuse-screen/invariant.py /tmp/open2.pdf snapshot/research/pending-inventory/remaining.tsv snapshot/research/progress-resolutions.tsv /tmp/original
-          python scanner/tools/proof-reuse-screen/invariant.py /tmp/open2.pdf snapshot/research/pending-inventory/remaining.tsv snapshot/research/progress-resolutions.tsv /tmp/extended --annotations target/research/PrefixRecovery/invariant-cases.json
-          cat /tmp/extended/invariant-leads.tsv
-          grep -E '^m(633|634|635|636|637|702|703)[[:space:]]' /tmp/extended/invariant-coverage.tsv
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: invariant-output
-          path: |
-            /tmp/original/
-            /tmp/extended/

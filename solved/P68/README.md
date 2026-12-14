@@ -74,4 +74,4 @@ The script recompiles the dependency, checks the integrated file with warnings a
     git worktree add --detach ../det68 16f177aeb6c95e46960547de080a3ec3c0bcb098
     node ../det68/research/BridgeProIntake.mjs --frontier-report solved/P68/Probe.lean
 
-[Search output](frontier.json) returned Continuous.comp hF hpair in five attempts. The standalone proof twice replays the term. The diagonal theorem supplies the pair continuity from joint continuity. Search did not supply the small hull, deletion argument or counterexample.
+[Search output](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/solved/P68/frontier.json) returned Continuous.comp hF hpair in five attempts. The standalone proof twice replays the term. The diagonal theorem supplies the pair continuity from joint continuity. Search did not supply the small hull, deletion argument or counterexample.

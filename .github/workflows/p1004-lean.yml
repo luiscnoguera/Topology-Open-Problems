@@ -21,11 +21,6 @@ jobs:
           lean --version
           lake update
           lake exe cache get
-      - name: Verify archived experiment and test copies
-        run: |
-          for f in solved/P1004/experiments/* solved/P1004/tests/*; do
-            if [ -f "$f" ]; then cmp "${f#solved/P1004/}" "$f"; fi
-          done
       - name: Check extracted lemmas and audit axioms
         run: |
           set -o pipefail
@@ -99,28 +94,8 @@ jobs:
               assert set((m[1] or "").replace(","," ").split()) <= {"propext","Classical.choice","Quot.sound"},m[0]
           print("All seven P49 bridge declarations audited.")
           PY
-      - name: Finite regression tests and exhaustive abstraction audits
-        run: |
-          python -m unittest discover -s tests -v
-          python experiments/test_block_rank.py
-          node experiments/block-rank-audit.js
-          node experiments/ch49-persistence-certificates.js | diff -u experiments/ch49-persistence-results.json -
-          node experiments/ch49-joint-persistence.js | diff -u experiments/ch49-joint-persistence-results.json -
-          node experiments/ch49-rank-persistence.js | diff -u experiments/ch49-rank-persistence-results.json -
-          node experiments/ch49-module-cost.js | diff -u experiments/ch49-module-cost-results.json -
-          node experiments/ch49-module-persistence.js | diff -u experiments/ch49-module-persistence-results.json -
-          node experiments/ch49-prism-certificates.js | diff -u experiments/ch49-prism-results.json -
-          node experiments/ch49-unique-crossing.js | diff -u experiments/ch49-unique-crossing-results.json -
-          node experiments/ch49-ambient-homotopy.js | diff -u experiments/ch49-ambient-homotopy-results.json -
-          node experiments/ch49-point-samples.js | diff -u experiments/ch49-point-samples-results.json -
-          node experiments/ch49-sample-polytope.js | diff -u experiments/ch49-sample-polytope-results.json -
-          node experiments/ch49-coverage-witnesses.js | diff -u experiments/ch49-coverage-witnesses-results.json -
-          node experiments/ch49-cloud-components.js | diff -u experiments/ch49-cloud-components-results.json -
-          node experiments/ch49-ideal-transport.js | diff -u experiments/ch49-ideal-transport-results.json -
-          node experiments/ch49-regular-implicit.js | diff -u experiments/ch49-regular-implicit-results.json -
-          node experiments/ch49-implicit-selector.js | diff -u experiments/ch49-implicit-selector-results.json -
-          node experiments/ch49-implicit-kkt.js | diff -u experiments/ch49-implicit-kkt-results.json -
-          python solved/derived/P1010Equality/audit_simplex.py
+      - name: Check the exact P1010 integer certificate
+        run: python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
         run: |

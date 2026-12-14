@@ -20,4 +20,4 @@ Literature-based complete family, not a project-original discovery or a new numb
 
 ## Formal archive
 
-[Lean source](RelationalCertificates.lean). The exact source passed the integral audit; bibliographic premises remain explicit hypotheses, not internally proved results. See [RESEARCH_HANDOFF.md](../../../RESEARCH_HANDOFF.md) for verification, dependency boundaries and the remaining questions.
+[Lean source](RelationalCertificates.lean). The exact source passed the integral audit; bibliographic premises remain explicit hypotheses, not internally proved results. See [RESEARCH_HANDOFF.md](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/RESEARCH_HANDOFF.md) for verification, dependency boundaries and the remaining questions.

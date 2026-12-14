@@ -32,12 +32,9 @@ Use Lean and mathlib pinned by lean-toolchain and lakefile.toml:
 lake update
 lake exe cache get
 lake env lean -DwarningAsError=true solved/P1004/P1004.lean
-python -m unittest discover -s tests -v
-python experiments/test_block_rank.py
-node experiments/block-rank-audit.js
 ```
 
-The finite tests are auxiliary controls; the infinite theorem is checked by Lean. Earlier case files in research/ are retained as historical mathematical notes.
+The [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939) contains the model experiments and their reproduction commands. The finite tests are auxiliary controls; the infinite theorem is checked by Lean. Earlier case files in research/ are retained as historical mathematical notes.
 
 ## Scientific limits
 

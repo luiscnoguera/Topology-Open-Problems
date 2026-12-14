@@ -1,5 +1,7 @@
 # Q5.3 — regular algebraic cloud reconstruction with implicit output
 
+> To rerun the historical experiments or regression commands below, use the [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939). The Lean proof sources remain in `main`.
+
 ## Theorem and exact scope
 Fix integers 1<=q<=n and an effective compact semialgebraic coefficient prior C (real algebraic input coefficients). Let F_c:R^n->R^q be a polynomial family jointly polynomial in (c,x), with all complete zero sets M_c nonempty, contained in a common known closed ball, and DF_c surjective at every zero for every c in C. More generally effective continuous semialgebraic coefficients suffice after adding their graphs. The family is boundaryless smooth, possibly disconnected, including dimension zero. We use the full zero set, not a clipped or selected component. Output format admits polynomial equations with real algebraic coefficients. Fix finite k>=0 and epsilon>0 (effective tolerance for an algorithm).
 

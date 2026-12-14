@@ -41,4 +41,4 @@ P1002 supplies realization examples of all countable ranks. P1003 and Satkiewicz
 
 ## Archived material
 
-[Verification report](verification.md) · [Historical proof notes](notes/) · [Experiments](experiments/) · [Regression tests](tests/). Root-level executable paths are retained for compatibility and checked against the archived copies.
+[Verification report](verification.md) · [Historical proof notes](notes/) · [Experiments](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939/solved/P1004/experiments) · [Regression tests](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939/solved/P1004/tests). Experimental scripts and regression tests run from the archive checkout.

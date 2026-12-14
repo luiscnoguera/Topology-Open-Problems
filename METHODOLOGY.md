@@ -1,11 +1,9 @@
 # Research methodology
 
-1. Freeze the original statement, including separation axioms, cardinality, metric and set-theoretic assumptions. Verify its current literature status.
-2. Extract the witness or obstruction used in established solutions. Record the category of objects and maps in which it is preserved.
-3. Propose a replacement definition with an explicit map back to the original property. Prove both implications if claiming equivalence. If only one implication is available, label it a reduction or sufficient condition.
-4. Search adversarial examples, especially products, subspaces, quotients and changes of axioms. A finite model is not evidence of a general theorem unless a reduction proves it.
-5. Identify a reusable lemma with precise hypotheses. Prove it mathematically, compare against literature, and record failed attempts.
-6. Formalize the statement in Lean 4/mathlib, then its equivalence and proof. Record axioms and exact toolchain; no placeholders in verified modules. A proof under extra axioms is not a ZFC solution.
-7. Update the problem registry only when the new proof or counterexample genuinely answers the original question. Separate literature status, local proof status, formal verification status.
+1. **Match the book.** Check the exact chapter, question, and clause against the relevant edition. Record separation axioms, cardinality, quantifiers, and set-theoretic assumptions before making a claim.
+2. **Reuse the decisive step.** Start with two proven cases when possible. Identify the data that survive a change of representation, the hypothesis that makes reconstruction possible, and the witness recovered at the end. Try that same step on further questions, including in other chapters. Record a counterexample to any proposed transfer whose hypotheses do not suffice.
+3. **Answer the original question.** Supply a proof, counterexample, or the characterization requested. Distinguish exact answers from reductions and special cases. Label any additional assumptions; for independence, support both directions of relative consistency. An experimental match alone is not a proof.
+4. **Verify and attribute.** Link the exact Lean declarations and successful audit at the checked commit. State which arguments remain written and which published results are used. A project proof, adaptation, or reconstruction can appear under *Our solutions* while crediting prior work; a citation alone is a literature answer. Count each answered marginal once.
+5. **Keep the public branch focused.** `main` contains the solutions, supporting theorems, formal verification, indexes, and references. Exploratory code, datasets, regression suites, scan reports, and round logs live in the [research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14). Run those historical experiments from an archive checkout, not from `main`.
 
-Lean 4.19.0 and mathlib v4.19.0 are installed by GitHub Actions. The root README defines the operational cycle, weakest-link selection, and the archive acceptance rules. Use exact successful commits; keep failed attempts in research or branches, not in the solved-problem count.
+The public Lean configuration pins Lean 4.19.0 and Mathlib v4.19.0. See [Literature and attribution](literature/REFERENCES.md) and the [problem registry](PROBLEMS.md).

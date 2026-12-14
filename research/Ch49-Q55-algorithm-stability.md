@@ -1,5 +1,7 @@
 # Stability of computational topology algorithms: failure radii, branch certificates, and an exact reconstruction example
 
+> To rerun the historical experiments or regression commands below, use the [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939). The Lean proof sources remain in `main`.
+
 ## Abstract
 We answer the definitional and methodological request of Blackmore–Peters Q5.5 by defining joint data/tolerance stability with the original directed shape relation and, where appropriate, its persistent alternative. We prove exact failure-radius characterizations, a branch-complete sufficient certificate, and effective decision and witness extraction for finite semialgebraic traces with effective acceptance. We implement a full cloud-to-interval-mesh reconstruction, including changes of clustering and subdivision decisions. At a specified sound input its exact stability radius is 1/40 in the joint maximum metric; subdivision changes arbitrarily close to the input but do not affect stability. A sound adversarial perturbation attains the radius and changes the component count. We also establish full-tail persistent stability under certified acquisition. No universal algorithmic decidability or priority claim is made.
 
