@@ -1,0 +1,33 @@
+name: Coordinate heredity research audit
+on:
+  push:
+    branches: [research/coordinate-heredity-m281-m284]
+    paths:
+      - 'research/coordinate-heredity/**'
+      - '.github/workflows/coordinate-heredity.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache and replay
+        run: |
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+          lake env lean -DwarningAsError=true research/coordinate-heredity/CoordinateKernel.lean
+      - name: Detector at pinned revision
+        run: |
+          git fetch origin research-astra-bridge-next
+          git worktree add --detach ../topology-bridge 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          cp research/coordinate-heredity/Discover.lean ../topology-bridge/research/next/CoordinateDiscover.lean
+          cd ../topology-bridge
+          lake exe cache get
+          node research/BridgeProIntake.mjs --lean-frontier research/next/CoordinateDiscover.lean
