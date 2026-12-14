@@ -101,6 +101,9 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1488](../m1488/README.md), Ch. 63 Q3.11: a Dowker space with Dowker square: Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
 
 
+- [m1530](../m1530/README.md) — Ch. 66 Q1.3. Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. [Source](https://doi.org/10.1017/fmp.2025.5).
+- [m1538](../m1538/README.md) — Ch. 66 Q1.11. Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. [Source](https://doi.org/10.4064/fm250720-26-4).
+- [m1578](../m1578/README.md) — Ch. 67 Q8. Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). [Source](https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf).
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).
 
 - [m1586](../m1586/README.md), Ch. 68 Q6: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.

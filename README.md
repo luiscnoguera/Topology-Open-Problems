@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 107 project resolutions, 63 external-only decisions, and 1,443 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 107 project resolutions, 66 external-only decisions, and 1,440 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -198,6 +198,9 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1480](solved/m1480/README.md) — Ch. 63 Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
 | [m1485](solved/m1485/README.md) — Ch. 63 Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
 | [m1488](solved/m1488/README.md) — Ch. 63 Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
+| [m1530](solved/m1530/README.md) — Ch. 66 Q1.3 | Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. |
+| [m1538](solved/m1538/README.md) — Ch. 66 Q1.11 | Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. |
+| [m1578](solved/m1578/README.md) — Ch. 67 Q8 | Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |
 | [m1604](solved/m1604/README.md) — Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups | Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8. |

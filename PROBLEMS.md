@@ -682,3 +682,9 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 
 - [m515](solved/m515/README.md), Conjecture 8: Negative in ZFC: Illanes (2017), Theorem 2.1 and chainable examples with R²-subcontinua, refutes the connected-neighborhood conjecture even without requiring the neighborhoods to be open. Literature-only.
 - [m532](solved/m532/README.md), Problem 25: Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. Project construction with [successful Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum existence and composant facts remain written dependencies. Prior answer credited to Mouron–Ordoñez.
+
+## Chapters 66–67 — three published decisions
+
+- [m1530](solved/m1530/README.md), Ch. 66 Q1.3: Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. Literature-only.
+- [m1538](solved/m1538/README.md), Ch. 66 Q1.11: Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. Literature-only.
+- [m1578](solved/m1578/README.md), Ch. 67 Q8: Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). Literature-only.

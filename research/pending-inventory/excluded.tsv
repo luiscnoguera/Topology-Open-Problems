@@ -157,6 +157,9 @@ m1476	project	m1476	../../solved/m1476/README.md	Affirmative geometric answer in
 m1480	external	m1480	../../solved/m1480/README.md	Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4).
 m1485	external	m1485	../../solved/m1485/README.md	Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact.
 m1488	external	m1488	../../solved/m1488/README.md	Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
+m1530	external	m1530	../../solved/m1530/README.md	Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. https://doi.org/10.1017/fmp.2025.5
+m1538	external	m1538	../../solved/m1538/README.md	Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. https://doi.org/10.4064/fm250720-26-4
+m1578	external	m1578	../../solved/m1578/README.md	Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). https://webhome.auburn.edu/~gruengf/preprints/mcmetric2.pdf
 m1583	project	m1583	../../solved/m1583/README.md	Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. Credited transfer or reconstruction; no priority claim.
 m1584	external		https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
 m1585	project	m1585	../../solved/m1585/README.md	Negative in ZFC by sigma-compact exhaustion and the diagonal in R^N; classical source theorem credited, three decisive Lean declarations passed CI 49150416544; no priority claim.
