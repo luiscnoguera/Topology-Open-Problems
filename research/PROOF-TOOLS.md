@@ -59,3 +59,7 @@ A finite family of small-oscillation intervals controls pointwise tests at their
 ## Open germ and weighted joint recovery
 
 [Bounded atlas recovery](../solved/m830/README.md): countably alternate chart and orbit expansions; the hull of one witness has size at most max(|X|, aleph_0). In the literal monadic interpretation, a fixed set of open-label presentations detects all product comparison failures. [Single numerical probe](../solved/m832/README.md): reduce max(t,A)>=C to the active constraints A<C. [Weighted joint lift](../solved/m833/README.md): preserve the joint ultrafilter on the first convergence graph; a three-layer test with endpoint cost s+t+eps detects missing simultaneous lifts. [Restricted Alexandrov classification](OpenGermRecovery/M826-ALEXANDROV.md) uses finite-height induction rather than finite branching.
+
+## Compact sequential dual layers
+
+Finite linear observations recover continuous dual forms as finite evaluation combinations. Compact sequential products and closed images yield compact layers; the embedded evaluation copy recovers the reverse implication. [Shared m1201/m1202 proof](../solved/derived/SequentialLayerRecovery/README.md); [four-declaration sequential-space audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122).

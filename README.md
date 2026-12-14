@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 227 project resolutions, 70 external-only decisions, and 1,316 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 229 project resolutions, 70 external-only decisions, and 1,314 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -211,6 +211,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1456](solved/m1456/README.md) — Ch. 62 Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1198](solved/m1198/README.md) | Ch. 53 Problem 7(l). Internal cardinal invariant for locally convex spaces: finite-vector tests on pointwise bounded, pointwise closed families of continuous linear forms recover compact tightness. |
 | [m1199](solved/m1199/README.md) | Ch. 53 Problem 8(w). The same intrinsic finite-vector-test invariant works for weak linear topological spaces. |
+| [m1201](solved/m1201/README.md) | Ch. 53 Problem 9(l). Intrinsic locally convex linear criterion via countable compact sequential dual layers. Tkachuk (1985) credited; written dual reconstruction and four sequential-space Mathlib lemmas audited 49416615122. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). |
+| [m1202](solved/m1202/README.md) | Ch. 53 Problem 9(w). Intrinsic weak linear criterion via countable compact sequential dual layers. Tkachuk (1985) credited; written dual reconstruction and four sequential-space Mathlib lemmas audited 49416615122. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). |
 | [m1216](solved/m1216/README.md) — Ch. 55 Problem 1 | Negative: metacompact Cp([0,omega1]) is not Lindelof. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1218](solved/m1218/README.md) — Ch. 55 Problem 3 | Negative: the same function space is not realcompact, via countable-coordinate dependence. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1219](solved/m1219/README.md) — Ch. 55 Problem 4 | Negative: metacompact Cp([0,omega1]) with domain of uncountable tightness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |

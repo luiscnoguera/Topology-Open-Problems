@@ -1,3 +1,7 @@
+## 2026-12-14 — Sequential compact layer recovery (m1201, m1202)
+
+Two credited answers to the linear variants of Ch.53 Problem 9. [Shared proof](solved/derived/SequentialLayerRecovery/README.md), [audit 49416615122](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). Tkachuk (1985) credited; the continuous-dual interpretation of intrinsic is explicit. m1200 remains pending. The four sequential-space lemmas are audited; the full topology is written.
+
 ## 2026-12-14 — Open germs and weighted joint recovery
 
 [m830](solved/m830/README.md): Exact effective étale descent criteria for arbitrary spaces: bounded open kernel-pair atlases and open-presentation tests for literal monadicity. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040).

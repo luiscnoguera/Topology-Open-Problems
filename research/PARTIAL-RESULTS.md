@@ -258,7 +258,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 
 - m1234: [integrated dense hereditary result](../solved/m1234/README.md).
 - m1224: [local finite-point readers and products](https://github.com/luiscnoguera/Topology-Open-Problems/blob/c722b9c1bd39317735752a2bae496fb45f4718eb/research/FiniteCoefficientRecovery/LOCAL-READERS.md), sufficient class only.
-- m1201/m1202: [written dual sequential-layer candidates](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f60345d66c4fc2f62e5c08e8340625805acef9fc/research/FiniteCoefficientRecovery/README.md), pending separate audit.
+- m1201/m1202: [integrated with sequential-space audit](../solved/derived/SequentialLayerRecovery/README.md), under explicit intrinsic-linear interpretation. m1200 remains pending.
 - m1216, m1218, m1219, m1226, m1227, m1233, m1235: now [integrated with a scoped local audit](../solved/derived/OrdinalCutRecovery/README.md).
 
 - m1228/m1229: [ordered-product extension](https://github.com/luiscnoguera/Topology-Open-Problems/blob/5eb3d7c7c831205ced67fb0d1e5279d14154bfba/research/FiniteCoefficientRecovery/ORDERED-PRODUCTS.md) proves countable metacompactness of Cp of arbitrary products of compact LOTS, bounded-layer equivalence for those products, and two-point linear extension for closed subsets of compact LOTS. General problems remain open here.
@@ -267,3 +267,5 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 
 - [m830](../solved/m830/README.md), [m832](../solved/m832/README.md) and [m833](../solved/m833/README.md) recorded with written proofs and audited kernels.
 - [m826](OpenGermRecovery/M826-ALEXANDROV.md): exact classification when both spaces are Alexandrov (arbitrary branching), but arbitrary source remains unresolved.
+
+- m1229/m1203/m1204: [closed-image recovery](https://github.com/luiscnoguera/Topology-Open-Problems/blob/9d280620b1cbca2bbe8fc75427c8e4b7c3719b51/research/FiniteCoefficientRecovery/CLOSED-IMAGE-RECOVERY.md), written partial results and exact bounded-layer reduction. m1225/m1232: [new written dyadic sensitivity candidates](https://github.com/luiscnoguera/Topology-Open-Problems/blob/2df8461974fcb954308039deaf30c9b408e74540/research/FiniteCoefficientRecovery/DYADIC-SENSITIVITY.md), not counted pending dedicated audit and scope review.
