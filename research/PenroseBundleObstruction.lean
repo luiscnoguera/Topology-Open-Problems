@@ -5,7 +5,7 @@ open Function
 namespace PenroseBundle
 
 theorem perturbation_unique {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
-    (g : E → E) (q : ℝ≥0) (hq : q < 1) (hg : LipschitzWith q g)
+    (g : E → E) (q : NNReal) (hq : q < 1) (hg : LipschitzWith q g)
     (z : E) : ∃! t, t + g t = z := by
   let f : E → E := fun t => z - g t
   have hc : ContractingWith q f := ⟨hq, LipschitzWith.of_dist_le_mul fun x y => by
@@ -27,7 +27,7 @@ theorem perturbation_unique {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
     abel
 
 theorem inverse_bound {E : Type*} [NormedAddCommGroup E]
-    (g : E → E) (q : ℝ≥0) (hg : LipschitzWith q g) (x y : E) :
+    (g : E → E) (q : NNReal) (hg : LipschitzWith q g) (x y : E) :
     (1 - (q : ℝ)) * ‖x-y‖ ≤ ‖(x+g x)-(y+g y)‖ := by
   have he : x-y = ((x+g x)-(y+g y))-(g x-g y) := by abel
   have h : ‖x-y‖ ≤ ‖(x+g x)-(y+g y)‖ + ‖g x-g y‖ := by
