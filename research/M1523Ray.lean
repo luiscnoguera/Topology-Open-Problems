@@ -32,8 +32,13 @@ theorem ray_hit (R D C : Set X) (hc : IsPreconnected C)
       y ∉ closure U ∧ frontier U ⊆ D)
     (hn : ¬ C.Subsingleton) (hout : ¬ C ⊆ R) : (C ∩ D).Nonempty := by
   classical
-  push_neg at hout
-  obtain ⟨x,hx,hxR⟩ := hout
+  have hexR : ∃ x ∈ C, x ∉ R := by
+    by_contra hh
+    apply hout
+    intro x hx
+    by_contra hxR
+    exact hh ⟨x,hx,hxR⟩
+  obtain ⟨x,hx,hxR⟩ := hexR
   have hex : ∃ y ∈ C, y ≠ x := by
     by_contra h
     push_neg at h
@@ -65,7 +70,7 @@ theorem countable_off (R D : Set X) (C : I → Set X)
     by_contra hne
     have heq : w i = w j := congrArg Subtype.val hij
     exact Set.disjoint_left.mp (hdis i.val j.val hne) (hw i).1 (heq.symm ▸ (hw j).1)
-  exact Set.countable_coe_iff.mp (Countable.of_injective f hi)
+  exact Set.countable_coe_iff.mp (Function.Injective.countable hi)
 
 /-- The disjoint-family property is recovered by separating the two kinds
 of indices: continua in the remainder, and those hitting the countable ray
