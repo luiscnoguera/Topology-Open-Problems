@@ -1,0 +1,66 @@
+{
+  "draft_sha256": "317ea9d39aa8df4b40f2cc7189eb03352627840e31afce17f028b68889d4a02d",
+  "pending": 1371,
+  "typed_pending": 9,
+  "statuses": {
+    "not_structurally_encoded": 1340,
+    "awaiting_annotation": 22,
+    "structured_fit": 6,
+    "typed_no_fit": 3
+  },
+  "families": [
+    {
+      "id": "I001",
+      "pattern": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "?1"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "seed_pairs": [
+        [
+          "m709",
+          "m722"
+        ]
+      ],
+      "pending": [
+        "m559",
+        "m560",
+        "m621",
+        "m714",
+        "m715",
+        "m802"
+      ]
+    }
+  ],
+  "resolved_controls": [
+    {
+      "family": "I001",
+      "marginal": "m716",
+      "role": "known_positive"
+    }
+  ],
+  "new_resolutions": 0
+}

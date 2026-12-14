@@ -35,3 +35,25 @@ Manual spot checks, not a precision estimate:
 - **m776 and m1546**: reject for this run. A sphere recognition question is not an orbit-count specification, and completion under the Graev metric is not real-valued function extension. These are limitations of the keyword-based role detection.
 
 This version is a reproducible triage pass. It does not claim to extract all logical roles, and a no-match means only that the current recipes did not match.
+
+## Learn a one-parameter proof family from two solutions
+
+`invariant.py` adds an optional **structural** pass. It does not replace the keyword screen or the Lean bridge detector.
+
+~~~sh
+python tools/proof-reuse-screen/invariant.py /path/to/open2.pdf \
+  research/pending-inventory/remaining.tsv \
+  research/progress-resolutions.tsv /tmp/proof-invariant-output
+~~~
+
+1. Encode two recorded proofs as small, typed trees of the steps actually used. The pass keeps equal constructors, abstracts paired disagreements, and shares a variable for repeated identical disagreements. It rejects a root variable and more than one independent variable, and allows only designated slot sorts. Do not put an entire proof or all hypotheses into one opaque slot to force a match.
+2. Match new typed cases to the derived template. Keep the book's hypotheses, quantifier order, and answer direction in an explicit wrapper. For each application, write the mathematical obligation not inherited from the seeds. A positive match verifies the shape of the annotated transfer, not the annotations or the obligation itself.
+3. Use `invariant-leads.tsv` to choose the shortest unfinished transfers. Keep the book-specific obligations separate unless they too share an established proof. Add new cases in a separate annotation JSON file via `--annotations`. Use `invariant-coverage.tsv` to distinguish an actual typed rejection from a problem that has not been encoded; the keyword output still screens the entire inventory.
+
+### Pilot: finite recovery of identity-starting homotopies
+
+The seeds [m709 and m722](../../research/FiniteTables/Dendroids.md) share compact metric carriers, finite tables, one continuity control for all selected levels, identity at time zero, and recovery by a diagonal limit. Exactly one typed slot varies: **closed conditions on the output rows**. It can require that the last row is constant, that stationary tracks and terminal landing encode a relative retraction, or that final displacement is bounded below by a fixed positive constant. Conditions on several rows, e.g. equality of all terminal values, are allowed if jointly closed. The induced template relies on the existing mathematical recovery proof; the code does not infer it from prose or Lean.
+
+To use a new closed constraint, approximate its input configurations by finite-grid configurations (with the time endpoints included), ensure the constraint residual tends to zero along the same arbitrarily fine levels, and apply closedness to the recovered outputs. In the reverse direction, when needed, approximate a genuine witness by rounding; for a fixed-point-free time-one map use a displacement margin smaller than the minimum over the compact carrier. For hereditary contractibility, choose the control *after* choosing the subcontinuum. Never infer from a valid encoding that feasible tables actually exist.
+
+[Recorded run](invariant-run/) against main at `b399ce003625cedeffaab95f77e941934fd27eae`: 1,371 inventory rows, **six conditional transfers** in the family (m559, m560, m621, m714, m715, m802), three hand-encoded negative controls rejected, and one known control m716 retained but not counted. m621 and m715 were absent from the keyword pass; m621 was already known from manual review. This is a curated pilot, not a blind benchmark, proof, or automatic classification of the remaining inventory.
