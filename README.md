@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 199 project resolutions, 70 external-only decisions, and 1,344 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 200 project resolutions, 70 external-only decisions, and 1,343 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -112,6 +112,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |
 | [m532](solved/m532/README.md) — Ch. 30, Problem 25 | Negative in ZFC: doubling an indecomposable continuum along a closed nowhere dense separator gives a decomposable metric continuum with multiple dense tendril classes. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49191078071); classical continuum inputs credited. |
+| [m581](solved/m581/README.md) | Ch. 32 Problem 10. Affirmative in ZFC: the arc is the only finite graph with F_3(G) a product of two nondegenerate continua. Low-dimensional factor recognition and the multiplicative obstruction from intrinsic regular-component germs; Castañeda–Illanes, Kosiński, Rosicki and Bott credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49384792260). |
 | [m582](solved/m582/README.md) | Ch. 32 Problem 11. Affirmative in ZFC for every n≥4 (indeed n≥2): F_n(I) is I × Cone(K_n) by extrema, normalized shape and an explicit square-triangle homeomorphism. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49378433891). |
 | [m583](solved/m583/README.md) | Ch. 32 Problem 12. Affirmative in ZFC: for n≥3, arcs and simple m-ods are precisely the finite graphs with cone symmetric products. Published Illanes–Martínez-de-la-Vega–Michalik recognition theorem plus explicit finite-star recognition and radial cone reconstruction. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49382598450). |
 | [m605](solved/m605/README.md) | Ch. 32 Problem 34. Negative in ZFC: every lambda-dendroid has unicoherent finite symmetric products. Reconstruct finite-set inverse limits and recover intersections without surjectivity of the restricted intersection maps. Cook and Castañeda-Alvarado–Sánchez-Martínez credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49370138247). |
