@@ -1,0 +1,114 @@
+# Credits
+
+Luis Noguera’s *Topology Open Problems* research project thanks the authors whose constructions, theorems, and proof methods are used in [Our solutions](solved/ours/README.md). The project also credits Elliott Pearl for editing *Open Problems in Topology II* (Elsevier, 2007) and the chapter authors for posing and documenting the questions. The [book and edition crosswalk](research/PROGRESS-DENOMINATOR.md) explains the identifiers below.
+
+A published theorem, an earlier answer, and a project reconstruction are different contributions. We credit each in its own role. The entries below point to the proofs, where the precise theorem, bibliographic source, and extent of any Lean verification are documented. See also the [parallel-proof index](research/DUAL-SOLUTIONS.md) for earlier answers alongside project proofs, the [literature-only index](solved/previous/README.md) for answers without a project proof, and [Lean and mathlib](https://leanprover-community.github.io/) for the formal tools and their contributors.
+
+## General and set-theoretic topology
+
+| Authors | What the project uses or credits | Solutions |
+|---|---|---|
+| Bennett, Byerly and Lutzer | Earlier cozero characterization of cleavability; the project gives an order criterion. | [P4](solved/P4/README.md) |
+| Gary Gruenhage | Published monotone-covering theorem and the construction from a Souslin tree used in the reconstruction. | [P10–P14](solved/derived/RelationalCertificates/MonotoneCovering.md), [P22](solved/P22/README.md) |
+| Bennett and Lutzer | Published ingredients for the off-diagonal rectangle covering argument. | [P20](solved/P20/README.md) |
+| Felix Hausdorff | Classical decomposition of scattered countable linear orders. | [P28](solved/P28/README.md) |
+| Stevo Todorčević | Existence results used in the Countryman/Souslin argument. | [P30](solved/P30/README.md) |
+| Matthias Schröder | Published nonregular function-space example; the project verifies its transfer. | [P54–P55](solved/P54-P55/README.md) |
+| Szymon Dolecki and Frédéric Mynard | Arens-contour example, compact family and row argument used to obtain the two-valued Isbell counterexample. | [m59–m60](solved/m60/README.md) |
+| Martín Escardó, Jimmie Lawson and Alex Simpson; Francis Jordan | Published discrete-target witness and range-universal classification; the project uses a retract transfer and records the prior classification separately. Jordan is also credited for the earlier harmonic-space result. | [P65–P67](solved/P65-P67/README.md), [P71](solved/P71/README.md) |
+| [Haruto Ohta and Kaori Yamazaki](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=45) | Published implication from Q8 to Q10, used to transfer the extension theorem. | [m116–m118](solved/m116/README.md) |
+| Antonio Avilés and M. Krupski | Baire-category avoidance of projected boundaries and the Rosenthal compactum used in the finite-quotient counterexample. | [m129](solved/m129/README.md), [m141](solved/m141/README.md), [m142](solved/m142/README.md) |
+| Kazimierz Kuratowski | Countable partial-graph decomposition behind the split-square construction. | [m130](solved/m130/README.md) |
+| Wiesław Kubiś, Oleg Okunev and Paul Szeptycki | Upward-absoluteness convention and the well-founded-tree method. | [m144](solved/m144/README.md) |
+| Anton E. Lipin | Crossing-fibre construction and rank colouring. | [m172](solved/m172/README.md) |
+| Yinhe Peng, Boaz Tsaban and Lyubomyr Zdomskyy | Selection results and model inputs for the finite-capture deductions. | [m213–m214, m273](solved/m213-m214-m273/README.md) |
+| Arnold Miller, Boaz Tsaban and Lyubomyr Zdomskyy; Richard Laver | Product-separation construction and the consistency theorem for Borel’s conjecture. | [m239](solved/m239/README.md), [m240](solved/m240/README.md), [m244](solved/m244/README.md) |
+| Boaz Tsaban | Splitting criteria, the coordinate-cover method and the published consistency direction used by the reconstruction. | [m281–m284](solved/m281-m284/README.md) |
+| Tomasz Weiss; Michał Machura, Saharon Shelah and Boaz Tsaban | Published strong-measure-zero constructions and the linear refinement number used in the selection arguments. | [m295](solved/m295/README.md), [m296](solved/m296/README.md), [m300](solved/m300/README.md) |
+| Kenichi Tamano | Published Baire-space function-space construction and oscillation cover. | [m349](solved/m349/README.md) |
+| Michael Hrušák and Iván Martínez-Ruiz; Ernest Michael; Valentin Gutev | Selection and weak-orderability constructions, compact minimum and countable coding inputs. | [m370–m384](solved/m370-m384/README.md) |
+| V. I. Malykhin; Michael Hrušák and Ulises Ariet Ramos-García; Fred Galvin and Arnold Miller | Fréchet-group antecedents, forcing model and finite-block technique. | [Malykhin problem](solved/C23-MALYKHIN/README.md), [m421](solved/m421/README.md), [m423](solved/m423/README.md) |
+
+## Continua, dynamics and geometry
+
+| Authors | What the project uses or credits | Solutions |
+|---|---|---|
+| Bronisław Knaster | Bucket-handle continuum used as the base example. | [m532](solved/m532/README.md) |
+| H. R. Morton; Patricia Pellicer-Covarrubias | Symmetric products of the circle; published hyperspace recovery for finite graphs. | [m621](solved/m621/README.md), [m622](solved/m622/README.md), [m623](solved/m623/README.md) |
+| W. T. Ingram; Van C. Nall; William S. Mahavier | Related inverse-limit theory and the published stationary obstruction. | [m633](solved/m633/README.md), [m635](solved/m635/README.md) |
+| Bruno Duchesne, Nicolas Monod and Phillip Wesolek | Branch-order reconstruction antecedents for the countable dendrite classification. | [m691](solved/m691/README.md), [m692](solved/m692/README.md) |
+| Charatonik and collaborators; Charatonik and Krupski; Gordon Whyburn | Dendroid retractions and means; light-map and pointed arc-lifting inputs. See the manuscripts for the individual sources and author spellings. | [Dendroid manuscripts](research/FiniteTables/Dendroids.md), [m693–m694](research/ArcLifting/README.md) |
+| Peter Collas and David Klein; Tao Li and Xiangdong Ye | Classical interval dynamics and the published theorem for chain recurrence on trees. | [m699–m701](research/CantorOrbits/README.md) |
+| Verónica Martínez-de-la-Vega and Christopher Mouron | Published infinite-branch direction; the project gives the finite-skeleton proof separately. | [m704–m705](research/BranchSkeleton/README.md) |
+| Jack Goodykoontz; Sam Nadler and L. E. Ward | Smooth-fan and selection antecedents. | [Dendroid manuscripts](research/FiniteTables/Dendroids.md) |
+| Janusz Nikiel and Edward Tymchatyn; Jozef Bobok, P. Marciňa, Pavel Pyrih and B. Vejnar | Published endpoint and shore-set examples credited alongside the labelled reconstructions. | [m747, m750](research/LabelledFolds/README.md) |
+| Pavel Pyrih and Benjamin Vejnar; Jan P. Boroński | Published half-homogeneous indecomposable circle-like continuum and independent answer. | [m756](solved/m756/README.md) |
+| Robert Edwards and James Cannon | Double suspension theorem used in the cone argument. | [m763](solved/m763/README.md) |
+| Edward Effros; Janusz Prajs and Keith Whittington | Small-homeomorphism theorem and the theory of ample subcontinua. | [m802](solved/m802/README.md) |
+| K. A. Mihailova | Nonseparability result for a subgroup of a product of free groups used in an alternative action argument. | [m1042](solved/m1042/README.md) |
+| Marston Morse and Gustav Hedlund; Lorenzo Sadun and Robert F. Williams; Alex Clark and Lorenzo Sadun; Marcy Barge, Johannes Kellendonk and Scott Schmieding; John Hunton and James J. Walton | Sturmian coding, tiling-space and torus-bundle constructions, fibration and eigenvalue antecedents. The specific input is stated in each proof. | [m1056](solved/m1056/README.md), [m1057](solved/m1057/README.md), [m1059](solved/m1059/README.md), [m1060](solved/m1060/README.md) |
+| J.-Y. Lee and Boris Solomyak | Expansion-spectrum and rigidity comparison, not an input establishing the project’s criterion. | [m1066](solved/m1066/README.md) |
+| Juan Souto and Matthew Stover | Existence of a Cantor set with hyperbolic complement. | [m1451](solved/m1451/README.md) |
+| Jussi Väisälä; T. B. Rushing; Olga Frolkina; Dennis Garity, Dušan Repovš and David Wright; Alastair Fletcher, Daniel Stoertz and Vyron Vellis; Matjaž Željko | Ambient dimension realization, wild/tame dimension bounds, and published rigid or prescribed-genus Cantor examples. | [m1452–m1456](solved/m1452/README.md) |
+| Taras Banakh, Vitalij Fedorchuk, Janusz Nikiel and Murat Tuncali | Published metrization of Suslinian continua under SH. | [m1523](solved/m1523/README.md) |
+| Luis Hernández-Corbato and Francisco R. Ruiz del Portal | Published classification of fixed-point index sequences, distinguished from the project’s direct example. | [m1597](solved/m1597/README.md) |
+
+## Function spaces, algebra and covering properties
+
+| Authors | What the project uses or credits | Solutions |
+|---|---|---|
+| Volodymyr Mykhaylyuk and Roman Pol | Published separately continuous counterexample to joint continuity. | [m1141](solved/m1141/README.md) |
+| Frigyes Riesz and Alexandre Grothendieck | Representation and weak compactness criteria underlying the measure argument. | [m1155](solved/m1155/README.md) |
+| Damian Sobota and Lyubomyr Zdomskyy | Published measure-convergence results and random-model comparison. | [m1159](solved/m1159/README.md), [m1160](solved/m1160/README.md) |
+| Piotr Koszmider and Saharon Shelah; Iryna Schlackow; Piotr Koszmider and Niels Jakob Laustsen | Branch-pattern construction, compactum and operator results, and scalar-plus-separable operator input. | [m1161](solved/m1161/README.md), [m1163](solved/m1163/README.md), [m1168](solved/m1168/README.md) |
+| Vladimir Tkachuk and Oleg Okunev | Earlier compact tightness bound and its published attribution. | [m1198](solved/m1198/README.md) |
+| Taras Radul; T. Satkiewicz; Gregory Bell and Andrzej Nagórko; Wu and Zhu and Taras Radul | Ordinal obstruction rank, product blocks and product theorem, and ordinal realizations. | [P1003](solved/P1003/README.md), [P1004](solved/P1004/README.md) |
+| José M. Higes and Atish Mitra; Damian Sawicki | Laminar metric method and earlier coarse remetrization result. | [P1006](solved/P1006/README.md), [P1007](solved/P1007/README.md) |
+| Taras Banakh, Robert Bonnet and Wiesław Kubiś | Published negative result and club-set method for means on scattered compacta. | [m1407](solved/m1407/README.md) |
+| Lin and Yan | Corollary 8, used to obtain the compact-covering representation from the verified base conditions. | [P82](solved/P82-P83/P82-ESSENTIAL.md) |
+| Haskell P. Rosenthal and G. A. Sokolov | Coordinate criteria for the Eberlein and Gul’ko cases; the Rosenthal case itself is proved directly. | [P1011(d)](solved/P1011/CompactClasses.md) |
+| Eric K. van Douwen | Countable regular crowded nodec space used by the two transfer arguments. | [m1411](solved/m1411/README.md), [m1414](solved/m1414/README.md) |
+| McCluskey, McMaster and Watson | Earlier representation of set inclusion by embeddability. | [m1476](solved/m1476/README.md) |
+| Valentin Gutev and Vesko Valov | Binary splitting, sections and the prior theorem about open maps with the Bula property. | [m1510](solved/m1510/README.md), [m1511](solved/m1511/README.md) |
+| Mikhail Tkachenko; Giulio Artico and coauthors; Paolo Lipparini | Mixed-product pseudocompactness and related product implications. | [m1542](solved/m1542/README.md) |
+| Paul Gartside and Evgenii Reznichenko; Fritz Rothberger | Polish function-space characterizations and λ-set ingredients. | [m1566](solved/m1566/README.md), [m1567](solved/m1567/README.md) |
+| Shou Lin, Kedian Li and Ying Ge | Published network/mapping result credited by the written transfer. | [m1583](solved/m1583/README.md) |
+| Takemi Mizokami | Metrization from a σ-CF base. | [m1593](solved/m1593/README.md) |
+| Tal Orenshtein and Boaz Tsaban | Published linear σ-additivity result; the project gives a different closed-layer argument. | [m234](solved/m234/README.md), [m235](solved/m235/README.md) |
+| T. Weiss and the authors identified in the additivity manuscript | Published coding and cover-to-additivity inputs for the real-line/Cantor transfers. | [m308–m311](solved/m308-m311/README.md) |
+
+## Proof-by-proof sources
+
+This index covers all 189 numbered project entries at the time of this review. It links to the original attribution notes, including for proofs that use only standard facts or other project lemmas. Omission from the summary table does not imply priority or absence of earlier work. For new solutions, record the method’s author, source, and role in the solution before adding its credit here.
+
+[m3 (P4)](solved/P4/README.md) · [m4 (P5)](solved/P5/README.md) · [m5 (P6)](solved/P6/README.md) · [m9 (P10)](solved/P10/README.md) · [m10 (P11)](solved/P11/README.md) · [m11 (P12)](solved/P12/README.md) · [m13 (P14)](solved/P14/README.md) · [m17 (P18)](solved/P18/README.md) · [m18 (P19)](solved/P19/README.md) · [m19 (P20)](solved/P20/README.md) · [m21 (P22)](solved/P22/README.md) · [m22 (P23)](solved/P23/README.md)
+
+[m23 (P24)](solved/P24/README.md) · [m25 (P26)](solved/P26/README.md) · [m26 (P27)](solved/P27/README.md) · [m27 (P28)](solved/P28/README.md) · [m28 (P29)](solved/P29/README.md) · [m29 (P30)](solved/P30/README.md) · [m30 (P31)](solved/P31/README.md) · [m34 (P35)](solved/P35/README.md) · [m48 (P49)](solved/P49/README.md) · [m52 (P53)](solved/P53/README.md) · [m53 (P54)](solved/P54-P55/README.md) · [m54 (P55)](solved/P54-P55/README.md)
+
+[m55 (P56)](solved/P56/README.md) · [m56 (P57)](solved/P57/README.md) · [m57 (P58)](solved/P58-P59/README.md) · [m58 (P59)](solved/P58-P59/README.md) · [m59](solved/m59/README.md) · [m60](solved/m60/README.md) · [m61 (P62)](solved/P62-P63/README.md) · [m62 (P63)](solved/P62-P63/README.md) · [m64 (P65)](solved/P65-P67/README.md) · [m65 (P66)](solved/P65-P67/README.md) · [m66 (P67)](solved/P65-P67/README.md) · [m67 (P68)](solved/P68/README.md)
+
+[m69 (P70)](solved/P70/README.md) · [m70 (P71)](solved/P71/README.md) · [m71 (P72)](solved/P72-P73/README.md) · [m72 (P73)](solved/P72-P73/README.md) · [m73 (P74)](solved/P74/README.md) · [m75 (P76)](solved/P76/README.md) · [m76 (P77)](solved/P77-P78/README.md) · [m77 (P78)](solved/P77-P78/README.md) · [m78 (P79)](solved/P79/README.md) · [m79 (P80)](solved/P80/README.md) · [m80 (P81)](solved/P81/README.md) · [m81 (P82)](solved/P82-P83/README.md)
+
+[m82 (P83)](solved/P82-P83/README.md) · [m116](solved/m116/README.md) · [m117](solved/m117/README.md) · [m118](solved/m118/README.md) · [m129](solved/m129/README.md) · [m130](solved/m130/README.md) · [m141](solved/m141/README.md) · [m142](solved/m142/README.md) · [m144](solved/m144/README.md) · [m167](solved/m167/README.md) · [m172](solved/m172/README.md) · [m188](solved/m188/README.md)
+
+[m213](solved/m213-m214-m273/README.md#m213-both-consistency-directions) · [m214](solved/m213-m214-m273/README.md#m214-finite-capture-without-forcing-or-product-assumptions) · [m229](solved/m229/README.md) · [m234](solved/m234/README.md) · [m235](solved/m235/README.md) · [m239](solved/m239/README.md) · [m240](solved/m240/README.md) · [m244](solved/m244/README.md) · [m273](solved/m213-m214-m273/README.md#m273-reuse-the-project-counterexample-not-a-new-recursion) · [m281](solved/m281-m284/README.md#m281) · [m282](solved/m281-m284/README.md#m282) · [m283](solved/m281-m284/README.md#m283)
+
+[m284](solved/m281-m284/README.md#m284) · [m295](solved/m295/README.md) · [m296](solved/m296/README.md) · [m298](solved/m298/README.md) · [m300](solved/m300/README.md) · [m308](solved/m308-m311/README.md#m308) · [m309](solved/m308-m311/README.md#m309) · [m310](solved/m308-m311/README.md#m310) · [m311](solved/m308-m311/README.md#m311) · [m349](solved/m349/README.md) · [m370](solved/m370-m384/README.md#m370) · [m371](solved/m370-m384/README.md#m371)
+
+[m375](solved/m370-m384/README.md#m375) · [m376](solved/m370-m384/README.md#m376) · [m384](solved/m370-m384/README.md#m384) · [m420 (Malykhin)](solved/C23-MALYKHIN/README.md) · [m421](solved/m421/README.md) · [m423](solved/m423/README.md) · [m532](solved/m532/README.md) · [m614](solved/m614/README.md) · [m621](solved/m621/README.md) · [m622](solved/m622/README.md) · [m623](solved/m623/README.md) · [m633](solved/m633/README.md)
+
+[m635](solved/m635/README.md) · [m691](solved/m691/README.md) · [m692](solved/m692/README.md) · [m693](solved/m693/README.md) · [m694](solved/m694/README.md) · [m697](solved/m697/README.md) · [m699](solved/m699/README.md) · [m700](solved/m700/README.md) · [m701](solved/m701/README.md) · [m704](solved/m704/README.md) · [m705](solved/m705/README.md) · [m709](solved/m709/README.md)
+
+[m716](solved/m716/README.md) · [m721](solved/m721/README.md) · [m722](solved/m722/README.md) · [m723](solved/m723/README.md) · [m725](solved/m725/README.md) · [m726](solved/m726/README.md) · [m732](solved/m732/README.md) · [m735](solved/m735/README.md) · [m736](solved/m736/README.md) · [m747](solved/m747/README.md) · [m750](solved/m750/README.md) · [m751](solved/m751/README.md)
+
+[m753](solved/m753/README.md) · [m754](solved/m754/README.md) · [m756](solved/m756/README.md) · [m758](solved/m758/README.md) · [m763](solved/m763/README.md) · [m764](solved/m764/README.md) · [m771](solved/m771/README.md) · [m773](solved/m773/README.md) · [m774](solved/m774/README.md) · [m802](solved/m802/README.md) · [m1042](solved/m1042/README.md) · [m1056](solved/m1056/README.md)
+
+[m1057](solved/m1057/README.md) · [m1058](solved/m1058/README.md) · [m1059](solved/m1059/README.md) · [m1060](solved/m1060/README.md) · [m1061](solved/m1061/README.md) · [m1063](solved/m1063/README.md) · [m1066](solved/m1066/README.md) · [m1069](solved/m1069/README.md) · [m1141](solved/m1141/README.md) · [m1142](solved/m1142/README.md) · [m1143](solved/m1143/README.md) · [m1155](solved/m1155/README.md)
+
+[m1159](solved/m1159/README.md) · [m1160](solved/m1160/README.md) · [m1161](solved/m1161/README.md) · [m1163](solved/m1163/README.md) · [m1168](solved/m1168/README.md) · [m1198](solved/m1198/README.md) · [m1199](solved/m1199/README.md) · [m1395 (P1003)](solved/P1003/README.md) · [m1396 (P1004)](solved/P1004/README.md) · [m1398 (P1006)](solved/P1006/README.md) · [m1399 (P1007)](solved/P1007/README.md) · [m1403 (P1011)](solved/P1011/README.md)
+
+[m1404 (P1011)](solved/P1011/README.md) · [m1405 (P1011)](solved/P1011/README.md) · [m1406 (P1011)](solved/P1011/README.md) · [m1407](solved/m1407/README.md) · [m1410 (P1012)](solved/P1012/README.md) · [m1411](solved/m1411/README.md) · [m1414](solved/m1414/README.md) · [m1451](solved/m1451/README.md) · [m1452](solved/m1452/README.md) · [m1453](solved/m1453/README.md) · [m1454](solved/m1454/README.md) · [m1455](solved/m1455/README.md)
+
+[m1456](solved/m1456/README.md) · [m1461](solved/m1461/README.md) · [m1463](solved/m1463/README.md) · [m1464](solved/m1464/README.md) · [m1474](solved/m1474/README.md) · [m1476](solved/m1476/README.md) · [m1510](solved/m1510/README.md) · [m1511](solved/m1511/README.md) · [m1523](solved/m1523/README.md) · [m1542](solved/m1542/README.md) · [m1566](solved/m1566/README.md) · [m1567](solved/m1567/README.md)
+
+[m1583](solved/m1583/README.md) · [m1585](solved/m1585/README.md) · [m1590](solved/m1590/README.md) · [m1591](solved/m1591/README.md) · [m1593](solved/m1593/README.md) · [m1597](solved/m1597/README.md) · [m1603](solved/m1603/README.md) · [m1605](solved/m1605/README.md) · [m1606](solved/m1606/README.md)

@@ -6,4 +6,4 @@
 4. **Verify and attribute.** Link the exact Lean declarations and successful audit at the checked commit. State which arguments remain written and which published results are used. A project proof, adaptation, or reconstruction can appear under *Our solutions* while crediting prior work; a citation alone is a literature answer. Count each answered marginal once.
 5. **Keep the public branch focused.** `main` contains the solutions, supporting theorems, formal verification, indexes, and references. Exploratory code, datasets, regression suites, scan reports, and round logs live in the [research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14). Run those historical experiments from an archive checkout, not from `main`.
 
-The public Lean configuration pins Lean 4.19.0 and Mathlib v4.19.0. See [Literature and attribution](literature/REFERENCES.md) and the [problem registry](PROBLEMS.md).
+The public Lean configuration pins Lean 4.19.0 and Mathlib v4.19.0. See [Credits](CREDITS.md) and the [problem registry](PROBLEMS.md).

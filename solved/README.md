@@ -63,5 +63,5 @@ Lean reconstructions of known results are formalization contributions, not new s
 
 [Index of our solutions](ours/README.md) · [Index of solutions from the literature](previous/README.md).
 
-[Verified derived results](derived/README.md) are not additional solved book problems. Published proofs are linked in each external problem's source guide, and missing formalizations are explicitly marked. Related unclassified results and preliminary announcements remain in [the registry](../PROBLEMS.md) and [literature](../literature/REFERENCES.md).
+[Verified derived results](derived/README.md) are not additional solved book problems. Published proofs are linked in each external problem's source guide, and missing formalizations are explicitly marked. Related unclassified results and preliminary announcements remain in [the registry](../PROBLEMS.md) and [credits and sources](../CREDITS.md).
 

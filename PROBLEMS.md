@@ -260,7 +260,7 @@ SOLVED-ZFC: a published theorem or counterexample matches the problem. INDEPENDE
 
 ## Coverage
 
-This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by selected research leads, alongside P995 and related topological algebra results; the other parts remain to be reviewed. No total count of open or solved problems in the whole book is asserted. See the [publisher's chapter index](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) and the [audit protocol](literature/REFERENCES.md).
+This first pass does not audit all 70 chapters. Parts 2 and 9 are represented by selected research leads, alongside P995 and related topological algebra results; the other parts remain to be reviewed. No total count of open or solved problems in the whole book is asserted. See the [publisher's chapter index](https://shop.elsevier.com/books/open-problems-in-topology-ii/pearl/978-0-444-52208-5) and the [credits and sources](CREDITS.md).
 
 [Detailed new inventory and extraction priorities](research/lviv-numbered-inventory.md).
 

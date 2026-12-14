@@ -1,6 +1,6 @@
 # Topology Open Problems: A Research Program
 
-We solve problems from *Open Problems in Topology II* and reuse proof tools across the book.
+We solve problems from *Open Problems in Topology II* and reuse proof tools across the book. [Credits for the methods we use](CREDITS.md).
 
 Entries in each section follow their order of appearance in the book; unnumbered questions are placed by chapter.
 
@@ -304,5 +304,5 @@ Find Mathlib lemmas for a concrete Lean goal, inspect a missing premise, or test
 ## Research index
 
 - [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
-- [Reusable proof tools](research/PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md).
+- [Reusable proof tools](research/PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).
 - [Research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14): historical research notes, experiments, datasets, and regression tests.
