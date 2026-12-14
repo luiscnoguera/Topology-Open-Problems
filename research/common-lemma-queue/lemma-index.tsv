@@ -1,0 +1,8 @@
+lemma	marginals	direct_count	mechanism	statement_and_per_marginal_proof	detector
+CL-001	m43,m44,m45,m46	4	rank selector; relative consistency	CL-001.md	DETECTOR-001.md
+CL-002	m93,m94,m95	3	CP closed envelopes	CL-002.md	batch-002/DETECTOR-002.md
+CL-003	m96,m97,m98,m99	4	discrete compact carrier refinement	CL-003.md	batch-002/DETECTOR-002.md
+CL-004	m125,m126,m127	3	locally finite cozero support expansion	CL-004.md	batch-003/DETECTOR-003.md
+CL-005	m137,m138	2	countable continuous unique finite-carrier coding	CL-005.md	batch-003/DETECTOR-003.md
+CL-006	m145,m146	2	Boolean algebra countable ultrafilter quotients	CL-006.md	batch-003/DETECTOR-003.md
+CL-007	m232,m233,m236,m237,m238	5	Borel rectangular recovery modulo point-finite errors	CL-007.md	batch-005/DETECTOR-005.md
