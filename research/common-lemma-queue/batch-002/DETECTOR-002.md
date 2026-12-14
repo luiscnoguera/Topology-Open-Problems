@@ -7,3 +7,6 @@ Pinned detector as in workflow. The mathematical reductions are written, not cer
 - CL-003: first probe failed elaboration (unqualified MetrizableSpace); the resulting abstention is not valid evidence on the intended goal.
 - CL-004: first probe failed elaboration (TychonoffSpace binder unavailable); no valid frontier.
 - Corrected CL-003 using TopologicalSpace.MetrizableSpace and CL-004 using explicit complete regularity with T1. Corrected push 92d6b70c509235e5c22b4939fe084133c6bed68b, [run 49222896026](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49222896026), in progress at inspection. Inspect outputs before claiming any additional valid abstention or replay. Do not use successful CI status alone as evidence of a proof.
+
+## Corrected run completed
+Run 49222896026, job 151428398964: all three corrected goals elaborated and genuinely abstained. CPEnvelope: failed unification Set.Finite.exists_maximal_wrt; DiscreteCarriers: IsCompact.elim_directed_family_closed; SupportExpansion: zorn_le₀. Exit 1 for each; no explicit term to replay. No closure claimed.
