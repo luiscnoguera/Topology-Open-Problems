@@ -1,5 +1,7 @@
 import Mathlib
 
+open scoped ContinuousMap
+
 namespace ProductShape
 
 abbrev Limit (X : ℕ → Type*) (f : ∀ n, X (n+1) → X n) :=
