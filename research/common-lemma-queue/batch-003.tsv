@@ -1,0 +1,38 @@
+marginal	chapter	draft_question	pdf_page_one_based	read_status	status	obligation_or_note
+m135	6	Problem 7	58	draft visually checked	pista sin reducción	MA(omega1) height n; height 3 result only; finite ancestor assignment missing
+m136	6	Problem 8	58	draft visually checked	pista sin reducción	CL-005 gives triangular bound not n; countable pseudocharacter is weaker than i-weight
+m137	6	Problem 9	59	draft visually checked	reducido a un lema	CL-005 unique-carrier coding and induction, finite number of pieces
+m138	6	Problem 10	59	draft visually checked	reducido a un lema	CL-005 apply m137 reduction to each bounded-cardinality parameter stratum
+m140	6	Problem 12	59	draft visually checked	pista sin reducción	m141–142 counterexample to USC preservation does not prove t-equivalence failure
+m145	6	Problem 17	60	draft visually checked	reducido a un lema	CL-006 ZFC Boolean algebra construction sufficient via Stone restriction
+m146	6	Problem 18	60	draft visually checked	reducido a un lema	CL-006 same witness already KLΣ(<=omega)
+m147	7	Question 1	62	draft visually checked	pista sin reducción	m149 or m150 or m157 witness sufficient, not independent structural obligation; Lipin connectedness partial results
+m148	7	Question 2	62	draft visually checked	pista sin reducción	Lindelof condition not supplied by connected counterexamples; countable extent theorem restricted
+m149	7	Question 3	62	draft visually checked	pista sin reducción	maximal connected implies submaximal; regularity preservation missing
+m150	7	Question 4	62	draft visually checked	sin puente encontrado	maximal connected versus maximal regular connected distinct
+m151	7	Question 5	62	draft visually checked	lista para ensamblar	Tzannes 2017 exact negative theorem abstract; literature assembly, full proof not independently reviewed
+m152	7	Question 6	62	draft visually checked	pista sin reducción	regular connected maximality weaker than unrestricted maximal connectedness; chain issue
+m153	7	Question 7	62	draft visually checked	pista sin reducción	Tzannes theorem only unrestricted connected maximality; no transfer to maximal regular connected
+m154	7	Question 8	63	draft visually checked	pista sin reducción	m155 or m156 sufficient; feeble compactness not supplied by generic irresolvable witness
+m155	7	Question 9	63	draft visually checked	pista sin reducción	m157 sufficient; crowded pseudocompact ccc spaces resolvable (van Mill 2016)
+m156	7	Question 10	63	draft visually checked	pista sin reducción	m157 sufficient; regular connected feebly compact distinct from Tychonoff
+m157	7	Question 11	63	draft visually checked	sin puente encontrado	connected pseudocompact irresolvable strongest original existential; do not rename it as lemma
+m158	7	Question 12	63	draft visually checked	sin puente encontrado	open hereditarily resolvable regular Baire on omega1; no exact structural reduction
+m159	7	Question 13	63	draft visually checked	pista sin reducción	Kurepa-family attempt and Ulam matrices in source; no principle covering arbitrary crowded spaces
+m160	7	Question 14	64	draft visually checked	pista sin reducción	uncountable dispersion and actual group topology needed; left group insufficient
+m161	7	Question 15	64	draft visually checked	pista sin reducción	regular topological group, ZFC; consistency witnesses alone not enough
+m162	7	Question 16	64	draft visually checked	pista sin reducción	left-group regular maximal with uncountable dispersion; no group-topology transfer
+m163	7	Question 17	64	draft visually checked	pista sin reducción	extremally disconnected group not implied by nodec or irresolvable group
+m164	7	Question 18	64	draft visually checked	pista sin reducción	nodec group does not follow from general nodec space
+m165	7	Question 19	64	draft visually checked	pista sin reducción	uncountable pseudocharacter implies measurable-cardinal obstruction per book; m166 sufficient, no unconditional construction
+m166	7	Question 19	64	draft visually checked	sin puente encontrado	homogeneous uncountable pseudocharacter maximal, no structural construction
+m168	7	Question 21	65	draft visually checked	pista sin reducción	regular countable extent theorem; unrestricted Lindelof question lacks regularity
+m169	7	Question 22	65	draft visually checked	pista sin reducción	countably compact Tychonoff omega1-resolvability not c-resolvability
+m170	7	Question 22	65	draft visually checked	pista sin reducción	maximal resolvability requires dispersion character; no implication to m169 without Delta>=c
+m171	7	Question 23	65	draft visually checked	pista sin reducción	countable Hausdorff case excluded by Lipin; general cardinal cases remain
+m172	7	Question 23	65	draft visually checked	lista para ensamblar	Lipin arXiv:2505.18704v3 Theorem 2.1 exact negative in countable Hausdorff and regular
+m173	7	Question 24	65	draft visually checked	pista sin reducción	T1 and Hausdorff/regular variants; do not equate to countable case
+m174	7	Question 24	65	draft visually checked	pista sin reducción	Lipin Theorem 2.1 excludes Hausdorff/regular countable witnesses; T1 remains
+m175	7	Question 25	65	draft visually checked	pista sin reducción	singular cardinal of uncountable cofinality; special m176 follows from positive m175 only
+m176	7	Question 25	65	draft visually checked	pista sin reducción	aleph_{omega1} special case; no transfer from regular/ctbl-cofinality result
+m178	7	Question 26	66	draft visually checked	pista sin reducción	strong extraresolvability stronger than already settled m177
