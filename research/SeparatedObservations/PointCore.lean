@@ -4,21 +4,21 @@ open Set Metric
 -- A designated point of each observation yields a lower Hausdorff bound.
 theorem pointObservationLower {X : Type*} [MetricSpace X]
     {A B : Set X} {p q : X} (hq : q ∈ B)
-    (hA : A = {p}) (hfin : hausdorffEDist A B ≠ ⊤) :
+    (hA : A = {p}) (hfin : EMetric.hausdorffEdist A B ≠ ⊤) :
     dist p q ≤ hausdorffDist A B := by
   have h := infDist_le_hausdorffDist_of_mem hq
-    (by simpa [hausdorffEDist_comm] using hfin : hausdorffEDist B A ≠ ⊤)
+    (by simpa [EMetric.hausdorffEdist_comm] using hfin : EMetric.hausdorffEdist B A ≠ ⊤)
   calc
     dist p q = infDist q A := by rw [hA, infDist_singleton, dist_comm q p]
     _ ≤ hausdorffDist B A := h
-    _ = hausdorffDist A B := hausdorffDist_comm _ _
+    _ = hausdorffDist A B := hausdorffDist_comm
 #print axioms pointObservationLower
 
 -- Outer layer: a singleton observation is separated from every competing row.
 theorem familyObservationLower {Y : Type*} [MetricSpace Y]
     {S T : Set Y} {a : Y} {r : ℝ}
     (ha : a ∈ S) (ht : T.Nonempty)
-    (hfin : hausdorffEDist S T ≠ ⊤)
+    (hfin : EMetric.hausdorffEdist S T ≠ ⊤)
     (hlower : ∀ b ∈ T, r ≤ dist a b) :
     r ≤ hausdorffDist S T := by
   exact ((le_infDist ht).2 (fun b hb => hlower b hb)).trans
