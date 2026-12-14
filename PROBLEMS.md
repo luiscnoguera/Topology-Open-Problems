@@ -688,3 +688,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1530](solved/m1530/README.md), Ch. 66 Q1.3: Affirmative in ZFC: Poór–Rinot (2025), Theorem A and Lemma 5.21(3), give a group with a nonalgebraic unconditionally closed set. Literature-only.
 - [m1538](solved/m1538/README.md), Ch. 66 Q1.11: Affirmative in ZFC: Sipacheva (2026) constructs strongly zero-dimensional groups whose product has positive covering dimension. Literature-only.
 - [m1578](solved/m1578/README.md), Ch. 67 Q8: Affirmative for the general metrizability question; negative for monotone compactness of the double-arrow space (Gruenhage, 2009, Theorem 0.1). Literature-only.
+
+## Chapter 66 — m1542
+
+- [m1542](solved/m1542/README.md), Q1.15: Affirmative in ZFC: rectangular cofinal accumulation recovers pseudocompactness of the mixed product, then the Stone–Čech dimension inequality applies. Project reconstruction with Artico et al., Lipparini, Tkachenko, Glicksberg and Morita credited; audited product argument and numerical transfer, not full formalization of classical inputs. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49195162662).
