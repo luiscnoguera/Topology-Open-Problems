@@ -37,3 +37,20 @@ theorem liftClassRestriction {F : Type*} (O M : Set F)
 #print axioms sectionImage
 #print axioms arcComponentOnto
 #print axioms liftClassRestriction
+
+theorem puncturedImage {A B : Type*} (f : A → B) (S : Set A) (s : A)
+    (h : ∀ x ∈ S, f x = f s → x = s) :
+    f '' (S \ {s}) = (f '' S) \ {f s} := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    refine ⟨⟨x, hx.1, rfl⟩, ?_⟩
+    intro he
+    exact hx.2 (Set.mem_singleton_iff.mpr (h x hx.1 (Set.mem_singleton_iff.mp he)))
+  · rintro ⟨⟨x, hx, rfl⟩, hne⟩
+    refine ⟨x, ⟨hx, ?_⟩, rfl⟩
+    intro he
+    have e : x = s := Set.mem_singleton_iff.mp he
+    exact hne (by rw [e]; simp)
+
+#print axioms puncturedImage
