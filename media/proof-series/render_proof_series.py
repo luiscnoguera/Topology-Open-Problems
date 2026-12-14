@@ -513,8 +513,153 @@ def quotient(t, metric=False):
                "The inverse of the closed quotient is onto and upper semicontinuous, with at most three points per value."))
     return s.im
 
+def finite_cores(t):
+    s=Scene("m144","FINITE CORES UNDER FORCING",t,44)
+    a,b,c=COL[:3]
+    if t<12:
+        s.head("Closed tests pin down a finite core")
+        s.box((224,205,807,490),a);s.box((443,164,1049,446),b);s.box((401,293,924,531),c)
+        for x,y,label,z in [(256,234,"C₁",a),(995,191,"C₂",b),(901,494,"C₃",c)]:s.text(x,y,label,27,z)
+        for x,y in [(550,350),(631,390),(713,325)]:s.dot(x,y,10,WHITE)
+        s.text(550,322,"x",21)
+        s.text(646,572,"F(x) = intersection of all closed tests containing x",25,a)
+        s.cap("A countable closed family with finite cores encodes compact LΣ(<ω).",
+              "The diagram is schematic. Finite intersections form an outer network by compactness.")
+    elif t<32:
+        s.head("An infinite core would give an infinite branch")
+        ys=[216,328,440,542]
+        for k,y in enumerate(ys):
+            if k and t>=12+k*2:s.arrow((332,ys[k-1]+20),(332,y-21),GREY)
+            if t>=12+k*2:
+                s.dot(332,y,10,a);s.text(282,y,f"level {k+1}",20,GREY,"m","rm")
+                for j in range(k+1):
+                    x=477+j*154
+                    s.box((x,y-28,x+122,y+28),COL[j%5],"#0b1722")
+                    s.text(x+61,y,("a₀","a₁","a₂","a₃")[j],24)
+        s.text(791,164,"Disjoint closed regions meeting the positive tests",22)
+        s.cap("Every level records finitely many membership decisions and disjoint witness regions.",
+              "Compactness recovers a common x and a distinct point in F(x) from each region.")
+    else:
+        s.head("A ground-model rank stops new branches")
+        points=[(235,435),(487,363),(740,293),(989,219)]
+        for i,p in enumerate(points):
+            if i:s.arrow(p,points[i-1],c,4)
+            s.dot(*p,12,a);s.text(p[0],p[1]+38,("smaller rank","rank","rank","larger rank")[i],23)
+        s.text(640,525,"Proper extension strictly lowers ordinal rank.",29)
+        s.cap("The tree has only finite lattice tests. The same rank works in a forcing extension.",
+              "No infinite descending ordinal chain exists, so no interpreted core becomes infinite.")
+    return s.im
+
+def group_words(t):
+    s=Scene("m167","ABSOLUTE RESOLVABILITY OF GROUPS",t,45)
+    a,b,c,d=COL[:4]
+    if t<13:
+        s.head("Generate neighborhoods using finite words")
+        for i in range(3):
+            x=240+355*i
+            s.box((x-112,261,x+112,441),COL[i],"#0c1521")
+            s.text(x,301,("Slot (F, n)","Slot (F, n+1)","Slot (F∪{g}, n+1)")[i],23)
+            s.text(x,385,("B(F,n)","u, v","u")[i],30)
+        if t>3:
+            s.arrow((487,352),(367,352),b);s.text(422,317,"uv",23,b)
+        if t>7:
+            s.text(640,523,"Also pass g u g⁻¹ into the shallower target slot.",25,c)
+        s.cap("Start with the identity and a nonidentity label in each slot. Close under the word rules.",
+              "Refinement and the word rules give a group topology. Exclude F minus the identity for Hausdorffness.")
+    elif t<28:
+        s.head("The word tests capture every topology")
+        s.box((212,190,1068,544),a,"#081525");s.text(452,230,"chosen identity neighborhood U",26,a)
+        for k in range(4):
+            if t>13+k*1.8:
+                s.box((338+45*k,280+24*k,962-45*k,500-24*k),COL[k%5]);s.text(803-45*k,300+24*k,f"depth {k}",17)
+        s.dot(617,414,11,WHITE);s.text(612,446,"e",22)
+        s.cap("In a given topology, shrink symmetric neighborhoods so they satisfy the word rules.",
+              "Choose labels inside them. Induction puts all shallow word values inside U.")
+    else:
+        s.head("Split every translate with two colors")
+        xs=[235+115*i for i in range(8)]
+        for i,x in enumerate(xs):
+            s.dot(x,334,16,a if i%3 else b)
+        for (l,r,y),z in [((0,3,234),c),((2,6,404),d),((4,7,498),GREY)]:
+            s.line((xs[l],y),(xs[r],y),z,4)
+            for j in (l,r):s.line((xs[j],y),(xs[j],y+(18 if y<334 else -18)),z,3)
+            s.text((xs[l]+xs[r])/2,y+(-30 if y<334 else 30),"translated word set",21,z)
+        s.cap("A coloring splits every word set exactly when both colors are dense in every admissible topology.",
+              "The criterion concerns nondiscrete topologies. If discrete is admitted, no nonempty group qualifies.")
+    return s.im
+
+def rank_colors(t):
+    s=Scene("m172","COUNTABLE HAUSDORFF SQUARES",t,44)
+    if t<15:
+        s.head("Choose a fiber through each new center")
+        for x in range(260,1041,130):s.line((x,178),(x,533),GRID,2)
+        for y in (224,322,420,518):s.line((209,y),(1071,y),GRID,2)
+        s.line((262,322),(847,322),COL[0],8);s.dot(390,322,12,COL[0]);s.text(370,292,"earlier center",21)
+        s.dot(650,322,13,COL[1]);s.text(746,277,"new center",22,COL[1])
+        if t>5:s.line((650,239),(650,491),COL[1],7);s.dot(650,322,12,WHITE)
+        if t>9:s.line((782,420),(960,420),COL[2],7);s.dot(910,420,10,COL[2])
+        s.cap("Neighborhoods are relative to horizontal or vertical fibers. The grid is schematic.",
+              "Choose the perpendicular direction if an earlier closure already contains the new center.")
+    elif t<29:
+        s.head("Inside any open set, ranks keep rising")
+        s.box((165,191,1115,511),GREY,"#0b1421");s.text(288,233,"any nonempty open W",21)
+        pts=[(278+180*j,393-19*j) for j in range(5)]
+        for i,p in enumerate(pts):
+            if t>=15+i*2:
+                if i:s.arrow((pts[i-1][0]+14,pts[i-1][1]),(p[0]-15,p[1]),GREY)
+                s.dot(*p,12,COL[i]);s.text(p[0],p[1]+45,["r","r+1","r+2","r+3","r+4"][i],24,COL[i])
+        s.cap("The intersection rules make the earlier parent unique.",
+              "The relative neighborhood in W contains another point, whose rank is one higher.")
+    else:
+        s.head("Every open set sees every color")
+        for i in range(16):
+            x=193+i*60
+            rank=i+1
+            k=((rank+1)&-(rank+1)).bit_length()-1
+            s.dot(x,344,10,COL[k]);s.text(x,396,str(rank),21,GREY)
+        s.text(640,238,"Color of rank r = exponent of 2 dividing r + 1",28)
+        s.text(640,515,"Each color recurs at arbitrarily large ranks.",27,COL[3])
+        s.cap("The disjoint color classes are all dense. A crowded countable Hausdorff square is ω-resolvable.",
+              "Fiber construction and rank coloring: Anton E. Lipin, Theorem 2.1.")
+    return s.im
+
+def group_transfer(t):
+    s=Scene("m1411","COUNTABLE TIGHTNESS IS NOT ENOUGH",t,43)
+    a,b,c,d=COL[:4]
+    if t<12:
+        s.head("Start with a missing closure witness")
+        s.box((220,189,1060,530),GREY,"#0a1421")
+        for i in range(39):
+            th=i*2.399963;rad=18+218*(i/38)**.75
+            x=640+rad*math.cos(th);y=363+.67*rad*math.sin(th)
+            s.dot(x,y,6,a)
+        s.dot(640,363,13,b);s.text(666,339,"x",29,b)
+        s.cap("In van Douwen’s countable crowded nodec space, x is in the closure of the other points.",
+              "Schematic: every discrete or metrizable subspace is closed, so neither kind can witness x.")
+    elif t<28:
+        s.head("Embed by evaluating continuous functions")
+        for i,y in enumerate((216,343,470)):
+            s.dot(241,y,12,COL[i]);s.text(198,y,("x","u","v")[i],24,COL[i])
+            s.arrow((266,y),(434,y),GREY)
+            s.box((453,y-39,1042,y+39),COL[i],"#0b1421")
+            s.text(747,y,("h₁(x), h₂(x), h₃(x), …","h₁(u), h₂(u), h₃(u), …","h₁(v), h₂(v), h₃(v), …")[i],29)
+        s.cap("Continuous real functions separate points from closed sets, so evaluation is an embedding.",
+              "Use all continuous real functions, not just a countable list. Then take the generated subgroup.")
+    else:
+        s.head("The subgroup inherits the obstruction")
+        s.box((191,187,1090,536),c,"#100c23");s.text(1037,223,"G",32,c)
+        s.box((438,244,862,466),a,"#0a1524");s.text(493,277,"e[X]",23,a)
+        for i in range(10):
+            th=6.283*i/10;s.dot(650+162*math.cos(th),358+66*math.sin(th),6,a)
+        s.dot(650,358,13,b);s.text(673,389,"e(x)",24,b)
+        s.text(646,501,"Countably many finite integer lists",24)
+        s.cap("The closure test at e(x) pulls back to the same test at x in the original space.",
+              "The group is countable, hence countably tight, but fails both AM and AD.")
+    return s.im
+
 EPISODES={"m621":(m621,45),"m1414":(m1414,43),"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 EPISODES.update({"m59":(isbell,48),"m60":(lambda t:isbell(t,True),48),"m141":(quotient,46),"m142":(lambda t:quotient(t,True),46)})
+EPISODES.update({"m144":(finite_cores,44),"m167":(group_words,45),"m172":(rank_colors,44),"m1411":(group_transfer,43)})
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
