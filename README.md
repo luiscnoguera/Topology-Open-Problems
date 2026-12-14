@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 169 project resolutions, 70 external-only decisions, and 1,374 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 171 project resolutions, 70 external-only decisions, and 1,372 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -172,6 +172,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1511](solved/m1511/README.md) — Ch. 65 Problem 3.2 | Affirmative in ZFC: a uniformly convergent binary series gives a continuous function surjective on every compact perfect fibre. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); Gutev–Valov (2009) credited. |
 | [m1523](solved/m1523/README.md) — Ch. 65 Problem 5.5 | Equivalent to the Suslin Hypothesis: project countable-frontier verification of the published ray compactification counterexample, with the published metrizability theorem for the affirmative direction. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49201285687); credited reconstruction, no priority claim. |
 | [m1542](solved/m1542/README.md) — Ch. 66 Q1.15 | Affirmative in ZFC: rectangular cofinal accumulation recovers pseudocompactness of the mixed product, then the Stone–Čech dimension inequality applies. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49195162662); credited classical inputs. |
+| [m1566](solved/m1566/README.md) — Ch. 66 Q4.1 | Negative in ZFC for lambda-spaces; the universal cardinal-restricted alternative is equivalent to b = aleph_1. Explicit eventual-growth chain and perfect-set obstruction. Reznichenko (2008) credited. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49311578608). |
+| [m1567](solved/m1567/README.md) — Ch. 66 Q4.2 | Affirmative in ZFC: finite and countable productivity and multiplication by Polish spaces using the same Polish-domain characterization. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49311578608). |
 | [m1583](solved/m1583/README.md) | Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. |
 | [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). |
 | [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). |

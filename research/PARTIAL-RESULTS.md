@@ -176,3 +176,8 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Separated observations — Chapter 32
 
 - [m614, m622, m623: complete answers and scope boundaries](SeparatedObservations/README.md). The m614 chart does not establish the converse in m607 (the published product result has its own range restrictions); the other two answers share the marked-point estimate. No m607, m605, m613 closure recorded by this pass.
+
+## Polish-domain recovery: uncounted extensions
+
+- m351 (Ch. 15 Problem 7): the converse is exactly Reznichenko (2008), DOI 10.1016/j.topol.2007.04.030. Publisher abstract confirms the conclusion; no independent reconstruction here. m349 and m350 need stronger M1/WAP properties, not mere stratifiability. See [scope notes](PolishRecovery/README.md#scope).
+- m616/m617: the marked-point metric inverse does not intrinsically identify singleton or marked subspaces under arbitrary homeomorphisms of distinct hyperspaces; no third closure from m622/m623.
