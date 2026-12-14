@@ -1,5 +1,7 @@
 # m117 — Dominated cylinder approximation
 
+[Watch the visual proof (English)](https://github.com/luiscnoguera/Topology-Open-Problems/blob/50f6cff64523188b37c2408b65d1db98aa7a6c32/media/proof-series/m117-visual-proof.mp4): frozen coordinates, a weighted error budget, and uniform corrections (44 s).
+
 **Affirmative in ZFC; complete written proof and two independently audited Lean estimates. No priority claim.** Chapter 5, draft p.38, Question 9, marginal m117. [Book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=48).
 
 Let A = product A_i ⊂ X = product X_i (i ∈ N), with each A_i nonempty, and assume each finite initial subproduct of A is C-embedded in the corresponding initial subproduct of X. Assume A is U^ω-embedded, i.e. each continuous real-valued g on A has a continuous real-valued majorant h on X. Prove A C-embedded. The book additionally assumes closed factors of size >1; the argument uses neither.
