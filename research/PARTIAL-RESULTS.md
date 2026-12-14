@@ -179,5 +179,5 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 
 ## Polish-domain recovery: uncounted extensions
 
-- m351 (Ch. 15 Problem 7): the converse is exactly Reznichenko (2008), DOI 10.1016/j.topol.2007.04.030. Publisher abstract confirms the conclusion; no independent reconstruction here. m349 and m350 need stronger M1/WAP properties, not mere stratifiability. See [scope notes](PolishRecovery/README.md#scope).
+- m351 (Ch. 15 Problem 7): the converse is exactly Reznichenko (2008), DOI 10.1016/j.topol.2007.04.030. Publisher abstract confirms the conclusion; no independent reconstruction here. m349 is now answered by [explicit escaping cylinders](../solved/m349/README.md); m350 still needs WAP, not mere stratifiability or M1. See [scope notes](PolishRecovery/README.md#scope).
 - m616/m617: the marked-point metric inverse does not intrinsically identify singleton or marked subspaces under arbitrary homeomorphisms of distinct hyperspaces; no third closure from m622/m623.

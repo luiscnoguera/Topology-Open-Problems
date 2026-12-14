@@ -4,6 +4,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
+| m349 | [Explicit clopen cylinders in Baire space](../solved/m349/README.md), closed oscillation cover. | Kenichi Tamano, *A base, a quasi-base, and a monotone normality operator for C_k(P)*, Topology Proceedings 32 (2008), 277–290, Theorem 1 and Lemma 1. |
 | m622–m623 | [Direct marked-point Hausdorff estimate and finite-graph isometry](SeparatedObservations/PointRecovery.md). | P. Pellicer-Covarrubias, *The hyperspaces K(X)* (2005), Lemma 4.7 and Corollary 5.2, https://doi.org/10.1216/rmjm/1181069752. |
 | m370–m371 | [Alternating-order tournament Ψ-space](../solved/m370-m384/README.md#m370) with a shared local compactness proof. | Hrušák–Martínez-Ruiz, *Selections and weak orderability*, Fund. Math. 203 (2009), Theorem 2.7. |
 | m375 | [Matched-pair reversal](../solved/m370-m384/README.md#m375) and intersection of pointwise admissible refinements. | Hrušák–Martínez-Ruiz, *Spaces determined by selections* (2010), Proposition 3.3. |
