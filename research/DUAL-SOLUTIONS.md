@@ -4,6 +4,7 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
+| m704–m705 | [Finite branch-skeleton reconstruction](BranchSkeleton/README.md), with published infinite direction. | Martínez-de-la-Vega and Mouron, *Monotone Classes of Dendrites*, Can. J. Math. 68 (2016), 675–697, Theorems 1.1 and 8.1, DOI 10.4153/CJM-2015-027-1. |
 | m747 | [Labelled quotient, saturated cuts, endpoint transversal](LabelledFolds/README.md#m747-problem-49-affirmative). | Nikiel–Tymchatyn, *Sets of end-points and ramification points in dendroids* (1991), Example 5, DOI 10.4064/fm-138-2-139-146. |
 | m750 | [Alternating vanishing folds](LabelledFolds/README.md#m750-problem-51-negative). | Bobok–Marciňa–Pyrih–Vejnar, *Union of shore sets in a dendroid* (2014), Example 14, DOI 10.1016/j.topol.2013.10.020. |
 | m349 | [Explicit clopen cylinders in Baire space](../solved/m349/README.md), closed oscillation cover. | Kenichi Tamano, *A base, a quasi-base, and a monotone normality operator for C_k(P)*, Topology Proceedings 32 (2008), 277–290, Theorem 1 and Lemma 1. |

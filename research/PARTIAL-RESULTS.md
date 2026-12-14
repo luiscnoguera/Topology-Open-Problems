@@ -193,3 +193,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ## Arc lifting and fibre separation: transfer boundaries
 
 [Proof and screening notes](ArcLifting/README.md). m693/m694 and m697 have complete written answers. m695/m698 require Wright's corrected monotone-preimage criterion; m696 semi-confluence does not imply the pointed arc-confluence hypothesis; m748/m749 demand open images, not sections. m690/m706 published L0 criterion not independently reconstructed. No further arc-lifting closure.
+
+## Finite branch-skeleton recovery
+
+[Common proof](BranchSkeleton/README.md): m704/m705 complete as a credited reconstruction of the finite direction plus published infinite-direction theorem. m703 still needs uniform approximation of each given monotone map rather than a homeomorphism of the two spaces; no full classification inferred. m702/m706/m695/m698 require different arguments.

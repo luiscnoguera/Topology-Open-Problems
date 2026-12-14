@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — Finite branch-skeleton reconstruction (m704, m705)
+
+[m704](solved/m704/README.md) and [m705](solved/m705/README.md) are distinct numbered statements of one classification: monotone isolation iff finitely many branch points. The project reconstructs the finite direction using branch-fibre medians, arc betweenness, order-cycle inequalities and null-arm gluing (including infinite valences); the infinite direction is the published Theorem 8.1 of Martínez-de-la-Vega–Mouron (2016), fully credited, not re-proved. [Manuscript](research/BranchSkeleton/README.md), [audit 49332110056](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49332110056) at fe9c63ff: three local Lean order declarations and independent detector replay passed. No additional m703 near-homeomorphism claim. Ledger: 184 project, 70 external-only, 254 distinct, 1,359 unclassified.
+
 ## 2026-12-14 — Pointed arc lifting and fibre obstruction (m693, m694, m697)
 
 One exact maximal-class characterization answers [m693](solved/m693/README.md) and [m694](solved/m694/README.md) in the compact metric scope of their original source: light maps lift all pointed dendrites iff confluent over arcs, equivalently over locally connected subcontinua. Charatonik–Krupski (2004) and Whyburn credited. Independent [m697](solved/m697/README.md): square-to-arc negative example, plus countably many nondegenerate circle-free fibres and local connectedness as sufficient additional assumptions. [Manuscript](research/ArcLifting/README.md); [audit 49331610940](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49331610940) at bd186171 passed five direct Lean declarations and standalone detector replay. Topological proofs written, not end-to-end Lean. Nonmetric pointed lifting not asserted. Ledger: 182 project, 70 external-only, 252 distinct, 1,361 unclassified.
