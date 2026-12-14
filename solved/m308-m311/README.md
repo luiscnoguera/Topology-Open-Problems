@@ -1,6 +1,6 @@
 # Four additive-set questions via scheduled covers (m308–m311)
 
-Luis Noguera research project. Base 56dc0ea64937c67528ca195ba5ed9c0bedacd154. All four answers are affirmative in ZFC, as written deductions using the explicit mathematical dependencies below. m311 uses a recent preprint, not a claim of a new result or independent verification of its entire proof.
+Luis Noguera research project. Base 56dc0ea64937c67528ca195ba5ed9c0bedacd154. All four answers are affirmative in ZFC, as written deductions using the explicit published mathematical dependencies below. The 2026 preprint is credited for the previous answer to m311; the project reconstruction below does not require its theorems.
 
 ## Exact scope and credits
 
@@ -15,19 +15,53 @@ Let M denote the ideal of meager sets and N the ideal of Haar outer-measure-zero
 Published and preprint inputs (the cited equivalences are not proved in Lean here):
 1. O. Zindulka, Strong measure zero and meager-additive sets through the prism of fractal measures, Comment. Math. Univ. Carolin. 60 (2019), 131–155, arXiv:1802.08574, Theorem 3.11 and Definition 3.8 (preprint pp.8–9). Sharp measure zero is equivalent to the grouped-cover property G below. https://arxiv.org/pdf/1802.08574 .
 2. O. Zindulka, Meager-additive sets in topological groups, J. Symbolic Logic 87 (2022), 1046–1064, DOI 10.1017/jsl.2021.79, arXiv:1806.06674v1, Theorem 5.2 (p.8): in locally compact Polish groups admitting an invariant metric, meager-additivity is equivalent to sharp measure zero. The product is already proved in Theorem 6.2(ii). https://arxiv.org/pdf/1806.06674 .
-3. O. Zindulka, Null-additive sets and packing measures, arXiv:2610.05283v1 (4 Oct 2026), Theorems 3.6(iii), 5.1, 6.7 (pp.6,7–8,11). The first gives the bounded-row property B below for strict measure zero. Theorem 5.1 identifies strict measure zero with null-additivity in R and C. Theorem 6.7 implies null-additivity in R² from strict measure zero. The product and binary transfer are already in this preprint, Thm 3.5(i), Cor 5.2, Cor 6.12(i). Source: https://arxiv.org/abs/2610.05283 ; inspected PDF via https://arxiv.cnoctave.top/pdf/2610.05283 (screenshots pp.5–9,11). Preprint status explicit; we use those characterizations as mathematical inputs, not certified theorems of the project.
+3. O. Zindulka, Null-additive sets and packing measures, arXiv:2610.05283v1 (4 Oct 2026), Theorems 3.6(iii), 5.1, 6.7 (pp.6,7–8,11). The preprint gives the same bounded-row characterization and its relation to strict measure zero and null-additivity. We record it for provenance, not as a necessary input to the proofs below. The product and binary transfer are already in this preprint, Thm 3.5(i), Cor 5.2, Cor 6.12(i). Source: https://arxiv.org/abs/2610.05283 ; inspected PDF via https://arxiv.cnoctave.top/pdf/2610.05283 (screenshots pp.5–9,11). Preprint status explicit. The proofs below instead derive the needed bounded-row equivalences from Shelah and Weiss's published theorems.
 4. T. Weiss, On Meager Additive and Null Additive Sets in the Cantor Space and in R, Bull. Polish Acad. Sci. Math. 57 (2009), 91–99, DOI 10.4064/bp57-2-1, Theorem 10, Remark 11: previous affirmative answers for m310, m308. https://www.impan.pl/shop/publication/transaction/download/product/85688 .
-5. T. Weiss, Addendum to the above, Bull. Polish Acad. Sci. Math. 62 (2014), 1–9, DOI 10.4064/ba62-1-1, Theorem 13: previous affirmative answer for m309. https://www.impan.pl/shop/en/publication/transaction/download/product/85720 . Its special encoding H in Theorem 12 must not be substituted for the fixed binary map in m311.
+5. T. Weiss, Addendum to the above, Bull. Polish Acad. Sci. Math. 62 (2014), 1–9, DOI 10.4064/ba62-1-1, Theorem 13: previous affirmative answer for m309. https://www.impan.pl/shop/en/publication/transaction/download/product/85720 . Its Theorem 12 supplies a special encoding H:A→[0,1) whose full preimages of null-additive sets are null-additive in C. We use H only to derive a metric property of the real set, then separately handle the fixed binary map. No assumption that H is Lipschitz is needed.
 
-Project contribution: a direct scheduling proof for products and a shared, elementary three-cylinder pullback at the exact binary map, using G and B instead of reproducing the fractal measure proofs. The literature already contains all four answers (m311 in the 2026 preprint); no priority or historical originality claim. The full proof of the cited characterizations is an external dependency; we prove all transfers below.
+6. S. Shelah, Every null additive set of reals is meager additive, Israel J. Math. 82 (1993), 347–356, arXiv:math/9406228, block-slalom characterization as stated in Bartoszyński–Judah, Set Theory: On the Structure of the Real Line (1995), Thm 2.7.18(3), p.95, also stated explicitly by Weiss 2009, proof of Thm 13, p.98: for every increasing sequence f of block boundaries, there are pattern sets S_k of size at most k on [f(k),f(k+1)), capturing the blocks of each member eventually. This characterizes null-additivity in C. https://arxiv.org/abs/math/9406228 .
+
+Project contribution: a direct derivation of B from the published block-slalom and coding theorems, a summable-cube proof in Euclidean spaces, a scheduling proof for products and a shared elementary three-cylinder pullback at the exact binary map. These avoid relying on the recent preprint as a mathematical input. The literature already contains all four answers (m311 in the 2026 preprint); no priority or historical originality claim. The full proof of the cited characterizations is an external dependency; we prove all transfers below.
 
 ## Cover formats
 
 (G) For every positive real sequence e_i there are sets U_i of diameter at most e_i and a partition of N into successive nonempty finite intervals I_j, such that each x belongs to the union of U_i over I_j for all sufficiently large j. Empty sets can fill unused slots; repeated sets are permitted in the sequence.
 
-(B) For every positive real sequence e_n there are finite families of at most n sets of diameter at most e_n whose unions contain each x for all sufficiently large n. Equivalence to Theorem 3.6(iii): choose centers in each nonempty set to get radius e_n balls, and conversely apply the ball version with radii e_n/2 to obtain sets of diameter <= e_n. Empty n=0 row is harmless. All spaces in use are separable. The displayed characterizations use these indexed covers rather than requiring distinct open sets.
+(B) For every positive real sequence e_n there are finite families of at most n sets of diameter at most e_n whose unions contain each x for all sufficiently large n. The ball version is equivalent by taking a center from each nonempty set, or halving requested radii before replacing balls by sets. The bounded-row format is also used by Zindulka's 2026 Theorem 3.6(iii). Empty n=0 row is harmless. All spaces in use are separable. The displayed characterizations use these indexed covers rather than requiring distinct open sets.
 
 In both formats one can reduce arbitrary e_n to its positive running minimum (also min with 1). Conversely, a construction for the decreased sequence meets the original bounds.
+
+## Published inputs suffice for the bounded-row format
+
+### Cantor space: B is equivalent to null-additivity
+
+Use Shelah's block-slalom theorem (input 6), with the first few indices immaterial.
+
+**Null-additive implies B.** For positive requests e_n choose nondecreasing integers b(n)≥n so that 2^{-b(n)}≤e_n; a prefix of length b(n) determines a cylinder of diameter at most e_n. Construct increasing block boundaries f(k), f(0)=0, recursively. For k≥1 put M_k=2^{f(k-1)} k!, and choose f(k)>f(k-1) and f(k)>b(n) for every n<M_k. This is possible since only finitely many n are involved. Shelah gives S_j⊆2^[f(j),f(j+1)) with |S_j|≤j, capturing every point of X eventually. Let X_t consist of points in X satisfying these restrictions on every block j≥t; the X_t increase and cover X.
+
+For a row n, take k such that f(k)≤b(n)<f(k+1). When k≥2, cover X_{k-1} by the cylinders corresponding to its realized prefixes of length b(n). There are at most 2^{f(k-1)} (k-1)k≤2^{f(k-1)}k!=M_k≤n such prefixes: only the unrestricted prefix before f(k-1) and patterns on blocks k-1 and k matter. The final inequality follows from the choice of f(k). For k<2 take the empty row. Since b(n)→∞, k→∞ and every point of X belongs to X_{k-1} for all sufficiently late rows. This proves B.
+
+**B implies null-additive.** For arbitrary block boundaries f(k), request e_k=2^{-f(k+1)}. Each nonempty covering piece in row k is constant on the first f(k+1) bits, and hence has a single pattern on block k. The at most k pieces yield at most k patterns, eventually capturing each point. The reverse direction of Shelah's characterization now applies.
+
+### Null-additive subsets of R have B using Weiss 2014
+
+B is preserved by uniformly continuous maps: given output diameter requests, choose positive input requests sufficiently small to ensure them (e.g. by halving the uniform continuity modulus) and take the images of row pieces.
+
+B is also preserved by countable unions. If X_i satisfies B for each i≥0, fix a nonincreasing positive e_n. At stage k≥1 take row k of each of the first k spaces, all with request e_{(k+1)^2}; this means choosing, separately for each i, a B sequence at the requests e_{(k+1)^2} indexed by k. Merge these rows, yielding at most k² pieces, and repeat the merged row on k²≤n<(k+1)². Each x lies in some X_i, and as k→∞ that space is among the first k, with its row containing x eventually. This proves B for the union.
+
+For a null-additive X⊆R, split X into its intersections with [j,j+1), j∈Z, and translate each to Y⊆[0,1). Null-additivity is hereditary and translation invariant. Each Y is null-additive modulo 1 as well: represent a null subset of the circle in [0,1), apply real null-additivity, and reduce the sum modulo 1 by its two possible integer shifts.
+
+Weiss's published 2014 Theorem 12 gives the special coding H:A→[0,1) with H^{-1}(Y) null-additive in C and H[H^{-1}(Y)]=Y. The coding H is uniformly continuous on its domain. In fact the prime-radix product ∏ Z_{p_i} is compact, the injective finite-block binary code g of Weiss is continuous (each finite output prefix uses finitely many coordinates), hence a homeomorphism to its compact image. The prime-radix sum f is continuous since its tails converge uniformly (tail bound 1/∏_{i≤k}p_i). H=f∘g^{-1} is the restriction of a continuous map on that compact image, hence uniformly continuous even when the endpoint 1 is excluded. We do not assert Lipschitz continuity.
+
+By the Cantor result H^{-1}(Y) satisfies B, hence Y satisfies B. Translation back and the countable-union argument give B for X. This also handles subsets including the endpoint 1 without any special convention.
+
+### B implies null-additivity in Euclidean spaces by summable cubes
+
+Let X⊆R^d satisfy B with the max metric, and N be any outer-null set. For each integer m≥1 take a countable cube cover of N of total volume <2^{-m} with positive side lengths. Enumerate all cubes with multiplicity as Q_i with side s_i>0 (if necessary pad with further cubes of summable volume). Then ∑s_i^d<∞ and every y∈N belongs to infinitely many indexed cubes.
+
+Select increasing integer cutoffs t_k (k≥1), tending to infinity, with ∑_{i≥t_k}s_i^d < 2^{-k}/k, possible by convergence. Give each i∈[t_k,t_{k+1}) weight k; ignore the finitely many initial indices. Request at row k the minimum s_i over that nonempty finite interval. By B, obtain at most k covering pieces for X, each of max diameter ≤ that minimum, and each x lies in the union for all sufficiently large k. For every i in this interval, add Q_i to each piece in row k; each sum is contained in an axis-aligned cube of side ≤2s_i, so the total outer volume of the resulting union E_i is at most k·2^d s_i^d. Thus ∑_i μ*(E_i)≤2^d∑_k k∑_{t_k≤i<t_{k+1}}s_i^d<∞. Given x∈X,y∈N, infinitely many Q_i contain y and the corresponding row eventually contains x; hence x+y lies in limsup E_i. That limsup is null by the summable-tail bound for outer measure. Therefore X is null-additive in R^d. No measurability of X or of the row pieces is needed.
+
+Together these arguments give all the B-to-additivity bridges actually used below from published sources, with no reliance on the 2026 preprint.
 
 ## m308 — grouped product by allocation of existing slots
 
@@ -37,7 +71,7 @@ Fix (x,y). Let K be a threshold after which x belongs to a U_j with j in J_k; le
 
 ## m309 — bounded product by square scheduling
 
-Suppose X and Y satisfy B, fix a nonincreasing positive e_n. At index k give both factors the diameter request d_k=e_{(k+1)^2}. Choose row families U_k,V_k of size at most k whose unions eventually contain every point of the respective factor. For k²<=n<(k+1)² use the row of all rectangles U×V with U in U_k,V in V_k. It has size <=k²<=n, and diameter <=d_k<=e_n. For every (x,y), both factor memberships hold for all sufficiently large k, hence the row covers that point for all sufficiently large n. Thus X×Y satisfies B. By the 2026 characterization (Thms 3.6 and 5.1) both null-additive factors satisfy B; Thm 6.7 gives null-additivity of the product. The result has independent published antecedent Weiss 2014 Thm 13. Q12.5 second clause affirmative in ZFC.
+Suppose X and Y satisfy B, fix a nonincreasing positive e_n. At index k give both factors the diameter request d_k=e_{(k+1)^2}. Choose row families U_k,V_k of size at most k whose unions eventually contain every point of the respective factor. For k²<=n<(k+1)² use the row of all rectangles U×V with U in U_k,V in V_k. It has size <=k²<=n, and diameter <=d_k<=e_n. For every (x,y), both factor memberships hold for all sufficiently large k, hence the row covers that point for all sufficiently large n. Thus X×Y satisfies B. By the published-input bridge above both null-additive factors satisfy B; the summable-cube argument in dimension 2 gives null-additivity of the product. The result has independent published antecedent Weiss 2014 Thm 13. Q12.5 second clause affirmative in ZFC.
 
 ## Shared binary pullback: at most three pieces
 
@@ -49,7 +83,7 @@ Let Y subset [0,1] be meager-additive in R. Then Y satisfies G. Given a nonincre
 
 ## m311 — transfer B by tripling row budget
 
-Let Y subset [0,1] be null-additive in R. Then Y satisfies B. Given nonincreasing positive e_n<=1, use B with request e_{3k+2}/2 at row k and at most k sets of that diameter; intersect them with Y. The binary pullback gives at most 3k pieces covering the full preimage of that row, each of diameter <=e_{3k+2}. For 3k<=n<3k+3 repeat these pieces as row n: 3k<=n and e_{3k+2}<=e_n. Every s with T(s) in Y belongs to the row union for all sufficiently large k, hence all sufficiently large n. Thus T^{-1}(Y) satisfies B, and is null-additive in C by Theorems 3.6 and 5.1 of the 2026 preprint. No use of the arbitrary encoding H or assertion that T is injective. Q12.6 second clause affirmative in ZFC using that explicit recent theorem.
+Let Y subset [0,1] be null-additive in R. Then Y satisfies B. Given nonincreasing positive e_n<=1, use B with request e_{3k+2}/2 at row k and at most k sets of that diameter; intersect them with Y. The binary pullback gives at most 3k pieces covering the full preimage of that row, each of diameter <=e_{3k+2}. For 3k<=n<3k+3 repeat these pieces as row n: 3k<=n and e_{3k+2}<=e_n. Every s with T(s) in Y belongs to the row union for all sufficiently large k, hence all sufficiently large n. Thus T^{-1}(Y) satisfies B, and is null-additive in C by the proved Cantor bridge from Shelah's characterization. The special encoding H was used only to obtain B on the real line; the final inverse image is of the actual binary map T. No assertion that T is injective. Q12.6 second clause affirmative in ZFC from the published inputs. Zindulka 2026 Corollary 5.2 is an explicit prior answer.
 
 ## Verification boundary
 
