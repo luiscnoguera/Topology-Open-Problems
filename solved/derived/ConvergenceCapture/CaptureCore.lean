@@ -258,4 +258,84 @@ theorem capture_step (f : X → Y) (g : P → Q) (r : P → X) (s : Q → Y)
 #print axioms lift_iff_images
 #print axioms capture_step
 
+
+section BinaryCollision
+
+/-- A binary cut detects two distinct points of one fibre in a neighborhood. -/
+def Collision (f : X → Y) (A U : Set X) : Prop :=
+  ∃ a ∈ U, ∃ b ∈ U, a ∈ A ∧ b ∉ A ∧ f a = f b
+
+/-- Unique lifting at a fixed point is equivalent to the absence of persistent
+binary collisions, with no separation assumptions. -/
+theorem binary_cut_iff (f : X → Y) (x : X) :
+    (∀ u v : Ultrafilter X, (u : Filter X) ≤ 𝓝 x →
+      (v : Filter X) ≤ 𝓝 x → u.map f = v.map f → u = v) ↔
+    ∀ A : Set X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ ¬ Collision f A U := by
+  classical
+  constructor
+  · intro h A
+    by_contra hn
+    have hc : ∀ U : Set X, IsOpen U → x ∈ U → Collision f A U := by
+      intro U ho hx
+      by_contra hno
+      exact hn ⟨U, ho, hx, hno⟩
+    let L : Filter X := 𝓝 x ⊓ 𝓟 A
+    let R : Filter X := 𝓝 x ⊓ 𝓟 Aᶜ
+    let M := Filter.map f L ⊓ Filter.map f R
+    have hnb : NeBot M := by
+      refine Filter.neBot_iff.mpr ?_
+      intro hb
+      have he : (∅ : Set Y) ∈ M := Filter.empty_mem_iff_bot.mpr hb
+      obtain ⟨s, hs, t, ht, hst⟩ := Filter.mem_inf_iff_superset.mp he
+      have hs' : f ⁻¹' s ∈ L := hs
+      have ht' : f ⁻¹' t ∈ R := ht
+      obtain ⟨N, hN, B, hB, hsub⟩ := Filter.mem_inf_iff_superset.mp hs'
+      obtain ⟨N', hN', B', hB', hsub'⟩ := Filter.mem_inf_iff_superset.mp ht'
+      obtain ⟨U, hUN, hoU, hxU⟩ := mem_nhds_iff.mp hN
+      obtain ⟨V, hVN, hoV, hxV⟩ := mem_nhds_iff.mp hN'
+      obtain ⟨a, ha, b, hb', haA, hbA, hab⟩ :=
+        hc (U ∩ V) (hoU.inter hoV) ⟨hxU, hxV⟩
+      have hBA : A ⊆ B := hB
+      have hB'A : Aᶜ ⊆ B' := hB'
+      have hfa : f a ∈ s := hsub ⟨hUN ha.1, hBA haA⟩
+      have hfb : f b ∈ t := hsub' ⟨hVN hb'.2, hB'A hbA⟩
+      have hfat : f a ∈ t := by rwa [hab]
+      exact hst ⟨hfa, hfat⟩
+    letI : NeBot M := hnb
+    let W := Ultrafilter.of M
+    have hW : (W : Filter Y) ≤ M := Ultrafilter.of_le M
+    have hl : ∀ N ∈ L, f '' N ∈ W := by
+      intro N hN
+      exact (hW.trans inf_le_left) (Filter.image_mem_map hN)
+    have hr : ∀ N ∈ R, f '' N ∈ W := by
+      intro N hN
+      exact (hW.trans inf_le_right) (Filter.image_mem_map hN)
+    obtain ⟨u, hu, hum⟩ := (lift_iff_images f L W).mpr hl
+    obtain ⟨v, hv, hvm⟩ := (lift_iff_images f R W).mpr hr
+    have huv : u = v := h u v (hu.trans inf_le_left) (hv.trans inf_le_left)
+      (hum.trans hvm.symm)
+    have ha : A ∈ u := hu (Filter.mem_inf_of_right (Filter.mem_principal_self A))
+    have hb : Aᶜ ∈ v := hv (Filter.mem_inf_of_right (Filter.mem_principal_self Aᶜ))
+    rw [huv] at ha
+    exact (Ultrafilter.compl_mem_iff_not_mem.mp hb) ha
+  · intro h u v hu hv hmap
+    apply Ultrafilter.eq_of_le
+    intro A hAv
+    by_contra hAu
+    have hc : Aᶜ ∈ u := Ultrafilter.compl_mem_iff_not_mem.mpr hAu
+    obtain ⟨U, ho, hxU, hno⟩ := h A
+    have hvA : U ∩ A ∈ (v : Filter X) := Filter.inter_mem (hv (ho.mem_nhds hxU)) hAv
+    have huA : U ∩ Aᶜ ∈ (u : Filter X) := Filter.inter_mem (hu (ho.mem_nhds hxU)) hc
+    have hvi : f '' (U ∩ A) ∈ v.map f := Filter.image_mem_map hvA
+    have hui : f '' (U ∩ Aᶜ) ∈ u.map f := Filter.image_mem_map huA
+    rw [hmap] at hui
+    obtain ⟨y, hy₁, hy₂⟩ := (v.map f).nonempty_of_mem (Filter.inter_mem hvi hui)
+    obtain ⟨a, ha, hfa⟩ := hy₁
+    obtain ⟨b, hb, hfb⟩ := hy₂
+    exact hno ⟨a, ha.1, b, hb.1, ha.2, hb.2, hfa.trans hfb.symm⟩
+
+#print axioms binary_cut_iff
+
+end BinaryCollision
+
 end ConvergenceCapture
