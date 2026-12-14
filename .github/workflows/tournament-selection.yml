@@ -1,0 +1,26 @@
+name: Tournament selection audit
+on:
+  push:
+    branches: [research/tournament-selection-370-376, main]
+    paths:
+      - 'solved/m370-m384/**'
+      - '.github/workflows/tournament-selection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare dependencies
+        run: |
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile explicit kernels
+        run: lake env lean -DwarningAsError=true solved/m370-m384/TournamentSelection.lean

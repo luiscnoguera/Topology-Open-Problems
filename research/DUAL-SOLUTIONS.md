@@ -4,6 +4,10 @@ Questions with project proofs appear only in [Our solutions](../solved/ours/READ
 
 | Draft marginal | Project answer | Published answer |
 |---|---|---|
+| m370–m371 | [Alternating-order tournament Ψ-space](../solved/m370-m384/README.md#m370) with a shared local compactness proof. | Hrušák–Martínez-Ruiz, *Selections and weak orderability*, Fund. Math. 203 (2009), Theorem 2.7. |
+| m375 | [Matched-pair reversal](../solved/m370-m384/README.md#m375) and intersection of pointwise admissible refinements. | Hrušák–Martínez-Ruiz, *Spaces determined by selections* (2010), Proposition 3.3. |
+| m376 | [Separated-gap interval example](../solved/m370-m384/README.md#m376), explicit finite ray exclusion. | Hrušák–Martínez-Ruiz (2010), Example 3.8. |
+| m384 | [Direct countable clopen coding and compact minimum](../solved/m370-m384/README.md#m384), Vietoris threshold argument. | Michael (1951), compact minimum mechanism; [Gutev (2007)](https://doi.org/10.4064/fm196-3-4), weak orderability of second countable totally disconnected spaces. |
 | m3 (P4) | [Order criterion via coloring and convergent arms](../solved/P4/README.md). | [Bennett–Byerly–Lutzer, Proposition 4.1](https://www.math.wm.edu/~lutzer/papers/BennettByerlyLutzer.pdf#page=9): equivalence with cozero divisibility. |
 | m64–m66 (P65–P67) | [One target ℕ ⊔ S and a target-retract argument](../solved/P65-P67/README.md). It uses a published base counterexample but not the later classification. | [Jordan, *Range universal spaces* (2012)](https://doi.org/10.1016/j.topol.2011.12.010): general classification via the Kolmogorov quotient. Escardó–Lawson–Simpson (2004) already give the discrete ℕ witness for P65 and P66. |
 | m70 (P71) | [Fan proof using the witness from P72–P73](../solved/P71/README.md). | [Jordan (2010)](https://doi.org/10.1016/j.topol.2009.09.002): real-harmonic non-locally-compact example. |

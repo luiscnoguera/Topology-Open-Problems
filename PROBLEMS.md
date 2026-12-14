@@ -1,3 +1,7 @@
+## 2026-12-14 — Tournament and compact-minimum selection (m370, m371, m375, m376, m384)
+
+Five complete written ZFC answers: [shared manuscript](solved/m370-m384/README.md). Two share one locally compact tournament counterexample; matched-pair reversals, interval ray exclusion and compact-minimum coding handle the remaining three. Hrušák–Martínez-Ruiz, Michael and Gutev credited; no priority claim. [Audit 49248062456](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49248062456) at 0749b038 compiled five explicit Lean declarations with standard axioms only (first run failed on reserved binder `local`, corrected). Full topological constructions not formalized; bridge detector not run. [Screening notes](research/tournament-selection-scan.md): other Chapter 17 marginals uncounted; CL-007 untouched. Ledger: 166 project, 70 external-only, 236 distinct, 1,377 not yet classified.
+
 
 ## 2026-12-14 — Additive-cover recovery (m308–m311)
 

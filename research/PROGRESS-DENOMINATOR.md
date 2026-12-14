@@ -27,12 +27,14 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 161 |
+| Project, including credited transfers and derived answers | 166 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,382
+| Not yet classified as resolved here | 1,377
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
+
+- Chapter 17: m370 (Q2), m371 (Q3), m375 (Q7), m376 (Q8), m384 (Q17), five distinct numbered draft answers; [shared manuscript](../solved/m370-m384/README.md). Q17 uses the book's clopen-separation convention and nonempty compact domain. No extra numbered answers inferred.
 
 - [Chapter 1, draft Q15](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15) is m23, printed P24. [Split ladders](../solved/P24/README.md).
 - [Chapter 1, draft Q19](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=16) uses m27 for [P28](../solved/P28/README.md) and m28 for [P29](../solved/P29/README.md). The analytic corollary adds no item.

@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — Tournament and compact-minimum selection (m370, m371, m375, m376, m384)
+
+Five complete written ZFC answers: [shared manuscript](solved/m370-m384/README.md). Two share one locally compact tournament counterexample; matched-pair reversals, interval ray exclusion and compact-minimum coding handle the remaining three. Hrušák–Martínez-Ruiz, Michael and Gutev credited; no priority claim. [Audit 49248062456](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49248062456) at 0749b038 compiled five explicit Lean declarations with standard axioms only (first run failed on reserved binder `local`, corrected). Full topological constructions not formalized; bridge detector not run. [Screening notes](research/tournament-selection-scan.md): other Chapter 17 marginals uncounted; CL-007 untouched. Ledger: 166 project, 70 external-only, 236 distinct, 1,377 not yet classified.
+
 ## 2026-12-14 — Finite-capture transfer (m213–m214, m273)
 
 [m213, m214, m273](solved/m213-m214-m273/README.md): m213 and m273 relative independence, m214 affirmative ZFC. Both consistency directions written with model dependencies credited; nested interval reconstruction and product neighborhood transfer. [Five audited Lean kernels](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216) at 287170d3; four axiom-free, one standard axioms only. Full topological/forcing arguments not formalized. See [screening notes](research/finite-capture-scan.md). Do not recount m239–240, m244, m281–284, m308–311. CL-007 untouched. Counts: 161 project, 70 external-only, 231 distinct, 1,382 not yet classified.

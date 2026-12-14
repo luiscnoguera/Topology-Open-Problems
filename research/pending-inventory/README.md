@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,382 numbered items retained out of 1,613**. Removed 161 recorded project items and 70 recorded externally answered items without double counting.
+**1,377 numbered items retained out of 1,613**. Removed 166 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -30,7 +30,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [14. The fourth head of βN](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=145) | 7 | m335–m341 |
 | [15. Are stratifiable spaces M1 ?](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=153) | 10 | m342–m351 |
 | [16. Perfect compacta and basis problems in topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=161) | 18 | m352–m369 |
-| [17. Michael’s selection problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=171) | 16 | m370–m385 |
+| [17. Michael’s selection problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=171) | 11 | m372–m374, m377–m383, m385 |
 | [18. Efimov’s problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=181) | 8 | m386–m393 |
 | [19. Completely separable MAD families](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=189) | 10 | m394–m403 |
 | [20. Good, splendid and Jakovlev](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=195) | 9 | m404–m412 |
