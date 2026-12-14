@@ -240,6 +240,6 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 
 ## Convergence capture: Chapter 39
 
-- m826: [transfinite fixed point and finite-ultrafilter target sufficient conditions](https://github.com/luiscnoguera/Topology-Open-Problems/blob/defd3793a8e8f77a098740b82b6cd5e3be9207ad/research/TwoLayerDescentCapture/TRANSFINITE.md); exact general classification not established.
-- m827: [marginal-determination condition](https://github.com/luiscnoguera/Topology-Open-Problems/blob/defd3793a8e8f77a098740b82b6cd5e3be9207ad/research/TwoLayerDescentCapture/TRANSFINITE.md) proves the implication for Hausdorff targets and a further finite exceptional-limit case; unrestricted implication not established.
-- m829: [written negative example with every finite Conv iterate a discrete fibration](https://github.com/luiscnoguera/Topology-Open-Problems/blob/13ad604226cf7bf06f7933ae30614fe101e3a10a/research/TwoLayerDescentCapture/ALL-LEVELS.md); not promoted pending its own Lean audit.
+- m826: [exact finite-target classification](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3535b4acd9cc38fa41d27c321ae9be9b5356c4cf/research/CutCapture/FINITE-TARGETS.md) (finite target T0 iff all omega-surjections are triquotient), [unbounded-chain obstruction](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3535b4acd9cc38fa41d27c321ae9be9b5356c4cf/research/CutCapture/README.md); unrestricted classification remains open.
+- m827: [negative answer in ZFC](../solved/m827/README.md); supersedes the earlier sufficient condition.
+- m829: [negative answer with audited recovery kernel](../solved/m829/README.md); supersedes the earlier unpromoted manuscript.

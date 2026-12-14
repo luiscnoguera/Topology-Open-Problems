@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 209 |
+| Project, including credited transfers and derived answers | 213 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,334
+| Not yet classified as resolved here | 1,330
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -131,3 +131,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m213–m214 (Ch. 9 Q2.1) and m273 (Q7.9): credited project reconstructions and transfer, with both consistency directions where applicable. Five audited Lean kernels; count three distinct marginal IDs. 161 project, 70 external-only, 231 recorded, 1,382 remaining.
 
 - Chapter 39 draft m822, m823, m825 correspond to printed 1002, 1003, 1005 respectively. Three project answers based on published convergence/descent theorems and the new audited generic finite-capture kernel (49406149836). [Written proofs](../solved/derived/ConvergenceCapture/README.md). Counts: 209 project + 70 external = 279 distinct; 1,334 remaining.
+
+- Chapter 39: m824, m827, m828 and m829 are four distinct numbered questions, with [shared written proofs and audited kernels](../solved/derived/CutCapture/README.md). m826 remains partial. New ledger: 213 project + 70 external-only = 283 distinct; 1,330 pending.
