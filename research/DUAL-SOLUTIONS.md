@@ -116,3 +116,7 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - **m664:** [Project reconstruction](../solved/m664/README.md) using the auxiliary continuum of [Illanes 2017](https://doi.org/10.4064/fm315-10-2016), Lemma 2.3 and Corollary 4.2 (published negative answer).
 
 - [m829](../solved/m829/README.md): the earlier project manuscript is reconstructed with an audited marginal kernel. An independent online negative answer is recorded at [Topology by Example, TbeOp3077](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp3077.html); its full proof was not retrieved in this round, so no identity of constructions or historical priority is claimed.
+
+## Dyadic covering antecedents
+
+[m1225, m1228, m1232](../solved/derived/DyadicSensitivity/README.md) explicitly credit Junnila's 2026 theorem and the 1997 negative compact example of Dow–Junnila–Pelant. The full 2026 paper has not been compared; this records the antecedents, not a claim that the exact three conclusions were first published there.

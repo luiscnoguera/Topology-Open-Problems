@@ -269,3 +269,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 - [m826](OpenGermRecovery/M826-ALEXANDROV.md): exact classification when both spaces are Alexandrov (arbitrary branching), but arbitrary source remains unresolved.
 
 - m1229/m1203/m1204: [closed-image recovery](https://github.com/luiscnoguera/Topology-Open-Problems/blob/9d280620b1cbca2bbe8fc75427c8e4b7c3719b51/research/FiniteCoefficientRecovery/CLOSED-IMAGE-RECOVERY.md), written partial results and exact bounded-layer reduction. m1225/m1232: [new written dyadic sensitivity candidates](https://github.com/luiscnoguera/Topology-Open-Problems/blob/2df8461974fcb954308039deaf30c9b408e74540/research/FiniteCoefficientRecovery/DYADIC-SENSITIVITY.md), not counted pending dedicated audit and scope review.
+
+## Dyadic sensitivity: updated status
+
+m1225, m1228, m1232 are now [integrated with scoped audit](../solved/derived/DyadicSensitivity/README.md); earlier candidate and restricted closed-subspace notes are superseded for these marginals. m1224, m1229 and the general product questions remain pending. The counterexample for m1228 uses the published 1997 negative compact theorem.

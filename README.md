@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 229 project resolutions, 70 external-only decisions, and 1,314 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 232 project resolutions, 70 external-only decisions, and 1,311 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -216,8 +216,11 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1216](solved/m1216/README.md) — Ch. 55 Problem 1 | Negative: metacompact Cp([0,omega1]) is not Lindelof. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1218](solved/m1218/README.md) — Ch. 55 Problem 3 | Negative: the same function space is not realcompact, via countable-coordinate dependence. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1219](solved/m1219/README.md) — Ch. 55 Problem 4 | Negative: metacompact Cp([0,omega1]) with domain of uncountable tightness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
+| [m1225](solved/m1225/README.md) — Ch. 55 Problem 10 | Affirmative in ZFC: every Tychonoff space embeds in a dyadic cube whose Cp is metacompact. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
 | [m1226](solved/m1226/README.md) — Ch. 55 Problem 11 | Negative even for a compact domain: ordinal Cp is metacompact, not Lindelof. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1227](solved/m1227/README.md) — Ch. 55 Problem 12 | Negative even for a compact domain: the ordinal has uncountable tightness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
+| [m1228](solved/m1228/README.md) — Ch. 55 Problem 13 | Negative in ZFC: a dyadic cube contains a closed copy of beta(omega_1 discrete), whose Cp is not metacompact by Dow–Junnila–Pelant (1997). [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
+| [m1232](solved/m1232/README.md) — Ch. 55 Problem 17 | Negative in ZFC: the nonmetrizable Cantor cube 2^omega_1 has metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
 | [m1233](solved/m1233/README.md) — Ch. 55 Problem 18 | Affirmative: finite endpoint recovery upgrades sigma-metacompactness of Cp([0,omega1]) to metacompactness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1234](solved/m1234/README.md) — Ch. 55 Problem 19 | Affirmative: dense hereditarily metacompact rational coefficient span for every compact ordinal interval; TBE-OP-2719 credited. [Lean rank audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580). |
 | [m1235](solved/m1235/README.md) — Ch. 55 Problem 20 | Affirmative: the ordinal embeds by identity into a space with metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |

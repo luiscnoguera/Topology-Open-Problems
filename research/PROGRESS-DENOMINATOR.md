@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 229 |
+| Project, including credited transfers and derived answers | 232 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,314
+| Not yet classified as resolved here | 1,311
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -145,3 +145,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 39: [m830](../solved/m830/README.md), [m832](../solved/m832/README.md), [m833](../solved/m833/README.md); audited germ/threshold and weighted joint recovery. m826 remains partial. Ledger: 227 project + 70 external-only = 297 distinct; 1,316 pending.
 
 - Chapter 53: m1201/m1202 credited intrinsic linear sequential-layer answers; [audit 49416615122](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). Totals 229 project + 70 external; 1314 retained.
+
+- Chapter 55: three dyadic answers m1225, m1228, m1232; [audit 49417063475](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475). Totals 232 project + 70 external; 1311 retained.

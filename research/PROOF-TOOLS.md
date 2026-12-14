@@ -63,3 +63,7 @@ A finite family of small-oscillation intervals controls pointwise tests at their
 ## Compact sequential dual layers
 
 Finite linear observations recover continuous dual forms as finite evaluation combinations. Compact sequential products and closed images yield compact layers; the embedded evaluation copy recovers the reverse implication. [Shared m1201/m1202 proof](../solved/derived/SequentialLayerRecovery/README.md); [four-declaration sequential-space audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122).
+
+## Finite sensitivity and projection recovery
+
+At a positive threshold, the sensitive coordinates of a continuous scalar function on a Cantor cube are finite. Grouping rational finite approximations by countable labels and sensitive supports gives sigma-point-finite covers. Finite coordinate projections preserve every equality observation of the reference function; compact cluster recovery and rank shrinking upgrade to metacompactness. Quotient pullback transfers to dyadic compacta. [Three written answers](../solved/derived/DyadicSensitivity/README.md), [six-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475).

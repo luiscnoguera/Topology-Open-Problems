@@ -1,3 +1,7 @@
+## 2026-12-14 — Dyadic sensitivity recovery (m1225, m1228, m1232)
+
+Three exact answers using the shared dyadic metacompactness theorem, [written proof](solved/derived/DyadicSensitivity/README.md), [six-declaration audit 49417063475](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475). Junnila (2026) credited for hereditary sigma-metacompactness; Dow–Junnila–Pelant (1997) credited for the negative compact input to m1228. No priority or end-to-end Lean claim. No duplicate marginal counts.
+
 ## 2026-12-14 — Sequential compact layer recovery (m1201, m1202)
 
 Two credited answers to the linear variants of Ch.53 Problem 9. [Shared proof](solved/derived/SequentialLayerRecovery/README.md), [audit 49416615122](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). Tkachuk (1985) credited; the continuous-dual interpretation of intrinsic is explicit. m1200 remains pending. The four sequential-space lemmas are audited; the full topology is written.
