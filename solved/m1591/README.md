@@ -1,5 +1,7 @@
 # m1591 — open finite-to-one images of aleph-zero spaces
 
+**[Watch the visual proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/b9e0dc8a5115b266a717d39c4f5fffc14cee1951/media/proof-series/m1591-visual-proof.mp4)** (51 s, English).
+
 **Negative answer in ZFC; no priority claim.** Written proof and five Lean-audited kernel declarations. Book draft Chapter 68, Question 11, p.728, marginal 1591 ([page 738 of PDF](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=738)): is the regular image of an aleph-zero space under an open compact map an aleph-zero space? Here compact map means compact point-inverses, not perfect or compact-covering. The exact draft text was retrieved; rendering of this page returned an error. Both source and target below are zero-dimensional regular Hausdorff and countable. The map is continuous, open, onto, finite-to-one. This refutes the actual conclusion, not merely the compact-lifting route.
 
 Base main 84666bb8f8468aa338eedf64acd213a057c42e74. P25 paused. Reuse the compact-witness exclusion technique from [P1012](../../solved/P1012/README.md) (CompactApprox.step_compact_tests and weakAC_iff_compact_closed_tests: compact tests are the relevant witnesses, not arbitrary countable sets). The actual closed-selector exclusion is a new specialization, not an application of the ordinal counterexample as if it were an open map.
