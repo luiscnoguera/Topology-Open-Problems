@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 127 project resolutions, 70 external-only decisions, and 1,416 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 130 project resolutions, 70 external-only decisions, and 1,413 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -102,6 +102,9 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1057](solved/m1057/README.md) | Ch. 46 Q4. Negative in ZFC: a large multiple of a Penrose Kronecker factor plus a circle map representing a non-eigenfunction cohomology class gives a torus bundle not homotopic to any Kronecker factor. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m1058](solved/m1058/README.md) | Ch. 46 Q5. Negative in ZFC: the same Penrose torus bundle has totally disconnected fibers and the original tiling flow has pure point discrete spectrum. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m1059](solved/m1059/README.md) | Ch. 46 Q6. Negative in ZFC: a marked-block deformation destroys proximality via half-phase drift, even after independent shifts of representatives. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written counterexample. |
+| [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |
+| [m1066](solved/m1066/README.md) | Ch. 46 Q13. Integer near-return criterion for topological weak mixing without FLC. |
+| [m1069](solved/m1069/README.md) | Ch. 46 Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation. |
 | [m1060](solved/m1060/README.md) | Ch. 46 Q7. Affirmative in ZFC for changes of the two prototile lengths: all Sturmian tiling flows of the same irrational slope are linearly equivalent, by continuous real-intercept recovery and an explicit suspension conjugacy. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210839124). |
 | [m1063](solved/m1063/README.md) | Ch. 46 Q10. Negative in ZFC: every Sturmian tiling flow has a nonconstant continuous circle eigenfunction, via conjugacy to a constant-roof suspension. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210839124). |
 | [m1155](solved/m1155/README.md) | Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets. |

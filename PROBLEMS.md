@@ -763,3 +763,11 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 
 - [m1055](solved/m1055/README.md) (Q2, draft p. 462): affirmative. Kalugin (2005) proves stabilization of the Penrose hull in the homotopy category; Clark–Hunton (2012), Definition 2.4 and Remark 5.3, explicitly identify finite polyhedral shape. Literature-only; no project novelty or Lean claim.
 - [m1059](solved/m1059/README.md) (Q6, draft p. 463): negative in ZFC, for the book's arbitrary one-dimensional orbit-closure tiling spaces. Prescribed half-phase drift destroys proximality even allowing independent shifts of representatives. Reuses m1060 intercept recovery, with the Sturmian and suspension antecedents credited. Complete written geometric counterexample; [four Lean-audited declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465), including independent detector replay. No assertion for minimal tiling hulls or historical priority.
+
+## Chapter 46 · Return tests and quiver algebra
+
+- [m1061](solved/m1061/README.md) Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales.
+- [m1066](solved/m1066/README.md) Q13. Integer near-return criterion for topological weak mixing without FLC.
+- [m1069](solved/m1069/README.md) Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation.
+
+[Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49216717181) at b739d5b2766f9a38c411aa1d8172a6b7ac6ab282. Written proofs with Lean cores only. [Pisot scope check](research/ReturnTests/Pisot.md) remains uncounted.

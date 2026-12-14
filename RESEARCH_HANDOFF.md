@@ -993,3 +993,11 @@ From f1584a17f742da29b39abe6a7feb6183e58e6d1b. [Evidence and limits](research/Co
 ## Chapter 52 · Operators on C(K)
 
 Literature decisions [m1162](solved/m1162/README.md), [m1163](solved/m1163/README.md), [m1164](solved/m1164/README.md). [m1168](solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
+
+## Chapter 46 · Return tests and quiver algebra
+
+- [m1061](solved/m1061/README.md) Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales.
+- [m1066](solved/m1066/README.md) Q13. Integer near-return criterion for topological weak mixing without FLC.
+- [m1069](solved/m1069/README.md) Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation.
+
+[Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49216717181) at b739d5b2766f9a38c411aa1d8172a6b7ac6ab282. Written proofs with Lean cores only. [Pisot scope check](research/ReturnTests/Pisot.md) remains uncounted.
