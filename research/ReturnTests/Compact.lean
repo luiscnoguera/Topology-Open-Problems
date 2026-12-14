@@ -12,3 +12,20 @@ theorem recoverParameter {X : Type*} [MetricSpace X] {K : Set X}
   exact ht (φ n) i (hn.trans (hφ.id_le n))
 
 #print axioms recoverParameter
+
+-- The coefficient in degree q of a twisted commutation relation.
+theorem detectPhase {X G : Type*} [AddCommGroup G] (act : G → X → X)
+    (f : X → ℂ) (χ : G → ℂ) :
+    (∀ q : G, ∀ g : G, ∀ x : X,
+      (if g - q = 0 then f (act q x) else 0) =
+      χ q * (if g = q then f x else 0)) ↔
+    ∀ q x, f (act q x) = χ q * f x := by
+  constructor
+  · intro h q x
+    simpa using h q q x
+  · intro h q g x
+    by_cases e : g = q
+    · simp [e, h]
+    · simp [sub_eq_zero, e]
+
+#print axioms detectPhase
