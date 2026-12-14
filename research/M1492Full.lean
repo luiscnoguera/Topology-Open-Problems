@@ -35,8 +35,7 @@ theorem closed_range_of_test {X : Type*} (T : X → X) (u : ℕ → X → I)
     IsClosed (range (orbit T u)) := by
   classical
   apply isSeqClosed_iff_isClosed.mp
-  intro a ha
-  obtain ⟨s, hs, ht⟩ := ha
+  intro s a hs ht
   choose x hx using hs
   have heq : (fun k => orbit T u (x k)) = s := funext hx
   apply h x a
