@@ -277,3 +277,7 @@ m1225, m1228, m1232 are now [integrated with scoped audit](../solved/derived/Dya
 ## Chapter 39 closure
 
 [m826](../solved/m826/README.md) now has an unrestricted target-only characterization using a single canonical forest and a set-sized fixed-point test. This supersedes the earlier restricted Alexandrov and finite-target classification notes as the main answer; they remain historical special cases. m821–m834 are all recorded. No claim of complete literature priority or end-to-end formalization.
+
+## Chapter 55 remaining scope
+
+m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restricted bounded-layer notes. [Weighted iteration and interior recovery](https://github.com/luiscnoguera/Topology-Open-Problems/blob/0fec2069284525e8a7e10d76d971defee2df19fe/research/FiniteCoefficientRecovery/ITERATION-AND-ADDITIVITY.md) gives closed labelled finite-power embeddings into double Cp and the Baire-domain closed-additivity reduction, not answers to the eight remaining questions.

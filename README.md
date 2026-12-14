@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 233 project resolutions, 70 external-only decisions, and 1,310 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 234 project resolutions, 70 external-only decisions, and 1,309 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -221,6 +221,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1226](solved/m1226/README.md) — Ch. 55 Problem 11 | Negative even for a compact domain: ordinal Cp is metacompact, not Lindelof. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1227](solved/m1227/README.md) — Ch. 55 Problem 12 | Negative even for a compact domain: the ordinal has uncountable tightness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1228](solved/m1228/README.md) — Ch. 55 Problem 13 | Negative in ZFC: a dyadic cube contains a closed copy of beta(omega_1 discrete), whose Cp is not metacompact by Dow–Junnila–Pelant (1997). [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
+| [m1229](solved/m1229/README.md) — Ch. 55 Problem 14 | Affirmative for compact and even pseudocompact domains via classical F_sigma heredity. [Lean cover audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166); function-space application written. |
 | [m1232](solved/m1232/README.md) — Ch. 55 Problem 17 | Negative in ZFC: the nonmetrizable Cantor cube 2^omega_1 has metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
 | [m1233](solved/m1233/README.md) — Ch. 55 Problem 18 | Affirmative: finite endpoint recovery upgrades sigma-metacompactness of Cp([0,omega1]) to metacompactness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1234](solved/m1234/README.md) — Ch. 55 Problem 19 | Affirmative: dense hereditarily metacompact rational coefficient span for every compact ordinal interval; TBE-OP-2719 credited. [Lean rank audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580). |

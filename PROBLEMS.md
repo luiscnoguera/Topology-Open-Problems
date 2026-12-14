@@ -924,3 +924,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m774](solved/m774/README.md) Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes.
 
 [Shared proof](research/FiniteTables/README.md) · [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49218596440) at d6ba82d6ed52d22dc3150ce1a7bd59e6fb7035c8. These results use written topology. See each file for exact scope.
+
+## 2026-12-14 — m1229
+
+[Complete affirmative answer](solved/m1229/README.md) via classical F_sigma heredity, with [audit 49419965166](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166). The function-space step extends to pseudocompact domains. Eight remaining Chapter 55 items are not closed. [Weighted iteration and interior reductions](https://github.com/luiscnoguera/Topology-Open-Problems/blob/0fec2069284525e8a7e10d76d971defee2df19fe/research/FiniteCoefficientRecovery/ITERATION-AND-ADDITIVITY.md) are written partial results.

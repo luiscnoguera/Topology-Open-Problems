@@ -135,3 +135,7 @@ Janelidze–Sobral, [Finite preorders and topological descent II](https://rmi.ts
 ## Canonical finite-convergence forest
 
 Clementino–Hofmann, [Triquotient maps via ultrafilter convergence](https://sweet.ua.pt/dirk/artigos/2002/triquotient.pdf), Section 4 and Theorem 6.4 (triquotient/Omega equivalence), and Michael's open assignment are inputs to [m826](solved/m826/README.md). The project's contribution is the canonical fan forest, its open functorial comparison, and the target-only deletion criterion. The target-cardinal cutoff in the published tower theorem is not used. No historical priority claim.
+
+### F_sigma recovery
+
+P. Howard, K. Keremedis, J. E. Rubin and H. Rubin, *Disjoint unions of topological spaces and choice*, Theorem 3: classical F_sigma heredity of metacompactness. [m1229](solved/m1229/README.md) reconstructs the cover argument and applies it to bounded function spaces.

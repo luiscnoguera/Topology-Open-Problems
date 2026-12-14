@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,310 numbered items retained out of 1,613**. Removed 233 recorded project items and 70 recorded externally answered items without double counting.
+**1,309 numbered items retained out of 1,613**. Removed 234 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -68,7 +68,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [52. The interplay between compact spaces and the Banach spaces of their continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=575) | 15 | m1146–m1151, m1156–m1158, m1165–m1167, m1169–m1171 |
 | [53. Tightness and t-equivalence](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=589) | 29 | m1172–m1197, m1200, m1203–m1204 |
 | [54. Topological problems in nonlinear and functional analysis](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=593) | 11 | m1205–m1215 |
-| [55. Twenty questions on metacompactness in function spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=601) | 9 | m1217, m1220–m1224, m1229–m1231 |
+| [55. Twenty questions on metacompactness in function spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=601) | 8 | m1217, m1220–m1224, m1230–m1231 |
 | [56. Open problems in infinite-dimensional topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=607) | 79 | m1236–m1314 |
 | [57. Classical dimension theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=631) | 25 | m1315–m1339 |
 | [58. Questions on weakly infinite-dimensional spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=643) | 35 | m1340–m1374 |

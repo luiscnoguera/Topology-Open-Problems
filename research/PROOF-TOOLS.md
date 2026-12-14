@@ -71,3 +71,7 @@ At a positive threshold, the sensitive coordinates of a continuous scalar functi
 ## Canonical finite-convergence forest and negative certificates
 
 [Universal forest](../solved/m826/README.md): realize each finite joint convergence witness by adjoining a root to a disjoint sum of its child witnesses, with an ultrafilter-large root trace. Every omega-surjection induces an open surjection of these forests. The desired target property reduces to the deletion fixed point of one explicitly constructed forest. No transfinite convergence tower is needed. [Intermediate negative profiles](../solved/derived/NegativeProfile/M826.md) encode omitted witnesses by lower-rank exclusions. [Kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765).
+
+## Closed-layer F_sigma recovery
+
+For increasing closed layers F_n covering A, refine the ambient cover augmented by the complement of F_(n+1), then cut the refinement by the complement of F_n. Every point is retained at its first layer and excluded from all later stages. [m1229](../solved/m1229/README.md), [actual topological cover lemma audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166).
