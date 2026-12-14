@@ -1,0 +1,12 @@
+# Common lemma queue — Luis Noguera research program
+
+Base main c8248c347d3dc2232dfb1718294af45442b6bc24. Separate research branch; no changes to main, resolution ledger or counters. The complete ledger and current remaining.tsv were compared: 219 unique resolved, 1394 unique remaining, disjoint; total 1613. Pending means not recorded resolved, not a literature claim. Edition used: August 2006 complete prepublication, 760 PDF pages; final printed numbering not fully checked. Batch 001 read draft pages 13–15 and 19–22 (one based; draft printed pp.3–5 and 9–12). 24 marginal locators visually checked; depth of prior research varies. 4 written positive reductions, 16 pistes, 4 without bridge; 0 ready to assemble, 0 multi-lemma, 1370 not read in this queue. No formal certificate claimed yet. No prior 19 entries revisited.
+
+## Master map
+- [CL-001](CL-001.md): bounded rank ideal + simultaneous cofinal selectors under cardinal gap -> m43,m44,m45,m46; four unique potential positive consistency answers, none counted resolved. B+ regularity is mandatory. Relative consistency, not unconditional claim in every gap model.
+- m1 -> m2 is a literature-assisted conditional lead (Shi extension), not a distinct candidate lemma; consistency scope not checked fully.
+- No other shared lemma accepted in batch 001. Individual notes in [batch-001.tsv](batch-001.tsv).
+- Detector probes: [weaker rank diagnostic](ProbeRank.lean), [regular rank diagnostic](ProbeRankRegular.lean), [residual bound](ProbeAssembly.lean). Detector pin 16f177aeb6c95e46960547de080a3ec3c0bcb098. [First run](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49220605088). Exact consistency theorem is not formalized by a local in-model diagnostic. Do not use abstention as proof of independence, or term-awaiting-replay as certified. Actual results to be logged from run artifacts. Detector not available in local container (no Lean/Lake and no network git); GitHub workflow added only on this branch.
+
+## Resume
+First collect and inspect both detector runs, including raw frontier and independent replays. Continue with m68 (ch.3) then m83–m99 and m102–m107 (ch.4), 24 unique entries in next batch. Read actual PDF pages 29, 35–40 and any subsequent pages needed. Verify each current ledger membership again if rebasing. Do not mark unread as examined; no change to problem status. The work queue tracks numbered entries; unnumbered supplement remains unexamined.
