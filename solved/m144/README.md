@@ -1,5 +1,7 @@
 # m144 — upward absoluteness of compact LΣ(<ω)
 
+[Watch the visual proof: Finite cores under forcing](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ba4c4a7435a142899a706da4aac1fd4ca6d93150/media/proof-series/m144-visual-proof.mp4)
+
 Status: affirmative in ZFC, complete written project proof with two independently audited Lean kernels and one independently replayed focused detector term. Draft p.49 Q16 (printed problem 147). The convention is precisely the upward absoluteness of Theorem 5.6 in Kubiś–Okunev–Szeptycki, On some classes of Lindelöf Σ-spaces (2006), arXiv:math/0511606. We do not assume KLΣ(<ω) or uniform finite rank, and do not claim downward reflection for arbitrary new presentations.
 
 ## 1. Closed-core characterization (reuse m1590)
