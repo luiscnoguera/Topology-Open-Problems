@@ -1,0 +1,45 @@
+name: m60 Isbell proof audit Lean audit
+on:
+  push:
+    branches: [research-m60-isbell-proof-audit-20261213]
+    paths:
+      - 'research/M60IsbellAudit.lean'
+      - '.github/workflows/m60-isbell-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+      - name: Compile and audit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          lake env lean -DwarningAsError=true research/M60IsbellAudit.lean | tee audit.log
+          python3 - <<'PY'
+          import re
+          s = open("audit.log").read()
+          names = ["finite_obstruction","spike_tendsto","spike_inf","inf_not_continuous"]
+          for name in names:
+              m = re.search(r"'M60Audit\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              if f"'M60Audit.{name}' does not depend on any axioms" in s:
+                  continue
+              if not m:
+                  raise SystemExit("Missing axiom report: "+name)
+              axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              if not axioms <= {"propext","Classical.choice","Quot.sound"}:
+                  raise SystemExit("Unexpected axioms: "+str(axioms))
+          print("Four expected declarations audited")
+          PY
