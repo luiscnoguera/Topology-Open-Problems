@@ -34,7 +34,7 @@ jobs:
           python3 - <<'PY'
           import re
           log=open('/tmp/point-axioms.txt').read()
-          for name in ['separatedObservation','retractImageFix','commutationLimit']:
+          for name in ['separatedObservation','retractImageFix','commutationLimit','prefixCopiesMeet']:
               m=re.search("'"+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
               assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},name
           PY

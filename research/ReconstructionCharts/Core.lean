@@ -25,18 +25,26 @@ theorem retractImageFix {A B : Type*} (i : A → B) (r : B → A)
   · intro hx
     exact ⟨i x, ⟨x, hx, rfl⟩, h x⟩
 
-theorem commutationLimit {A : Type*} [TopologicalSpace A] [T2Space A]
+theorem commutationLimit {A : Type*} [MetricSpace A]
     (f g : A → A) (hf : Continuous f) (u : ℕ → A → A) (h : A → A)
     (ht : ∀ x, Tendsto (fun n => u n x) atTop (𝓝 (h x)))
-    (he : ∀ x, ∀ᶠ n in atTop, f (u n x) = u n (g x)) :
+    (he : ∀ x, Tendsto (fun n => dist (f (u n x)) (u n (g x))) atTop (𝓝 0)) :
     ∀ x, f (h x) = h (g x) := by
   intro x
   have h1 : Tendsto (fun n => f (u n x)) atTop (𝓝 (f (h x))) :=
     hf.continuousAt.tendsto.comp (ht x)
-  have h2 : Tendsto (fun n => f (u n x)) atTop (𝓝 (h (g x))) :=
-    (ht (g x)).congr' (he x).symm
-  exact tendsto_nhds_unique h1 h2
+  have hd : Tendsto (fun n => dist (f (u n x)) (u n (g x))) atTop
+      (𝓝 (dist (f (h x)) (h (g x)))) := h1.dist (ht (g x))
+  exact dist_eq_zero.mp (tendsto_nhds_unique hd (he x))
+
+theorem prefixCopiesMeet {A B : Type*} (g0 g1 : A → A) (head : B → A)
+    (t : B) (h : g0 (head t) = g1 (head t)) :
+    (Set.range (fun z : B => (g0 (head z), z)) ∩
+      Set.range (fun z : B => (g1 (head z), z))).Nonempty := by
+  refine ⟨(g0 (head t), t), ⟨⟨t, rfl⟩, ⟨t, ?_⟩⟩⟩
+  exact congrArg (fun a => (a, t)) h.symm
 
 #print axioms separatedObservation
 #print axioms retractImageFix
 #print axioms commutationLimit
+#print axioms prefixCopiesMeet
