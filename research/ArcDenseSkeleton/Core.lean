@@ -12,7 +12,7 @@ theorem twoCutCollapse {X : Type*} [MetricSpace X] (A : X → X → Set X)
     (Metric.tendsto_nhds.mp hu) _ (by linarith)
   have hv' : ∀ᶠ n in atTop, dist (v n) p < δ / 2 :=
     (Metric.tendsto_nhds.mp hv) _ (by linarith)
-  have hbad : ∀ᶠ n in atTop, False := by
+  have hbad : ∀ᶠ _n in (atTop : Filter ℕ), False := by
     filter_upwards [hu', hv', hm] with n h1 h2 h3
     have htri := dist_triangle (u n) p (v n)
     rw [dist_comm p (v n)] at htri
