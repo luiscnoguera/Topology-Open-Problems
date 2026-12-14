@@ -1,0 +1,11 @@
+# Obstruction: convergence lifting need not be effective descent in PrTop
+
+Let Y be an infinite set with the indiscrete pretopology (all ultrafilters converge to every point). For every y in Y and b in beta Y form a disjoint block of X consisting of a discrete copy of Y and one extra point r_(y,b). Label each copy point by its Y-coordinate, and label the root by y. Let f:X->Y be the labeling map.
+
+At each copy point give X only the principal convergence. At root r_(y,b) prescribe exactly two convergent ultrafilters: the principal at the root and the pushforward of b along the inclusion of that block's Y-copy into X. Both convergence sets are finite closed subsets of the Stone space beta X containing their principal. Thus X is a pretopological space; no idempotence of its closure is required. The map is continuous to the indiscrete target.
+
+At any y the sets E_x for x in f^{-1}(y) include {principal y,b} for every b in beta Y; the other E_x are singletons. Consequently the lifting condition A of README.md holds for every y. But in beta Y take D equal to the set of all principal ultrafilters. It is dense and proper (Y infinite, ZFC), so not closed. Every D intersect E_x is finite and therefore closed. The gluing criterion fails already on g=id_Y. Hence f is not effective descent. This proves that the closure-gluing requirement cannot simply be dropped.
+
+One can see the actual non-effective datum without the general theorem: over the underlying set Z=Y, at each z use K_z=D (all principal ultrafilters). On P=X x_Y Y (underlying X), allow at x precisely those ultrafilters converging at x in X with principal image in Y. This is a closed convergence set since its allowed image subset of E_x is finite. The set action is continuous by preservation of the principal-image condition, and the datum is effective in PsTop. It cannot descend to PrTop, since any descended pretopology would have exactly D as its convergence set at each z by lifting all target convergences. D is not closed.
+
+The obstruction uses no countability/separation assumptions; Y may be countably infinite. It is a written argument, not a formally compiled counterexample.

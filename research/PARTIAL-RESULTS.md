@@ -243,3 +243,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 - m826: [exact finite-target classification](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3535b4acd9cc38fa41d27c321ae9be9b5356c4cf/research/CutCapture/FINITE-TARGETS.md) (finite target T0 iff all omega-surjections are triquotient), [unbounded-chain obstruction](https://github.com/luiscnoguera/Topology-Open-Problems/blob/3535b4acd9cc38fa41d27c321ae9be9b5356c4cf/research/CutCapture/README.md); unrestricted classification remains open.
 - m827: [negative answer in ZFC](../solved/m827/README.md); supersedes the earlier sufficient condition.
 - m829: [negative answer with audited recovery kernel](../solved/m829/README.md); supersedes the earlier unpromoted manuscript.
+
+### Further Chapter 39 transfers
+
+- m821 and m831 have now been answered; see the [finite factor obstruction](../solved/m821/README.md) and [Stone descent criterion](../solved/m831/README.md). m826, m830 and m832–m834 remain pending; no new claim for them.

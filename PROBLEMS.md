@@ -1,3 +1,10 @@
+## 2026-12-14 — Finite factor obstruction and Stone descent (m821, m831)
+
+- [m821](solved/m821/README.md): Negative in ZFC: a seven-point triquotient map onto five points has no nontrivial elementary first factor, even under continuous transfinite inverse-limit composition. Direct finite incidence proof, with the earlier chain criterion credited.
+- [m831](solved/m831/README.md): Exact PrTop effective-descent criterion by closed-slice gluing on one fixed Stone space, with a counterexample to lifting alone. Both implications and bounded test-set reduction written; lifting alone fails on an explicit pretopological example.
+
+[Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654) at 0e4d296b: 11 printed declarations compiled with standard axioms only. The topological, categorical, and Stone compactness bridges are written, not end-to-end Lean formalization. m826, m830 and m832–m834 remain unclassified. Ledger: 215 project, 70 external-only, 285 distinct, 1,328 remaining.
+
 ## 2026-12-14 — Binary cuts and joint-witness recovery (m824, m827–m829)
 
 - [m824](solved/m824/README.md): Intrinsic cut-closure criterion for domains where discrete fibrations are local homeomorphisms.
