@@ -1,0 +1,1095 @@
+{
+  "allowed_slot_sorts": [
+    "closed_policy",
+    "block_kind",
+    "goal",
+    "scope"
+  ],
+  "seeds": [
+    {
+      "id": "m709",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    },
+    {
+      "id": "m722",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    },
+    {
+      "id": "m756",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "cyclic_inverse_limit"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ]
+    },
+    {
+      "id": "m758",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "finite_graph"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ]
+    },
+    {
+      "id": "m704",
+      "term": [
+        "proof",
+        "skeleton_recovery",
+        [
+          "object",
+          "marked_arc_incidence"
+        ],
+        [
+          "preserved",
+          "branch_and_edge_incidence"
+        ],
+        [
+          "control",
+          "finite_incidence_and_null_arms"
+        ],
+        [
+          "reconstruct",
+          "extend_piecewise",
+          [
+            "goal",
+            "homeomorphism_type"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m705",
+      "term": [
+        "proof",
+        "skeleton_recovery",
+        [
+          "object",
+          "marked_arc_incidence"
+        ],
+        [
+          "preserved",
+          "branch_and_edge_incidence"
+        ],
+        [
+          "control",
+          "finite_incidence_and_null_arms"
+        ],
+        [
+          "reconstruct",
+          "extend_piecewise",
+          [
+            "goal",
+            "homeomorphism_type"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m691",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "local_marked_cell"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "m692",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "global_self_embedding"
+          ]
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "m559",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Disk-like continuum",
+      "direction": "equivalent counterexample test",
+      "obligation": "Realize or rule out tables with one positive terminal displacement margin at arbitrarily fine scales for a disk-like continuum.",
+      "control": false
+    },
+    {
+      "id": "m560",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Hereditarily decomposable continuum containing no simple closed curve",
+      "direction": "equivalent counterexample test",
+      "obligation": "Same terminal test as m559; realize or exclude it for this different class.",
+      "control": false
+    },
+    {
+      "id": "m621",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier F_2(X); target the embedded copy of X consisting of sets containing p; require X noncontractible",
+      "direction": "sufficient counterexample route",
+      "obligation": "Obtain the stationary deformation while X is noncontractible. Audit the existing fixed-product interpolation on the circle.",
+      "control": false
+    },
+    {
+      "id": "m714",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "A dendroid with a Q-point",
+      "direction": "equivalent counterexample test",
+      "obligation": "Build a dendroid with a Q-point that passes the contraction test, or show the Q-point excludes a common-control schedule. Use the book's definition of a Q-point.",
+      "control": false
+    },
+    {
+      "id": "m715",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Pointwise smooth dendroid; quantify over each nonempty subcontinuum before choosing the modulus",
+      "direction": "equivalent affirmative criterion",
+      "obligation": "Derive the contraction schedule from pointwise smoothness on every subcontinuum, or exhibit a pointwise smooth dendroid with a subcontinuum failing it.",
+      "control": false
+    },
+    {
+      "id": "m802",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier C(X) for a homogeneous metric continuum; target the family of ample subcontinua",
+      "direction": "sufficient affirmative route",
+      "obligation": "First verify the target is closed for this encoding; then obtain the stationary deformation. Audit continuity of the moving Whitney minimum and the expansion in the existing route.",
+      "control": false
+    },
+    {
+      "id": "m716",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "All nonempty subcontinua of a dendroid",
+      "direction": "known criterion",
+      "obligation": "Use per-subcontinuum common control and the sampling lemma, not a modulus uniform over all subcontinua.",
+      "control": true
+    },
+    {
+      "id": "m678",
+      "term": [
+        "proof",
+        "recover_shape_retract"
+      ],
+      "wrapper": "Hereditarily indecomposable continuum",
+      "direction": "negative routing control",
+      "obligation": "The problem requests shape/ordinary retracts, not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m688",
+      "term": [
+        "proof",
+        "recover_epsilon_retract"
+      ],
+      "wrapper": "Dendroid and epsilon",
+      "direction": "negative routing control",
+      "obligation": "An epsilon-retraction is not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m776",
+      "term": [
+        "proof",
+        "recover_sphere_recognition"
+      ],
+      "wrapper": "Continuum",
+      "direction": "negative routing control",
+      "obligation": "Recognition of a sphere is not this finite homotopy criterion.",
+      "control": false
+    },
+    {
+      "id": "m755",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "arc_like_inverse_limit"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Indecomposable arc-like half-homogeneous continuum",
+      "direction": "conditional structural transfer",
+      "obligation": "Construct compatible automorphisms transitive within each intrinsic stratum; cyclic rotations are unavailable.",
+      "control": false
+    },
+    {
+      "id": "m757",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hereditarily_locally_connected"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "HLC half-homogeneous nonfinite graph",
+      "direction": "conditional structural transfer",
+      "obligation": "Construct a valid HLC carrier and both orbit proofs; pseudo-arc fibres do not qualify.",
+      "control": false
+    },
+    {
+      "id": "m752",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "ray_remainder"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Ray compactification with circle remainder and reversal points",
+      "direction": "conditional structural transfer",
+      "obligation": "Control reversals and extend required symmetries; a solenoid rotation is not a ray reversal.",
+      "control": false
+    },
+    {
+      "id": "m765",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m766",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m767",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m768",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m769",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m770",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m772",
+      "term": [
+        "proof",
+        "orbit_recovery",
+        [
+          "object",
+          "marked_blocks",
+          [
+            "block_kind",
+            "hyperspace"
+          ]
+        ],
+        [
+          "preserved",
+          "intrinsic_strata"
+        ],
+        [
+          "control",
+          "compatible_piece_maps_and_inverse"
+        ],
+        [
+          "reconstruct",
+          "separation_and_transitivity"
+        ]
+      ],
+      "wrapper": "Hyperspace homogeneity/orbit question; exact clause in book",
+      "direction": "conditional structural transfer",
+      "obligation": "Identify intrinsic strata of the specified hyperspace and construct transitivity in them, not just on X.",
+      "control": false
+    },
+    {
+      "id": "m702",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "global_orbit_matching"
+          ]
+        ]
+      ],
+      "wrapper": "Full m702; this route covers arc-dense branch sets only",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "Prove within-class automorphism transitivity and classify nondense branch sets separately.",
+      "control": false
+    },
+    {
+      "id": "m703",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "small_arcs_and_gap_free_image"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "finite_mark_approximation"
+          ]
+        ]
+      ],
+      "wrapper": "Full m703; dense-branch finite-mark criterion only",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "Construct approximating betweenness automorphisms for every monotone surjection and handle nondense branch sets.",
+      "control": false
+    },
+    {
+      "id": "m695",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "noninjective_maps_and_nondense_marks"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "monotone_preimage"
+          ]
+        ]
+      ],
+      "wrapper": "Monotone preimage question",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "The embedding extension requires arc-dense marks and injectivity; neither is furnished by a monotone quotient.",
+      "control": false
+    },
+    {
+      "id": "m698",
+      "term": [
+        "proof",
+        "arc_dense_extension",
+        [
+          "object",
+          "countable_arc_dense_branch_marks"
+        ],
+        [
+          "preserved",
+          "ternary_betweenness"
+        ],
+        [
+          "control",
+          "noninjective_maps_and_nondense_marks"
+        ],
+        [
+          "reconstruct",
+          "unique_homeomorphism_onto_closure",
+          [
+            "scope",
+            "monotone_preimage"
+          ]
+        ]
+      ],
+      "wrapper": "Monotone preimage characterization",
+      "direction": "conditional reduction; not a solution",
+      "obligation": "Need a different lifting construction, not extension of a prescribed gap-free injection.",
+      "control": false
+    },
+    {
+      "id": "m633",
+      "term": [
+        "proof",
+        "cofinal_hyperspace_recovery",
+        [
+          "object",
+          "pointed_stage_continua"
+        ],
+        [
+          "preserved",
+          "projected_containment_and_Hausdorff_bounds"
+        ],
+        [
+          "control",
+          "unbounded_stage_diagonal_compactness"
+        ],
+        [
+          "reconstruct",
+          "compatible_inverse_limit_witness"
+        ]
+      ],
+      "wrapper": "Ordinary compact metric inverse limit",
+      "direction": "conditional research route",
+      "obligation": "Prove the two directions of (K), especially recovery of nonliftable stage witnesses.",
+      "control": false
+    },
+    {
+      "id": "m634",
+      "term": [
+        "proof",
+        "cofinal_hyperspace_recovery",
+        [
+          "object",
+          "pointed_stage_continua"
+        ],
+        [
+          "preserved",
+          "projected_containment_and_Hausdorff_bounds"
+        ],
+        [
+          "control",
+          "unbounded_stage_diagonal_compactness"
+        ],
+        [
+          "reconstruct",
+          "compatible_inverse_limit_witness"
+        ]
+      ],
+      "wrapper": "Permutation maps",
+      "direction": "conditional research route",
+      "obligation": "Establish (K) for the full class, not just equivalence.",
+      "control": false
+    },
+    {
+      "id": "m635",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "stationary_closed_relation"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "exclude_disk"
+          ]
+        ]
+      ],
+      "wrapper": "Stationary usc interval inverse limit",
+      "direction": "conditional research route",
+      "obligation": "Use fixed-prefix tail insertion and nonseparation of disk by zero-dimensional sets.",
+      "control": false
+    },
+    {
+      "id": "m636",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "stationary_closed_relation"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "finite_block_connectedness"
+          ]
+        ]
+      ],
+      "wrapper": "Union of two continuous interval maps",
+      "direction": "conditional research route",
+      "obligation": "Identify stable state set and derive intersection-graph criterion.",
+      "control": false
+    },
+    {
+      "id": "m637",
+      "term": [
+        "proof",
+        "stationary_prefix_splice",
+        [
+          "object",
+          "finite_admissible_prefix"
+        ],
+        [
+          "preserved",
+          "adjacent_relation"
+        ],
+        [
+          "control",
+          "arbitrary_conjugacy"
+        ],
+        [
+          "reconstruct",
+          "tail_slice_homeomorphism",
+          [
+            "target",
+            "conjugacy"
+          ]
+        ]
+      ],
+      "wrapper": "Conjugacy of interval maps",
+      "direction": "conditional research route",
+      "obligation": "No stationary tail splice constructs conjugacy.",
+      "control": false
+    }
+  ]
+}

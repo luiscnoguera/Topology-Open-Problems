@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,356 numbered items retained out of 1,613**. Removed 187 recorded project items and 70 recorded externally answered items without double counting.
+**1,354 numbered items retained out of 1,613**. Removed 189 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -46,7 +46,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 23 | m508–m514, m516–m521, m523–m531, m533 |
 | [31. An update on the elusive fixed-point property](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=275) | 38 | m534–m571 |
 | [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 49 | m572–m613, m615–m620, m624 |
-| [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 22 | m625–m646 |
+| [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 20 | m625–m632, m634, m636–m646 |
 | [34. Indecomposable continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=315) | 39 | m647–m652, m654–m656, m658–m687 |
 | [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 41 | m688–m690, m695–m696, m698, m702–m703, m706–m708, m710–m715, m717–m720, m724, m727–m731, m733–m734, m737–m746, m748–m749 |
 | [36. Half-homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=347) | 14 | m752, m755, m757, m759–m762, m765–m770, m772 |

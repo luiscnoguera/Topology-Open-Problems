@@ -1,5 +1,9 @@
 # Research handoff
 
+## 2026-12-14 — Cofinal stage and stationary prefix recovery (m633, m635)
+
+[m633](solved/m633/README.md) gives an ordinary inverse-limit Kelley iff criterion, recovering a continuum from cofinal projected compact witnesses rather than assuming arbitrary stage lifts. [m635](solved/m635/README.md) reconstructs Nall's negative stationary 2-cell theorem via fixed-prefix insertion and disk-fibre separation. Distinct typed families. [Manuscript](research/PrefixRecovery/README.md), [audit 49349958564](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49349958564) at d8323192: four local Lean declarations and independent detector replay succeeded; scanner 14 tests, pinned 1,356 pending rows, 16 conditional fits, 10 typed no-fits; no automatic resolutions. m636 exact connectedness and dimension bound in research; m637 approximation/differentiability partial; m702/m703 not closed by this round. No historical priority claim. Ledger: 189 project, 70 external-only, 259 distinct, 1,354 unclassified.
+
 **Post-integration rescan:** [49341274824](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49341274824) succeeded using m691/m692 as actual resolved seeds and the 1,356-pending snapshot. New arc-dense family routes m702 and m703 conditionally, rejects m695/m698, and records no further closures. [Record and explicit obligations](research/ArcDenseSkeleton/README.md#10-rescan-after-registering-the-new-pair).
 
 ## 2026-12-14 — Arc-dense skeleton reconstruction (m691, m692; partial m703)
