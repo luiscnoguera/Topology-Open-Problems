@@ -1,26 +1,34 @@
 # Common lemma queue — Luis Noguera research program
 
-Base main c8248c347d3dc2232dfb1718294af45442b6bc24 (rechecked during batch 002). Separate research branch; no changes to main, resolution ledger or counters. 219 unique recorded resolutions, 1394 unique pending, disjoint. Pending means not recorded resolved, not literature claim. Edition: August 2006 complete prepublication (760 PDF pages); final printed numbering not fully checked. No previously resolved marginal counted again.
+**PROVISIONAL — second pass, not a final prover queue.** Base main c8248c347d3dc2232dfb1718294af45442b6bc24 (rechecked in this session). Separate branch; no changes to main, resolution ledger or counters. 219 unique recorded resolutions, 1394 unique pending, disjoint. Pending means not recorded resolved, not literature claim. Edition: August 2006 complete prepublication (760 PDF pages); printed numbering not fully checked.
 
-## Progress
-- Batch 001: [24 entries](batch-001.tsv), Ch.1–2, 4 written positive reductions, 16 pistes, 4 without bridge.
-- Batch 002: [41 entries](batch-002.tsv), Ch.3–5, 10 written positive reductions, 27 pistes, 4 without bridge. PDF pages 29, 33–42, 45–53 visually checked as needed.
-- Total: 65 numbered entries read, 14 with written single-lemma positive reductions, 43 pistes, 8 without bridge, 0 ready to assemble as complete book answers, 0 multi-lemma reductions, 1329 unread. The word reduced refers to a sufficient mathematical route with written deductions; not a proof of candidate truth, independence, minimality, or resolution. Detector probes cover the selected common mechanisms, not all 65 entries.
+## Inventory and progress
+- [Full assignment](batch-assignment.tsv): every pending marginal assigned exactly once. [36 batch boundaries and read counts](batch-schedule.tsv).
+- [001](batch-001.tsv): 24 entries, Ch.1–2. [002](batch-002.tsv): 41, Ch.3–5. [003](batch-003.tsv): 37, Ch.6–7. [004](batch-004.tsv): 40, Ch.8–9.
+- [Cross-chapter read](cross-chapter-003.tsv): 4 further entries in Ch.68, still assigned to 035.
+- Total unique read: 146 (142 sequential, 4 cross-read); unread 1248. 18 direct written single-candidate reductions, 113 pistes (including proved original-to-original transfers and conditional cases), 12 no bridge, 3 external assembly routes (m151,m172,m214). None is a newly recorded resolution. 
+- [Second pass analysis](SECOND-PASS.md): CL-002/003 shared finite capture, failure of forced fusion; CL-001 and CL-004 scope checks; Chapter 68 cross-check.
+- [Game and selection transfers](batch-004/TRANSFERS.md): m187 iff m199 on common class by cited Ch.8 results; m204–206 conditional on edition/game conventions; m213 relative CH refutation, not counted as unconditional; m214 external assembly.
+- Detector covers selected subgoals only; do not claim all 146 formally audited. 
 
-## Master map — ranked by unique potential marginal coverage
-| ID | Shared obligation | New unique marginals | Direct written positive routes |
+## Provisional coverage (not a definitive ranking)
+| ID | Shared obligation | New unique marginals | Direct written routes |
 |---|---|---|---:|
-| [CL-003](CL-003.md) | Discrete closed refinement of finite-incidence compact carriers (not required determining) | m96–m99 | 4 |
-| [CL-001](CL-001.md) | Bounded rank ideal with simultaneous cofinal selectors, B+ regularity, relative consistency under cardinal gap | m43–m46 | 4 |
+| [CL-003](CL-003.md) | Discrete closed refinement of finite-incidence compact carriers | m96–m99 | 4 |
+| [CL-001](CL-001.md) | Bounded rank ideal with simultaneous cofinal selectors, B+ regularity, relative consistency | m43–m46 | 4 |
 | [CL-002](CL-002.md) | Closed CP families capturing compact subsets inside open sets | m93–m95 | 3 |
 | [CL-004](CL-004.md) | Locally finite cozero expansions positive on partition supports | m125–m127 | 3 |
+| [CL-005](CL-005.md) | Continuous coding of unique finite carriers | m137,m138 | 2 |
+| [CL-006](CL-006.md) | Boolean algebra with countable ultrafilter quotients and large order density | m145,m146 | 2 |
 
-No overlapping marginals between these four sufficient targets; no dependency on another pending lemma identified in their written implications. CL-004 is stronger than ordinary extension: first check A=X and counterexamples; weaker reformulation may be needed. CL-002 does not imply m92 as presently formulated; sigma-HCP upgrade false in general. CL-003 excludes known false stronger determining/dominating refinement demand. Refuting any candidate does not automatically refute its target questions. CL-001 concerns consistency, not universal ZFC in every cardinal-gap model. A positive proof of each at stated scope would yield the respective book answers, subject to exact final edition and independent audit.
+No overlapping marginals. Written sufficient implications are not proofs of candidate truth or independence. None exceeds four directly covered marginals yet; keep extending and merging only when justified. CL-002/003 must remain separate until a valid common target with available hypotheses is found. CL-004 level mask equivalent to original extension is a diagnostic only, not a new ID. CL-005 triangular bound not m136's n. CL-006 is a restricted sufficient construction; a model ruling it out would retire this route, not decide original questions. CL-001 is relative consistency, not arbitrary ZFC existence. Refuting a sufficient candidate does not generally refute the book questions.
 
-## Detector and replay
+## Detector
 - Pinned detector 16f177aeb6c95e46960547de080a3ec3c0bcb098.
-- [Batch 001 journal](DETECTOR-001.md): rank probes abstained, arithmetic residualMax independently replayed; complete explicit residualBoundManual independently compiled. No book problem thereby closed.
-- [Batch 002 probe directory](batch-002/): exact CP envelope and discrete carrier goals; support expansion goal using explicit normal-cover refinement and countable partition extension hypotheses. [Run 49222428115](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49222428115), workflow commit 2599fc57fe5bb3c0f65921f5c004be32df62166b. Raw reports and successful independent replays (if any) retained as CI artifact. No formal completion of any candidate asserted.
+- [001 journal](DETECTOR-001.md): rank abstentions; local arithmetic replay and explicit manual residual checked.
+- [002 journal](batch-002/DETECTOR-002.md): corrected run 49222896026, all three valid abstentions.
+- [003 journal](batch-003/DETECTOR-003.md): run 49224652714, finite trace closedness replayed; uniform carriers, unique carrier coding and exceptional closure not certified.
+- [004 run 49225415982](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49225415982): adaptive gamma probe, in progress at inspection. No outcome asserted until log inspected.
 
 ## Resume
-Inspect detector batch 002 logs, then proceed to Chapter 6: m135–m138,m140,m145,m146 (7). Next Chapter 7: m147–m166,m168–m176,m178 (30). Then Chapters 8–9. Recheck current ledger membership if rebasing. Seek high leverage cross-chapter transfers; leave unknowns unforced. Do not prove the outstanding candidate lemmas in the screening pass. Distinguish preliminary written screening from full per-group detector audit; unnumbered supplements remain unexamined.
+Next unread batch 005: m222–m271 (40 assigned entries in chapter 9; use full assignment for exact IDs), then 006 onward. Batch 035 contains four cross-read rows; reread only as needed when reaching it. Inspect run 004 logs, preserve results. Continue cross-family search, including chapter 50 and beyond, and prioritize witness transfer over restatement. Do not freeze any ID; no definitive queue until full cross pass. Remaining 1248 numbered entries unread; all unnumbered supplements outside this inventory remain unexamined. Keep main/counter untouched.
