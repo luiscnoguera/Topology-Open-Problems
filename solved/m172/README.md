@@ -1,5 +1,7 @@
 # m172 — Countable crowded Hausdorff squares
 
+[Watch the visual proof: Rank coloring in countable Hausdorff squares](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ba4c4a7435a142899a706da4aac1fd4ca6d93150/media/proof-series/m172-visual-proof.mp4)
+
 **Answer: negative in ZFC.** Chapter 7 (Oleg Pavlov), Question 23, second clause: the draft marginal m172 corresponds to printed marginal 175 (2007, p. 55). The question asks for a countable crowded Hausdorff (or regular) isodyne space whose square is not omega-resolvable. Draft p. 55 (PDF p. 65) visually checked; final printed p. 55 checked against the extracted text. The countable regular variant is included in Hausdorff.
 
 **Credit:** Anton E. Lipin, *Resolvability in products and squares*, arXiv:2505.18704v3, 7 July 2025, Theorem 2.1, pp. 3–4 (https://arxiv.org/pdf/2505.18704). The construction of the crossing fibres and the rank argument are Lipin's. The project supplies a complete reconstruction at the exact question, makes the rank recursion explicit on the enumeration, separates the T1 clause of Q24, and provides a reusable Lean kernel for the intersection invariant and rank colouring. No priority claim.
