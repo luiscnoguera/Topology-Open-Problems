@@ -26,6 +26,9 @@ theorem finite_intersection_of_subset (a I : Set ℕ) (h : a ⊆ Iᶜ) :
     exact fun hn => h hn.1 hn.2
   rw [he]
   exact Set.finite_empty
+theorem finite_trace {a I : Set ℕ} (h : a.Finite) (hs : I ⊆ a) : I.Finite :=
+  Set.Finite.subset h hs
+#print axioms finite_trace
 #print axioms no_large_split
 #print axioms no_gamma
 #print axioms finite_intersection_of_subset
