@@ -172,3 +172,8 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ### Chapter 46 Q14–15
 
 [Pure discrete spectrum and remaining source checks](ReturnTests/Pisot.md).
+
+
+### Relative finite-table recovery (2026-12-14 research branch)
+
+[Written checkpoint](RelativeRecovery/README.md): m621 explicit circle counterexample (full written candidate, formal audit and provenance pending); m622–m623 direct literature transfers, not project claims; m802 ordinary deformation follows from AR and Kelley, stationary deformation not established; m599 conditional approximate-retraction transfer; m586 source-sign discrepancy. The relative and convex-fibre tests reuse recoverTable, recoverControl and recoverRows. No new counters or main promotion.
