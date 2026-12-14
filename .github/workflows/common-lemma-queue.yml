@@ -4,6 +4,7 @@ on:
     branches: ['research/common-lemma-queue-20261214']
     paths:
       - 'research/common-lemma-queue/Probe*.lean'
+      - 'research/common-lemma-queue/AssemblyManual.lean'
       - '.github/workflows/common-lemma-queue.yml'
 permissions:
   contents: read
@@ -60,6 +61,12 @@ jobs:
           print("Independent replay passed:",name)
           PY
           done
+      - name: Compile manual residual bridge independently
+        working-directory: detector
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/target/research/common-lemma-queue/AssemblyManual.lean" | tee "$RUNNER_TEMP/common-frontiers/AssemblyManual.txt"
+          if grep -q sorryAx "$RUNNER_TEMP/common-frontiers/AssemblyManual.txt"; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
