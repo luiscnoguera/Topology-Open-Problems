@@ -49,10 +49,10 @@ theorem square_of_joint {X : Type*} (U : Filter (X × X))
     obtain ⟨x,y,z,hxy,hyz,hxz⟩ := hn (P ∩ Q) (Filter.inter_mem hP hQ)
     have hC' : (x,y,z) ∈ C := hPC hxy.1
     have hD' : (x,y,z) ∈ D := hQD hyz.2
-    have hA' : (x,y,z) ∈ A := by rw [← hCD]; exact ⟨hC',hD'⟩
+    have hA' : (x,y,z) ∈ A := by rw [hCD]; exact ⟨hC',hD'⟩
     have hB' : (x,y,z) ∈ B := (Filter.mem_principal.mp hB) hxz
     have hE : (x,y,z) ∈ (∅ : Set (X × X × X)) := by
-      rw [← hAB]; exact ⟨hA',hB'⟩
+      rw [hAB]; exact ⟨hA',hB'⟩
     exact hE
   letI : NeBot F := hnb
   let w := Ultrafilter.of F
@@ -90,7 +90,7 @@ theorem hull_le {S : Type*} (P : Set S → Prop) (A C : Set S)
   exact Set.mem_sInter.mp hx C ⟨hC,hA⟩
 
 theorem minimal_point_hull {S : Type*} (P : Set S → Prop)
-    (D : Set S) (p : S) (hp : p ∉ D)
+    (D : Set S) (p : S) (_hp : p ∉ D)
     (hD : ∀ C, P C → D ⊆ C)
     (hclosed : ∀ A, P (hull P A)) :
     (∀ C, P C → D ⊂ C → C ⊆ hull P {p} → hull P {p} ⊆ C) ↔
