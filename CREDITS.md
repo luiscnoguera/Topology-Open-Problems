@@ -119,3 +119,7 @@ I've indexed all 189 numbered entries as of this review. I link to each proof's 
 [m1456](solved/m1456/README.md) · [m1461](solved/m1461/README.md) · [m1463](solved/m1463/README.md) · [m1464](solved/m1464/README.md) · [m1474](solved/m1474/README.md) · [m1476](solved/m1476/README.md) · [m1510](solved/m1510/README.md) · [m1511](solved/m1511/README.md) · [m1523](solved/m1523/README.md) · [m1542](solved/m1542/README.md) · [m1566](solved/m1566/README.md) · [m1567](solved/m1567/README.md)
 
 [m1583](solved/m1583/README.md) · [m1585](solved/m1585/README.md) · [m1590](solved/m1590/README.md) · [m1591](solved/m1591/README.md) · [m1593](solved/m1593/README.md) · [m1597](solved/m1597/README.md) · [m1603](solved/m1603/README.md) · [m1605](solved/m1605/README.md) · [m1606](solved/m1606/README.md)
+
+## Two-edge recovery
+
+Clementino–Hofmann posed the chapter 39 questions; Janelidze–Tholen supply the general effective descent framework used in [m834](solved/m834/README.md). Hofmann–Seal, [Exponentiable approach spaces](https://arxiv.org/abs/1304.6862), Theorem 6.1, supply the published object criterion used in the [m832 relative manuscript](research/TwoEdgeRecovery/APP-EXPONENTIATION.md). No historical priority claim.

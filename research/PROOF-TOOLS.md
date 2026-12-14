@@ -43,3 +43,7 @@ A collision in a binary cut yields distinct convergent ultrafilters with the sam
 ## Finite first-factor obstruction and bounded Stone gluing
 
 For m821, every target chain has a finite incidence witness, yet every merge of distinct witnesses forces incompatible open/closed/section lifting constraints. Finite source size also collapses continuous inverse-limit factorizations to finite composites. [Proof](../solved/m821/README.md). For m831, represent neighborhood filters as closed subsets of the Stone space of ultrafilters; descent data reduce to compatible closed slices. A missing witness is separated from each slice by one binary cut. Encode these cuts and the base label into a single set Y × P(X), preserving the obstruction while removing quantification over arbitrary test spaces. [Proof](../solved/m831/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654).
+
+## Two-bit incidence and two-edge recovery
+
+[Exact two-bit decoder](../solved/derived/StoneDescent/COMPACTION.md): two coordinates distinguish three incidence types, four Boolean functions recover both rows. [Uniform descent](../solved/m834/README.md): one common middle witness restores the square axiom, while a tagged missing-edge chain detects failure. [Lean kernel](../solved/derived/TwoEdgeRecovery/TwoEdgeCore.lean), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524). The [one-probe numerical dependent product](TwoEdgeRecovery/APP-EXPONENTIATION.md) is a separate written m832 candidate.

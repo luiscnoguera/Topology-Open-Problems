@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 215 |
+| Project, including credited transfers and derived answers | 216 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,328
+| Not yet classified as resolved here | 1,327
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -135,3 +135,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 39: m824, m827, m828 and m829 are four distinct numbered questions, with [shared written proofs and audited kernels](../solved/derived/CutCapture/README.md). m826 remains partial. New ledger: 213 project + 70 external-only = 283 distinct; 1,330 pending.
 
 - Chapter 39: m821 (Q1) and m831 (Q11) are distinct numbered questions. [Finite factor obstruction](../solved/m821/README.md) and [fixed Stone-space characterization](../solved/m831/README.md); [combined kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654). New ledger: 215 project + 70 external-only = 285 distinct; 1,328 pending.
+
+- Chapter 39: m834 (Q14) is the two-edge uniform effective-descent criterion. [Proof](../solved/m834/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524). The m821 two-bit compression adds no marginal. m832 remains uncounted pending its separate audit. Ledger: 216 project + 70 external-only = 286 distinct; 1,327 pending.

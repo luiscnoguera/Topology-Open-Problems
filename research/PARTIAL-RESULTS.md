@@ -247,3 +247,9 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 ### Further Chapter 39 transfers
 
 - m821 and m831 have now been answered; see the [finite factor obstruction](../solved/m821/README.md) and [Stone descent criterion](../solved/m831/README.md). m826, m830 and m832–m834 remain pending; no new claim for them.
+
+## Two-edge round
+
+- m834 now has a [written full criterion and audited kernel](../solved/m834/README.md).
+- [m832 written relative criterion](TwoEdgeRecovery/APP-EXPONENTIATION.md): dedicated audit outstanding; not counted.
+- [m826, m830, m833 remaining notes](TwoEdgeRecovery/REMAINING.md): no unrestricted closure.

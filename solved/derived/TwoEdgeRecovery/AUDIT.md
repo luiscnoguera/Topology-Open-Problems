@@ -1,0 +1,3 @@
+# Audit scope
+
+Successful [run 49413638524](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524), job 152095324150, commit c1a45bf2dbe46ef9b5eb7cea01d785471ab840f9. The identical TwoEdgeCore.lean was copied to main. Nine declarations: lower_reconstruction, upper_reconstruction, code_injective, chain_coverage, no_one_bit_code, chain_implies_pair, recover_square, gap_cases, forbidden_chain_square. Only standard axioms or none. First run 49413253924 failed to infer decidability of an opaque finite edge predicate; unfolding it before decide fixed the failure. The uniformity, set descent and categorical comparison arguments are written, not end-to-end Lean. m832 has its own manuscript and is not covered by this audit.

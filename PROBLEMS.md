@@ -1,3 +1,11 @@
+## 2026-12-14 — Two-bit reconstruction and uniform descent (m834)
+
+- [m821 two-bit compression](solved/derived/StoneDescent/COMPACTION.md): three types encoded by two bits per type; four Boolean rules reconstruct all twelve incidences, with optimality for this coding task. No additional marginal.
+- [m834](solved/m834/README.md): exact two-edge criterion in Unif, proof of necessity and sufficiency; nine audited declarations across the shared kernel, with written categorical bridges.
+- [m832 relative exponentiability manuscript](research/TwoEdgeRecovery/APP-EXPONENTIATION.md): one-probe criterion for arbitrary morphisms, awaiting dedicated audit, not counted. [Other targets](research/TwoEdgeRecovery/REMAINING.md): m826, m830, m833 not closed.
+
+[Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524) at c1a45bf2. Ledger: 216 project, 70 external-only, 286 distinct, 1,327 remaining.
+
 ## 2026-12-14 — Finite factor obstruction and Stone descent (m821, m831)
 
 - [m821](solved/m821/README.md): Negative in ZFC: a seven-point triquotient map onto five points has no nontrivial elementary first factor, even under continuous transfinite inverse-limit composition. Direct finite incidence proof, with the earlier chain criterion credited.
