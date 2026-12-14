@@ -829,10 +829,97 @@ def tile_shape(t):
               "The product hull is also measure-theoretically equivalent to a toral Kronecker action.")
     return s.im
 
+def coordinate_split(t, mode):
+    a,b,c,d=COL[:4]
+    title={281:"OMEGA TO LARGE",282:"OMEGA TO OMEGA",283:"TAU TO TAU",284:"TAU TO GAMMA"}[mode]
+    s=Scene("m"+str(mode),"HEREDITARINESS  /  "+title,t,47)
+    tau=mode>=283
+    if t<14:
+        s.head("A subset of integers becomes a point")
+        rows=((1,0,1,1,1,0,1,0),(1,1,0,1,1,1,0,1),(1,0,1,0,1,1,1,0))
+        indices=(0,4)
+        for j in range(8):
+            x=347+93*j
+            s.text(x,199,str(j+1),22,GREY,"m")
+            if j in indices and t>6:s.box((x-31,227,x+31,482),d,"#10271e")
+        for i,r in enumerate(rows):
+            y=267+91*i
+            s.text(229,y,("Point A","Point B","Point C")[i],23)
+            for j,v in enumerate(r):
+                x=347+93*j
+                s.dot(x,y,11,a if v else GRID)
+        s.text(666,537,"Column n is the clopen set Vₙ = {A : n belongs to A}.",25)
+        s.cap("The ambient space is the Cantor space of all subsets of the natural numbers.",
+              ("In the chosen family, the rows are linearly ordered modulo finite exceptions." if tau else
+               "Choose a free ultrafilter as the subspace. Finite intersections of its points are infinite."))
+    elif not tau and t<34:
+        if mode==281:
+            s.head("Every proposed split misses a point on one side")
+        else:
+            s.head("A split fails even on a one-point test")
+        cols=(0,1,0,1,1,0,0,1,0,1,0,1)
+        for i,k in enumerate(cols):
+            x=261+i*69;y=260 if not k else 454
+            s.dot(x,y,14,(a,b)[k])
+            s.text(x,y+38,str(i+1),17,GREY,"m")
+            if t>20 and k==0:s.line((x,279),(x,307),a,3)
+        s.text(171,259,"Cell I",25,a)
+        s.text(171,451,"Cell J",25,b)
+        if t>20:
+            s.text(648,355,"If I belongs to the ultrafilter, I itself is a point of Y.",24,a)
+            s.text(648,551,"No coordinate from J contains that point.",24,b)
+        s.cap("A free ultrafilter contains exactly one cell of every partition of the integers into two.",
+              ("The other side does not even cover Y, so it cannot be a large cover." if mode==281 else
+               "The singleton {I} cannot be captured on the other side, so it is not an omega-cover."))
+    elif mode==283 and t<34:
+        s.head("Under CH, arrange to decide every split")
+        for i in range(3):
+            y=212+i*109
+            s.text(243,y+21,("Earlier sets","Pseudointersection","Refine to one side")[i],22)
+            for j in range(10):
+                x=427+j*63
+                if i==2 and j%3==1:fill=GRID
+                else:fill=a if j%3!=1 or i==0 else b
+                if i==0 and j<2:fill=GREY
+                s.dot(x,y+24,10,fill)
+        s.text(711,567,"One side meets the chosen point only finitely often.",24,b)
+        s.cap("CH lets the construction list all partitions in ω₁ stages, with only countably many earlier sets at each stage.",
+              "The centered earlier sets have a pseudointersection. Keep an infinite part inside one cell.")
+    elif mode==284 and t<34:
+        s.head("A gamma subcover would find a pseudointersection")
+        for i in range(3):
+            y=264+i*87
+            s.text(248,y,("Tower set A₀","Tower set A₁","Tower set A₂")[i],23)
+            for j in range(10):
+                x=398+j*70; v=(j+i)%(i+4)!=0 and (j!=2 or i==0)
+                s.dot(x,y,12,a if v else GRID)
+        for j in (2,5,8):
+            x=398+j*70
+            s.box((x-26,229,x+26,504),b)
+        s.text(700,549,"An infinite index set I would have to lie almost inside every tower set.",24,b)
+        s.cap("If a gamma subcover existed, each point of Y would belong to all but finitely many selected columns.",
+              "Keep refining below each infinite pseudointersection until none exists.")
+    else:
+        conclusions={281:("Splitting omega into large is not hereditary","No partition has two large subcovers."),
+                     282:("Splitting omega into omega is not hereditary","No partition has two omega-subcovers."),
+                     283:("The hereditary assertion is independent","CH: a counterexample  |  Tsaban’s model: hereditary"),
+                     284:("Splitting tau into gamma is not hereditary","This coordinate cover has no gamma subcover.")}
+        h,detail=conclusions[mode]
+        s.head(h)
+        s.box((155,215,1125,511),a,"#0b1722")
+        s.text(640,267,"Cantor space has the property",29,a)
+        s.box((332,324,948,479),b,"#23170d")
+        s.text(640,371,"The chosen subspace can fail it" if mode==283 else "The chosen subspace fails it",30,b)
+        s.text(640,431,detail,21)
+        s.cap("Relative consistency, assuming ZFC is consistent." if mode==283 else "The coordinate sets are clopen in the subspace. The counterexample works in ZFC.",
+              "Ambient theorem and obstruction: Boaz Tsaban. Project reconstruction for the book’s question.")
+    return s.im
+
 EPISODES={"m621":(m621,45),"m1414":(m1414,43),"P62":(p62,42),"P63":(p63,44),"m117":(m117,44),"m1593":(m1593,46),"m1585":(m1585,44),"m1591":(m1591,51)}
 EPISODES.update({"m59":(isbell,48),"m60":(lambda t:isbell(t,True),48),"m141":(quotient,46),"m142":(lambda t:quotient(t,True),46)})
 EPISODES.update({"m144":(finite_cores,44),"m167":(group_words,45),"m172":(rank_colors,44),"m1411":(group_transfer,43)})
 EPISODES.update({"m116":(tail_phase,53),"m118":(cover_transfer,45),"m130":(rank_square,47),"m1056":(tile_shape,43)})
+EPISODES.update({f"m{i}":(lambda t,i=i:coordinate_split(t,i),47) for i in range(281,285)})
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
     p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
