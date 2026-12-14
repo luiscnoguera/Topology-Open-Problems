@@ -1,0 +1,384 @@
+{
+  "allowed_slot_sorts": [
+    "closed_policy"
+  ],
+  "seeds": [
+    {
+      "id": "m709",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    },
+    {
+      "id": "m722",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "m559",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Disk-like continuum",
+      "direction": "equivalent counterexample test",
+      "obligation": "Realize or rule out tables with one positive terminal displacement margin at arbitrarily fine scales for a disk-like continuum.",
+      "control": false
+    },
+    {
+      "id": "m560",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "terminal_positive_displacement"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Hereditarily decomposable continuum containing no simple closed curve",
+      "direction": "equivalent counterexample test",
+      "obligation": "Same terminal test as m559; realize or exclude it for this different class.",
+      "control": false
+    },
+    {
+      "id": "m621",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier F_2(X); target the embedded copy of X consisting of sets containing p; require X noncontractible",
+      "direction": "sufficient counterexample route",
+      "obligation": "Obtain the stationary deformation while X is noncontractible. Audit the existing fixed-product interpolation on the circle.",
+      "control": false
+    },
+    {
+      "id": "m714",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "A dendroid with a Q-point",
+      "direction": "equivalent counterexample test",
+      "obligation": "Build a dendroid with a Q-point that passes the contraction test, or show the Q-point excludes a common-control schedule. Use the book's definition of a Q-point.",
+      "control": false
+    },
+    {
+      "id": "m715",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Pointwise smooth dendroid; quantify over each nonempty subcontinuum before choosing the modulus",
+      "direction": "equivalent affirmative criterion",
+      "obligation": "Derive the contraction schedule from pointwise smoothness on every subcontinuum, or exhibit a pointwise smooth dendroid with a subcontinuum failing it.",
+      "control": false
+    },
+    {
+      "id": "m802",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "relative_stationary_retract"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Carrier C(X) for a homogeneous metric continuum; target the family of ample subcontinua",
+      "direction": "sufficient affirmative route",
+      "obligation": "First verify the target is closed for this encoding; then obtain the stationary deformation. Audit continuity of the moving Whitney minimum and the expansion in the existing route.",
+      "control": false
+    },
+    {
+      "id": "m716",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "All nonempty subcontinua of a dendroid",
+      "direction": "known criterion",
+      "obligation": "Use per-subcontinuum common control and the sampling lemma, not a modulus uniform over all subcontinua.",
+      "control": true
+    },
+    {
+      "id": "m678",
+      "term": [
+        "proof",
+        "recover_shape_retract"
+      ],
+      "wrapper": "Hereditarily indecomposable continuum",
+      "direction": "negative routing control",
+      "obligation": "The problem requests shape/ordinary retracts, not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m688",
+      "term": [
+        "proof",
+        "recover_epsilon_retract"
+      ],
+      "wrapper": "Dendroid and epsilon",
+      "direction": "negative routing control",
+      "obligation": "An epsilon-retraction is not an identity-starting homotopy.",
+      "control": false
+    },
+    {
+      "id": "m776",
+      "term": [
+        "proof",
+        "recover_sphere_recognition"
+      ],
+      "wrapper": "Continuum",
+      "direction": "negative routing control",
+      "obligation": "Recognition of a sphere is not this finite homotopy criterion.",
+      "control": false
+    },
+    {
+      "id": "m713",
+      "term": [
+        "proof",
+        "recover_homotopy",
+        [
+          "domain",
+          "compact_metric_carrier_times_interval"
+        ],
+        [
+          "witness",
+          "finite_self_map_tables"
+        ],
+        [
+          "modulus",
+          "common_equicontinuity"
+        ],
+        [
+          "start",
+          "identity"
+        ],
+        [
+          "closed_policy",
+          "constant_terminal"
+        ],
+        [
+          "limit",
+          "diagonal_recovery_and_closed_constraints"
+        ]
+      ],
+      "wrapper": "Quotient X/K(X) of a dendroid with nondegenerate steadiness kernel",
+      "direction": "equivalent affirmative criterion",
+      "obligation": "Build a contraction of the quotient with a common modulus; collapsing the kernel alone gives no continuous contraction.",
+      "control": false
+    }
+  ]
+}
