@@ -49,7 +49,7 @@ theorem fixed_suspension {X : Type*} (f : X → X) {n : ℕ}
     (hn : 0 < n) (p : X × ℝ) :
     ((fun q : X × ℝ => (f q.1, q.2 / 2))^[n]) p = p ↔
       (f^[n]) p.1 = p.1 ∧ p.2 = 0 := by
-  rw [iterate_product]
+  rw [iterate_product f (fun t : ℝ => t / 2) n p]
   constructor
   · intro h
     exact ⟨congrArg Prod.fst h, (half_fixed hn p.2).mp (congrArg Prod.snd h)⟩
