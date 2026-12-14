@@ -35,7 +35,7 @@ theorem sequential_product [SequentialSpace X] [SequentialSpace Y]
   classical
   constructor
   intro A hA
-  apply isClosed_iff_isOpen_compl.mpr
+  apply isOpen_compl_iff.mp
   rw [isOpen_iff_mem_nhds]
   intro z hz
   let S : Set Y := {y | (z.1,y) ∈ A}
