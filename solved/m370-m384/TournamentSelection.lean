@@ -21,9 +21,9 @@ theorem cross_tail {α : Type*} (R : α → α → Prop)
 
 theorem intersection_test {α : Type*} (S : Set α)
     (O : Set (Set α))
-    (local : ∀ x ∈ S, ∃ U ∈ O, x ∈ U ∧ U ⊆ S)
+    (hlocal : ∀ x ∈ S, ∃ U ∈ O, x ∈ U ∧ U ⊆ S)
     (glue : (∀ x ∈ S, ∃ U ∈ O, x ∈ U ∧ U ⊆ S) → S ∈ O) :
-    S ∈ O := glue local
+    S ∈ O := glue hlocal
 
 theorem two_ray_exclusion {α : Type*} (R : α → α → Prop)
     (a z : α) (U : Set α)
