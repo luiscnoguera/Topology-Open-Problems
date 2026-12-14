@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 106 project resolutions, 61 external-only decisions, and 1,446 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 106 project resolutions, 62 external-only decisions, and 1,445 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -168,6 +168,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
 | [m505](solved/m505/README.md) | Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992). |
+| [m522](solved/m522/README.md) — Ch. 30, Problem 15 | Affirmative in ZFC: David Lipham constructs a completely regular widely connected space of size 2^κ for every infinite κ. |
 | [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214) — chainability under the three weakened conditions | Negative: Hoehn’s span-zero non-chainable plane continuum. |
 | [m657](https://arxiv.org/abs/1409.6324) — circle-likeness of homogeneous plane continua | Affirmative by the Hoehn–Oversteegen classification. |
 | [m876](https://arxiv.org/abs/1510.03604) — closed embeddings in finite-dimensional groups | Negative, Banakh–Zdomskyy. |

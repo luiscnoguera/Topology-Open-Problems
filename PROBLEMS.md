@@ -641,6 +641,7 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 - [m421](solved/m421/README.md) — Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
 - [m423](solved/m423/README.md) — Ch. 23 Q3. Yes consistently, by the project's metric diagonal selection, using the Hrušák–Ramos-García model.
 - [m505](solved/m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
+- [m522](solved/m522/README.md) — Ch. 30, Problem 15. Affirmative in ZFC: David Lipham constructs a completely regular widely connected space of size 2^κ for every infinite κ. Literature-only; the project audited two steps of the published method.
 
 ## Chapter 9 · Selection principles
 
