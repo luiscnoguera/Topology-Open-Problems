@@ -79,7 +79,8 @@ theorem recover_Fsigma (A : Set X) (F : ℕ → Set X)
       (fun j _ => hfin j)).subset
     intro w hw
     obtain ⟨j,hj⟩ := mem_iUnion.mp hw.1
-    obtain ⟨v,_,_,he⟩ := hj
+    have hj' := hj
+    obtain ⟨v,_,_,he⟩ := hj'
     have hnot : x ∉ F j := (he ▸ hw.2).2
     have hlt : j < n+1 := by
       by_contra hn
