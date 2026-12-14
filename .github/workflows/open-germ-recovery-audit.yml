@@ -29,4 +29,6 @@ jobs:
           set -o pipefail
           if test -f solved/derived/OpenGermRecovery/GermCore.lean; then p=solved/derived/OpenGermRecovery/GermCore.lean; else p=research/OpenGermRecovery/GermCore.lean; fi
           lake env lean -DwarningAsError=true "$p" 2>&1 | tee /tmp/germ.log
+          q="$(dirname "$p")/WeightedCore.lean"
+          lake env lean -DwarningAsError=true "$q" 2>&1 | tee -a /tmp/germ.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/germ.log
