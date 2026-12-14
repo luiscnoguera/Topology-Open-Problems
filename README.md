@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 206 project resolutions, 70 external-only decisions, and 1,337 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 209 project resolutions, 70 external-only decisions, and 1,334 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -175,6 +175,9 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m773](solved/m773/README.md) | Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests. |
 | [m774](solved/m774/README.md) | Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes. |
 | [m802](solved/m802/README.md) — Ch. 37 Question 27 | Affirmative in ZFC: a continuous minimum Whitney increment and joint inclusion-increasing expansion yield a strong deformation retract onto the ample subcontinua of every homogeneous metric continuum. Effros and Prajs–Whittington credited; complete written proof; audited moving minimum/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
+| [m822](solved/m822/README.md) — Ch. 39 Problem 2 | Intrinsic effective descent criterion via two successive open-cover captures. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
+| [m823](solved/m823/README.md) — Ch. 39 Problem 3 | Exact open-lattice assignment criterion with canonical U#=int K₁(U). [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
+| [m825](solved/m825/README.md) — Ch. 39 Problem 5 | All finite and omega surjectivity classes via original-topology capture; pullback stability, strictness, sequential obstruction. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
 | [m1059](solved/m1059/README.md) | Ch. 46 Q6. Negative in ZFC: a marked-block deformation destroys proximality via half-phase drift, even after independent shifts of representatives. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written counterexample. |
 | [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |
 | [m1066](solved/m1066/README.md) | Ch. 46 Q13. Integer near-return criterion for topological weak mixing without FLC. |

@@ -8,6 +8,7 @@ A published theorem, an earlier answer, and a project reconstruction are differe
 
 | Authors | What I used or credit | Solutions |
 |---|---|---|
+| J. Reiterman, W. Tholen; M. M. Clementino, D. Hofmann; E. Michael; G. Janelidze, M. Sobral | Effective descent via convergence, published tower compression, triquotient open-lattice axioms and finite chain-lifting antecedents. | [m822, m823, m825](solved/derived/ConvergenceCapture/README.md) |
 | Gerardo Acosta, Rodrigo Hernández-Gutiérrez, Verónica Martínez-de-la-Vega; Christopher Tuffley | Dendrite recognition, finite-subset circle obstruction and published antecedents. | [m610](solved/m610/README.md) |
 | Alejandro Illanes, Jorge M. Martínez-Montejano; Enrique Castañeda; Karol Borsuk, Stanisław Ulam, Raoul Bott; Douglas Curtis and Nguyen To Nhu; Janusz J. Charatonik | Symmetric-product recognition, finite-subset charts and trace topology. | [m613](solved/m613/README.md) |
 | Yong-Guo Shi and Zhihua Wang | Skew-tent conjugacy and differentiability antecedents. | [m637](solved/m637/README.md) |

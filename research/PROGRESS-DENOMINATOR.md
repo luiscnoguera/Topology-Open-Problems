@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 166 |
+| Project, including credited transfers and derived answers | 209 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,377
+| Not yet classified as resolved here | 1,334
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -129,3 +129,5 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 The 19 newly registered marginal numbers cover 16 printed problems. The three double ranges are m725–726 (general and dendroid means), m735–736 (dendroids and fans) and m773–774 (two and arbitrary finite orbit counts). Each range shares an argument. Problem 38 separately asks about smooth dendroids.
 
 - m213–m214 (Ch. 9 Q2.1) and m273 (Q7.9): credited project reconstructions and transfer, with both consistency directions where applicable. Five audited Lean kernels; count three distinct marginal IDs. 161 project, 70 external-only, 231 recorded, 1,382 remaining.
+
+- Chapter 39 draft m822, m823, m825 correspond to printed 1002, 1003, 1005 respectively. Three project answers based on published convergence/descent theorems and the new audited generic finite-capture kernel (49406149836). [Written proofs](../solved/derived/ConvergenceCapture/README.md). Counts: 209 project + 70 external = 279 distinct; 1,334 remaining.
