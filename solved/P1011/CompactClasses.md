@@ -1,0 +1,22 @@
+# P1011(d): Eberlein, Gul'ko and Rosenthal
+
+These are three class-transfer clauses of [Chapter 60, Q3.1(d), draft p. 654](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=664), not three additional numbered items. The compact inverse semigroup S and its Clifford centralizer C are the same as in [the original construction](P1011d.md). The counterexample has C in each class and S in none of them.
+
+## Eberlein and Gul'ko
+
+In [CompactClasses.lean](CompactClasses.lean), the two predicates use a continuous injective real coordinate map f and countably many layers B_n. On a compact Hausdorff source, the map is automatically an embedding into the Hausdorff cube. In the strong version the layers cover the coordinates and each layer meets the nonzero support of every point in finitely many indices. In the weak version, for each point and coordinate, some layer containing that coordinate meets that point's nonzero support in finitely many indices.
+
+- **Eberlein:** this strong interface is equivalent to [Rosenthal's point-separating sigma-point-finite criterion, Theorem 3.1](https://www.numdam.org/item/CM_1974__28_1_83_0.pdf#page=21). In the forward translation from a family of open F-sigma sets, use a nonnegative continuous cozero function for each set (compact Hausdorff normality and the Urysohn lemma); separation gives injectivity. In the reverse translation use positive rational strict upper cuts and negative rational strict lower cuts of each coordinate. These cuts separate different values, including zero, and each cut only tests nonzero coordinates. For each fixed sign, threshold and layer the resulting family is point-finite. The countably many such families suffice.
+- **Gul'ko:** [Sokolov's original Theorem 8(c), p. 227](https://www.dml.cz/bitstream/handle/10338.dmlcz/106293/CommentatMathUnivCarol_025-1984-2_2.pdf#page=10) gives the weak interface with an embedding into the countable-support product. The countable-support requirement follows from the layer condition itself, as checked by `countable_support_of_levels`.
+
+The existing real cube embedding of C has at most one nonzero coordinate at every point, so one layer suffices. For S, at any fixed x the support is covered by the countably many finite intersections of its support with good layers. This would give a countable-support embedding, ruled out by `PartialPermutationCube.no_sigma_embedding`. Lean checks both sides as `P1011d_Eberlein_coordinates` and `P1011d_Gulko_coordinates`. The classical equivalences to weak Banach compactness and to the Lindelöf-Sigma function-space definition, respectively, are cited mathematical inputs, not Lean axioms or newly formalized library theorems.
+
+## Rosenthal
+
+`HasRosenthalRepresentation` uses the standard pointwise representation by real Baire-one functions on a Polish space. Reindex the singleton-support cube of C by the Polish sum of a singleton and two copies of Cantor space. In a compatible metric, a function supported at a single point is the pointwise limit of continuous shrinking distance cutoffs. Zero is the limit of the constant zero sequence.
+
+Conversely, for a nonempty Polish domain choose a countable dense sequence. For every represented Baire-one function choose a sequence of continuous approximants, and retain their evaluations on the dense sequence. These samples determine all approximants by continuity, hence determine the pointwise limit. Encode the countable real matrix by rational cuts in one binary sequence. The empty domain has only one function and is handled separately. This would inject S into the binary sequences, contradicting `PartialPermutationCube.no_real_code`. Lean checks both sides in `P1011d_Rosenthal` without a separately imported Rosenthal cardinality theorem. The positive representation uses a concrete Polish space in universe zero; the nonexistence direction is universe-polymorphic in the candidate Polish space.
+
+## Verification
+
+[Local audit](compact-classes-audit.txt), Lean 4.19.0 with the pinned Mathlib revision. This records an independent compilation of the archived `SourceOrbits.lean` and the new file with warnings as errors. The Rosenthal result uses the pointwise Baire-one definition directly. The other two results use the exact coordinate criteria just described. Reproduce after the standard Mathlib cache setup with `bash solved/P1011/check-compact-classes.sh`. The resolution inventory is unchanged.

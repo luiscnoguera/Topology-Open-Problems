@@ -1,0 +1,21 @@
+P1011(d), compact-class addendum
+Independent local Lean compilation with warnings as errors, exit 0.
+Lean 4.19.0 (6caaee842e94); Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b.
+SourceOrbits.lean Git blob: e419afd5e48b1dd1ad84ae6a593641479c6f6752.
+CompactClasses.lean Git blob: aaf95db619d4a7608b04edb04c9fcbe5250f8514.
+SourceOrbits.lean was compiled to a fresh .olean from the exact main blob.
+CompactClasses.lean was compiled separately against that module.
+Reproduction wrapper: bash solved/P1011/check-compact-classes.sh
+
+'P1011CompactClasses.countable_support_of_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1011CompactClasses.no_level_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1011CompactClasses.central_level_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosenthalAudit.sparse_baire_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosenthalAudit.sparse_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RosenthalAudit.no_representation_of_no_binary_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1011CompactClasses.P1011d_Eberlein_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1011CompactClasses.P1011d_Gulko_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P1011CompactClasses.P1011d_Rosenthal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: three final declarations and six audited supporting declarations; standard axioms only.
+Coverage: Eberlein and Gul'ko coordinate criteria (published characterization equivalences are not formalized); full Rosenthal representation/nonrepresentation, directly in the Baire-one interface.
