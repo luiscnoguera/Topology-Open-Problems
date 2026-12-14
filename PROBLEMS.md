@@ -758,3 +758,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 46 — m1056
 
 - [m1056](solved/m1056/README.md): Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. Barge–Williams and Hunton–Walton credited for the one-dimensional shape and product tiling antecedents. Project finite-dimensional construction and shape verification. Three audited Lean declarations; written geometric, measure-theoretic and shape-theoretic bridges. Parsed author manuscript checked; screenshot endpoints unavailable. No historical priority assertion. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006).
+
+## Chapter 46 — m1055 and m1059
+
+- [m1055](solved/m1055/README.md) (Q2, draft p. 462): affirmative. Kalugin (2005) proves stabilization of the Penrose hull in the homotopy category; Clark–Hunton (2012), Definition 2.4 and Remark 5.3, explicitly identify finite polyhedral shape. Literature-only; no project novelty or Lean claim.
+- [m1059](solved/m1059/README.md) (Q6, draft p. 463): negative in ZFC, for the book's arbitrary one-dimensional orbit-closure tiling spaces. Prescribed half-phase drift destroys proximality even allowing independent shifts of representatives. Reuses m1060 intercept recovery, with the Sturmian and suspension antecedents credited. Complete written geometric counterexample; [four Lean-audited declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465), including independent detector replay. No assertion for minimal tiling hulls or historical priority.
