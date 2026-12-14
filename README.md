@@ -303,3 +303,4 @@ Find Mathlib lemmas for a concrete Lean goal, inspect a missing premise, or test
 
 - [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
 - [Reusable proof tools](research/PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md) · [References](literature/REFERENCES.md) · [Research handoff](RESEARCH_HANDOFF.md).
+- [Research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14): historical round logs, screening outputs, and superseded drafts.

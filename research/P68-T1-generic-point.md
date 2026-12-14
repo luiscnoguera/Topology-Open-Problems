@@ -1,1 +1,0 @@
-See [P68 — no T1 target detects concordance](P68-generic-point.md), the consolidated proof, including the independent two-anchor variant. The earlier version remains in Git history. Verification records are in [RESEARCH_HANDOFF.md](../RESEARCH_HANDOFF.md).

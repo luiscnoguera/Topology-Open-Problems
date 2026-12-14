@@ -1,5 +1,0 @@
-# Chapter 17 expanded scan
-
-m370,371: common almost disjoint tournament construction. m375: a matched-pair reversal gives a distinct witness with two converging sequences; m376: separated intervals and finite exclusion; m384: countably many clopen observations and compact minimum.
-
-m372: the separable example from m370 actually admits finite and compact selections by Hrušák–Martínez-Ruiz (2009), §3; cannot use it as a negative witness. m373–374: no general extension across cardinality strata proved. m377–378: weak selections alone do not supply a selection on all nonempty closed sets or a Sorgenfrey well-order. m379–383: compact-selection result does not answer these questions about the full closed hyperspace, dimension, or homogeneity. m385: full group characterization not obtained. No extra count. m349 and m351: published results by Tamano and the 2008 stratifiability theorem located, but no project reconstruction in this pass; no external entry. CL-007 not touched. Earlier conditional m271 untouched.

@@ -108,7 +108,7 @@ Theorems: feeble_interior_sequence, gdelta_shrink, image_inter_sequence, dense_p
 
 ## P28 extremal branch obstruction — verified partial result
 
-[CI 48590580198](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48590580198), job 149309032833, branch commit 69d2571c82551fcf531a6876bdb462ad631e9e16, exact blob eb6e840f6332ac1efc5c5027450e6f5f27bc0e11. Four individual audits (min_below, good_chain, rightmost_branch, branch_rep_has_max) use only propext, Classical.choice, Quot.sound. If every sibling class of an ordered well-founded tree has a rightmost member, its maximal-branch order has a greatest element. The omega-type no-copy obstruction is a further candidate, not part of this verified snapshot. See [research note](../../../research/P28-extremal-branches.md). General P28.
+[CI 48590580198](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48590580198), job 149309032833, branch commit 69d2571c82551fcf531a6876bdb462ad631e9e16, exact blob eb6e840f6332ac1efc5c5027450e6f5f27bc0e11. Four individual audits (min_below, good_chain, rightmost_branch, branch_rep_has_max) use only propext, Classical.choice, Quot.sound. If every sibling class of an ordered well-founded tree has a rightmost member, its maximal-branch order has a greatest element. The omega-type no-copy obstruction is a further candidate, not part of this verified snapshot. See [research note](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/P28-extremal-branches.md). General P28.
 
 
 ## P28: order type omega excluded — verified

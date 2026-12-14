@@ -2,7 +2,7 @@
 
 Chapter 63 draft p.679 Q2.7. [Original](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=689). Written partial results only; not counted as a full closure and no formal audit claimed.
 
-Write b(kappa) for the least size of a selection of spaces of cardinality kappa comparable by embedding with every space of that cardinality. For all infinite spaces without a fixed cardinality, five is optimal by the argument in [pass r](next-closures-20261213r.md) and the Ginsburg–Sands theorem. The fixed-cardinality problem is different.
+Write b(kappa) for the least size of a selection of spaces of cardinality kappa comparable by embedding with every space of that cardinality. For all infinite spaces without a fixed cardinality, five is optimal by the argument in [pass r](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213r.md) and the Ginsburg–Sands theorem. The fixed-cardinality problem is different.
 
 ## Countable case: b(aleph_0) = 3
 

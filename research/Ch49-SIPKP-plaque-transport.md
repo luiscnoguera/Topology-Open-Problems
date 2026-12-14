@@ -2,7 +2,7 @@
 
 ## Result for Q5.6
 
-Work in the strong intrinsic regime of [the SIPKP manuscript](Ch49-SIPKP-link-obstruction.md). Let X be a closed subset of a smooth ambient manifold with a finite smooth Whitney stratification. Let p be a smooth map to a smooth manifold B, defined on an open ambient band, and suppose p restricts to a submersion on every stratum meeting it. Fix a compact portion of X inside that band. Let q:X→B on the band be continuous and smooth on each stratum, uniformly close to p in position and in derivative on unit stratum tangents on a slightly larger compact neighborhood. Measure errors in any of finitely many relatively compact coordinate charts.
+Work in the strong intrinsic regime of [the SIPKP manuscript](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/Ch49-SIPKP-link-obstruction.md). Let X be a closed subset of a smooth ambient manifold with a finite smooth Whitney stratification. Let p be a smooth map to a smooth manifold B, defined on an open ambient band, and suppose p restricts to a submersion on every stratum meeting it. Fix a compact portion of X inside that band. Let q:X→B on the band be continuous and smooth on each stratum, uniformly close to p in position and in derivative on unit stratum tangents on a slightly larger compact neighborhood. Measure errors in any of finitely many relatively compact coordinate charts.
 
 For errors sufficiently small there is an ambient topological isotopy supported inside the band, preserving every source stratum, whose last map H satisfies
 

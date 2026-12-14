@@ -75,7 +75,7 @@ This index collects the partial results formerly on the front page and substanti
 
 - **Positive controlled cases.** Relative base and radius correction on regular Whitney bands. [Written plaque construction](Ch49-SIPKP-plaque-transport.md).
   - **Analytic bridges.** Parameter-dependent contraction gives a compatible transport, and a monotonicity margin controls the radial root shift. Lean: [`relative_transport`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/Ch49AdaptedCut.lean#L124), [`root_shift`](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/derived/RelationalCertificates/Ch49AdaptedCut.lean#L30).
-- **Obstruction.** Full intrinsic derivative control does not pass automatically to fixed-link sections. [Written counterexample and replacement target](Ch49-SIPKP-link-obstruction.md).
+- **Obstruction.** Full intrinsic derivative control does not pass automatically to fixed-link sections. [Written counterexample and replacement target](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/Ch49-SIPKP-link-obstruction.md).
 - **Remaining:** relative ambient extension on links at general depth.
 
 ### P1144: Filippov approximation of solution spaces
@@ -96,66 +96,66 @@ List it under the original problem, with its exact scope. Link its written proof
 
 ### 2026-12-13 closure pass
 
-[Two-route obstacles for P60 and P48; next Baire-one candidate](next-closures-20261213.md). Both remain unresolved here. P25 paused at `bd8d54e`. Completed entries: [m1407](../solved/m1407/README.md), external negative result, and [m1414](../solved/m1414/README.md), complete credited nodec-space transfer. Neither changes the scope of earlier results.
+[Two-route obstacles for P60 and P48; next Baire-one candidate](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213.md). Both remain unresolved here. P25 paused at `bd8d54e`. Completed entries: [m1407](../solved/m1407/README.md), external negative result, and [m1414](../solved/m1414/README.md), complete credited nodec-space transfer. Neither changes the scope of earlier results.
 
-- [Next closure pass](next-closures-20261213b.md): m1411 answered by countable-group embedding; P61 external theorem citation with proof caveat, m95 and m1412 pending exact bridges. P25 remains paused.
+- [Next closure pass](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213b.md): m1411 answered by countable-group embedding; P61 external theorem citation with proof caveat, m95 and m1412 pending exact bridges. P25 remains paused.
 
-- [Closure pass c](next-closures-20261213c.md): five published Urysohn-group/metric answers; m1412, P48, P1010, m95 and P60 remain unresolved here.
+- [Closure pass c](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213c.md): five published Urysohn-group/metric answers; m1412, P48, P1010, m95 and P60 remain unresolved here.
 
-- [Closure pass d](next-closures-20261213d.md): m1585 negative via audited diagonal compact-exhaustion transfer; m334 and m1586 exact literature answers; m1587 and m109 remain pending.
+- [Closure pass d](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213d.md): m1585 negative via audited diagonal compact-exhaustion transfer; m334 and m1586 exact literature answers; m1587 and m109 remain pending.
 
-- [Closure pass e](next-closures-20261213e.md): five external decisions in Chapter 9; written compact-exhaustion specialization for m1587 and monothetic embedding observation for m1413; no general closure for either.
+- [Closure pass e](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213e.md): five external decisions in Chapter 9; written compact-exhaustion specialization for m1587 and monothetic embedding observation for m1413; no general closure for either.
 
-- [Closure pass f](next-closures-20261213f.md): exact external m1031; m1592 strong literature lead, m1580/m1591/m1593 recovery obligations not counted.
+- [Closure pass f](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213f.md): exact external m1031; m1592 strong literature lead, m1580/m1591/m1593 recovery obligations not counted.
 
-- [Closure pass g](next-closures-20261213g.md): m1591 closed negatively by a finite-fibre example, with five audited declarations; m1592 remains a bibliographic lead.
+- [Closure pass g](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213g.md): m1591 closed negatively by a finite-fibre example, with five audited declarations; m1592 remains a bibliographic lead.
 
-- [m1593](../solved/m1593/README.md) closed affirmatively: uniform compact-trace diagonal yields Frechet-Urysohn and first countability, then CF interiors; six audited declarations. See [pass g](next-closures-20261213g.md).
+- [m1593](../solved/m1593/README.md) closed affirmatively: uniform compact-trace diagonal yields Frechet-Urysohn and first countability, then CF interiors; six audited declarations. See [pass g](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213g.md).
 
-- [m1588 obstruction](next-closures-20261213g.md#next-candidate-m1588-not-counted): the point-infinite-to-singleton intersection step of Lin's decomposition argument fails for arbitrary carrier networks; HCP selection proves countably compact finiteness but does not yet produce a sigma-closed-discrete exceptional set. No closure counted.
+- [m1588 obstruction](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213g.md#next-candidate-m1588-not-counted): the point-infinite-to-singleton intersection step of Lin's decomposition argument fails for arbitrary carrier networks; HCP selection proves countably compact finiteness but does not yet produce a sigma-closed-discrete exceptional set. No closure counted.
 
-- [Pass h](next-closures-20261213h.md): m1590 affirmative, vertical traces and compact carrier recovery; five integrated declarations and two detector replays.
+- [Pass h](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213h.md): m1590 affirmative, vertical traces and compact carrier recovery; five integrated declarations and two detector replays.
 
-- [Pass h, m1588 and m1589](next-closures-20261213h.md): closed exceptional incidence layers without a tightness bound; global sigma-closed-discrete recovery remains missing. m1589 requires discrete closed refinements retaining countably compact carriers. No further marginal counted.
+- [Pass h, m1588 and m1589](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213h.md): closed exceptional incidence layers without a tightness bound; global sigma-closed-discrete recovery remains missing. m1589 requires discrete closed refinements retaining countably compact carriers. No further marginal counted.
 
-- [Pass i](next-closures-20261213i.md): five exact Chapter 6 external answers; m129 generic-fibre approach and remaining m1588 carrier obligation.
+- [Pass i](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213i.md): five exact Chapter 6 external answers; m129 generic-fibre approach and remaining m1588 carrier obligation.
 
-- [m129](../solved/m129/README.md) affirmative and audited; [m143](../solved/m143/README.md) exact draft external with printed-extract variant addressed. [Pass i](next-closures-20261213i.md).
+- [m129](../solved/m129/README.md) affirmative and audited; [m143](../solved/m143/README.md) exact draft external with printed-extract variant addressed. [Pass i](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213i.md).
 
-- [Pass j](next-closures-20261213j.md): m135–m138 precise remaining obligations; m141 and m142 closed with a shared audited kernel; m144 written upward absoluteness argument on a separate research branch, not counted pending audit.
+- [Pass j](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213j.md): m135–m138 precise remaining obligations; m141 and m142 closed with a shared audited kernel; m144 written upward absoluteness argument on a separate research branch, not counted pending audit.
 
 
-- [2026-12-13 pass k](next-closures-20261213k.md): external closures m177 and m179; m168 and m178 scope boundaries; [m117](../solved/m117/README.md) subsequently audited and integrated as an affirmative answer.
+- [2026-12-13 pass k](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213k.md): external closures m177 and m179; m168 and m178 scope boundaries; [m117](../solved/m117/README.md) subsequently audited and integrated as an affirmative answer.
 
-- [Pass l](next-closures-20261213l.md): m144 integrated with audited core and detector; dense metrizability for compact finite-carrier spaces; m116/m118 shared obstruction; m108 relative-consistency literature.
+- [Pass l](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213l.md): m144 integrated with audited core and detector; dense metrizability for compact finite-carrier spaces; m116/m118 shared obstruction; m108 relative-consistency literature.
 
-- [Pass m](next-closures-20261213m.md): m116/m118 integrated; the delayed two-channel tail-oscillation construction resolves the domination obstruction from pass l. Extra anchored-series audit completed (49163557587).
+- [Pass m](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213m.md): m116/m118 integrated; the delayed two-channel tail-oscillation construction resolves the domination obstruction from pass l. Extra anchored-series audit completed (49163557587).
 
-- [Pass n](next-closures-20261213n.md): five external Chapter 62 answers; m1452–m1456 integrated with a shared full ambient Hausdorff-spectrum proof and audited dimension kernels; the open-ended clauses concern global dimension values.
+- [Pass n](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213n.md): five external Chapter 62 answers; m1452–m1456 integrated with a shared full ambient Hausdorff-spectrum proof and audited dimension kernels; the open-ended clauses concern global dimension values.
 
-- [Pass o](next-closures-20261213o.md): m1463 affirmative via uniform compact slices, audited; m1451 negative total-volume consequence of published theorems; remaining m1464–m1468 scope boundaries.
+- [Pass o](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213o.md): m1463 affirmative via uniform compact slices, audited; m1451 negative total-volume consequence of published theorems; remaining m1464–m1468 scope boundaries.
 
 - [m1458](M1458-FinitelyGenerated.md): only trivial group in the finitely generated case; full countable-group classification remains open here. [m1451 independent reconstruction](../solved/m1451/FiniteSeparation.md), two Lean kernels and one detector replay, no recount.
 
-- [Pass p](next-closures-20261213p.md): m1461 local finite trace criterion and canonical beta N parameter, integrated after successful independent Lean kernel audit; m1451 and m1463 preserved without recounting.
+- [Pass p](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213p.md): m1461 local finite trace criterion and canonical beta N parameter, integrated after successful independent Lean kernel audit; m1451 and m1463 preserved without recounting.
 
-- [Pass q](next-closures-20261213q.md): m1464 integrated; full-function local oscillation criterion and separable case of m1465, general metrizability not proved.
+- [Pass q](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213q.md): m1464 integrated; full-function local oscillation criterion and separable case of m1465, general metrizability not proved.
 
-- [Pass r](next-closures-20261213r.md): exact external answers m1480, m1485, m1488; m1465 realcompact case and m1477 first-clause five-element lower bound, not counted.
+- [Pass r](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213r.md): exact external answers m1480, m1485, m1488; m1465 realcompact case and m1477 first-clause five-element lower bound, not counted.
 
-- [Pass s](next-closures-20261213s.md): m1476 integrated, fixed null carrier plus interval and Borel obstruction. [m1477 fixed-cardinal bounds](M1477-FixedCardinal.md): three to five for countable spaces, not counted as full closure.
+- [Pass s](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213s.md): m1476 integrated, fixed null carrier plus interval and Borel obstruction. [m1477 fixed-cardinal bounds](M1477-FixedCardinal.md): three to five for countable spaces, not counted as full closure.
 
-- [Pass t](next-closures-20261213t.md): m1477 unrestricted minimum five and countable minimum three, integrated under Our solutions as exact answers to clauses, without counting the arbitrary-cardinal marginal. Four audited Lean kernels plus automatic replay.
+- [Pass t](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213t.md): m1477 unrestricted minimum five and countable minimum three, integrated under Our solutions as exact answers to clauses, without counting the arbitrary-cardinal marginal. Four audited Lean kernels plus automatic replay.
 
-- [Pass u](next-closures-20261213u.md): m1474 integrated as a structural answer; local powerset orders and Cantor-free cofinality > c. Other universality questions and uncountable m1477 not inferred.
+- [Pass u](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213u.md): m1474 integrated as a structural answer; local powerset orders and Cantor-free cofinality > c. Other universality questions and uncountable m1477 not inferred.
 
-- [Pass v](next-closures-20261213v.md): m1472–m1473 padding transfer and quotient obstruction; m1475 higher-cardinal completely metrizable subclass. Written project proofs, no fresh Lean audit; no full marginal added.
+- [Pass v](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213v.md): m1472–m1473 padding transfer and quotient obstruction; m1475 higher-cardinal completely metrizable subclass. Written project proofs, no fresh Lean audit; no full marginal added.
 
-- [Pass w](next-closures-20261213w.md): m1475 extended to every Hausdorff space of infinite weight lambda and cardinality 2^lambda by closed graph cores. Full arbitrary-space classification still open in this project; new formal audit not yet confirmed.
+- [Pass w](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213w.md): m1475 extended to every Hausdorff space of infinite weight lambda and cardinality 2^lambda by closed graph cores. Full arbitrary-space classification still open in this project; new formal audit not yet confirmed.
 
-- [Pass w](next-closures-20261213w.md): exact published m1597 and m1604; m1605 subsequently [completed](../solved/m1605/README.md) with corrected provenance. [m1603](../solved/m1603/README.md) and [m1606](../solved/m1606/README.md) are also complete written results.
+- [Pass w](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213w.md): exact published m1597 and m1604; m1605 subsequently [completed](../solved/m1605/README.md) with corrected provenance. [m1603](../solved/m1603/README.md) and [m1606](../solved/m1606/README.md) are also complete written results.
 
-- [Finite-remainder action and network refinement](next-closures-20261213-action-network.md): m1495 exact compact Hausdorff finite-derived-set variant, both audit jobs passed; m1475 graph-core audit confirmed and network extension. Both are project proofs, not external-only or full marginal closures.
+- [Finite-remainder action and network refinement](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/next-closures-20261213-action-network.md): m1495 exact compact Hausdorff finite-derived-set variant, both audit jobs passed; m1475 graph-core audit confirmed and network extension. Both are project proofs, not external-only or full marginal closures.
 
 - [m1602](M1602-Rank.md) — all fixed-rank representation and twisted homology tests stabilize uniformly. The unrestricted sequence question remains open here.
 

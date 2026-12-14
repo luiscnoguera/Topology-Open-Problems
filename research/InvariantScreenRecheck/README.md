@@ -2,9 +2,9 @@
 
 Snapshot for both scanner executions: main `b399ce003625cedeffaab95f77e941934fd27eae`. Scanner checkout `a14245bb746afeab84a621dd668877f3ef66bc94`; no scanner branch merge. The actual August 2006 760-page PDF was downloaded by CI; SHA-256 6c33cab95e4aac521f9429bf936f97704e01dfa843f1fbb55d664f37f9f8748c. The inventory and ledger came from the same pinned main checkout. Fourteen tests passed. Original structural fits: six (m559, m560, m621, m714, m715, m802). Extended annotations add m713 (quotient by the nondegenerate steadiness kernel); seven fits. Three typed negative controls rejected in both runs; 1,340 unencoded, 22 awaiting annotations, six fits and three typed rejections before extension; 1,339 unencoded, 22 awaiting annotations, seven fits and three typed rejections after extension. All 1,371 pending rows represented. No automatically proved answer.
 
-- [Original leads reconstructed from exact CI log rows](invariant-leads-original.tsv)
-- [Extended leads reconstructed from exact CI log rows](invariant-leads-extended.tsv)
-- [Extended annotation input](invariant-cases-extended.json)
+- [Original leads reconstructed from exact CI log rows](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/InvariantScreenRecheck/invariant-leads-original.tsv)
+- [Extended leads reconstructed from exact CI log rows](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/InvariantScreenRecheck/invariant-leads-extended.tsv)
+- [Extended annotation input](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f6024053bd7a21b3e95c1b9d901e42650135f939/research/InvariantScreenRecheck/invariant-cases-extended.json)
 - [Actual scanner, direct Lean and independent replay run 49320786666](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320786666), source 29cba71719221b4c812dd32804e5feb567064327; [scanner artifacts](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320786666/artifacts/16772235447).
 
 ## Mathematical review
