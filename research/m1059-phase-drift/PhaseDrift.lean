@@ -48,4 +48,12 @@ theorem unique_phase_limit (alpha c : ℝ) (hi : Irrational alpha)
 #print axioms half_phase_not_on_orbit
 #print axioms unique_phase_limit
 
+theorem phase_limit_unique_replay {G : Type*} [TopologicalSpace G] [T2Space G]
+    (d : ℕ → G) (p q : G)
+    (hp : Tendsto d atTop (𝓝 p)) (hq : Tendsto d atTop (𝓝 q)) :
+    p = q := by
+  exact tendsto_nhds_unique' atTop_neBot hp hq
+
+#print axioms phase_limit_unique_replay
+
 end M1059
