@@ -8,4 +8,4 @@ Use the separable connected nontrivial compact K of [I. Schlackow, Classes of C(
 
 Enumerate a countable dense set as x_n. The map Jf = (f(x_n)) is linear and preserves the supremum norm by continuity, hence has closed image in ℓ∞. For any bounded endomorphism R of this image, write J⁻¹RJ = M_g + S by the cited result, with continuous g and weakly compact S. Then R is coordinate multiplication by Jg plus JSJ⁻¹, weakly compact by composition. This is a subspace assertion and needs no projection from ℓ∞.
 
-Literature-only entry. No Lean certification.
+Project proof of the transfer to the requested subspace of ℓ∞. Schlackow supplies the compactum and the theorem on all its operators; no new construction of a Koszmider compactum or Lean certification is claimed.

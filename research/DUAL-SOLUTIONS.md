@@ -43,3 +43,11 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - [m188](../solved/m188/README.md) uses Chapter 8 Theorem 19 as input to the hyperspace, power and incidence tests. The published equivalence is credited as a dependency.
 
 - [m1168](../solved/m1168/README.md). Koszmider–Laustsen supply the space and the scalar-plus-separable theorem, and already cover the single-operator result. The project proves the simultaneous trace equivalence, distortion bound, closure theorem and compact-family obstruction.
+
+### Verified transfers and reconstructions recovered from the literature-only index
+
+- [P12 / m11](../solved/P12/README.md): compact completion and transfer to all subspaces. Gruenhage (2008), Theorem 5.1, and the classical ordered-space results supply the inputs. The existence implication is conditional on the existence of a Souslin line.
+- [P14 / m13](../solved/P14/README.md): project hereditary reduction using the first-countable Lindelöf GO-space theorem of [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf). Lean verifies the reduction with that theorem explicit.
+- [m423](../solved/m423/README.md): the project selects a convergent diagonal meeting every row. The [Hrušák–Ramos-García model](https://doi.org/10.1016/j.aim.2014.05.009) supplies metrizability, not a new project consistency theorem.
+- [m1163](../solved/m1163/README.md): project dense-coordinate transfer to ℓ∞; Schlackow supplies the separable connected compactum and the weak multiplication theorem.
+- [m1583](../solved/m1583/README.md): project compact-remainder and universal sequence-sum reconstruction. [Lin–Li–Ge (2013)](https://math.uh.edu/~hjm/Vol39-4.html) credited for the published characterization.

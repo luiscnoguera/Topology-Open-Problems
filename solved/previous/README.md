@@ -3,7 +3,8 @@
 This is the literature-only catalog. Project-developed proofs are indexed exclusively in [Our solutions](../ours/README.md). Published antecedents, shared methods and dependencies remain credited in the individual manuscripts and [proof provenance index](../../research/DUAL-SOLUTIONS.md).
 
 
-- [P12–P14](../derived/RelationalCertificates/MonotoneCovering.md): three literature-based answers using Gruenhage (2008), Theorem 5.1. P12 yes conditional on Souslin-line existence, P13 no, P14 yes in ZFC. Structural reductions verified; full imported theorem not formalized.
+
+- [P13](../P13/README.md): Negative; Gruenhage (2008), discussion preceding Theorem 5.1, explicitly states that every Souslin line is monotonically Lindelöf.
 
 - [P15](../P15/README.md): Negative, Gruenhage (2008), Lean reconstruction pending.
 
@@ -50,7 +51,6 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [Malykhin](../C23-MALYKHIN/README.md): Hrušák–Ramos-García (2014), independence. Project reconstruction: Pending.
 
-- [m423](../m423/README.md) — Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
 - [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf), Ch. 23 Q4 — metrizability of countable Fréchet groups: Affirmative consistency answer, Hrušák–Ramos-García (2014).
 
 - [m505](../m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
@@ -88,7 +88,6 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1153](../m1153/README.md) — Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider.
 - [m1154](../m1154/README.md) — Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
 - [m1162](../m1162/README.md) — Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample.
-- [m1163](../m1163/README.md) — Ch. 52 Q13. Yes in ZFC by Schlackow’s separable Koszmider compactum.
 - [m1164](../m1164/README.md) — Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism.
 - [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
 - [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
@@ -99,7 +98,6 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1485](../m1485/README.md), Ch. 63 Q3.8: a normal space with Dowker square in ZFC: Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact.
 - [m1488](../m1488/README.md), Ch. 63 Q3.11: a Dowker space with Dowker square: Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
 
-- [m1583](https://doi.org/10.1016/j.topol.2009.04.038), Ch. 68 Q3 — biquotient sequence-covering maps: Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition.
 
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).
 

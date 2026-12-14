@@ -4,9 +4,9 @@ m4	project	P5	../../solved/P5/README.md	Order characterization of divisibility b
 m5	project	P6	../../solved/P6/README.md	Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). Written ZFC proof with Lean core.
 m9	project	P10	../../solved/P10/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
 m10	project	P11	../../solved/P11/README.md	Both equivalence directions Lean-audited conditional on Gruenhage (2008), Theorem 5.1 (run 49136121759).
-m11	external	P12	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m11	project	P12	../../solved/P12/README.md	Conditional in ZFC: complete a Souslin line to a compact LOTS, then transfer hereditary Lindelöfness and first countability to apply Gruenhage’s theorem on every subspace. Credited transfer or reconstruction; no priority claim.
 m12	external	P13	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
-m13	external	P14	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
+m13	project	P14	../../solved/P14/README.md	Affirmative in ZFC: recover hereditary Lindelöfness and first countability of every subspace, then apply Gruenhage’s theorem. Credited transfer or reconstruction; no priority claim.
 m14	external	P15	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m15	external	P16	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m16	external	P17	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
@@ -94,7 +94,7 @@ m302	external		https://arxiv.org/abs/1208.5424	The book gives p ≤ p_p ≤ t; M
 m334	external	m334	../../solved/m334/README.md	Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1.
 m420	external	Malykhin	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m421	project	m421	../../solved/m421/README.md	Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
-m423	external	m423	../../solved/m423/README.md	Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
+m423	project	m423	../../solved/m423/README.md	Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. Credited transfer or reconstruction; no priority claim.
 m424	external		https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf	Theorem 1.5 answers the exact consistency question even without its extra sequence condition.
 m505	external	m505	../../solved/m505/README.md	Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
 m653	external		https://www.impan.pl/shop/en/publication/transaction/download/product/89214	Hoehn's span-zero non-chainable plane continuum has all three input properties; the author explicitly identifies this question.
@@ -118,7 +118,7 @@ m1154	external	m1154	../../solved/m1154/README.md	Ch. 52 Q6. Independent by Brec
 m1155	project	m1155	../../solved/m1155/README.md	Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets.
 m1161	project	m1161	../../solved/m1161/README.md	Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern.
 m1162	external	m1162	../../solved/m1162/README.md	Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample.
-m1163	external	m1163	../../solved/m1163/README.md	Ch. 52 Q13. Yes in ZFC by Schlackow’s separable Koszmider compactum.
+m1163	project	m1163	../../solved/m1163/README.md	Affirmative in ZFC: dense-sample evaluation and operator conjugacy transfer Schlackow’s separable Koszmider compactum to a closed subspace of ℓ∞. Credited transfer or reconstruction; no priority claim.
 m1164	external	m1164	../../solved/m1164/README.md	Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism.
 m1168	project	m1168	../../solved/m1168/README.md	Ch. 52 Q18. Yes in ZFC. Simultaneous scalar recovery and a common c₀ carrier on weak-operator separable families.
 m1394	external	P1002	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
@@ -154,7 +154,7 @@ m1476	project	m1476	../../solved/m1476/README.md	Affirmative geometric answer in
 m1480	external	m1480	../../solved/m1480/README.md	Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4).
 m1485	external	m1485	../../solved/m1485/README.md	Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact.
 m1488	external	m1488	../../solved/m1488/README.md	Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square.
-m1583	external		https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
+m1583	project	m1583	../../solved/m1583/README.md	Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. Credited transfer or reconstruction; no priority claim.
 m1584	external		https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.
 m1585	project	m1585	../../solved/m1585/README.md	Negative in ZFC by sigma-compact exhaustion and the diagonal in R^N; classical source theorem credited, three decisive Lean declarations passed CI 49150416544; no priority claim.
 m1586	external	m1586	../../solved/m1586/README.md	Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.

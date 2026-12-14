@@ -12,5 +12,5 @@ m653	external	https://www.impan.pl/shop/en/publication/transaction/download/prod
 m657	external	https://arxiv.org/abs/1409.6324	Hoehn–Oversteegen classify homogeneous nondegenerate plane continua as precisely the three standard types, all recorded as circle-like in this book paragraph.
 m876	external	https://arxiv.org/abs/1510.03604	Banakh–Zdomskyy answer the closed-embedding question negatively; the printed chapter also explicitly flags the answer.
 m997	external	https://arxiv.org/abs/math/0606373	Glasner–Megrelishvili–Uspenskij give the exact equivalence; already noted in the book footnote.
-m1583	external	https://doi.org/10.1016/j.topol.2009.04.038	The exact compact-lift version is covered by locally convergent-sequence spaces; see Sakai and Lin–Li–Ge 2013 Lemma 3.3, bridge-reuse batch 06.
+m1583	project	../../solved/m1583/README.md	Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. Lin–Li–Ge credited.
 m1584	external	https://doi.org/10.1016/j.topol.2011.05.027	An–Tuyen give the affirmative answer to this exact question in 2011.

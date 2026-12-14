@@ -639,7 +639,7 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 - [m299](solved/m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 - [m300](solved/m300/README.md) — Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited.
 - [m421](solved/m421/README.md) — Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model.
-- [m423](solved/m423/README.md) — Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model.
+- [m423](solved/m423/README.md) — Ch. 23 Q3. Yes consistently, by the project's metric diagonal selection, using the Hrušák–Ramos-García model.
 - [m505](solved/m505/README.md) — Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992).
 
 ## Chapter 9 · Selection principles
@@ -670,4 +670,9 @@ See [review and provenance](research/PROOF-ATTRIBUTION-REVIEW.md). Reclassified 
 
 ## Chapter 52 · Operators on C(K)
 
-Literature decisions [m1162](solved/m1162/README.md), [m1163](solved/m1163/README.md), [m1164](solved/m1164/README.md). [m1168](solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
+Literature decisions [m1162](solved/m1162/README.md) and [m1164](solved/m1164/README.md). [m1163](solved/m1163/README.md) is the project's dense-evaluation transfer from Schlackow's construction. [m1168](solved/m1168/README.md) adds a simultaneous trace theorem to the published answer. [Audit m1168-01](solved/m1168/audit.txt) checks three auxiliary lemmas only. Reuse a surviving branch to identify the scalar before taking weak operator closures. Strong operator compactness alone fails by the rank-one example.
+
+
+### Proof attribution cross-check
+
+The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes project-developed transfers from literature-only decisions. [P12](solved/P12/README.md), [P14](solved/P14/README.md), [m423](solved/m423/README.md), [m1163](solved/m1163/README.md), [m1583](solved/m1583/README.md) are indexed under Our solutions without adding new marginal numbers.

@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 101 project resolutions, 66 external-only decisions, and 1,446 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 106 project resolutions, 61 external-only decisions, and 1,446 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -21,6 +21,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [P6](solved/P6/README.md) | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). |
 | [P10](solved/P10/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
 | [P11](solved/P11/README.md) | Equivalent to the Souslin hypothesis. Project reconstruction using Gruenhage (2008). |
+| [P12](solved/P12/README.md) | Conditional in ZFC: complete a Souslin line to a compact LOTS, then transfer hereditary Lindelöfness and first countability to apply Gruenhage’s theorem on every subspace. |
+| [P14](solved/P14/README.md) | Affirmative in ZFC: recover hereditary Lindelöfness and first countability of every subspace, then apply Gruenhage’s theorem. |
 | [P18](solved/P18/README.md) — off-diagonal separability | A compact lexicographic counterexample |
 | [P19](solved/P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal |
 | [P20](solved/P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results |
@@ -85,11 +87,13 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m298](solved/m298/README.md) | Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. |
 | [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
+| [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |
 | [m1141](solved/m1141/README.md) | Ch. 50 Q8.1. Negative. The Mykhaylyuk–Pol example lifts to two extremally disconnected factors. |
 | [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
 | [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |
 | [m1155](solved/m1155/README.md) | Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets. |
 | [m1161](solved/m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. |
+| [m1163](solved/m1163/README.md) | Affirmative in ZFC: dense-sample evaluation and operator conjugacy transfer Schlackow’s separable Koszmider compactum to a closed subspace of ℓ∞. |
 | [m1168](solved/m1168/README.md) | Ch. 52 Q18. Yes in ZFC. Simultaneous scalar recovery and a common c₀ carrier on weak-operator separable families. |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
@@ -105,6 +109,7 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1464](solved/m1464/README.md) — Ch. 63 Q1.6, Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49167430213). |
 | [m1474](solved/m1474/README.md) — Ch. 63 Q2.4, embeddability orders in Polish spaces | Structural ZFC answer: hereditary powerset realization in every continuum-sized subspace of a Polish space; Cantor-free cofinality exceeds the continuum; no coatom below the Cantor class. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49170414133). |
 | [m1476](solved/m1476/README.md) — Ch. 63 Q2.6, restricted families of representatives on the real line | Affirmative geometric answer in ZFC: a fixed Hausdorff-dimension-zero Cantor carrier plus one interval preserves the entire embeddability quotient; Borel-only representations are impossible in general. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49168756461). |
+| [m1583](solved/m1583/README.md) | Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. |
 | [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). |
 | [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). |
 | [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). |
@@ -132,9 +137,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 
 | Problem | Result |
 |---|---|
-| [P12](solved/P12/README.md) — compact Souslin line | Affirmative if a Souslin line exists |
 | [P13](solved/P13/README.md) — Souslin line that is not monotonically Lindelöf | Negative, Gruenhage (2008) |
-| [P14](solved/P14/README.md) — heredity of monotone Lindelöfness | Affirmative in ZFC |
 | [P15](solved/P15/README.md) — monotone covering properties | Negative, Gruenhage (2008) |
 | [P16](solved/P16/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
 | [P17](solved/P17/README.md) — monotone covering properties | Affirmative, Gruenhage (2008) |
@@ -163,7 +166,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m179](solved/m179/README.md) — Ch. 7 Q27: compact first-countable extraresolvable space | Affirmative in ZFC; García-Ferreira–Hrušák (2012), Theorem 4.1, even strongly extraresolvable. |
 | [m334](solved/m334/README.md) — Ch. 13 Q10, Countable unions of D-spaces | Affirmative in ZFC: a countably compact countable union of D-subspaces is compact. J. Gerlits, I. Juhász, Z. Szentmiklóssy, Two improvements on Tkačenko's addition theorem, Comment. Math. Univ. Carolin. 46 (2005), 705–710, Theorem 2.1. |
 | [C23-MALYKHIN](solved/C23-MALYKHIN/README.md) — Fréchet groups | Independent of ZFC; not an affirmative result in ZFC |
-| [m423](solved/m423/README.md) | Ch. 23 Q3. Yes consistently, by metric diagonal selection in the Hrušák–Ramos-García model. |
 | [m424](https://www.matmor.unam.mx/~michael/preprints_files/Frechet-malykhin.pdf) — Ch. 23 Q4 — metrizability of countable Fréchet groups | Affirmative consistency answer, Hrušák–Ramos-García (2014). |
 | [m505](solved/m505/README.md) | Ch. 29 Q1.1. No in ZFC for Hausdorff factors by Nyikos–Vaughan (1992). |
 | [m653](https://www.impan.pl/shop/en/publication/transaction/download/product/89214) — chainability under the three weakened conditions | Negative: Hoehn’s span-zero non-chainable plane continuum. |
@@ -184,7 +186,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1153](solved/m1153/README.md) | Ch. 52 Q5(b). Yes, the omitted space can be C([0,ω₂]) by Brech–Koszmider. |
 | [m1154](solved/m1154/README.md) | Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem. |
 | [m1162](solved/m1162/README.md) | Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample. |
-| [m1163](solved/m1163/README.md) | Ch. 52 Q13. Yes in ZFC by Schlackow’s separable Koszmider compactum. |
 | [m1164](solved/m1164/README.md) | Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism. |
 | [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
 | [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
@@ -194,7 +195,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1480](solved/m1480/README.md) — Ch. 63 Q3.3: a monotone covering version of countable paracompactness | Affirmative: monotone shrinking of countable increasing open covers is equivalent to MCP; Good–Haynes (2007), Theorem 3(4). |
 | [m1485](solved/m1485/README.md) — Ch. 63 Q3.8: a normal space with Dowker square in ZFC | Affirmative in ZFC: Rudin's Dowker space has normal square by Szeptycki (2010), and its square is not countably paracompact. |
 | [m1488](solved/m1488/README.md) — Ch. 63 Q3.11: a Dowker space with Dowker square | Affirmative in ZFC: the same Rudin–Szeptycki example is Dowker and has Dowker square. |
-| [m1583](https://doi.org/10.1016/j.topol.2009.04.038) — Ch. 68 Q3 — biquotient sequence-covering maps | Exactly the locally convergent-sequence spaces, for the book’s compact-lift definition. |
 | [m1584](https://doi.org/10.1016/j.topol.2011.05.027) — Ch. 68 Q4 — point-regular cs*-networks | Affirmative, An–Tuyen (2011). |
 | [m1586](solved/m1586/README.md) — Ch. 68 Q6, Connected first-countable open images | Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580. |
 | [m1604](solved/m1604/README.md) — Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups | Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8. |

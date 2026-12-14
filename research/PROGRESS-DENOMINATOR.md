@@ -21,12 +21,14 @@ The reduced classification below is based on the repository solution indexes, no
 
 ## Resolutions recorded for numbered items
 
+The attribution-only review moves m11, m13, m423, m1163 and m1583 to the project category; their published inputs and earlier answers remain credited. Neither the union of resolved marginals nor the denominator changes.
+
 The [resolution ledger](progress-resolutions.tsv) is the source of the totals below. Each marginal occurs once. The ledger builds on the [December 13 pending-inventory snapshot](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f13dc0d643c85beec17bde3c4a09825f37531a41/research/pending-inventory), which remains an archival snapshot rather than the current counter.
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 101 |
-| External only (no project answer counted) | 66 |
+| Project, including credited transfers and derived answers | 106 |
+| External only (no project answer counted) | 61 |
 | Not yet classified as resolved here | 1,446 |
 | Total numbered draft items | 1,613 |
 

@@ -13,3 +13,17 @@ Base 1b4cd7bf2a6dc47b99ea7e630c43c8db23662f2c. Owner-directed correction: a proj
 Already project entries P4, P65–P67, P71, P1003, P1007 and P54–P55 were removed from the literature-only index; their published references remain in DUAL-SOLUTIONS.md and manuscripts. No recount. m143's stronger printed-extract variant is indexed as an uncounted project variant. The canonical draft answer remains external. m1604 is literature-only because the archived solution invokes the exact published classification. m1605 remains an uncounted project candidate. P14 and P32 have restricted project arguments, not a different full proof of the general book statement. P1006 is a proper-target adaptation of the published laminar method, not a claim of a wholly independent metric construction. m1597's own contribution is the explicit periodicity counterexample and source realization, not the full published classification. No new Lean audit was performed. This review covers the documented main ledger, not every unmerged branch or exhaustive publication priority.
 
 Before 76 project / 59 literature-only; after 81 project / 54 literature-only. Total 135 unchanged.
+
+## Second pass: complete transfers left in the literature-only ledger
+
+Checked the 66 external-only ledger rows at `1ceb9f325a6755f82c2512727fc09bd71a7793fe`, their solution manuscripts or linked research records, and primary sources for the ambiguous cases. Moved five documented project reconstructions or transfers, not five new answers:
+
+- [P12 / m11](../solved/P12/README.md): Conditional in ZFC: complete a Souslin line to a compact LOTS, then transfer hereditary Lindelöfness and first countability to apply Gruenhage’s theorem on every subspace.
+- [P14 / m13](../solved/P14/README.md): Affirmative in ZFC: recover hereditary Lindelöfness and first countability of every subspace, then apply Gruenhage’s theorem.
+- [m423 / m423](../solved/m423/README.md): Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model.
+- [m1163 / m1163](../solved/m1163/README.md): Affirmative in ZFC: dense-sample evaluation and operator conjugacy transfer Schlackow’s separable Koszmider compactum to a closed subspace of ℓ∞.
+- [m1583 / m1583](../solved/m1583/README.md): Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences.
+
+Kept P13 external because Gruenhage explicitly states its answer. Kept m100 and m101 external: Liu and Lin state the two clauses of this exact question and point out the theorem chain. P32 and P52 retain upper-layer or restricted certified work, but not a separate book-scope proof. m143 retains its separate printed-variant project entry; it does not replace the canonical draft's published answer. The other external entries were not promoted solely because an author name was absent from an index row or a Lean helper existed. No new certification was run; applicable previous successful audits remain linked.
+
+The total is unchanged: 101 project / 66 literature-only becomes **106 project / 61 literature-only**, still 167 distinct numbered answers. No priority claim.
