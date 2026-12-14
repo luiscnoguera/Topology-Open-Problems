@@ -27,8 +27,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 149 |
-| External only (no project answer counted) | 74 |
+| Project, including credited transfers and derived answers | 153 |
+| External only (no project answer counted) | 70 |
 | Not yet classified as resolved here | 1,390
 | Total numbered draft items | 1,613 |
 

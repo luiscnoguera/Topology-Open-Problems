@@ -30,10 +30,6 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m227](../m227/README.md) — Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2.
 - [m241](../m241/README.md) — Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy.
-- [m281](../m281-m284/README.md#m281) — Ch. 9 Q8.6: Negative in ZFC: Split(B_Omega,B_Lambda) is not hereditary; free ultrafilter coordinate cover. Tsaban (2004).
-- [m282](../m281-m284/README.md#m282) — Ch. 9 Q8.6: Negative in ZFC: Split(B_Omega,B_Omega) is not hereditary; same witness. Tsaban (2004).
-- [m283](../m281-m284/README.md#m283) — Ch. 9 Q8.6: Relative independence: negative under CH; consistently affirmative by Tsaban (2004), Theorem 5.1. Tsaban (2004).
-- [m284](../m281-m284/README.md#m284) — Ch. 9 Q8.6: Negative in ZFC: Split(B_T,B_Gamma) is not hereditary; tower coordinate cover. Tsaban (2004).
 - [m299](../m299/README.md) — Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah.
 - [m302](https://arxiv.org/abs/1208.5424), the partition pseudointersection number: Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities.
 

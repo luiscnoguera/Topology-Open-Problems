@@ -6,13 +6,13 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 149 project resolutions, 74 external-only decisions, and 1,390 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 153 project resolutions, 70 external-only decisions, and 1,390 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
 ## Our solutions
 
-Project-developed proofs, distinct alternative arguments and substantive adaptations belong here even when the conclusion was published previously. Published antecedents and shared methods are credited in the manuscripts and the [proof provenance index](research/DUAL-SOLUTIONS.md). Count each marginal once. Literature-only answers are listed separately.
+Project-developed proofs, distinct alternative arguments and verified reconstructions belong here even when the conclusion was published previously. Published antecedents and shared methods are credited in the manuscripts and the [proof provenance index](research/DUAL-SOLUTIONS.md). Count each marginal once. Literature-only answers are listed separately.
 
 | Problem | Result |
 |---|---|
@@ -86,6 +86,10 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m239](solved/m239/README.md) | Ch. 9 Q6.5. Negative under CH. One chain modulo finite edits gives two γ-sets with non-Menger product. |
 | [m240](solved/m240/README.md) | Ch. 9 Q6.6. Negative under CH, even for the square of one Gerlits–Nagy space built from m239. |
 | [m244](solved/m244/README.md) | Ch. 9 Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH. |
+| [m281](solved/m281-m284/README.md#m281) | Ch. 9 Q8.6. Negative in ZFC: a free-ultrafilter coordinate cover blocks hereditary omega-to-large splitting. Project reconstruction with credit to Tsaban (2004). |
+| [m282](solved/m281-m284/README.md#m282) | Ch. 9 Q8.6. Negative in ZFC: the same coordinate cover blocks hereditary omega-to-omega splitting. Project reconstruction with credit to Tsaban (2004). |
+| [m283](solved/m281-m284/README.md#m283) | Ch. 9 Q8.6. Relative independence: a counterexample under CH; consistency of hereditariness by Tsaban’s model. Project reconstruction with credit to Tsaban (2004). |
+| [m284](solved/m281-m284/README.md#m284) | Ch. 9 Q8.6. Negative in ZFC: a tower coordinate cover has no gamma subcover. Project reconstruction with credit to Tsaban (2004). |
 | [m295](solved/m295/README.md) | Ch. 9 Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group. |
 | [m296](solved/m296/README.md) | Ch. 9 Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model. |
 | [m298](solved/m298/README.md) | Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. |
@@ -192,10 +196,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
 | [m227](solved/m227/README.md) | Ch. 9 Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2. |
 | [m241](solved/m241/README.md) | Ch. 9 Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy. |
-| [m281](solved/m281-m284/README.md#m281) — Ch. 9 Q8.6 | Negative in ZFC: Split(B_Omega,B_Lambda) is not hereditary; free ultrafilter coordinate cover. Tsaban (2004). |
-| [m282](solved/m281-m284/README.md#m282) — Ch. 9 Q8.6 | Negative in ZFC: Split(B_Omega,B_Omega) is not hereditary; same witness. Tsaban (2004). |
-| [m283](solved/m281-m284/README.md#m283) — Ch. 9 Q8.6 | Relative independence: negative under CH; consistently affirmative by Tsaban (2004), Theorem 5.1. Tsaban (2004). |
-| [m284](solved/m281-m284/README.md#m284) — Ch. 9 Q8.6 | Negative in ZFC: Split(B_T,B_Gamma) is not hereditary; tower coordinate cover. Tsaban (2004). |
 | [m299](solved/m299/README.md) | Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah. |
 | [m302](https://arxiv.org/abs/1208.5424) — the partition pseudointersection number | Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities. |
 | [m218](solved/m218/README.md) — Ch. 9 Problem 3.1, Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6. |

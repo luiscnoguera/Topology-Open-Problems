@@ -46,6 +46,8 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 
 ### Verified transfers and reconstructions recovered from the literature-only index
 
+- [m281–m284](../solved/m281-m284/README.md): the project reconstructs the four exact book answers using coordinate covers and audits the combinatorial core in Lean. [Boaz Tsaban (2004)](https://doi.org/10.1016/j.apal.2003.03.001) supplies the coordinate-cover characterization, analytic ambient result, ultrafilter and tower obstructions, and the consistency model. No priority claim.
+
 - [P12 / m11](../solved/P12/README.md): compact completion and transfer to all subspaces. Gruenhage (2008), Theorem 5.1, and the classical ordered-space results supply the inputs. The existence implication is conditional on the existence of a Souslin line.
 - [P14 / m13](../solved/P14/README.md): project hereditary reduction using the first-countable Lindelöf GO-space theorem of [Gruenhage (2008)](https://webhome.auburn.edu/~gruengf/papers/monocomp2.pdf). Lean verifies the reduction with that theorem explicit.
 - [m423](../solved/m423/README.md): the project selects a convergent diagonal meeting every row. The [Hrušák–Ramos-García model](https://doi.org/10.1016/j.aim.2014.05.009) supplies metrizability, not a new project consistency theorem.
