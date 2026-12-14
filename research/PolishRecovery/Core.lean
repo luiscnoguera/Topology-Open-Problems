@@ -22,7 +22,7 @@ theorem diagonalDominates (g : ℕ → ℕ → ℕ) :
   have hi : i ∈ Finset.range (n+1) := Finset.mem_range.mpr (by omega)
   have h : g i n ≤ (Finset.range (n+1)).sup (fun j => g j n) :=
     Finset.le_sup (f := fun j => g j n) hi
-  omega
+  exact Nat.lt_succ_of_le h
 #print axioms diagonalDominates
 
 theorem tailStageClosed (f : ℕ → ℕ) (N : ℕ) :
