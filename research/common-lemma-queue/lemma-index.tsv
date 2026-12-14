@@ -7,4 +7,4 @@ CL-005	m137,m138	2	countable continuous unique finite-carrier coding	CL-005.md	b
 CL-006	m145,m146	2	Boolean algebra countable ultrafilter quotients	CL-006.md	batch-003/DETECTOR-003.md
 CL-007	m232,m233,m236,m237,m238	5	Borel rectangular recovery modulo point-finite errors [assigned to separate prover; locked]	CL-007.md	batch-005/DETECTOR-005.md
 CL-008		0	RETIRED: residual finite block D-space route contradicted by known examples	CL-008.md	batch-007/DETECTOR-007.md
-CL-009	m342,m343,m345,m346,m347,m348	6	Interior recovery from CP closed profiles	CL-009.md	batch-007/DETECTOR-007.md
+CL-009	m342,m343,m345,m346,m347,m348	6	Local recovery of one chosen M1 open base via countable CP closed profiles (revision 2)	CL-009.md	batch-007/DETECTOR-007.md
