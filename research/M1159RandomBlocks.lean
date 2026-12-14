@@ -42,6 +42,7 @@ theorem normalized_variance {I : Type*} [Fintype I] [Nonempty I]
       div_le_div_of_nonneg_right hsum (sq_nonneg _)
     _ = M^2 / (Fintype.card I : ℝ) := by
       field_simp
+      ring
 
 /-- A single signed witness evaluates to one on every normalized block. -/
 theorem sign_witness {I : Type*} [Fintype I] [Nonempty I]
