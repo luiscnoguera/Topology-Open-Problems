@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — Coordinate-cover heredity (m281–m284)
+
+Four previously unrecorded external answers: m281, m282 and m284 negative in ZFC; m283 relatively independent (CH counterexample and Tsaban's positive consistency model). [Written proof and audited core](solved/m281-m284/README.md). First audit 49234238751 passed; explicit detector-term replay passed its compilation step in 49234785197. The conditional m271 construction remains on research/coordinate-heredity-m281-m284, uncounted. CL-007 untouched. Counts: 149 project, 74 external, 223 distinct, 1,390 not yet classified.
+
 ## 2026-12-14 — m1055 and m1059, exact Chapter 46 answers
 
 - [m1055](solved/m1055/README.md): literature-only, affirmative; Kalugin (2005), Corollary 2 and Appendix, Clark–Hunton (2012), Definition 2.4 and Remark 5.3. Exact printed page and published pages visually checked. No new Lean certification.
