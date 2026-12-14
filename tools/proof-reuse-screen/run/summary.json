@@ -1,0 +1,25 @@
+{
+  "by_recipe": {
+    "cylinder-extension": 3,
+    "polish-direct": 1,
+    "table-map": 1,
+    "table-orbit": 12,
+    "table-relative": 12
+  },
+  "draft_anchors": 1612,
+  "lead_rows": 29,
+  "pdf_sha256": "317ea9d39aa8df4b40f2cc7189eb03352627840e31afce17f028b68889d4a02d",
+  "pending": 1371,
+  "recipes": 11,
+  "removed_stale_entries": 0,
+  "resolved_excluded": 242,
+  "rows_written": 1371,
+  "shared_anchor_groups_checked": 99,
+  "shared_anchor_groups_with_leads": 4,
+  "shared_anchor_lead_rows": 5,
+  "status": {
+    "no_recipe_match": 1090,
+    "screen_match": 29,
+    "shared_anchor_manual_split": 252
+  }
+}
