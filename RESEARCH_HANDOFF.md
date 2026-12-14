@@ -1,5 +1,9 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — Additive-cover recovery (m308–m311)
+
+Four affirmative ZFC answers: [shared manuscript](solved/m308-m311/README.md). Seven Lean kernels compiled, standard axioms only, [audit 49240449172](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). Full mathematical transfers are written; external characterization theorems and metric constructions are not formalized. Shelah, Weiss and Zindulka credited; the 2026 preprint is not required as a proof dependency. See [screening notes](research/additive-cover-recovery.md) for m242, m243, m307 and m312; none counted. CL-007 untouched. Ledger: 158 project, 70 external-only, 228 distinct, 1,385 not yet classified.
+
 ## 2026-12-14 — Rank resolvability, exact m172
 
 [m172](solved/m172/README.md) is negative in ZFC; Lipin's crossing-fibre argument reconstructed, with four audited declarations at b598375a ([run 49236974748](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748)). The [research notes](research/rank-resolvability-m172.md) give a CH countable T1 non-3-resolvable-square construction for m173/m174, and the ZFC negative Hausdorff/regular countable clauses of m174. Do not count either full marginal or m271 yet. m281–m284 unchanged. Counts: 154 project, 70 external-only, 224 distinct, 1,389 not yet classified. Mere literature references do not create entries.

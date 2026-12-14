@@ -1,4 +1,9 @@
 
+## 2026-12-14 — Additive-cover recovery (m308–m311)
+
+Four affirmative ZFC answers: [shared manuscript](solved/m308-m311/README.md). Seven Lean kernels compiled, standard axioms only, [audit 49240449172](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). Full mathematical transfers are written; external characterization theorems and metric constructions are not formalized. Shelah, Weiss and Zindulka credited; the 2026 preprint is not required as a proof dependency. See [screening notes](research/additive-cover-recovery.md) for m242, m243, m307 and m312; none counted. CL-007 untouched. Ledger: 158 project, 70 external-only, 228 distinct, 1,385 not yet classified.
+
+
 
 ## Current certified status — 2026-12-10
 

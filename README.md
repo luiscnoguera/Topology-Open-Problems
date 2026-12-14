@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 154 project resolutions, 70 external-only decisions, and 1,389 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 158 project resolutions, 70 external-only decisions, and 1,385 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -95,6 +95,10 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m296](solved/m296/README.md) | Ch. 9 Q10.5. Yes consistently. Sparse integer support coding gives Menger without Rothberger in the Weiss model. |
 | [m298](solved/m298/README.md) | Ch. 9 Q10.7. Under CH a subgroup of ℤ^ω of size continuum satisfies S₁(BΩ,BΓ) in every finite power by simultaneous integer tests. |
 | [m300](solved/m300/README.md) | Ch. 9 Q11.2. Independent. Direct fresh-coordinate construction for p < p* and a Fubini ultrafilter proof of the CH side. Machura–Shelah–Tsaban credited. |
+| [m308](solved/m308-m311/README.md#m308) | Ch. 9 Q12.5(1). Meager-additive products: grouped-cover allocation, credited Weiss (2009) and Zindulka (2019/2022). [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
+| [m309](solved/m308-m311/README.md#m309) | Ch. 9 Q12.5(2). Null-additive products: square-scheduled bounded rows and summable cubes, credited Weiss (2014) and Shelah (1995). [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
+| [m310](solved/m308-m311/README.md#m310) | Ch. 9 Q12.6(1). Meager-additivity under binary pullback: three-cylinder transfer, credited Weiss (2009) and Zindulka (2019/2022). [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
+| [m311](solved/m308-m311/README.md#m311) | Ch. 9 Q12.6(2). Null-additivity under binary pullback: three-cylinder transfer and bounded rows from published Shelah–Weiss inputs; Zindulka (2026 preprint) prior answer credited. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
 | [m420](solved/C23-MALYKHIN/README.md) — Ch. 23 Problem 1 (Malykhin) | Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875). |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 | [m423](solved/m423/README.md) | Affirmative consistently: the project’s metric diagonal selection meets every row in the Hrušák–Ramos-García model. |

@@ -75,3 +75,7 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 ### Related result with different scope
 
 [m1066](../solved/m1066/README.md) gives a topological integer test. Lee–Solomyak [Corollary 5.7](https://arxiv.org/pdf/1804.10235#page=25) supplies an earlier measurable pure-dilation obstruction under primitivity. Only the project row is counted.
+
+### Chapter 9 · Additive covers
+
+- [m308–m311](../solved/m308-m311/README.md): Weiss (2009, 2014) and Zindulka (2019, 2022; 2026 preprint for binary null-additivity) credited. Project deductions use grouped allocation, bounded-row schedules, Shelah’s block characterization, Weiss’s coding and a three-cylinder binary pullback. No claim of priority; the 2026 preprint is not a proof dependency.
