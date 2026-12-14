@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,341 numbered items retained out of 1,613**. Removed 202 recorded project items and 70 recorded externally answered items without double counting.
+**1,337 numbered items retained out of 1,613**. Removed 206 recorded project items and 70 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -43,11 +43,11 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [27. Small Dowker spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=243) | 20 | m476–m495 |
 | [28. Reflection of topological properties to ℵ1](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=251) | 9 | m496–m504 |
 | [29. The Scarborough–Stone problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=259) | 2 | m506–m507 |
-| [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 23 | m508–m514, m516–m521, m523–m531, m533 |
+| [30. Questions in and out of context](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=271) | 21 | m508–m511, m514, m516–m521, m523–m531, m533 |
 | [31. An update on the elusive fixed-point property](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=275) | 38 | m534–m571 |
 | [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 38 | m572–m580, m584–m602, m607–m609, m611–m612, m615–m617, m619–m620 |
 | [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 18 | m625–m632, m636, m638–m646 |
-| [34. Indecomposable continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=315) | 39 | m647–m652, m654–m656, m658–m687 |
+| [34. Indecomposable continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=315) | 37 | m647–m648, m650–m652, m654–m656, m658–m663, m665–m687 |
 | [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 41 | m688–m690, m695–m696, m698, m702–m703, m706–m708, m710–m715, m717–m720, m724, m727–m731, m733–m734, m737–m746, m748–m749 |
 | [36. Half-homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=347) | 14 | m752, m755, m757, m759–m762, m765–m770, m772 |
 | [37. Thirty open problems in the theory of homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=357) | 32 | m775–m801, m803–m807 |
