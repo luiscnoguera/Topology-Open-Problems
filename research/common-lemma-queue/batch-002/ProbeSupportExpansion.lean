@@ -8,7 +8,10 @@ def qPartition {X I : Type*} [TopologicalSpace X] (w : I → X → ℝ) : Prop :
 
 -- P^gamma normal-cover refinement input restricted to I, and the full countable
 -- locally finite partition extension input. No closedness assumption on A.
-theorem supportExpansion {X I : Type*} [TopologicalSpace X] [TychonoffSpace X]
+theorem supportExpansion {X I : Type*} [TopologicalSpace X] [T1Space X]
+    (hreg : ∀ (F : Set X), IsClosed F → ∀ x : X, x ∉ F →
+      ∃ g : X → ℝ, Continuous g ∧ (∀ y, 0 ≤ g y ∧ g y ≤ 1) ∧
+        g x = 0 ∧ ∀ y ∈ F, g y = 1)
     (A : Set X)
     (hC : ∀ g : A → ℝ, Continuous g → ∃ G : X → ℝ, Continuous G ∧ ∀ a : A, G a.val = g a)
     (hP : ∀ (U : I → Set A) (w : I → A → ℝ),
