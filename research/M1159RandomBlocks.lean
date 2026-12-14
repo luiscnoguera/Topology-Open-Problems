@@ -23,7 +23,7 @@ theorem diagonal_second_moment {I : Type*} [Fintype I] [DecidableEq I]
 
 /-- Normalized variance bound, given bounded sample values. -/
 theorem normalized_variance {I : Type*} [Fintype I] [Nonempty I]
-    (a : I → ℝ) (M : ℝ) (hM : 0 ≤ M) (ha : ∀ i, |a i| ≤ M) :
+    (a : I → ℝ) (M : ℝ) (ha : ∀ i, |a i| ≤ M) :
     (∑ i, (a i)^2) / (Fintype.card I : ℝ)^2 ≤
       M^2 / (Fintype.card I : ℝ) := by
   have hn : (0 : ℝ) < (Fintype.card I : ℝ) := by
