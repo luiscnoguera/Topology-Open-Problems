@@ -1,6 +1,6 @@
 import Mathlib
 open Set Topology
-theorem gridProbe {A : Type*} [DecidableEq A] (S T : Finset A)
-    (h : S ⊆ T) (hc : T.card ≤ S.card) : S = T := by
+theorem gridProbe {A B : Type*} (f : A → B) (H C : Set A)
+    (h : H ⊆ C) : f '' H ⊆ f '' C := by
   show_term bridge_discover
 #print axioms gridProbe

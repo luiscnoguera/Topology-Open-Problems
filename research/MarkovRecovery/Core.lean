@@ -25,7 +25,11 @@ theorem labelUniqueness {A : Type*} (g h : A → A)
     (a b : Bool)
     (ha : y = (if a then g x else h x))
     (hb : y = (if b then g x else h x)) : a = b := by
-  cases a <;> cases b <;> simp_all
+  cases a <;> cases b
+  · rfl
+  · exact False.elim (hne x (hb.symm.trans ha))
+  · exact False.elim (hne x (ha.symm.trans hb))
+  · rfl
 
 #print axioms finiteGridEquality
 #print axioms imageGridCard
