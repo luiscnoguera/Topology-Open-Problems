@@ -6,7 +6,7 @@ theorem discreteCarriers {X : Type*} [TopologicalSpace X] [RegularSpace X] [T1Sp
     (P : Set (Set X)) (hcover : ⋃₀ P = univ)
     (hfinite : ∀ x : X, {C : Set X | C ∈ P ∧ x ∈ C}.Finite)
     (hcompact : ∀ C ∈ P, IsCompact C)
-    (hmetric : ∀ C ∈ P, MetrizableSpace C)
+    (hmetric : ∀ C ∈ P, TopologicalSpace.MetrizableSpace C)
     (hdet : ∀ s : Set X, (∀ C ∈ P, IsClosed (Subtype.val ⁻¹' s : Set C)) → IsClosed s) :
     ∃ F : ℕ → Set (Set X),
       (⋃₀ (⋃ n, F n) = univ) ∧
