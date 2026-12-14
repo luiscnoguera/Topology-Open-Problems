@@ -181,3 +181,7 @@ Literature decisions [m1162](../solved/m1162/README.md), [m1163](../solved/m1163
 
 - m351 (Ch. 15 Problem 7): the converse is exactly Reznichenko (2008), DOI 10.1016/j.topol.2007.04.030. Publisher abstract confirms the conclusion; no independent reconstruction here. m349 is now answered by [explicit escaping cylinders](../solved/m349/README.md); m350 still needs WAP, not mere stratifiability or M1. See [scope notes](PolishRecovery/README.md#scope).
 - m616/m617: the marked-point metric inverse does not intrinsically identify singleton or marked subspaces under arbitrary homeomorphisms of distinct hyperspaces; no third closure from m622/m623.
+
+## Relative-deformation invariant, remaining obligations
+
+- m621 and m802 are now complete written [solutions](InvariantRelative/Proofs.md) with local Lean replay. m559 and m560 require a realization or exclusion theorem for positive terminal displacement; m714 requires exclusion of every contraction (not only a contraction fixing its Q-point); m715 requires compatible global contractions on each subcontinuum. m713 and m737–m739 are newly annotated conditional transfers, not solutions. [Audit and screening notes](InvariantRelative/README.md).

@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 172 project resolutions, 70 external-only decisions, and 1,371 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 174 project resolutions, 70 external-only decisions, and 1,369 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -120,6 +120,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1057](solved/m1057/README.md) | Ch. 46 Q4. Negative in ZFC: a large multiple of a Penrose Kronecker factor plus a circle map representing a non-eigenfunction cohomology class gives a torus bundle not homotopic to any Kronecker factor. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m1058](solved/m1058/README.md) | Ch. 46 Q5. Negative in ZFC: the same Penrose torus bundle has totally disconnected fibers and the original tiling flow has pure point discrete spectrum. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m614](solved/m614/README.md) | Ch. 32 Problem 43. Negative in ZFC by the separated K5 × K5 chart and Skopenkov's nonembedding theorem; project reconstruction with published ingredients credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
+| [m621](solved/m621/README.md) — Ch. 32 Problem 50 | Negative in ZFC: S^1 is not contractible yet its marked-pair copy is a strong deformation retract of F_2(S^1), via the explicit symmetric sum/product segment interpolation. Morton (1967) credited; no priority claim. Complete written proof; audited interpolation/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
 | [m622](solved/m622/README.md) | Ch. 32 Problem 51. Negative in ZFC by marked-point inverse Lipschitz recovery and graph isometry; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 | [m623](solved/m623/README.md) | Ch. 32 Problem 52. Negative in ZFC by the same marked-point recovery for every finite connected graph; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 | [m709](solved/m709/README.md) | Ch. 35 Problem 20. Contractions characterized by finite distance graphs with two prescribed boundary layers. |
@@ -141,6 +142,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m771](solved/m771/README.md) | Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors. |
 | [m773](solved/m773/README.md) | Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests. |
 | [m774](solved/m774/README.md) | Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes. |
+| [m802](solved/m802/README.md) — Ch. 37 Question 27 | Affirmative in ZFC: a continuous minimum Whitney increment and joint inclusion-increasing expansion yield a strong deformation retract onto the ample subcontinua of every homogeneous metric continuum. Effros and Prajs–Whittington credited; complete written proof; audited moving minimum/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
 | [m1059](solved/m1059/README.md) | Ch. 46 Q6. Negative in ZFC: a marked-block deformation destroys proximality via half-phase drift, even after independent shifts of representatives. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465); complete written counterexample. |
 | [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. |
 | [m1066](solved/m1066/README.md) | Ch. 46 Q13. Integer near-return criterion for topological weak mixing without FLC. |
