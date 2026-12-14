@@ -1,5 +1,7 @@
 # m59–m60: Nonregular Isbell topology on a two-valued function space
 
+[Watch the visual proof: Why the Isbell space need not be Tychonoff](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b017364b80fbebf27001b0415663792afc0e6e35/media/proof-series/m60-visual-proof.mp4)
+
 Luis Noguera research program. Chapter 3, Problem 7, draft p.18 (PDF page 28), marginals 59–60, [original book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=28). In the printed numbering these are 60–61. **Negative answers in ZFC.** The written proof and formal certificate are given below; independent mathematical peer review is still welcome. Both domain and target are zero-dimensional Hausdorff.
 
 ## Domain and target
