@@ -1,0 +1,117 @@
+name: Invariant recovery audit
+on:
+  push:
+    branches: [research/astra-invariant-recovery-20261214]
+    paths:
+      - 'research/RelativeRecovery/RelativeCore.lean'
+      - 'research/RelativeRecovery/Probe.lean'
+      - '.github/workflows/invariant-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch pinned Mathlib
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile integrated proof without detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git hash-object research/RelativeRecovery/RelativeCore.lean
+          lake env lean -DwarningAsError=true research/RelativeRecovery/RelativeCore.lean | tee /tmp/point-axioms.txt
+          python3 - <<'PY'
+          import re
+          log=open('/tmp/point-axioms.txt').read()
+          for name in ['relativeResidual','intervalInterpolation','interpolationBoundary','movingMinimum','stopContinuous','stopBoundary']:
+              m=re.search("'"+name+r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",log)
+              assert m and set((m.group(1) or '').replace(',',' ').split()) <= {'propext','Classical.choice','Quot.sound'},name
+          PY
+  detector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch detector dependencies
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Discover and independently replay successful terms
+        working-directory: detector
+        run: |
+          set -euo pipefail
+          probe="$GITHUB_WORKSPACE/target/research/RelativeRecovery/Probe.lean"
+          report="$RUNNER_TEMP/finite-tables-report.json"
+          status=0
+          node research/BridgeProIntake.mjs --frontier-report "$probe" > "$report" || status=$?
+          echo "Detector exit: $status"
+          cat "$report"
+          sed "s/passTableEntry/stopCompositionProbe/g; s/open Set Filter Topology/open Set Filter Topology/g" "$GITHUB_WORKSPACE/target/research/FiniteTables/replay-probes.py" > "$RUNNER_TEMP/replay-point.py"
+          python3 "$RUNNER_TEMP/replay-point.py" "$report" "$probe" "$RUNNER_TEMP/CompactReplay.lean"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finite-tables-detector
+          path: |
+            ${{ runner.temp }}/finite-tables-report.json
+            ${{ runner.temp }}/CompactReplay.lean
+          if-no-files-found: warn
+  invariant-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b399ce003625cedeffaab95f77e941934fd27eae
+          path: snapshot
+      - uses: actions/checkout@v4
+        with:
+          ref: a14245bb746afeab84a621dd668877f3ef66bc94
+          path: scanner
+      - uses: actions/checkout@v4
+        with:
+          path: target
+      - name: Run original scanner and extended annotations on identical main inputs
+        run: |
+          set -euo pipefail
+          test "$(git -C snapshot rev-parse HEAD)" = b399ce003625cedeffaab95f77e941934fd27eae
+          test "$(git -C scanner rev-parse HEAD)" = a14245bb746afeab84a621dd668877f3ef66bc94
+          curl -fL --retry 2 --max-time 120 'https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf' -o /tmp/open2.pdf
+          python -m pip install -r scanner/tools/proof-reuse-screen/requirements.txt
+          python -m unittest discover -s scanner/tools/proof-reuse-screen -v
+          python scanner/tools/proof-reuse-screen/invariant.py /tmp/open2.pdf snapshot/research/pending-inventory/remaining.tsv snapshot/research/progress-resolutions.tsv /tmp/original
+          python scanner/tools/proof-reuse-screen/invariant.py /tmp/open2.pdf snapshot/research/pending-inventory/remaining.tsv snapshot/research/progress-resolutions.tsv /tmp/extended --annotations target/research/RelativeRecovery/invariant-cases-extended.json
+          cat /tmp/original/invariant-leads.tsv
+          cat /tmp/extended/invariant-leads.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: invariant-output
+          path: |
+            /tmp/original/
+            /tmp/extended/
