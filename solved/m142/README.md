@@ -1,3 +1,5 @@
 # m142 — compact metrizable-valued USC images
 
+[Watch the visual proof: A compact metrizable-valued counterexample](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b017364b80fbebf27001b0415663792afc0e6e35/media/proof-series/m142-visual-proof.mp4)
+
 Negative in ZFC. Chapter 6, draft p.49 Q14 (printed 145). The [m141 construction](../m141/README.md) gives X in LΣ(≤ω) and an onto upper semicontinuous multimap q⁻¹:X⇒Y with values of size at most three, hence compact metrizable, while Y is not in LΣ(≤ω). This is exactly a counterexample to Q14, not merely a fixed-rank obstruction. The two questions have separate marginal identifiers but share one proof. Avilés–Krupski's Theorem 3.3 is a credited dependency, not an assertion of a previously published answer to Q14. [Lean kernels](../m141/FiniteQuotient.lean), [detector replay](../m141/DetectorReplay.lean), [successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). Concrete geometry and the published nonmembership theorem are written dependencies, not end-to-end formalized.
