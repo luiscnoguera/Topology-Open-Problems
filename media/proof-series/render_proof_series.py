@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Full-width visual proofs for m1585 and m1591; requires Pillow and FFmpeg."""
+import argparse, math, os, subprocess
+from functools import lru_cache
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+
+W,H,FPS=1280,720,24
+COL=("#60e8ff","#ffab6c","#aaa2ff","#79efa4","#ff79ab")
+BG="#000000"
+GREY="#8794aa"
+GRID="#263143"
+WHITE="#f5f7fb"
+
+@lru_cache(None)
+def font(size,style):
+    f={"r":"DejaVuSans.ttf","m":"DejaVuSansMono.ttf","s":"DejaVuSerif.ttf"}
+    return ImageFont.truetype(str(Path(os.getenv("ANIMATION_FONT_DIR",
+        "/usr/share/fonts/truetype/dejavu"))/f[style]),size)
+
+def ease(x):
+    x=max(0,min(1,x));return x*x*(3-2*x)
+
+class Scene:
+    def __init__(self,id,topic,time,total):
+        self.im=Image.new("RGB",(W,H),BG);self.d=ImageDraw.Draw(self.im)
+        self.text(640,26,id+"   /   "+topic,16,GREY,"m")
+        self.line((75,121),(1205,121),GRID,1)
+        self.line((98,611),(1182,611),GRID,1)
+        self.text(1213,686,"LUIS NOGUERA",14,GREY,"m","rm")
+        self.line((65,703),(1215,703),GRID,2)
+        self.line((65,703),(65+1150*time/total,703),COL[0],2)
+    def text(self,x,y,s,n=25,c=WHITE,k="r",anchor="mm"):
+        self.d.text((x,y),s,fill=c,font=font(n,k),anchor=anchor)
+    def line(self,a,b,c=GRID,w=2):
+        self.d.line((a,b),fill=c,width=w)
+    def dot(self,x,y,r,c,outline=None):
+        self.d.ellipse((x-r,y-r,x+r,y+r),fill=c,outline=outline,width=2)
+    def box(self,xy,c=GRID,fill=None,r=14):
+        self.d.rounded_rectangle(xy,r,fill=fill,outline=c,width=2)
+    def arrow(self,a,b,c=GREY,w=3):
+        self.line(a,b,c,w)
+        q=math.atan2(b[1]-a[1],b[0]-a[0])
+        self.d.polygon((b,(b[0]-15*math.cos(q-.42),b[1]-15*math.sin(q-.42)),
+                           (b[0]-15*math.cos(q+.42),b[1]-15*math.sin(q+.42))),fill=c)
+    def head(self,s): self.text(640,75,s,43,WHITE,"s")
+    def cap(self,a,b="",c=WHITE):
+        self.text(640,640,a,21,c)
+        if b:self.text(640,673,b,16,GREY)
+
+def m1585(t):
+    s=Scene("m1585","CONNECTED QUOTIENT IMAGES",t,44)
+    if t<11:
+        s.head("Connect the local pieces")
+        pts=[(262,440),(440,350),(631,445),(805,341),(995,413),(625,249)]
+        edges=[(0,1),(1,2),(2,3),(3,4),(1,5),(5,3)]
+        for j,(a,b) in enumerate(edges):
+            if t>.4+.6*j:s.line(pts[a],pts[b],GREY,3)
+        for j,(x,y) in enumerate(pts):
+            if t<.4+.6*j:continue
+            s.dot(x,y,48,"#2a3a51",COL[j%5]);s.text(x,y,("U₀","U₁","U₂","U₃","U₄","U₅")[j],31)
+        if t>5:s.text(640,548,"Join two sets when they intersect",22,GREY)
+        s.cap("Local compactness and paracompactness give a locally finite open cover",
+              "with compact closures. This is its intersection graph.")
+    elif t<20:
+        s.head("Finite steps cover the whole graph")
+        xy=[(630,341),(470,243),(451,429),(801,242),(807,448),(296,190),(255,370),(971,174),(1002,387)]
+        edges=[(0,1),(0,2),(0,3),(0,4),(1,5),(2,6),(3,7),(4,8)]
+        level=min(2,int((t-11)/1.5))
+        for a,b in edges:
+            if (1 if b<5 else 2)<=level:s.line(xy[a],xy[b],GREY,3)
+        for i,(x,y) in enumerate(xy):
+            depth=0 if i==0 else 1 if i<5 else 2
+            if depth<=level:s.dot(x,y,20,COL[depth])
+        s.text(640,545,"Countably many finite layers  →  countably many compact closures",22,WHITE)
+        s.cap("Each set meets only finitely many others. Connectedness keeps the graph in one component.",
+              "The source is σ-compact, so every continuous image is σ-compact.")
+    elif t<36:
+        s.head("Escape a purported compact cover")
+        left, top, width, height = 321, 200, 147, 81
+        s.text(105,161,"Compact sets",18,GREY,"m","lm")
+        s.text(1131,161,"Coordinates",18,GREY,"m","rm")
+        topcols=("1","2","3","4")
+        for j,x in enumerate(topcols):s.text(left+width*(j+.5),161,"coord. "+x,17,GREY,"m")
+        for i in range(4):
+            y=top+i*height
+            s.text(260,y+height/2,("K₁","K₂","K₃","K₄")[i],27,COL[i],"s","rm")
+            for j in range(4):s.box((left+j*width+6,y,left+(j+1)*width-6,y+height-10),GRID)
+            if t>=20+i*1.55:
+                x=left+width*(i+.5); s.box((x-width/2+6,y,x+width/2-6,y+height-10),COL[i],"#111b2d")
+                s.text(x,y+height/2-4,("≤ b₁","≤ b₂","≤ b₃","≤ b₄")[i],26,COL[i],"m")
+            if t>=26+i*1.55:
+                s.text(990,y+height/2-4,("x₁ > b₁","x₂ > b₂","x₃ > b₃","x₄ > b₄")[i],25,COL[i],"m")
+        s.text(617,560,"⋱   The same choice for every n",23,GREY)
+        s.cap("If ℝ^ℕ were covered by sets Kₙ, compactness would bound coordinate n on Kₙ.",
+              "Use the product ℝ^ℕ; the table shows only its first four coordinates.") if t<26 else s.cap("Set xₙ = bₙ + 1. The single point x misses every Kₙ, one coordinate at a time.",c=COL[3])
+    else:
+        s.head("A connected k-space with no such source")
+        s.text(640,304,"ℝ^ℕ",92,COL[0],"s")
+        s.text(640,422,"Metrizable. Path connected. Not σ-compact.",26)
+        s.cap("No continuous surjection exists, so no quotient map exists either.")
+    return s.im
+
+def tree(s,t):
+    xx=lambda depth: 165+depth*153
+    ys=(385,332,352,324,365,327,347)
+    for depth in range(1,7):
+        a=(xx(depth-1),ys[depth-1])
+        b=(xx(depth),ys[depth]); c=(xx(depth),ys[depth]+((-1)**depth)*104)
+        s.line(a,b,COL[0],3);s.line(a,c,GREY,2)
+        s.dot(*a,6,COL[0]);s.dot(*b,6,COL[0])
+        if t>=depth*.75 and depth in (1,2,4,5):
+            s.dot(*c,10,COL[4])
+        else:s.dot(*c,5,GREY)
+    s.text(1025,297,"branch p",20,COL[0],"m")
+    s.arrow((1098,346),(1151,346),GREY,2);s.dot(1170,346,7,WHITE)
+    s.text(1170,307,"∞",28,WHITE,"s")
+    s.text(331,538,"Selected nodes in different offshoots",23,COL[4],"r","lm")
+
+def m1591(t):
+    s=Scene("m1591","OPEN MAPS WITH FINITE FIBERS",t,51)
+    if t<14:
+        s.head("Thicken each isolated point into a finite fiber")
+        for i in range(1,7):
+            x=230+i*130
+            if t<i*.55:continue
+            s.text(x,550,str(i),22,COL[0],"m")
+            s.arrow((x,493),(x,525),GREY,2)
+            for j in range(i):
+                y=465-j*36
+                delete=t>=6 and j==0
+                s.dot(x,y,9,None if delete else COL[0],COL[4] if delete else None)
+            if t>=6 and i>=2:s.box((x-24,211,x+24,482),GRID)
+        s.text(124,535,"target",18,GREY,"m")
+        s.text(132,372,"source",18,GREY,"m")
+        s.cap("An apex neighborhood may omit at most a fixed number k of points per fiber.",
+              "Large fibers still project onto their labels. This makes the finite-to-one map open.") if t>=6 else s.cap("Start with a target having one nonisolated apex. Give its isolated labels growing finite fibers.")
+    elif t<23:
+        s.head("Compact subsets of the source are finite")
+        for i in range(7):
+            x=201+i*148
+            for j in range(i+1):
+                y=491-j*38
+                chosen=(j==(i*3)%(i+1))
+                s.dot(x,y,11 if chosen else 5,COL[4] if chosen else GRID)
+            s.text(x,545,"F"+str(i),17,GREY,"m")
+        s.text(641,198,"One selected point in each of infinitely many fibers",26,COL[4])
+        s.cap("The apex can avoid the selector with omission budget one: it is closed and discrete.",
+              "Every infinite set has such a selector, so no infinite set is compact.")
+    elif t<44:
+        s.head("The target defeats every countable k-network")
+        tree(s,t-23)
+        if t<30:s.cap("In the binary tree, the apex and any infinite branch form a compact set.",
+                      "Apex neighborhoods contain all but finitely many nodes of each branch.")
+        elif t<37:s.cap("Choose p nonisolated among branches meeting each relevant Nᵢ infinitely.",
+                        "A countable family excludes only countably many isolated branch parameters.")
+        else:s.cap("For each such Nᵢ, pick an offshoot node in Nᵢ, using a later divergence each time.",
+                   "Delete those nodes. Each branch loses at most one, and p loses none.")
+    else:
+        s.head("No finite network subfamily can cover the branch")
+        tree(s,7)
+        s.cap("Any Nᵢ inside the resulting open set meets p in only finitely many nodes.",
+              "The source has a countable k-network; its regular open finite-to-one image does not.")
+    return s.im
+
+EPISODES={"m1585":(m1585,44),"m1591":(m1591,51)}
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("episode",choices=EPISODES)
+    p.add_argument("-o","--output",type=Path);p.add_argument("--contact-sheet",type=Path)
+    a=p.parse_args();f,dur=EPISODES[a.episode]
+    out=a.output or Path(f"{a.episode}-visual-proof.mp4")
+    if a.contact_sheet:
+        sheet=Image.new("RGB",(1280,1080),BG)
+        for i in range(6):
+            sheet.paste(f((i+.55)*dur/6).resize((640,360),Image.Resampling.LANCZOS),(i%2*640,i//2*360))
+        sheet.save(a.contact_sheet)
+    args=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}",
+          "-r",str(FPS),"-i","-","-an","-c:v","libx264","-preset","fast","-crf","23",
+          "-pix_fmt","yuv420p","-movflags","+faststart","-metadata","artist=Luis Noguera",str(out)]
+    with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:
+        for i in range(dur*FPS):proc.stdin.write(f(i/FPS).tobytes())
+        proc.stdin.close()
+        if proc.wait():raise SystemExit("FFmpeg failed")
+if __name__=="__main__":main()
