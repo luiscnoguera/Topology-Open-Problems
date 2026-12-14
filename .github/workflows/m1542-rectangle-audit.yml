@@ -34,6 +34,8 @@ jobs:
           names = ["rectangular_accumulation","product_feebly_compact","dimension_transfer"]
           for name in names:
               m = re.search(r"'M1542\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              if f"'M1542.{name}' does not depend on any axioms" in s:
+                  continue
               if not m:
                   raise SystemExit("Missing axiom report: "+name)
               axioms = {a.strip() for a in m.group(1).split(",") if a.strip()}
