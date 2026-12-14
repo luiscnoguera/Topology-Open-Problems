@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 114 project resolutions, 67 external-only decisions, and 1,432 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 118 project resolutions, 67 external-only decisions, and 1,428 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -96,6 +96,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
 | [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |
 | [m1155](solved/m1155/README.md) | Ch. 52 Q7. Grothendieck C(K) characterized by a forbidden pattern of finite lists, closed sets and open sets. |
+| [m1159](solved/m1159/README.md) | Ch. 52 Q10(b). Independent relative to ZFC: ncs < gr in the random model, equality under CH. Direct general compact random-sign bound cov(N) ≤ gr. |
+| [m1160](solved/m1160/README.md) | Ch. 52 Q10(c). Independent relative to ZFC: p < gr in the random model, equality under CH. Shared direct general compact random-sign proof. |
 | [m1161](solved/m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. |
 | [m1163](solved/m1163/README.md) | Affirmative in ZFC: dense-sample evaluation and operator conjugacy transfer Schlackow’s separable Koszmider compactum to a closed subspace of ℓ∞. |
 | [m1168](solved/m1168/README.md) | Ch. 52 Q18. Yes in ZFC. Simultaneous scalar recovery and a common c₀ carrier on weak-operator separable families. |
@@ -108,6 +110,8 @@ Project-developed proofs, distinct alternative arguments and substantive adaptat
 | [m1454](solved/m1454/README.md) — Ch. 62 Q12: minimum dimension of rigid Cantor sets | Affirmative in ZFC; minimum 1 in R³, attained by ambient realization. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1455](solved/m1455/README.md) — Ch. 62 Q13 first clause: different genus, same Hausdorff dimension | Affirmative in ZFC; genus-one and genus-two examples both have ambient images of dimension 1. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1456](solved/m1456/README.md) — Ch. 62 Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. [Written proof and audited dimension kernel](solved/m1452/README.md). |
+| [m1198](solved/m1198/README.md) | Ch. 53 Problem 7(l). Internal cardinal invariant for locally convex spaces: finite-vector tests on pointwise bounded, pointwise closed families of continuous linear forms recover compact tightness. |
+| [m1199](solved/m1199/README.md) | Ch. 53 Problem 8(w). The same intrinsic finite-vector-test invariant works for weak linear topological spaces. |
 | [m1461](solved/m1461/README.md) — Ch. 63 Q1.3, separable continuous function universals | Exact iff criterion via countably many continuous functions and compatible finite local uniform tests; canonical subspace of beta N. [Independent Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431). |
 | [m1463](solved/m1463/README.md) — Ch. 63 Q1.5, compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166130578). |
 | [m1464](solved/m1464/README.md) — Ch. 63 Q1.6, Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49167430213). |

@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,432 numbered items retained out of 1,613**. Removed 114 recorded project items and 67 recorded externally answered items without double counting.
+**1,428 numbered items retained out of 1,613**. Removed 118 recorded project items and 67 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -65,8 +65,8 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [49. Computational topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=501) | 40 | m1085–m1124 |
 | [50. Non-smooth Analysis, Optimisation theory and Banach space theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=557) | 15 | m1125–m1139 |
 | [51. Topological structures of ordinary differential equations](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=569) | 2 | m1144–m1145 |
-| [52. The interplay between compact spaces and the Banach spaces of their continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=575) | 17 | m1146–m1151, m1156–m1160, m1165–m1167, m1169–m1171 |
-| [53. Tightness and t-equivalence](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=589) | 33 | m1172–m1204 |
+| [52. The interplay between compact spaces and the Banach spaces of their continuous functions](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=575) | 15 | m1146–m1151, m1156–m1158, m1165–m1167, m1169–m1171 |
+| [53. Tightness and t-equivalence](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=589) | 31 | m1172–m1197, m1200–m1204 |
 | [54. Topological problems in nonlinear and functional analysis](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=593) | 11 | m1205–m1215 |
 | [55. Twenty questions on metacompactness in function spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=601) | 20 | m1216–m1235 |
 | [56. Open problems in infinite-dimensional topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=607) | 79 | m1236–m1314 |
