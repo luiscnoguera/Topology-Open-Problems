@@ -1,0 +1,70 @@
+name: m1059 phase drift audit
+on:
+  push:
+    branches: ['research/m1059-phase-drift']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Pinned Mathlib cache
+        run: |
+          lake env lean --version
+          test -f lake-manifest.json || lake update
+          lake exe cache get
+      - name: Strict replay
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true research/m1059-phase-drift/PhaseDrift.lean | tee audit.log
+          python - <<'PY'
+          import re
+          s=open('audit.log').read()
+          names=['half_phase_not_integer','half_phase_not_on_orbit','unique_phase_limit']
+          for name in names:
+              m=re.search(r"'M1059\."+name+r"' depends on axioms: \[([^\]]*)\]",s)
+              assert m, (name,s)
+              assert set(x.strip() for x in m.group(1).split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, m.group(0)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1059-replay-log
+          path: audit.log
+  detector:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 16f177aeb6c95e46960547de080a3ec3c0bcb098
+          path: detector
+      - name: Install Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Pinned detector
+        run: |
+          cd detector
+          lake env lean --version
+          test -f lake-manifest.json || lake update
+          lake exe cache get
+          cp ../research/m1059-phase-drift/Discover.lean research/next/M1059Discover.lean
+          set +e
+          node research/BridgeProIntake.mjs --frontier-report research/next/M1059Discover.lean > ../detector.json
+          rc=$?
+          cat ../detector.json
+          echo "Detector exit: $rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1059-detector-report
+          path: detector.json
