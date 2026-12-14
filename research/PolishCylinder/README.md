@@ -13,3 +13,5 @@ Second-family screening: chapter 68, m1580–m1582, m1587–m1589, m1592. In par
 Audit 49313755709: independent Core compilation and axiom whitelist passed. Detector found IsCompact.image but extraction failed because the probe omitted show_term and print axioms; corrected probe, no mathematical change. The term is also used in the independently compiled Core.
 
 Inventory check: all 16 primary IDs are distinct and were present in remaining.tsv at the base: m68, m196, m345–m351, m381–m383, m385, m1459–m1460, m1462. m349 alone is closed. Seven additional m1580–m1582, m1587–m1589, m1592 were screened in the mapping family; the 20 m1216–m1235 were screened by statement in the pointwise function-space family. No other closure claimed.
+
+Final audit [49314349332](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49314349332) at b02d101b866754a9f7c1017a2be2bb4bc1dd9b32: both jobs successful. Four Core declarations compiled with warningAsError. Detector emitted `exact IsCompact.image hK hf`; standalone replay passed. All five axiom reports use only propext, Classical.choice, Quot.sound.
