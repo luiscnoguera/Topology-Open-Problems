@@ -1,5 +1,12 @@
 # Research handoff — 2026-12-09
 
+## 2026-12-14 — m1055 and m1059, exact Chapter 46 answers
+
+- [m1055](solved/m1055/README.md): literature-only, affirmative; Kalugin (2005), Corollary 2 and Appendix, Clark–Hunton (2012), Definition 2.4 and Remark 5.3. Exact printed page and published pages visually checked. No new Lean certification.
+- [m1059](solved/m1059/README.md): project counterexample, negative in ZFC in the book's unrestricted orbit-closure scope. m1060 gives the continuous intercept; marked-block length changes make phase drift converge to a half-circle. Arbitrary independent changes of representatives cannot remove the obstruction. Written tiling construction plus four Lean 4.19.0 audited declarations, standard axioms only. [First detector and arithmetic run](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214583099); [independent replay](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49214816465), SHA `853f4109e499d7a8728cfff0cacaaf78c9ee9f34`. The full geometry, density and patch estimates are written, not Lean. Barge–Diamond's restricted positive theorem is not contradicted.
+- Counts after these two additions: 127 project, 70 literature-only, 197 distinct marginal resolutions, 1416 remaining in the 1613-item draft. Do not recount m1055 or m1059. No historical priority claim.
+
+
 ## 2026-12-13 — Lean completion audit: P10 and P11
 
 Luis Noguera's project reconstruction, using Gruenhage (2008), Theorem 5.1. Both directions of Chapter 1 Q8(i) (draft m9 / printed P10) and Q8(ii) (draft m10 / printed P11) are now checked by `LeanCompletion.P10_book` and `LeanCompletion.P11_book` in [MonotoneBook.lean](research/lean-completion/MonotoneBook.lean). The parameter `Gruenhage51` is exactly the published first-countable Lindelöf GO-space theorem, not a new Lean axiom. The proof derives the counterexample direction on any nonseparable CCC LOTS, without assuming a compact completion, and transfers actual subspace monotone Lindelöfness to hereditary Lindelöf traces. Reuses SouslinRepair, MonotoneCompression, HereditaryCompression and OrderedCategory. No relative-consistency assertion is formalized. Classification: Lean proof with explicit external mathematical dependency.
