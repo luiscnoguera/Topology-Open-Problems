@@ -56,6 +56,7 @@ def edge (i j : Fin 3) : Prop :=
 
 theorem gap_cases : ∀ i j k : Fin 3, edge i j → edge j k → ¬ edge i k →
     (i = 0 ∧ j = 1 ∧ k = 2) ∨ (i = 2 ∧ j = 1 ∧ k = 0) := by
+  unfold edge
   decide
 
 theorem forbidden_chain_square {X Y : Type*} (f : X → Y) (g : Fin 3 → Y)
