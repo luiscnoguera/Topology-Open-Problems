@@ -36,6 +36,7 @@ theorem diagonal_closed (C : ℕ → ℕ → Set X) (U : ℕ → Set X)
       (Nat.lt_succ_of_le (le_max_left i n))
     exact ⟨m, mem_iUnion₂.mpr ⟨i, hi, hmono i (le_max_right i n) hx⟩⟩
 
+omit [TopologicalSpace X] in
 /-- A finite-index bound on the open shrinking cut at earlier layers. -/
 theorem closed_cut_point_finite (D U : ℕ → Set X)
     (hm : Monotone D) (x : X) (h : ∃ n, x ∈ D n) :
