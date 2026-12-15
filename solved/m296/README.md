@@ -1,5 +1,10 @@
 # m296 · A sparse integer code for failure of Rothberger
 
+**Visual proof**
+
+- [m296: Sparse supports defeat Rothberger selection](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m296-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9 Problem 10.5, p. 103](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113). Can an unbounded subgroup of ℤ^ω have strong measure zero and Menger but fail Rothberger?
 
 **Yes, consistently.** The published answer is T. Weiss, [A note on unbounded strongly measure zero subgroups of the Baer–Specker group](https://doi.org/10.1016/j.topol.2008.03.026), Theorem 9. We retain the model and scale idea of Weiss and Machura–Tsaban. The construction below codes witnesses directly in integer supports using disjoint tails and separates the unbounded coordinate. We include the smallness proof.
