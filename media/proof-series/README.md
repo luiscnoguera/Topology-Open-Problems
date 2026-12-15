@@ -205,6 +205,19 @@ Reproduce these episodes with `python render_hyperspaces_07.py m420`.
 
 Reproduce these episodes with `python render_order_09.py m9`.
 
+- [m19, Bernstein integer fibers](m19-visual-proof.mp4)
+- [m21, Souslin branches off the diagonal](m21-visual-proof.mp4)
+- [m22, An irrational Scott domain](m22-visual-proof.mp4)
+- [m23, A split ladder defeats countable order](m23-visual-proof.mp4)
+- [m25, Weak perfection is hereditary](m25-visual-proof.mp4)
+- [m26, Small diagonals through countable cuts](m26-visual-proof.mp4)
+- [m27, Branch representations by scalar coordinates](m27-visual-proof.mp4)
+- [m28, Countably many boundary exceptions](m28-visual-proof.mp4)
+- [m29, Countryman lines exclude Souslin sublines](m29-visual-proof.mp4)
+- [m30, An interior-cone Souslin subtree](m30-visual-proof.mp4)
+
+Reproduce these episodes with `python render_order_10.py m19`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
