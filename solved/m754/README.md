@@ -1,5 +1,10 @@
 # m754 · Chapter 36, Problem 3.9
 
+**Visual proof**
+
+- [m754: Pointed two-homogeneity with two marks](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m754-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 350](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=350) · project proof.
 
 **Pointed 2-homogeneity characterized by two simultaneous marks on finite nets.**
