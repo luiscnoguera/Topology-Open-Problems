@@ -1,5 +1,12 @@
 # Matrix-unit cube: P1011(a) and ordinary P1011(c)
 
+**Visual proof**
+
+- [m1403 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/f966def1e8c960e6f059b499b30bb8096b6c3ba7/media/proof-series/m1403-visual-proof.mp4)
+- [m1404 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/f966def1e8c960e6f059b499b30bb8096b6c3ba7/media/proof-series/m1404-visual-proof.mp4)
+- [m1405 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/f966def1e8c960e6f059b499b30bb8096b6c3ba7/media/proof-series/m1405-visual-proof.mp4)
+- [m1406 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/f966def1e8c960e6f059b499b30bb8096b6c3ba7/media/proof-series/m1406-visual-proof.mp4)
+
 ## Current certified status — 2026-12-10
 
 P1011 has mathematical answers to all four lettered subquestions; this is ONE numbered problem, not four. Formal completeness differs by part. No claim of independent review.

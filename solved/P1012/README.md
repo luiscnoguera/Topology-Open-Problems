@@ -1,5 +1,9 @@
 # P1012 — ordinal plank counterexample
 
+**Visual proof**
+
+- [m1410 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/f966def1e8c960e6f059b499b30bb8096b6c3ba7/media/proof-series/m1410-visual-proof.mp4)
+
 Status: INTERNAL-FORMAL-PROOF-VERIFIED (affirmative); independent review remain unverified.
 
 Source: [Lviv seminar chapter](https://www.academia.edu/121845275/Problems_from_the_Lviv_topological_seminar), question 1012: a countably compact weak AC space that is not AC. For Hausdorff spaces weak AC is the compact closed-set test (k-space); AC means one-step compact approximation (k'-space). See the verified CompactApprox module on main.
