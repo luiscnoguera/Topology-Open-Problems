@@ -13,12 +13,8 @@ theorem conjugate_equivariant {P : Type*} [Group P] (g x t : P)
       _ = t := by group
   calc
     g * (x * t * x⁻¹) * g⁻¹ =
-      g * x * (g⁻¹ * g * t) * x⁻¹ * g⁻¹ := by group
-    _ = (g * x * g⁻¹) * t * (g * x * g⁻¹)⁻¹ := by
-      calc
-        g * x * (g⁻¹ * g * t) * x⁻¹ * g⁻¹ =
-            g * x * (g⁻¹ * t * g) * x⁻¹ * g⁻¹ := by rw [hc]; group
-        _ = (g * x * g⁻¹) * t * (g * x * g⁻¹)⁻¹ := by group
+        g * x * (g⁻¹ * t * g) * x⁻¹ * g⁻¹ := by rw [hc]; group
+    _ = (g * x * g⁻¹) * t * (g * x * g⁻¹)⁻¹ := by group
 
 theorem affine_inverse {H : Type*} [Group H] (h x : H) :
     (h * x)⁻¹ = x⁻¹ * h⁻¹ := by group
