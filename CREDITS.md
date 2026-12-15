@@ -219,3 +219,7 @@ Topology by Example TBE-OP-0587 for the marked-compact-set mechanism; M. M. Zari
 ### One-object spectral recovery
 
 E. V. Shchepin's classical spectral theorem, Hilbert-cube embeddings and compact quotient theory are credited. [m1429](solved/m1429/README.md) gives the one-object kernel-inclusion transfer and a written categorical spectral counterpart; scoped [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). No priority claim.
+
+### Binary reflection recovery
+
+Echi–Abdallahi (2011), Bouacida–Echi–Picavet–Salhi (2003), Ayache–Echi (2005), Echi (2000), and TBE-OP-4110/TBE-OP-4546 credited. [Complete attribution and proofs](solved/derived/BinaryReflectionRecovery/proof.md). No priority claim.

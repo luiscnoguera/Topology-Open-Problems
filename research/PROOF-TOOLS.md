@@ -147,3 +147,7 @@ A finite neighborhood observation can force a target coordinate excluded by an a
 ## Hilbert-cube probe and labelled tuple recovery
 
 For generalized normal functors, kernel inclusion for an objectwise surjective natural transformation can be tested at the single object Q, then recovered by embeddings and compact metric quotients. [Spectral proof](../solved/m1429/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). A countable dense endomorphism monoid of Q even determines natural transformations by commutation ([proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ea3dc3503bb45fb429d0192d6f73365c696d4ec4/research/MetricExtensionRecovery/ENDOMORPHISM-PROBE.md)). A labelled finite tuple with the label collapsed precisely on constant tuples yields a normal zero-dimensional source for all finite-degree targets ([proof](https://github.com/luiscnoguera/Topology-Open-Problems/blob/40a47cb96e398e9d4b3f9dec1ce1820d2f323ce5/research/MetricExtensionRecovery/ZERO-DIMENSIONAL-COUNIVERSAL.md)).
+
+## Binary reflection and fiber symmetry
+
+Two-point observers recover a lattice of opens; retracts transfer unique extension. Splitting a missed point into a cofinite fiber with a fixed-point-free permutation forces a contradiction to universality. [Proof](../solved/derived/BinaryReflectionRecovery/proof.md) · [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474).

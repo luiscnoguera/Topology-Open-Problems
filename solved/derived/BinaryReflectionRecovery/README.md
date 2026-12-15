@@ -1,0 +1,3 @@
+# Binary reflection recovery
+
+[Complete written proofs](proof.md) · [Lean kernel](BinaryReflectionCore.lean) · [Audit 49457326474](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474). Five declarations passed at 84d5ea90e1a9a4c9f90097b641e9abb89806f771, with warnings as errors, no sorryAx, two without axioms and the others with standard axioms only. The final proof contains later bibliographic clarifications and equivalent profile tests; the Lean file is unchanged. The compactness, spectral duality, soberification and cofinite quotient arguments are written mathematics. No claim of end-to-end formalization or historical priority. The historical proof note's pending audit statement is superseded here.

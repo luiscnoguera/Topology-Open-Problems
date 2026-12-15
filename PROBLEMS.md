@@ -1026,3 +1026,11 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 60 Q5.8 — One-object spectral recovery
 
 - [m1429](solved/m1429/README.md): Affirmative counterpart of Shchepin's spectral theorem for generalized normal functors, with standard continuous surjective spectra, completeness and weight bounds; one Hilbert-cube probe removes bicommutativity. Classical spectral antecedent credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). Supersedes the earlier bicommutative restriction. m1425 and m1426 remain partial.
+
+## Chapter 61 — Binary reflection recovery
+
+- [m1433](solved/m1433/README.md): Affirmative: every semispectral space admits an S-ification via the prime filters of its ICO lattice. Echi–Abdallahi (2011) and TBE-OP-4110 credited.
+- [m1434](solved/m1434/README.md): Exact criterion: JS-ifiable iff the T0 identification is compact Jacobson; the soberification is the reflection. Bouacida et al. (2003), Ayache–Echi (2005) and TBE-OP-4546 credited.
+- [m1435](solved/m1435/README.md): Exact criterion: the ICO-profile space is TD and its basic ICO opens are compact. Necessity follows from a cofinite-fiber symmetry obstruction forcing the universal arrow to be surjective. Echi (2000) credited.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474).
