@@ -1264,3 +1264,11 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m609](solved/m609/README.md): Affirmative in ZFC: Herrera-Carrasco–Illanes–López–Macías-Romero proved uniqueness for dendrites with closed endpoint set; Illanes (2009) extends the second carrier to arbitrary metric continua.
 
 [Report](research/ProofToolsCommon/ROUND-11.md). m611/m612 singleton recovery blocked; m617 needs full induced action; m288 has the restricted h-additivity proof and positive Laver model only. No new Lean audit.
+
+### Fourteenth constructive Proof Tools round
+
+- [m1007](solved/m1007/README.md): Affirmative in ZFC: arbitrarily small nonidentity involutions of the Urysohn sphere give a nondiscrete uniform topology.
+- [m1009](solved/m1009/README.md): Negative in ZFC: every uniform identity neighborhood contains a nontrivial two-element subgroup, by extending distance profiles without increasing displacement.
+- [m1010](solved/m1010/README.md): Negative in ZFC: the uniform isometry group has arbitrarily small nontrivial subgroups, whereas Banach–Lie groups have the no-small-subgroups property.
+
+[Shared proof](research/ProofToolsCommon/ROUND-14.md). m1008, m1514, m1587, m901–m903 remain pending.

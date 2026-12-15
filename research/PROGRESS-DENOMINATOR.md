@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 307 |
+| Project, including credited transfers and derived answers | 310 |
 | External only (no project answer counted) | 105 |
-| Not yet classified as resolved here | 1,201
+| Not yet classified as resolved here | 1,198
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -239,3 +239,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Round 10: m379 and m840 counted once each as direct literature answers. No new project proof or Lean audit. Totals: 307 project, 103 external, 410 recorded, 1,203 retained. [Round 10](ProofToolsCommon/ROUND-10.md).
 
 - Round 11: m609 affirmative published answer; m289 relative independence via CH and the Laver model. Both external-only. 307 project, 105 external, 412 recorded, 1,201 retained. No new Lean audit. [Round 11](ProofToolsCommon/ROUND-11.md).
+
+- Round 14: m1007, m1009 and m1010 counted once each as a complete credited reconstruction using exact preservation of uniform displacement in the bounded Katětov construction. 310 project, 105 external, 415 recorded, 1,198 retained. No new Lean audit. [Round 14](ProofToolsCommon/ROUND-14.md).

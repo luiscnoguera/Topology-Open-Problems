@@ -328,3 +328,5 @@ I credit Peter–Weyl and the classical Gram/GNS construction for our finite-ran
 I credit Valentin Gutev and Tsugunori Nogura for the published m379 example (2010), and Harrison, Hulanicki and László Fuchs for the classical compactifiable abelian group characterization in m840. Both are recorded as external answers, not new proofs of this project.
 
 I credit Herrera-Carrasco, Illanes, López and Macías-Romero for m609, and Yinhe Peng and Miller–Tsaban for the two consistency directions of m289. I credit Bukovsky–Reclaw–Repicky for the classical wQN additivity lower bound. The [eleventh round](research/ProofToolsCommon/ROUND-11.md) records our written boundary examples and transfers, without claiming the published proofs as ours.
+
+I credit Katětov's distance-profile extension construction, the equivariant extensions used by Uspenskij and Melleray, and the related prior Topology by Example TBE-OP-3576 result for the [fourteenth-round reconstruction](research/ProofToolsCommon/ROUND-14.md). I use the classical Banach–Lie exponential chart to deduce the third answer. No historical priority claim; no new Lean audit.

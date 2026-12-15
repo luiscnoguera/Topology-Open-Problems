@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **138 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **139 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
 
@@ -86,6 +86,7 @@ This edition records **138 groups of documented proof tools**. It consolidates t
 **Relations, metric extensions and quasi-uniformities**
 
 - [Recovering uniform witnesses from conjugation-invariant neighborhoods](#recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods)
+- [Preserving uniform displacement by finite distance profiles](#preserving-uniform-displacement-by-finite-distance-profiles)
 
 - [Recovering character topologies through annihilators and restricted kernels](#recovering-character-topologies-through-annihilators-and-restricted-kernels)
 
@@ -1071,6 +1072,16 @@ The extension of a scalar observer f to a Markov free group sends the translated
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Preserving uniform displacement by finite distance profiles
+
+**Used in the solution index:** [m1007](solved/m1007/README.md), [m1009](solved/m1009/README.md), [m1010](solved/m1010/README.md).
+
+**Proof.** Extend a metric space of diameter at most one by its finitely supported Katětov distance profiles, with the sup metric. An isometry g acts on each profile by precomposition with its inverse. The 1-Lipschitz inequality bounds the sup displacement by that of g, and the embedded original space gives equality. Iterate and complete, obtaining the Urysohn sphere with the exact finite extension property. A two-point swap of arbitrarily small distance therefore gives a nontrivial small subgroup; Banach–Lie groups cannot have such subgroups.
+
+**How to use it.** Preserve a uniform displacement budget while extending finite or separable metric actions. This supplies three exact answers; it does not show that an arbitrary isometry belongs to a one-parameter subgroup. Credit Katětov, Uspenskij, Melleray and the related TBE-OP-3576 proof.
+
+[Complete written proof and finite checks](research/ProofToolsCommon/ROUND-14.md). No new Lean audit.
 
 ### Recovering uniform witnesses from conjugation-invariant neighborhoods
 
