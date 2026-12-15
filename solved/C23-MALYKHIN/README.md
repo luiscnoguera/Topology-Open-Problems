@@ -1,5 +1,9 @@
 # C23-MALYKHIN — Separable nonmetrizable Fréchet groups
 
+**Visual proof**
+
+- [m420 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ef28bcc856e35ea7dc92c13f3b383e96e932f055/media/proof-series/m420-visual-proof.mp4)
+
 **Status:** Independence result, Hrušák–Ramos-García (2014), relative to consistency assumptions.
 
 [Proof and source guide](proof.md) · [Verification status](verification.md)
