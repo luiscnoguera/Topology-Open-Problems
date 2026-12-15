@@ -1,5 +1,12 @@
 # m213, m214, m273 · Finite-set capture in selection principles
 
+**Visual proofs**
+
+- [m213: Why the equality depends on the model](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m213-visual-proof.mp4)
+- [m214: Nested intervals capture a finite set](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m214-visual-proof.mp4)
+- [m273: Ordinary versus groupable covers](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m273-visual-proof.mp4)
+
+
 Luis Noguera · project reconstruction and synthesis, December 2026. No priority claim.
 
 Exact scope: sets of reals, Chapter 9 of Open Problems in Topology II, public draft pp. 92 and 100. [Problems 2.1(1–2)](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=102); [Problem 7.9](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=110). Marginal IDs checked visually in the draft; final-edition pagination not independently checked.
