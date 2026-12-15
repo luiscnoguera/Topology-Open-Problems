@@ -10,6 +10,18 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
+## Browse the project
+
+| What you want to find | Where to start |
+|---|---|
+| A numbered item in the book | [Problems by number](research/PROBLEMS-BY-NUMBER.md) |
+| A project proof and its verification notes | [Our solutions](solved/ours/README.md) |
+| Questions answered with the same proof step | [Answers by proof tool](solved/ours/BY-METHOD.md) |
+| The argument behind a reusable step | [Proof Tools We Found](PROOF-TOOLS.md) |
+| Published answers and work still in progress | [Literature answers](solved/previous/README.md) · [Partial results](research/PARTIAL-RESULTS.md) |
+
+Verification varies by entry: some answers are formalized in Lean 4; others are written proofs with specific Lean-checked steps or use cited results. Follow the individual proof for its exact scope.
+
 ## Our solutions
 
 Project-developed proofs, distinct alternative arguments and verified reconstructions belong here even when the conclusion was published previously. Published antecedents and shared methods are credited in the manuscripts and the [proof provenance index](research/DUAL-SOLUTIONS.md). Count each marginal once. Literature-only answers are listed separately.
@@ -17,6 +29,9 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 Each group names the proof step used in those solutions. Follow its heading for the argument, hypotheses and reuse examples. When a proof uses more than one tool, it is listed once under a main step. Case-specific arguments have their own proof links. This organization does not change the marginal count.
 
 [Read the full tool catalog](PROOF-TOOLS.md) · [Solution index with verification links](solved/ours/README.md)
+
+<details>
+<summary>Expand the complete project proof list</summary>
 
 ### [Separating opposite colors by countable labels and open sides](PROOF-TOOLS.md#separating-opposite-colors-by-countable-labels-and-open-sides)
 
@@ -684,7 +699,13 @@ Additional project subcase proofs (not counted): [m1472–m1473, universality tr
 | [m1477](solved/m1477/README.md) — Ch. 63 Q2.7, bottleneck cross sections | Exact unrestricted minimum five; exact countably infinite bottleneck number three. For arbitrary infinite cardinality, general and conditional lower bounds are proved; the exact uncountable-cardinal values remain undetermined. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49169731353). |
 | [m1495](solved/m1495/README.md) — Ch. 63 Q4.3, finite nonisolated remainder | Exact finite-defect criterion and classification modulo finite differences; finite-group actions always admit invariant compact Hausdorff topologies. [Kernel and detector audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49173238870). Not a full marginal classification. |
 
+</details>
+
 ## Solutions from the literature
+
+<details>
+<summary>Expand the complete literature list</summary>
+
 
 Literature-only answers. For published antecedents to our project proofs, see [proof provenance](research/DUAL-SOLUTIONS.md).
 
@@ -801,7 +822,11 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 
 The remaining questions are not necessarily open: their status still needs review. Malykhin's independence result is listed separately from affirmative or negative answers in ZFC.
 
+</details>
+
 ## Research index
+
+- Regenerate the two browsing indexes from the ledgers and the curated solution list: `node research/build-navigation.mjs`. Use `--check` to detect stale generated pages.
 
 - [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
 - [Proof Tools We Found](PROOF-TOOLS.md) · [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).

@@ -1,5 +1,7 @@
 # Our solutions
 
+[Compact index by proof tool](BY-METHOD.md) · [All problems by number](../../research/PROBLEMS-BY-NUMBER.md)
+
 Each group names the proof step used in those solutions. Follow its heading for the argument, hypotheses and reuse examples. When a proof uses more than one tool, it is listed once under a main step. Case-specific arguments have their own proof links. This organization does not change the marginal count.
 
 ### [Separating opposite colors by countable labels and open sides](../../PROOF-TOOLS.md#separating-opposite-colors-by-countable-labels-and-open-sides)
