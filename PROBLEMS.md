@@ -1199,3 +1199,7 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - [m737](solved/m737/README.md): Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed.
 
 All six are direct literature decisions, not new project proofs. The earlier three fixed point answers use Cauty's small tree retraction theorem and Nadler's finite-tree result. [First report](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/TOP-TEN.md) · [Second report](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2.md) · [Adaptive ranking](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2-RANK.tsv). The other second-round statements remain pending, including the unrestricted m724 and m731. No new Lean audit.
+
+### Attribution correction — five project deductions
+
+m717–m719 and m733–m734 are reclassified as project proofs with credited inputs; [complete written deductions](research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md). The previous external-only labels for these five are superseded. m737 remains external. No new Lean audit.

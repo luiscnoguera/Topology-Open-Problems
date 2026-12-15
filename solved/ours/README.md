@@ -506,6 +506,23 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1558](../m1558/README.md) | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
 | [m1562](../m1562/README.md) | Necessary-and-sufficient finite-configuration characterization of Abelian and Boolean retracts using symmetry, cancellation and local pair budgets. For compact spaces the budget is replaced by continuity at each finite arity. | [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683); written topological characterization. |
 
+### [Recovering hyperspace fixed points from small tree retractions](../../PROOF-TOOLS.md#recovering-hyperspace-fixed-points-from-small-tree-retractions)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m717](../m717/README.md) | Ch. 35 Problem 27(a). Affirmative: small tree retractions recover fixed points in C(X). | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
+| [m718](../m718/README.md) | Ch. 35 Problem 27(b). Affirmative: small tree retractions recover fixed points in 2^X. | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
+| [m719](../m719/README.md) | Ch. 35 Problem 27(c). Affirmative for every n≥1: small tree retractions recover fixed points in F_n(X). | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
+
+
+### [Recovering rooted arc selections and contractions by a scalar height](../../PROOF-TOOLS.md#recovering-rooted-arc-selections-and-contractions-by-a-scalar-height)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m733](../m733/README.md) | Ch. 35 Problem 39(a). Negative: scalar height gives a rigid continuous selection on the credited smooth dendroid without a mean. | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
+| [m734](../m734/README.md) | Ch. 35 Problem 39(b). Negative: scalar height contracts every subcontinuum of the credited smooth dendroid without a mean. | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
+
+
 ### Tools with one indexed application
 
 

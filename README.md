@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 293 project resolutions, 102 external-only decisions, and 1,218 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 298 project resolutions, 97 external-only decisions, and 1,218 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -522,6 +522,23 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1558](solved/m1558/README.md) — Ch. 66 Q2.9 | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
 | [m1562](solved/m1562/README.md) — Ch. 66 Q2.14 | Necessary-and-sufficient finite-configuration characterization of Abelian and Boolean retracts using symmetry, cancellation and local pair budgets. For compact spaces the budget is replaced by continuity at each finite arity. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683). |
 
+### [Recovering hyperspace fixed points from small tree retractions](PROOF-TOOLS.md#recovering-hyperspace-fixed-points-from-small-tree-retractions)
+
+| Problem | Result |
+|---|---|
+| [m717](solved/m717/README.md) | Ch. 35 Problem 27(a). Affirmative: small tree retractions recover fixed points in C(X). |
+| [m718](solved/m718/README.md) | Ch. 35 Problem 27(b). Affirmative: small tree retractions recover fixed points in 2^X. |
+| [m719](solved/m719/README.md) | Ch. 35 Problem 27(c). Affirmative for every n≥1: small tree retractions recover fixed points in F_n(X). |
+
+
+### [Recovering rooted arc selections and contractions by a scalar height](PROOF-TOOLS.md#recovering-rooted-arc-selections-and-contractions-by-a-scalar-height)
+
+| Problem | Result |
+|---|---|
+| [m733](solved/m733/README.md) | Ch. 35 Problem 39(a). Negative: scalar height gives a rigid continuous selection on the credited smooth dendroid without a mean. |
+| [m734](solved/m734/README.md) | Ch. 35 Problem 39(b). Negative: scalar height contracts every subcontinuum of the credited smooth dendroid without a mean. |
+
+
 ### Tools with one indexed application
 
 
@@ -687,11 +704,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
-| [m717](solved/m717/README.md) — Ch. 35 Problem 27(a) | Affirmative in ZFC: the continuum hyperspace C(X) of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1. [Source](https://web.mst.edu/_disabled/continua/dendroides.pdf). |
-| [m718](solved/m718/README.md) — Ch. 35 Problem 27(b) | Affirmative in ZFC: the nonempty compact hyperspace 2^X of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1. [Source](https://web.mst.edu/_disabled/continua/dendroides.pdf). |
-| [m719](solved/m719/README.md) — Ch. 35 Problem 27(c) | Affirmative in ZFC: every finite symmetric product F_n(X) of a dendroid has the fixed point property, by Cauty's small tree retractions and Nadler's finite-tree case. Direct external solution TBE-OP-0508. [Source](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0508.html). |
-| [m733](solved/m733/README.md) — Ch. 35 Problem 39(a) | Negative in ZFC: a smooth dendroid with no mean has a rigid continuous selection. Charatonik (2003), Remarks 5.10(a), citing the 1997 example. [Source](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf). |
-| [m734](solved/m734/README.md) — Ch. 35 Problem 39(b) | Negative in ZFC: the same smooth dendroid without a mean is hereditarily contractible. Charatonik (2003), Remarks 5.10(a), citing the 1997 example. [Source](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf). |
 | [m737](solved/m737/README.md) — Ch. 35 Problem 41(a) | Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532). |
 | [m808](solved/m808/README.md) — Ch. 38 Q1 | Yes: every SFSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
 | [m809](solved/m809/README.md) — Ch. 38 Q2 | Yes: every FSIN group is SIN. Peng–Xie–Yang (2026 preprint). |

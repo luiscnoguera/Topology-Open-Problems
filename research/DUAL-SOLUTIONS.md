@@ -153,3 +153,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - m1544: [project uniformity-pullback proof](../solved/m1544/README.md) using Sipacheva (2008), Theorem 1.1 and Section 3; earlier direct [TBE-OP-2062/2063 shift argument](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2062.html), attributed to Codex under Deklan Webster. The deduction differs from that direct argument. No priority claim; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726).
 
 - m1560: [project spherical counterexample](EquivariantProfileRecovery/SPHERICAL-RECOVERY.md); earlier compact metrizable figure-eight [TBE-OP-2456](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2456.html). Adams provides the classical obstruction. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615); no priority claim.
+
+- m717–m719, m733–m734: [our reconstructed proofs](ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md), with earlier published answers explicitly credited. Each marginal counted once in Our solutions; m737 remains external.

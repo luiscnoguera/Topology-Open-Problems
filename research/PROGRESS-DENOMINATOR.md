@@ -27,8 +27,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 293 |
-| External only (no project answer counted) | 102 |
+| Project, including credited transfers and derived answers | 298 |
+| External only (no project answer counted) | 97 |
 | Not yet classified as resolved here | 1,218
 | Total numbered draft items | 1,613 |
 
@@ -219,3 +219,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m1570 counted once as a written necessary-and-sufficient characterization for all three extremal properties, with Smirnov and the classical RUC and equivariant order results credited. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363). Other completion-core transfers remain partial. Totals: 293 project, 96 external, 389 recorded, 1,224 retained.
 
 - Six direct external decisions in Chapter 35: m717–m719, m733–m734, m737. The first three share the Cauty small-tree approximation mechanism, the next two share one published smooth dendroid, and m737 is a separate published existence answer. No project count change, no new formal audit. Totals: 293 project, 102 external, 395 recorded, 1,218 retained. [Reports](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2.md).
+
+- Attribution correction: m717–m719 and m733–m734 are project proofs with credited published inputs and prior answers. Totals: 298 project, 97 external, 395 recorded, 1,218 retained. m737 remains external. No new numbered closure. [Proofs](ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md).

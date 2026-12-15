@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **136 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **138 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
 
@@ -62,6 +62,8 @@ This edition records **136 groups of documented proof tools**. It consolidates t
 - [Recovering binary patterns from separated product grids](#recovering-binary-patterns-from-separated-product-grids)
 
 - [Recovering continuous maps from finite tables](#recovering-continuous-maps-from-finite-tables)
+- [Recovering hyperspace fixed points from small tree retractions](#recovering-hyperspace-fixed-points-from-small-tree-retractions)
+- [Recovering rooted arc selections and contractions by a scalar height](#recovering-rooted-arc-selections-and-contractions-by-a-scalar-height)
 - [Reconstructing a dendrite map from marked cuts](#reconstructing-a-dendrite-map-from-marked-cuts)
 - [Lifting small arcs through light fibers](#lifting-small-arcs-through-light-fibers)
 - [Recovering a finite branch skeleton from maps in both directions](#recovering-a-finite-branch-skeleton-from-maps-in-both-directions)
@@ -2174,3 +2176,19 @@ Given a pointed deformation continuous except possibly at (y,y,1), compare a=d(x
 **Used in the solution index:** [m1570](solved/m1570/README.md).
 
 Every action extending to a given compactification K factors continuously through Homeo(K;X). Restricting the order of admissible compactifications preserves greatest, minimal and least properties. The scalar oscillation test recognizes maximality, single-pair closed invariant equivalence saturation recognizes minimality, and cross-fiber pair saturation in the explicit RUC compactification recognizes leastness. Small transpositions suffice for all compactifications of spaces with dense isolated points. Completion of the acting group transports singleton fibers and recovers the saturated orbit core (partial m1568–m1569, m974 and m980). [Written proofs and credits](research/EquivariantProfileRecovery/CANONICAL-ACTION.md); [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363).
+
+### Recovering hyperspace fixed points from small tree retractions
+
+**Used in the solution index:** [m717](solved/m717/README.md), [m718](solved/m718/README.md), [m719](solved/m719/README.md).
+
+**Proof.** A small tree retraction induces a small retraction on each hyperspace. A fixed point of the composite on the tree hyperspace is an approximate fixed point of the original map. Compactness recovers an exact fixed point.
+
+[Full project proof and credited antecedents](research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md). Written proof; no new Lean audit.
+
+### Recovering rooted arc selections and contractions by a scalar height
+
+**Used in the solution index:** [m733](solved/m733/README.md), [m734](solved/m734/README.md).
+
+**Proof.** A Whitney map applied to continuously varying rooted arcs gives a scalar height strictly increasing along them. Its unique minimum on a subcontinuum gives a rigid selection; linear interpolation in height along each rooted arc gives a contraction of that subcontinuum. Apply to the credited smooth no-mean dendroid.
+
+[Full project proof and credited antecedents](research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md). Written proof; no new Lean audit.

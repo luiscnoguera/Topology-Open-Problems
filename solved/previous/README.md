@@ -156,14 +156,9 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m1332](../m1332/README.md), Ch. 57 Q17: Affirmative existence in ZFC: van Mill–Pol (2010) give a separable metric X with dim X=3 and dim(A×B)=1; Dranishnikov–Levin (2014) give compact metric counterexamples to the proposed upper bound as well. External-only.
 
-- [m717](../m717/README.md): Affirmative in ZFC: the continuum hyperspace C(X) of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1. [Source](https://web.mst.edu/_disabled/continua/dendroides.pdf).
 
-- [m718](../m718/README.md): Affirmative in ZFC: the nonempty compact hyperspace 2^X of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1. [Source](https://web.mst.edu/_disabled/continua/dendroides.pdf).
 
-- [m719](../m719/README.md): Affirmative in ZFC: every finite symmetric product F_n(X) of a dendroid has the fixed point property, by Cauty's small tree retractions and Nadler's finite-tree case. Direct external solution TBE-OP-0508. [Source](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp0508.html).
 
-- [m733](../m733/README.md): Negative in ZFC: a smooth dendroid with no mean has a rigid continuous selection. Charatonik (2003), Remarks 5.10(a), citing the 1997 example. [Source](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf).
 
-- [m734](../m734/README.md): Negative in ZFC: the same smooth dendroid without a mean is hereditarily contractible. Charatonik (2003), Remarks 5.10(a), citing the 1997 example. [Source](https://topology.nipissingu.ca/tp/reprints/v27/tp27107.pdf).
 
 - [m737](../m737/README.md): Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532).
