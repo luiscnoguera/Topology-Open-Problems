@@ -2,12 +2,13 @@ import Mathlib
 
 namespace BinarySeparatorRecovery
 open Set
-variable {X I : Type*} [TopologicalSpace X]
+variable {X I : Type*}
 
-noncomputable def recover (O : I → Set X) (G H : Set X) (i0 i : I) : Set X :=
-  (G ∩ O i) ∪ (if i = i0 then H else ∅)
+noncomputable def recover (O : I → Set X) (G H : Set X) (i0 i : I) : Set X := by
+  classical
+  exact (G ∩ O i) ∪ (if i = i0 then H else ∅)
 
-theorem recover_open (O : I → Set X) (G H : Set X) (i0 : I)
+theorem recover_open [TopologicalSpace X] (O : I → Set X) (G H : Set X) (i0 : I)
     (hO : ∀ i, IsOpen (O i)) (hG : IsOpen G) (hH : IsOpen H) :
     ∀ i, IsOpen (recover O G H i0 i) := by
   classical
@@ -64,7 +65,7 @@ theorem recover_union (O : I → Set X) (G H : Set X) (i0 : I)
     · exact mem_iUnion.mpr ⟨i0, Or.inr (by simpa using hh)⟩
 
 /-- Delete all closure collisions while retaining the original subspace. -/
-def collisionHull (A : Set X) (C : ℕ → ℕ → Set X) : Set X :=
+def collisionHull (_A : Set X) (C : ℕ → ℕ → Set X) : Set X :=
   {x | ∀ n i j : ℕ, i ≠ j → ¬ (x ∈ C n i ∧ x ∈ C n j)}
 
 theorem hull_contains (A : Set X) (C : ℕ → ℕ → Set X)
