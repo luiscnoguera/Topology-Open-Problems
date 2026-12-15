@@ -1,5 +1,9 @@
 # P10 — monotone covering properties
 
+**Visual proof**
+
+- [m9 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/0529d1332756eca9776bc316d0cf7181325f66a8/media/proof-series/m9-visual-proof.mp4)
+
 ## Final Lean verification
 
 [`P10_book`](../../research/lean-completion/MonotoneBook.lean#L103) verifies both directions of the equivalence with the Souslin hypothesis, with Gruenhage (2008), Theorem 5.1, as an explicit mathematical parameter. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857).
