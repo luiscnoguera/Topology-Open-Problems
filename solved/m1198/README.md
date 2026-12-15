@@ -1,5 +1,10 @@
 # m1198 and m1199 — Internal finite-test candidate
 
+**Visual proof**
+
+- [m1198: Intrinsic finite tests for compact tightness](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3c3b1eab6ea60cb02885b9b7ded7ab3f81af2de0/media/proof-series/m1198-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 53, Problems 7(l) and 8(w), draft p.581, PDF p.591, https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=591. Answer under the explicit internal-definition interpretation: a cardinal function defined solely using the vector space, topology and continuous linear maps on it, without a chosen representation as Cp(X).
 
 For a real locally convex space E, call a family F of continuous real linear forms admissible if (1) for each v in E the numbers l(v), l in F, are bounded, and (2) whenever a scalar table a:E→R can be approximated on every finite set of vectors to arbitrary positive precision by members of F, it belongs to F. Define phi(E) as the least infinite cardinal k such that for every admissible F, A⊆F and l∈F, if l can be approximated on all finite sets of vectors by A then there is B⊆A of size at most k with the same property. No reference to a compact space X or representation E=Cp(X) occurs in this definition. The finite tests are precisely weak-star closure; admissibility is equivalent to weak-star compactness by Tychonoff compactness of the product of coordinate bounds and Hausdorff closedness. Thus phi(E) is the supremum of the tightness of compact subsets of the continuous dual with the evaluation topology, with minimum omega.
