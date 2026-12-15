@@ -1,5 +1,9 @@
 # m1567 — Productivity of Ck-stratifiability
 
+**Visual proof**
+
+- [m1567 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1567-visual-proof.mp4)
+
 **Ch. 66 Question 4.2**, draft p. 726 (printed p. 716), marginal m1567. [Original locator](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=726).
 
 **Answer:** affirmative in ZFC for all three clauses: finite products, countable products, and multiplication by a Polish space (all spaces in the section are separable metrizable).
