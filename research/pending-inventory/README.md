@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,288 numbered items retained out of 1,613**. Removed 254 recorded project items and 71 recorded externally answered items without double counting.
+**1,287 numbered items retained out of 1,613**. Removed 254 recorded project items and 72 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -70,7 +70,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [54. Topological problems in nonlinear and functional analysis](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=593) | 11 | m1205–m1215 |
 | [55. Twenty questions on metacompactness in function spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=601) | 8 | m1217, m1220–m1224, m1230–m1231 |
 | [56. Open problems in infinite-dimensional topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=607) | 76 | m1236–m1300, m1302–m1304, m1306–m1309, m1311–m1314 |
-| [57. Classical dimension theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=631) | 25 | m1315–m1339 |
+| [57. Classical dimension theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=631) | 24 | m1315–m1331, m1333–m1339 |
 | [58. Questions on weakly infinite-dimensional spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=643) | 21 | m1340–m1344, m1346–m1347, m1351–m1358, m1362, m1364–m1366, m1369–m1370 |
 | [59. Some problems in the dimension theory of compacta](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=653) | 18 | m1375–m1392 |
 | [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 26 | m1393, m1397, m1400, m1402, m1408–m1409, m1412–m1413, m1415–m1432 |

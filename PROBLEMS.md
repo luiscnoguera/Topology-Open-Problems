@@ -1003,3 +1003,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1363](solved/m1363/README.md): Negative in ZFC: the same compact metric resolution contains a one-dimensional subspace but every positive-dimensional compact subspace is strongly infinite-dimensional. TBE and classical inputs credited.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305).
+
+## Chapter 57 Q17 — external resolution
+
+- [m1332](solved/m1332/README.md): Affirmative existence in ZFC: van Mill–Pol (2010) give a separable metric X with dim X=3 and dim(A×B)=1; Dranishnikov–Levin (2014) give compact metric counterexamples to the proposed upper bound as well. External-only.

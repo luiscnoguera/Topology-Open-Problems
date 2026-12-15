@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 254 project resolutions, 71 external-only decisions, and 1,288 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 254 project resolutions, 72 external-only decisions, and 1,287 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -338,6 +338,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1162](solved/m1162/README.md) | Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample. |
 | [m1164](solved/m1164/README.md) | Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism. |
 | [m1305](solved/m1305/README.md) — Ch. 56 Q9.7 | Affirmative: GH([0,1]) is homeomorphic to the Hilbert cube, by S. A. Antonyan, Advances in Mathematics 363 (2020), 106977, Theorem 7.5/Corollary 7.6; scaling the unit ball. External-only. |
+| [m1332](solved/m1332/README.md) — Ch. 57 Q17 | Affirmative existence in ZFC: van Mill–Pol (2010) give a separable metric X with dim X=3 and dim(A×B)=1; Dranishnikov–Levin (2014) give compact metric counterexamples to the proposed upper bound as well. External-only. |
 | [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
 | [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
 | [m1447](solved/m1447/README.md) — Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |

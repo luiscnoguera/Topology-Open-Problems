@@ -28,8 +28,8 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 | Category | Count |
 |---|---:|
 | Project, including credited transfers and derived answers | 254 |
-| External only (no project answer counted) | 71 |
-| Not yet classified as resolved here | 1,288
+| External only (no project answer counted) | 72 |
+| Not yet classified as resolved here | 1,287
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -169,3 +169,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 58: m1359 and m1361, square amplification. Audit 49444659902. Totals 252 project + 71 external = 323 distinct; 1290 retained.
 
 - Chapter 58: m1360 and m1363, singular-height recovery. Audit 49445957305. Totals 254 project + 71 external = 325 distinct; 1288 retained.
+
+- Chapter 57: m1332 external-only (van Mill–Pol 2010; Dranishnikov–Levin 2014). Totals 254 project + 72 external = 326 distinct; 1287 retained.

@@ -127,3 +127,5 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 
 - [m1305](../m1305/README.md): Affirmative: GH([0,1]) is homeomorphic to the Hilbert cube, by S. A. Antonyan, Advances in Mathematics 363 (2020), 106977, Theorem 7.5/Corollary 7.6; scaling the unit ball. External-only.
+
+- [m1332](../m1332/README.md), Ch. 57 Q17: Affirmative existence in ZFC: van Mill–Pol (2010) give a separable metric X with dim X=3 and dim(A×B)=1; Dranishnikov–Levin (2014) give compact metric counterexamples to the proposed upper bound as well. External-only.

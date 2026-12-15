@@ -199,3 +199,7 @@ Michael Levin, A dimensional property of Cartesian product, Fund. Math. 220 (201
 ### Singular-height recovery
 
 Topology by Example's SingularFibers construction, Erdos space dimension, Rubin and Levin for the hereditary strongly infinite-dimensional witness, and Chapter 58 Theorem 3. [Explicit project reconstruction](solved/derived/SingularHeightRecovery/README.md). No priority claim.
+
+### Exotic dimension decompositions
+
+Jan van Mill and Roman Pol (2010); Alexander Dranishnikov and Michael Levin (2014). Their published examples answer [m1332](solved/m1332/README.md). External-only credit; no project originality claimed.
