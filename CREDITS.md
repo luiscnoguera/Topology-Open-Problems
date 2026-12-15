@@ -211,3 +211,7 @@ Taras Banakh and Ostap Chervak (2011), Theorem 2(4), answer [m1419](solved/m1419
 ### Multiplicative functors
 
 Zarichnyi (1987) for the ordinary normal-functor theorem; Papert Strauss for compact Hausdorff Boolean algebras as powersets. [m1428](solved/m1428/README.md) provides the weight-generalized reconstruction via finite clopen partitions and kernel pairs, without a priority claim.
+
+### Functor openness obstructions
+
+Topology by Example TBE-OP-0587 for the marked-compact-set mechanism; M. M. Zarichnyi, Spaces and maps of idempotent measures, Izvestiya Mathematics 74:3 (2010), 481–499, [DOI](https://doi.org/10.1070/IM2010v074n03ABEH002495), Proposition 2.12, Theorem 4.2 and Example 5.1 for the open but not open-bicommutative functor. [Project reconstructions](solved/derived/FunctorOpennessRecovery/README.md). No novelty claim.

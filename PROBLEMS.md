@@ -1015,3 +1015,10 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 60 Q5.7 — two-point functor recovery
 
 - [m1428](solved/m1428/README.md): full power-functor classification; exact uncountable weight affirmative, arbitrary bound negative. Scoped audit 49450225742. m1422/m1423 transfers restricted to multiplicative functors.
+
+## Chapter 60 — Finite-observer functor obstructions
+
+- [m1422](solved/m1422/README.md): Negative in ZFC: the normal bicommutative marked-compact-set functor fails openness on a discrete 3-to-2 surjection. TBE-OP-0587 credited.
+- [m1423](solved/m1423/README.md): Negative even for open normal functors: the idempotent-measure functor fails open-bicommutativity on a two-by-two product; Zarichnyi (2010), Example 5.1, credited.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993). m1429 remains a restricted spectral theorem.

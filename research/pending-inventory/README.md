@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,285 numbered items retained out of 1,613**. Removed 255 recorded project items and 73 recorded externally answered items without double counting.
+**1,283 numbered items retained out of 1,613**. Removed 257 recorded project items and 73 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -73,7 +73,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [57. Classical dimension theory](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=631) | 24 | m1315–m1331, m1333–m1339 |
 | [58. Questions on weakly infinite-dimensional spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=643) | 21 | m1340–m1344, m1346–m1347, m1351–m1358, m1362, m1364–m1366, m1369–m1370 |
 | [59. Some problems in the dimension theory of compacta](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=653) | 18 | m1375–m1392 |
-| [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 24 | m1393, m1397, m1400, m1402, m1408–m1409, m1412–m1413, m1415–m1418, m1420–m1427, m1429–m1432 |
+| [60. Problems from the Lviv topological seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=661) | 22 | m1393, m1397, m1400, m1402, m1408–m1409, m1412–m1413, m1415–m1418, m1420–m1421, m1424–m1427, m1429–m1432 |
 | [61. Problems from the Bizerte–Sfax–Tunis Seminar](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=673) | 9 | m1433–m1441 |
 | [62. Cantor set problems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=679) | 6 | m1442–m1444, m1449–m1450, m1458 |
 | [63. Problems from the Galway Topology Colloquium](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=683) | 29 | m1459–m1460, m1462, m1465–m1473, m1475, m1477–m1479, m1481–m1484, m1486–m1487, m1489–m1495 |

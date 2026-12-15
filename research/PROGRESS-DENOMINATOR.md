@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 255 |
+| Project, including credited transfers and derived answers | 257 |
 | External only (no project answer counted) | 73 |
-| Not yet classified as resolved here | 1,285
+| Not yet classified as resolved here | 1,283
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -175,3 +175,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 60 Q4.5, [m1419](../solved/m1419/README.md): Banakh–Chervak's published exact value. 254 project + 73 external-only = 327 recorded; 1,286 pending. No project-proof credit.
 
 - Chapter 60 Q5.7, [m1428](../solved/m1428/README.md): exact power classification, weight distinction and scoped audit 49450225742. 255 project + 73 external-only = 328 recorded; 1,285 pending.
+
+- Chapter 60: m1422 and m1423 credited written reconstructions. Audit 49452094993. Totals 257 project + 73 external = 330 distinct; 1283 retained.

@@ -139,3 +139,7 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 ## Two-point Boolean algebra and quotient recovery
 
 For a product-preserving functor, the two-point object carries a Boolean algebra. Finite Boolean predicates recover all finite discrete inputs, inverse limits recover zero-dimensional compacta, and equality of kernel pairs recovers arbitrary compact Hausdorff quotients. [Proof](../solved/m1428/README.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742).
+
+## Finite-observer obstruction and finite-diagram descent
+
+A finite neighborhood observation can force a target coordinate excluded by an arbitrarily small perturbation. Marked compact sets detect this using one unseen mark, and max-marginal arrays using a single forced coefficient. [Proof](../solved/derived/FunctorOpennessRecovery/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993). Natural transformations of generalized normal functors are uniquely determined on finite discrete spaces; bicommutativity of the source permits existence recovery across compact quotient kernel pairs. [Restricted spectral theorem](https://github.com/luiscnoguera/Topology-Open-Problems/blob/4a474657fe9840c9fe054c2f1d1eb0e859009827/research/MetricExtensionRecovery/FINITE-DIAGRAM-SPECTRAL-RECOVERY.md).
