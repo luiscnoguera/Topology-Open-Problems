@@ -166,3 +166,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m742](../m742/README.md): Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2 (Cauty, 2008); singleton exception explicit. Published abstract checked. [Published source](https://doi.org/10.1016/j.topol.2006.11.012).
 
 - [m702](../m702/README.md): Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed. [Published source](https://doi.org/10.1016/j.topol.2017.01.003).
+
+- [m690](../m690/README.md): Affirmative for nondegenerate dendrites: Wright (2011) characterizes monotonely homogeneous dendrites by containment of Omiljanowski's L0. Published abstract checked; full proof not accessed. [Published source](https://doi.org/10.1216/RMJ-2011-41-6-2057).
+
+- [m698](../m698/README.md): Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed. [Published source](https://doi.org/10.1016/j.topol.2008.09.002).

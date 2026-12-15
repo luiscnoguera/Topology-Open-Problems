@@ -1237,3 +1237,11 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 
 - [m702](solved/m702/README.md): Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed.
 - m1299: provisional 2026 Ishiki preprint, not counted. m1300/m1302/m1303/m1309/m1311, m703, m1370/m1375/m1376/m1318/m1379 have restricted results; m1217/m1220 scope rechecked. [Written report](research/ProofToolsCommon/ROUND-7.md). 758,063 finite correspondence computations, no new Lean audit.
+
+### Eighth adaptive Proof Tools round
+
+- [m688](solved/m688/README.md): Affirmative: Cauty's internal tree retraction with displacement less than epsilon/3 has every fibre of diameter at most 2epsilon/3. Complete credited deduction translating the two epsilon-retraction definitions.
+- [m690](solved/m690/README.md): Affirmative for nondegenerate dendrites: Wright (2011) characterizes monotonely homogeneous dendrites by containment of Omiljanowski's L0. Published abstract checked; full proof not accessed.
+- [m698](solved/m698/README.md): Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed.
+
+[Report](research/ProofToolsCommon/ROUND-8.md): finite-tree classification of m695, continuous incidence for m803–m805, consistent negative m216–m217 under b=d, small-cardinal m238 and adjacent selection questions. No new Lean audit.

@@ -433,3 +433,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Seventh adaptive Proof Tools round
 
 [Report](ProofToolsCommon/ROUND-7.md): finite GH distance-table strata, explicit failure of global permutation formula, closed convex GH class and sigma-compact polyhedron subclass, Hilbert additive-group division algebra obstruction, Wijsman ANR classification for discrete and compact carriers, finite-branch near-homeomorphism theorem, completion transfer of dimension coincidence, and Baire obstruction to strongly countable-dimensional infinite-dimensional homogeneous compacta. m1299 is provisional. m702 is external-only; no new project closure or Lean audit.
+
+### Eighth adaptive Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-8.md): exact finite-tree subclass of m695; continuous family of minimal ample witnesses and diameter obstruction m803–m805; consistent negative m216–m217 under b=d, not unconditional; m238 small-cardinal result and prior bounds for m232/m237. m115, m119, m801, m1158 remain open here. Only m688, m690 and m698 are counted; latter two external. No new Lean audit.

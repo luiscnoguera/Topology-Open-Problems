@@ -2179,7 +2179,9 @@ Every action extending to a given compactification K factors continuously throug
 
 ### Recovering hyperspace fixed points from small tree retractions
 
-**Used in the solution index:** [m717](solved/m717/README.md), [m718](solved/m718/README.md), [m719](solved/m719/README.md).
+The same small-displacement estimate directly answers m688: a retraction moving points by less than epsilon/3 has fibres of diameter at most 2epsilon/3, by the triangle inequality. [Round 8](research/ProofToolsCommon/ROUND-8.md).
+
+**Used in the solution index:** [m688](solved/m688/README.md), [m717](solved/m717/README.md), [m718](solved/m718/README.md), [m719](solved/m719/README.md).
 
 **Proof.** A small tree retraction induces a small retraction on each hyperspace. A fixed point of the composite on the tree hyperspace is an approximate fixed point of the original map. Compactness recovers an exact fixed point.
 

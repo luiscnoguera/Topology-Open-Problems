@@ -513,6 +513,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Contribution | Verification |
 |---|---|---|
+| [m688](../m688/README.md) | Affirmative: Cauty's internal tree retraction with displacement less than epsilon/3 has every fibre of diameter at most 2epsilon/3. Complete credited deduction translating the two epsilon-retraction definitions. | [Written proof](../../research/ProofToolsCommon/ROUND-8.md); no new Lean audit. |
 | [m717](../m717/README.md) | Ch. 35 Problem 27(a). Affirmative: small tree retractions recover fixed points in C(X). | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
 | [m718](../m718/README.md) | Ch. 35 Problem 27(b). Affirmative: small tree retractions recover fixed points in 2^X. | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
 | [m719](../m719/README.md) | Ch. 35 Problem 27(c). Affirmative for every n≥1: small tree retractions recover fixed points in F_n(X). | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
