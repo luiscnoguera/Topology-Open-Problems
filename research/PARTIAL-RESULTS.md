@@ -289,3 +289,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Chromatic obstruction round
 
 [m1499](../solved/m1499/README.md) and [m1500](../solved/m1500/README.md) now have complete written negative answers with audited kernels. They supersede the finite-height-only statement for m1499 and the earlier m1498 universal open-status note. m1496, m1497, m1501, m1502 remain uncounted; the m813 group manuscript is unchanged.
+
+## Anti-atom scale round
+
+[m1497](../solved/m1497/README.md) now has a complete written ZFC answer with audited kernel. [m1496 maximum count](AntiAtomScale/MAXIMUM-COUNT.md) and [first-difference factor](AntiAtomScale/LABEL-FACTOR.md) give the maximum for one free ultrafilter and a sufficient criterion for arbitrary countable free ultrafilters, not a general count. [m1502 principal anti-atom complements](AntiAtomScale/PRINCIPAL-ANTIATOM-COMPLEMENTS.md) gives an exact additional class, not the entire spectrum. m1496, m1501 and m1502 remain uncounted.

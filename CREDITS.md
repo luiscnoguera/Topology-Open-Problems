@@ -147,3 +147,7 @@ De Jager–Künzi, *Atoms, anti-atoms and complements in the lattice of quasi-un
 ## Chromatic edge obstruction
 
 Erdős, *Graph theory and probability*, Canad. J. Math. 11 (1959), 34–38, [DOI](https://doi.org/10.4153/CJM-1959-003-9), supplies finite graphs of arbitrarily large girth and chromatic number used in [m1499](solved/m1499/README.md) and [m1500](solved/m1500/README.md). De Jager–Künzi, *Infima of quasi-uniform anti-atoms*, Topology Appl. 153 (2006), 3327–3337, [Corollary 10](https://doi.org/10.1016/j.topol.2005.07.017), supplies the final symmetric-interval implication. The project's contribution is the construction of the preorder-omission and even-walk witnesses. No priority claim.
+
+## Anti-atom scale
+
+Erdős, *Graph theory and probability* (1959), [DOI](https://doi.org/10.4153/CJM-1959-003-9), provides the graph existence input to [m1497](solved/m1497/README.md). De Jager–Künzi, *Atoms, anti-atoms and complements in the lattice of quasi-uniformities* (2006), posed the question and established the principal/proximal background. The directed rank obstruction is the project's written construction. No historical priority claim.

@@ -83,3 +83,7 @@ For increasing closed layers F_n covering A, refine the ambient cover augmented 
 ## Chromatic obstruction and one-bit parity recovery
 
 [Chromatic edge](../solved/m1499/README.md): unbounded chromatic number forces an edge ultrafilter with equal marginals; large girth separates direct from composed edges. Two copies of the same ultrafilter amalgamate to force a non-diagonal endpoint. [Even walks](../solved/m1500/README.md): a shared parity bit forces even concatenation, a shared order-direction bit prevents diagonal collapse. All anti-atoms above the constructed uniformity contain a strictly finer uniformity. [Boolean interval](../solved/derived/ChromaticEdge/BOOLEAN-INTERVAL.md) shows componentwise parity choices recover P(N)/Fin. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49424039280).
+
+## Anti-atom scale and first-difference labels
+
+[Scale obstruction](../solved/m1497/README.md): orient high-girth chromatic graphs so directed paths are unique; impose a logarithmic length budget and allow partitions whose block counts grow subpolynomially. A transitive subrelation has bounded height, so its rank partition cuts all off-diagonal edges. Any transitive refinement becomes discrete. [Label factor](AntiAtomScale/LABEL-FACTOR.md) preserves the ultrafilter of first-difference labels via a minimum law; distinct label ultrafilters yield distinct anti-atom components. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49426059435).

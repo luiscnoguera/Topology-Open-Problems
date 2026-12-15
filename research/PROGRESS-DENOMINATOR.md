@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 237 |
+| Project, including credited transfers and derived answers | 238 |
 | External only (no project answer counted) | 70 |
-| Not yet classified as resolved here | 1,306
+| Not yet classified as resolved here | 1,305
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -155,3 +155,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 64: [m1498](../solved/m1498/README.md), an intrinsic characterization via Stone edge closure. The stronger universal coatomistic question and the other six marginals are not counted. Ledger 235 project + 70 external-only = 305 distinct; 1,308 retained.
 
 - Chapter 64: [m1499](../solved/m1499/README.md) and [m1500](../solved/m1500/README.md) negative in ZFC. The previous m1498 intrinsic criterion is now supplemented by genuine non-coatomistic examples, including uniformities, but counted only once. [Combined audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49424039280). Ledger: 237 project + 70 external-only = 307 distinct; 1,306 retained.
+
+- Chapter 64: [m1497](../solved/m1497/README.md), affirmative in ZFC on every infinite ground set (finite ground sets negative). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49426059435) checks six scale/label lemmas. m1496 and m1502 partial count results are not counted. Ledger: 238 project + 70 external-only = 308 distinct; 1,305 retained.
