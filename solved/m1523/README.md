@@ -1,5 +1,10 @@
 # m1523 — A separable Suslinian continuum need not be hereditarily separable
 
+**Visual proof**
+
+- [m1523: Separable Suslinian continua and the Suslin hypothesis](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1523-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 65, Problem 5.5, draft p.700, [PDF p.710](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=710). The literal question does not assume local connectedness.
 
 **Answer: independent relative to consistency of ZFC.** More precisely the assertion is equivalent to the Suslin Hypothesis (SH), using the following published inputs.
