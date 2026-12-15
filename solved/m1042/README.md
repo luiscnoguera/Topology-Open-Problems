@@ -1,5 +1,10 @@
 # m1042 — A finite-word obstruction to Kirchberg's property of S∞
 
+**Visual proof**
+
+- [m1042: Finite-word obstruction in the infinite symmetric group](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m1042-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 44, Question 42(a), draft p.446, marginal m1042, [PDF page 456](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=456). The author's preprint [math/0512564](https://arxiv.org/abs/math/0512564) calls this Question 42(a), marginal 1044. The two texts were compared via parsed text; the screenshot endpoints for these pages returned errors. The question is whether the infinite symmetric group, with pointwise convergence on a countably infinite discrete set, has Kirchberg's property.
 
 **Answer: no in ZFC.** The following direct finite-word witness uses the classical Baumslag–Solitar example. No historical priority is claimed.
