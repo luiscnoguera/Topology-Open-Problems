@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 306 project resolutions, 101 external-only decisions, and 1,206 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 307 project resolutions, 101 external-only decisions, and 1,205 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -481,6 +481,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Result |
 |---|---|
+| [m839](solved/m839/README.md) — Ch. 40 Problem 2.1 (TB) | Exact algebraic characterization of Hausdorff totally bounded group topologizability by separating normalized positive-definite difference kernels of finite Gram rank (equivalently finite-rank positive forms on the complex group algebra). [Written proof](research/ProofToolsCommon/ROUND-9.md). |
 | [m844](solved/m844/README.md) — Ch. 40 Problem 2.2 (ATB) | Every abstract Abelian group admits a Hausdorff totally bounded group topology. Explicit cyclic-character extension and evaluation embedding; the book's Discussion 2.3(a) and the classical divisible-group theorem are credited. [Written proof](research/ProofToolsCommon/ROUND-3.md). |
 | [m846](solved/m846/README.md) — Ch. 40 Problem 3.2 (AC) | Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 | [m847](solved/m847/README.md) — Ch. 40 Problem 3.2 (AΩ) | Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |

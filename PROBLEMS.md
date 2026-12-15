@@ -1245,3 +1245,8 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m698](solved/m698/README.md): Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed.
 
 [Report](research/ProofToolsCommon/ROUND-8.md): finite-tree classification of m695, continuous incidence for m803–m805, consistent negative m216–m217 under b=d, small-cardinal m238 and adjacent selection questions. No new Lean audit.
+
+### Ninth adaptive Proof Tools round
+
+- [m839](solved/m839/README.md): Exact algebraic characterization of Hausdorff totally bounded group topologizability by separating normalized positive-definite difference kernels of finite Gram rank (equivalently finite-rank positive forms on the complex group algebra).
+- m835–m838: exact matrix-realization tests; intrinsic structural classifications remain pending. m743–m744: negative clauses from Pol–Pol. Other top-ranked routes remain open. [Written report](research/ProofToolsCommon/ROUND-9.md). No new Lean audit.

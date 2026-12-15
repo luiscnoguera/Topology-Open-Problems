@@ -465,6 +465,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Contribution | Verification |
 |---|---|---|
+| [m839](../m839/README.md) | Exact algebraic characterization of Hausdorff totally bounded group topologizability by separating normalized positive-definite difference kernels of finite Gram rank (equivalently finite-rank positive forms on the complex group algebra). | [Written proof](../../research/ProofToolsCommon/ROUND-9.md); credited classical criterion, no new Lean audit. |
 | [m844](../m844/README.md) | Every abstract Abelian group admits a Hausdorff totally bounded group topology. Explicit cyclic-character extension and evaluation embedding; the book's Discussion 2.3(a) and the classical divisible-group theorem are credited. | [Written proof](../../research/ProofToolsCommon/ROUND-3.md); no new Lean audit. |
 | [m846](../m846/README.md) | Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
 | [m847](../m847/README.md) | Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |

@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 306 |
+| Project, including credited transfers and derived answers | 307 |
 | External only (no project answer counted) | 101 |
-| Not yet classified as resolved here | 1,206
+| Not yet classified as resolved here | 1,205
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -233,3 +233,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m702 counted once as a direct published classification, with abstract and subsequent literature confirmation, but no independent verification of the full list or proof. [Round 7](ProofToolsCommon/ROUND-7.md). m1299 is provisional; other restricted results remain pending. Totals: 305 project, 99 external, 404 recorded, 1,209 retained. No new Lean audit.
 
 - m688 counted once as a credited written deduction translating the two epsilon-retraction definitions; m690 and m698 counted once each as direct Wright published answers, abstract checked. [Round 8](ProofToolsCommon/ROUND-8.md). Other results are conditional or restricted. Totals: 306 project, 101 external, 407 recorded, 1,206 retained. No new Lean audit.
+
+- m839 counted once as a credited exact finite-rank positive-form characterization of the classical MAP criterion. [Round 9](ProofToolsCommon/ROUND-9.md). Four related matrix realization tests and all other restricted results remain pending. Totals: 307 project, 101 external, 408 recorded, 1,205 retained. No new Lean audit.

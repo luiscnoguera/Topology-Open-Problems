@@ -252,3 +252,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Common ultrafilters, finite-fibre thresholds and uniform norm recovery](../../research/ProofToolsCommon/ROUND-6.md): m858 complete credited deduction; nine partial cases; 842,690 finite checks. No new Lean audit.
 
 - [Small-fibre recovery and finite tree lifting](../../research/ProofToolsCommon/ROUND-8.md): m688 complete credited deduction; m695 finite-tree subclass and other partial results. Wright's m690/m698 external answers separate. No new Lean audit.
+
+- [Finite-rank difference kernels](../../research/ProofToolsCommon/ROUND-9.md): m839 exact written criterion, four related realization tests, universal fan obstructions; 8,128 finite checks. No new Lean audit.

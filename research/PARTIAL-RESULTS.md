@@ -437,3 +437,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Eighth adaptive Proof Tools round
 
 [Report](ProofToolsCommon/ROUND-8.md): exact finite-tree subclass of m695; continuous family of minimal ample witnesses and diameter obstruction m803–m805; consistent negative m216–m217 under b=d, not unconditional; m238 small-cardinal result and prior bounds for m232/m237. m115, m119, m801, m1158 remain open here. Only m688, m690 and m698 are counted; latter two external. No new Lean audit.
+
+### Ninth adaptive Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-9.md): exact representation-realization criteria m835–m838, negative clauses m743–m744, return-time gate m1062, full-support implication m1064/m1065, comparison-only obstruction m372. m68 external candidate unverified. Only m839 registered as a credited exact algebraic criterion; no new Lean audit.
