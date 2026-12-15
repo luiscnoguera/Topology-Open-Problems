@@ -48,3 +48,7 @@ This applies to the counterexamples in m979: their topology changes even though 
 ## Rule-level expansion
 
 [Possibility tree](POSSIBILITY-TREE.md) · [Elementary difference rules](DIFFERENCE-RULES.md) · [Regression script](pair_rules_checks.py). The new m980 proof uses finite-degree noncommutative tensor coordinates under locally convex linearizability; the general automorphic case is still open in this investigation.
+
+## Split recovery
+
+[Centralizing letters, open-subgroup coinduction, compact witnesses, and Haar smoothing](SPLIT-RECOVERY.md) extend the possibility tree. General m980 is now reduced in both directions to split centralizer amalgamation; no assertion that the latter is always Hausdorff.

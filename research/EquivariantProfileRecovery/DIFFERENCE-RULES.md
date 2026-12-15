@@ -89,3 +89,7 @@ These are explicit recovery and obstruction criteria on K². The general existen
 ## 6. Validation scope
 
 pair_rules_checks.py was run locally with exact integer arithmetic: 117,186 nonempty reduced words of length ≤7 on three generators passed independent dynamic extraction of the specified Magnus coefficient, and 7,380 pair-insertion tests passed for both signed multiplicity and parity. This is not a proof of the infinite results. DifferenceCore.lean isolates algebraic cancellation, the noncommutative degree-two defect, and the no-missing-factor kernel. [Scoped audit 49592476683](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683) passed the seven kernel declarations at 196b503ee0180333a9de64810016d3dd0fa8ba63. No end-to-end topological formalization or historical priority claim.
+
+## Subsequent rule refinement
+
+See [Split recovery](SPLIT-RECOVERY.md) for the exact reversible m980 reduction, the compact-witness theorem, the two restricted m974 universality theorems, and the Magill pair-atom reconstruction. These add sufficient conditions and failure boundaries rather than general numbered closures.

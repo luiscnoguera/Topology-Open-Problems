@@ -1156,3 +1156,12 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - m1568–m1569: closed invariant equivalence saturation and common maximal compactification criteria; no unrestricted classification claimed. m1553 and m1559 receive partial transfers.
 
 [Updated possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md); [proofs](research/EquivariantProfileRecovery/DIFFERENCE-RULES.md); [new scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683). 117,186 reduced words and 7,380 signed/Boolean insertion cases tested exactly.
+
+### 2026-12-15 — Split difference recovery
+
+- m980: exact two-way reduction to Hausdorff split centralizer amalgamation; affirmative for compact automorphic witnesses (arbitrary acting group), and for k-omega acting group and witness. General assertion remains pending.
+- m974: locally compact omega-narrow acting groups at every infinite eligible weight; universal Stone compacta for arbitrary omega-narrow groups. General unrestricted compact target question remains pending.
+- m1569: Magill pair-atom recovery for trivial actions on locally compact spaces, not a general equivariant classification.
+- m1560: prior direct compact metrizable figure-eight counterexample located (Topology by Example TBE-OP-2456); manifold clause not settled.
+
+[Proofs](research/EquivariantProfileRecovery/SPLIT-RECOVERY.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565). Exact local regression: 117,186 reduced words and 4,500 coinduction cases. No marginal added; ledger stays at 291 project, 95 external, 1,227 pending.
