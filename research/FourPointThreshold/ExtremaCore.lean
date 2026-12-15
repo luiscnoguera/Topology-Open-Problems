@@ -49,7 +49,8 @@ theorem four_extrema {Q : Type*} [PartialOrder Q]
   obtain ⟨d,hd,hyd⟩ := hup y
   refine ⟨a,b,c,d,ha,hb,hc,hd,?_,?_,?_,?_,?_,?_⟩
   · intro h
-    exact hax (h ▸ hbx)
+    subst b
+    exact hax hbx
   · intro h
     exact han (h.symm ▸ hc)
   · intro h
@@ -59,7 +60,8 @@ theorem four_extrema {Q : Type*} [PartialOrder Q]
   · intro h
     exact hbn (h.symm ▸ hd)
   · intro h
-    exact hyc (h ▸ hyd)
+    subst d
+    exact hyc hyd
 
 /-- At most one of a collection of separated blocks can meet a
 small neighbourhood. -/
