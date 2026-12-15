@@ -1,5 +1,10 @@
 # m756 — Chapter 36 Problem 3.13
 
+**Visual proof**
+
+- [m756: Junction and pseudo-arc orbits](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m756-visual-proof.mp4)
+
+
 [Draft statement, printed p.341](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=351). **Answer: affirmative in ZFC.** There exists a half-homogeneous indecomposable circle-like continuum.
 
 [Complete written reconstruction](../../research/MarkedBlocks/README.md): take cycles of endpoint-collapsed arcs of pseudo-arcs indexed modulo 2^n and form their compatible inverse limit. Its projection onto the dyadic solenoid is atomic, with singleton junction fibres and nondegenerate pseudo-arc fibres elsewhere. Atomicity and the indecomposability of the solenoid yield indecomposability. Compatible rotations and block automorphisms give transitivity on each of the two point types. The existence of a proper nondegenerate terminal subcontinuum through a point distinguishes the types intrinsically, hence there are exactly two orbits. The classical marked-block circle-like construction supplies circle-likeness.
