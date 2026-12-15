@@ -72,6 +72,19 @@ Run `python render_capture_series.py m295` to reproduce these episodes.
 
 Run `python render_selection_46.py m371` to reproduce these episodes.
 
+- [m691, Chaotic dendrites via matched cells](m691-visual-proof.mp4)
+- [m692, Rigidity from marked betweenness](m692-visual-proof.mp4)
+- [m693, Five arc-lifting conditions](m693-visual-proof.mp4)
+- [m694, A maximal class for pointed lifting](m694-visual-proof.mp4)
+- [m697, The square-to-interval counterexample](m697-visual-proof.mp4)
+- [m699, Odometer transport into an arc](m699-visual-proof.mp4)
+- [m700, Finite periodic sets on trees](m700-visual-proof.mp4)
+- [m701, Periodic points and Cantor recurrence](m701-visual-proof.mp4)
+- [m704, Isolation by finite branch recovery](m704-visual-proof.mp4)
+- [m705, The finite-branch conjecture](m705-visual-proof.mp4)
+
+Run `python render_dendrite_series.py m691` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
