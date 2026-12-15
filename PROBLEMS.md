@@ -1011,3 +1011,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 60 Q4.5 — external resolution
 
 - [m1419](solved/m1419/README.md): c(Z⁴)=12, Banakh–Chervak (2011), Theorem 2(4). External-only.
+
+## Chapter 60 Q5.7 — two-point functor recovery
+
+- [m1428](solved/m1428/README.md): full power-functor classification; exact uncountable weight affirmative, arbitrary bound negative. Scoped audit 49450225742. m1422/m1423 transfers restricted to multiplicative functors.

@@ -329,3 +329,5 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 - m1359 and m1361 registered after audit 49444659902. m1362 negative for metrizable compacta by Levin, general nonmetrizable question unresolved.
 
 - m1360/m1363 registered after audit 49445957305; full written counterexample with TBE and classical inputs credited. m1362 remains partial.
+
+- Chapter 60: [m1428](../solved/m1428/README.md) closed with weight distinction; m1422/m1423 only for multiplicative functors. [Additional metric transfers](https://github.com/luiscnoguera/Topology-Open-Problems/blob/1407bc260344446e14e4ba665e824cfb2727d2c6/research/MetricExtensionRecovery/FREE-EXTENSION-OBSTRUCTION.md): two/three-anchor comparison, finite discrete free-group construction, and rederivation of existing P1008/P1010 results; m1400/m1402 remain pending overall. Audits 49448829841 and 49450225742.

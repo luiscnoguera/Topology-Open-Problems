@@ -207,3 +207,7 @@ Jan van Mill and Roman Pol (2010); Alexander Dranishnikov and Michael Levin (201
 ### Central subsets of the integer lattice
 
 Taras Banakh and Ostap Chervak (2011), Theorem 2(4), answer [m1419](solved/m1419/README.md). External-only; no project originality claimed.
+
+### Multiplicative functors
+
+Zarichnyi (1987) for the ordinary normal-functor theorem; Papert Strauss for compact Hausdorff Boolean algebras as powersets. [m1428](solved/m1428/README.md) provides the weight-generalized reconstruction via finite clopen partitions and kernel pairs, without a priority claim.

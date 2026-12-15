@@ -135,3 +135,7 @@ If a class P contains X but excludes X^4, then one of X and X² witnesses failur
 ## Singular-height recovery
 
 Use distinct heights to isolate at most one free coordinate of a compact graph resolution. A regular singleton fiber is recovered from any subspace projecting onto its base point; compactness recovers an entire exceptional fiber when a continuum crosses its height. [Proof](../solved/derived/SingularHeightRecovery/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305).
+
+## Two-point Boolean algebra and quotient recovery
+
+For a product-preserving functor, the two-point object carries a Boolean algebra. Finite Boolean predicates recover all finite discrete inputs, inverse limits recover zero-dimensional compacta, and equality of kernel pairs recovers arbitrary compact Hausdorff quotients. [Proof](../solved/m1428/README.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742).

@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 254 project resolutions, 73 external-only decisions, and 1,286 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 255 project resolutions, 73 external-only decisions, and 1,285 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -218,6 +218,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
+| [m1428](solved/m1428/README.md) — Ch. 60 Q5.7: multiplicative τ-normal functors | Exactly power functors with index size ≤τ; equality at actual uncountable weight; literal upper-bound reading negative. Credited Boolean-algebra recovery; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742). |
 | [m1451](solved/m1451/README.md) — total hyperbolic volume of Cantor complements | Negative: independent finite clopen separator proof excludes a finite cusp exhaustion without invoking identification of the end space; classical cusp theorem credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166251531). |
 | [m1452](solved/m1452/README.md) — Ch. 62 Q11 first clause: different dimensions of rigid Cantor sets | Affirmative in ZFC; every rigid ambient class in R³ realizes all dimensions in [1,3]. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1453](solved/m1453/README.md) — Ch. 62 Q11 second clause: dimensional detection of rigidity | Exact global dimension spectrum: below 1 excludes rigidity; every s in [1,3] occurs both rigidly and nonrigidly, even among wild sets. [Written proof and audited dimension kernel](solved/m1452/README.md). |
