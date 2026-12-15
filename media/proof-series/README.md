@@ -349,6 +349,6 @@ Reproduce these episodes with `python render_dimension_20.py m1359`.
 
 Reproduce these episodes with `python render_final21.py m1422`.
 
-[Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
+[Numbered worklist](inventory.tsv): 261 numbered project solutions, covering the original 200 and the 61 added in the second round. The two unnumbered Chapter 49 episodes are listed above separately. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
