@@ -1,5 +1,10 @@
 # m1142 · An open-set test for Namioka spaces
 
+**Visual proof**
+
+- [m1142: Open-set rows detect Namioka](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1142-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 50 Q8.2, p. 554](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=564). Characterize X such that every separately continuous real map on X × K, K compact Hausdorff, is jointly continuous at every point of G × K for some dense Gδ set G in X.
 
 ## Criterion using only the topology of X
