@@ -1,5 +1,9 @@
 # P19 — no dense Lindelöf off-diagonal subspace of a Souslin space
 
+**Visual proof**
+
+- [m18 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m18-visual-proof.mp4)
+
 Source: Bennett and Lutzer, Selected ordered space problems, chapter 1, p. 5, Question 11(b), printed marginal problem 19. [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf); [authors' draft](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf). A Souslin space in this ordered-space setting is a nonseparable LOTS with countable cellularity (see [Bennett–Lutzer, Point-countable bases](https://www.math.wm.edu/~lutzer/papers/PointCtblBases.pdf), discussion of Theorem 5.3).
 
 **Answer: negative.** More generally, for a GO-space X with countably many isolated points, a dense Lindelöf subspace D of X² minus the diagonal implies separability. Countable cellularity guarantees the isolated-point hypothesis. This also establishes a restricted positive answer to P18, not its general answer.
