@@ -19,6 +19,7 @@ theorem recovered_patterns_injective {X : Type*}
   by_contra hn
   obtain ⟨j, hj⟩ := different_coordinate hn
   have he := congrArg (fun x => ev x j) hab
+  change ev (recover a) j = ev (recover b) j at he
   rw [h a j, h b j] at he
   cases ha : a j <;> cases hb : b j <;> simp_all
 
@@ -32,7 +33,7 @@ theorem recovered_patterns_separated {X : Type*}
   obtain ⟨j, hj⟩ := different_coordinate hab
   have he := bound (recover a) (recover b) j
   rw [h a j, h b j] at he
-  cases ha : a j <;> cases hb : b j <;> simp_all <;> linarith
+  cases ha : a j <;> cases hb : b j <;> simp_all
 
 theorem product_factor_equivariant {X Y F : Type*} [Mul F]
     (q : X → Y) (g : F) (x : X) (t : F) :
