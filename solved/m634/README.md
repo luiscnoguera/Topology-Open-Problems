@@ -1,5 +1,9 @@
 # m634 — Chapter 33 Problem 10: Kelley property of permutation inverse limits
 
+**Visual proof**
+
+- [m634 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m634-visual-proof.mp4)
+
 Luis Noguera research program. [Original draft, printed p.298](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=308). **Affirmative in ZFC.** The exact question and permutation-map definition (p.297) were checked in parsed PDF text; screenshot requests failed. No priority claim.
 
 This proof reuses [m633](../m633/README.md) for cofinal stage recovery. The additional input is that the bonding maps permute a fixed finite grid, so grid counts along a projected continuum eventually stabilize. The full tent map shows that an arbitrary Markov grid need not satisfy the permutation hypothesis; no inference about failure of Kelley in that example is made.
