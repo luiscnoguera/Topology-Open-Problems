@@ -978,3 +978,5 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — Proximity rigidity and finite binary tests
 
 [Partial results](research/ProximityRigidity/README.md): m1496 arbitrary-support count-two characterization, exact product with a larger normal measure, and partition-chain maximum. m1501/m1502 single proximity class rigidity, finite-active exact counts and finite total active proximity principal selection. All three remain open in their original unrestricted scope. [Audit](research/ProximityRigidity/AUDIT.md). No ledger increment.
+
+- [m1349](solved/m1349/README.md): Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560).

@@ -119,3 +119,7 @@ Encode a disjoint finite or discrete closed system by its union and the compleme
 ## Proximity support and finite binary selection
 
 [ProximityRigidity](ProximityRigidity/README.md): recover one-sided uniformly continuous functions from the closed proximity preorder on beta X; single-class contact rigidity reconstructs a principal equivalence. Finite active support concentrates off-diagonal edges when a finite colouring exists. A comparable pair of persistent contacts at each vertex compresses the function obstruction to finitely many binary tests; summable vertex-star budgets preserve separation on countable sets. A cardinal gap with a normal measure gives unique product coupling recovery. Nested partition representatives preserve min/max labels. [Audit](ProximityRigidity/AUDIT.md).
+
+## Finite-support observer and Delta-system compatibility
+
+Injective single-coordinate observers give point-finite neighborhoods on finite-support vectors; agreeing finite binary patterns extend by zero. [m1349](../solved/m1349/README.md), [three-lemma audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560).

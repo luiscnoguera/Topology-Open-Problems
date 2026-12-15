@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 245 project resolutions, 71 external-only decisions, and 1,297 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 246 project resolutions, 71 external-only decisions, and 1,296 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -203,6 +203,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1168](solved/m1168/README.md) | Ch. 52 Q18. Yes in ZFC. Simultaneous scalar recovery and a common c₀ carrier on weak-operator separable families. |
 | [m1345](solved/m1345/README.md) — Ch. 58 Q6 | Affirmative: all finite weak m-C classes and w-infinity-C coincide with wid on normal spaces; binary decoding. Fedorchuk–Osipov (2008) credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1348](solved/m1348/README.md) — Ch. 58 Q9 | Affirmative: delete the countably many closed collisions to obtain a G_delta hull, then restrict the weak refinements and normal separations. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
+| [m1349](solved/m1349/README.md) — Ch. 58 Q10 | Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560); written proof. |
 | [m1350](solved/m1350/README.md) — Ch. 58 Q11 | Affirmative: finite-dimensional collectionwise normal spaces are weak C-spaces by binary decoding of discrete closed systems. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1367](solved/m1367/README.md) — Ch. 58 Q26 | Affirmative: all weak transfinite dimensions coincide; compression preserves essential trees and is injective on each essential family. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1368](solved/m1368/README.md) — Ch. 58 Q27 | Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |

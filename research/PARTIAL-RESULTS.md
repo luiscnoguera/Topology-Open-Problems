@@ -321,3 +321,5 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Chapter 64 — Proximity rigidity
 
 [ProximityRigidity](ProximityRigidity/README.md): single symmetric proximity class principal rigidity; exact finite-active/finite-colour complement counts; finite total active proximity selection on countable sets without finite colouring; minimum anti-atom count on arbitrary supports; exact larger-normal-measure product count; maximum count from infinite partition chains modulo a countable ultrafilter. All are partial relative to m1496, m1501, m1502. Five elementary Lean declarations verified; global proofs written. No new marginal counted.
+
+- m1349 is now registered after successful audit 49440815560; replaces its earlier pending status.

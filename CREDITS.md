@@ -183,3 +183,7 @@ V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional
 ## Proximity rigidity and normal-measure counts
 
 Fletcher–Lindgren, Quasi-Uniform Spaces: quasi-pseudometric generation. De Jager–Künzi (2006, 2007): quasi-uniform complement and proximity background. Benhamou–Dobrinen, Cofinal types of ultrafilters over measurable cardinals, [DOI 10.1017/jsl.2024.12](https://doi.org/10.1017/jsl.2024.12), Propositions 2.7–2.8: normal/Ramsey/selective/RK-minimal equivalences. [Project proofs](research/ProximityRigidity/README.md) apply bilateral contacts, finite binary tests, coupling factorization and convex partition labels to the original questions. No historical priority claim.
+
+### Finite-pattern recovery
+
+Bing–Michael Example G, E. Michael, Point-finite and locally finite coverings, Canadian J. Math. 7 (1955), 275–279, Example 2, and TBE-OP-2915. [m1349](solved/m1349/README.md) reconstructs the counterexample directly. No priority claim.
