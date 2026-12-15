@@ -151,3 +151,7 @@ Erdős, *Graph theory and probability*, Canad. J. Math. 11 (1959), 34–38, [DOI
 ## Anti-atom scale
 
 Erdős, *Graph theory and probability* (1959), [DOI](https://doi.org/10.4153/CJM-1959-003-9), provides the graph existence input to [m1497](solved/m1497/README.md). De Jager–Künzi, *Atoms, anti-atoms and complements in the lattice of quasi-uniformities* (2006), posed the question and established the principal/proximal background. The directed rank obstruction is the project's written construction. No historical priority claim.
+
+## Ramsey type and complement selection
+
+De Jager–Künzi, *The lattice of quasi-uniformities*, posed Q1, Q6 and Q7, and their 2006 work established the principal complement existence background. Ramsey/selective ultrafilter homogeneity and Fubini products are standard set-theoretic inputs; see Dobrinen et al., [Ramsey degrees of ultrafilters](https://arxiv.org/abs/1911.09225). The functional meet test uses the quasi-pseudometric generation theorem (Fletcher–Lindgren; Banakh–Ravsky, [Quasi-pseudometrics on quasi-uniform spaces](https://arxiv.org/abs/1412.2239)). The project's [written partial results](research/RamseyComplement/README.md) use finite order patterns, canonical sign vectors, disjoint witnesses and hub/two-star compression. No priority claim.

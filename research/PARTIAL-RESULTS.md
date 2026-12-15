@@ -293,3 +293,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Anti-atom scale round
 
 [m1497](../solved/m1497/README.md) now has a complete written ZFC answer with audited kernel. [m1496 maximum count](AntiAtomScale/MAXIMUM-COUNT.md) and [first-difference factor](AntiAtomScale/LABEL-FACTOR.md) give the maximum for one free ultrafilter and a sufficient criterion for arbitrary countable free ultrafilters, not a general count. [m1502 principal anti-atom complements](AntiAtomScale/PRINCIPAL-ANTIATOM-COMPLEMENTS.md) gives an exact additional class, not the entire spectrum. m1496, m1501 and m1502 remain uncounted.
+
+## Ramsey type and complement count round
+
+[Three remaining Chapter 64 marginals](RamseyComplement/README.md): m1496 exact finite Fubini power counts, finite-degree reduction and arbitrary-cardinal maximum examples; m1501 sufficient matching selection criterion; m1502 complete principal classification and maximal counts under the matching criterion. These are partial relative to the original unrestricted questions. All three remain uncounted. Eleven Lean kernel declarations and four finite ternary tables verified in [combined audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49428731085); full proofs written.
