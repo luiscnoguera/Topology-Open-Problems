@@ -1,5 +1,10 @@
 # m725 · Chapter 35, Problem 33
 
+**Visual proof**
+
+- [m725: An unordered-pair clique for means](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3a53acd921fd8d3214d9a77389f77283491e257b/media/proof-series/m725-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 340](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=340) · project proof.
 
 **Metric continua admitting a mean characterized by full cliques on unordered pairs.**
