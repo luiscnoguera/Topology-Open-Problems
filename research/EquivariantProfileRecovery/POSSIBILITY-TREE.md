@@ -32,6 +32,7 @@ flowchart TD
     N --> A["Fixed centralizing letter xtx⁻¹"]
     A --> A1["m980 iff split centralizer amalgams Hausdorff — written"]
     A1 --> A2["k-omega witness and acting group — written"]
+    A2 --> A3["Compactification + compact word strata: locally compact or k-omega G alone — written"]
     A1 -.-> N4
     N --> L["Open-subgroup coinduction"]
     L --> L1["m980 compact group witnesses via Peter–Weyl — written"]
@@ -71,3 +72,6 @@ flowchart TD
 ## Split-recovery update
 
 [New proofs and scope](SPLIT-RECOVERY.md). The universal m980 assertion is equivalent to faithful Hausdorff split centralizer amalgamation. Open-subgroup coinduction removes the need for a single global linear representation and handles compact group witnesses. Haar smoothing yields universality at every infinite weight for locally compact omega-narrow acting groups, while discrete coset shifts handle Stone compacta for every omega-narrow group. The total-variation obstruction prevents naive extension of the Haar argument. For m1569, pair atoms recover the topology of locally compact Stone–Čech remainders under trivial action (Magill's theorem). No new numbered closure in this update. [Kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565).
+
+
+**Compact word-stratum transfer:** [SPLIT-RECOVERY.md](SPLIT-RECOVERY.md#8-compactification-and-finite-word-strata-remove-the-k-omega-witness-hypothesis-in-m980) proves m980 for locally compact or k-omega acting groups alone, using equivariant compactification and Graev's compact strata. General case remains pending. Previous [audit 49600363565](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565) completed successfully; the new topological argument is written, not formally audited.
