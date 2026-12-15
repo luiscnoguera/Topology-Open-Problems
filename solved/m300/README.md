@@ -1,5 +1,10 @@
 # m300 · Exact versus almost linear refinements
 
+**Visual proof**
+
+- [m300: Linear refinements from fresh Cohen coordinates](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m300-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9, Problem 11.2, draft PDF p. 114](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=114). Is p equal to p*, the least size of a centered family of infinite subsets of ω that cannot be refined by selecting one infinite subset of each member linearly ordered modulo finite differences?
 
 **Independent, relative to ZFC.** The published answer is due to Machura, Shelah and Tsaban, [The linear refinement number and selection theory](https://arxiv.org/pdf/1404.2239), Definition 1.1, footnote 1 and the discussion following it. Their lr equals p*: choose for each member A a refining B almost contained in A and replace B by B ∩ A. Finite deletions preserve all almost comparisons. The converse is immediate.
