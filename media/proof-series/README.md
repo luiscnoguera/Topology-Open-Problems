@@ -150,6 +150,19 @@ Reproduce these episodes with `python render_dynamics_96.py m1066`.
 
 Reproduce these episodes with `python render_cantor_106.py m1168`.
 
+- [m1461, Finite local traces recover separable universals](m1461-visual-proof.mp4)
+- [m1463, Uniform slices force a metrizable base](m1463-visual-proof.mp4)
+- [m1464, Pointwise closures recover a zero-set universal](m1464-visual-proof.mp4)
+- [m1474, Label witnesses reflect powerset inclusion](m1474-visual-proof.mp4)
+- [m1476, One null Cantor carrier and one interval](m1476-visual-proof.mp4)
+- [m1510, Binary fiber witnesses give a product factor](m1510-visual-proof.mp4)
+- [m1511, A continuous interval coordinate on each fiber](m1511-visual-proof.mp4)
+- [m1523, Separable Suslinian continua and the Suslin hypothesis](m1523-visual-proof.mp4)
+- [m1542, Synchronized rectangles bound product dimension](m1542-visual-proof.mp4)
+- [m1566, A nonstratifiable complement function space](m1566-visual-proof.mp4)
+
+Reproduce these episodes with `python render_structure_116.py m1461`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
