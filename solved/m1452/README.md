@@ -1,5 +1,10 @@
 # m1452–m1456 — ambient Hausdorff dimension spectrum
 
+**Visual proof**
+
+- [m1452: Dimension varies within a rigid ambient class](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3c3b1eab6ea60cb02885b9b7ded7ab3f81af2de0/media/proof-series/m1452-visual-proof.mp4)
+
+
 Complete written project proof with audited dimension kernels, with published geometric-topology inputs credited; no priority claim. Chapter 62 draft p.671, Q11–Q13, five marginal items. [Book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=681). The initial examples alone do not answer m1453 or m1456; the full-spectrum theorem below addresses their global-dimension clauses.
 
 ## Published inputs
