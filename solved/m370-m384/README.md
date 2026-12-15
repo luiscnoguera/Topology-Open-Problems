@@ -1,5 +1,10 @@
 # m370, m371, m375, m376, m384 — Pair orientation and compact selection
 
+**Visual proof**
+
+- [m370: Alternating comparisons obstruct weak orderability](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m370-visual-proof.mp4)
+
+
 Luis Noguera research project, December 2026. Five exact questions of Chapter 17, Gutev–Nogura, Michael's selection problem. Draft pp.162–168, PDF pages 172–178 (one based), visually checked in the [public draft](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf). All answers are in ZFC. No priority claim. Final-edition marginal numbers are not asserted here.
 
 Throughout, a tournament a ≺ b means that the weak selection on {a,b} returns a (for distinct points). For a Hausdorff space a sufficient and necessary condition for continuity is that every distinct pair with a ≺ b has disjoint open neighborhoods U,V with every u in U preceding every v in V. Necessity follows by separating a,b by open sets and taking a Vietoris basic neighborhood of the pair on which the chosen point stays in the neighborhood of a. Sufficiency follows by restricting U to an arbitrary prescribed neighborhood of a. At a singleton continuity follows because every subset contained in an open neighborhood has its selected point there.
