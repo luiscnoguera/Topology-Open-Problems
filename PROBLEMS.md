@@ -1,3 +1,9 @@
+# Problem registry
+
+[Look up any numbered marginal, its recorded status, and its answer or book location.](research/PROBLEMS-BY-NUMBER.md)
+
+The notes below record the history and exact scope of the audits.
+
 ## 2026-12-14 — Ramsey types, hub compression and principal complement counts
 
 [Partial-result round](research/RamseyComplement/README.md): m1496 finite Ramsey Fubini powers have exactly 3^n-1 anti-atoms (conditional on a Ramsey ultrafilter); arbitrary infinite support maxima in ZFC. m1501 has a sufficient disjoint-matching criterion. m1502 has a complete principal classification on infinite X, with exact single-block assignment counts and maximum in all other nondiscrete principal cases. The nonprincipal spectrum and unrestricted Q1/Q6 remain unresolved. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49428731085) checks eleven kernel declarations and four exhaustive finite ternary tables. No new marginal counted. Ledger unchanged at 238 project, 70 external-only, 308 distinct, 1,305 retained at the verified base.

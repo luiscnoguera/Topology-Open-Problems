@@ -1,0 +1,244 @@
+draft_marginal	tool	anchor
+m3	Separating opposite colors by countable labels and open sides	separating-opposite-colors-by-countable-labels-and-open-sides
+m4	Separating opposite colors by countable labels and open sides	separating-opposite-colors-by-countable-labels-and-open-sides
+m5	Separating opposite colors by countable labels and open sides	separating-opposite-colors-by-countable-labels-and-open-sides
+m9	Transferring monotone covering properties to ordered subspaces	transferring-monotone-covering-properties-to-ordered-subspaces
+m10	Transferring monotone covering properties to ordered subspaces	transferring-monotone-covering-properties-to-ordered-subspaces
+m11	Transferring monotone covering properties to ordered subspaces	transferring-monotone-covering-properties-to-ordered-subspaces
+m13	Transferring monotone covering properties to ordered subspaces	transferring-monotone-covering-properties-to-ordered-subspaces
+m17	Detecting the off-diagonal with countable cuts	detecting-the-off-diagonal-with-countable-cuts
+m18	Detecting the off-diagonal with countable cuts	detecting-the-off-diagonal-with-countable-cuts
+m19	Detecting the off-diagonal with countable cuts	detecting-the-off-diagonal-with-countable-cuts
+m21	Using minimal rectangles in a tree-like basis	using-minimal-rectangles-in-a-tree-like-basis
+m22	Retaining an endpoint of a nested interval	retaining-an-endpoint-of-a-nested-interval
+m25	Repairing dense tests in a convex basis	repairing-dense-tests-in-a-convex-basis
+m27	Recovering an ordered branch space from scalar coordinates	recovering-an-ordered-branch-space-from-scalar-coordinates
+m28	Removing countable boundary exceptions in an order	removing-countable-boundary-exceptions-in-an-order
+m30	Pruning tree cones that have empty interior	pruning-tree-cones-that-have-empty-interior
+m48	Measuring membership in a tangent disk	measuring-membership-in-a-tangent-disk
+m52	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m53	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m54	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m55	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m56	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m57	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m58	Closure steps and counterexamples to admissibility	closure-steps-and-counterexamples-to-admissibility
+m59	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m60	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m61	Testing function-space topologies on two values and finite patches	testing-function-space-topologies-on-two-values-and-finite-patches
+m64	Restricting a function-space argument to a retract of the target	restricting-a-function-space-argument-to-a-retract-of-the-target
+m65	Restricting a function-space argument to a retract of the target	restricting-a-function-space-argument-to-a-retract-of-the-target
+m66	Restricting a function-space argument to a retract of the target	restricting-a-function-space-argument-to-a-retract-of-the-target
+m67	Transporting a known obstruction along a fixed source map	transporting-a-known-obstruction-along-a-fixed-source-map
+m70	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m71	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m72	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m73	Testing function-space topologies on two values and finite patches	testing-function-space-topologies-on-two-values-and-finite-patches
+m75	Testing function-space topologies on two values and finite patches	testing-function-space-topologies-on-two-values-and-finite-patches
+m76	Comparing fixed-target tests with local compactness conditions	comparing-fixed-target-tests-with-local-compactness-conditions
+m77	Comparing fixed-target tests with local compactness conditions	comparing-fixed-target-tests-with-local-compactness-conditions
+m78	Recovering one presentation from return patches and colored rectangles	recovering-one-presentation-from-return-patches-and-colored-rectangles
+m79	Recovering one presentation from return patches and colored rectangles	recovering-one-presentation-from-return-patches-and-colored-rectangles
+m80	Recovering one presentation from return patches and colored rectangles	recovering-one-presentation-from-return-patches-and-colored-rectangles
+m81	Replacing an open cover by finitely many essential fiber neighborhoods	replacing-an-open-cover-by-finitely-many-essential-fiber-neighborhoods
+m82	Building an isolated-point extension from an omission ideal	building-an-isolated-point-extension-from-an-omission-ideal
+m116	Splitting a growing budget into two bounded phase tests	splitting-a-growing-budget-into-two-bounded-phase-tests
+m117	Choosing a continuous truncation depth	choosing-a-continuous-truncation-depth
+m118	Splitting a growing budget into two bounded phase tests	splitting-a-growing-budget-into-two-bounded-phase-tests
+m129	Recovering all points of a fiber from its approach directions	recovering-all-points-of-a-fiber-from-its-approach-directions
+m130	Covering an uncountable square by countably many partial graphs	covering-an-uncountable-square-by-countably-many-partial-graphs
+m141	Collapsing an endpoint variation by a closed equivalence relation	collapsing-an-endpoint-variation-by-a-closed-equivalence-relation
+m142	Collapsing an endpoint variation by a closed equivalence relation	collapsing-an-endpoint-variation-by-a-closed-equivalence-relation
+m144	Using a well-founded tree of finite core witnesses	using-a-well-founded-tree-of-finite-core-witnesses
+m172	Coloring a product by parent rank	coloring-a-product-by-parent-rank
+m213	Writing selection principles as membership matrices	writing-selection-principles-as-membership-matrices
+m214	Writing selection principles as membership matrices	writing-selection-principles-as-membership-matrices
+m234	Padding selections along closed layers	padding-selections-along-closed-layers
+m235	Padding selections along closed layers	padding-selections-along-closed-layers
+m239	Encoding countable cover tests by partial coordinate assignments	encoding-countable-cover-tests-by-partial-coordinate-assignments
+m240	Encoding countable cover tests by partial coordinate assignments	encoding-countable-cover-tests-by-partial-coordinate-assignments
+m244	Encoding countable cover tests by partial coordinate assignments	encoding-countable-cover-tests-by-partial-coordinate-assignments
+m273	Encoding countable cover tests by partial coordinate assignments	encoding-countable-cover-tests-by-partial-coordinate-assignments
+m281	Encoding cover membership by a coordinate	encoding-cover-membership-by-a-coordinate
+m282	Encoding cover membership by a coordinate	encoding-cover-membership-by-a-coordinate
+m283	Encoding cover membership by a coordinate	encoding-cover-membership-by-a-coordinate
+m284	Encoding cover membership by a coordinate	encoding-cover-membership-by-a-coordinate
+m295	Retaining a product obstruction inside a thin coded set	retaining-a-product-obstruction-inside-a-thin-coded-set
+m308	Scheduling additive cover requirements on finite blocks	scheduling-additive-cover-requirements-on-finite-blocks
+m309	Scheduling additive cover requirements on finite blocks	scheduling-additive-cover-requirements-on-finite-blocks
+m310	Scheduling additive cover requirements on finite blocks	scheduling-additive-cover-requirements-on-finite-blocks
+m311	Scheduling additive cover requirements on finite blocks	scheduling-additive-cover-requirements-on-finite-blocks
+m370	Forcing incompatible orders from alternating comparisons	forcing-incompatible-orders-from-alternating-comparisons
+m371	Forcing incompatible orders from alternating comparisons	forcing-incompatible-orders-from-alternating-comparisons
+m420	Coding selections by disjoint finite Boolean blocks	coding-selections-by-disjoint-finite-boolean-blocks
+m421	Coding selections by disjoint finite Boolean blocks	coding-selections-by-disjoint-finite-boolean-blocks
+m512	Pasting lifts along the turning points of a fold	pasting-lifts-along-the-turning-points-of-a-fold
+m513	Pasting lifts along the turning points of a fold	pasting-lifts-along-the-turning-points-of-a-fold
+m581	Detecting a Cartesian factor with local homology	detecting-a-cartesian-factor-with-local-homology
+m582	Separating size from shape in a cone	separating-size-from-shape-in-a-cone
+m583	Separating size from shape in a cone	separating-size-from-shape-in-a-cone
+m603	Keeping a primitive cohomology class in a cyclic cover	keeping-a-primitive-cohomology-class-in-a-cyclic-cover
+m604	Keeping a primitive cohomology class in a cyclic cover	keeping-a-primitive-cohomology-class-in-a-cyclic-cover
+m605	Reconstructing finite subsets from inverse-limit coordinates	reconstructing-finite-subsets-from-inverse-limit-coordinates
+m610	Recovering coordinates of an unordered set in separated regions	recovering-coordinates-of-an-unordered-set-in-separated-regions
+m613	Recovering coordinates of an unordered set in separated regions	recovering-coordinates-of-an-unordered-set-in-separated-regions
+m614	Recovering coordinates of an unordered set in separated regions	recovering-coordinates-of-an-unordered-set-in-separated-regions
+m618	Recovering ordered interval crossings from disjoint clopen patches	recovering-ordered-interval-crossings-from-disjoint-clopen-patches
+m621	Making a deformation stay in a fiber and stop on target	making-a-deformation-stay-in-a-fiber-and-stop-on-target
+m622	Recovering a point from the family of continua through it	recovering-a-point-from-the-family-of-continua-through-it
+m623	Recovering a point from the family of continua through it	recovering-a-point-from-the-family-of-continua-through-it
+m633	Replacing a fixed prefix by a tail	replacing-a-fixed-prefix-by-a-tail
+m634	Replacing a fixed prefix by a tail	replacing-a-fixed-prefix-by-a-tail
+m635	Replacing a fixed prefix by a tail	replacing-a-fixed-prefix-by-a-tail
+m637	Using a pruned tree of approximate conjugacies	using-a-pruned-tree-of-approximate-conjugacies
+m664	Recovering limits from synchronized light pullbacks	recovering-limits-from-synchronized-light-pullbacks
+m691	Reconstructing a dendrite map from marked cuts	reconstructing-a-dendrite-map-from-marked-cuts
+m692	Reconstructing a dendrite map from marked cuts	reconstructing-a-dendrite-map-from-marked-cuts
+m693	Lifting small arcs through light fibers	lifting-small-arcs-through-light-fibers
+m694	Lifting small arcs through light fibers	lifting-small-arcs-through-light-fibers
+m699	Extending arc dynamics by a retraction	extending-arc-dynamics-by-a-retraction
+m701	Extending arc dynamics by a retraction	extending-arc-dynamics-by-a-retraction
+m704	Recovering a finite branch skeleton from maps in both directions	recovering-a-finite-branch-skeleton-from-maps-in-both-directions
+m705	Recovering a finite branch skeleton from maps in both directions	recovering-a-finite-branch-skeleton-from-maps-in-both-directions
+m709	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m716	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m721	Recovering Kelley approximation one arc at a time	recovering-kelley-approximation-one-arc-at-a-time
+m722	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m723	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m725	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m726	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m732	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m735	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m736	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m747	Making an arc unavoidable by a cut that respects the quotient	making-an-arc-unavoidable-by-a-cut-that-respects-the-quotient
+m750	Making an arc unavoidable by a cut that respects the quotient	making-an-arc-unavoidable-by-a-cut-that-respects-the-quotient
+m751	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m753	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m754	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m756	Detecting orbit classes using invariant subsets	detecting-orbit-classes-using-invariant-subsets
+m758	Detecting orbit classes using invariant subsets	detecting-orbit-classes-using-invariant-subsets
+m763	Detecting orbit classes using invariant subsets	detecting-orbit-classes-using-invariant-subsets
+m764	Detecting orbit classes using invariant subsets	detecting-orbit-classes-using-invariant-subsets
+m771	Ruling out a two-dimensional patch by a transverse coordinate	ruling-out-a-two-dimensional-patch-by-a-transverse-coordinate
+m773	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m774	Recovering continuous maps from finite tables	recovering-continuous-maps-from-finite-tables
+m802	Making a deformation stay in a fiber and stop on target	making-a-deformation-stay-in-a-fiber-and-stop-on-target
+m811	Recovering uniform witnesses from conjugation-invariant neighborhoods	recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods
+m814	Recovering uniform witnesses from conjugation-invariant neighborhoods	recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods
+m816	Recovering uniform witnesses from conjugation-invariant neighborhoods	recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods
+m817	Recovering uniform witnesses from conjugation-invariant neighborhoods	recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods
+m818	Recovering uniform witnesses from conjugation-invariant neighborhoods	recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods
+m821	Finite obstructions to factorization and descent	finite-obstructions-to-factorization-and-descent
+m822	Replacing a fiber test by a finite union	replacing-a-fiber-test-by-a-finite-union
+m823	Replacing a fiber test by a finite union	replacing-a-fiber-test-by-a-finite-union
+m824	Distinguishing ultrafilters by a set and its complement	distinguishing-ultrafilters-by-a-set-and-its-complement
+m825	Replacing a fiber test by a finite union	replacing-a-fiber-test-by-a-finite-union
+m826	Building one finite-depth forest of convergence witnesses	building-one-finite-depth-forest-of-convergence-witnesses
+m827	Distinguishing ultrafilters by a set and its complement	distinguishing-ultrafilters-by-a-set-and-its-complement
+m828	Distinguishing ultrafilters by a set and its complement	distinguishing-ultrafilters-by-a-set-and-its-complement
+m829	Distinguishing ultrafilters by a set and its complement	distinguishing-ultrafilters-by-a-set-and-its-complement
+m830	Restricting a witness to open charts and testing a numerical threshold	restricting-a-witness-to-open-charts-and-testing-a-numerical-threshold
+m831	Finite obstructions to factorization and descent	finite-obstructions-to-factorization-and-descent
+m832	Restricting a witness to open charts and testing a numerical threshold	restricting-a-witness-to-open-charts-and-testing-a-numerical-threshold
+m833	Restricting a witness to open charts and testing a numerical threshold	restricting-a-witness-to-open-charts-and-testing-a-numerical-threshold
+m834	Coding incidence types and keeping a shared middle point	coding-incidence-types-and-keeping-a-shared-middle-point
+m846	Recovering character topologies through annihilators and restricted kernels	recovering-character-topologies-through-annihilators-and-restricted-kernels
+m847	Recovering character topologies through annihilators and restricted kernels	recovering-character-topologies-through-annihilators-and-restricted-kernels
+m849	Recovering character topologies through annihilators and restricted kernels	recovering-character-topologies-through-annihilators-and-restricted-kernels
+m851	Recovering character topologies through annihilators and restricted kernels	recovering-character-topologies-through-annihilators-and-restricted-kernels
+m864	Recovering bounded-exponent groups from cardinal rank tables	recovering-bounded-exponent-groups-from-cardinal-rank-tables
+m865	Recovering bounded-exponent groups from cardinal rank tables	recovering-bounded-exponent-groups-from-cardinal-rank-tables
+m868	Recovering character topologies through annihilators and restricted kernels	recovering-character-topologies-through-annihilators-and-restricted-kernels
+m913	Recovering closed subgroup projections from kernel quotients	recovering-closed-subgroup-projections-from-kernel-quotients
+m966	Recovering atomic supports and separating tail patterns	recovering-atomic-supports-and-separating-tail-patterns
+m972	Recovering atomic supports and separating tail patterns	recovering-atomic-supports-and-separating-tail-patterns
+m992	Recovering arbitrary block actions from a killed bilateral shift	recovering-arbitrary-block-actions-from-a-killed-bilateral-shift
+m995	Adding a faithful finite action to an obstruction	adding-a-faithful-finite-action-to-an-obstruction
+m998	Recovering binary patterns from separated product grids	recovering-binary-patterns-from-separated-product-grids
+m1042	Detecting an element invisible to all finite quotients	detecting-an-element-invisible-to-all-finite-quotients
+m1056	Recovering products of tiling systems from independent coordinates	recovering-products-of-tiling-systems-from-independent-coordinates
+m1057	Adding a non-eigenfunction class to a torus factor	adding-a-non-eigenfunction-class-to-a-torus-factor
+m1058	Adding a non-eigenfunction class to a torus factor	adding-a-non-eigenfunction-class-to-a-torus-factor
+m1060	Moving along suspension roofs with the same return dynamics	moving-along-suspension-roofs-with-the-same-return-dynamics
+m1061	Recovering tiling equivalence from two-sided distance tests	recovering-tiling-equivalence-from-two-sided-distance-tests
+m1063	Moving along suspension roofs with the same return dynamics	moving-along-suspension-roofs-with-the-same-return-dynamics
+m1069	Reading dynamical eigenvalues from translation commutation	reading-dynamical-eigenvalues-from-translation-commutation
+m1142	Replacing joint continuity by tests of oscillation	replacing-joint-continuity-by-tests-of-oscillation
+m1143	Replacing joint continuity by tests of oscillation	replacing-joint-continuity-by-tests-of-oscillation
+m1159	Using a finite sign test inside a compact space	using-a-finite-sign-test-inside-a-compact-space
+m1160	Using a finite sign test inside a compact space	using-a-finite-sign-test-inside-a-compact-space
+m1161	Keeping all finite Boolean patterns independent	keeping-all-finite-boolean-patterns-independent
+m1198	Recovering numerical compactness bounds from finite vector tests	recovering-numerical-compactness-bounds-from-finite-vector-tests
+m1199	Recovering numerical compactness bounds from finite vector tests	recovering-numerical-compactness-bounds-from-finite-vector-tests
+m1201	Factoring a continuous linear functional through finitely many evaluations	factoring-a-continuous-linear-functional-through-finitely-many-evaluations
+m1202	Factoring a continuous linear functional through finitely many evaluations	factoring-a-continuous-linear-functional-through-finitely-many-evaluations
+m1216	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1218	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1219	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1225	Keeping only sensitive coordinates	keeping-only-sensitive-coordinates
+m1226	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1227	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1228	Keeping only sensitive coordinates	keeping-only-sensitive-coordinates
+m1229	Getting a point-finite refinement from increasing closed sets	getting-a-point-finite-refinement-from-increasing-closed-sets
+m1232	Keeping only sensitive coordinates	keeping-only-sensitive-coordinates
+m1233	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1234	Ranking finite coefficient lists	ranking-finite-coefficient-lists
+m1235	Controlling oscillation from interval endpoints	controlling-oscillation-from-interval-endpoints
+m1301	Preserving a finite cover under perturbation and measuring distance to a prefix	preserving-a-finite-cover-under-perturbation-and-measuring-distance-to-a-prefix
+m1310	Preserving a finite cover under perturbation and measuring distance to a prefix	preserving-a-finite-cover-under-perturbation-and-measuring-distance-to-a-prefix
+m1345	Encoding disjoint closed sets with two closed sets	encoding-disjoint-closed-sets-with-two-closed-sets
+m1348	Encoding disjoint closed sets with two closed sets	encoding-disjoint-closed-sets-with-two-closed-sets
+m1349	Making each coordinate test see finitely many points	making-each-coordinate-test-see-finitely-many-points
+m1350	Encoding disjoint closed sets with two closed sets	encoding-disjoint-closed-sets-with-two-closed-sets
+m1359	Turning a fourth-power example into a square counterexample	turning-a-fourth-power-example-into-a-square-counterexample
+m1360	Forcing an exceptional fiber by crossing a height	forcing-an-exceptional-fiber-by-crossing-a-height
+m1361	Turning a fourth-power example into a square counterexample	turning-a-fourth-power-example-into-a-square-counterexample
+m1363	Forcing an exceptional fiber by crossing a height	forcing-an-exceptional-fiber-by-crossing-a-height
+m1367	Encoding disjoint closed sets with two closed sets	encoding-disjoint-closed-sets-with-two-closed-sets
+m1368	Encoding disjoint closed sets with two closed sets	encoding-disjoint-closed-sets-with-two-closed-sets
+m1371	Deleting lower-rank boundaries	deleting-lower-rank-boundaries
+m1372	Deleting lower-rank boundaries	deleting-lower-rank-boundaries
+m1373	Deleting lower-rank boundaries	deleting-lower-rank-boundaries
+m1374	Deleting lower-rank boundaries	deleting-lower-rank-boundaries
+m1395	Reindexing coarse covers with one scale budget per stage	reindexing-coarse-covers-with-one-scale-budget-per-stage
+m1396	Reindexing coarse covers with one scale budget per stage	reindexing-coarse-covers-with-one-scale-budget-per-stage
+m1398	Reindexing coarse covers with one scale budget per stage	reindexing-coarse-covers-with-one-scale-budget-per-stage
+m1399	Reindexing coarse covers with one scale budget per stage	reindexing-coarse-covers-with-one-scale-budget-per-stage
+m1403	Counting disjoint open sets with a finite Haar bound	counting-disjoint-open-sets-with-a-finite-haar-bound
+m1404	Counting disjoint open sets with a finite Haar bound	counting-disjoint-open-sets-with-a-finite-haar-bound
+m1405	Counting disjoint open sets with a finite Haar bound	counting-disjoint-open-sets-with-a-finite-haar-bound
+m1406	Counting disjoint open sets with a finite Haar bound	counting-disjoint-open-sets-with-a-finite-haar-bound
+m1410	Transporting compact closure through a map	transporting-compact-closure-through-a-map
+m1411	Excluding compact witnesses by closing discrete subsets	excluding-compact-witnesses-by-closing-discrete-subsets
+m1414	Excluding compact witnesses by closing discrete subsets	excluding-compact-witnesses-by-closing-discrete-subsets
+m1422	Finding failure of openness with a finite observation	finding-failure-of-openness-with-a-finite-observation
+m1423	Finding failure of openness with a finite observation	finding-failure-of-openness-with-a-finite-observation
+m1428	Recovering a compact-space functor from two-point tests	recovering-a-compact-space-functor-from-two-point-tests
+m1429	Testing kernel inclusion on the Hilbert cube and marking tuples	testing-kernel-inclusion-on-the-hilbert-cube-and-marking-tuples
+m1433	Recovering opens with two-point observers and forcing fiber symmetry	recovering-opens-with-two-point-observers-and-forcing-fiber-symmetry
+m1434	Recovering opens with two-point observers and forcing fiber symmetry	recovering-opens-with-two-point-observers-and-forcing-fiber-symmetry
+m1435	Recovering opens with two-point observers and forcing fiber symmetry	recovering-opens-with-two-point-observers-and-forcing-fiber-symmetry
+m1452	Changing Hausdorff dimension while transporting ambient properties	changing-hausdorff-dimension-while-transporting-ambient-properties
+m1453	Changing Hausdorff dimension while transporting ambient properties	changing-hausdorff-dimension-while-transporting-ambient-properties
+m1454	Changing Hausdorff dimension while transporting ambient properties	changing-hausdorff-dimension-while-transporting-ambient-properties
+m1455	Changing Hausdorff dimension while transporting ambient properties	changing-hausdorff-dimension-while-transporting-ambient-properties
+m1456	Changing Hausdorff dimension while transporting ambient properties	changing-hausdorff-dimension-while-transporting-ambient-properties
+m1463	Using compact uniform control and countable oscillation regions	using-compact-uniform-control-and-countable-oscillation-regions
+m1464	Using compact uniform control and countable oscillation regions	using-compact-uniform-control-and-countable-oscillation-regions
+m1476	Keeping embeddability under a change of carrier	keeping-embeddability-under-a-change-of-carrier
+m1497	Separating bounded-length paths by rank or first difference	separating-bounded-length-paths-by-rank-or-first-difference
+m1498	Composing adjacent edges in a Stone space	composing-adjacent-edges-in-a-stone-space
+m1499	Using chromatic number and parity to control edge composition	using-chromatic-number-and-parity-to-control-edge-composition
+m1500	Using chromatic number and parity to control edge composition	using-chromatic-number-and-parity-to-control-edge-composition
+m1510	Realizing each binary sequence inside a compact fiber	realizing-each-binary-sequence-inside-a-compact-fiber
+m1511	Realizing each binary sequence inside a compact fiber	realizing-each-binary-sequence-inside-a-compact-fiber
+m1542	Recovering pseudocompactness from common rectangular hits	recovering-pseudocompactness-from-common-rectangular-hits
+m1567	Using a weighted product metric	using-a-weighted-product-metric
+m1583	Pulling a sequence neighborhood back to a compact carrier	pulling-a-sequence-neighborhood-back-to-a-compact-carrier
+m1585	Excluding sigma-compactness by a coordinate diagonal	excluding-sigma-compactness-by-a-coordinate-diagonal
+m1590	Finding a vertical interval retained by a closed network member	finding-a-vertical-interval-retained-by-a-closed-network-member
+m1591	Removing thin selections while retaining open images	removing-thin-selections-while-retaining-open-images
+m1593	Flattening two sequential closures by finite traces	flattening-two-sequential-closures-by-finite-traces
+m1594	Recovering polyhedral shape by selective time reversal	recovering-polyhedral-shape-by-selective-time-reversal
+m1597	Recovering periodicity obstructions from winding numbers	recovering-periodicity-obstructions-from-winding-numbers
+m1606	Testing a cover by two kinds of Cauchy sequences	testing-a-cover-by-two-kinds-of-cauchy-sequences
