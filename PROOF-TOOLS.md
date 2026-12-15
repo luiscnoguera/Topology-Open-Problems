@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **125 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **127 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -50,6 +50,9 @@ This edition records **125 groups of documented proof tools**. It consolidates t
 - [Recovering an ordered branch space from scalar coordinates](#recovering-an-ordered-branch-space-from-scalar-coordinates)
 
 **Compact spaces, hyperspaces and dynamics**
+
+- [Adding a faithful finite action to an obstruction](#adding-a-faithful-finite-action-to-an-obstruction)
+- [Recovering binary patterns from separated product grids](#recovering-binary-patterns-from-separated-product-grids)
 
 - [Recovering continuous maps from finite tables](#recovering-continuous-maps-from-finite-tables)
 - [Reconstructing a dendrite map from marked cuts](#reconstructing-a-dendrite-map-from-marked-cuts)
@@ -721,6 +724,18 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Compact spaces, hyperspaces and dynamics
+
+### Adding a faithful finite action to an obstruction
+
+**Proof step.** Given an RN compactum mapping onto a non-RN compactum, take the product of both with a two-element sign group. The added scalar coordinate is represented isometrically on an Asplund direct sum and gives a faithful action. A closed slice of the target retains the ordinary non-RN obstruction. Credit Avilés–Koszmider for the original counterexample.
+
+[Written proof](solved/m995/README.md) · [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533).
+
+### Recovering binary patterns from separated product grids
+
+**Proof step.** In a nonprecompact SIN group, inductively avoid finitely many translates of a fixed ball to build a separated product grid. Write all finite binary words into its rows. Any Asplund matrix coefficient on the grid would recover every infinite binary sequence in the dual of a separable span, with uniform norm separation. This contradicts Asplundness. Countable subgroup reflection and the Peng–Xie–Yang theorem (2026, reconstructed from its finite-block argument) reduce the book's hypothesis to the SIN case.
+
+[Written proof](solved/m998/README.md) · [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533).
 
 ### Recovering continuous maps from finite tables
 

@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 269 |
+| Project, including credited transfers and derived answers | 271 |
 | External only (no project answer counted) | 84 |
-| Not yet classified as resolved here | 1,260
+| Not yet classified as resolved here | 1,258
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -189,3 +189,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Ch. 40: m846/m847/m849/m851/m868 are exact credited character criteria; scoped audit 49477903540. m850 external/book answer, Discussion 3.3(a). m848/m852 pending.
 
 - Ch. 43: m981/m982/m983/m984/m988 are external answers, credited to Kalton and Ferri–Galindo.
+
+- Chapter 43 m995/m998: credited complete written proofs with scoped audit 49479983533. m998 reconstructs the 2026 Peng–Xie–Yang reduction; no peer-review claim for that preprint.

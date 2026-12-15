@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 269 project resolutions, 84 external-only decisions, and 1,260 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 271 project resolutions, 84 external-only decisions, and 1,258 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -490,6 +490,8 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Result | Proof tool |
 |---|---|---|
+| [m995](solved/m995/README.md) — Ch. 43 Q7.5 | Negative in ZFC, even for a faithful two-element group action: equivariant transfer of the Avilés–Koszmider non-RN image. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). | [Adding a faithful finite action to an obstruction](PROOF-TOOLS.md#adding-a-faithful-finite-action-to-an-obstruction) |
+| [m998](solved/m998/README.md) — Ch. 43 Q7.8 | Affirmative by countable reflection, a separated multiplication grid and binary recovery in an Asplund dual; uses the reconstructed Peng–Xie–Yang 2026 theorem. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). | [Recovering binary patterns from separated product grids](PROOF-TOOLS.md#recovering-binary-patterns-from-separated-product-grids) |
 | [P22](solved/P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Using minimal rectangles in a tree-like basis](PROOF-TOOLS.md#using-minimal-rectangles-in-a-tree-like-basis) |
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. | [Retaining an endpoint of a nested interval](PROOF-TOOLS.md#retaining-an-endpoint-of-a-nested-interval) |
 | [P26](solved/P26/README.md) — heredity of weak perfection in GO-spaces | Affirmative in ZFC, even for GO-subspaces of weakly perfect T₁ spaces | [Repairing dense tests in a convex basis](PROOF-TOOLS.md#repairing-dense-tests-in-a-convex-basis) |
