@@ -252,3 +252,8 @@ Comfort–Ross (1966), Pontryagin duality, and the chapter's Theorem 3.1 credite
 ### Reflexive representation obstructions (Chapter 43)
 
 S. Ferri and J. Galindo, *Embedding a topological group into its WAP-compactification*, Studia Math. 193 (2009), 99–108, [DOI](https://doi.org/10.4064/sm193-2-1). N. J. Kalton, *Coarse and uniform embeddings into reflexive spaces*, Q. J. Math. 58 (2007), 393–414, [DOI](https://doi.org/10.1093/qmath/ham018). These published answers support m981/m982/m983/m984/m988. External-only; no project priority claim.
+
+
+### Asplund grid recovery and RN factors
+
+Avilés–Koszmider, [arXiv:1112.4152](https://arxiv.org/abs/1112.4152), supply the ordinary non-RN image used in m995. Peng–Xie–Yang, [arXiv:2608.12494v2](https://arxiv.org/abs/2608.12494), supply the countable FSIN-to-SIN step in m998 (recent preprint; finite-block proof reconstructed). Katětov uniform extension, Hernández–Itzkowitz, Protasov–Saryev and Bouziad–Troallic are credited in the shared manuscript, as are the standard Asplund dual facts. The separated multiplication grid, binary dual recovery and faithful-action transfer are project deductions; no historical priority claim. [Written proof](solved/derived/AsplundGridRecovery/README.md) · [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533).

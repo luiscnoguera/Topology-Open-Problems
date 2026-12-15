@@ -1084,3 +1084,11 @@ Five project reconstructions and one book-only answer. [Scoped audit](https://gi
 - [m988](solved/m988/README.md): Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5).
 
 All five are external-only.
+
+
+## Chapter 43 — Asplund grid recovery and RN factors
+
+- [m995](solved/m995/README.md): Ch. 43 Q7.5. Negative in ZFC, even for a faithful two-element group action: equivariant transfer of the Avilés–Koszmider non-RN image. Written credited proof; scoped audit 49479983533.
+- [m998](solved/m998/README.md): Ch. 43 Q7.8. Affirmative by countable reflection, a separated multiplication grid and binary recovery in an Asplund dual; uses the reconstructed Peng–Xie–Yang 2026 theorem. Written credited proof; scoped audit 49479983533.
+
+Complete written credited proofs; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). No claim of historical priority or full machine verification.
