@@ -218,6 +218,19 @@ Reproduce these episodes with `python render_order_09.py m9`.
 
 Reproduce these episodes with `python render_order_10.py m19`.
 
+- [m34, Double-star compactness](m34-visual-proof.mp4)
+- [m48, The restricted Niemytzki plane](m48-visual-proof.mp4)
+- [m52, The greatest splitting topology](m52-visual-proof.mp4)
+- [m55, Equivalent parameter classes](m55-visual-proof.mp4)
+- [m56, A universal test space](m56-visual-proof.mp4)
+- [m57, When the splitting space is in its class](m57-visual-proof.mp4)
+- [m58, Admissibility by the identity label](m58-visual-proof.mp4)
+- [m64, A locally finite target counterexample](m64-visual-proof.mp4)
+- [m65, An Alexandrov target counterexample](m65-visual-proof.mp4)
+- [m66, Containing Sierpinski is not enough](m66-visual-proof.mp4)
+
+Reproduce these episodes with `python render_batch11.py m34`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
