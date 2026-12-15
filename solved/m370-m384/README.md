@@ -1,8 +1,12 @@
 # m370, m371, m375, m376, m384 — Pair orientation and compact selection
 
-**Visual proof**
+**Visual proofs**
 
 - [m370: Alternating comparisons obstruct weak orderability](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m370-visual-proof.mp4)
+- [m371: Locally compact weak selection without weak orderability](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m371-visual-proof.mp4)
+- [m375: No coarsest Hausdorff selection topology](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m375-visual-proof.mp4)
+- [m376: Strict rays recover the topology](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m376-visual-proof.mp4)
+- [m384: A continuous minimum on compact sets](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m384-visual-proof.mp4)
 
 
 Luis Noguera research project, December 2026. Five exact questions of Chapter 17, Gutev–Nogura, Michael's selection problem. Draft pp.162–168, PDF pages 172–178 (one based), visually checked in the [public draft](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf). All answers are in ZFC. No priority claim. Final-edition marginal numbers are not asserted here.
