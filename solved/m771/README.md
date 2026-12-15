@@ -1,5 +1,10 @@
 # m771 · Chapter 36, Problem 5.9
 
+**Visual proof**
+
+- [m771: The endpoint half-plane excludes singleton disk interiors](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m771-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 355](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=355) · project proof.
 
 **A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors.**
