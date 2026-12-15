@@ -1,5 +1,10 @@
 # m532 — Doubling over a separator refutes Bellamy's implication
 
+**Visual proof**
+
+- [m532: Double a continuum at its separator](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m532-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 30, Problem 25, draft p.264, marginal 532, [PDF page 274](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=274).
 
 **Answer: No, in ZFC.** A decomposable compact metric continuum can have more than one tendril class and every tendril class dense.
