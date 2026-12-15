@@ -1,5 +1,10 @@
 # m1155 · A topological test by finite lists
 
+**Visual proof**
+
+- [m1155: Finite lists test the Grothendieck property](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1155-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 52 Q7, p. 571](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=581). Characterize compact Hausdorff K for which C(K) has the Grothendieck property, meaning that every weak-star convergent sequence in the dual converges weakly.
 
 ## Forbidden configuration in K
