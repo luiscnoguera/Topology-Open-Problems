@@ -1,5 +1,9 @@
 # m1597 — Q4 — Fixed point indices of planar continuous maps
 
+**Visual proof**
+
+- [m1597 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1597-visual-proof.mp4)
+
 **Project direct counterexample to periodicity; published full classification credited.** Negative for unrestricted periodicity; complete sequence classification by Hernández-Corbato–Ruiz del Portal (2015), Theorem 1, Propositions 11 and 16, Section 4.
 
 Chapter 69, draft p.732; [original question](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=742).
