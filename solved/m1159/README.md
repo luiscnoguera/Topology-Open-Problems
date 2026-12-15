@@ -1,5 +1,10 @@
 # m1159 and m1160 — Random sign blocks for the general Grothendieck number
 
+**Visual proof**
+
+- [m1159: Random signs separate gr and ncs](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1159-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 52, Question 10(b),(c), draft p.571, [PDF page 581](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=581). The book defines gr using arbitrary infinite compact Hausdorff K, not only Stone spaces. Let ncs be the least infinite weight of a compact Hausdorff space without a nontrivial convergent sequence.
 
 **Both equalities are independent relative to consistency of ZFC.** In particular neither is a theorem of ZFC. The following direct random-block argument proves cov(N) ≤ gr in the book's general definition.
