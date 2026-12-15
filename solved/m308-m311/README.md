@@ -1,5 +1,13 @@
 # Four additive-set questions via scheduled covers (m308–m311)
 
+**Visual proofs**
+
+- [m308: Grouped scheduling for meager-additive products](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m308-visual-proof.mp4)
+- [m309: Square scheduling for null-additive products](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m309-visual-proof.mp4)
+- [m310: Three-cylinder binary pullback for grouped covers](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m310-visual-proof.mp4)
+- [m311: Three-cylinder binary pullback for bounded rows](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m311-visual-proof.mp4)
+
+
 Luis Noguera research project. Base 56dc0ea64937c67528ca195ba5ed9c0bedacd154. All four answers are affirmative in ZFC, as written deductions using the explicit published mathematical dependencies below. The 2026 preprint is credited for the previous answer to m311; the project reconstruction below does not require its theorems.
 
 ## Exact scope and credits
