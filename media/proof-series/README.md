@@ -283,6 +283,19 @@ Reproduce these episodes with `python render_ch49.py Ch49-Q5.3`.
 
 Reproduce these episodes with `python render_convergence_17.py m825`.
 
+- [m512, Deleting an interval lap](m512-visual-proof.mp4)
+- [m513, Embedding into 2n+1 pseudoarcs](m513-visual-proof.mp4)
+- [m603, Indecomposable source and nonunicoherent symmetric square](m603-visual-proof.mp4)
+- [m604, Hereditary unicoherence need not pass to the symmetric square](m604-visual-proof.mp4)
+- [m649, Only the pseudoarc survives](m649-visual-proof.mp4)
+- [m664, A subcontinuum of P² with no pseudoarc](m664-visual-proof.mp4)
+- [m821, Seven points block elementary factorization](m821-visual-proof.mp4)
+- [m822, Two captures characterize effective descent](m822-visual-proof.mp4)
+- [m823, The canonical open-lattice assignment](m823-visual-proof.mp4)
+- [m824, Cut closure detects local homeomorphisms](m824-visual-proof.mp4)
+
+Reproduce these episodes with `python render_structural16.py m512`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
