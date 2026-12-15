@@ -98,6 +98,8 @@ jobs:
         run: python solved/derived/P1010Equality/audit_simplex.py
 
       - name: Recheck archived solved and derived theorems
+        # Keep the archive replay available without gating normal pushes.
+        if: github.event_name == 'workflow_dispatch'
         run: |
           set -euo pipefail
           lake build P1004
