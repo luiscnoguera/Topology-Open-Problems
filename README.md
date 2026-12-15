@@ -2,7 +2,7 @@
 
 We solve problems from *Open Problems in Topology II* and reuse proof tools across the book. [Credits for the methods we use](CREDITS.md).
 
-Entries in each section follow their order of appearance in the book; unnumbered questions are placed by chapter.
+Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and 5.5 use the authors' question numbers; neither has a separate marginal ID in the volume preprint, so both are listed outside the 1,613-item counter.
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
@@ -62,8 +62,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [P81 — real concordance](solved/P81/README.md) | Exact characterization for arbitrary spaces by maps from regular locally compact sources, using finite colors and cover-tree certificates. [`P81_cover_book`](solved/P81/P81CoverBook.lean#L162). |
 | [P82](solved/P82-P83/P82-ESSENTIAL.md) — compact-covering s-images | Affirmative in ZFC via essential finite neighborhood covers. |
 | [P83](solved/P82-P83/P83-COLUMNS.md) — point-countable cs*-networks | Negative in ZFC: a Fréchet column space without the uncountable fan. |
-| [Ch. 49, Q5.3 — incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
-| [Ch. 49, Q5.5 — algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
+| [Ch. 49, Question 5.3 (p. 513): incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. |
+| [Ch. 49, Question 5.5 (p. 514): algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. |
 | [P1003](solved/P1003/README.md) | Alternative product proof via P1004’s ordinal obstruction calculus. |
 | [P1004](solved/P1004/README.md) — products and transfinite dimension | An explicit uniform ordinal bound |
 | [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative: explicit separated proper-net adaptation and audited proper target; Higes–Mitra's laminar metric method credited; numbering caveat retained. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663). |
