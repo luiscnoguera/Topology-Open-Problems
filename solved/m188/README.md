@@ -1,5 +1,10 @@
 # m188 · A hyperspace and countable obstruction criterion
 
+**Visual proof**
+
+- [m188: Compact avoidance and the upper Fell hyperspace](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m188-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 8 Problem 9, p. 73](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=83). Characterize noncompact locally compact Hausdorff X for which ONE has no winning strategy in G₁(Ω*∞,Ω*∞). A family of nonempty compact sets is compact-avoiding when every compact set misses a member.
 
 ## Statement
