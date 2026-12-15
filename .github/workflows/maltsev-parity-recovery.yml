@@ -22,6 +22,6 @@ jobs:
           lake exe cache get
           lake env lean -DwarningAsError=true research/EquivariantProfileRecovery/MaltsevCore.lean 2>&1 | tee /tmp/maltsev.log
           ! grep -E 'sorryAx|declaration uses' /tmp/maltsev.log
-          for name in recovered_assoc recovered_units recovered_inverses recovered_ternary translated_difference involution_pair parity_two_steps; do
+          for name in recovered_assoc recovered_units recovered_inverses recovered_ternary translated_difference involution_pair parity_two_steps parity_cancel distinct_edge_no_small; do
             grep -F "MaltsevParity.$name" /tmp/maltsev.log
           done
