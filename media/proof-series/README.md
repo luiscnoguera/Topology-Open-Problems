@@ -244,6 +244,16 @@ Reproduce these episodes with `python render_batch11.py m34`.
 
 Reproduce these episodes with `python render_topology_12.py m67`.
 
+- [m1398, Proper Nagata target](m1398-visual-proof.mp4)
+- [m1399, Integer metric for asymptotic dimension](m1399-visual-proof.mp4)
+- [m1403, The matrix-unit cube](m1403-visual-proof.mp4)
+- [m1404, Finite Haar capacity forces ccc](m1404-visual-proof.mp4)
+- [m1405, Split cuts and sparse group markers](m1405-visual-proof.mp4)
+- [m1406, Sparse partial maps and a full cube](m1406-visual-proof.mp4)
+- [m1410, Two compact steps in the ordinal plank](m1410-visual-proof.mp4)
+
+Reproduce these episodes with `python render_final13.py m1398`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
