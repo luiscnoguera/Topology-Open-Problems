@@ -1,5 +1,10 @@
 # m774 · Chapter 36, Problem 5.11
 
+**Visual proof**
+
+- [m774: Exactly m hyperspace orbits](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m774-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 355](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=355) · project proof.
 
 **Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes.**
