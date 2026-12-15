@@ -1,5 +1,10 @@
 # m1168 · Simultaneous scalar recovery on scattered compacta
 
+**Visual proof**
+
+- [m1168: Scalar recovery on scattered compacta](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3c3b1eab6ea60cb02885b9b7ded7ab3f81af2de0/media/proof-series/m1168-visual-proof.mp4)
+
+
 Luis Noguera · Chapter 52, [Q18, printed 574, PDF 584](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=584).
 
 **Yes in ZFC.** The single-operator conclusion is already implied by [Koszmider and Laustsen, Theorem 2 and Lemma 22](https://eprints.lancs.ac.uk/150635/1/supermrowkaDec2020.pdf). Their discussion of null sequences also uses a common copy. We use their almost disjoint family and scalar-plus-separable conclusion. Our contribution is a simultaneous trace theorem with an explicit distortion bound, weak operator closure and a strong operator compact counterexample. No priority claim.
