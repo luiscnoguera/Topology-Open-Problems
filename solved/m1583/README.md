@@ -1,5 +1,9 @@
 # m1583 — When every compact-lift sequence-covering map is biquotient
 
+**Visual proof**
+
+- [m1583 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1583-visual-proof.mp4)
+
 [Chapter 68, Q3, draft p. 726](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=736). The book uses the Gruenhage–Michael–Tanaka compact-lift convention: each set consisting of a convergent sequence and its limit is the image of a compact subset. Such a set is called a sequence set below, including a singleton.
 
 **Answer.** A Hausdorff space has the stated property exactly when every point has a neighborhood that is the set of a sequence converging to it, including its limit. The neighborhood need not be open as a set; it must contain an open neighborhood.
