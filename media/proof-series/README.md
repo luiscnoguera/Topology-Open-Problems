@@ -270,6 +270,19 @@ Reproduce these episodes with `python render_networks_14.py m53`.
 
 Reproduce these episodes with `python render_ch49.py Ch49-Q5.3`.
 
+- [m825, Finite convergence capture](m825-visual-proof.mp4)
+- [m826, One canonical source](m826-visual-proof.mp4)
+- [m827, Separate lifts are not joint lifts](m827-visual-proof.mp4)
+- [m828, Pullback stability is decisive](m828-visual-proof.mp4)
+- [m829, Discrete fibration is not enough](m829-visual-proof.mp4)
+- [m830, Two different étale tests](m830-visual-proof.mp4)
+- [m831, Gluing on a fixed Stone space](m831-visual-proof.mp4)
+- [m832, The half-line probe](m832-visual-proof.mp4)
+- [m833, Weighted two-edge lifting](m833-visual-proof.mp4)
+- [m834, Uniform two-edge lifting](m834-visual-proof.mp4)
+
+Reproduce these episodes with `python render_convergence_17.py m825`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
