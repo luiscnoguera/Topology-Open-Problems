@@ -46,6 +46,19 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 
 Reproduce these ten selection episodes with `python render_selection_series.py m188`. The file uses the shared renderer alongside it.
 
+- [m295, Strong measure zero without Menger](m295-visual-proof.mp4)
+- [m296, Sparse supports defeat Rothberger selection](m296-visual-proof.mp4)
+- [m298, Simultaneous Borel gamma tests in integer groups](m298-visual-proof.mp4)
+- [m300, Linear refinements from fresh Cohen coordinates](m300-visual-proof.mp4)
+- [m308, Grouped scheduling for meager-additive products](m308-visual-proof.mp4)
+- [m309, Square scheduling for null-additive products](m309-visual-proof.mp4)
+- [m310, Three-cylinder binary pullback for grouped covers](m310-visual-proof.mp4)
+- [m311, Three-cylinder binary pullback for bounded rows](m311-visual-proof.mp4)
+- [m349, Oscillation escaping compact sets](m349-visual-proof.mp4)
+- [m370, Alternating comparisons obstruct weak orderability](m370-visual-proof.mp4)
+
+Run `python render_capture_series.py m295` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
