@@ -15,7 +15,7 @@ theorem recovered_units (a x : X) :
 theorem recovered_inverses (a x : X) :
     m x a (m a x a) = a ∧ m (m a x a) a x = a := by
   constructor
-  · rw [← ha x a a x a, hr, hr]
+  · rw [← ha x a a x a, hr, hl]
   · rw [ha a x a a x, hl, hr]
 
 theorem recovered_ternary (a x y z : X) :
@@ -26,7 +26,7 @@ theorem translated_difference {G : Type*} [Group G] (x y a : G) :
     (x * a⁻¹) * (y * a⁻¹)⁻¹ = (x * y⁻¹ * a) * a⁻¹ := by group
 
 theorem involution_pair {G : Type*} [Group G] (x : G) :
-    x * x⁻¹ = 1 := mul_inv_cancel x
+    x * x⁻¹ = 1 := by group
 
 theorem parity_two_steps {G : Type*} [Group G] (p x y : G) :
     (p * x) * y⁻¹ = p * (x * y⁻¹) ∧
