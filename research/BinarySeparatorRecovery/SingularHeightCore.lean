@@ -25,7 +25,7 @@ theorem single_coordinate_recovery (x y : I → Q) (i : I)
 /-- A subspace projecting onto a regular base point contains its
 unique fiber point, without any selection hypothesis. -/
 theorem capture_singleton (p : Q → B) (L : Set Q) (b : B) (x : Q)
-    (hx : p x = b) (himage : b ∈ p '' L)
+    (_hx : p x = b) (himage : b ∈ p '' L)
     (huniq : ∀ y, p y = b → y = x) : x ∈ L := by
   obtain ⟨y, hy, hpy⟩ := himage
   rwa [huniq y hpy] at hy
