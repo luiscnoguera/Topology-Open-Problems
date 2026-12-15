@@ -188,6 +188,19 @@ Reproduce these episodes with `python render_order_09.py m3`.
 
 Reproduce these episodes with `python render_proof_08.py m633`.
 
+- [m420, Malykhin’s problem](m420-visual-proof.mp4)
+- [m605, Unicoherent symmetric products](m605-visual-proof.mp4)
+- [m606, From a planar neighborhood to a 2-cell](m606-visual-proof.mp4)
+- [m610, Recognizing dendrites](m610-visual-proof.mp4)
+- [m613, Recognizing ray compactifications](m613-visual-proof.mp4)
+- [m614, A graph whose symmetric square cannot embed in R⁴](m614-visual-proof.mp4)
+- [m618, Crossing around zero-dimensional obstacles](m618-visual-proof.mp4)
+- [m622, Recovering a triod from its marked hyperspace](m622-visual-proof.mp4)
+- [m623, Recovering a finite graph from its marked hyperspace](m623-visual-proof.mp4)
+- [m624, Distinct ray compactifications with a fixed nondegenerate remainder](m624-visual-proof.mp4)
+
+Reproduce these episodes with `python render_hyperspaces_07.py m420`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
