@@ -122,3 +122,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 [m1225, m1228, m1232](../solved/derived/DyadicSensitivity/README.md) explicitly credit Junnila's 2026 theorem and the 1997 negative compact example of Dow–Junnila–Pelant. The full 2026 paper has not been compared; this records the antecedents, not a claim that the exact three conclusions were first published there.
 
 [m1229](../solved/m1229/README.md): classical F_sigma heredity credited to Howard–Keremedis–Rubin–Rubin, Theorem 3; project writes the function-space application, not a priority claim.
+
+[m1310](../solved/m1310/README.md): explicit written tree reduction for every n≥1; Pol–Pol (2018) and Debs–Saint Raymond credited for earlier non-Borel examples. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261) checks auxiliary metric bounds, not descriptive-set theory.

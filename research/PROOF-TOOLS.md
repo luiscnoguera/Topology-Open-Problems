@@ -91,3 +91,7 @@ For increasing closed layers F_n covering A, refine the ambient cover augmented 
 ## Ramsey types and complement selection
 
 [Canonical sign-vector recovery](RamseyComplement/FUBINI-COUNT.md) compresses finite order types of Ramsey Fubini powers to one minimal transitive type per nonzero sign vector. [Finite Ramsey degree](RamseyComplement/FINITE-DEGREE.md) reduces the anti-atom count to a finite ternary table. [Functional matching selection](RamseyComplement/MATCHING-COMPLEMENTS.md) selects disjoint strict-increase witnesses to obtain a principal complement under density/isolation hypotheses. [Hub compression](RamseyComplement/ONE-BLOCK-COMPLEMENTS.md) replaces repeated visits to one equivalence block by a two-term relation. [Two-star and reserve construction](RamseyComplement/ALL-PRINCIPAL-PREORDERS.md) classifies exact complement counts for all principal quasi-uniformities on infinite sets. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49428731085).
+
+## Strict finite-cover margins and prefix distance recovery
+
+Transport finite covers across small GH perturbations by closed shrinkings, preserving mesh and excluding forbidden overlaps using positive margins. Encode ill-founded trees by terminated-node grids with an exact nearest-prefix Wijsman distance. [Shared proofs](../solved/derived/HyperspaceDimension/README.md), [five-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261).

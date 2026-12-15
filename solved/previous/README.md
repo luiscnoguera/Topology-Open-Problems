@@ -125,3 +125,5 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m231](../m231/README.md), Problem 5.2: Affirmative in ZFC. F. Jordan, as credited in T. Orenshtein and B. Tsaban, Linear σ-additivity and some applications, Trans. Amer. Math. Soc. 363 (2011), 3621–3637, Theorem 2.8.
 
 
+
+- [m1305](../m1305/README.md): Affirmative: GH([0,1]) is homeomorphic to the Hilbert cube, by S. A. Antonyan, Advances in Mathematics 363 (2020), 106977, Theorem 7.5/Corollary 7.6; scaling the unit ball. External-only.

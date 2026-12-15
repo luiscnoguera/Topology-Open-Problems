@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 238 project resolutions, 70 external-only decisions, and 1,305 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 240 project resolutions, 71 external-only decisions, and 1,302 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -226,6 +226,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1233](solved/m1233/README.md) — Ch. 55 Problem 18 | Affirmative: finite endpoint recovery upgrades sigma-metacompactness of Cp([0,omega1]) to metacompactness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1234](solved/m1234/README.md) — Ch. 55 Problem 19 | Affirmative: dense hereditarily metacompact rational coefficient span for every compact ordinal interval; TBE-OP-2719 credited. [Lean rank audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580). |
 | [m1235](solved/m1235/README.md) — Ch. 55 Problem 20 | Affirmative: the ordinal embeds by identity into a space with metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
+| [m1301](solved/m1301/README.md) — Ch. 56 Q9.3 | Exact Borel rank: D_n={dim X≤n} in GH is G_delta but not F_sigma for every finite n≥0. Written finite-cover stability and Baire proof; shared Lean metric audit 49429763261. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261). |
+| [m1310](solved/m1310/README.md) — Ch. 56 Q9.12 | Negative to a universal Borel-type classification: for every n≥1 an explicit Polish space has a non-Borel dimension≥n family in its Wijsman hyperspace, via continuous ill-founded-tree reduction. Pol–Pol (2018) and Debs–Saint Raymond credited; written proof and shared metric audit 49429763261. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261). |
 | [m1461](solved/m1461/README.md) — Ch. 63 Q1.3, separable continuous function universals | Exact iff criterion via countably many continuous functions and compatible finite local uniform tests; canonical subspace of beta N. [Independent Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166854260/job/151248276431). |
 | [m1463](solved/m1463/README.md) — Ch. 63 Q1.5, compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166130578). |
 | [m1464](solved/m1464/README.md) — Ch. 63 Q1.6, Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49167430213). |
@@ -321,6 +323,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m1154](solved/m1154/README.md) | Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem. |
 | [m1162](solved/m1162/README.md) | Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample. |
 | [m1164](solved/m1164/README.md) | Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism. |
+| [m1305](solved/m1305/README.md) — Ch. 56 Q9.7 | Affirmative: GH([0,1]) is homeomorphic to the Hilbert cube, by S. A. Antonyan, Advances in Mathematics 363 (2020), 106977, Theorem 7.5/Corollary 7.6; scaling the unit ball. External-only. |
 | [m1445](solved/m1445/README.md) — Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension | Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3. |
 | [m1446](solved/m1446/README.md) — Ch. 62 Q5: bounded local genus, rigid, simply connected complement | Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1. |
 | [m1447](solved/m1447/README.md) — Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets | Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2. |

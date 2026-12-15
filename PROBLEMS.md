@@ -944,3 +944,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — m1229
 
 [Complete affirmative answer](solved/m1229/README.md) via classical F_sigma heredity, with [audit 49419965166](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166). The function-space step extends to pseudocompact domains. Eight remaining Chapter 55 items are not closed. [Weighted iteration and interior reductions](https://github.com/luiscnoguera/Topology-Open-Problems/blob/0fec2069284525e8a7e10d76d971defee2df19fe/research/FiniteCoefficientRecovery/ITERATION-AND-ADDITIVITY.md) are written partial results.
+
+## 2026-12-14 — Chapter 56 hyperspace dimension
+
+[m1301](solved/m1301/README.md): exact G_delta/non-F_sigma rank. [m1310](solved/m1310/README.md): no universal Borel rank, explicit continuous tree counterexample for each positive n. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261) covers five finite metric declarations. [m1305](solved/m1305/README.md) is external only (Antonyan, 2020). m1299 remains a preprint lead, uncounted.

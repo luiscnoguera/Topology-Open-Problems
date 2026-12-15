@@ -297,3 +297,5 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Ramsey type and complement count round
 
 [Three remaining Chapter 64 marginals](RamseyComplement/README.md): m1496 exact finite Fubini power counts, finite-degree reduction and arbitrary-cardinal maximum examples; m1501 sufficient matching selection criterion; m1502 complete principal classification and maximal counts under the matching criterion. These are partial relative to the original unrestricted questions. All three remain uncounted. Eleven Lean kernel declarations and four finite ternary tables verified in [combined audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49428731085); full proofs written.
+
+- Chapter 56 m1301/m1310 now recorded with written proofs and scoped audit; m1305 external only. m1299 recent Ishiki preprint remains uncounted pending review. See [shared note](../solved/derived/HyperspaceDimension/README.md).
