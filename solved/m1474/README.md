@@ -1,5 +1,10 @@
 # m1474 — Local Boolean orders and a cofinality obstruction for Polish spaces
 
+**Visual proof**
+
+- [m1474: Label witnesses reflect powerset inclusion](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1474-visual-proof.mp4)
+
+
 Chapter 63, draft p.678, Question 2.4, marginal m1474 ([original question](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=688)). The actual open-ended question asks for order-theoretic structure of P(X) under homeomorphic embeddability when X is Polish of cardinality c. We give three precise ZFC structural conclusions for every such X, not a classification of all posets of size 2^c. No priority claim.
 
 Write A <=h B for homeomorphic embeddability, and identify mutually embeddable spaces in the quotient E(X). Here c=2^aleph0.
