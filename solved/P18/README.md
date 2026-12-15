@@ -1,5 +1,9 @@
 # P18 — compact lexicographic triple counterexample
 
+**Visual proof**
+
+- [m17 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m17-visual-proof.mp4)
+
 Source: Bennett and Lutzer, Selected ordered space problems, chapter 1, p. 5, Question 11(a), printed marginal number 18, [publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf). The question asks whether a GO-space with a dense Lindelöf subspace off its diagonal must be separable.
 
 ## Counterexample
