@@ -1137,3 +1137,13 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - m980: affirmative for compatible non-Archimedean uniform actions with local pair control, including Stone G-spaces and spaces embedded in non-Archimedean G-groups; general question pending.
 
 [Written manuscript](research/EquivariantProfileRecovery/SIGNED-PAIR-DIMENSION.md), [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726). Exact finite tests: 46,080 signed pair checks and 390,624 nonzero transportation vectors. Only m1544 counted.
+
+### 2026-12-15 — Mal'tsev parity recovery
+
+- [m1552](solved/m1552/README.md): Affirmative in ZFC: the assumed Mal'tsev homomorphism forces five-variable heap associativity; choosing a basepoint recovers a group on X.
+- [m1555](solved/m1555/README.md): Affirmative in ZFC: a one-bit semidirect product implements the alternating-sign retraction continuously on all odd words.
+- [m1556](solved/m1556/README.md): Affirmative in ZFC for all three clauses: translation recovers a subgroup from an M-closed set; the parity retraction transfers M-retrality to ordinary retrality.
+- [m1557](solved/m1557/README.md): Affirmative in ZFC: discrete branch-cut homomorphisms control the canonical retraction at arbitrary word lengths; also follows from m1558 and the classical Boolean retraction.
+- [m1558](solved/m1558/README.md): Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths.
+
+[Shared manuscript](research/EquivariantProfileRecovery/MALTSEV-PARITY.md); [nine scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); 50,000 seeded finite checks on a ternary tree. m1559: the countable one-nonisolated-point clause is proved for all odd lengths; remaining clauses pending. m1553, m1554 and general m980 remain pending. Five distinct marginals counted.

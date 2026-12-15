@@ -386,3 +386,7 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### m1532 and m980 — signed pairs and equivalence quotients (2026-12-15)
 
 [Shared written theorem](EquivariantProfileRecovery/SIGNED-PAIR-DIMENSION.md): the ordinary Graev metric completion is zero-dimensional precisely for a uniformly discrete pointed generating metric, in both free and free abelian cases. This answers the specific completion clause of m1532, not the general unequal-dimensions question. For m980, finite-letter equivalence quotients separate every nontrivial reduced word under a compatible non-Archimedean locally controlled action; arbitrary automorphic actions remain pending. m1544 is a separate [complete counted answer](../solved/m1544/README.md). [Four scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726).
+
+### m1559 — canonical retractions for a countable space with one nonisolated point (2026-12-15)
+
+[Section 7 of the Mal'tsev parity manuscript](EquivariantProfileRecovery/MALTSEV-PARITY.md#7-m1559--the-one-nonisolated-point-clause-partial-marginal) proves r-infinity-retrality, hence every odd finite r_n-retrality, without assuming first countability. The other clauses of m1559 remain pending. The five separate complete questions m1552, m1555, m1556, m1557 and m1558 are counted; m1553 and m1554 remain pending. [Shared scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880).

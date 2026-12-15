@@ -494,6 +494,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1545](../m1545/README.md) | Complete possible-spectrum classification for ordinary completed Graev metrics: the full nonnegative ray or an additive submonoid with zero isolated. Uses the book's finite-stage spectrum fact; calibrated small-pair argument also works for free abelian groups. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
 | [m1546](../m1546/README.md) | Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
 
+### [Recovering free-group retractions by pair cancellation and parity](../../PROOF-TOOLS.md#recovering-free-group-retractions-by-pair-cancellation-and-parity)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m1552](../m1552/README.md) | Affirmative in ZFC: the assumed Mal'tsev homomorphism forces five-variable heap associativity; choosing a basepoint recovers a group on X. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+| [m1555](../m1555/README.md) | Affirmative in ZFC: a one-bit semidirect product implements the alternating-sign retraction continuously on all odd words. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+| [m1556](../m1556/README.md) | Affirmative in ZFC for all three clauses: translation recovers a subgroup from an M-closed set; the parity retraction transfers M-retrality to ordinary retrality. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+| [m1557](../m1557/README.md) | Affirmative in ZFC: discrete branch-cut homomorphisms control the canonical retraction at arbitrary word lengths; also follows from m1558 and the classical Boolean retraction. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+| [m1558](../m1558/README.md) | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+
 ### Tools with one indexed application
 
 

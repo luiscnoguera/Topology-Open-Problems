@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 284 project resolutions, 95 external-only decisions, and 1,234 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 289 project resolutions, 95 external-only decisions, and 1,229 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -509,6 +509,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|---|
 | [m1545](solved/m1545/README.md) — Ch. 66 Q1.18 | Complete possible-spectrum classification for ordinary completed Graev metrics: the full nonnegative ray or an additive submonoid with zero isolated. Uses the book's finite-stage spectrum fact; calibrated small-pair argument also works for free abelian groups. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
 | [m1546](solved/m1546/README.md) — Ch. 66 Q1.19 | Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
+
+### [Recovering free-group retractions by pair cancellation and parity](PROOF-TOOLS.md#recovering-free-group-retractions-by-pair-cancellation-and-parity)
+
+| Problem | Result |
+|---|---|
+| [m1552](solved/m1552/README.md) — Ch. 66 Q2.2 | Affirmative in ZFC: the assumed Mal'tsev homomorphism forces five-variable heap associativity; choosing a basepoint recovers a group on X. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
+| [m1555](solved/m1555/README.md) — Ch. 66 Q2.6 | Affirmative in ZFC: a one-bit semidirect product implements the alternating-sign retraction continuously on all odd words. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
+| [m1556](solved/m1556/README.md) — Ch. 66 Q2.7 | Affirmative in ZFC for all three clauses: translation recovers a subgroup from an M-closed set; the parity retraction transfers M-retrality to ordinary retrality. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
+| [m1557](solved/m1557/README.md) — Ch. 66 Q2.8 | Affirmative in ZFC: discrete branch-cut homomorphisms control the canonical retraction at arbitrary word lengths; also follows from m1558 and the classical Boolean retraction. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
+| [m1558](solved/m1558/README.md) — Ch. 66 Q2.9 | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
 
 ### Tools with one indexed application
 
