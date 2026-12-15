@@ -425,3 +425,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Fifth adaptive Proof Tools round
 
 [Report](ProofToolsCommon/ROUND-5.md): m866 classified within the countable metrizable residually-p and residually-q class; m8 positive for compact zero-dimensional metrizable domains over arbitrary infinite homogeneous LOTS. m870, m720, m738–m739 and m775 receive restricted obstructions or scope checks. None of these seven is counted. m855–m857 registered as written sufficient-condition answers; no new Lean audit.
+
+### Sixth adaptive Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-6.md): finite-fibre dimension inequality m1543, norm-Baire reduction m1222–m1223, compact-lifting test m859–m860, null-wedge means m729, restricted m728, m730 and m1230. These nine marginals remain pending. m858 alone is counted as a complete credited deduction. Finite regression, no new Lean audit.

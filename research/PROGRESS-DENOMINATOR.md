@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 304 |
+| Project, including credited transfers and derived answers | 305 |
 | External only (no project answer counted) | 98 |
-| Not yet classified as resolved here | 1,211
+| Not yet classified as resolved here | 1,210
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -227,3 +227,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m854 counted once as a written sufficient-condition answer to Problem 4.2(a) for all three classes; m742 counted once as direct external Cauty (2008), with the nondegenerate hypothesis and singleton exception. [Round 4](ProofToolsCommon/ROUND-4.md). No new Lean audit. Totals: 301 project, 98 external, 399 recorded, 1,214 retained.
 
 - m855–m857 counted once each as written sufficient-condition answers to the explicitly open-ended Problems 4.2(b), 4.3(a) and 4.3(b), including nonabelian ZFC constant-tail examples, dense support witnesses and graph tests. [Round 5](ProofToolsCommon/ROUND-5.md). No new Lean audit or full classification claim. Totals: 304 project, 98 external, 402 recorded, 1,211 retained.
+
+- m858 counted once as a complete credited deduction from the published 2021 ZFC counterexample to product countable compactness. [Round 6](ProofToolsCommon/ROUND-6.md). Other nine candidates remain pending; no new Lean audit. Totals: 305 project, 98 external, 403 recorded, 1,210 retained.

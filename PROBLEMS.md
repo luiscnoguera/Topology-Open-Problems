@@ -1227,3 +1227,8 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m857](solved/m857/README.md): Exact graph tests for compact-like refinements, necessary source-class obstruction and explicit sufficient constant-tail factor conditions for Omega, CC, P and TB. Compact strict refinement impossible.
 
 [Report](research/ProofToolsCommon/ROUND-5.md). m866, m870, m720, m738, m739, m775 and m8 remain pending. No new Lean audit.
+
+### Sixth adaptive Proof Tools round
+
+- [m858](solved/m858/README.md): Negative in ZFC: a common free ultrafilter would preserve countable compactness in every product, contradicting the 2021 ZFC two-group counterexample of Hrusak–van Mill–Ramos-Garcia–Shelah.
+- m1543: finite uniformly bounded fibres over arbitrary Tychonoff bases; m1223: positive for pseudocompact domains; m1222: bounded-function recovery with uniformly closed layers. m859–m860, m728–m730 and m1230 have restricted criteria. [Written report](research/ProofToolsCommon/ROUND-6.md). No new Lean audit.
