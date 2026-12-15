@@ -1,5 +1,10 @@
 # m349 — Is C_k(P) an M1-space?
 
+**Visual proof**
+
+- [m349: Oscillation escaping compact sets](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m349-visual-proof.mp4)
+
+
 Source: Open Problems in Topology II, Chapter 15, Problem 5, printed p. 148 (PDF p. 158); P is the space of irrational numbers.
 
 **Answer: yes in ZFC.** Explicit specialization of Tamano's 2008 solution; not a claim of priority.
