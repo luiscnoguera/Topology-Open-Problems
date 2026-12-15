@@ -1,5 +1,10 @@
 # m295 · Unbounded strong measure zero without Menger
 
+**Visual proof**
+
+- [m295: Strong measure zero without Menger](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m295-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9 Problem 10.4, p. 103](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113). Is it consistent that a subgroup of ℤ^ω has strong measure zero, is unbounded in eventual domination, and fails Menger?
 
 **Yes under CH.** We give a construction with a closed copy of the bad product from [m239](../m239/README.md). All integer products use the usual first-difference metric. The consistency answer was published by T. Weiss, [A note on unbounded strongly measure zero subgroups of the Baer–Specker group](https://doi.org/10.1016/j.topol.2008.03.026), Theorem 2. We use separate coordinate blocks, a prefix embedding and a direct category recursion.
