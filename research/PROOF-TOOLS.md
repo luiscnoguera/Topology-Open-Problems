@@ -107,3 +107,7 @@ Transport finite covers across small GH perturbations by closed shrinkings, pres
 ## Anchor corridors and partition profiles
 
 [ComplementRefutation](ComplementRefutation/README.md): sources and sinks with two disjoint closure corridors give uniformly bounded nine-step connectivity. Permanent star colors and reserved rectangles produce maximum complement counts. Partition profiles embed the semilattice of equivalences modulo an ultrafilter into sets of minimal components. One-sided McShane extension gives discrete-summand reflection. [Audit](ComplementRefutation/AUDIT.md).
+
+## Four extrema and bilateral selector rigidity
+
+[FourPointThreshold](FourPointThreshold/README.md): finite-cover separation forces finite height and finite preorder classes; extremal classes require four non-isolated points. Separated vanishing-pair sequences yield bounded color paths and optional incidence rectangles. Ultrafilter-selected disjoint blocks force unique bilateral contacts and principal-equivalence recovery. [Audit](FourPointThreshold/AUDIT.md).

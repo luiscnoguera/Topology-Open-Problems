@@ -311,3 +311,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Chapter 64 — Anchor and profile round
 
 [ComplementRefutation](ComplementRefutation/README.md) records the four non-isolated point theorem, countable and arbitrary-cardinal locally finite regimes, partition semilattice bounds, and discrete-summand reflection. No counterexample to unrestricted m1501 found; neither unrestricted count question is decided. Eight elementary declarations pass Lean; reflection is written only. No increment to the resolution ledger.
+
+## Chapter 64 — Four-point threshold and block-filter classification
+
+[FourPointThreshold](FourPointThreshold/README.md): exact count for separated metrizable uniformities and all infinite separated totally bounded uniformities; extension to doubly point-symmetric Hausdorff quasi-uniformities with finite-cover separation; complete classification for fixed disjoint block filters. These are partial relative to unrestricted m1501/m1502. m1496 unchanged. No ledger increment. [Audit scope](FourPointThreshold/AUDIT.md).

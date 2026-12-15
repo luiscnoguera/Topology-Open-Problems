@@ -1,0 +1,30 @@
+name: Four point threshold audit
+on:
+  push:
+    branches: [research/four-point-threshold-20261214, main]
+    paths:
+      - 'research/FourPointThreshold/*.lean'
+      - '.github/workflows/four-point-threshold-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare dependencies
+        run: |
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+      - name: Compile extremal order kernel
+        run: |
+          set -o pipefail
+          lake env lean -DwarningAsError=true research/FourPointThreshold/ExtremaCore.lean 2>&1 | tee /tmp/extrema.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/extrema.log

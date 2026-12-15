@@ -171,3 +171,7 @@ Laflamme (1989), *Forcing with filters and complete combinatorics*, and Dobrinen
 ## Anchor corridors and reflection
 
 De Jager–Künzi (2006, 2007, 2011): complementary quasi-uniformities, resolvability examples, and preservation under sums; standard quasi-pseudometric generation theorem (Fletcher–Lindgren). [Project proofs](research/ComplementRefutation/README.md) develop four-point corridor construction, permanent star colors, partition profiles and restriction reflection. No priority claim.
+
+## Four-point threshold and block filters
+
+Pelant–Reiterman (1981), *Complements in the lattice of uniformities*, [DML](https://dml.cz/handle/10338.dmlcz/106085), established a related countable/separable metric classification in the lattice of symmetric uniformities. De Jager–Künzi (2007), *Infima and complements in the lattice of quasi-uniformities*, Example 9, established noncomplementability of a convergent sequence. [Project continuation](research/FourPointThreshold/README.md) gives written four-extrema, block-sequence and selector-rigidity arguments in the quasi-uniform lattice. No historical priority claim.

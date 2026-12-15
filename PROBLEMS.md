@@ -960,3 +960,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — Anchor corridors and partition profiles
 
 [Written partial results](research/ComplementRefutation/README.md) for m1496/m1501/m1502: four non-isolated points in distinct kernel classes imply principal complementation and maximum count for uniformities; locally finite uniformities under the stated character bound have maximum count; partition profiles bound finite anti-atom counts; discrete-summand reflection reduces principal-complement existence. [Eight-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49436753524). Original three questions remain uncounted in this round.
+
+## 2026-12-14 — Four-point threshold and block-filter rigidity
+
+[Research](research/FourPointThreshold/README.md): exact complement classification for separated metrizable uniformities and separated totally bounded ones of arbitrary character, including the four-non-isolated-point obstruction; point-symmetric extension; exact principal/ultrafilter/non-ultrafilter block-filter counts. m1501 and m1502 remain open at their original scope, and m1496 is unchanged. [Scoped audit](research/FourPointThreshold/AUDIT.md). No new marginal counted.
