@@ -1,5 +1,9 @@
 # One-object spectral recovery for generalized normal functors
 
+**Visual proof**
+
+- [m1429 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d5ea155b072af0a27c1235985f74441c44c8b65/media/proof-series/m1429-visual-proof.mp4)
+
 Chapter 60 Q5.8 (m1429), draft PDF page 670. Main checked at 4f09b0a7f1a447498a170f0004e20462bc5a3ec5. Source: https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=670 . Parsed question and normality axioms checked; screenshot retrieval failed. Q5.8 asks for a counterpart of Shchepin's spectral theorem for tau-normal functors. The ordinary spectral theorem assumes suitable completeness/continuity of the index spectra. Compare Shchepin, Inverse spectra, https://doi.org/10.1016/S0924-6509(96)80002-X ; also the standard sigma-complete same-index statement in https://arxiv.org/pdf/math/0507062 (Proposition 2.3). Credit the classical compact-space spectral argument, Hilbert cube embedding theorem, compact quotient theorem, and representation of compact Hausdorff spaces by metric coordinate images. The contribution is the single-object kernel recovery below. It removes the bicommutativity assumption in FINITE-DIAGRAM-SPECTRAL-RECOVERY.md. No priority claim.
 
 ## 1. One-object descent

@@ -1,5 +1,9 @@
 # Recovery of multiplicative compact-space functors from two points (m1428)
 
+**Visual proof**
+
+- [m1428 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/9d5ea155b072af0a27c1235985f74441c44c8b65/media/proof-series/m1428-visual-proof.mp4)
+
 Chapter 60, Q5.7, draft PDF p.670 (PDF index 669). It asks whether every multiplicative tau-normal functor is isomorphic to the tau-power functor. The formulation distinguishes a bound tau from the minimal weight; both readings are treated below. The ordinary normal-functor theorem is due to Zarichnyi (1987), credited below. This proof derives the stated weight-generalized variant using a compact Boolean algebra and quotient recovery. Status: complete written classification, with scoped auxiliary Lean audit passed (see verification below).
 
 Let F: Comp -> Comp preserve binary products (the canonical projection comparison is an isomorphism), inverse limits of directed systems, closed embeddings, preimages, surjections, singletons and the empty space. These are the relevant axioms of a multiplicative tau-normal functor. No assumption of finite degree is needed.
