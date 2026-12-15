@@ -1,5 +1,10 @@
 # m1066 · Arithmetic obstruction to weak mixing without FLC
 
+**Visual proof**
+
+- [m1066: Near-return phases test weak mixing](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1066-visual-proof.mp4)
+
+
 Luis Noguera research program · Clark [Chapter 46 Q13, p.464](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=474), with topological weak mixing as defined on p.463. We use a single generating planar tiling T. Write X for its translation hull.
 
 **Yes.** Here is an integer feasibility criterion on the rational near-return vectors of T. It tests the full return data, not just the expansion factor. There is no finite decision bound. Compare [Lee and Solomyak (2019)](https://doi.org/10.3934/dcds.2019130) for results involving the expansion spectrum and rigidity. We do not require rigidity or identify measurable and continuous eigenvalues.
