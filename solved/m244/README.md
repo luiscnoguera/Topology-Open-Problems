@@ -1,5 +1,10 @@
 # m244 · Countable additivity and a two-summand obstruction
 
+**Visual proof**
+
+- [m244: Additivity in the Miller model and its failure under CH](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m244-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9 Problem 6.10, p. 97](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=107). Is Sfin(Ω,Ω) consistently additive?
 
 **Yes, even for countable unions in the Miller model. Under CH two summands can fail.** We give the selection transfer and an explicit obstruction.
