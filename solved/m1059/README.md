@@ -1,5 +1,10 @@
 # m1059 — Phase drift destroys proximality of orbits
 
+**Visual proof**
+
+- [m1059: Phase drift destroys proximality](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m1059-visual-proof.mp4)
+
+
 **Negative in ZFC — project written counterexample with Lean-audited core.** Luis Noguera research program. Chapter 46, Question 6, draft marginal m1059, printed draft p.463 / PDF page 473. The page image was inspected at https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=473 ; compare Alex Clark's author manuscript p.3, marginal 1006. Barge and Diamond's question asks whether a homeomorphism between one-dimensional tiling spaces must send a pair of proximal orbits to proximal orbits. The definition uses a common time sequence escaping to infinity. The construction below rules out proximity even after independent constant shifts of the representatives.
 
 ## 1. Set-up and exact reuse of m1060
