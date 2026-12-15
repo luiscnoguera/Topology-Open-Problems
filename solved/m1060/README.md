@@ -1,5 +1,10 @@
 # m1060 and m1063 — Continuous intercept recovery for Sturmian tiling flows
 
+**Visual proof**
+
+- [m1060: Changing Sturmian tile lengths](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m1060-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 46, Questions 7 and 10, draft pp.463–464, PDF pages 473–474, marginal mapping from research/pending-inventory/remaining.tsv. Exact questions also occur in Alex Clark's author manuscript, *The dynamics of tiling spaces*, p.4, https://sites.math.unt.edu/~alexc/Clark.pdf#page=4 (author marginal 1007 and 1010). The manuscript parsed text was inspected; its screenshot endpoint and the complete book PDF endpoint were inaccessible in this pass. Do not claim the printed edition was visually verified.
 
 **Answers: affirmative to Q7, negative to the first part of Q10 (so its conditional follow-up does not arise), in ZFC.** A change of lengths of the two labeled prototiles of a Sturmian tiling preserves its flow up to constant positive time scaling. Every such tiling flow has a nonconstant continuous eigenfunction.
