@@ -111,6 +111,19 @@ Run `python render_dendroid_66.py m709` to reproduce these episodes.
 
 Run `python render_orbits_76.py m747` to reproduce these episodes.
 
+- [m773, Two hyperspace orbits](m773-visual-proof.mp4)
+- [m774, Exactly m hyperspace orbits](m774-visual-proof.mp4)
+- [m802, Strong deformation onto ample continua](m802-visual-proof.mp4)
+- [m1042, Finite-word obstruction in the infinite symmetric group](m1042-visual-proof.mp4)
+- [m1057, Penrose bundle outside Kronecker classes](m1057-visual-proof.mp4)
+- [m1058, Pure point spectrum and torus bundles](m1058-visual-proof.mp4)
+- [m1059, Phase drift destroys proximality](m1059-visual-proof.mp4)
+- [m1060, Changing Sturmian tile lengths](m1060-visual-proof.mp4)
+- [m1061, Two-sided finite distance tests](m1061-visual-proof.mp4)
+- [m1063, Sturmian tilings are not weakly mixing](m1063-visual-proof.mp4)
+
+Run `python render_dynamics_86.py m773` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
