@@ -107,3 +107,7 @@ Gate: Check filter versus relation, strict inclusion, infinite closure and symme
 5. Only after an exact original answer, check literature, attribute inputs, formalize the decisive kernel or more, and independently audit Lean. Synchronize main without altering unrelated work. Never promote a routing match or a special case into the count.
 
 The existing detector may help with step 5 or a typed intermediate obligation, using its frozen revision and replay policy; it is not used in this first written test.
+
+## Expanded all-tool screening
+
+Snapshot 5364ebe2e749b2cc5d3155a88ffc439de88ca293: all 136 index entries crossed with all 1,224 pending numbered marginals, 166,464 scored pairs. Threshold 4 retains 6,721, covering 985 marginals; 239 have no retained score. See [ranked inventory](ALL-TOOLS-RANK.tsv), [retained tool pairs](ALL-TOOLS-CANDIDATES.tsv), [reproducible Node script](all_tools_rank.mjs), [ten exact attempts](TOP-TEN.md), and [finite regression script](top_ten_checks.py). Metadata proximity and chapter-title token overlap are only screening signals. The full book was not available to the local execution environment, so this is not a statement-level exhaustive proof search, nor a calibrated success probability. All ten top-ranked questions are attempted in the written report. No new audit or main ledger change.
