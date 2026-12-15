@@ -1172,3 +1172,9 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - m1561: the specified canonical retraction can fail continuity in the precompact free topology, even for a continuous operation on [0,1]. The existence of a precompact group retract for arbitrary Mal'tsev compacta remains pending.
 
 [Complete restricted proofs](research/EquivariantProfileRecovery/LOCAL-LIE-RECOVERY.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md). Local exact regressions: 202 alternating words and 2,730 odd binary lists. Audit [49612965597](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49612965597) at 0ee8144cc9a9e1ac1a530345ff0a44f41fdf5d4e: in_progress, no conclusion yet. No change to the numbered ledger.
+
+### Spherical selection and finite orbit labels (2026-12-15)
+
+- [m969](solved/m969/README.md): negative external direct answer TBE-OP-1979; same grid extends to every nontrivial finite group.
+- [m1560](solved/m1560/README.md): Negative in ZFC for compact spaces, metrizable compacta and manifolds: odd-sphere stereographic translation and comparison of two distances give a separately continuous Mal'tsev operation on S^5; Adams's H-space obstruction excludes every jointly continuous one. [Five scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615).
+- Previous local Lie audit [49612965597](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49612965597) passed four declarations; m980 and the existential clause of m1561 remain pending. No duplicate count.

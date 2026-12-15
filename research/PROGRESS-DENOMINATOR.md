@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 291 |
-| External only (no project answer counted) | 95 |
-| Not yet classified as resolved here | 1,227
+| Project, including credited transfers and derived answers | 292 |
+| External only (no project answer counted) | 96 |
+| Not yet classified as resolved here | 1,225
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -213,3 +213,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 66: m1552, m1555, m1556, m1557 and m1558 each counted once as project answers. The last clause of m1559 is partial and not counted. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). Totals: 289 project, 95 external-only, 384 recorded, 1,229 retained.
 
 - Chapter 66 m1551 is a numbered duplicate formulation of the Malykhin existence question, now cross-referenced to the project's m420/m421 proof and the published opposite consistency theorem. The denominator counts numbered marginal items, not independent mathematical theorems; this adds one locator, not a new theorem. m1562 is also recorded once as an explicit necessary-and-sufficient characterization with scoped audit. Totals: 291 project, 95 external-only, 386 recorded, 1,227 retained.
+
+- m969 recorded as direct external answer (AI-assisted reported Lean verification); m1560 counted once as a complete project sphere counterexample to all three clauses, with Adams credited and [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615). Totals: 292 project, 96 external, 388 recorded, 1,225 retained.

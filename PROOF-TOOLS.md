@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **134 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **135 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
 
@@ -108,6 +108,7 @@ This edition records **134 groups of documented proof tools**. It consolidates t
 - [Extending a metric by word costs](#extending-a-metric-by-word-costs)
 - [Calibrating and completing free groups with two-letter differences](#calibrating-and-completing-free-groups-with-two-letter-differences)
 - [Recovering free-group retractions by pair cancellation and parity](#recovering-free-group-retractions-by-pair-cancellation-and-parity)
+- [Selecting pointed transport by comparing two distances](#selecting-pointed-transport-by-comparing-two-distances)
 - [Reindexing coarse covers with one scale budget per stage](#reindexing-coarse-covers-with-one-scale-budget-per-stage)
 - [Separating distant sets by a slowly oscillating ratio](#separating-distant-sets-by-a-slowly-oscillating-ratio)
 - [Bounding instability by the distance to the failure set](#bounding-instability-by-the-distance-to-the-failure-set)
@@ -2160,3 +2161,9 @@ The two-letter difference xy⁻¹ becomes the ternary operation xy⁻¹z when no
 **Compact word-stratum transfer:** [SPLIT-RECOVERY.md](research/EquivariantProfileRecovery/SPLIT-RECOVERY.md#8-compactification-and-finite-word-strata-remove-the-k-omega-witness-hypothesis-in-m980) proves m980 for locally compact or k-omega acting groups alone, using equivariant compactification and Graev's compact strata. General case remains pending. Previous [audit 49600363565](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565) completed successfully; the new topological argument is written, not formally audited.
 
 **Local Lie and recurrence refinement.** [Written proof](research/EquivariantProfileRecovery/LOCAL-LIE-RECOVERY.md) strengthens the split/coinduced difference mechanism to all locally compact automorphic witnesses for m980 (arbitrary acting group); the finite-letter kernel is selected using Gleason–Yamabe and open character stabilizers. For m1561 the two-letter power recurrence obstructs precompact continuity for certain canonical Mal'tsev retractions, including one on the interval. These are restricted or partial results, not new tool groups or new numbered closures.
+
+## Selecting pointed transport by comparing two distances
+
+**Used in the solution index:** [m1560](solved/m1560/README.md).
+
+Given a pointed deformation continuous except possibly at (y,y,1), compare a=d(x,y) and b=d(z,y). Transport the farther outer argument using the ratio of smaller to larger distance; at a tie return y. The branch seam away from the triple diagonal approaches parameter 1 with a distinct outer argument, and the three single-coordinate slices at the triple diagonal are identities. Stereographic translation on odd spheres supplies the deformation, and Adams excludes a continuous replacement on S^5. [Proof](research/EquivariantProfileRecovery/SPHERICAL-RECOVERY.md); [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615).

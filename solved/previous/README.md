@@ -84,6 +84,8 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m982](../m982/README.md), Ch. 43 Q6.4: Negative: the Banach space c₀ with its additive group topology is a counterexample (Ferri–Galindo, 2009).
 - [m983](../m983/README.md), Ch. 43 Q6.5: Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007).
 - [m984](../m984/README.md), Ch. 43 Q6.7: Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀.
+- [m969](../m969/README.md): Negative in ZFC: a free action of the two-element group has an orbit-space compactification that cannot be lifted. Direct external AI-assisted Lean solution TBE-OP-1979 (Topology by Example); no independent local replay. [Source](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp1979.html).
+
 - [m962](../m962/README.md): Ch. 43 Q2.2. Existence: a continuous action of a countable metrizable group on the rationals has no nontrivial equivariant compactification (Pestov, arXiv:1601.03084). Published external answer.
 - [m988](../m988/README.md), Ch. 43 Q6.12: Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5).
 - [m990](../m990/README.md), Ch. 43 Q6.14: Affirmative in both variants: Homeo(Lelek fan) is a nontrivial totally disconnected Polish group, WAP-trivial by Ben Yaacov–Tsankov and SUC-trivial by Ibarlucía, Corollary 4.16. It cannot contain the path-connected interval homeomorphism group.

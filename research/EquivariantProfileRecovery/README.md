@@ -56,3 +56,7 @@ This applies to the counterexamples in m979: their topology changes even though 
 ## Local Lie and precompact recurrence
 
 [Local Lie recovery](LOCAL-LIE-RECOVERY.md) reduces finite free words in locally compact automorphic witnesses to a locally compact affine action, then coinduces. The same note proves a two-letter obstruction to continuity of a specified canonical Mal'tsev retraction in the free precompact topology. Both numbered marginals remain pending in full.
+
+## Spherical pair selection
+
+[Proof and audit](SPHERICAL-RECOVERY.md) give a separately continuous Mal'tsev operation on all odd spheres. Adams excludes any continuous Mal'tsev operation on S^5; m1560 is counted. The [tree](POSSIBILITY-TREE.md) records the continuity boundary.
