@@ -1,0 +1,28 @@
+name: Quotient completion recovery audit
+on:
+  push:
+    branches: [research/quotient-completion-recovery-20261215]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+          lake env lean -DwarningAsError=true research/EquivariantProfileRecovery/QuotientCore.lean | tee /tmp/quotient.log
+          ! grep -E 'sorryAx|declaration uses' /tmp/quotient.log
+          for name in map_conjugate joint_separation split_reconstruct split_kernel; do
+            grep -F "QuotientRecovery.$name" /tmp/quotient.log
+          done
+          python research/EquivariantProfileRecovery/quotient_checks.py
