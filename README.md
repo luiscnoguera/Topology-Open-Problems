@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 262 project resolutions, 78 external-only decisions, and 1,273 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 264 project resolutions, 78 external-only decisions, and 1,271 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -467,6 +467,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|
 | [m1510](solved/m1510/README.md) — Ch. 65 Problem 3.1 | Affirmative in ZFC: finite binary observation recovery in compact fibres gives a continuous surjective factor over the interval. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); Gutev–Valov (2009) credited. |
 | [m1511](solved/m1511/README.md) — Ch. 65 Problem 3.2 | Affirmative in ZFC: a uniformly convergent binary series gives a continuous function surjective on every compact perfect fibre. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); Gutev–Valov (2009) credited. |
+
+### [Recovering bounded-exponent groups from cardinal rank tables](PROOF-TOOLS.md#recovering-bounded-exponent-groups-from-cardinal-rank-tables)
+
+| Problem | Result |
+|---|---|
+| [m864](solved/m864/README.md) — Ch. 40 Problem 5.6(a) | Sufficient conditions in ZFC: one group is compact abelian of finite exponent and its cardinal rank table is uniquely recoverable from the abstract ranks and the weight; this includes the metrizable case. Also, a strongly complete profinite group has the required rigidity, including nonabelian examples by Nikolov–Segal. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). |
+| [m865](solved/m865/README.md) — Ch. 40 Problem 5.6(b) | Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). |
 
 ### Tools with one indexed application
 

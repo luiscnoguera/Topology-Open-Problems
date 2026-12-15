@@ -344,3 +344,8 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 - [Audited counterexample](LipschitzCutCompatibility/README.md): four-point S and ten-point X with the total-variation metric have scalar extension constant 1 and pseudometric extension constant 15/14. This refutes the universal equality conjecture of Repovš–Zarichnyi (2012); symmetry averaging, seven cut generators and an exact dual certificate provide the matching bounds. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49473760653), commit `79ce09885c00bfc2990d95bd64cb6e588847e70c`.
 - [Written finite-domain comparison](LipschitzCutCompatibility/FINITE-DOMAIN-COMPARISON.md): lambda(S,X) <= 2 Lambda(S,X) for finite S (arbitrary metric X), by cancellation of a common reference term and a mass-zero projection. The unrestricted comparison remains pending, so m1402 is not counted.
 - [Dimension follow-up](LipschitzCutCompatibility/DIMENSION-FOLLOWUP.md): source-dependent m1369 transfer and partial m1392/m1393 results; no additional closure.
+
+
+## Chapter 40 — rank recovery and character tests
+
+m864/m865 registered as sufficient-condition answers after audit 49476702709. m866/m867 have an exact bounded compact abelian classification, not the unrestricted one. [Written evaluation and cocyclic quotient criteria](BoundedExponentRankRecovery/CHARACTER-EVALUATION.md) for m846/m847/m849/m851/m868 await scope and audit review; m848/m852 remain open in this round. m850 is already answered in the book's Discussion 3.3(a), not counted here.

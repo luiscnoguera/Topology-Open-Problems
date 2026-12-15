@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **123 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **124 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -72,6 +72,8 @@ This edition records **123 groups of documented proof tools**. It consolidates t
 - [Collapsing an endpoint variation by a closed equivalence relation](#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
 
 **Relations, metric extensions and quasi-uniformities**
+
+- [Recovering bounded-exponent groups from cardinal rank tables](#recovering-bounded-exponent-groups-from-cardinal-rank-tables)
 
 - [Recovering closed subgroup projections from kernel quotients](#recovering-closed-subgroup-projections-from-kernel-quotients)
 
@@ -1004,6 +1006,19 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Recovering bounded-exponent groups from cardinal rank tables
+
+**Proof.** For a compact bounded-exponent abelian group, dualize the Prüfer–Baer cyclic decomposition. Its topological multiplicities k_(p,j) are the ranks of the duals of the compact quotients (p^(j-1)G_p)[p]/(p^j G_p)[p]. As abstract vector spaces these same quotients have dimension F(k), where F(k)=k for finite k and F(k)=2^k for infinite k. The underlying infinite compact space is a Cantor cube of weight max k. Recover the original multiplicities exactly when their coordinatewise F codes and maximum determine a unique table. A collision F(k)=F(l), k<l, gives different tables (k,l),(l,l) with equal code and equal maximum. This produces homeomorphic, abstractly isomorphic but not topologically isomorphic groups. In the metrizable case no collision is possible on the allowed range.
+
+**How to use it.** Separate algebraic and topological invariants, then recover the lost coordinates using a maximum constraint. The unrestricted group classification is not asserted.
+
+<details>
+<summary>Full proofs, examples and verification scope</summary>
+
+[Shared proof and credits](solved/derived/BoundedExponentRankRecovery/README.md) · [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). Used in [m864](solved/m864/README.md) and [m865](solved/m865/README.md).
+
+</details>
 
 ### Recovering closed subgroup projections from kernel quotients
 

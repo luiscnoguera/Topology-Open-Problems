@@ -1053,3 +1053,11 @@ Published answers, external-only. [Related quotient reconstruction and countable
 
 
 - [m913](solved/m913/README.md): Negative in ZFC: an infinite discrete hereditarily non-topologizable group times the circle is nondiscrete, categorically compact and noncompact. Explicit quotient-fiber and product transfer; Klyachko–Olshanskii–Osin (2013) and Dikranjan–Uspenskij credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681).
+
+
+## Chapter 40 — bounded-exponent rank recovery
+
+- [m864](solved/m864/README.md): Sufficient conditions in ZFC: one group is compact abelian of finite exponent and its cardinal rank table is uniquely recoverable from the abstract ranks and the weight; this includes the metrizable case. Also, a strongly complete profinite group has the required rigidity, including nonabelian examples by Nikolov–Segal.
+- [m865](solved/m865/README.md): Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). m866/m867 remain pending in general. [Character-evaluation and cocyclic quotient tests](research/BoundedExponentRankRecovery/CHARACTER-EVALUATION.md) for m846/m847/m849/m851/m868 are written candidates, not counted in this commit.

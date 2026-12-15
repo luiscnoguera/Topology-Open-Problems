@@ -452,6 +452,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1510](../m1510/README.md) | Affirmative in ZFC: finite binary observation recovery in compact fibres gives a continuous surjective factor over the interval. | [Shared two-declaration Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); classical splitting and decoder inputs in written proof. |
 | [m1511](../m1511/README.md) | Affirmative in ZFC: a uniformly convergent binary series gives a continuous function surjective on every compact perfect fibre. | [Shared two-declaration Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49196047637); classical splitting and decoder inputs in written proof. |
 
+### [Recovering bounded-exponent groups from cardinal rank tables](../../PROOF-TOOLS.md#recovering-bounded-exponent-groups-from-cardinal-rank-tables)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m864](../m864/README.md) | Sufficient conditions in ZFC: one group is compact abelian of finite exponent and its cardinal rank table is uniquely recoverable from the abstract ranks and the weight; this includes the metrizable case. Also, a strongly complete profinite group has the required rigidity, including nonabelian examples by Nikolov–Segal. | [Two decoding declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709); written group theory. |
+| [m865](../m865/README.md) | Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction. | [Two decoding declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709); written group theory. |
+
 ### Tools with one indexed application
 
 

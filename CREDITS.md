@@ -235,3 +235,10 @@ Repovš and Zarichnyi, *Nonexistence of linear operators extending Lipschitz (ps
 Hernández–Macario–Trigos-Arrieta (2008), Chasco and Außenhofer, and Dikranjan–Shakhmatov ([arXiv:0807.3846](https://arxiv.org/abs/0807.3846)) for m861–m863; Klyachko–Olshanskii–Osin (2013), [arXiv:1210.7895](https://arxiv.org/abs/1210.7895), for m912 and m916. Five external-only decisions, no priority claim.
 
 - m913: the same Klyachko–Olshanskii–Osin existence theorem and Dikranjan–Uspenskij categorical compactness criterion/product theorem are credited; [explicit quotient transfer](solved/m913/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681).
+
+
+### Bounded-exponent rank recovery and attribution recheck
+
+Prüfer–Baer, Pontryagin duality, Nikolov–Segal (2007), and Scheinberg (1974) credited in [m864–m865 shared proof](solved/derived/BoundedExponentRankRecovery/README.md). The finite rank-table recovery is the project's written contribution. No priority claim.
+
+The earlier five external decisions have exact direct antecedents: [m861/TBE-OP-2393](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2393.html), [m862/TBE-OP-2831](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2831.html), [m863/TBE-OP-1145](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp1145.html); m912 and m916 are explicitly named as the book's Problem 31(i) and Question 34 in [Klyachko–Olshanskii–Osin (2013)](https://doi.org/10.1016/j.topol.2013.08.017). No reclassification or double count.
