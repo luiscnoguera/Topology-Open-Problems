@@ -242,3 +242,8 @@ Hernández–Macario–Trigos-Arrieta (2008), Chasco and Außenhofer, and Dikran
 Prüfer–Baer, Pontryagin duality, Nikolov–Segal (2007), and Scheinberg (1974) credited in [m864–m865 shared proof](solved/derived/BoundedExponentRankRecovery/README.md). The finite rank-table recovery is the project's written contribution. No priority claim.
 
 The earlier five external decisions have exact direct antecedents: [m861/TBE-OP-2393](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2393.html), [m862/TBE-OP-2831](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2831.html), [m863/TBE-OP-1145](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp1145.html); m912 and m916 are explicitly named as the book's Problem 31(i) and Question 34 in [Klyachko–Olshanskii–Osin (2013)](https://doi.org/10.1016/j.topol.2013.08.017). No reclassification or double count.
+
+
+### Character annihilator recovery
+
+Comfort–Ross (1966), Pontryagin duality, and the chapter's Theorem 3.1 credited for m846/m847/m849/m851/m868. Chasco et al., *Duality properties of bounded torsion topological abelian groups*, J. Math. Anal. Appl. 448 (2017), 968–981, Proposition 2.3, already state the h-embeddedness criterion for pseudocompactness. [A Distinguished Subgroup of Compact Abelian Groups](https://www.mdpi.com/2075-1680/11/5/200) (2022) credits earlier quasi-p-torsion and total-density work. [Project reconstruction and precise audit scope](solved/derived/CharacterAnnihilatorRecovery/README.md). No priority claim or exhaustive literature review. m850 is expressly answered in the book itself.

@@ -47,3 +47,6 @@ This is a substantive test reduction: no quantification over arbitrary closed su
 ## 4. Scope and next check
 
 The three evaluation tests and automorphism criterion are written exact equivalences based on classical results. m868 is the strongest new reduction. They are not full algebraic classifications of G independent of A. The relevant problem asks for A, not for which underlying groups admit such topologies. No Lean audit for this note has been run. Keep on the research branch pending independent scope and attribution review; do not increment the ledger on the basis of this note alone.
+
+
+**Status update:** the five exact criteria and their audited abstract kernels are now in [the shared solution manuscript](../../solved/derived/CharacterAnnihilatorRecovery/README.md), audit 49477903540. m850 is external/book-only; m848/m852 remain pending.

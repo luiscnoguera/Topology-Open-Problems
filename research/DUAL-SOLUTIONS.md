@@ -142,3 +142,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - m913: [project quotient/product transfer](../solved/m913/README.md) from Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a), and the published categorical compactness product theorem. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681). No priority claim.
 
 - m864/m865: classical structural inputs and Nikolov–Segal credited in [shared rank-table proof](../solved/derived/BoundedExponentRankRecovery/README.md); [abstract decoding audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). No distinct prior exact bounded-exponent criterion claimed or ruled out; no priority claim.
+
+- m846/m847/m849/m851/m868: [explicit character-family reconstructions](../solved/derived/CharacterAnnihilatorRecovery/README.md), with classical duality and the prior pseudocompactness criterion credited. [Scoped abstract audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); not full formalization or priority claims.

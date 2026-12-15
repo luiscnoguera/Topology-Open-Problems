@@ -1061,3 +1061,15 @@ Published answers, external-only. [Related quotient reconstruction and countable
 - [m865](solved/m865/README.md): Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). m866/m867 remain pending in general. [Character-evaluation and cocyclic quotient tests](research/BoundedExponentRankRecovery/CHARACTER-EVALUATION.md) for m846/m847/m849/m851/m868 are written candidates, not counted in this commit.
+
+
+## Chapter 40 — character and annihilator recovery
+
+- [m846](solved/m846/README.md): Ch. 40 Problem 3.2 (AC). Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. Written proof; shared scoped audit 49477903540.
+- [m847](solved/m847/README.md): Ch. 40 Problem 3.2 (AΩ). Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. Written proof; shared scoped audit 49477903540.
+- [m849](solved/m849/README.md): Ch. 40 Problem 3.2 (AP). Exact ZFC criterion: every homomorphism B → T on a countable subgroup B≤A is the restriction of an evaluation. Published h-embeddedness criterion credited; explicit cylinder recovery. Written proof; shared scoped audit 49477903540.
+- [m850](solved/m850/README.md): Ch. 40 Problem 3.2 (ATB). All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a).
+- [m851](solved/m851/README.md): Ch. 40 Problem 3.4. Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). Written proof; shared scoped audit 49477903540.
+- [m868](solved/m868/README.md): Ch. 40 Problem 5.9. Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. Written proof; shared scoped audit 49477903540.
+
+Five project reconstructions and one book-only answer. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). m848/m852 remain pending.
