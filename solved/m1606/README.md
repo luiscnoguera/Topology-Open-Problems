@@ -1,5 +1,9 @@
 # m1606 · A norm matrix criterion for coarse ball bases
 
+**Visual proof**
+
+- [m1606 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m1606-visual-proof.mp4)
+
 Luis Noguera · [Chapter 69, F. G. Lupiáñez, Problem 13, p. 735](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=745).
 
 Give an intrinsic description of the infinite-dimensional Banach spaces in which the basis of all open balls is coarse, meaning that it contains no locally finite cover.
