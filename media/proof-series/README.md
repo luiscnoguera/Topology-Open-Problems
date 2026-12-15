@@ -137,6 +137,19 @@ Run `python render_dynamics_86.py m773` to reproduce these episodes.
 
 Reproduce these episodes with `python render_dynamics_96.py m1066`.
 
+- [m1168, Scalar recovery on scattered compacta](m1168-visual-proof.mp4)
+- [m1198, Intrinsic finite tests for compact tightness](m1198-visual-proof.mp4)
+- [m1199, Tightness from weak linear structure](m1199-visual-proof.mp4)
+- [m1407, A club collision rules out means](m1407-visual-proof.mp4)
+- [m1451, Cantor ends force infinite hyperbolic volume](m1451-visual-proof.mp4)
+- [m1452, Dimension varies within a rigid ambient class](m1452-visual-proof.mp4)
+- [m1453, When dimension cannot detect rigidity](m1453-visual-proof.mp4)
+- [m1454, Minimum rigid dimension is one](m1454-visual-proof.mp4)
+- [m1455, Different genera share dimension one](m1455-visual-proof.mp4)
+- [m1456, Dimension spectra at fixed genus](m1456-visual-proof.mp4)
+
+Reproduce these episodes with `python render_cantor_106.py m1168`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
