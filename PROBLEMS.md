@@ -952,3 +952,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — Rectangular filters and anti-atom count continuation
 
 [Written partial results](research/ComplementGlobal/README.md): m1496 RK monotonicity, exact count two iff selective on a countable set, product lower bound. m1501/m1502 complete rectangular-filter classification, weighted selection with sup-separable function space, anti-atom complement spectrum and indiscrete-block sums. A counterexample rules out a single weighted metric envelope as a sufficient meet test. [Eleven-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49431371206). All three remain open in their original generality; no ledger increment.
+
+## 2026-12-14 — Complement obstructions and RK chain dichotomy regimes
+
+[Written partial results](research/ComplementObstructions/README.md): m1496 maximum for infinite descending RK chains and coherent ascending kernel chains; exact universal maximum equivalence with absence of selective ultrafilters on N; finite Laflamme counts. m1501 principal selection for totally bounded original U and exact finite-colour criterion for totally bounded complements; explicit counterexample to arbitrary coarsening of a specified complement. m1502 complete classification under specialization-compatible cuts. [Ten-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49434394178). All three remain open at original scope; no ledger increment.

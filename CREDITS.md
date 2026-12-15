@@ -163,3 +163,7 @@ Classical compact covering-dimension theory, GH completeness and the ill-founded
 ## Rectangular-filter continuation
 
 De Jager–Künzi (2006), *Atoms, anti-atoms and complements in the lattice of quasi-uniformities*, and (2011), *More about complements of quasi-uniformities*, DOI 10.1016/j.topol.2011.06.028: anti-atom classification, noncomplementation, principal complement existence and cut-atom constructions. Standard selectivity and quasi-pseudometric generation theorems are also used. [Project written partial results](research/ComplementGlobal/README.md) provide rectangular compression, count estimates, and reserve constructions. No priority claim.
+
+## Complement obstruction continuation
+
+Laflamme (1989), *Forcing with filters and complete combinatorics*, and Dobrinen et al., [Ramsey degrees of ultrafilters](https://arxiv.org/abs/1911.09225), supply the RK chains and finite Ramsey degrees. Shelah's no-P-point consistency theorem and standard selective-ultrafilter results supply the independence inputs. De Jager–Künzi (2006, 2011) supply the preorder-complement and resolvable-space background. The [project proofs](research/ComplementObstructions/README.md) apply convex labels, finite colours and kernel cuts. No priority claim.

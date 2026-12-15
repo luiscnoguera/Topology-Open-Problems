@@ -99,3 +99,7 @@ Transport finite covers across small GH perturbations by closed shrinkings, pres
 ## Rectangular compression and weighted witness selection
 
 [ComplementGlobal](ComplementGlobal/README.md): absorb repeated rectangle traversals into a single rectangle; use separation and all-vertex contact to force principal filter generators; reserve independent arcs to inject arbitrary proper filters into complement families. RK projection and vertical couplings give monotone anti-atom counts. Summable quasi-pseudometric costs select principal complements when the actual one-sided function space is sup-separable; a [metric counterexample](ComplementGlobal/PATH-ENVELOPE-COUNTEREXAMPLE.md) excludes the single-envelope shortcut. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49431371206).
+
+## Convex labels and finite-colour path compression
+
+[ComplementObstructions](ComplementObstructions/README.md): nested convex equivalence classes preserve the maximum/minimum of adjacent first-agreement/difference labels, yielding maximum anti-atom counts from infinite RK chains. Finite colour quotients recover a totally bounded principal complement; finite-cover separation compresses all simple paths by pigeonhole, giving a principal coarsening. Specialization-compatible cuts support kernel stars and reserve edges. [Audit](ComplementObstructions/AUDIT.md).
