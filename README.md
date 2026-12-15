@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 278 project resolutions, 96 external-only decisions, and 1,239 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 280 project resolutions, 95 external-only decisions, and 1,238 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -495,6 +495,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m817](solved/m817/README.md) — Ch. 38 Q10 | Yes: every FSIN group embeds into a product of metrizable groups, even SIN factors. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
 | [m818](solved/m818/README.md) — Ch. 38 Q11 | Yes: the assumed product embedding is unnecessary for FSIN implies SIN. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
 
+### [Recovering atomic supports and separating tail patterns](PROOF-TOOLS.md#recovering-atomic-supports-and-separating-tail-patterns)
+
+| Problem | Result |
+|---|---|
+| [m966](solved/m966/README.md) — Ch. 43 Q2.5 | Negative in ZFC: recover coordinate atoms from a quartic identity and distinguish two weak-null sphere sequences by an invariant observer. Alternative proof; Pestov, Ibarlucía–Megrelishvili and Topology by Example credited. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). |
+| [m972](solved/m972/README.md) — Ch. 43 Q3.5 | Negative for both actions, for every stated exponent: tail transpositions defeat equivariant normality; Banach–Lamperti and earlier direct Hilbert/ℓ⁴ proofs credited. [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). |
+
 ### Tools with one indexed application
 
 
@@ -675,7 +682,6 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m983](solved/m983/README.md) — Ch. 43 Q6.5 | Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007). |
 | [m984](solved/m984/README.md) — Ch. 43 Q6.7 | Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀. |
 | [m962](solved/m962/README.md) — Ch. 43 Q2.2 | Ch. 43 Q2.2. Existence: a continuous action of a countable metrizable group on the rationals has no nontrivial equivariant compactification (Pestov, arXiv:1601.03084). Published external answer. |
-| [m972](solved/m972/README.md) — Ch. 43 Q3.5 | Ch. 43 Q3.5. Negative for both actions: tail transpositions obstruct equivariant normality on Hilbert space and on the unit sphere of ℓᵖ for every 1<p<∞, p≠2. Earlier direct online proofs for Hilbert space and real ℓ⁴, Topology by Example TbeOp3946 and TbeOp4177; elementary arguments independently checked here, no local Lean replay. |
 | [m988](solved/m988/README.md) — Ch. 43 Q6.12 | Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5). |
 | [m990](solved/m990/README.md) — Ch. 43 Q6.14 | Affirmative in both variants: Homeo(Lelek fan) is a nontrivial totally disconnected Polish group, WAP-trivial by Ben Yaacov–Tsankov and SUC-trivial by Ibarlucía, Corollary 4.16. It cannot contain the path-connected interval homeomorphism group. |
 | [m1004](solved/m1004/README.md) — Ch. 44 Q6, Divisibility of Iso(U) | Negative in ZFC: an isometry has no n-th root for any integer n > 1. J. Melleray, Some geometric and dynamical properties of the Urysohn space, Topology and its Applications 155 (2008), 1531–1560, Theorem 5.3. |

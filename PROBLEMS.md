@@ -1114,5 +1114,5 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 ### 2026-12-15 — Equivariant compactification and tail transpositions
 
 - [m962](solved/m962/README.md): external existence answer (Pestov).
-- [m972](solved/m972/README.md): external negative answers to both clauses, with a direct check of the earlier online arguments.
-- [m966 alternative argument](research/EquivariantTailRecovery/README.md): written complete; project classification held pending local audit. Not counted in this round.
+- [m972](solved/m972/README.md): project credited transfer to all stated exponents, with earlier direct Hilbert and ℓ⁴ answers documented.
+- [m966](solved/m966/README.md): alternative complete written negative answer, registered under Our solutions after [scoped audit 49577926358](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358).

@@ -1,6 +1,6 @@
 # Recovering orbit information lost by weak compactification
 
-2026-12-15. Chapter 43 Q2.5, m966, draft PDF p.433 (printed p.423). Complete written alternative negative argument, not yet included in the project counter because local Lean replay is pending. Earlier negative answers: [Pestov, §6.5](https://arxiv.org/abs/1601.03084), Ibarlucía–Megrelishvili, Advances in Mathematics 380 (2021), 107599, Theorem 4.12; see also [Topology by Example Q2.5](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2409.html). The quartic support observation is also used in the earlier [Q3.5 proof](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp4177.html). No priority claim.
+2026-12-15. Chapter 43 Q2.5, m966, draft PDF p.433 (printed p.423). Complete written alternative negative argument, registered as a project proof after the scoped audit. Earlier negative answers: [Pestov, §6.5](https://arxiv.org/abs/1601.03084), Ibarlucía–Megrelishvili, Advances in Mathematics 380 (2021), 107599, Theorem 4.12; see also [Topology by Example Q2.5](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2409.html). The quartic support observation is also used in the earlier [Q3.5 proof](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp4177.html). No priority claim.
 
 Let V be real ℓ⁴(N), separable and reflexive. For x,y in V, expand each coordinate to obtain
 
@@ -12,4 +12,4 @@ On the unit sphere, f(x)=||x||∞ is bounded, 1-Lipschitz for the norm, and inva
 
 Reusable kernel: two weakly convergent orbit patterns with distinct values of an invariant continuous observer obstruct maximality. The quartic support recovery removes the need to assume the classification of isometries. The same atom test controls orbit-disjoint witnesses in [m972](../../solved/m972/README.md); tail swaps give its independent separation obstruction. Both results concern the exact real ℓ⁴ counterexample, not all Banach spaces.
 
-Formal status: TailCore.lean records the scalar identity and the numerical separation kernel. No successful Lean audit is claimed; the analytic and topological steps above are written mathematics.
+Formal status: TailCore.lean records the scalar identity and the numerical separation kernel. [Audit 49577926358](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358) at commit `07298fb52adb42159654a7fb7d22de4f62c1e894` passed all three declarations with warnings as errors and only `propext`, `Classical.choice`, `Quot.sound`. The analytic and topological steps above are written mathematics; no end-to-end formalization.

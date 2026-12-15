@@ -479,6 +479,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m817](../m817/README.md) | Yes: every FSIN group embeds into a product of metrizable groups, even SIN factors. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
 | [m818](../m818/README.md) | Yes: the assumed product embedding is unnecessary for FSIN implies SIN. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
 
+### [Recovering atomic supports and separating tail patterns](../../PROOF-TOOLS.md#recovering-atomic-supports-and-separating-tail-patterns)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m966](../m966/README.md) | Negative in ZFC: recover coordinate atoms from a quartic identity and distinguish two weak-null sphere sequences by an invariant observer. Alternative proof; Pestov, Ibarlucía–Megrelishvili and Topology by Example credited. | [Three algebraic declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358); written Banach-space and compactification proof. |
+| [m972](../m972/README.md) | Negative for both actions, for every stated exponent: tail transpositions defeat equivariant normality; Banach–Lamperti and earlier direct Hilbert/ℓ⁴ proofs credited. | [Shared algebraic kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358); written general-exponent transfer. |
+
 ### Tools with one indexed application
 
 

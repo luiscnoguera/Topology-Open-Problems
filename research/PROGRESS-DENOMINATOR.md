@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 278 |
-| External only (no project answer counted) | 96 |
-| Not yet classified as resolved here | 1,239
+| Project, including credited transfers and derived answers | 280 |
+| External only (no project answer counted) | 95 |
+| Not yet classified as resolved here | 1,238
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -201,3 +201,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m1592: affirmative, Sakai (2010), bibliographic resolution from published abstract and author bibliography; full text not retrieved.
 
 - Chapter 69 m1594: sufficient-condition answer using commuting signed trapping blocks, classical attractor shape input; scoped three-declaration audit 49484100951. m1596 partial (marked-end cohomology and star-family examples), not counted.
+
+- Chapter 43: m966 registered as an alternative project proof; m972 reclassified as a credited general-exponent transfer, not counted twice. m962 remains external-only (Pestov). [Shared scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). Totals 280 project + 95 external = 375 distinct; 1238 retained.

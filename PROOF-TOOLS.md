@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **130 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **131 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -55,6 +55,7 @@ This edition records **130 groups of documented proof tools**. It consolidates t
 
 - [Adding a faithful finite action to an obstruction](#adding-a-faithful-finite-action-to-an-obstruction)
 - [Recovering arbitrary block actions from a killed bilateral shift](#recovering-arbitrary-block-actions-from-a-killed-bilateral-shift)
+- [Recovering atomic supports and separating tail patterns](#recovering-atomic-supports-and-separating-tail-patterns)
 - [Recovering binary patterns from separated product grids](#recovering-binary-patterns-from-separated-product-grids)
 
 - [Recovering continuous maps from finite tables](#recovering-continuous-maps-from-finite-tables)
@@ -740,6 +741,12 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 
 [Full written proofs and credits](solved/derived/DynamicalProductRecovery/README.md) · [Three scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951).
 
+
+### Recovering atomic supports and separating tail patterns
+
+**Used in the solution index:** [m966](solved/m966/README.md), [m972](solved/m972/README.md).
+
+For real ℓ⁴, the quartic norm parallelogram defect is a nonnegative sum of coordinate overlap terms. Its vanishing detects disjoint support and recovers atoms as indecomposable vectors. An invariant supremum-norm observer then separates two weak-null unit-vector patterns, obstructing weak-ball maximality. Tail transpositions are uniformly small on finite strong-operator tests yet transport two-atom witnesses arbitrarily close to one-atom witnesses, defeating equivariant normality. Banach–Lamperti transports the latter support test to every exponent in Q3.5. The Hilbert-space clause uses distinct norms rather than atoms. Earlier negative answers and direct special-case proofs are credited, not claimed as new. [Shared written proof](research/EquivariantTailRecovery/README.md), [full exponent extension](solved/m972/README.md), [scoped algebraic audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358).
 
 ### Recovering arbitrary block actions from a killed bilateral shift
 

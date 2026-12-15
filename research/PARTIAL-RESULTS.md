@@ -370,6 +370,6 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 
 [Conditional collar theorem](DynamicalProductRecovery/END-COLLAR.md). A compact outgoing transversal determines the Freudenthal remainder as its component quotient and its incidence with core components. The general unstable space need not have the required collar; no marginal closure or formal audit is claimed.
 
-### m966 — alternative complete written argument, audit pending
+### m966 — alternative proof registered after audit
 
-[Equivariant tail recovery](EquivariantTailRecovery/README.md): a quartic disjoint-support test and an invariant observer distinguish weak-null sequences in the real ℓ⁴ sphere. Earlier negative answers exist. The project classification is not yet counted; local Lean replay remains outstanding.
+[Equivariant tail recovery](EquivariantTailRecovery/README.md): a quartic disjoint-support test and an invariant observer distinguish weak-null sequences in the real ℓ⁴ sphere. Earlier negative answers exist. Superseded by the [registered project answer](../solved/m966/README.md) and [successful scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). m972 was reclassified as a credited transfer to all stated exponents. No additional count for the earlier direct external answers.
