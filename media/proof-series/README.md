@@ -163,6 +163,18 @@ Reproduce these episodes with `python render_cantor_106.py m1168`.
 
 Reproduce these episodes with `python render_structure_116.py m1461`.
 
+- [m3, cleaving an ordered space](m3-visual-proof.mp4)
+- [m4, dividing by open sets](m4-visual-proof.mp4)
+- [m5, real cleavability](m5-visual-proof.mp4)
+- [m10, hereditary monotone Lindelöfness](m10-visual-proof.mp4)
+- [m11, completing a Souslin line](m11-visual-proof.mp4)
+- [m13, monotone Lindelöfness passes down](m13-visual-proof.mp4)
+- [m17, lexicographic triples off the diagonal](m17-visual-proof.mp4)
+- [m18, countable cuts detect density](m18-visual-proof.mp4)
+- [m1606, coarse ball bases from a norm matrix](m1606-visual-proof.mp4)
+
+Reproduce these episodes with `python render_order_09.py m3`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
