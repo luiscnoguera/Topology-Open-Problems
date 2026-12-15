@@ -11,7 +11,7 @@ set_option maxHeartbeats 0
 set_option maxRecDepth 20000
 
 theorem lower_bound
-    (a b c d e f g h i j k l m n C : ℝ)
+    (a b c d e f h i j k l m n C : ℝ)
     (h1 : 1 - 2*a - 2*b - 2*c ≤ 0)
     (h2 : 1 - b - c - d - 2*e - f ≤ 0)
     (h3 : 1 - 2*b - 2*c - 2*e - 2*h ≤ 0)
