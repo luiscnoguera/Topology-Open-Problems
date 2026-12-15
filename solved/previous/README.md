@@ -134,6 +134,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1584](https://doi.org/10.1016/j.topol.2011.05.027), Ch. 68 Q4 — point-regular cs*-networks: Affirmative, An–Tuyen (2011).
 
 - [m1586](../m1586/README.md), Ch. 68 Q6: Affirmative in ZFC: every connected first-countable Hausdorff space is a continuous open image of a connected metrizable space. V. Smolin, Every connected first countable T₁-space is a continuous open image of a connected metrizable space, Acta Math. Hungar. 174 (2024), 266–273; Theorem 4 in arXiv:2404.00580.
+- [m1592](../m1592/README.md) — Ch. 68 Q12. Affirmative: a regular space with a sigma-CF* pseudo-base is an aleph-zero space or has only finite compact subsets. Sakai (2010). [Source](https://doi.org/10.1016/j.topol.2009.04.038).
 - [m1598](../m1598/README.md) — Ch. 69 Problem 5. Periodic in dimension three for isolated invariant fixed points; arbitrary Dold sequences in dimensions at least three without invariant isolation. Published results with a project Lean audit of product iteration and isolation. [Source](https://doi.org/10.1112/jlms/jdq050).
 - [m1604](../m1604/README.md), Ch. 69 Q11 — Coarse equivalence of countable abelian torsion groups: Two classes if finite groups are included: finite groups and countably infinite groups. Banakh–Zarichnyi (2011), Corollary 8.
 

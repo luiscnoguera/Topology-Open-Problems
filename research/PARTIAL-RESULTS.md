@@ -354,3 +354,8 @@ m864/m865 registered as sufficient-condition answers after audit 49476702709. m8
 ## Chapter 40 — audited character criteria
 
 m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-only. m848 remains pending (no nontrivial general countable compactness criterion certified here); m852 remains pending (countably infinite G and countable A,B give the rational-space homeomorphism case only). The earlier character-evaluation note is superseded by the [shared manuscript](../solved/derived/CharacterAnnihilatorRecovery/README.md).
+
+
+## Chapter 69 — selective time reversal and ends
+
+[Written research manuscript](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f804dd310a831f853b4d8a04e0ff2e41ea57bde6/research/DynamicalProductRecovery/README.md): m1594 sufficient-condition candidate for product saddles; m1596 fixed Conley index with arbitrarily many Freudenthal components, partial. Neither counted by this commit. m1477 first-clause cardinal argument already present in its earlier solution note; no duplicate result.

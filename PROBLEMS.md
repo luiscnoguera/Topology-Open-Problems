@@ -1103,3 +1103,6 @@ Complete written credited proofs; [scoped audit](https://github.com/luiscnoguera
 ### Chapter 38 — uniform structures (2026-12-15)
 
 All 13 numbered marginals m808–m820 have recorded answers, with five credited transfers and eight literature-only decisions. [Shared manuscript](solved/derived/UniformEntourageRecovery/README.md) and [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). Preprint dependencies remain provisional; no full Lean formalization of FSIN=SIN. Unnumbered Q4 is also answered by the transport proof, outside the denominator.
+
+
+- [m1592](solved/m1592/README.md): Affirmative: a regular space with a sigma-CF* pseudo-base is an aleph-zero space or has only finite compact subsets. Sakai (2010). External bibliographic resolution; full proof not retrieved.
