@@ -1,5 +1,9 @@
 # m1349: finite-dimensional metacompact normal space without property C
 
+**Visual proof**
+
+- [m1349 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e7ffd282fa23b664889ad01eeb98245906bc7460/media/proof-series/m1349-visual-proof.mp4)
+
 Chapter 58 Q10, draft p.645. Negative in ZFC. Credit E. Michael, Point-finite and locally finite coverings, Canadian J. Math. 7 (1955), 275–279, Example 2 (https://www.cambridge.org/core/services/aop-cambridge-core/content/view/8749822F17CCB259AA00AAC39B35F3D3/S0008414X00030376a.pdf/point-finite-and-locally-finite-coverings.pdf), for the classical metacompact normal subspace of Bing's Example G. Credit the direct formal response TBE-OP-2915 (https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2915.html), which gives the same counterexample. Here is a concise written reconstruction using the Delta-system lemma rather than the bounded-pattern compatibility proof in TBE. No novelty claim.
 
 Let S be an uncountable set (e.g. the real numbers), I=P(S), and for each s in S let p_s in {0,1}^I have coordinate p_s(A)=1 iff s∈A. Take X consisting of the p_s and all finitely supported binary vectors on I. At p_s the basic neighborhoods are the finite-coordinate cylinders intersected with X; all other points are isolated. This is precisely Michael's subspace of Bing's G, known normal T1 and metacompact by Michael's Example 2. We can recover these two properties directly, without relying on the published example's normality or metacompactness.

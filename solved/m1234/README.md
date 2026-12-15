@@ -1,5 +1,9 @@
 # m1234 — Dense hereditarily metacompact rational coefficient span
 
+**Visual proof**
+
+- [m1234 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e7ffd282fa23b664889ad01eeb98245906bc7460/media/proof-series/m1234-visual-proof.mp4)
+
 **Affirmative in ZFC.** Chapter 55, Problem 19, draft p.594, [PDF p.604](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=604).
 Project author: Luis Noguera. The ordinal rational-step construction is already formally established by [Topology by Example, TBE-OP-2719](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp2719.html). We credit that proof and give a biorthogonal generalization with hereditary metacompactness. No priority claim.
 
