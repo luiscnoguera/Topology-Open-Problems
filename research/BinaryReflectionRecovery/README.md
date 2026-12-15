@@ -45,7 +45,7 @@ Let L=ICO(X). Define the profile equivalence x≡y iff x∈U exactly when y∈U 
 **Theorem.** A semispectral space X is GS-ifiable if and only if:
 (i) A is TD; and
 (ii) every basic open [U] (U∈L, including X) is compact in A.
-Equivalently, (ii) is a purely set-theoretic cover test: whenever U⊆union_j V_j for U,V_j∈ICO(X), finitely many V_j already cover U. In the affirmative case p0 is the GS-ification. This supplies a criterion involving only the given space and its ICO membership profiles, not a quantification over possible goldspectral targets.
+Equivalently, (ii) is a purely set-theoretic cover test: whenever U⊆union_j V_j for U,V_j∈ICO(X), finitely many V_j already cover U. In the affirmative case p0 is the GS-ification. This supplies a criterion involving only the given space and its ICO membership profiles, not a quantification over possible goldspectral targets. In fact (i) is also an explicit membership test on X: writing P_x={V∈L:x∈V}, for each x there must be U∈P_x such that for every y∈U, P_y⊆P_x implies P_y=P_x. Indeed the closure in A of the profile of x consists exactly of the profiles P_y⊆P_x; choosing a basic open witnessing local closedness gives the displayed test, and conversely the test isolates that point in its closure. Thus both necessary and sufficient conditions are expressed directly in terms of ICO membership and finite subcovers.
 
 Recall the published characterization by O. Echi, A topological characterization of the Goldman prime spectrum of a commutative ring, Comm. Algebra 28 (2000), 2329–2337, DOI 10.1080/00927870008826962: goldspectral spaces are compact TD spaces with a basis of compact opens closed under finite intersections. The book states this immediately before BST 1–3. No new characterization of goldspectral spaces themselves is claimed.
 
@@ -79,7 +79,7 @@ Let f:X→Y be any spectral map with Y goldspectral. Its compact opens form a se
 
 Two immediate specializations: if X is compact semispectral, then ICO=CO and every basic [U] is compact as a continuous image of a compact U; only the TD profile condition remains. If X is T0 and its ICO sets form an open basis, then p0 is a homeomorphism, so X is GS-ifiable if and only if X is already goldspectral. Unlike spectral reflection, no additional points can be attached to repair failure of the goldspectral condition.
 
-Degenerate tests: any goldspectral X satisfies the criterion, since ICO=CO is a compact-open basis and X is TD. A noncompact infinite discrete X has ICO all subsets, so A=X, and fails (ii) for U=X. Its spectral reflection (the Stone space of its power-set lattice) exists by Section 2 but its GS reflection does not. An indiscrete nonempty space has singleton profile quotient and satisfies both conditions. For X empty, A empty and both conditions hold with the zero-ring convention.
+Degenerate tests: any goldspectral X satisfies the criterion, since ICO=CO is a compact-open basis and X is TD. A noncompact infinite discrete X has ICO all subsets, so A=X, and fails (ii) for U=X. Its spectral reflection (the Stone space of its power-set lattice) exists by Section 2 but its GS reflection does not. The generic-point space J from Section 3 is itself spectral and jacspectral, but it is not TD: the generic point is dense and its singleton is not open. Thus J has S- and JS-ifications but no GS-ification. An indiscrete nonempty space has singleton profile quotient and satisfies both conditions. For X empty, A empty and both conditions hold with the zero-ring convention.
 
 ## 5. Attribution, scope and audit
 
