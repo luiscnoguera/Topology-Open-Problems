@@ -1,5 +1,10 @@
 # m721 · Chapter 35, Problem 29
 
+**Visual proof**
+
+- [m721: Kelley approximation by perturbed arcs](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3a53acd921fd8d3214d9a77389f77283491e257b/media/proof-series/m721-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 339](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=339) · project proof.
 
 **Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints.**
