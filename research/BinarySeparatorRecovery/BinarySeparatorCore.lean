@@ -37,14 +37,14 @@ theorem recover_disjoint (O : I → Set X) (G H : Set X) (i0 : I)
     · exact (Set.disjoint_left.mp (hO i j hij)) hi.2 hj.2
     · by_cases hj0 : j = i0
       · exact (Set.disjoint_left.mp hGH) hi.1 (by simpa [hj0] using hj)
-      · simpa [hj0] using hj
+      · simp [hj0] at hj
   · by_cases hi0 : i = i0
     · have hh : x ∈ H := by simpa [hi0] using hi
       rcases hxj with hj | hj
       · exact (Set.disjoint_left.mp hGH) hj.1 hh
       · have hj0 : j ≠ i0 := by intro h; exact hij (hi0.trans h.symm)
-        simpa [hj0] using hj
-    · simpa [hi0] using hi
+        simp [hj0] at hj
+    · simp [hi0] at hi
 
 theorem recover_union (O : I → Set X) (G H : Set X) (i0 : I)
     (hG : G ⊆ ⋃ i, O i) :
@@ -58,7 +58,7 @@ theorem recover_union (O : I → Set X) (G H : Set X) (i0 : I)
     · exact Or.inl hg.1
     · by_cases he : i = i0
       · exact Or.inr (by simpa [he] using hh)
-      · simpa [he] using hh
+      · simp [he] at hh
   · rintro (hg | hh)
     · obtain ⟨i, hi⟩ := mem_iUnion.mp (hG hg)
       exact mem_iUnion.mpr ⟨i, Or.inl ⟨hg, hi⟩⟩
