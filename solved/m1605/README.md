@@ -1,5 +1,9 @@
 # m1605 — Nondiscrete maximal compatible group topology
 
+**Visual proof**
+
+- [m1605 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1605-visual-proof.mp4)
+
 Chapter 69, draft p.734, Q12. [Original question](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=744). Written negative answer in ZFC for all group topologies, not merely locally quasi-convex ones. Luis Noguera. E. Martín-Peinador and V. Tarieladze ask if an infinite abelian topological group must be discrete when every strictly finer group topology strictly enlarges its continuous circle character group.
 
 Let G be the direct sum of countably many copies of Z/2, and let tau0 be the topology inherited from their product. The parity character chi(x)=(-1)^(sum of x_n) is well-defined because each x has finite support. The standard basis e_n converges to zero in tau0, whereas chi(e_n)=-1 for every n. Thus chi is not continuous. Write D0 for the set of continuous circle-valued characters of (G,tau0).
