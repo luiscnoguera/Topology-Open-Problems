@@ -1106,3 +1106,6 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 
 
 - [m1592](solved/m1592/README.md): Affirmative: a regular space with a sigma-CF* pseudo-base is an aleph-zero space or has only finite compact subsets. Sakai (2010). External bibliographic resolution; full proof not retrieved.
+
+
+- [m1594](solved/m1594/README.md): Sufficient dynamical conditions in ZFC, including genuine saddles: reverse selected commuting flow directions on a common compact trapping neighborhood to recover an asymptotically stable attractor. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951). m1596 retains the general theory question, with new cohomological exact sequence in the shared manuscript.

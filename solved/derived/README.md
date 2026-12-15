@@ -220,3 +220,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Hilbert cube block commutator recovery](HilbertCubeBlockCommutator/README.md): double transposition lift, bilateral shift and dense block-action kernel; m992 complete written proof with five audited algebraic declarations ([run 49481527811](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811)).
 
 - [Uniform entourage recovery](UniformEntourageRecovery/README.md): common invariant-neighborhood witnesses, bi-invariant quotient metrics, five credited transfers in Chapter 38; four [audited declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external preprint dependency.
+
+- [Dynamical product and common trapping block recovery](DynamicalProductRecovery/README.md): m1594 sufficient condition; m1596 marked-end cohomology and unbounded loss, partial. [Three scoped product/reversal declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951).

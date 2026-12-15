@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 277 project resolutions, 94 external-only decisions, and 1,242 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 278 project resolutions, 94 external-only decisions, and 1,241 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -552,6 +552,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). | [Finding a vertical interval retained by a closed network member](PROOF-TOOLS.md#finding-a-vertical-interval-retained-by-a-closed-network-member) |
 | [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). | [Removing thin selections while retaining open images](PROOF-TOOLS.md#removing-thin-selections-while-retaining-open-images) |
 | [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). | [Flattening two sequential closures by finite traces](PROOF-TOOLS.md#flattening-two-sequential-closures-by-finite-traces) |
+| [m1594](solved/m1594/README.md) — Ch. 69 Problem 1 | Sufficient dynamical conditions in ZFC, including genuine saddles: reverse selected commuting flow directions on a common compact trapping neighborhood to recover an asymptotically stable attractor. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951). | [Recovering polyhedral shape by selective time reversal](PROOF-TOOLS.md#recovering-polyhedral-shape-by-selective-time-reversal) |
 | [m1597](solved/m1597/README.md) — fixed point indices | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. | [Recovering periodicity obstructions from winding numbers](PROOF-TOOLS.md#recovering-periodicity-obstructions-from-winding-numbers) |
 | [m1606](solved/m1606/README.md) | Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces. Written proof with Lean kernel. | [Testing a cover by two kinds of Cauchy sequences](PROOF-TOOLS.md#testing-a-cover-by-two-kinds-of-cauchy-sequences) |
 

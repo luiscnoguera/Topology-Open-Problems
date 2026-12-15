@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **129 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **130 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -50,6 +50,8 @@ This edition records **129 groups of documented proof tools**. It consolidates t
 - [Recovering an ordered branch space from scalar coordinates](#recovering-an-ordered-branch-space-from-scalar-coordinates)
 
 **Compact spaces, hyperspaces and dynamics**
+
+- [Recovering polyhedral shape by selective time reversal](#recovering-polyhedral-shape-by-selective-time-reversal)
 
 - [Adding a faithful finite action to an obstruction](#adding-a-faithful-finite-action-to-an-obstruction)
 - [Recovering arbitrary block actions from a killed bilateral shift](#recovering-arbitrary-block-actions-from-a-killed-bilateral-shift)
@@ -727,6 +729,17 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Compact spaces, hyperspaces and dynamics
+
+### Recovering polyhedral shape by selective time reversal
+
+**Used in the solution index:** [m1594](solved/m1594/README.md).
+
+**Proof.** For commuting flow directions choose signs that preserve a common compact trapping neighborhood N. The signed diagonal images of N lie inside each individual signed image. Their decreasing intersection is K when the individual trapping cores intersect in K and K is invariant in every direction. Compactness supplies uniform entrance and positively invariant small neighborhoods. The open saturation of int N is locally compact and an ANR. Apply the classical attractor shape theorem to the modified flow without changing K. Cartesian products and twisted vector bundles give concrete saddle examples.
+
+**How to use it.** Replace a mixed stable/unstable problem by a simultaneous shrinking problem without requiring a global product. A common compact neighborhood and commuting directions are essential hypotheses of this proof. The related end-collapse cohomology calculation for m1596 remains partial.
+
+[Full written proofs and credits](solved/derived/DynamicalProductRecovery/README.md) · [Three scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951).
+
 
 ### Recovering arbitrary block actions from a killed bilateral shift
 

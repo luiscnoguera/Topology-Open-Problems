@@ -359,3 +359,8 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ## Chapter 69 — selective time reversal and ends
 
 [Written research manuscript](https://github.com/luiscnoguera/Topology-Open-Problems/blob/f804dd310a831f853b4d8a04e0ff2e41ea57bde6/research/DynamicalProductRecovery/README.md): m1594 sufficient-condition candidate for product saddles; m1596 fixed Conley index with arbitrarily many Freudenthal components, partial. Neither counted by this commit. m1477 first-clause cardinal argument already present in its earlier solution note; no duplicate result.
+
+
+### Chapter 69 follow-up: m1594 registered, m1596 partial
+
+[Shared written proof](../solved/derived/DynamicalProductRecovery/README.md): the common compact trapping block and signed commuting flows give m1594 without global product or local compactness assumptions on the ambient ANR. Audit 49484100951 passed on the earlier three algebraic product/reversal declarations. For m1596, the quotient by the zero-dimensional end space preserves Čech cohomology above degree one, and the pair exact sequence calculates the lost low-degree data; no general dynamical theory yet. m1595 remains pending.

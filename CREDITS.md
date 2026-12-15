@@ -275,3 +275,8 @@ Peng, Xie and Yang, [September 2026 preprint](https://arxiv.org/abs/2609.07438v1
 
 
 - m1592: Masami Sakai (2010), [Mizokami and Lin’s conjecture on σ-CF* pseudo-bases](https://doi.org/10.1016/j.topol.2009.04.038), affirmative, external-only.
+
+
+### Dynamical shape recovery
+
+I credit Bogatyi–Gutsu (1989), Günther–Segal (1993), Giraldo–Sanjurjo (1999), and Sanjurjo (1994) for the attractor shape theorem cited in Chapter 69; Giraldo–Morón–Ruiz del Portal–Sanjurjo (2001) for non-saddle compacta; Robbin–Salamon (1988) for the Conley shape comparison; and Barge–Sanjurjo (2014) for related unstable manifold theory. The signed common-block argument is my project's sufficient-condition answer [m1594](solved/m1594/README.md); the end-space exact sequence is a partial m1596 deduction from classical Čech cohomology. [Full scope](solved/derived/DynamicalProductRecovery/README.md).

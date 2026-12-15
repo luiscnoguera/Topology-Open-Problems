@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 277 |
+| Project, including credited transfers and derived answers | 278 |
 | External only (no project answer counted) | 94 |
-| Not yet classified as resolved here | 1,242
+| Not yet classified as resolved here | 1,241
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -199,3 +199,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 38 m808–m820: five credited transfers and eight direct external answers. Audit 49482630941 covers four algebraic lemmas only; the 2026 preprints are not confirmed peer reviewed. Unnumbered Q4 is not counted.
 
 - m1592: affirmative, Sakai (2010), bibliographic resolution from published abstract and author bibliography; full text not retrieved.
+
+- Chapter 69 m1594: sufficient-condition answer using commuting signed trapping blocks, classical attractor shape input; scoped three-declaration audit 49484100951. m1596 partial (marked-end cohomology and star-family examples), not counted.
