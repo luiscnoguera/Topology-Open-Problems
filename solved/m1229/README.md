@@ -1,5 +1,9 @@
 # F_sigma recovery of bounded functions — m1229
 
+**Visual proof**
+
+- [m1229 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ed6ac4bb69a4df16f017a4b7be0b64f0e3113ac0/media/proof-series/m1229-visual-proof.mp4)
+
 Luis Noguera — 2026-12-14. Complete written affirmative answer to Chapter 55 Problem 14 (draft marginal m1229, PDF p.603), https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=603. Main checked at d0419c86f4c9ba0ae082de01acd8990fe076d3dc. The dedicated audit has passed; this answer is recorded in main. This is a short credited application of classical F_sigma heredity, not a new priority claim. It replaces the unnecessary countable-metacompactness hypothesis in CLOSED-IMAGE-RECOVERY.md.
 
 ## 1. Classical F_sigma heredity, with proof
