@@ -1,5 +1,10 @@
 # m736 · Chapter 35, Problem 40
 
+**Visual proof**
+
+- [m736: Internal selections on fans](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3a53acd921fd8d3214d9a77389f77283491e257b/media/proof-series/m736-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 341](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=341) · project proof.
 
 **Fan case of the internal finite selection criterion.**
