@@ -179,3 +179,7 @@ Pelant–Reiterman (1981), *Complements in the lattice of uniformities*, [DML](h
 ### Binary separator recovery
 
 V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games, Topology Appl. 156 (2008), 61–69, [DOI](https://doi.org/10.1016/j.topol.2007.11.007), credited for equality of the weak classes and dimensions (m1345/m1367/m1368). Normal separation, Urysohn's lemma and the standard binary characterization of covering dimension are classical inputs. TBE-OP-4712 provides a related finite-family formalization. [Reconstruction](solved/derived/BinarySeparatorRecovery/README.md).
+
+## Proximity rigidity and normal-measure counts
+
+Fletcher–Lindgren, Quasi-Uniform Spaces: quasi-pseudometric generation. De Jager–Künzi (2006, 2007): quasi-uniform complement and proximity background. Benhamou–Dobrinen, Cofinal types of ultrafilters over measurable cardinals, [DOI 10.1017/jsl.2024.12](https://doi.org/10.1017/jsl.2024.12), Propositions 2.7–2.8: normal/Ramsey/selective/RK-minimal equivalences. [Project proofs](research/ProximityRigidity/README.md) apply bilateral contacts, finite binary tests, coupling factorization and convex partition labels to the original questions. No historical priority claim.

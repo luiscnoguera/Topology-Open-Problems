@@ -317,3 +317,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 [FourPointThreshold](FourPointThreshold/README.md): exact count for separated metrizable uniformities and all infinite separated totally bounded uniformities; extension to doubly point-symmetric Hausdorff quasi-uniformities with finite-cover separation; complete classification for fixed disjoint block filters. These are partial relative to unrestricted m1501/m1502. m1496 unchanged. No ledger increment. [Audit scope](FourPointThreshold/AUDIT.md).
 
 - Chapter 58 m1345/m1348/m1350/m1367/m1368 registered with written proofs and audit 49440355226. m1349 pending separate finite-support audit. Borst's 2023 conference abstract asserts non-3-C and a strongly infinite-dimensional square, but the underlying complete proof was not verified; related m1341/m1343/m1344/m1357/m1364/m1369 stay uncounted on this basis.
+
+## Chapter 64 — Proximity rigidity
+
+[ProximityRigidity](ProximityRigidity/README.md): single symmetric proximity class principal rigidity; exact finite-active/finite-colour complement counts; finite total active proximity selection on countable sets without finite colouring; minimum anti-atom count on arbitrary supports; exact larger-normal-measure product count; maximum count from infinite partition chains modulo a countable ultrafilter. All are partial relative to m1496, m1501, m1502. Five elementary Lean declarations verified; global proofs written. No new marginal counted.

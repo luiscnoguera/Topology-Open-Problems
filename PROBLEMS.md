@@ -974,3 +974,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1368](solved/m1368/README.md): Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited.
 
 [Shared scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226). m1349 has its own written counterexample and is pending its separate audit.
+
+## 2026-12-14 — Proximity rigidity and finite binary tests
+
+[Partial results](research/ProximityRigidity/README.md): m1496 arbitrary-support count-two characterization, exact product with a larger normal measure, and partition-chain maximum. m1501/m1502 single proximity class rigidity, finite-active exact counts and finite total active proximity principal selection. All three remain open in their original unrestricted scope. [Audit](research/ProximityRigidity/AUDIT.md). No ledger increment.

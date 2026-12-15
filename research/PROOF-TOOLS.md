@@ -115,3 +115,7 @@ Transport finite covers across small GH perturbations by closed shrinkings, pres
 ## Binary separator and collision hull
 
 Encode a disjoint finite or discrete closed system by its union and the complement of its disjoint open neighborhoods. Decode from a pair of disjoint opens without losing the union. For ordinal rank, repeated binary labels are excluded on essential families using two omitted Urysohn levels. Delete countably many closure collisions to lift arbitrary subspaces into G_delta hulls. [Proof and audit](../solved/derived/BinarySeparatorRecovery/README.md).
+
+## Proximity support and finite binary selection
+
+[ProximityRigidity](ProximityRigidity/README.md): recover one-sided uniformly continuous functions from the closed proximity preorder on beta X; single-class contact rigidity reconstructs a principal equivalence. Finite active support concentrates off-diagonal edges when a finite colouring exists. A comparable pair of persistent contacts at each vertex compresses the function obstruction to finitely many binary tests; summable vertex-star budgets preserve separation on countable sets. A cardinal gap with a normal measure gives unique product coupling recovery. Nested partition representatives preserve min/max labels. [Audit](ProximityRigidity/AUDIT.md).
