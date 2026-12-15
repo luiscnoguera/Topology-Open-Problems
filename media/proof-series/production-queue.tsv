@@ -182,11 +182,11 @@ rank	marginal	repository_id	candidate_readme	solution_source	preflight
 181	m1405	P1011	solved/P1011/README.md	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	ready-for-proof-review
 182	m1406	P1011	solved/P1011/README.md	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	ready-for-proof-review
 183	m1410	P1012	solved/P1012/README.md	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	ready-for-proof-review
-184	m53	P54		https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857	resolve-canonical-readme
-185	m54	P55		https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857	resolve-canonical-readme
-186	m71	P72		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	resolve-canonical-readme
-187	m72	P73		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	resolve-canonical-readme
-188	m76	P77		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P77-P78/README.md	resolve-canonical-readme
-189	m77	P78		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P77-P78/README.md	resolve-canonical-readme
-190	m81	P82		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	resolve-canonical-readme
-191	m82	P83		https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	resolve-canonical-readme
+184	m53	P54	solved/P54-P55/README.md	solved/P54-P55/README.md	ready-for-proof-review
+185	m54	P55	solved/P54-P55/README.md	solved/P54-P55/README.md	ready-for-proof-review
+186	m71	P72	solved/P72-P73/README.md	solved/P72-P73/README.md	ready-for-proof-review
+187	m72	P73	solved/P72-P73/README.md	solved/P72-P73/README.md	ready-for-proof-review
+188	m76	P77	solved/P77-P78/README.md	solved/P77-P78/README.md	ready-for-proof-review
+189	m77	P78	solved/P77-P78/README.md	solved/P77-P78/README.md	ready-for-proof-review
+190	m81	P82	solved/P82-P83/README.md	solved/P82-P83/README.md	ready-for-proof-review
+191	m82	P83	solved/P82-P83/README.md	solved/P82-P83/README.md	ready-for-proof-review
