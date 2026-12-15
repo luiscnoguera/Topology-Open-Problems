@@ -33,6 +33,19 @@ This branch houses MP4s and source code. Each finished video is linked from the 
 - [m283, tau-to-tau](m283-visual-proof.mp4): CH lets a descending family decide each split; the opposite result is consistent.
 - [m284, tau-to-gamma](m284-visual-proof.mp4): a gamma subcover would produce a pseudointersection of a tower.
 
+- [m188, Compact avoidance and the upper Fell hyperspace](m188-visual-proof.mp4)
+- [m213, Why the equality depends on the model](m213-visual-proof.mp4)
+- [m214, Nested intervals capture a finite set](m214-visual-proof.mp4)
+- [m273, Ordinary versus groupable covers](m273-visual-proof.mp4)
+- [m229, A Borel gamma-selection under Martin’s axiom](m229-visual-proof.mp4)
+- [m234, Finite selections by closed-layer padding](m234-visual-proof.mp4)
+- [m235, One selection per row by closed-layer padding](m235-visual-proof.mp4)
+- [m239, Two gamma-sets and the disagreement map](m239-visual-proof.mp4)
+- [m240, Why the tagged union has a bad square](m240-visual-proof.mp4)
+- [m244, Additivity in the Miller model and its failure under CH](m244-visual-proof.mp4)
+
+Reproduce these ten selection episodes with `python render_selection_series.py m188`. The file uses the shared renderer alongside it.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
