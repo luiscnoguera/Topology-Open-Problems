@@ -1,5 +1,10 @@
 # m753 · Chapter 36, Problem 3.8
 
+**Visual proof**
+
+- [m753: Unique cut point and two orbits](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m753-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 350](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=350) · project proof.
 
 **Unique-cut two-orbit continua characterized by a cut, a noncut and a simultaneous matching test.**
