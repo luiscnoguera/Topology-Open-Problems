@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,241 numbered items retained out of 1,613**. Removed 278 recorded project items and 94 recorded externally answered items without double counting.
+**1,239 numbered items retained out of 1,613**. Removed 278 recorded project items and 96 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -56,7 +56,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 25 | m835–m845, m848, m852–m860, m866–m867, m869–m870 |
 | [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 62 | m871–m875, m877–m911, m914–m915, m917–m936 |
 | [42. Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=415) | 25 | m937–m961 |
-| [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 26 | m962–m969, m971–m980, m985–m987, m989, m991, m993–m994, m996 |
+| [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 24 | m963–m969, m971, m973–m980, m985–m987, m989, m991, m993–m994, m996 |
 | [44. Forty-plus annotated questions about large topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=447) | 38 | m999–m1003, m1007–m1024, m1027–m1030, m1032–m1041, m1043 |
 | [45. Minimal flows](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=461) | 10 | m1044–m1053 |
 | [46. The dynamics of tiling spaces](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=471) | 6 | m1054, m1062, m1064–m1065, m1067–m1068 |

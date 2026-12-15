@@ -364,3 +364,12 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### Chapter 69 follow-up: m1594 registered, m1596 partial
 
 [Shared written proof](../solved/derived/DynamicalProductRecovery/README.md): the common compact trapping block and signed commuting flows give m1594 without global product or local compactness assumptions on the ambient ANR. Audit 49484100951 passed on the earlier three algebraic product/reversal declarations. For m1596, the quotient by the zero-dimensional end space preserves Čech cohomology above degree one, and the pair exact sequence calculates the lost low-degree data; no general dynamical theory yet. m1595 remains pending.
+
+
+### m1596 — compact outgoing section and marked end recovery (2026-12-15)
+
+[Conditional collar theorem](DynamicalProductRecovery/END-COLLAR.md). A compact outgoing transversal determines the Freudenthal remainder as its component quotient and its incidence with core components. The general unstable space need not have the required collar; no marginal closure or formal audit is claimed.
+
+### m966 — alternative complete written argument, audit pending
+
+[Equivariant tail recovery](EquivariantTailRecovery/README.md): a quartic disjoint-support test and an invariant observer distinguish weak-null sequences in the real ℓ⁴ sphere. Earlier negative answers exist. The project classification is not yet counted; local Lean replay remains outstanding.

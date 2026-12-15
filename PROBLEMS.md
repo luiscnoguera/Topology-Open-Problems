@@ -1109,3 +1109,10 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 
 
 - [m1594](solved/m1594/README.md): Sufficient dynamical conditions in ZFC, including genuine saddles: reverse selected commuting flow directions on a common compact trapping neighborhood to recover an asymptotically stable attractor. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951). m1596 retains the general theory question, with new cohomological exact sequence in the shared manuscript.
+
+
+### 2026-12-15 — Equivariant compactification and tail transpositions
+
+- [m962](solved/m962/README.md): external negative answer (Pestov).
+- [m972](solved/m972/README.md): external negative answers to both clauses, with a direct check of the earlier online arguments.
+- [m966 alternative argument](research/EquivariantTailRecovery/README.md): written complete; project classification held pending local audit. Not counted in this round.
