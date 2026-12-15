@@ -327,3 +327,5 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 - Chapter 58 m1371–m1374 registered after audit 49442485341; external theorem explicitly credited. Nonweak covering-rank equality m1364 and product formula m1370 remain unproved.
 
 - m1359 and m1361 registered after audit 49444659902. m1362 negative for metrizable compacta by Levin, general nonmetrizable question unresolved.
+
+- m1360/m1363 registered after audit 49445957305; full written counterexample with TBE and classical inputs credited. m1362 remains partial.

@@ -131,3 +131,7 @@ A countable base with lower inductive-rank boundaries splits a second-countable 
 ## Square amplification
 
 If a class P contains X but excludes X^4, then one of X and X² witnesses failure of square closure. A forbidden closed subspace of X³ embeds in X^4 by fixing one coordinate. [Proof](../solved/derived/SquareAmplification/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902).
+
+## Singular-height recovery
+
+Use distinct heights to isolate at most one free coordinate of a compact graph resolution. A regular singleton fiber is recovered from any subspace projecting onto its base point; compactness recovers an entire exceptional fiber when a continuum crosses its height. [Proof](../solved/derived/SingularHeightRecovery/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305).

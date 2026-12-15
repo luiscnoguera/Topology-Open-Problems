@@ -996,3 +996,10 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1361](solved/m1361/README.md): Negative in ZFC for all four clauses: a closed one-dimensional subset of the triple product obstructs one of two successive squares. Levin (2013) credited.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902). m1362 is only negative in the metrizable case.
+
+## Chapter 58 — Singular-height recovery
+
+- [m1360](solved/m1360/README.md): Negative in ZFC simultaneously for the indicated classes: a compact metric singular-height resolution is hereditarily non-P but contains a one-dimensional P-subspace. TBE, Rubin–Levin and Erdos dimension inputs credited.
+- [m1363](solved/m1363/README.md): Negative in ZFC: the same compact metric resolution contains a one-dimensional subspace but every positive-dimensional compact subspace is strongly infinite-dimensional. TBE and classical inputs credited.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305).

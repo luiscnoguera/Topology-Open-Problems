@@ -195,3 +195,7 @@ V. V. Fedorchuk, Transfinite dimensions Ind_m, Topology Appl. 155 (2008), 1888â€
 ### Square amplification
 
 Michael Levin, A dimensional property of Cartesian product, Fund. Math. 220 (2013), 281â€“286, Theorem 1.1, [preprint](https://arxiv.org/abs/1212.2820); Levin (1995), Rubin and the chapter's Theorem 3 for the initial witness. [Project deductions](solved/derived/SquareAmplification/README.md).
+
+### Singular-height recovery
+
+Topology by Example's SingularFibers construction, Erdos space dimension, Rubin and Levin for the hereditary strongly infinite-dimensional witness, and Chapter 58 Theorem 3. [Explicit project reconstruction](solved/derived/SingularHeightRecovery/README.md). No priority claim.
