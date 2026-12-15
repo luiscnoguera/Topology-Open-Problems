@@ -1,5 +1,10 @@
 # m1143 · A Boolean partition test for co-Namioka compacta
 
+**Visual proof**
+
+- [m1143: Boolean partitions test co-Namioka](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1143-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 50 Q8.3, p. 554](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=564). Characterize compact Hausdorff K for which every separately continuous real map on X × K with X Baire is jointly continuous on G × K for some dense Gδ set G in X.
 
 ## Test
