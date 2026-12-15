@@ -59,6 +59,19 @@ Reproduce these ten selection episodes with `python render_selection_series.py m
 
 Run `python render_capture_series.py m295` to reproduce these episodes.
 
+- [m371, Locally compact weak selection without weak orderability](m371-visual-proof.mp4)
+- [m375, No coarsest Hausdorff selection topology](m375-visual-proof.mp4)
+- [m376, Strict rays recover the topology](m376-visual-proof.mp4)
+- [m384, A continuous minimum on compact sets](m384-visual-proof.mp4)
+- [m421, A nonmetrizable Fréchet Boolean group](m421-visual-proof.mp4)
+- [m423, Diagonal sequences in a model](m423-visual-proof.mp4)
+- [m532, Double a continuum at its separator](m532-visual-proof.mp4)
+- [m581, Only the arc gives a product decomposition of F₃](m581-visual-proof.mp4)
+- [m582, Normalize finite subsets of an interval](m582-visual-proof.mp4)
+- [m583, A cone test for finite graphs](m583-visual-proof.mp4)
+
+Run `python render_selection_46.py m371` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
