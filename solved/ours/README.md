@@ -459,6 +459,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m864](../m864/README.md) | Sufficient conditions in ZFC: one group is compact abelian of finite exponent and its cardinal rank table is uniquely recoverable from the abstract ranks and the weight; this includes the metrizable case. Also, a strongly complete profinite group has the required rigidity, including nonabelian examples by Nikolov–Segal. | [Two decoding declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709); written group theory. |
 | [m865](../m865/README.md) | Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction. | [Two decoding declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709); written group theory. |
 
+### [Recovering character topologies through annihilators and restricted kernels](../../PROOF-TOOLS.md#recovering-character-topologies-through-annihilators-and-restricted-kernels)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m846](../m846/README.md) | Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
+| [m847](../m847/README.md) | Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
+| [m849](../m849/README.md) | Exact ZFC criterion: every homomorphism B → T on a countable subgroup B≤A is the restriction of an evaluation. Published h-embeddedness criterion credited; explicit cylinder recovery. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
+| [m851](../m851/README.md) | Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
+| [m868](../m868/README.md) | Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
+
 ### Tools with one indexed application
 
 

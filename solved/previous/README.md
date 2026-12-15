@@ -66,6 +66,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 - [m997](https://arxiv.org/abs/math/0606373), Ch. 43 Q7.7 — metrizable enveloping semigroups: Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book.
 
+- [m850](../m850/README.md), Ch. 40 Problem 3.2 (ATB): All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a).
 - [m861](../m861/README.md), Ch. 40 Q5.5: Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups.
 - [m862](../m862/README.md), Ch. 40 Q5.5: Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH.
 - [m863](../m863/README.md), Ch. 40 Q5.5: Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁.

@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 264 |
-| External only (no project answer counted) | 78 |
-| Not yet classified as resolved here | 1,271
+| Project, including credited transfers and derived answers | 269 |
+| External only (no project answer counted) | 79 |
+| Not yet classified as resolved here | 1,265
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -185,3 +185,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapters 40–41: m861–m863 and m912/m916 are recorded as five external-only decisions, with the exact threshold, relative independence and all four algebraic variants retained. The related nondiscrete counterexample m913 is counted once as a project transfer after audit 49475679681 (two algebraic declarations, written topology).
 
 - Chapter 40 m864 and m865 (Problem 5.6(a,b)) request sufficient conditions, supplied by the bounded-exponent rank criterion and the credited profinite transfer. Two abstract Lean declarations audited at 49476702709; general Problem 5.7 remains pending.
+
+- Ch. 40: m846/m847/m849/m851/m868 are exact credited character criteria; scoped audit 49477903540. m850 external/book answer, Discussion 3.3(a). m848/m852 pending.

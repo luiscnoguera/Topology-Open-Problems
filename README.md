@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 264 project resolutions, 78 external-only decisions, and 1,271 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 269 project resolutions, 79 external-only decisions, and 1,265 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -475,6 +475,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m864](solved/m864/README.md) — Ch. 40 Problem 5.6(a) | Sufficient conditions in ZFC: one group is compact abelian of finite exponent and its cardinal rank table is uniquely recoverable from the abstract ranks and the weight; this includes the metrizable case. Also, a strongly complete profinite group has the required rigidity, including nonabelian examples by Nikolov–Segal. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). |
 | [m865](solved/m865/README.md) — Ch. 40 Problem 5.6(b) | Sufficient conditions in ZFC: compact metrizable abelian groups of finite exponent; exact rigidity criterion throughout the compact bounded-exponent class by algebraic rank table and maximum weight, with a cardinal-collision obstruction. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49476702709). |
 
+### [Recovering character topologies through annihilators and restricted kernels](PROOF-TOOLS.md#recovering-character-topologies-through-annihilators-and-restricted-kernels)
+
+| Problem | Result |
+|---|---|
+| [m846](solved/m846/README.md) — Ch. 40 Problem 3.2 (AC) | Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+| [m847](solved/m847/README.md) — Ch. 40 Problem 3.2 (AΩ) | Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+| [m849](solved/m849/README.md) — Ch. 40 Problem 3.2 (AP) | Exact ZFC criterion: every homomorphism B → T on a countable subgroup B≤A is the restriction of an evaluation. Published h-embeddedness criterion credited; explicit cylinder recovery. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+| [m851](solved/m851/README.md) — Ch. 40 Problem 3.4 | Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+| [m868](solved/m868/README.md) — Ch. 40 Problem 5.9 | Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+
 ### Tools with one indexed application
 
 
@@ -632,6 +642,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m876](https://arxiv.org/abs/1510.03604) — closed embeddings in finite-dimensional groups | Negative, Banakh–Zdomskyy. |
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
+| [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
 | [m861](solved/m861/README.md) — Ch. 40 Q5.5, Existence of a determining-weight threshold | Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups. |
 | [m862](solved/m862/README.md) — Ch. 40 Q5.5, Comparison of the threshold with non(N) | Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH. |
 | [m863](solved/m863/README.md) — Ch. 40 Q5.5, Identification of the threshold with ℵ₁ | Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁. |

@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **124 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **125 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -72,6 +72,8 @@ This edition records **124 groups of documented proof tools**. It consolidates t
 - [Collapsing an endpoint variation by a closed equivalence relation](#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
 
 **Relations, metric extensions and quasi-uniformities**
+
+- [Recovering character topologies through annihilators and restricted kernels](#recovering-character-topologies-through-annihilators-and-restricted-kernels)
 
 - [Recovering bounded-exponent groups from cardinal rank tables](#recovering-bounded-exponent-groups-from-cardinal-rank-tables)
 
@@ -1006,6 +1008,19 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Recovering character topologies through annihilators and restricted kernels
+
+**Proof.** Evaluation embeds a character-induced group densely in the compact dual of its discrete character group. Annihilation forms an antitone Galois connection. Recover compactness by surjectivity, omega-boundedness by quotient evaluations associated to countable subgroups, and pseudocompactness by realizing countable coordinate restrictions. Pullback of characters recovers topological group isomorphism. To test total density, extend a subgroup maximally while omitting a chosen point. Its quotient is cyclic prime-power or Prüfer; realizing those kernels recovers every separation.
+
+**How to use it.** Replace topology by evaluation and restrict the test family before decoding. No unrestricted homeomorphism or countable compactness classification is claimed.
+
+<details>
+<summary>Proofs and verification scope</summary>
+
+[Shared written proof](solved/derived/CharacterAnnihilatorRecovery/README.md) · [Six scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). Comfort–Ross, Pontryagin duality, Chasco et al. and total-density literature credited. Used in [m846](solved/m846/README.md), [m847](solved/m847/README.md), [m849](solved/m849/README.md), [m851](solved/m851/README.md), [m868](solved/m868/README.md).
+
+</details>
 
 ### Recovering bounded-exponent groups from cardinal rank tables
 
