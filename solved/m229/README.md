@@ -1,5 +1,10 @@
 # m229 · An uncountable Borel γ-set under MA
 
+**Visual proof**
+
+- [m229: A Borel gamma-selection under Martin’s axiom](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/1dbc0b7b322a9005823571d72a7c15de49970c23/media/proof-series/m229-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9 Problem 4.2, draft p. 95](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=105). Does Martin's axiom imply the existence of an uncountable set of reals satisfying S₁(BΩ,BΓ)?
 
 **Yes as written.** In fact under MA for σ-centered orders there is a subgroup of ℤ^ω of size ℵ₁ all of whose positive finite powers satisfy the Borel selection property. A homeomorphic copy in the irrationals gives a set of reals, with the algebraic assertion made in ℤ^ω. For this embedding use a bijection from ℤ onto ω in each coordinate and the usual continued-fraction coding of Baire space.
