@@ -1,5 +1,10 @@
 # m1542 — Product dimension of a pseudocompact group and space
 
+**Visual proof**
+
+- [m1542: Synchronized rectangles bound product dimension](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1542-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 66, Question 1.15, draft p.708, marginal 1542, [PDF page 718](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=718).
 
 **Answer: yes in ZFC**, in the standard covering-dimension convention for Tychonoff spaces used in the chapter (Katětov–Smirnov dimension, equal to the dimension of the Stone–Čech compactification). Let G be a Hausdorff pseudocompact group and X a pseudocompact Tychonoff space.
