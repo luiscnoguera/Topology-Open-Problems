@@ -47,7 +47,7 @@ Let L=ICO(X). Define the profile equivalence x≡y iff x∈U exactly when y∈U 
 (ii) every basic open [U] (U∈L, including X) is compact in A.
 Equivalently, (ii) is a purely set-theoretic cover test: whenever U⊆union_j V_j for U,V_j∈ICO(X), finitely many V_j already cover U. In the affirmative case p0 is the GS-ification. This supplies a criterion involving only the given space and its ICO membership profiles, not a quantification over possible goldspectral targets.
 
-Recall the published characterization by O. Echi, A topological characterization of the Goldman prime spectrum of a commutative ring, Comm. Algebra 28 (2000), 1029–1037: goldspectral spaces are compact TD spaces with a basis of compact opens closed under finite intersections. The book states this immediately before BST 1–3. No new characterization of goldspectral spaces themselves is claimed.
+Recall the published characterization by O. Echi, A topological characterization of the Goldman prime spectrum of a commutative ring, Comm. Algebra 28 (2000), 2329–2337, DOI 10.1080/00927870008826962: goldspectral spaces are compact TD spaces with a basis of compact opens closed under finite intersections. The book states this immediately before BST 1–3. No new characterization of goldspectral spaces themselves is claimed.
 
 ### 4.1 A missing point in the image is impossible
 
@@ -76,6 +76,8 @@ Since p is onto and p^{-1}:CO(R)→L(X) is bijective, two points of X have equal
 Conversely assume (i) and (ii). Since [X]=A is compact and the basic [U] are compact open closed under finite intersections, A is goldspectral by the quoted characterization. Every compact open of A is a finite union of basic [U], hence a basic [U] again. Its pullback under p0 is U∈L, so p0 is spectral.
 
 Let f:X→Y be any spectral map with Y goldspectral. Its compact opens form a separating basis and their inverse images are in L. Thus f is constant on profile classes and induces a unique map f_bar:A→Y with f=f_bar p0. For compact open V⊆Y, f_bar^{-1}(V)=[f^{-1}(V)] is a basic compact open by (ii); this proves continuity and spectrality. Uniqueness follows from surjectivity. The criterion is proved in both directions.
+
+Two immediate specializations: if X is compact semispectral, then ICO=CO and every basic [U] is compact as a continuous image of a compact U; only the TD profile condition remains. If X is T0 and its ICO sets form an open basis, then p0 is a homeomorphism, so X is GS-ifiable if and only if X is already goldspectral. Unlike spectral reflection, no additional points can be attached to repair failure of the goldspectral condition.
 
 Degenerate tests: any goldspectral X satisfies the criterion, since ICO=CO is a compact-open basis and X is TD. A noncompact infinite discrete X has ICO all subsets, so A=X, and fails (ii) for U=X. Its spectral reflection (the Stone space of its power-set lattice) exists by Section 2 but its GS reflection does not. An indiscrete nonempty space has singleton profile quotient and satisfies both conditions. For X empty, A empty and both conditions hold with the zero-ring convention.
 
