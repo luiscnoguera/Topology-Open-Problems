@@ -1,5 +1,10 @@
 # m1464 — Intrinsic countable local oscillation criterion
 
+**Visual proof**
+
+- [m1464: Pointwise closures recover a zero-set universal](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1464-visual-proof.mp4)
+
+
 Chapter 63, draft p.676 (PDF page 686), Question 1.6, marginal m1464. [Book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=686). The task is to characterize Tychonoff spaces admitting a zero-set universal parametrized by a Lindelöf–Sigma space. Complete written iff characterization with independently audited kernels; no priority claim. This is a criterion solely in terms of the continuous functions and neighborhoods of X; no unknown parameter space, admissible topology, compact cover or universal appears in the condition.
 
 ## Characterization
