@@ -471,7 +471,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 ### Tools with one indexed application
 
 
-| Problem | Result  Proof tool |
+| Problem | Result | Proof tool |
 |---|---|---|
 | [P22](solved/P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Using minimal rectangles in a tree-like basis](research/PROOF-TOOLS.md#using-minimal-rectangles-in-a-tree-like-basis) |
 | [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. | [Retaining an endpoint of a nested interval](research/PROOF-TOOLS.md#retaining-an-endpoint-of-a-nested-interval) |
@@ -529,7 +529,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 These proof links are kept separate where the reuse of a shared tool has not been established.
 
-| Problem | Result  Proof step |
+| Problem | Result | Proof step |
 |---|---|---|
 | [P24](solved/P24/README.md) | Negative in ZFC by splitting ordinal ladders. Every compact subset is metrizable Gδ, yet there is no base of countable order. | [Splitting an ordinal ladder without splitting compact traces](solved/P24/README.md) |
 | [P27 — small diagonal](solved/P27/README.md) | Affirmative by transfer to the order topology | [Transferring the small-diagonal test to the order topology](solved/P27/README.md) |
