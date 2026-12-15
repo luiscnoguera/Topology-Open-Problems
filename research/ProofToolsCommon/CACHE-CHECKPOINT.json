@@ -1,13 +1,14 @@
 {
-  "base": "05a9bcda0a9becba2987b4e1cbc088eb1ba08509",
+  "base": "4c286b80b0d0071967d4fcbaabfd1d0f3b580f30",
   "old": "5364ebe2e749b2cc5d3155a88ffc439de88ca293",
   "sourceBranch": "research/proof-tools-common-20261215",
   "changed": [
-    "preserving-uniform-displacement-by-finite-distance-profiles"
+    "preserving-uniform-displacement-by-finite-distance-profiles",
+    "computing-universal-discrete-distances-from-numerical-codes"
   ],
-  "reused": 6786,
+  "reused": 6785,
   "recalc": 0,
-  "retained": 6786,
+  "retained": 6785,
   "tools": {
     "closure-steps-and-counterexamples-to-admissibility": {
       "ids": [
@@ -12312,7 +12313,6 @@
     "m1023": "Forty-plus annotated questions about large topological groups",
     "m1024": "Forty-plus annotated questions about large topological groups",
     "m1027": "Forty-plus annotated questions about large topological groups",
-    "m1028": "Forty-plus annotated questions about large topological groups",
     "m1029": "Forty-plus annotated questions about large topological groups",
     "m1030": "Forty-plus annotated questions about large topological groups",
     "m1032": "Forty-plus annotated questions about large topological groups",
@@ -12761,7 +12761,8 @@
     "m1007",
     "m1009",
     "m1010",
-    "m1008"
+    "m1008",
+    "m1028"
   ],
-  "warning": "heuristic, imported cache not asserted equivalent to ROUND-9 full-run count Round 14: three closed rows removed; new displacement-profile tool not scored yet, so the cached matrix is not a complete ranking of the current catalog. No unchanged pair rescored. Round 15: m1008 removed; displacement-profile tool extended and still not rescored. No unchanged pair rescored."
+  "warning": "heuristic, imported cache not asserted equivalent to ROUND-9 full-run count Round 14: three closed rows removed; new displacement-profile tool not scored yet, so the cached matrix is not a complete ranking of the current catalog. No unchanged pair rescored. Round 15: m1008 removed; displacement-profile tool extended and still not rescored. No unchanged pair rescored. Round 15B: remove m1028; the new numerical model tool has not been scored. No unchanged pair rescored."
 }

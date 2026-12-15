@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **139 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **140 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
 
@@ -87,6 +87,7 @@ This edition records **139 groups of documented proof tools**. It consolidates t
 
 - [Recovering uniform witnesses from conjugation-invariant neighborhoods](#recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods)
 - [Preserving uniform displacement by finite distance profiles](#preserving-uniform-displacement-by-finite-distance-profiles)
+- [Computing universal discrete distances from numerical codes](#computing-universal-discrete-distances-from-numerical-codes)
 
 - [Recovering character topologies through annihilators and restricted kernels](#recovering-character-topologies-through-annihilators-and-restricted-kernels)
 
@@ -1072,6 +1073,14 @@ The extension of a scalar observer f to a Markov free group sends the translated
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Computing universal discrete distances from numerical codes
+
+**Used in the solution index:** [m1028](solved/m1028/README.md).
+
+**Proof.** For distances 1,2,3, assigning the neutral value 2 to an unspecified distance always preserves the triangle inequalities involving that coordinate. Encode the non-neutral distances 1 and 3 by the lower base-four digits of a natural number, ignoring its leading digit. A row is accepted exactly when the finitely many non-neutral indices meet the triangle bounds; otherwise every new distance is 2. The numerical test recursively depends only on labels below the logarithm of the current label. An arbitrarily high leading digit encodes every finite valid type at an arbitrarily large label, so the resulting metric has the exact finite extension property. Back-and-forth proves the intended universal ultrahomogeneous model. This is a numerical model, not a priority claim or a new Lean audit.
+
+[Complete proof and executable regression](research/ProofToolsCommon/ROUND-15B.md).
 
 ### Preserving uniform displacement by finite distance profiles
 

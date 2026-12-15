@@ -1278,3 +1278,9 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m1008](solved/m1008/README.md): Negative in ZFC (written proof): arbitrarily small uniform isometries of the Urysohn sphere have no m-th root for any integer m>=2, by a bounded-displacement orbit amalgam preserving an intrinsically recognizable integer shift.
 
 [Complete proof](research/ProofToolsCommon/ROUND-15.md). No new Lean audit; m1004 already recorded separately.
+
+### Round 15B — numerical models
+
+- [m1028](solved/m1028/README.md): Explicit arithmetic model on the natural numbers for the universal ultrahomogeneous metric with distances 0,1,2,3: a base-four digit test with recursion only on logarithmically smaller labels. Complete finite-type extension proof; credited classical background.
+
+[Report](research/ProofToolsCommon/ROUND-15B.md). m1027, m1035 and m136–m138 remain pending under the documented scope. Concurrent m1008 closure preserved.

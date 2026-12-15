@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 311 |
+| Project, including credited transfers and derived answers | 312 |
 | External only (no project answer counted) | 105 |
-| Not yet classified as resolved here | 1,197
+| Not yet classified as resolved here | 1,196
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -243,3 +243,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Round 14: m1007, m1009 and m1010 counted once each as a complete credited reconstruction using exact preservation of uniform displacement in the bounded Katětov construction. 310 project, 105 external, 415 recorded, 1,198 retained. No new Lean audit. [Round 14](ProofToolsCommon/ROUND-14.md).
 
 - Round 15: m1008 counted once as a written credited root-obstruction adaptation with arbitrarily small uniform displacement. 311 project, 105 external, 416 recorded, 1,197 retained. No new Lean audit. [Round 15](ProofToolsCommon/ROUND-15.md).
+
+- Round 15B: m1028 counted once as an explicit arithmetic computational model, not a claim of a nonrecursive closed form or historical priority. 312 project, 105 external, 417 recorded, 1,196 retained. Concurrent m1008 counted only in Round 15. No new Lean audit. [Round 15B](ProofToolsCommon/ROUND-15B.md).
