@@ -693,14 +693,6 @@ m288	reading-one-sided-functions-from-closed-proximity-pairs	4.0000	9999	2
 m288	reducing-ramsey-edge-types-and-selecting-disjoint-edges	4.0000	9999	2
 m288	scheduling-additive-cover-requirements-on-finite-blocks	4.0000	20	0
 m288	writing-selection-principles-as-membership-matrices	4.0000	74	2
-m289	retaining-a-product-obstruction-inside-a-thin-coded-set	7.0000	6	1
-m289	encoding-cover-membership-by-a-coordinate	6.0000	5	0
-m289	encoding-countable-cover-tests-by-partial-coordinate-assignments	4.0000	16	0
-m289	padding-selections-along-closed-layers	4.0000	54	2
-m289	reading-one-sided-functions-from-closed-proximity-pairs	4.0000	9999	2
-m289	reducing-ramsey-edge-types-and-selecting-disjoint-edges	4.0000	9999	2
-m289	scheduling-additive-cover-requirements-on-finite-blocks	4.0000	19	0
-m289	writing-selection-principles-as-membership-matrices	4.0000	75	2
 m290	retaining-a-product-obstruction-inside-a-thin-coded-set	7.0000	5	1
 m290	encoding-cover-membership-by-a-coordinate	6.0000	6	0
 m290	encoding-countable-cover-tests-by-partial-coordinate-assignments	4.0000	17	0
@@ -1896,10 +1888,6 @@ m608	reconstructing-finite-subsets-from-inverse-limit-coordinates	9.0000	3	1
 m608	recovering-coordinates-of-an-unordered-set-in-separated-regions	8.0000	2	0
 m608	keeping-a-primitive-cohomology-class-in-a-cyclic-cover	5.5850	4	0
 m608	recovering-a-point-from-the-family-of-continua-through-it	5.5850	14	1
-m609	recovering-coordinates-of-an-unordered-set-in-separated-regions	10.0000	1	0
-m609	reconstructing-finite-subsets-from-inverse-limit-coordinates	7.0000	4	1
-m609	keeping-a-primitive-cohomology-class-in-a-cyclic-cover	5.5850	5	0
-m609	recovering-a-point-from-the-family-of-continua-through-it	5.5850	13	1
 m611	recovering-coordinates-of-an-unordered-set-in-separated-regions	10.0000	1	0
 m611	reconstructing-finite-subsets-from-inverse-limit-coordinates	7.0000	6	1
 m611	keeping-a-primitive-cohomology-class-in-a-cyclic-cover	5.5850	7	0

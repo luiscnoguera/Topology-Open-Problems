@@ -10,3 +10,10 @@ m124	5 Q16	paracompact sigma-space; closed A	Fujii stratifiable and Stares decre
 m125	5 Q17	pi_M- and P-embedded A	partition-of-unity extension tests	Extend arbitrary locally finite partitions without countable restriction	blocked	point-finite extension is weaker
 m1607	70 P1	regular kappa; consistency with GCH	fixed-height universal LCS forcing theorem	One GCH model for every delta below kappa++	blocked	quantifier swap across forcing extensions invalid
 m1609	70 P3	consistency with GCH; all delta below omega3	fixed-height construction and isolated-point cardinal bound	Simultaneous realizations in one GCH model	blocked	single height omega3 is too large under GCH
+m609	32 P38	Dendrites; closed endpoint sets; C_2 homeomorphic	separated-coordinate carrier recovery	Exact published uniqueness theorem	external-closed	Herrera-Carrasco et al.; Illanes 2009 extension
+m611	32 P40	Dendrites; open nonramification sets; F_n homeomorphic n>=3	separated-coordinate carrier recovery	Intrinsic recognition of singleton carrier	blocked	Null star distinguishes closed branch locus from closed endpoints
+m612	32 P41	Ray compactifications; F_3 homeomorphic	finite-coordinate recovery	Intrinsic singleton carrier for F_3	blocked	No transfer from C_2 or F_n for n!=3
+m617	32 P46	HI metric continuum; homeomorphism of 2^X	point reconstruction	Recover full induced action on arbitrary closed subsets	blocked	Rigidity in cited 2015 paper means singleton preservation, not full induced action
+m289	9 P9.2	Subset of irrationals; alpha_2 vs open gamma selection	cover-coordinate selection	Both consistency directions	external-closed	Peng CH counterexample; Miller–Tsaban Laver-model equivalence
+m288	9 P9.1	kappa<b; each constituent Cp has alpha_2	simultaneous selection	Common subsequence for h<=kappa<b	partial-blocked	Written h-additivity; Laver-model positive only
+m290	9 P9.3	Subset of irrationals; open gamma-to-omega selection	cover-coordinate selection	Recover omega output rather than gamma output	blocked	Failure of gamma output does not imply failure of omega output

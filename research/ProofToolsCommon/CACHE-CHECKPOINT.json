@@ -1,16 +1,11 @@
 {
-  "base": "9fde01eba252521c23f681b35dcc2b846877021e",
+  "base": "4ee4674c212c96806876371bfc5f81598085bd27",
   "old": "5364ebe2e749b2cc5d3155a88ffc439de88ca293",
   "sourceBranch": "research/proof-tools-common-20261215",
-  "changed": [
-    "recovering-hyperspace-fixed-points-from-small-tree-retractions",
-    "recovering-rooted-arc-selections-and-contractions-by-a-scalar-height",
-    "recovering-character-topologies-through-annihilators-and-restricted-kernels",
-    "transporting-compact-closure-through-a-map"
-  ],
-  "reused": 6500,
-  "recalc": 4820,
-  "retained": 6802,
+  "changed": [],
+  "reused": 6802,
+  "recalc": 0,
+  "retained": 6790,
   "tools": {
     "closure-steps-and-counterexamples-to-admissibility": {
       "ids": [
@@ -11749,7 +11744,6 @@
     "m286": "Selection principles and special sets of reals",
     "m287": "Selection principles and special sets of reals",
     "m288": "Selection principles and special sets of reals",
-    "m289": "Selection principles and special sets of reals",
     "m290": "Selection principles and special sets of reals",
     "m291": "Selection principles and special sets of reals",
     "m292": "Selection principles and special sets of reals",
@@ -12034,7 +12028,6 @@
     "m602": "Hyperspaces of continua",
     "m607": "Hyperspaces of continua",
     "m608": "Hyperspaces of continua",
-    "m609": "Hyperspaces of continua",
     "m611": "Hyperspaces of continua",
     "m612": "Hyperspaces of continua",
     "m615": "Hyperspaces of continua",
@@ -12764,7 +12757,9 @@
   },
   "closed": [
     "m379",
-    "m840"
+    "m840",
+    "m289",
+    "m609"
   ],
   "warning": "heuristic, imported cache not asserted equivalent to ROUND-9 full-run count"
 }

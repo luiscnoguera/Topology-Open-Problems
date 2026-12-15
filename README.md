@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 307 project resolutions, 103 external-only decisions, and 1,203 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 307 project resolutions, 105 external-only decisions, and 1,201 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -693,6 +693,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m101](https://doi.org/10.1016/j.topol.2010.04.010) — Ch. 4 Q15 — meta-Lindelöfness | Affirmative in ZFC: the paracompactness result yields this separate clause. |
 | [m227](solved/m227/README.md) | Ch. 9 Q4.1(j). Yes under CH. Borel diagram setting (j) by Miller–Tsaban–Zdomskyy, Theorem 4.2. |
 | [m241](solved/m241/README.md) | Ch. 9 Q6.7. Yes consistently. Menger is productive for metrizable spaces in the Miller model by Zdomskyy. |
+| [m289](solved/m289/README.md) — Ch. 9 Problem 9.2 | Independent of ZFC (relative consistency): Peng (2023) gives a CH counterexample to Scheepers' equivalence; Miller–Tsaban (2010), Corollary 4.4, gives the positive Laver model. [Source](https://doi.org/10.1090/tran/8787). |
 | [m299](solved/m299/README.md) | Ch. 9 Q11.1. No, p = t in ZFC by Malliaris–Shelah. |
 | [m302](https://arxiv.org/abs/1208.5424) — the partition pseudointersection number | Equality with the tower number follows from Malliaris–Shelah and the book’s inequalities. |
 | [m218](solved/m218/README.md) — Ch. 9 Problem 3.1, Existence of a nontrivial S1(Γ,Γ) set | Independent relative to ZFC consistency; existence under CH, nonexistence in the Laver model. A. W. Miller and B. Tsaban, Point-cofinite covers in the Laver model, Proc. Amer. Math. Soc. 138 (2010), Theorems 2.3 and 3.6. |
@@ -718,6 +719,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
+| [m609](solved/m609/README.md) — Ch. 32 Problem 38 | Affirmative in ZFC: Herrera-Carrasco–Illanes–López–Macías-Romero proved uniqueness for dendrites with closed endpoint set; Illanes (2009) extends the second carrier to arbitrary metric continua. [Source](https://topology.nipissingu.ca/tp/reprints/v34/tp34007.pdf). |
 | [m690](solved/m690/README.md) — Ch. 35 Problem 3 | Affirmative for nondegenerate dendrites: Wright (2011) characterizes monotonely homogeneous dendrites by containment of Omiljanowski's L0. Published abstract checked; full proof not accessed. [Source](https://doi.org/10.1216/RMJ-2011-41-6-2057). |
 | [m698](solved/m698/README.md) — Ch. 35 Problem 10 | Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed. [Source](https://doi.org/10.1016/j.topol.2008.09.002). |
 | [m379](solved/m379/README.md) — Ch. 17 Q11 | Affirmative in ZFC: Gutev–Nogura (2010), Example 4.4, constructs a Hausdorff non-zero-dimensional space with dense full Vietoris selection values; the chapter does not require regularity. Direct published answer. [Source](https://www.sciencedirect.com/science/article/pii/S0166864109002016). |

@@ -174,3 +174,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m379](../m379/README.md): Affirmative in ZFC: Gutev–Nogura (2010), Example 4.4, constructs a Hausdorff non-zero-dimensional space with dense full Vietoris selection values; the chapter does not require regularity. Direct published answer. [Source](https://www.sciencedirect.com/science/article/pii/S0166864109002016).
 
 - [m840](../m840/README.md): Classical algebraic iff for compactifiable abelian groups: products of finite cyclic prime-power groups, Prüfer groups, p-adic integers and additive reals, with each Prüfer multiplicity bounded by the real multiplicity. Fuchs (1969), p.436; book Discussion 2.3(c). Direct published answer. [Source](https://doi.org/10.1017/S1446788700007369).
+
+- [m289](../m289/README.md): Independent of ZFC (relative consistency): Peng (2023) gives a CH counterexample to Scheepers' equivalence; Miller–Tsaban (2010), Corollary 4.4, gives the positive Laver model. [Source](https://doi.org/10.1090/tran/8787).
+
+- [m609](../m609/README.md): Affirmative in ZFC: Herrera-Carrasco–Illanes–López–Macías-Romero proved uniqueness for dendrites with closed endpoint set; Illanes (2009) extends the second carrier to arbitrary metric continua. [Source](https://topology.nipissingu.ca/tp/reprints/v34/tp34007.pdf).

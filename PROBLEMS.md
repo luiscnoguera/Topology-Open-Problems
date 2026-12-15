@@ -1257,3 +1257,10 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m840](solved/m840/README.md): Classical algebraic iff for compactifiable abelian groups: products of finite cyclic prime-power groups, Prüfer groups, p-adic integers and additive reals, with each Prüfer multiplicity bounded by the real multiplicity. Fuchs (1969), p.436; book Discussion 2.3(c). Direct published answer.
 
 [Obligation-first report](research/ProofToolsCommon/ROUND-10.md). No new project closure or Lean audit.
+
+### Eleventh incremental Proof Tools round
+
+- [m289](solved/m289/README.md): Independent of ZFC (relative consistency): Peng (2023) gives a CH counterexample to Scheepers' equivalence; Miller–Tsaban (2010), Corollary 4.4, gives the positive Laver model.
+- [m609](solved/m609/README.md): Affirmative in ZFC: Herrera-Carrasco–Illanes–López–Macías-Romero proved uniqueness for dendrites with closed endpoint set; Illanes (2009) extends the second carrier to arbitrary metric continua.
+
+[Report](research/ProofToolsCommon/ROUND-11.md). m611/m612 singleton recovery blocked; m617 needs full induced action; m288 has the restricted h-additivity proof and positive Laver model only. No new Lean audit.

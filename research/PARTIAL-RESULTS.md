@@ -445,3 +445,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Round 10 — obligation-first checkpoint
 
 [Report](ProofToolsCommon/ROUND-10.md) and [obligations](ProofToolsCommon/ROUTE-OBLIGATIONS.tsv). m377–m378/m380, m120/m123–m125 and m1607/m1609 remain pending. Fixed-height forcing does not give simultaneous consistency; the isolated-point cardinal bound rules out one tall-space shortcut under GCH. m835–m838 unchanged. m379/m840 direct external closures only.
+
+### Eleventh incremental Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-11.md): m288 union theorem for kappa<h and the Laver-model case; remaining obligation h≤kappa<b. m611 and m612 require intrinsic singleton recovery; m617 requires full action rather than singleton preservation. m290 has no closure. m609 and m289 are direct external closures. No new Lean audit.
