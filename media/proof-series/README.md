@@ -231,6 +231,19 @@ Reproduce these episodes with `python render_order_10.py m19`.
 
 Reproduce these episodes with `python render_batch11.py m34`.
 
+- [m67, No universal target detects concordance](m67-visual-proof.mp4)
+- [m69, Recovering function space topologies](m69-visual-proof.mp4)
+- [m70, A harmonic fan without compact neighborhoods](m70-visual-proof.mp4)
+- [m73, A strict specialization pair](m73-visual-proof.mp4)
+- [m75, Clopen masks detect consonance](m75-visual-proof.mp4)
+- [m78, One map tests real harmonicity](m78-visual-proof.mp4)
+- [m79, Return patches and real consonance](m79-visual-proof.mp4)
+- [m80, Cover-and-color concordance](m80-visual-proof.mp4)
+- [m1395, Products preserve asymptotic property C](m1395-visual-proof.mp4)
+- [m1396, An ordinal bound for product dimension](m1396-visual-proof.mp4)
+
+Reproduce these episodes with `python render_topology_12.py m67`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
