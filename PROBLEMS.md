@@ -989,3 +989,10 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1374](solved/m1374/README.md): Affirmative: Ind X = Ind_infty X for all compact metrizable spaces, in the extended ordinal order. Fedorchuk (2008), Theorem 2.15, credited.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341).
+
+## Chapter 58 — Square amplification
+
+- [m1359](solved/m1359/README.md): Negative in ZFC for all four clauses and every indicated class P: two successive squares detect failure of hereditary and strongly hereditary non-P. Levin (1995, 2013) and the chapter's Theorem 3 credited.
+- [m1361](solved/m1361/README.md): Negative in ZFC for all four clauses: a closed one-dimensional subset of the triple product obstructs one of two successive squares. Levin (2013) credited.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902). m1362 is only negative in the metrizable case.

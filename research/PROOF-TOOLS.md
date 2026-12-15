@@ -127,3 +127,7 @@ Injective single-coordinate observers give point-finite neighborhoods on finite-
 ## Boundary-free clopen recovery
 
 A countable base with lower inductive-rank boundaries splits a second-countable space into those boundaries and a zero-dimensional remainder. Transfinite induction recovers countable dimensionality. [Proof and audit](../solved/derived/TransfiniteBoundaryRecovery/README.md).
+
+## Square amplification
+
+If a class P contains X but excludes X^4, then one of X and X² witnesses failure of square closure. A forbidden closed subspace of X³ embeds in X^4 by fixing one coordinate. [Proof](../solved/derived/SquareAmplification/README.md); [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902).

@@ -191,3 +191,7 @@ Bing–Michael Example G, E. Michael, Point-finite and locally finite coverings,
 ### Transfinite inductive dimension
 
 V. V. Fedorchuk, Transfinite dimensions Ind_m, Topology Appl. 155 (2008), 1888–1908, Theorem 2.15 (statement confirmed by Tsuda's MathSciNet review MR2457892). Chapter 58 Theorem 9. Project contribution is the explicit boundary recovery and four deductions. [Shared proof](solved/derived/TransfiniteBoundaryRecovery/README.md).
+
+### Square amplification
+
+Michael Levin, A dimensional property of Cartesian product, Fund. Math. 220 (2013), 281–286, Theorem 1.1, [preprint](https://arxiv.org/abs/1212.2820); Levin (1995), Rubin and the chapter's Theorem 3 for the initial witness. [Project deductions](solved/derived/SquareAmplification/README.md).

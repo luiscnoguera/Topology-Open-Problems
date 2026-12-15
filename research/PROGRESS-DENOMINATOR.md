@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 250 |
+| Project, including credited transfers and derived answers | 252 |
 | External only (no project answer counted) | 71 |
-| Not yet classified as resolved here | 1,292
+| Not yet classified as resolved here | 1,290
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -165,3 +165,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 58: m1349 registered after audit 49440815560. Totals 246 project + 71 external = 317 distinct; 1296 retained.
 
 - Chapter 58: four credited boundary-recovery transfers. Audit 49442485341. Totals 250 project + 71 external = 321 distinct; 1292 retained.
+
+- Chapter 58: m1359 and m1361, square amplification. Audit 49444659902. Totals 252 project + 71 external = 323 distinct; 1290 retained.

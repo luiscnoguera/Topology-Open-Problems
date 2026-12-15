@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 250 project resolutions, 71 external-only decisions, and 1,292 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 252 project resolutions, 71 external-only decisions, and 1,290 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -205,6 +205,8 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1348](solved/m1348/README.md) — Ch. 58 Q9 | Affirmative: delete the countably many closed collisions to obtain a G_delta hull, then restrict the weak refinements and normal separations. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1349](solved/m1349/README.md) — Ch. 58 Q10 | Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560); written proof. |
 | [m1350](solved/m1350/README.md) — Ch. 58 Q11 | Affirmative: finite-dimensional collectionwise normal spaces are weak C-spaces by binary decoding of discrete closed systems. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
+| [m1359](solved/m1359/README.md) — Ch. 58 Q18 | Negative in ZFC for all four clauses and every indicated class P: two successive squares detect failure of hereditary and strongly hereditary non-P. Levin (1995, 2013) and the chapter's Theorem 3 credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902); written credited deduction. |
+| [m1361](solved/m1361/README.md) — Ch. 58 Q20 | Negative in ZFC for all four clauses: a closed one-dimensional subset of the triple product obstructs one of two successive squares. Levin (2013) credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902); written credited deduction. |
 | [m1367](solved/m1367/README.md) — Ch. 58 Q26 | Affirmative: all weak transfinite dimensions coincide; compression preserves essential trees and is injective on each essential family. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1368](solved/m1368/README.md) — Ch. 58 Q27 | Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1371](solved/m1371/README.md) — Ch. 58 Q30 | Affirmative for nonempty compact metric spaces: dim_infty X ≤ Ind X, via Fedorchuk (2008), Theorem 2.15, countable boundary recovery, and the chapter's Theorem 9. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
