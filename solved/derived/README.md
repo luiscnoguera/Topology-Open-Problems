@@ -242,3 +242,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Canonical action recovery](../../research/EquivariantProfileRecovery/CANONICAL-ACTION.md): m1570, three exact extremality tests; completion-core transfers for m1568–m1569, m974 and m980; m1561 uniformity obstruction. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363). Only m1570 registered.
 
 - [Dendroid fixed-point recovery and scalar-height deductions](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md): five project proofs with credited antecedents; written, no new Lean audit.
+
+- [Third adaptive Proof Tools round](../../research/ProofToolsCommon/ROUND-3.md): m844 and m848 complete written character-recovery deductions; nine partial routes. [Exact regression](../../research/ProofToolsCommon/round3_checks.py). No new Lean audit.

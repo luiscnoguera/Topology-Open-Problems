@@ -63,3 +63,7 @@ Let I be uncountable and E the direct sum of copies of F_2 on I, densely embedde
 ## Registration
 
 m846, m847, m849, m851 and m868 are credited project reconstructions. m850 is answered directly in the book and recorded externally. m848 and m852 remain pending. No priority claim or exhaustive literature review.
+
+## Third adaptive round extensions
+
+[m844](../../m844/README.md): all abstract Abelian groups admit totally bounded Hausdorff topologies, via an explicit cyclic-character extension argument. [m848](../../m848/README.md): the exact simultaneous free-ultrafilter evaluation criterion for countable compactness. [Full written proofs](../../../research/ProofToolsCommon/ROUND-3.md); the previous six-declaration audit does not certify the new arguments. Classical antecedents are credited; m850 was already counted.

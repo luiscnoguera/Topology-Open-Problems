@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 298 |
+| Project, including credited transfers and derived answers | 300 |
 | External only (no project answer counted) | 97 |
-| Not yet classified as resolved here | 1,218
+| Not yet classified as resolved here | 1,216
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -221,3 +221,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Six direct external decisions in Chapter 35: m717–m719, m733–m734, m737. The first three share the Cauty small-tree approximation mechanism, the next two share one published smooth dendroid, and m737 is a separate published existence answer. No project count change, no new formal audit. Totals: 293 project, 102 external, 395 recorded, 1,218 retained. [Reports](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2.md).
 
 - Attribution correction: m717–m719 and m733–m734 are project proofs with credited published inputs and prior answers. Totals: 298 project, 97 external, 395 recorded, 1,218 retained. m737 remains external. No new numbered closure. [Proofs](ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md).
+
+- m844 (reconstructed known characterization) and m848 (exact written simultaneous ultrafilter criterion) counted once each as project deductions with credited classical inputs. No new Lean audit. Totals: 300 project, 97 external, 397 recorded, 1,216 retained. [Round 3](ProofToolsCommon/ROUND-3.md).

@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 298 project resolutions, 97 external-only decisions, and 1,218 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 300 project resolutions, 97 external-only decisions, and 1,216 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -481,8 +481,10 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Result |
 |---|---|
+| [m844](solved/m844/README.md) — Ch. 40 Problem 2.2 (ATB) | Every abstract Abelian group admits a Hausdorff totally bounded group topology. Explicit cyclic-character extension and evaluation embedding; the book's Discussion 2.3(a) and the classical divisible-group theorem are credited. [Written proof](research/ProofToolsCommon/ROUND-3.md). |
 | [m846](solved/m846/README.md) — Ch. 40 Problem 3.2 (AC) | Exact ZFC criterion: every homomorphism A → T is evaluation at an element of G. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 | [m847](solved/m847/README.md) — Ch. 40 Problem 3.2 (AΩ) | Exact ZFC criterion: for each countable D≤G, every homomorphism A/B_D → T is an evaluation, where B_D annihilates D. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
+| [m848](solved/m848/README.md) — Ch. 40 Problem 3.2 (ACC) | Exact criterion: every injective sequence admits one free ultrafilter whose simultaneous character limits are evaluation at a point of G. Classical ultrafilter and Comfort–Ross inputs credited. [Written proof](research/ProofToolsCommon/ROUND-3.md). |
 | [m849](solved/m849/README.md) — Ch. 40 Problem 3.2 (AP) | Exact ZFC criterion: every homomorphism B → T on a countable subgroup B≤A is the restriction of an evaluation. Published h-embeddedness criterion credited; explicit cylinder recovery. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 | [m851](solved/m851/README.md) — Ch. 40 Problem 3.4 | Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 | [m868](solved/m868/README.md) — Ch. 40 Problem 5.9 | Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |

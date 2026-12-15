@@ -413,3 +413,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Canonical actions and completion cores (2026-12-15)
 
 [Proofs](EquivariantProfileRecovery/CANONICAL-ACTION.md). m1570 has a [registered exact characterization](../solved/m1570/README.md). m1568 has a necessary-and-sufficient criterion for precompact acting groups using the orbit-completed core in any proper compactification. m1569 has a sufficient equal-core condition; general abstract semilattice isomorphisms remain pending. m974 and m980 transfer to acting groups with locally compact completion. For m1561, Cauty's counterexamples exclude uniformly continuous retractions and pseudocompact witnesses but not arbitrary precompact witnesses. [Five scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363); only m1570 counted.
+
+### Third adaptive round
+
+[Report](ProofToolsCommon/ROUND-3.md). m1236: cancel any totally path-disconnected factor using a closed dimension-preserving countable-arc extension. m746: three dendroid classes negative by hereditary transfer, fan classes pending. m233/m236 small-cardinal cases; m215 non-Menger finite-power obstruction; m748/m749 local-connectivity gate; m20 locally Lindelöf; m630 restricted critical-orbit obstruction. m844 and m848 are complete written deductions registered separately, not partial. No new audit.

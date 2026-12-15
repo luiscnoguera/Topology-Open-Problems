@@ -1203,3 +1203,13 @@ All six are direct literature decisions, not new project proofs. The earlier thr
 ### Attribution correction — five project deductions
 
 m717–m719 and m733–m734 are reclassified as project proofs with credited inputs; [complete written deductions](research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md). The previous external-only labels for these five are superseded. m737 remains external. No new Lean audit.
+
+### Third adaptive Proof Tools round (2026-12-15)
+
+- [m844](solved/m844/README.md): Every abstract Abelian group admits a Hausdorff totally bounded group topology. Explicit cyclic-character extension and evaluation embedding; the book's Discussion 2.3(a) and the classical divisible-group theorem are credited.
+- [m848](solved/m848/README.md): Exact criterion: every injective sequence admits one free ultrafilter whose simultaneous character limits are evaluation at a point of G. Classical ultrafilter and Comfort–Ross inputs credited.
+- m1236: cancellation of totally path-disconnected product factors, via a countable arc extension preserving positive dimension bound and absolute Borel class; unrestricted factor remains pending.
+- m746: nonfinite planar obstruction transfers to semi-smooth, weakly smooth and pointwise smooth dendroids; two fan classes pending.
+- m233, m236, m215: cardinal and finite-power obstructions; m748, m749: local connectivity transfer; m20: locally Lindelöf case; m630: tent-core critical-orbit obstruction. General questions pending.
+
+[Report](research/ProofToolsCommon/ROUND-3.md) · [Full rank matrix](research/ProofToolsCommon/ROUND-3-RANK.tsv) · [Candidate pairs](research/ProofToolsCommon/ROUND-3-CANDIDATES.tsv). 138 tools, 168,084 scored pairs, 6,765 retained, 48,413 exact finite checks. Two new ledger entries as written project deductions, no new Lean audit.

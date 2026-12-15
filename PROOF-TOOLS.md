@@ -1085,12 +1085,12 @@ The extension of a scalar observer f to a Markov free group sends the translated
 
 **Proof.** Evaluation embeds a character-induced group densely in the compact dual of its discrete character group. Annihilation forms an antitone Galois connection. Recover compactness by surjectivity, omega-boundedness by quotient evaluations associated to countable subgroups, and pseudocompactness by realizing countable coordinate restrictions. Pullback of characters recovers topological group isomorphism. To test total density, extend a subgroup maximally while omitting a chosen point. Its quotient is cyclic prime-power or Prüfer; realizing those kernels recovers every separation.
 
-**How to use it.** Replace topology by evaluation and restrict the test family before decoding. No unrestricted homeomorphism or countable compactness classification is claimed.
+**How to use it.** Replace topology by evaluation and restrict the test family before decoding. No unrestricted homeomorphism classification is claimed. The m848 countable-compactness criterion uses one free ultrafilter for all characters of each injective sequence, while m844 follows by extending cyclic characters through divisible roots and Zorn's lemma.
 
 <details>
 <summary>Proofs and verification scope</summary>
 
-[Shared written proof](solved/derived/CharacterAnnihilatorRecovery/README.md) · [Six scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). Comfort–Ross, Pontryagin duality, Chasco et al. and total-density literature credited. Used in [m846](solved/m846/README.md), [m847](solved/m847/README.md), [m849](solved/m849/README.md), [m851](solved/m851/README.md), [m868](solved/m868/README.md).
+[Shared written proof](solved/derived/CharacterAnnihilatorRecovery/README.md) · [Six scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). Comfort–Ross, Pontryagin duality, Chasco et al. and total-density literature credited. Used in [m844](solved/m844/README.md), [m846](solved/m846/README.md), [m847](solved/m847/README.md), [m848](solved/m848/README.md), [m849](solved/m849/README.md), [m851](solved/m851/README.md), [m868](solved/m868/README.md). [New written proofs m844/m848](research/ProofToolsCommon/ROUND-3.md); these two deductions have no new Lean audit.
 
 </details>
 
