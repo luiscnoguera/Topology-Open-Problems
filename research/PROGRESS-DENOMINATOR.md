@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 240 |
+| Project, including credited transfers and derived answers | 245 |
 | External only (no project answer counted) | 71 |
-| Not yet classified as resolved here | 1,302
+| Not yet classified as resolved here | 1,297
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -159,3 +159,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - Chapter 64: [m1497](../solved/m1497/README.md), affirmative in ZFC on every infinite ground set (finite ground sets negative). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49426059435) checks six scale/label lemmas. m1496 and m1502 partial count results are not counted. Ledger: 238 project + 70 external-only = 308 distinct; 1,305 retained.
 
 - Chapter 56: m1301/m1310 project, m1305 external-only (Antonyan 2020). Audit 49429763261. Totals 240 project + 71 external = 311 distinct; 1302 retained.
+
+- Chapter 58: five credited binary-separator answers. Audit 49440355226. Totals 245 project + 71 external = 316 distinct; 1297 retained.

@@ -964,3 +964,13 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — Four-point threshold and block-filter rigidity
 
 [Research](research/FourPointThreshold/README.md): exact complement classification for separated metrizable uniformities and separated totally bounded ones of arbitrary character, including the four-non-isolated-point obstruction; point-symmetric extension; exact principal/ultrafilter/non-ultrafilter block-filter counts. m1501 and m1502 remain open at their original scope, and m1496 is unchanged. [Scoped audit](research/FourPointThreshold/AUDIT.md). No new marginal counted.
+
+## 2026-12-14 — Chapter 58 binary separator recovery
+
+- [m1345](solved/m1345/README.md): Affirmative: all finite weak m-C classes and w-infinity-C coincide with wid on normal spaces; binary decoding. Fedorchuk–Osipov (2008) credited.
+- [m1348](solved/m1348/README.md): Affirmative: delete the countably many closed collisions to obtain a G_delta hull, then restrict the weak refinements and normal separations.
+- [m1350](solved/m1350/README.md): Affirmative: finite-dimensional collectionwise normal spaces are weak C-spaces by binary decoding of discrete closed systems.
+- [m1367](solved/m1367/README.md): Affirmative: all weak transfinite dimensions coincide; compression preserves essential trees and is injective on each essential family. Fedorchuk–Osipov credited.
+- [m1368](solved/m1368/README.md): Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited.
+
+[Shared scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226). m1349 has its own written counterexample and is pending its separate audit.

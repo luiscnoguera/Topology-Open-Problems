@@ -111,3 +111,7 @@ Transport finite covers across small GH perturbations by closed shrinkings, pres
 ## Four extrema and bilateral selector rigidity
 
 [FourPointThreshold](FourPointThreshold/README.md): finite-cover separation forces finite height and finite preorder classes; extremal classes require four non-isolated points. Separated vanishing-pair sequences yield bounded color paths and optional incidence rectangles. Ultrafilter-selected disjoint blocks force unique bilateral contacts and principal-equivalence recovery. [Audit](FourPointThreshold/AUDIT.md).
+
+## Binary separator and collision hull
+
+Encode a disjoint finite or discrete closed system by its union and the complement of its disjoint open neighborhoods. Decode from a pair of disjoint opens without losing the union. For ordinal rank, repeated binary labels are excluded on essential families using two omitted Urysohn levels. Delete countably many closure collisions to lift arbitrary subspaces into G_delta hulls. [Proof and audit](../solved/derived/BinarySeparatorRecovery/README.md).

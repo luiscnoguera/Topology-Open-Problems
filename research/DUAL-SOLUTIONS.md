@@ -124,3 +124,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 [m1229](../solved/m1229/README.md): classical F_sigma heredity credited to Howard–Keremedis–Rubin–Rubin, Theorem 3; project writes the function-space application, not a priority claim.
 
 [m1310](../solved/m1310/README.md): explicit written tree reduction for every n≥1; Pol–Pol (2018) and Debs–Saint Raymond credited for earlier non-Borel examples. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261) checks auxiliary metric bounds, not descriptive-set theory.
+
+- m1345, m1367, m1368: Fedorchuk–Osipov (2008), credited; project reconstructs via binary separators and essential-tree rank preservation. [Shared written proof](../solved/derived/BinarySeparatorRecovery/README.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226).

@@ -175,3 +175,7 @@ De Jager–Künzi (2006, 2007, 2011): complementary quasi-uniformities, resolvab
 ## Four-point threshold and block filters
 
 Pelant–Reiterman (1981), *Complements in the lattice of uniformities*, [DML](https://dml.cz/handle/10338.dmlcz/106085), established a related countable/separable metric classification in the lattice of symmetric uniformities. De Jager–Künzi (2007), *Infima and complements in the lattice of quasi-uniformities*, Example 9, established noncomplementability of a convergent sequence. [Project continuation](research/FourPointThreshold/README.md) gives written four-extrema, block-sequence and selector-rigidity arguments in the quasi-uniform lattice. No historical priority claim.
+
+### Binary separator recovery
+
+V. V. Fedorchuk and E. V. Osipov, Certain classes of weakly infinite-dimensional spaces and topological games, Topology Appl. 156 (2008), 61–69, [DOI](https://doi.org/10.1016/j.topol.2007.11.007), credited for equality of the weak classes and dimensions (m1345/m1367/m1368). Normal separation, Urysohn's lemma and the standard binary characterization of covering dimension are classical inputs. TBE-OP-4712 provides a related finite-family formalization. [Reconstruction](solved/derived/BinarySeparatorRecovery/README.md).
