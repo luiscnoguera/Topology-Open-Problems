@@ -85,6 +85,19 @@ Run `python render_selection_46.py m371` to reproduce these episodes.
 
 Run `python render_dendrite_series.py m691` to reproduce these episodes.
 
+- [m709, Finite contraction stacks](m709-visual-proof.mp4)
+- [m716, Connected samples and hereditary contraction](m716-visual-proof.mp4)
+- [m721, Kelley approximation by perturbed arcs](m721-visual-proof.mp4)
+- [m722, Fixed singleton columns in a deformation](m722-visual-proof.mp4)
+- [m723, One-layer hyperspace retraction](m723-visual-proof.mp4)
+- [m725, An unordered-pair clique for means](m725-visual-proof.mp4)
+- [m726, Unrestricted mean colors on a dendroid](m726-visual-proof.mp4)
+- [m732, Smooth dendroid means by cliques](m732-visual-proof.mp4)
+- [m735, Internal selections on dendroids](m735-visual-proof.mp4)
+- [m736, Internal selections on fans](m736-visual-proof.mp4)
+
+Run `python render_dendroid_66.py m709` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
