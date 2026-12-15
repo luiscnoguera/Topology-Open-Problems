@@ -1,5 +1,9 @@
 # P30 — Lindelöf Aronszajn line without a Souslin subline
 
+**Visual proof**
+
+- [m29 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m29-visual-proof.mp4)
+
 **Answer: affirmative in ZFC — project chain-fibre obstruction proof using published existence ingredients.** The obstruction argument below has been formally checked; the published construction is not separately formalized.
 
 Original question: Bennett–Lutzer, *Open Problems in Topology II* (2007), Q20 (first), printed p. 6, marginal number 30. [Publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf).

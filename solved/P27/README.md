@@ -1,5 +1,9 @@
 # P27 — Lindelöf GO-spaces with a small diagonal and p-embedding
 
+**Visual proof**
+
+- [m26 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m26-visual-proof.mp4)
+
 **Status:** affirmative written reduction in ZFC; central new bridge machine-verified; final metrization uses two classical published results, not formalized here. Independent review pending.
 
 ## Original question

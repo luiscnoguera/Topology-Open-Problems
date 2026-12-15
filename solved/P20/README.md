@@ -1,5 +1,9 @@
 # P20 — affirmative ZFC answer by Bernstein integer fibers
 
+**Visual proof**
+
+- [m19 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m19-visual-proof.mp4)
+
 Status: complete project reconstruction using published ingredients; integrated Lean theorem verified. Original question: Bennett–Lutzer, chapter 1 Q12, printed number 20 in *Open Problems in Topology II* (2007). [Author draft Q12](https://www.math.wm.edu/~lutzer/drafts/OPITIIpaper.pdf) has different marginal numbering. The question asks for a nonmetrizable Lindelöf LOTS with a countable open rectangular cover of the off-diagonal.
 
 ## Proof

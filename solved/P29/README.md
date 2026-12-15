@@ -1,5 +1,9 @@
 # P29 — Characterization by countably many boundary exceptions
 
+**Visual proof**
+
+- [m28 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m28-visual-proof.mp4)
+
 ## Status and original scope
 
 Complete integrated Lean characterization for nonempty subsets of the real line, including both directions and genuine well-founded ordered trees. Independent review are not established.

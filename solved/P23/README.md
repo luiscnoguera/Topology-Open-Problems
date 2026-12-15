@@ -1,5 +1,9 @@
 # P23 — Ranked split-interval Scott domain for the irrational Sorgenfrey line
 
+**Visual proof**
+
+- [m22 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m22-visual-proof.mp4)
+
 ## Original question, status and prior art
 
 H. Bennett and D. Lutzer, *Selected ordered space problems*, in E. Pearl (ed.), *Open Problems in Topology II*, Elsevier 2007, printed p.5, Question 14, marginal 23. The [printed edition](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=18) page image was checked (PDF index 17). The question is whether the irrationals with the subspace topology of the Sorgenfrey line are Scott-domain representable. The draft numbering differs; use 23, not 22 or 1022.

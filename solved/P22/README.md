@@ -1,5 +1,9 @@
 # P22 — Souslin spaces hereditarily paracompact off the diagonal
 
+**Visual proof**
+
+- [m21 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m21-visual-proof.mp4)
+
 ## Final Lean verification
 
 [`P22_book`](../../research/lean-completion/P22Book.lean#L259) verifies the final equivalence. Lean proves hereditary paracompactness of the square; the ordered branch-space model and the tree/Souslin-hypothesis equivalence remain explicit mathematical parameters. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857).

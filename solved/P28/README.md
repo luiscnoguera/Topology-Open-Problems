@@ -1,5 +1,9 @@
 # P28 · Branch representations by monotone real quotients
 
+**Visual proof**
+
+- [m27 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m27-visual-proof.mp4)
+
 Luis Noguera · Chapter 1, Question 19, first part · ZFC
 
 [Printed p. 6, P28](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=19) · [Draft m27](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=16). Bennett and Lutzer ask which real suborders A are the lexicographic order of all maximal branches of a tree in which no node order contains a copy of A. A node is a class of elements with identical strict predecessors, including the root class. See [Funk and Lutzer, Branch Space Representations of Lines](https://www.math.wm.edu/~lutzer/drafts/BranchSpaces.pdf), §§1–2, 4. Their Lemma 2.2 treats countable node orders. P28 allows uncountable ones.

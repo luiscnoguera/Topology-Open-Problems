@@ -1,5 +1,9 @@
 # P24 · A split ladder counterexample to the base of countable order implication
 
+**Visual proof**
+
+- [m23 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m23-visual-proof.mp4)
+
 Luis Noguera · Negative in ZFC · Bennett–Lutzer, Chapter 1, Question 15 (R. Buzyakova), [printed P24, p. 5](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=18), [draft m23](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15).
 
 **Theorem.** There is a countably compact noncompact GO-space all of whose compact subsets are metrizable Gδ sets and which has no base of countable order (BCO).

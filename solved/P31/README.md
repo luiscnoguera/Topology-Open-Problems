@@ -1,5 +1,9 @@
 # Problem 31 — affirmative implication
 
+**Visual proof**
+
+- [m30 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/56cdb5471b65d49c844885f74138968b841286fa/media/proof-series/m30-visual-proof.mp4)
+
 **Status:** project-developed proof of the stated implication, with verified Lean structural theorem and written crosswalk to the original tree terminology. Independent review are not established.
 
 ## Original question
