@@ -31,29 +31,29 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m9 | Project | [P10](../solved/P10/README.md) · [Method](../PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces) |
 | m10 | Project | [P11](../solved/P11/README.md) · [Method](../PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces) |
 | m11 | Project | [P12](../solved/P12/README.md) · [Method](../PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces) |
-| m12 | Literature only | [P13](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m12 | Literature only | [P13](../solved/P13/README.md) |
 | m13 | Project | [P14](../solved/P14/README.md) · [Method](../PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces) |
-| m14 | Literature only | [P15](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m15 | Literature only | [P16](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m16 | Literature only | [P17](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m17 | Project | [P18](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
-| m18 | Project | [P19](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
-| m19 | Project | [P20](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
+| m14 | Literature only | [P15](../solved/P15/README.md) |
+| m15 | Literature only | [P16](../solved/P16/README.md) |
+| m16 | Literature only | [P17](../solved/P17/README.md) |
+| m17 | Project | [P18](../solved/P18/README.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
+| m18 | Project | [P19](../solved/P19/README.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
+| m19 | Project | [P20](../solved/P20/README.md) · [Method](../PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts) |
 | m20 | No closure recorded | [Ch. 1, PDF p. 15](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15) |
 | m21 | Project | [P22](../solved/P22/README.md) |
-| m22 | Project | [P23](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m22 | Project | [P23](../solved/P23/README.md) |
 | m23 | Project | [P24](../solved/P24/README.md) |
 | m24 | No closure recorded | [Ch. 1, PDF p. 15](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=15) |
-| m25 | Project | [P26](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m26 | Project | [P27](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m25 | Project | [P26](../solved/P26/README.md) |
+| m26 | Project | [P27](../solved/P27/README.md) |
 | m27 | Project | [P28](../solved/P28/README.md) |
-| m28 | Project | [P29](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m28 | Project | [P29](../solved/P29/README.md) |
 | m29 | Project | [P30](../solved/P30/README.md) |
-| m30 | Project | [P31](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m31 | Literature only | [P32](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m30 | Project | [P31](../solved/P31/README.md) |
+| m31 | Literature only | [P32](../solved/P32/README.md) |
 | m32 | No closure recorded | [Ch. 2, PDF p. 19](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19) |
 | m33 | No closure recorded | [Ch. 2, PDF p. 19](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=19) |
-| m34 | Project | [P35](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m34 | Project | [P35](../solved/P35/README.md) |
 | m35 | No closure recorded | [Ch. 2, PDF p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=20) |
 | m36 | No closure recorded | [Ch. 2, PDF p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=20) |
 | m37 | No closure recorded | [Ch. 2, PDF p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=20) |
@@ -67,22 +67,22 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m45 | No closure recorded | [Ch. 2, PDF p. 21](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=21) |
 | m46 | No closure recorded | [Ch. 2, PDF p. 21](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=21) |
 | m47 | No closure recorded | [Ch. 2, PDF p. 22](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=22) |
-| m48 | Project | [P49](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m48 | Project | [P49](../solved/P49/README.md) |
 | m49 | No closure recorded | [Ch. 2, PDF p. 22](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=22) |
 | m50 | No closure recorded | [Ch. 2, PDF p. 22](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=22) |
-| m51 | Literature only | [P52](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m52 | Project | [P53](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m51 | Literature only | [P52](../solved/P52/README.md) |
+| m52 | Project | [P53](../solved/P53/README.md) |
 | m53 | Project | [P54](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857) |
 | m54 | Project | [P55](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857) |
-| m55 | Project | [P56](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m56 | Project | [P57](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m55 | Project | [P56](../solved/P56/README.md) |
+| m56 | Project | [P57](../solved/P57/README.md) |
 | m57 | Project | [P58](../solved/P58-P59/README.md) |
 | m58 | Project | [P59](../solved/P58-P59/README.md) |
 | m59 | Project | [m59](../solved/m59/README.md) · [Method](../PROOF-TOOLS.md#building-an-isolated-point-extension-from-an-omission-ideal) |
 | m60 | Project | [m60](../solved/m60/README.md) · [Method](../PROOF-TOOLS.md#building-an-isolated-point-extension-from-an-omission-ideal) |
 | m61 | Project | [P62](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137063523/job/151153168129) |
 | m62 | Project | [P63](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137063523/job/151153168129) |
-| m63 | Literature only | [P64](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m63 | Literature only | [P64](../solved/P64/README.md) |
 | m64 | Project | [P65](../solved/P65-P67/README.md) |
 | m65 | Project | [P66](../solved/P65-P67/README.md) |
 | m66 | Project | [P67](../solved/P65-P67/README.md) |
@@ -90,8 +90,8 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m68 | No closure recorded | [Ch. 3, PDF p. 29](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=29) |
 | m69 | Project | [P70](../solved/P70/README.md) |
 | m70 | Project | [P71](../solved/P71/README.md) · [Method](../PROOF-TOOLS.md#building-an-isolated-point-extension-from-an-omission-ideal) |
-| m71 | Project | [P72](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m72 | Project | [P73](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m71 | Project | [P72](../solved/P72-P73/README.md#failure-of-the-two-requested-properties) |
+| m72 | Project | [P73](../solved/P72-P73/README.md#failure-of-the-two-requested-properties) |
 | m73 | Project | [P74](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/solved/P74/README.md) |
 | m74 | Literature only | [P75](https://doi.org/10.1016/j.topol.2011.05.035) |
 | m75 | Project | [P76](https://github.com/luiscnoguera/Topology-Open-Problems/blob/091c8fd6bc1e63388e3fa119331e28ae7f1866a5/research/P76MetricPaths/MaskConvergence.lean#L355) |
@@ -100,8 +100,8 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m78 | Project | [P79](../solved/P79/README.md) |
 | m79 | Project | [P80](../solved/P80/README.md) |
 | m80 | Project | [P81](../solved/P81/README.md) |
-| m81 | Project | [P82](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m82 | Project | [P83](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m81 | Project | [P82](../solved/P82-P83/P82-ESSENTIAL.md) |
+| m82 | Project | [P83](../solved/P82-P83/P83-COLUMNS.md) |
 | m83 | No closure recorded | [Ch. 4, PDF p. 35](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=35) |
 | m84 | No closure recorded | [Ch. 4, PDF p. 35](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=35) |
 | m85 | No closure recorded | [Ch. 4, PDF p. 36](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=36) |
@@ -1009,7 +1009,7 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m967 | No closure recorded | [Ch. 43, PDF p. 433](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=433) |
 | m968 | No closure recorded | [Ch. 43, PDF p. 434](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=434) |
 | m969 | Literature only | [m969](../solved/m969/README.md) |
-| m970 | Literature only | [P995](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m970 | Literature only | [P995](../solved/P995/README.md) |
 | m971 | No closure recorded | [Ch. 43, PDF p. 435](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=435) |
 | m972 | Project | [m972](../solved/m972/README.md) · [Method](../PROOF-TOOLS.md#recovering-atomic-supports-and-separating-tail-patterns) |
 | m973 | No closure recorded | [Ch. 43, PDF p. 436](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=436) |
@@ -1443,9 +1443,9 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 | m1391 | No closure recorded | [Ch. 59, PDF p. 657](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=657) |
 | m1392 | No closure recorded | [Ch. 59, PDF p. 657](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=657) |
 | m1393 | No closure recorded | [Ch. 60, PDF p. 662](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=662) |
-| m1394 | Literature only | [P1002](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m1394 | Literature only | [P1002](../solved/P1002/README.md) |
 | m1395 | Project | [P1003](../solved/P1003/README.md) · [Method](../PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage) |
-| m1396 | Project | [P1004](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) · [Method](../PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage) |
+| m1396 | Project | [P1004](../solved/P1004/README.md) · [Method](../PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage) |
 | m1397 | No closure recorded | [Ch. 60, PDF p. 662](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=662) |
 | m1398 | Project | [P1006](../solved/P1006/README.md) · [Method](../PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage) |
 | m1399 | Project | [P1007](../solved/P1007/README.md) · [Method](../PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage) |
@@ -1455,16 +1455,16 @@ The identifiers are numbered draft marginals. “No closure recorded” does not
 
 | Marginal | Recorded status | Answer or book location |
 |---|---|---|
-| m1401 | Literature only | [P1009](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m1401 | Literature only | [P1009](../solved/P1009/README.md) |
 | m1402 | No closure recorded | [Ch. 60, PDF p. 664](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=664) |
-| m1403 | Project | [P1011](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m1404 | Project | [P1011](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m1405 | Project | [P1011](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
-| m1406 | Project | [P1011](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) |
+| m1403 | Project | [P1011](../solved/P1011/README.md) |
+| m1404 | Project | [P1011](../solved/P1011/P1011b.md) |
+| m1405 | Project | [P1011](../solved/P1011/P1011c-hereditary.md) |
+| m1406 | Project | [P1011](../solved/P1011/P1011d.md) |
 | m1407 | Project | [m1407](../solved/m1407/README.md) |
 | m1408 | No closure recorded | [Ch. 60, PDF p. 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665) |
 | m1409 | No closure recorded | [Ch. 60, PDF p. 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665) |
-| m1410 | Project | [P1012](https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md) · [Method](../PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
+| m1410 | Project | [P1012](../solved/P1012/README.md) · [Method](../PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
 | m1411 | Project | [m1411](../solved/m1411/README.md) · [Method](../PROOF-TOOLS.md#excluding-compact-witnesses-by-closing-discrete-subsets) |
 | m1412 | No closure recorded | [Ch. 60, PDF p. 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665) |
 | m1413 | No closure recorded | [Ch. 60, PDF p. 665](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=665) |

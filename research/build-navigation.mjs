@@ -8,7 +8,13 @@ const project=[...ledger.values()].filter(row=>row[1]==="project");
 const external=[...ledger.values()].filter(row=>row[1]==="external");
 if(project.length+external.length!==ledger.size)throw new Error("Unexpected source classification");
 const display=s=>s.replace(/\|/g,"\\|");
-const href=(row,base)=>row[3].startsWith("../")?base+row[3].slice(3):row[3];
+// Prefer direct proof/citation pages over the archived counting crosswalk.
+const href=(row,base)=>{
+ const source=row[3];
+ const link=/\/research\/PROGRESS-DENOMINATOR\.md(?:#.*)?$/.test(source)
+     ? files.answerLinks[row[0]] ?? source : source;
+ return link.startsWith("../")?base+link.slice(3):link;
+};
 const method=new Map(),byPath=new Map();
 let head=null;
 for(const line of files.ours.split("\n")){
@@ -54,6 +60,7 @@ const out = build({
   ledger: read("research/progress-resolutions.tsv"),
   pending: read("research/pending-inventory/remaining.tsv"),
   ours: read("solved/ours/README.md"),
+  answerLinks: JSON.parse(read("research/navigation-answer-links.json")),
 });
 for (const [path, data] of Object.entries(out.outputs)) {
   if (process.argv.includes("--check")) {
