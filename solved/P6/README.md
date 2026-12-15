@@ -1,5 +1,9 @@
 # P6 · Real cleavability of generalized ordered spaces
 
+**Visual proof**
+
+- [m5 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m5-visual-proof.mp4)
+
 Luis Noguera · ZFC · Chapter 1, Question 5 · [printed P6](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=17) · [draft m5](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=14)
 
 **Theorem.** A GO-space X is cleavable over the real line if and only if it is cleavable over separable metric spaces and has at most countably many nonsingleton connected components. There is no bound on the cardinality of X or its family of singleton components.
