@@ -1,5 +1,7 @@
 import Mathlib
 
+open Set Filter
+
 namespace FourPointThreshold
 
 def IsMin {Q : Type*} [PartialOrder Q] (a : Q) : Prop :=
@@ -93,5 +95,41 @@ theorem two_choices {X : Type*} (R : X → X → Prop)
 #print axioms four_extrema
 #print axioms at_most_one_near
 #print axioms two_choices
+
+/-- Separation forces the two bilateral contacts in the same block to coincide. -/
+theorem contact_unique {X : Type*} (T R : X → X → Prop) (B : Set X)
+    (hcomp : ∀ x y z, T x y → T y z → R x z)
+    (hsep : ∀ a ∈ B, ∀ b ∈ B, R a b → a = b)
+    {a b t : X} (ha : a ∈ B) (hb : b ∈ B)
+    (hin : T a t) (hout : T t b) : a = b :=
+  hsep a ha b hb (hcomp a t b hin hout)
+
+/-- A sufficiently small entourage identifies the eventual selectors. -/
+theorem selector_separation {X I : Type*} (F : Filter I)
+    (B : I → Set X) (g : X → I → X) (T R : X → X → Prop)
+    (hmem : ∀ t i, g t i ∈ B i)
+    (hnear : ∀ t, ∀ᶠ i in F, T (g t i) t ∧ T t (g t i))
+    (hsep : ∀ᶠ i in F, ∀ a ∈ B i, ∀ b ∈ B i, R a b → a = b)
+    (hcomp : ∀ a t u b, T a t → T t u → T u b → R a b)
+    {t u : X} (htu : T t u) :
+    ∀ᶠ i in F, g t i = g u i := by
+  filter_upwards [hnear t, hnear u, hsep] with i ht hu hs
+  exact hs _ (hmem t i) _ (hmem u i) (hcomp _ _ _ _ ht.1 htu hu.2)
+
+/-- Equal eventual selectors recover every entourage with a two-step root. -/
+theorem selector_recovery {X I : Type*} (F : Filter I) [NeBot F]
+    (g : X → I → X) (T R : X → X → Prop)
+    (hnear : ∀ t, ∀ᶠ i in F, T (g t i) t ∧ T t (g t i))
+    (hcomp : ∀ x y z, T x y → T y z → R x z)
+    {t u : X} (heq : ∀ᶠ i in F, g t i = g u i) : R t u := by
+  have hh : ∀ᶠ i in F, R t u := by
+    filter_upwards [hnear t, hnear u, heq] with i ht hu he
+    exact hcomp _ _ _ ht.2 (by simpa only [he] using hu.1)
+  obtain ⟨i, hi⟩ := hh.exists
+  exact hi
+
+#print axioms contact_unique
+#print axioms selector_separation
+#print axioms selector_recovery
 
 end FourPointThreshold
