@@ -1,5 +1,9 @@
 # P4 · A coloring criterion for cleavability over separable metric spaces
 
+**Visual proof**
+
+- [m3 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m3-visual-proof.mp4)
+
 Luis Noguera · ZFC · Bennett–Lutzer, Chapter 1 [printed Q3, P4](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=17) · [draft m3](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=14)
 
 **Theorem.** A GO-space is cleavable over separable metric spaces exactly when it passes the following two order tests. There is no bound on cardinality, density or cellularity.
