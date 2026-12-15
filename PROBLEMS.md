@@ -1147,3 +1147,12 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - [m1558](solved/m1558/README.md): Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths.
 
 [Shared manuscript](research/EquivariantProfileRecovery/MALTSEV-PARITY.md); [nine scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); 50,000 seeded finite checks on a ternary tree. m1559: the countable one-nonisolated-point clause is proved for all odd lengths; remaining clauses pending. m1553, m1554 and general m980 remain pending. Five distinct marginals counted.
+
+### 2026-12-15 — Elementary difference rule tree
+
+- [m1551](solved/m1551/README.md): the separate numbered Moscow formulation of Malykhin's problem, already proved via m420/m421. Independent relative to consistency of ZFC; one additional numbered locator, no independent new theorem.
+- m980: finite-degree equivariant Magnus detection under point-separating jointly continuous locally convex linear representations; general automorphic action remains pending.
+- m1562: exact finite-configuration characterization of Abelian and Boolean retracts, with a local pair-budget condition and compact simplification. Registered as a written characterization with scoped kernel audit.
+- m1568–m1569: closed invariant equivalence saturation and common maximal compactification criteria; no unrestricted classification claimed. m1553 and m1559 receive partial transfers.
+
+[Updated possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md); [proofs](research/EquivariantProfileRecovery/DIFFERENCE-RULES.md); [new scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683). 117,186 reduced words and 7,380 signed/Boolean insertion cases tested exactly.

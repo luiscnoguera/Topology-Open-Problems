@@ -151,6 +151,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|---|
 | [m420 (Malykhin)](../C23-MALYKHIN/README.md) | Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. | [Shared m421 kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875); written construction and credited forcing theorem. |
 | [m421](../m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. | [Lean core](../m421/Blocks.lean) |
+| [m1551](../m1551/README.md) | Independent relative to consistency of ZFC: the existential countable Malykhin formulation is answered by the existing m420/m421 proof and Hrušák–Ramos-García's opposite consistency model. Cross-reference, not a new mathematical theorem. | [Existing shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875); same theorem as m420. |
 
 ### [Pasting lifts along the turning points of a fold](../../PROOF-TOOLS.md#pasting-lifts-along-the-turning-points-of-a-fold)
 
@@ -503,6 +504,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1556](../m1556/README.md) | Affirmative in ZFC for all three clauses: translation recovers a subgroup from an M-closed set; the parity retraction transfers M-retrality to ordinary retrality. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
 | [m1557](../m1557/README.md) | Affirmative in ZFC: discrete branch-cut homomorphisms control the canonical retraction at arbitrary word lengths; also follows from m1558 and the classical Boolean retraction. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
 | [m1558](../m1558/README.md) | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. | [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880); complete written proof. |
+| [m1562](../m1562/README.md) | Necessary-and-sufficient finite-configuration characterization of Abelian and Boolean retracts using symmetry, cancellation and local pair budgets. For compact spaces the budget is replaced by continuity at each finite arity. | [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683); written topological characterization. |
 
 ### Tools with one indexed application
 

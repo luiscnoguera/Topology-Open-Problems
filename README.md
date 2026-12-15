@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 289 project resolutions, 95 external-only decisions, and 1,229 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 291 project resolutions, 95 external-only decisions, and 1,227 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -167,6 +167,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|
 | [m420](solved/C23-MALYKHIN/README.md) — Ch. 23 Problem 1 (Malykhin) | Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875). |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
+| [m1551](solved/m1551/README.md) — Ch. 66 Q1.24 | Independent relative to consistency of ZFC: the existential countable Malykhin formulation is answered by the existing m420/m421 proof and Hrušák–Ramos-García's opposite consistency model. Cross-reference, not a new mathematical theorem. [Existing scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875). |
 
 ### [Pasting lifts along the turning points of a fold](PROOF-TOOLS.md#pasting-lifts-along-the-turning-points-of-a-fold)
 
@@ -519,6 +520,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1556](solved/m1556/README.md) — Ch. 66 Q2.7 | Affirmative in ZFC for all three clauses: translation recovers a subgroup from an M-closed set; the parity retraction transfers M-retrality to ordinary retrality. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
 | [m1557](solved/m1557/README.md) — Ch. 66 Q2.8 | Affirmative in ZFC: discrete branch-cut homomorphisms control the canonical retraction at arbitrary word lengths; also follows from m1558 and the classical Boolean retraction. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
 | [m1558](solved/m1558/README.md) — Ch. 66 Q2.9 | Affirmative for every n in ZFC: prefix-suffix parity cancellation and a finite ordered quotient of the selected branch establish equality of the two specified retractions at all odd lengths. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). |
+| [m1562](solved/m1562/README.md) — Ch. 66 Q2.14 | Necessary-and-sufficient finite-configuration characterization of Abelian and Boolean retracts using symmetry, cancellation and local pair budgets. For compact spaces the budget is replaced by continuity at each finite arity. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683). |
 
 ### Tools with one indexed application
 
@@ -749,5 +751,5 @@ The remaining questions are not necessarily open: their status still needs revie
 ## Research index
 
 - [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
-- [Proof Tools We Found](PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).
+- [Proof Tools We Found](PROOF-TOOLS.md) · [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).
 - [Research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14): historical research notes, experiments, datasets, and regression tests.

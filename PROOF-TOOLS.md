@@ -4,6 +4,8 @@ While working through the questions in *Open Problems in Topology II*, we found 
 
 This edition records **134 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
+[Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
+
 ## Index
 
 **Function spaces, convergence and lifting**
@@ -1831,11 +1833,11 @@ The extension of a scalar observer f to a Markov free group sends the translated
 
 ### Coding selections by disjoint finite Boolean blocks
 
-**Used in the solution index:** [m420](solved/C23-MALYKHIN/README.md), [m421](solved/m421/README.md).
+**Used in the solution index:** [m420](solved/C23-MALYKHIN/README.md), [m421](solved/m421/README.md), [m1551](solved/m1551/README.md) (cross-reference to the same independence result).
 
 **Proof.** Schedule the countable-stage requirements and choose blocks outside all previously used finite coordinates. Boolean sums of finitely many block choices have a largest active block, so the corresponding selection test can be enforced when that block is introduced. The countable group and its topology are checked by the full construction.
 
-**How to use it.** Use to transfer the same CH example between m420 and m421. The consistent opposite direction is a separate published input.
+**How to use it.** Use to transfer the same CH example between m420 and m421; m1551 is another numbered formulation of the Malykhin question. The consistent opposite direction is a separate published input.
 
 <details>
 <summary>Full proofs, examples and verification scope</summary>
@@ -2146,6 +2148,8 @@ The scalar difference of [m979](solved/m979/README.md) becomes a metric calibrat
 
 ## Recovering free-group retractions by pair cancellation and parity
 
-**Used in the solution index:** [m1552](solved/m1552/README.md), [m1555](solved/m1555/README.md), [m1556](solved/m1556/README.md), [m1557](solved/m1557/README.md), [m1558](solved/m1558/README.md).
+**Used in the solution index:** [m1552](solved/m1552/README.md), [m1555](solved/m1555/README.md), [m1556](solved/m1556/README.md), [m1557](solved/m1557/README.md), [m1558](solved/m1558/README.md), [m1562](solved/m1562/README.md).
 
 The two-letter difference xy⁻¹ becomes the ternary operation xy⁻¹z when no identity is distinguished. Five-letter associativity recovers a group from a Mal'tsev homomorphic retraction. A single parity bit, implemented by generator inversion in a semidirect product, gives continuity of the alternating-sign map on arbitrary words. For the ordered Boolean selector, every proper odd prefix and suffix contributes twice to the recursive formula; restricting to the least odd label makes the remaining parity exactly that of the original word. Compress an arbitrary finite branch tree along its selected path into an ordered alphabet to transfer the identity to every non-Archimedean space and all word lengths. The same ordered lemma settles the one-nonisolated-point clause of m1559, not the other clauses. [Shared written proof and attribution](research/EquivariantProfileRecovery/MALTSEV-PARITY.md); [nine scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49589193880). Classical heap reconstruction, Markov's universal property, and Gartside–Reznichenko–Sipacheva's Boolean selector and canonical recursion are credited.
+
+**Rule expansion.** [Elementary differences and the possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md) distinguish exact cancellation, scalar loss of commutators, locally convex tensor recovery (restricted m980), and coherent finite configurations with local pair budgets (m1562). Closed invariant equivalence saturation gives restricted criteria for m1568–m1569. These are extensions of the existing tool families rather than additional tool groups. [Written proofs](research/EquivariantProfileRecovery/DIFFERENCE-RULES.md); [kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49592476683) passed.
