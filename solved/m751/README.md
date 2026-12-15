@@ -1,5 +1,10 @@
 # m751 · Chapter 36, Problem 3.6
 
+**Visual proof**
+
+- [m751: Three orbits of a compactified ray](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m751-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 350](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=350) · project proof.
 
 **Three orbits for a ray compactification iff the remainder is nondegenerate and passes marked matching.**
