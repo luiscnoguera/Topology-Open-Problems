@@ -16,9 +16,9 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 
 Each group names the proof step used in those solutions. Follow its heading for the argument, hypotheses and reuse examples. When a proof uses more than one tool, it is listed once under a main step. Case-specific arguments have their own proof links. This organization does not change the marginal count.
 
-[Read the full tool catalog](research/PROOF-TOOLS.md) · [Solution index with verification links](solved/ours/README.md)
+[Read the full tool catalog](PROOF-TOOLS.md) · [Solution index with verification links](solved/ours/README.md)
 
-### [Separating opposite colors by countable labels and open sides](research/PROOF-TOOLS.md#separating-opposite-colors-by-countable-labels-and-open-sides)
+### [Separating opposite colors by countable labels and open sides](PROOF-TOOLS.md#separating-opposite-colors-by-countable-labels-and-open-sides)
 
 | Problem | Result |
 |---|---|
@@ -26,7 +26,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P5](solved/P5/README.md) | Order characterization of divisibility by open sets by one-sided convergence. |
 | [P6](solved/P6/README.md) | Real cleavability iff separable metric cleavability and countably many nondegenerate components (at most). |
 
-### [Transferring monotone covering properties to ordered subspaces](research/PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces)
+### [Transferring monotone covering properties to ordered subspaces](PROOF-TOOLS.md#transferring-monotone-covering-properties-to-ordered-subspaces)
 
 | Problem | Result |
 |---|---|
@@ -35,7 +35,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P12](solved/P12/README.md) | Conditional in ZFC: complete a Souslin line to a compact LOTS, then transfer hereditary Lindelöfness and first countability to apply Gruenhage’s theorem on every subspace. |
 | [P14](solved/P14/README.md) | Affirmative in ZFC: recover hereditary Lindelöfness and first countability of every subspace, then apply Gruenhage’s theorem. |
 
-### [Detecting the off-diagonal with countable cuts](research/PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts)
+### [Detecting the off-diagonal with countable cuts](PROOF-TOOLS.md#detecting-the-off-diagonal-with-countable-cuts)
 
 | Problem | Result |
 |---|---|
@@ -43,7 +43,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P19](solved/P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal |
 | [P20](solved/P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results |
 
-### [Closure steps and counterexamples to admissibility](research/PROOF-TOOLS.md#closure-steps-and-counterexamples-to-admissibility)
+### [Closure steps and counterexamples to admissibility](PROOF-TOOLS.md#closure-steps-and-counterexamples-to-admissibility)
 
 | Problem | Result |
 |---|---|
@@ -55,7 +55,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P58 — classes closed under greatest splitting](solved/P58-P59/README.md) | Exact description by class intervals with a hitting condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 | [P59 — class membership and admissibility](solved/P58-P59/README.md) | Exact description by class intervals with an evaluation condition. [Proof in Lean](solved/P58-P59/ClassRecovery.lean). |
 
-### [Building an isolated-point extension from an omission ideal](research/PROOF-TOOLS.md#building-an-isolated-point-extension-from-an-omission-ideal)
+### [Building an isolated-point extension from an omission ideal](PROOF-TOOLS.md#building-an-isolated-point-extension-from-an-omission-ideal)
 
 | Problem | Result |
 |---|---|
@@ -66,7 +66,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P73](solved/P72-P73/README.md#failure-of-the-two-requested-properties) — q-spaces | Affirmative in ZFC: the same real-harmonic fan is not a q-space. |
 | [P83](solved/P82-P83/P83-COLUMNS.md) — point-countable cs*-networks | Negative in ZFC: a Fréchet column space without the uncountable fan. |
 
-### [Testing function-space topologies on two values and finite patches](research/PROOF-TOOLS.md#testing-function-space-topologies-on-two-values-and-finite-patches)
+### [Testing function-space topologies on two values and finite patches](PROOF-TOOLS.md#testing-function-space-topologies-on-two-values-and-finite-patches)
 
 | Problem | Result |
 |---|---|
@@ -74,14 +74,14 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P74 — harmonicity and consonance](solved/P74/README.md) | Z-harmonicity implies consonance for every domain exactly when Z contains a Sierpiński subspace. One domain witnesses every failure. [`classification`](solved/P74/Classification.lean#L12). |
 | [P76 — consonance](solved/P76/README.md) | For a domain with a clopen basis, every nonindiscrete target detects consonance. A separate sufficient criterion uses sequential convergence of clopen masks. [`sequential_consonant`](solved/P76/MaskConvergence.lean#L355) |
 
-### [Comparing fixed-target tests with local compactness conditions](research/PROOF-TOOLS.md#comparing-fixed-target-tests-with-local-compactness-conditions)
+### [Comparing fixed-target tests with local compactness conditions](PROOF-TOOLS.md#comparing-fixed-target-tests-with-local-compactness-conditions)
 
 | Problem | Result |
 |---|---|
 | [P77 — concordance](solved/P77-P78/README.md) | For a Z-concordant domain, concordance is equivalent to corecompactness. [`P77_assuming`](solved/P77-P78/Domain.lean#L520). |
 | [P78 — harmonicity](solved/P77-P78/README.md) | For a Z-harmonic domain, harmonicity is equivalent to having a basis of compact neighborhoods at every point. [`P78_assuming`](solved/P77-P78/Domain.lean#L524). |
 
-### [Recovering one presentation from return patches and colored rectangles](research/PROOF-TOOLS.md#recovering-one-presentation-from-return-patches-and-colored-rectangles)
+### [Recovering one presentation from return patches and colored rectangles](PROOF-TOOLS.md#recovering-one-presentation-from-return-patches-and-colored-rectangles)
 
 | Problem | Result |
 |---|---|
@@ -89,7 +89,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P80 — real consonance](solved/P80/README.md) | Full-scope characterization by return-patch maps. [Proof in Lean](solved/P80/P80ReturnPatches.lean). |
 | [P81 — real concordance](solved/P81/README.md) | Exact characterization for arbitrary spaces by maps from regular locally compact sources, using finite colors and cover-tree certificates. [`P81_cover_book`](solved/P81/P81CoverBook.lean#L162). |
 
-### [Reindexing coarse covers with one scale budget per stage](research/PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage)
+### [Reindexing coarse covers with one scale budget per stage](PROOF-TOOLS.md#reindexing-coarse-covers-with-one-scale-budget-per-stage)
 
 | Problem | Result |
 |---|---|
@@ -98,35 +98,35 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P1006](solved/P1006/README.md) — proper Nagata metric | Affirmative: explicit separated proper-net adaptation and audited proper target; Higes–Mitra's laminar metric method credited; numbering caveat retained. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48378936663). |
 | [P1007](solved/P1007/README.md) | Alternative coarse characterization of asymptotic dimension by an integer-valued metric. No preservation of the original topology is claimed. |
 
-### [Splitting a growing budget into two bounded phase tests](research/PROOF-TOOLS.md#splitting-a-growing-budget-into-two-bounded-phase-tests)
+### [Splitting a growing budget into two bounded phase tests](PROOF-TOOLS.md#splitting-a-growing-budget-into-two-bounded-phase-tests)
 
 | Problem | Result |
 |---|---|
 | [m116](solved/m116/README.md) — Ch. 5 Q8, C*- versus C-embedding of infinite products | Affirmative in ZFC: delayed two-channel tail oscillation yields continuous domination. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49163402558). |
 | [m118](solved/m118/README.md) — Ch. 5 Q10, P^γ-embedding of products | Affirmative in ZFC for every infinite γ, by m116 and the book's proved transfer. |
 
-### [Collapsing an endpoint variation by a closed equivalence relation](research/PROOF-TOOLS.md#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
+### [Collapsing an endpoint variation by a closed equivalence relation](PROOF-TOOLS.md#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
 
 | Problem | Result |
 |---|---|
 | [m141](solved/m141/README.md) — Ch. 6 Q13, finite-valued USC images | Negative in ZFC via the three-point quotient of Avilés–Krupski's compactum. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49161159904). |
 | [m142](solved/m142/README.md) — Ch. 6 Q14, compact metrizable-valued USC images | Negative in ZFC by the same counterexample; shared written proof and audited kernels. |
 
-### [Writing selection principles as membership matrices](research/PROOF-TOOLS.md#writing-selection-principles-as-membership-matrices)
+### [Writing selection principles as membership matrices](PROOF-TOOLS.md#writing-selection-principles-as-membership-matrices)
 
 | Problem | Result |
 |---|---|
 | [m213](solved/m213-m214-m273/README.md#m213-both-consistency-directions) | Ch. 9 Q2.1(1). Relative independence: Scheepers versus finite gamma-to-omega selection; Peng's CH counterexample and Miller-model finite-power transfer, credited Peng and Zdomskyy. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
 | [m214](solved/m213-m214-m273/README.md#m214-finite-capture-without-forcing-or-product-assumptions) | Ch. 9 Q2.1(2). Affirmative in ZFC: Hurewicz implies finite gamma-to-omega selection; indexed nested-interval reconstruction, credited Peng and Tsaban. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
 
-### [Padding selections along closed layers](research/PROOF-TOOLS.md#padding-selections-along-closed-layers)
+### [Padding selections along closed layers](PROOF-TOOLS.md#padding-selections-along-closed-layers)
 
 | Problem | Result |
 |---|---|
 | [m234](solved/m234/README.md) | Ch. 9 Q6.2 Sfin(Γ,Ω), Fσ heredity. Affirmative in ZFC; direct diagonal padding, with Orenshtein–Tsaban (2011), Corollary 2.4 credited. |
 | [m235](solved/m235/README.md) | Ch. 9 Q6.2 S1(Γ,Ω), Fσ heredity. Affirmative in ZFC; direct diagonal padding, with Orenshtein–Tsaban (2011), Corollary 2.4 credited. |
 
-### [Encoding countable cover tests by partial coordinate assignments](research/PROOF-TOOLS.md#encoding-countable-cover-tests-by-partial-coordinate-assignments)
+### [Encoding countable cover tests by partial coordinate assignments](PROOF-TOOLS.md#encoding-countable-cover-tests-by-partial-coordinate-assignments)
 
 | Problem | Result |
 |---|---|
@@ -135,7 +135,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m244](solved/m244/README.md) | Ch. 9 Q6.10. Countable additivity of Sfin(Ω,Ω) in the Miller model and a two-summand obstruction under CH. |
 | [m273](solved/m213-m214-m273/README.md#m273-reuse-the-project-counterexample-not-a-new-recursion) | Ch. 9 Q7.9. Relative independence: tagged gamma-set union separates omega from grouped omega selection under CH; equality under Borel's conjecture. Credits Miller–Tsaban–Zdomskyy and Laver. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49243845216). |
 
-### [Encoding cover membership by a coordinate](research/PROOF-TOOLS.md#encoding-cover-membership-by-a-coordinate)
+### [Encoding cover membership by a coordinate](PROOF-TOOLS.md#encoding-cover-membership-by-a-coordinate)
 
 | Problem | Result |
 |---|---|
@@ -144,7 +144,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m283](solved/m281-m284/README.md#m283) | Ch. 9 Q8.6. Relative independence: a counterexample under CH; consistency of hereditariness by Tsaban’s model. Project reconstruction with credit to Tsaban (2004). |
 | [m284](solved/m281-m284/README.md#m284) | Ch. 9 Q8.6. Negative in ZFC: a tower coordinate cover has no gamma subcover. Project reconstruction with credit to Tsaban (2004). |
 
-### [Scheduling additive cover requirements on finite blocks](research/PROOF-TOOLS.md#scheduling-additive-cover-requirements-on-finite-blocks)
+### [Scheduling additive cover requirements on finite blocks](PROOF-TOOLS.md#scheduling-additive-cover-requirements-on-finite-blocks)
 
 | Problem | Result |
 |---|---|
@@ -153,42 +153,42 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m310](solved/m308-m311/README.md#m310) | Ch. 9 Q12.6(1). Meager-additivity under binary pullback: three-cylinder transfer, credited Weiss (2009) and Zindulka (2019/2022). [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
 | [m311](solved/m308-m311/README.md#m311) | Ch. 9 Q12.6(2). Null-additivity under binary pullback: three-cylinder transfer and bounded rows from published Shelah–Weiss inputs; Zindulka (2026 preprint) prior answer credited. [Lean core audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49240449172). |
 
-### [Forcing incompatible orders from alternating comparisons](research/PROOF-TOOLS.md#forcing-incompatible-orders-from-alternating-comparisons)
+### [Forcing incompatible orders from alternating comparisons](PROOF-TOOLS.md#forcing-incompatible-orders-from-alternating-comparisons)
 
 | Problem | Result |
 |---|---|
 | [m370](solved/m370-m384/README.md#m370) — Ch. 17 Q2, weak orderability | Negative in ZFC: an almost-disjoint tournament space with a continuous weak selection but no coarser linear-order topology. Alternating order comparisons; Hrušák–Martínez-Ruiz (2009), Theorem 2.7, credited. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49248062456). |
 | [m371](solved/m370-m384/README.md#m371) — Ch. 17 Q3, locally compact weak orderability | Negative in ZFC: the same tournament Ψ-space is locally compact; the alternating comparisons obstruct every coarser linear-order topology. Hrušák–Martínez-Ruiz (2009) credited. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49248062456). |
 
-### [Coding selections by disjoint finite Boolean blocks](research/PROOF-TOOLS.md#coding-selections-by-disjoint-finite-boolean-blocks)
+### [Coding selections by disjoint finite Boolean blocks](PROOF-TOOLS.md#coding-selections-by-disjoint-finite-boolean-blocks)
 
 | Problem | Result |
 |---|---|
 | [m420](solved/C23-MALYKHIN/README.md) — Ch. 23 Problem 1 (Malykhin) | Independent relative to ZFC: the project's m421 Boolean finite-block construction under CH gives a countable (hence separable) nonmetrizable Fréchet group; Hrušák–Ramos-García (2014) supply the affirmative consistency model. [Shared audited kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49177745875). |
 | [m421](solved/m421/README.md) | Ch. 23 Q1. Independent. Boolean finite-block construction under CH with simultaneous selection. Hrušák–Ramos-García supply the negative model. |
 
-### [Pasting lifts along the turning points of a fold](research/PROOF-TOOLS.md#pasting-lifts-along-the-turning-points-of-a-fold)
+### [Pasting lifts along the turning points of a fold](PROOF-TOOLS.md#pasting-lifts-along-the-turning-points-of-a-fold)
 
 | Problem | Result |
 |---|---|
 | [m512](solved/m512/README.md) | Ch. 30 Conjecture 5. Affirmative for metric finite-dimensional HI continua; false without metrizability. Explicit approximate interval-fold lifting and inverse-limit separation. [Shared local audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49396517289); complete written topology, external review invited. |
 | [m513](solved/m513/README.md) | Ch. 30 Conjecture 6. Affirmative for metric n-dimensional HI continua: embedding in P^(2n+1); nonmetric counterexample. Same theorem as m512. [Shared local audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49396517289); complete written topology, external review invited. |
 
-### [Separating size from shape in a cone](research/PROOF-TOOLS.md#separating-size-from-shape-in-a-cone)
+### [Separating size from shape in a cone](PROOF-TOOLS.md#separating-size-from-shape-in-a-cone)
 
 | Problem | Result |
 |---|---|
 | [m582](solved/m582/README.md) | Ch. 32 Problem 11. Affirmative in ZFC for every n≥4 (indeed n≥2): F_n(I) is I × Cone(K_n) by extrema, normalized shape and an explicit square-triangle homeomorphism. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49378433891). |
 | [m583](solved/m583/README.md) | Ch. 32 Problem 12. Affirmative in ZFC: for n≥3, arcs and simple m-ods are precisely the finite graphs with cone symmetric products. Published Illanes–Martínez-de-la-Vega–Michalik recognition theorem plus explicit finite-star recognition and radial cone reconstruction. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49382598450). |
 
-### [Keeping a primitive cohomology class in a cyclic cover](research/PROOF-TOOLS.md#keeping-a-primitive-cohomology-class-in-a-cyclic-cover)
+### [Keeping a primitive cohomology class in a cyclic cover](PROOF-TOOLS.md#keeping-a-primitive-cohomology-class-in-a-cyclic-cover)
 
 | Problem | Result |
 |---|---|
 | [m603](solved/m603/README.md) | Ch. 32 Problem 32. Affirmative in ZFC: an indecomposable one-dimensional continuum X with a monotone circle quotient of F_2(X), constructed by primitive-degree-preserving cyclic graph covers. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49393730913). |
 | [m604](solved/m604/README.md) | Ch. 32 Problem 33. Affirmative in ZFC: the same indecomposable X is hereditarily unicoherent by the incompatible-sheet obstruction, while F_2(X) is not unicoherent. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49393730913). |
 
-### [Recovering coordinates of an unordered set in separated regions](research/PROOF-TOOLS.md#recovering-coordinates-of-an-unordered-set-in-separated-regions)
+### [Recovering coordinates of an unordered set in separated regions](PROOF-TOOLS.md#recovering-coordinates-of-an-unordered-set-in-separated-regions)
 
 | Problem | Result |
 |---|---|
@@ -196,7 +196,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m613](solved/m613/README.md) | Ch. 32 Problem 42. Affirmative in ZFC: finite-subset charts recover a dense triod-free manifold, and boundary recognition excludes genuine two-ended compactifications. Illanes–Martínez-Montejano credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). |
 | [m614](solved/m614/README.md) | Ch. 32 Problem 43. Negative in ZFC by the separated K5 × K5 chart and Skopenkov's nonembedding theorem; project reconstruction with published ingredients credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 
-### [Replacing a fixed prefix by a tail](research/PROOF-TOOLS.md#replacing-a-fixed-prefix-by-a-tail)
+### [Replacing a fixed prefix by a tail](PROOF-TOOLS.md#replacing-a-fixed-prefix-by-a-tail)
 
 | Problem | Result |
 |---|---|
@@ -204,63 +204,63 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m634](solved/m634/README.md) | Ch. 33 Problem 10. Affirmative in ZFC for all permutation maps: stabilized finite Markov vertex counts yield component lifts and cofinal Kelley witnesses. Beane (2008) credited for the published answer; independent written proof. [Direct local Lean check](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49353938976/job/151882472474). |
 | [m635](solved/m635/README.md) | Ch. 33 Problem 11. Negative in ZFC: no stationary upper-semicontinuous interval inverse limit is a 2-cell. Fixed-prefix tail-slice reconstruction of Nall's published result, without a surjectivity assumption. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49349958564). |
 
-### [Replacing joint continuity by tests of oscillation](research/PROOF-TOOLS.md#replacing-joint-continuity-by-tests-of-oscillation)
+### [Replacing joint continuity by tests of oscillation](PROOF-TOOLS.md#replacing-joint-continuity-by-tests-of-oscillation)
 
 | Problem | Result |
 |---|---|
 | [m1142](solved/m1142/README.md) | Ch. 50 Q8.2. Namioka spaces characterized by finite incidence tests on open cuts and dense small oscillation. |
 | [m1143](solved/m1143/README.md) | Ch. 50 Q8.3. Co-Namioka compacta characterized by adjacent cells of Boolean partitions. |
 
-### [Adding a non-eigenfunction class to a torus factor](research/PROOF-TOOLS.md#adding-a-non-eigenfunction-class-to-a-torus-factor)
+### [Adding a non-eigenfunction class to a torus factor](PROOF-TOOLS.md#adding-a-non-eigenfunction-class-to-a-torus-factor)
 
 | Problem | Result |
 |---|---|
 | [m1057](solved/m1057/README.md) | Ch. 46 Q4. Negative in ZFC: a large multiple of a Penrose Kronecker factor plus a circle map representing a non-eigenfunction cohomology class gives a torus bundle not homotopic to any Kronecker factor. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 | [m1058](solved/m1058/README.md) | Ch. 46 Q5. Negative in ZFC: the same Penrose torus bundle has totally disconnected fibers and the original tiling flow has pure point discrete spectrum. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49211890992). |
 
-### [Making a deformation stay in a fiber and stop on target](research/PROOF-TOOLS.md#making-a-deformation-stay-in-a-fiber-and-stop-on-target)
+### [Making a deformation stay in a fiber and stop on target](PROOF-TOOLS.md#making-a-deformation-stay-in-a-fiber-and-stop-on-target)
 
 | Problem | Result |
 |---|---|
 | [m621](solved/m621/README.md) — Ch. 32 Problem 50 | Negative in ZFC: S^1 is not contractible yet its marked-pair copy is a strong deformation retract of F_2(S^1), via the explicit symmetric sum/product segment interpolation. Morton (1967) credited; no priority claim. Complete written proof; audited interpolation/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
 | [m802](solved/m802/README.md) — Ch. 37 Question 27 | Affirmative in ZFC: a continuous minimum Whitney increment and joint inclusion-increasing expansion yield a strong deformation retract onto the ample subcontinua of every homogeneous metric continuum. Effros and Prajs–Whittington credited; complete written proof; audited moving minimum/stopping kernels and independent detector replay. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49320234107). |
 
-### [Recovering a point from the family of continua through it](research/PROOF-TOOLS.md#recovering-a-point-from-the-family-of-continua-through-it)
+### [Recovering a point from the family of continua through it](PROOF-TOOLS.md#recovering-a-point-from-the-family-of-continua-through-it)
 
 | Problem | Result |
 |---|---|
 | [m622](solved/m622/README.md) | Ch. 32 Problem 51. Negative in ZFC by marked-point inverse Lipschitz recovery and graph isometry; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 | [m623](solved/m623/README.md) | Ch. 32 Problem 52. Negative in ZFC by the same marked-point recovery for every finite connected graph; published answer of Pellicer-Covarrubias credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49308116569). |
 
-### [Reconstructing a dendrite map from marked cuts](research/PROOF-TOOLS.md#reconstructing-a-dendrite-map-from-marked-cuts)
+### [Reconstructing a dendrite map from marked cuts](PROOF-TOOLS.md#reconstructing-a-dendrite-map-from-marked-cuts)
 
 | Problem | Result |
 |---|---|
 | [m691](solved/m691/README.md) | Ch. 35 P4 (chaotic and strongly chaotic). Structural necessary-and-sufficient countable marked betweenness criteria via finite-cut cells, gap-free order embeddings and small-arc recovery. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49340455330). |
 | [m692](solved/m692/README.md) | Ch. 35 P4 (rigid and strongly rigid). Structural necessary-and-sufficient countable branch-betweenness criteria via automorphisms and gap-free order injections, using the same small-arc recovery. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49340455330). |
 
-### [Lifting small arcs through light fibers](research/PROOF-TOOLS.md#lifting-small-arcs-through-light-fibers)
+### [Lifting small arcs through light fibers](PROOF-TOOLS.md#lifting-small-arcs-through-light-fibers)
 
 | Problem | Result |
 |---|---|
 | [m693](solved/m693/README.md) | Ch. 35 P5. Exact maximal light-map class for the five lifting equivalences: confluence over arcs (equivalently over locally connected subcontinua in compact metric spaces). Direct shrinking-component proof; Charatonik–Krupski credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49331610940). |
 | [m694](solved/m694/README.md) | Ch. 35 P6. Pointed dendrite lifts characterize the same maximal class; necessity uses arcs, sufficiency reduces to a light open restriction. Full written reconstruction. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49331610940). |
 
-### [Extending arc dynamics by a retraction](research/PROOF-TOOLS.md#extending-arc-dynamics-by-a-retraction)
+### [Extending arc dynamics by a retraction](PROOF-TOOLS.md#extending-arc-dynamics-by-a-retraction)
 
 | Problem | Result |
 |---|---|
 | [m699](solved/m699/README.md) | Structural characterization in ZFC for the printed Omega(f)=P(f) definition: no nondegenerate dendrite, singleton only if permitted. The classical Collas–Klein interval odometer transfers along an arc retraction. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49326669599). |
 | [m701](solved/m701/README.md) | Negative in ZFC: the classical Collas–Klein affine Cantor odometer on an arc has countable P(f) and continuum-sized Omega(f). Explicit digit and gap proof. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49326669599). |
 
-### [Recovering a finite branch skeleton from maps in both directions](research/PROOF-TOOLS.md#recovering-a-finite-branch-skeleton-from-maps-in-both-directions)
+### [Recovering a finite branch skeleton from maps in both directions](PROOF-TOOLS.md#recovering-a-finite-branch-skeleton-from-maps-in-both-directions)
 
 | Problem | Result |
 |---|---|
 | [m704](solved/m704/README.md) | Ch. 35 P16. A dendrite is monotonically isolated iff its branch set is finite. Direct finite branch-skeleton reconstruction; infinite direction is Theorem 8.1 of Martínez-de-la-Vega–Mouron (2016), credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49332110056). |
 | [m705](solved/m705/README.md) | Ch. 35 Conjecture 3.7. Affirmative in ZFC: finite branch points characterize monotone isolation. Same proof as m704, distinct printed marginal, not an independent theorem. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49332110056). |
 
-### [Recovering continuous maps from finite tables](research/PROOF-TOOLS.md#recovering-continuous-maps-from-finite-tables)
+### [Recovering continuous maps from finite tables](PROOF-TOOLS.md#recovering-continuous-maps-from-finite-tables)
 
 | Problem | Result |
 |---|---|
@@ -279,14 +279,14 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m773](solved/m773/README.md) | Ch. 36 Problem 5.11. Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests. |
 | [m774](solved/m774/README.md) | Ch. 36 Problem 5.11. Exactly m orbits for each m > 1 characterized by lower and upper matching tests on hyperspace codes. |
 
-### [Making an arc unavoidable by a cut that respects the quotient](research/PROOF-TOOLS.md#making-an-arc-unavoidable-by-a-cut-that-respects-the-quotient)
+### [Making an arc unavoidable by a cut that respects the quotient](PROOF-TOOLS.md#making-an-arc-unavoidable-by-a-cut-that-respects-the-quotient)
 
 | Problem | Result |
 |---|---|
 | [m747](solved/m747/README.md) | Ch. 35 Problem 49. Affirmative in ZFC: a labelled interval quotient with a non-Borel endpoint set. Nikiel–Tymchatyn (1991) credited; saturated-cut reconstruction. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279). |
 | [m750](solved/m750/README.md) | Ch. 35 Problem 51. Negative in ZFC: two disjoint closed shore sets with nonshore union by alternating folds. Bobok–Marciňa–Pyrih–Vejnar (2014) credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49324494279). |
 
-### [Detecting orbit classes using invariant subsets](research/PROOF-TOOLS.md#detecting-orbit-classes-using-invariant-subsets)
+### [Detecting orbit classes using invariant subsets](PROOF-TOOLS.md#detecting-orbit-classes-using-invariant-subsets)
 
 | Problem | Result |
 |---|---|
@@ -295,14 +295,14 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m763](solved/m763/README.md) | Ch. 36 Problem 4.17. Twice-coned nonsimply connected manifold homology spheres have two-orbit cones. |
 | [m764](solved/m764/README.md) | Ch. 36 Problem 4.18. Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits. |
 
-### [Finite obstructions to factorization and descent](research/PROOF-TOOLS.md#finite-obstructions-to-factorization-and-descent)
+### [Finite obstructions to factorization and descent](PROOF-TOOLS.md#finite-obstructions-to-factorization-and-descent)
 
 | Problem | Result |
 |---|---|
 | [m821](solved/m821/README.md) — Ch. 39 Q1 | Negative in ZFC: a seven-point triquotient map onto five points has no nontrivial elementary first factor, even under continuous transfinite inverse-limit composition. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654); complete written topology. |
 | [m831](solved/m831/README.md) — Ch. 39 Q11 | Exact PrTop effective-descent criterion by closed-slice gluing on one fixed Stone space, with a counterexample to lifting alone. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49411754654); complete written topology. |
 
-### [Replacing a fiber test by a finite union](research/PROOF-TOOLS.md#replacing-a-fiber-test-by-a-finite-union)
+### [Replacing a fiber test by a finite union](PROOF-TOOLS.md#replacing-a-fiber-test-by-a-finite-union)
 
 | Problem | Result |
 |---|---|
@@ -310,7 +310,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m823](solved/m823/README.md) — Ch. 39 Problem 3 | Exact open-lattice assignment criterion with canonical U#=int K₁(U). [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
 | [m825](solved/m825/README.md) — Ch. 39 Problem 5 | All finite and omega surjectivity classes via original-topology capture; pullback stability, strictness, sequential obstruction. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49406149836); complete written deduction. |
 
-### [Distinguishing ultrafilters by a set and its complement](research/PROOF-TOOLS.md#distinguishing-ultrafilters-by-a-set-and-its-complement)
+### [Distinguishing ultrafilters by a set and its complement](PROOF-TOOLS.md#distinguishing-ultrafilters-by-a-set-and-its-complement)
 
 | Problem | Result |
 |---|---|
@@ -319,7 +319,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m828](solved/m828/README.md) — Ch. 39 | Literal question negative; effective descent is the largest pullback-stable subclass, detected by zero-dimensional Hausdorff changes of base. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 | [m829](solved/m829/README.md) — Ch. 39 | Negative in ZFC: a countable zero-dimensional discrete fibration with discrete-fibration Conv image need not be a local homeomorphism. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49409813709); written topology and constructions. |
 
-### [Restricting a witness to open charts and testing a numerical threshold](research/PROOF-TOOLS.md#restricting-a-witness-to-open-charts-and-testing-a-numerical-threshold)
+### [Restricting a witness to open charts and testing a numerical threshold](PROOF-TOOLS.md#restricting-a-witness-to-open-charts-and-testing-a-numerical-threshold)
 
 | Problem | Result |
 |---|---|
@@ -327,21 +327,21 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m832](solved/m832/README.md) — Ch. 39 Q12 | Exact exponentiability criterion in App for objects and arbitrary morphisms via a single dependent half-line probe and active numerical thresholds. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040); complete written proof. |
 | [m833](solved/m833/README.md) — Ch. 39 Q13 | Exact effective descent criterion in App by approximate weighted joint two-edge ultrafilter lifting. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416173040); complete written proof. |
 
-### [Moving along suspension roofs with the same return dynamics](research/PROOF-TOOLS.md#moving-along-suspension-roofs-with-the-same-return-dynamics)
+### [Moving along suspension roofs with the same return dynamics](PROOF-TOOLS.md#moving-along-suspension-roofs-with-the-same-return-dynamics)
 
 | Problem | Result |
 |---|---|
 | [m1060](solved/m1060/README.md) | Ch. 46 Q7. Affirmative in ZFC for changes of the two prototile lengths: all Sturmian tiling flows of the same irrational slope are linearly equivalent, by continuous real-intercept recovery and an explicit suspension conjugacy. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210839124). |
 | [m1063](solved/m1063/README.md) | Ch. 46 Q10. Negative in ZFC: every Sturmian tiling flow has a nonconstant continuous circle eigenfunction, via conjugacy to a constant-roof suspension. [Shared Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210839124). |
 
-### [Using a finite sign test inside a compact space](research/PROOF-TOOLS.md#using-a-finite-sign-test-inside-a-compact-space)
+### [Using a finite sign test inside a compact space](PROOF-TOOLS.md#using-a-finite-sign-test-inside-a-compact-space)
 
 | Problem | Result |
 |---|---|
 | [m1159](solved/m1159/README.md) | Ch. 52 Q10(b). Independent relative to ZFC: ncs < gr in the random model, equality under CH. Direct general compact random-sign bound cov(N) ≤ gr. |
 | [m1160](solved/m1160/README.md) | Ch. 52 Q10(c). Independent relative to ZFC: p < gr in the random model, equality under CH. Shared direct general compact random-sign proof. |
 
-### [Encoding disjoint closed sets with two closed sets](research/PROOF-TOOLS.md#encoding-disjoint-closed-sets-with-two-closed-sets)
+### [Encoding disjoint closed sets with two closed sets](PROOF-TOOLS.md#encoding-disjoint-closed-sets-with-two-closed-sets)
 
 | Problem | Result |
 |---|---|
@@ -351,21 +351,21 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1367](solved/m1367/README.md) — Ch. 58 Q26 | Affirmative: all weak transfinite dimensions coincide; compression preserves essential trees and is injective on each essential family. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1368](solved/m1368/README.md) — Ch. 58 Q27 | Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 
-### [Turning a fourth-power example into a square counterexample](research/PROOF-TOOLS.md#turning-a-fourth-power-example-into-a-square-counterexample)
+### [Turning a fourth-power example into a square counterexample](PROOF-TOOLS.md#turning-a-fourth-power-example-into-a-square-counterexample)
 
 | Problem | Result |
 |---|---|
 | [m1359](solved/m1359/README.md) — Ch. 58 Q18 | Negative in ZFC for all four clauses and every indicated class P: two successive squares detect failure of hereditary and strongly hereditary non-P. Levin (1995, 2013) and the chapter's Theorem 3 credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902); written credited deduction. |
 | [m1361](solved/m1361/README.md) — Ch. 58 Q20 | Negative in ZFC for all four clauses: a closed one-dimensional subset of the triple product obstructs one of two successive squares. Levin (2013) credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49444659902); written credited deduction. |
 
-### [Forcing an exceptional fiber by crossing a height](research/PROOF-TOOLS.md#forcing-an-exceptional-fiber-by-crossing-a-height)
+### [Forcing an exceptional fiber by crossing a height](PROOF-TOOLS.md#forcing-an-exceptional-fiber-by-crossing-a-height)
 
 | Problem | Result |
 |---|---|
 | [m1360](solved/m1360/README.md) — Ch. 58 Q19 | Negative in ZFC simultaneously for the indicated classes: a compact metric singular-height resolution is hereditarily non-P but contains a one-dimensional P-subspace. TBE, Rubin–Levin and Erdos dimension inputs credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305); written proof. |
 | [m1363](solved/m1363/README.md) — Ch. 58 Q22 | Negative in ZFC: the same compact metric resolution contains a one-dimensional subspace but every positive-dimensional compact subspace is strongly infinite-dimensional. TBE and classical inputs credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49445957305); written proof. |
 
-### [Deleting lower-rank boundaries](research/PROOF-TOOLS.md#deleting-lower-rank-boundaries)
+### [Deleting lower-rank boundaries](PROOF-TOOLS.md#deleting-lower-rank-boundaries)
 
 | Problem | Result |
 |---|---|
@@ -374,21 +374,21 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1373](solved/m1373/README.md) — Ch. 58 Q32 | Affirmative: Ind_m X = Ind_(m+1) X for all m, including the undefined rank convention, via Fedorchuk (2008) and countable boundary recovery. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
 | [m1374](solved/m1374/README.md) — Ch. 58 Q33 | Affirmative: Ind X = Ind_infty X for all compact metrizable spaces, in the extended ordinal order. Fedorchuk (2008), Theorem 2.15, credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
 
-### [Excluding compact witnesses by closing discrete subsets](research/PROOF-TOOLS.md#excluding-compact-witnesses-by-closing-discrete-subsets)
+### [Excluding compact witnesses by closing discrete subsets](PROOF-TOOLS.md#excluding-compact-witnesses-by-closing-discrete-subsets)
 
 | Problem | Result |
 |---|---|
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |
 
-### [Finding failure of openness with a finite observation](research/PROOF-TOOLS.md#finding-failure-of-openness-with-a-finite-observation)
+### [Finding failure of openness with a finite observation](PROOF-TOOLS.md#finding-failure-of-openness-with-a-finite-observation)
 
 | Problem | Result |
 |---|---|
 | [m1422](solved/m1422/README.md) — Ch. 60 Q5.1 | Negative in ZFC: the normal bicommutative marked-compact-set functor fails openness on a discrete 3-to-2 surjection. TBE-OP-0587 credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993); written reconstruction. |
 | [m1423](solved/m1423/README.md) — Ch. 60 Q5.2 | Negative even for open normal functors: the idempotent-measure functor fails open-bicommutativity on a two-by-two product; Zarichnyi (2010), Example 5.1, credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993); written reconstruction. |
 
-### [Recovering opens with two-point observers and forcing fiber symmetry](research/PROOF-TOOLS.md#recovering-opens-with-two-point-observers-and-forcing-fiber-symmetry)
+### [Recovering opens with two-point observers and forcing fiber symmetry](PROOF-TOOLS.md#recovering-opens-with-two-point-observers-and-forcing-fiber-symmetry)
 
 | Problem | Result |
 |---|---|
@@ -396,7 +396,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1434](solved/m1434/README.md) — Ch. 61 BST 2 | Exact criterion: JS-ifiable iff the T0 identification is compact Jacobson; the soberification is the reflection. Bouacida et al. (2003), Ayache–Echi (2005) and TBE-OP-4546 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474). |
 | [m1435](solved/m1435/README.md) — Ch. 61 BST 3 | Exact criterion: the ICO-profile space is TD and its basic ICO opens are compact. Necessity follows from a cofinite-fiber symmetry obstruction forcing the universal arrow to be surjective. Echi (2000) credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474). |
 
-### [Changing Hausdorff dimension while transporting ambient properties](research/PROOF-TOOLS.md#changing-hausdorff-dimension-while-transporting-ambient-properties)
+### [Changing Hausdorff dimension while transporting ambient properties](PROOF-TOOLS.md#changing-hausdorff-dimension-while-transporting-ambient-properties)
 
 | Problem | Result |
 |---|---|
@@ -406,21 +406,21 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1455](solved/m1455/README.md) — Ch. 62 Q13 first clause: different genus, same Hausdorff dimension | Affirmative in ZFC; genus-one and genus-two examples both have ambient images of dimension 1. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1456](solved/m1456/README.md) — Ch. 62 Q13 second clause: relationship of genus and dimension | Exact global spectrum for each realized genus in R³: [0,3] for genus zero, [1,3] for positive genus, including infinite genus. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 
-### [Recovering numerical compactness bounds from finite vector tests](research/PROOF-TOOLS.md#recovering-numerical-compactness-bounds-from-finite-vector-tests)
+### [Recovering numerical compactness bounds from finite vector tests](PROOF-TOOLS.md#recovering-numerical-compactness-bounds-from-finite-vector-tests)
 
 | Problem | Result |
 |---|---|
 | [m1198](solved/m1198/README.md) | Ch. 53 Problem 7(l). Internal cardinal invariant for locally convex spaces: finite-vector tests on pointwise bounded, pointwise closed families of continuous linear forms recover compact tightness. |
 | [m1199](solved/m1199/README.md) | Ch. 53 Problem 8(w). The same intrinsic finite-vector-test invariant works for weak linear topological spaces. |
 
-### [Factoring a continuous linear functional through finitely many evaluations](research/PROOF-TOOLS.md#factoring-a-continuous-linear-functional-through-finitely-many-evaluations)
+### [Factoring a continuous linear functional through finitely many evaluations](PROOF-TOOLS.md#factoring-a-continuous-linear-functional-through-finitely-many-evaluations)
 
 | Problem | Result |
 |---|---|
 | [m1201](solved/m1201/README.md) | Ch. 53 Problem 9(l). Intrinsic locally convex linear criterion via countable compact sequential dual layers. Tkachuk (1985) credited; written dual reconstruction and four sequential-space Mathlib lemmas audited 49416615122. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). |
 | [m1202](solved/m1202/README.md) | Ch. 53 Problem 9(w). Intrinsic weak linear criterion via countable compact sequential dual layers. Tkachuk (1985) credited; written dual reconstruction and four sequential-space Mathlib lemmas audited 49416615122. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49416615122). |
 
-### [Controlling oscillation from interval endpoints](research/PROOF-TOOLS.md#controlling-oscillation-from-interval-endpoints)
+### [Controlling oscillation from interval endpoints](PROOF-TOOLS.md#controlling-oscillation-from-interval-endpoints)
 
 | Problem | Result |
 |---|---|
@@ -432,7 +432,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1233](solved/m1233/README.md) — Ch. 55 Problem 18 | Affirmative: finite endpoint recovery upgrades sigma-metacompactness of Cp([0,omega1]) to metacompactness. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 | [m1235](solved/m1235/README.md) — Ch. 55 Problem 20 | Affirmative: the ordinal embeds by identity into a space with metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49415137580); written credited reconstruction. |
 
-### [Keeping only sensitive coordinates](research/PROOF-TOOLS.md#keeping-only-sensitive-coordinates)
+### [Keeping only sensitive coordinates](PROOF-TOOLS.md#keeping-only-sensitive-coordinates)
 
 | Problem | Result |
 |---|---|
@@ -440,28 +440,28 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m1228](solved/m1228/README.md) — Ch. 55 Problem 13 | Negative in ZFC: a dyadic cube contains a closed copy of beta(omega_1 discrete), whose Cp is not metacompact by Dow–Junnila–Pelant (1997). [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
 | [m1232](solved/m1232/README.md) — Ch. 55 Problem 17 | Negative in ZFC: the nonmetrizable Cantor cube 2^omega_1 has metacompact Cp. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49417063475); written proof. |
 
-### [Preserving a finite cover under perturbation and measuring distance to a prefix](research/PROOF-TOOLS.md#preserving-a-finite-cover-under-perturbation-and-measuring-distance-to-a-prefix)
+### [Preserving a finite cover under perturbation and measuring distance to a prefix](PROOF-TOOLS.md#preserving-a-finite-cover-under-perturbation-and-measuring-distance-to-a-prefix)
 
 | Problem | Result |
 |---|---|
 | [m1301](solved/m1301/README.md) — Ch. 56 Q9.3 | Exact Borel rank: D_n={dim X≤n} in GH is G_delta but not F_sigma for every finite n≥0. Written finite-cover stability and Baire proof; shared Lean metric audit 49429763261. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261). |
 | [m1310](solved/m1310/README.md) — Ch. 56 Q9.12 | Negative to a universal Borel-type classification: for every n≥1 an explicit Polish space has a non-Borel dimension≥n family in its Wijsman hyperspace, via continuous ill-founded-tree reduction. Pol–Pol (2018) and Debs–Saint Raymond credited; written proof and shared metric audit 49429763261. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261). |
 
-### [Using compact uniform control and countable oscillation regions](research/PROOF-TOOLS.md#using-compact-uniform-control-and-countable-oscillation-regions)
+### [Using compact uniform control and countable oscillation regions](PROOF-TOOLS.md#using-compact-uniform-control-and-countable-oscillation-regions)
 
 | Problem | Result |
 |---|---|
 | [m1463](solved/m1463/README.md) — Ch. 63 Q1.5, compact × second-countable zero-set universal | Affirmative in ZFC: compact uniform slices and countably many open oscillation regions give a sigma-locally finite base. Three Lean kernels and one focused independent detector replay (49166130578). [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166130578). |
 | [m1464](solved/m1464/README.md) — Ch. 63 Q1.6, Lindelöf–Sigma zero-set universals | Exact intrinsic iff criterion using a countable family of local oscillation tests on bounded continuous functions; reconstruct a closed subspace of a compact cube times a second-countable index space. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49167430213). |
 
-### [Using chromatic number and parity to control edge composition](research/PROOF-TOOLS.md#using-chromatic-number-and-parity-to-control-edge-composition)
+### [Using chromatic number and parity to control edge composition](PROOF-TOOLS.md#using-chromatic-number-and-parity-to-control-edge-composition)
 
 | Problem | Result |
 |---|---|
 | [m1499](solved/m1499/README.md) — Ch. 64 Q4 | Negative in ZFC on a countable set: high-girth chromatic graph edges force a strictly finer nondiscrete join for a maximal preorder-omitting quasi-uniformity. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49424039280); complete written proof. |
 | [m1500](solved/m1500/README.md) — Ch. 64 Q5 | Negative in ZFC: short even walks force a strictly finer uniformity below the infimum of all quasi-uniform anti-atoms; the interval has only uniformities. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49424039280); complete written proof. |
 
-### [Realizing each binary sequence inside a compact fiber](research/PROOF-TOOLS.md#realizing-each-binary-sequence-inside-a-compact-fiber)
+### [Realizing each binary sequence inside a compact fiber](PROOF-TOOLS.md#realizing-each-binary-sequence-inside-a-compact-fiber)
 
 | Problem | Result |
 |---|---|
@@ -473,57 +473,57 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Result | Proof tool |
 |---|---|---|
-| [P22](solved/P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Using minimal rectangles in a tree-like basis](research/PROOF-TOOLS.md#using-minimal-rectangles-in-a-tree-like-basis) |
-| [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. | [Retaining an endpoint of a nested interval](research/PROOF-TOOLS.md#retaining-an-endpoint-of-a-nested-interval) |
-| [P26](solved/P26/README.md) — heredity of weak perfection in GO-spaces | Affirmative in ZFC, even for GO-subspaces of weakly perfect T₁ spaces | [Repairing dense tests in a convex basis](research/PROOF-TOOLS.md#repairing-dense-tests-in-a-convex-basis) |
-| [P28](solved/P28/README.md) — branch orders excluding a copy in each node | ZFC classification by countably many monotone quotients with closed joint image. [Lean reconstruction](solved/P28/Quotients.lean#L475) | [Recovering an ordered branch space from scalar coordinates](research/PROOF-TOOLS.md#recovering-an-ordered-branch-space-from-scalar-coordinates) |
-| [P29](solved/P29/README.md) — representation by countable trees | ZFC characterization: removing a countable subset leaves a Gδ subset of ℝ | [Removing countable boundary exceptions in an order](research/PROOF-TOOLS.md#removing-countable-boundary-exceptions-in-an-order) |
-| [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior | [Pruning tree cones that have empty interior](research/PROOF-TOOLS.md#pruning-tree-cones-that-have-empty-interior) |
-| [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. | [Measuring membership in a tangent disk](research/PROOF-TOOLS.md#measuring-membership-in-a-tangent-disk) |
-| [P65–P67](solved/P65-P67/README.md) | Negative via a common target ℕ ⊔ S and a target-retract proof using a published base counterexample. | [Restricting a function-space argument to a retract of the target](research/PROOF-TOOLS.md#restricting-a-function-space-argument-to-a-retract-of-the-target) |
-| [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. [`familyCounterexample`](solved/P68/Detector.lean#L358). | [Transporting a known obstruction along a fixed source map](research/PROOF-TOOLS.md#transporting-a-known-obstruction-along-a-fixed-source-map) |
-| [P82](solved/P82-P83/P82-ESSENTIAL.md) — compact-covering s-images | Affirmative in ZFC via essential finite neighborhood covers. | [Replacing an open cover by finitely many essential fiber neighborhoods](research/PROOF-TOOLS.md#replacing-an-open-cover-by-finitely-many-essential-fiber-neighborhoods) |
-| [Ch. 49, Question 5.3 (p. 513): incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. | [Keeping every prototype compatible with the data](research/PROOF-TOOLS.md#keeping-every-prototype-compatible-with-the-data) |
-| [Ch. 49, Question 5.5 (p. 514): algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. | [Bounding instability by the distance to the failure set](research/PROOF-TOOLS.md#bounding-instability-by-the-distance-to-the-failure-set) |
-| [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes | [Counting disjoint open sets with a finite Haar bound](research/PROOF-TOOLS.md#counting-disjoint-open-sets-with-a-finite-haar-bound) |
-| [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample | [Transporting compact closure through a map](research/PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
-| [m117](solved/m117/README.md) — Ch. 5 Q9, countable-product C-embedding | Affirmative: dominated finite-coordinate approximations and uniform correction. [Audited Lean kernel](solved/m117/WeightedCylinder.lean) · [axioms](solved/m117/axioms.txt). | [Choosing a continuous truncation depth](research/PROOF-TOOLS.md#choosing-a-continuous-truncation-depth) |
-| [m129](solved/m129/README.md) — Ch. 6 Q1, double-arrow square | Affirmative in ZFC: exact rank 4, and finite powers have exact rank 2^r; [audited generic-fibre proof](solved/m129/GenericFibres.lean). | [Recovering all points of a fiber from its approach directions](research/PROOF-TOOLS.md#recovering-all-points-of-a-fiber-from-its-approach-directions) |
-| [m130](solved/m130/README.md) — Ch. 6 Q2, ordered square rank | Negative in ZFC: a compact LOTS of exact rank 3 has square in LΣ(≤7), not LΣ(9). [Lean kernel](solved/m130/GraphCarriers.lean) · [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159659705). | [Covering an uncountable square by countably many partial graphs](research/PROOF-TOOLS.md#covering-an-uncountable-square-by-countably-many-partial-graphs) |
-| [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). | [Using a well-founded tree of finite core witnesses](research/PROOF-TOOLS.md#using-a-well-founded-tree-of-finite-core-witnesses) |
-| [m172](solved/m172/README.md) — Ch. 7 Q23, countable case | Negative in ZFC; Lipin's crossing-fibre rank construction, reconstructed and [four Lean kernels audited](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748). | [Coloring a product by parent rank](research/PROOF-TOOLS.md#coloring-a-product-by-parent-rank) |
-| [m295](solved/m295/README.md) | Ch. 9 Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group. | [Retaining a product obstruction inside a thin coded set](research/PROOF-TOOLS.md#retaining-a-product-obstruction-inside-a-thin-coded-set) |
-| [m581](solved/m581/README.md) | Ch. 32 Problem 10. Affirmative in ZFC: the arc is the only finite graph with F_3(G) a product of two nondegenerate continua. Low-dimensional factor recognition and the multiplicative obstruction from intrinsic regular-component germs; Castañeda–Illanes, Kosiński, Rosicki and Bott credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49384792260). | [Detecting a Cartesian factor with local homology](research/PROOF-TOOLS.md#detecting-a-cartesian-factor-with-local-homology) |
-| [m605](solved/m605/README.md) | Ch. 32 Problem 34. Negative in ZFC: every lambda-dendroid has unicoherent finite symmetric products. Reconstruct finite-set inverse limits and recover intersections without surjectivity of the restricted intersection maps. Cook and Castañeda-Alvarado–Sánchez-Martínez credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49370138247). | [Reconstructing finite subsets from inverse-limit coordinates](research/PROOF-TOOLS.md#reconstructing-finite-subsets-from-inverse-limit-coordinates) |
-| [m637](solved/m637/README.md) | Ch. 33 Problem 13. Under the stated conjugacy hypothesis, a countable pruned tree of rational PL homeomorphisms constructs a convergent conjugacy sequence (non-effective transfinite selection); the skew tent example disproves piecewise differentiability. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). | [Using a pruned tree of approximate conjugacies](research/PROOF-TOOLS.md#using-a-pruned-tree-of-approximate-conjugacies) |
-| [m664](solved/m664/README.md) | Ch. 34 Question 18. Negative for powers n≥2: reconstruct Illanes's counterexample by successive synchronized light pullbacks and Hausdorff recovery. [Shared local audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49396517289); complete written topology, external review invited. | [Recovering limits from synchronized light pullbacks](research/PROOF-TOOLS.md#recovering-limits-from-synchronized-light-pullbacks) |
-| [m1042](solved/m1042/README.md) — Ch. 44 Q42(a) | Negative in ZFC: explicit commuting left-right actions of BS(2,3) give a four-word-test neighborhood with no relatively compact approximation. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210096630). | [Detecting an element invisible to all finite quotients](research/PROOF-TOOLS.md#detecting-an-element-invisible-to-all-finite-quotients) |
-| [m1056](solved/m1056/README.md) | Ch. 46 Q3. Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006). | [Recovering products of tiling systems from independent coordinates](research/PROOF-TOOLS.md#recovering-products-of-tiling-systems-from-independent-coordinates) |
-| [m618](solved/m618/README.md) | Ch. 32 Problem 47. Affirmative in ZFC, even for n≥2: small disjoint obstacles cannot block opposite product faces; recover an avoiding continuum neighborhood and transport it through the finite-fibre symmetric quotient. Illanes–Martínez-Montejano (2011) credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49373334361). | [Recovering ordered interval crossings from disjoint clopen patches](research/PROOF-TOOLS.md#recovering-ordered-interval-crossings-from-disjoint-clopen-patches) |
-| [m721](solved/m721/README.md) | Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints. | [Recovering Kelley approximation one arc at a time](research/PROOF-TOOLS.md#recovering-kelley-approximation-one-arc-at-a-time) |
-| [m771](solved/m771/README.md) | Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors. | [Ruling out a two-dimensional patch by a transverse coordinate](research/PROOF-TOOLS.md#ruling-out-a-two-dimensional-patch-by-a-transverse-coordinate) |
-| [m826](solved/m826/README.md) — Ch. 39 Problem 6 | Exact characterization of all targets via a single canonical finite-convergence forest and a set-sized fixed-point deletion test. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765); complete written proof. | [Building one finite-depth forest of convergence witnesses](research/PROOF-TOOLS.md#building-one-finite-depth-forest-of-convergence-witnesses) |
-| [m834](solved/m834/README.md) — Ch. 39 Q14 | Exact effective-descent criterion in Unif by simultaneous lifting of two adjacent entourage edges. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524); complete written uniformity and categorical argument. | [Coding incidence types and keeping a shared middle point](research/PROOF-TOOLS.md#coding-incidence-types-and-keeping-a-shared-middle-point) |
-| [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. | [Recovering tiling equivalence from two-sided distance tests](research/PROOF-TOOLS.md#recovering-tiling-equivalence-from-two-sided-distance-tests) |
-| [m1069](solved/m1069/README.md) | Ch. 46 Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation. | [Reading dynamical eigenvalues from translation commutation](research/PROOF-TOOLS.md#reading-dynamical-eigenvalues-from-translation-commutation) |
-| [m1161](solved/m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. | [Keeping all finite Boolean patterns independent](research/PROOF-TOOLS.md#keeping-all-finite-boolean-patterns-independent) |
-| [m1349](solved/m1349/README.md) — Ch. 58 Q10 | Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560); written proof. | [Making each coordinate test see finitely many points](research/PROOF-TOOLS.md#making-each-coordinate-test-see-finitely-many-points) |
-| [m1428](solved/m1428/README.md) — Ch. 60 Q5.7: multiplicative τ-normal functors | Exactly power functors with index size ≤τ; equality at actual uncountable weight; literal upper-bound reading negative. Credited Boolean-algebra recovery; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742). | [Recovering a compact-space functor from two-point tests](research/PROOF-TOOLS.md#recovering-a-compact-space-functor-from-two-point-tests) |
-| [m1429](solved/m1429/README.md) — Ch. 60 Q5.8 | Affirmative counterpart of Shchepin's spectral theorem for generalized normal functors, with standard continuous surjective spectra, completeness and weight bounds; one Hilbert-cube probe removes bicommutativity. Classical spectral antecedent credited. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). | [Testing kernel inclusion on the Hilbert cube and marking tuples](research/PROOF-TOOLS.md#testing-kernel-inclusion-on-the-hilbert-cube-and-marking-tuples) |
-| [m1229](solved/m1229/README.md) — Ch. 55 Problem 14 | Affirmative for compact and even pseudocompact domains via classical F_sigma heredity. [Lean cover audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166); function-space application written. | [Getting a point-finite refinement from increasing closed sets](research/PROOF-TOOLS.md#getting-a-point-finite-refinement-from-increasing-closed-sets) |
-| [m1234](solved/m1234/README.md) — Ch. 55 Problem 19 | Affirmative: dense hereditarily metacompact rational coefficient span for every compact ordinal interval; TBE-OP-2719 credited. [Lean rank audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580). | [Ranking finite coefficient lists](research/PROOF-TOOLS.md#ranking-finite-coefficient-lists) |
-| [m1476](solved/m1476/README.md) — Ch. 63 Q2.6, restricted families of representatives on the real line | Affirmative geometric answer in ZFC: a fixed Hausdorff-dimension-zero Cantor carrier plus one interval preserves the entire embeddability quotient; Borel-only representations are impossible in general. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49168756461). | [Keeping embeddability under a change of carrier](research/PROOF-TOOLS.md#keeping-embeddability-under-a-change-of-carrier) |
-| [m1497](solved/m1497/README.md) — Ch. 64 Q2 | Nontransitive anti-atoms exist in ZFC on every infinite set: unique short directed paths and subpolynomial rank partitions force every transitive refinement of a nondiscrete quasi-uniformity to be discrete. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49426059435); complete written proof. | [Separating bounded-length paths by rank or first difference](research/PROOF-TOOLS.md#separating-bounded-length-paths-by-rank-or-first-difference) |
-| [m1498](solved/m1498/README.md) — Ch. 64 Q3 | Intrinsic criterion for infima of quasi-uniform anti-atoms by joint Stone edge closure and minimal point hulls; subsequent counterexamples m1499/m1500 show failure even for uniformities. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49422319650); complete written proof. | [Composing adjacent edges in a Stone space](research/PROOF-TOOLS.md#composing-adjacent-edges-in-a-stone-space) |
-| [m1542](solved/m1542/README.md) — Ch. 66 Q1.15 | Affirmative in ZFC: rectangular cofinal accumulation recovers pseudocompactness of the mixed product, then the Stone–Čech dimension inequality applies. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49195162662); credited classical inputs. | [Recovering pseudocompactness from common rectangular hits](research/PROOF-TOOLS.md#recovering-pseudocompactness-from-common-rectangular-hits) |
-| [m1567](solved/m1567/README.md) — Ch. 66 Q4.2 | Affirmative in ZFC: finite and countable productivity and multiplication by Polish spaces using the same Polish-domain characterization. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49311578608). | [Using a weighted product metric](research/PROOF-TOOLS.md#using-a-weighted-product-metric) |
-| [m1583](solved/m1583/README.md) | Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. | [Pulling a sequence neighborhood back to a compact carrier](research/PROOF-TOOLS.md#pulling-a-sequence-neighborhood-back-to-a-compact-carrier) |
-| [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). | [Excluding sigma-compactness by a coordinate diagonal](research/PROOF-TOOLS.md#excluding-sigma-compactness-by-a-coordinate-diagonal) |
-| [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). | [Finding a vertical interval retained by a closed network member](research/PROOF-TOOLS.md#finding-a-vertical-interval-retained-by-a-closed-network-member) |
-| [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). | [Removing thin selections while retaining open images](research/PROOF-TOOLS.md#removing-thin-selections-while-retaining-open-images) |
-| [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). | [Flattening two sequential closures by finite traces](research/PROOF-TOOLS.md#flattening-two-sequential-closures-by-finite-traces) |
-| [m1597](solved/m1597/README.md) — fixed point indices | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. | [Recovering periodicity obstructions from winding numbers](research/PROOF-TOOLS.md#recovering-periodicity-obstructions-from-winding-numbers) |
-| [m1606](solved/m1606/README.md) | Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces. Written proof with Lean kernel. | [Testing a cover by two kinds of Cauchy sequences](research/PROOF-TOOLS.md#testing-a-cover-by-two-kinds-of-cauchy-sequences) |
+| [P22](solved/P22/README.md) | Equivalent to the existence of a Souslin tree. Project reconstruction of the published argument credited to Gruenhage. | [Using minimal rectangles in a tree-like basis](PROOF-TOOLS.md#using-minimal-rectangles-in-a-tree-like-basis) |
+| [P23](solved/P23/README.md) — irrational Sorgenfrey line | Affirmative in ZFC; ranked split-interval Scott domain. Endpoint-retention core verified in Lean; complete topological construction written. | [Retaining an endpoint of a nested interval](PROOF-TOOLS.md#retaining-an-endpoint-of-a-nested-interval) |
+| [P26](solved/P26/README.md) — heredity of weak perfection in GO-spaces | Affirmative in ZFC, even for GO-subspaces of weakly perfect T₁ spaces | [Repairing dense tests in a convex basis](PROOF-TOOLS.md#repairing-dense-tests-in-a-convex-basis) |
+| [P28](solved/P28/README.md) — branch orders excluding a copy in each node | ZFC classification by countably many monotone quotients with closed joint image. [Lean reconstruction](solved/P28/Quotients.lean#L475) | [Recovering an ordered branch space from scalar coordinates](PROOF-TOOLS.md#recovering-an-ordered-branch-space-from-scalar-coordinates) |
+| [P29](solved/P29/README.md) — representation by countable trees | ZFC characterization: removing a countable subset leaves a Gδ subset of ℝ | [Removing countable boundary exceptions in an order](PROOF-TOOLS.md#removing-countable-boundary-exceptions-in-an-order) |
+| [P31 — Aronszajn trees](solved/P31/README.md) | A Souslin subtree obtained by pruning to cones with interior | [Pruning tree cones that have empty interior](PROOF-TOOLS.md#pruning-tree-cones-that-have-empty-interior) |
+| [P49 — restricted Niemytzki planes](solved/P49/README.md) | ZFC characterization: property (a) iff the boundary subset of the real line is a Δ-set. Both directions proved; tangent-score bridge verified in Lean. | [Measuring membership in a tangent disk](PROOF-TOOLS.md#measuring-membership-in-a-tangent-disk) |
+| [P65–P67](solved/P65-P67/README.md) | Negative via a common target ℕ ⊔ S and a target-retract proof using a published base counterexample. | [Restricting a function-space argument to a retract of the target](PROOF-TOOLS.md#restricting-a-function-space-argument-to-a-retract-of-the-target) |
+| [P68 — universal concordance detector](solved/P68/README.md) | Negative in ZFC: any fixed family of targets admits one simultaneous harmonic domain that fails self-concordance. [`familyCounterexample`](solved/P68/Detector.lean#L358). | [Transporting a known obstruction along a fixed source map](PROOF-TOOLS.md#transporting-a-known-obstruction-along-a-fixed-source-map) |
+| [P82](solved/P82-P83/P82-ESSENTIAL.md) — compact-covering s-images | Affirmative in ZFC via essential finite neighborhood covers. | [Replacing an open cover by finitely many essential fiber neighborhoods](PROOF-TOOLS.md#replacing-an-open-cover-by-finitely-many-essential-fiber-neighborhoods) |
+| [Ch. 49, Question 5.3 (p. 513): incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. | [Keeping every prototype compatible with the data](PROOF-TOOLS.md#keeping-every-prototype-compatible-with-the-data) |
+| [Ch. 49, Question 5.5 (p. 514): algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. | [Bounding instability by the distance to the failure set](PROOF-TOOLS.md#bounding-instability-by-the-distance-to-the-failure-set) |
+| [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes | [Counting disjoint open sets with a finite Haar bound](PROOF-TOOLS.md#counting-disjoint-open-sets-with-a-finite-haar-bound) |
+| [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample | [Transporting compact closure through a map](PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
+| [m117](solved/m117/README.md) — Ch. 5 Q9, countable-product C-embedding | Affirmative: dominated finite-coordinate approximations and uniform correction. [Audited Lean kernel](solved/m117/WeightedCylinder.lean) · [axioms](solved/m117/axioms.txt). | [Choosing a continuous truncation depth](PROOF-TOOLS.md#choosing-a-continuous-truncation-depth) |
+| [m129](solved/m129/README.md) — Ch. 6 Q1, double-arrow square | Affirmative in ZFC: exact rank 4, and finite powers have exact rank 2^r; [audited generic-fibre proof](solved/m129/GenericFibres.lean). | [Recovering all points of a fiber from its approach directions](PROOF-TOOLS.md#recovering-all-points-of-a-fiber-from-its-approach-directions) |
+| [m130](solved/m130/README.md) — Ch. 6 Q2, ordered square rank | Negative in ZFC: a compact LOTS of exact rank 3 has square in LΣ(≤7), not LΣ(9). [Lean kernel](solved/m130/GraphCarriers.lean) · [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159659705). | [Covering an uncountable square by countably many partial graphs](PROOF-TOOLS.md#covering-an-uncountable-square-by-countably-many-partial-graphs) |
+| [m144](solved/m144/README.md) — Ch. 6 Q16, absoluteness of compact LΣ(<ω) | Affirmative in ZFC (upward Wallman interpretation), by well-founded finite-core witness trees. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49162823217). | [Using a well-founded tree of finite core witnesses](PROOF-TOOLS.md#using-a-well-founded-tree-of-finite-core-witnesses) |
+| [m172](solved/m172/README.md) — Ch. 7 Q23, countable case | Negative in ZFC; Lipin's crossing-fibre rank construction, reconstructed and [four Lean kernels audited](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49236974748). | [Coloring a product by parent rank](PROOF-TOOLS.md#coloring-a-product-by-parent-rank) |
+| [m295](solved/m295/README.md) | Ch. 9 Q10.4. Yes under CH. Prefix coding retains a closed non-Menger rectangle in an unbounded strong measure zero group. | [Retaining a product obstruction inside a thin coded set](PROOF-TOOLS.md#retaining-a-product-obstruction-inside-a-thin-coded-set) |
+| [m581](solved/m581/README.md) | Ch. 32 Problem 10. Affirmative in ZFC: the arc is the only finite graph with F_3(G) a product of two nondegenerate continua. Low-dimensional factor recognition and the multiplicative obstruction from intrinsic regular-component germs; Castañeda–Illanes, Kosiński, Rosicki and Bott credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49384792260). | [Detecting a Cartesian factor with local homology](PROOF-TOOLS.md#detecting-a-cartesian-factor-with-local-homology) |
+| [m605](solved/m605/README.md) | Ch. 32 Problem 34. Negative in ZFC: every lambda-dendroid has unicoherent finite symmetric products. Reconstruct finite-set inverse limits and recover intersections without surjectivity of the restricted intersection maps. Cook and Castañeda-Alvarado–Sánchez-Martínez credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49370138247). | [Reconstructing finite subsets from inverse-limit coordinates](PROOF-TOOLS.md#reconstructing-finite-subsets-from-inverse-limit-coordinates) |
+| [m637](solved/m637/README.md) | Ch. 33 Problem 13. Under the stated conjugacy hypothesis, a countable pruned tree of rational PL homeomorphisms constructs a convergent conjugacy sequence (non-effective transfinite selection); the skew tent example disproves piecewise differentiability. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49357490345). | [Using a pruned tree of approximate conjugacies](PROOF-TOOLS.md#using-a-pruned-tree-of-approximate-conjugacies) |
+| [m664](solved/m664/README.md) | Ch. 34 Question 18. Negative for powers n≥2: reconstruct Illanes's counterexample by successive synchronized light pullbacks and Hausdorff recovery. [Shared local audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49396517289); complete written topology, external review invited. | [Recovering limits from synchronized light pullbacks](PROOF-TOOLS.md#recovering-limits-from-synchronized-light-pullbacks) |
+| [m1042](solved/m1042/README.md) — Ch. 44 Q42(a) | Negative in ZFC: explicit commuting left-right actions of BS(2,3) give a four-word-test neighborhood with no relatively compact approximation. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49210096630). | [Detecting an element invisible to all finite quotients](PROOF-TOOLS.md#detecting-an-element-invisible-to-all-finite-quotients) |
+| [m1056](solved/m1056/README.md) | Ch. 46 Q3. Affirmative in ZFC: finite Cartesian products of canonical Sturmian cut-and-project tilings give quasiperiodic hulls of explicit polyhedral shape (S¹∨S¹)^d, metrically equivalent to toral Kronecker actions. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49213069006). | [Recovering products of tiling systems from independent coordinates](PROOF-TOOLS.md#recovering-products-of-tiling-systems-from-independent-coordinates) |
+| [m618](solved/m618/README.md) | Ch. 32 Problem 47. Affirmative in ZFC, even for n≥2: small disjoint obstacles cannot block opposite product faces; recover an avoiding continuum neighborhood and transport it through the finite-fibre symmetric quotient. Illanes–Martínez-Montejano (2011) credited. [Local Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49373334361). | [Recovering ordered interval crossings from disjoint clopen patches](PROOF-TOOLS.md#recovering-ordered-interval-crossings-from-disjoint-clopen-patches) |
+| [m721](solved/m721/README.md) | Ch. 35 Problem 29. Kelley is equivalent to one-sided approximation of individual arcs with perturbed endpoints. | [Recovering Kelley approximation one arc at a time](PROOF-TOOLS.md#recovering-kelley-approximation-one-arc-at-a-time) |
+| [m771](solved/m771/README.md) | Ch. 36 Problem 5.9. A totally disconnected transverse image and a line-embeddable fiber exclude singleton disk interiors. | [Ruling out a two-dimensional patch by a transverse coordinate](PROOF-TOOLS.md#ruling-out-a-two-dimensional-patch-by-a-transverse-coordinate) |
+| [m826](solved/m826/README.md) — Ch. 39 Problem 6 | Exact characterization of all targets via a single canonical finite-convergence forest and a set-sized fixed-point deletion test. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49418605765); complete written proof. | [Building one finite-depth forest of convergence witnesses](PROOF-TOOLS.md#building-one-finite-depth-forest-of-convergence-witnesses) |
+| [m834](solved/m834/README.md) — Ch. 39 Q14 | Exact effective-descent criterion in Unif by simultaneous lifting of two adjacent entourage edges. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413638524); complete written uniformity and categorical argument. | [Coding incidence types and keeping a shared middle point](PROOF-TOOLS.md#coding-incidence-types-and-keeping-a-shared-middle-point) |
+| [m1061](solved/m1061/README.md) | Ch. 46 Q8. Linear equivalence iff two-sided finite orbit-distance tests with coverage succeed at all scales. | [Recovering tiling equivalence from two-sided distance tests](PROOF-TOOLS.md#recovering-tiling-equivalence-from-two-sided-distance-tests) |
+| [m1069](solved/m1069/README.md) | Ch. 46 Q16. A translation-graded quiver algebra recovers continuous eigenvalues by homogeneous commutation. | [Reading dynamical eigenvalues from translation commutation](PROOF-TOOLS.md#reading-dynamical-eigenvalues-from-translation-commutation) |
+| [m1161](solved/m1161/README.md) | Ch. 52 Q11. No for infinite algebras. Continuum many independent elements with infinitely many prescribed antichain witnesses per pattern. | [Keeping all finite Boolean patterns independent](PROOF-TOOLS.md#keeping-all-finite-boolean-patterns-independent) |
+| [m1349](solved/m1349/README.md) — Ch. 58 Q10 | Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560); written proof. | [Making each coordinate test see finitely many points](PROOF-TOOLS.md#making-each-coordinate-test-see-finitely-many-points) |
+| [m1428](solved/m1428/README.md) — Ch. 60 Q5.7: multiplicative τ-normal functors | Exactly power functors with index size ≤τ; equality at actual uncountable weight; literal upper-bound reading negative. Credited Boolean-algebra recovery; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742). | [Recovering a compact-space functor from two-point tests](PROOF-TOOLS.md#recovering-a-compact-space-functor-from-two-point-tests) |
+| [m1429](solved/m1429/README.md) — Ch. 60 Q5.8 | Affirmative counterpart of Shchepin's spectral theorem for generalized normal functors, with standard continuous surjective spectra, completeness and weight bounds; one Hilbert-cube probe removes bicommutativity. Classical spectral antecedent credited. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). | [Testing kernel inclusion on the Hilbert cube and marking tuples](PROOF-TOOLS.md#testing-kernel-inclusion-on-the-hilbert-cube-and-marking-tuples) |
+| [m1229](solved/m1229/README.md) — Ch. 55 Problem 14 | Affirmative for compact and even pseudocompact domains via classical F_sigma heredity. [Lean cover audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49419965166); function-space application written. | [Getting a point-finite refinement from increasing closed sets](PROOF-TOOLS.md#getting-a-point-finite-refinement-from-increasing-closed-sets) |
+| [m1234](solved/m1234/README.md) — Ch. 55 Problem 19 | Affirmative: dense hereditarily metacompact rational coefficient span for every compact ordinal interval; TBE-OP-2719 credited. [Lean rank audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49413984580). | [Ranking finite coefficient lists](PROOF-TOOLS.md#ranking-finite-coefficient-lists) |
+| [m1476](solved/m1476/README.md) — Ch. 63 Q2.6, restricted families of representatives on the real line | Affirmative geometric answer in ZFC: a fixed Hausdorff-dimension-zero Cantor carrier plus one interval preserves the entire embeddability quotient; Borel-only representations are impossible in general. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49168756461). | [Keeping embeddability under a change of carrier](PROOF-TOOLS.md#keeping-embeddability-under-a-change-of-carrier) |
+| [m1497](solved/m1497/README.md) — Ch. 64 Q2 | Nontransitive anti-atoms exist in ZFC on every infinite set: unique short directed paths and subpolynomial rank partitions force every transitive refinement of a nondiscrete quasi-uniformity to be discrete. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49426059435); complete written proof. | [Separating bounded-length paths by rank or first difference](PROOF-TOOLS.md#separating-bounded-length-paths-by-rank-or-first-difference) |
+| [m1498](solved/m1498/README.md) — Ch. 64 Q3 | Intrinsic criterion for infima of quasi-uniform anti-atoms by joint Stone edge closure and minimal point hulls; subsequent counterexamples m1499/m1500 show failure even for uniformities. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49422319650); complete written proof. | [Composing adjacent edges in a Stone space](PROOF-TOOLS.md#composing-adjacent-edges-in-a-stone-space) |
+| [m1542](solved/m1542/README.md) — Ch. 66 Q1.15 | Affirmative in ZFC: rectangular cofinal accumulation recovers pseudocompactness of the mixed product, then the Stone–Čech dimension inequality applies. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49195162662); credited classical inputs. | [Recovering pseudocompactness from common rectangular hits](PROOF-TOOLS.md#recovering-pseudocompactness-from-common-rectangular-hits) |
+| [m1567](solved/m1567/README.md) — Ch. 66 Q4.2 | Affirmative in ZFC: finite and countable productivity and multiplication by Polish spaces using the same Polish-domain characterization. [Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49311578608). | [Using a weighted product metric](PROOF-TOOLS.md#using-a-weighted-product-metric) |
+| [m1583](solved/m1583/README.md) | Exact compact-lift characterization by sequence neighborhoods, via a compact remainder argument and the universal sum of convergent sequences. | [Pulling a sequence neighborhood back to a compact carrier](PROOF-TOOLS.md#pulling-a-sequence-neighborhood-back-to-a-compact-carrier) |
+| [m1585](solved/m1585/README.md) — Ch. 68 Q5, connected k-spaces | Negative in ZFC: the countable real product is not sigma-compact; a connected locally compact paracompact source is. [Audited diagonal obstruction](solved/m1585/SigmaObstruction.lean). | [Excluding sigma-compactness by a coordinate diagonal](PROOF-TOOLS.md#excluding-sigma-compactness-by-a-coordinate-diagonal) |
+| [m1590](solved/m1590/README.md) — Ch. 68 Q10, strong Sigma-star products | Affirmative in ZFC: vertical interval traces and compact carrier recovery; [Lean kernel](solved/m1590/VerticalTraces.lean). | [Finding a vertical interval retained by a closed network member](PROOF-TOOLS.md#finding-a-vertical-interval-retained-by-a-closed-network-member) |
+| [m1591](solved/m1591/README.md) — Ch. 68 Q11, open compact images of aleph-zero spaces | Negative in ZFC: finite-fibre thickening of a binary-tree fan; [Lean kernel](solved/m1591/FiniteFibres.lean). | [Removing thin selections while retaining open images](PROOF-TOOLS.md#removing-thin-selections-while-retaining-open-images) |
+| [m1593](solved/m1593/README.md) — Ch. 68 Q13, sigma-CF quasi-bases | Affirmative in ZFC: compact-trace diagonal recovers a sigma-CF open base; [Lean kernel](solved/m1593/TraceDiagonal.lean). | [Flattening two sequential closures by finite traces](PROOF-TOOLS.md#flattening-two-sequential-closures-by-finite-traces) |
+| [m1597](solved/m1597/README.md) — fixed point indices | Negative for general periodicity by the project's direct polar-map counterexample and winding-degree computation; full sequence classification credited to Hernández-Corbato–Ruiz del Portal (2015). Written argument. | [Recovering periodicity obstructions from winding numbers](PROOF-TOOLS.md#recovering-periodicity-obstructions-from-winding-numbers) |
+| [m1606](solved/m1606/README.md) | Q13. Intrinsic characterization by signed norm matrices and two well-founded trees on dense traces. Written proof with Lean kernel. | [Testing a cover by two kinds of Cauchy sequences](PROOF-TOOLS.md#testing-a-cover-by-two-kinds-of-cauchy-sequences) |
 
 ### Case-specific proof steps
 
@@ -667,5 +667,5 @@ The remaining questions are not necessarily open: their status still needs revie
 ## Research index
 
 - [Partial results and proof dependencies](research/PARTIAL-RESULTS.md): proved cases, intermediate theorems, obstructions and the exact remaining steps, organized by problem.
-- [Proof Tools We Found](research/PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).
+- [Proof Tools We Found](PROOF-TOOLS.md) · [Problem registry](PROBLEMS.md) · [Methodology](METHODOLOGY.md).
 - [Research archive](https://github.com/luiscnoguera/Topology-Open-Problems/tree/archive/main-research-2026-12-14): historical research notes, experiments, datasets, and regression tests.
