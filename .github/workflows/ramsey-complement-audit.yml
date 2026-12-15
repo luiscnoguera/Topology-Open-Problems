@@ -28,6 +28,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean -DwarningAsError=true research/RamseyComplement/SelectionCore.lean 2>&1 | tee /tmp/selection.log
+          lake env lean -DwarningAsError=true research/RamseyComplement/HubCore.lean 2>&1 | tee -a /tmp/selection.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/selection.log
       - name: Exhaustive finite ternary tables
         run: python3 research/RamseyComplement/finite_types.py
