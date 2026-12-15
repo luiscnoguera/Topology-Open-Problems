@@ -1,5 +1,10 @@
 # m773 · Chapter 36, Problem 5.11
 
+**Visual proof**
+
+- [m773: Two hyperspace orbits](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m773-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 355](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=355) · project proof.
 
 **Two orbits on full, component-bounded and finite hyperspaces characterized by finite matching tests.**
