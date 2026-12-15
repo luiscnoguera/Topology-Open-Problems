@@ -98,6 +98,19 @@ Run `python render_dendrite_series.py m691` to reproduce these episodes.
 
 Run `python render_dendroid_66.py m709` to reproduce these episodes.
 
+- [m747, Non-Borel endpoints by Cantor folds](m747-visual-proof.mp4)
+- [m750, Separate shore sets fail jointly](m750-visual-proof.mp4)
+- [m751, Three orbits of a compactified ray](m751-visual-proof.mp4)
+- [m753, Unique cut point and two orbits](m753-visual-proof.mp4)
+- [m754, Pointed two-homogeneity with two marks](m754-visual-proof.mp4)
+- [m756, Junction and pseudo-arc orbits](m756-visual-proof.mp4)
+- [m758, Two orbits of cut-free graphs](m758-visual-proof.mp4)
+- [m763, A two-orbit cone from double suspension](m763-visual-proof.mp4)
+- [m764, Homology distinguishes the suspension poles](m764-visual-proof.mp4)
+- [m771, The endpoint half-plane excludes singleton disk interiors](m771-visual-proof.mp4)
+
+Run `python render_orbits_76.py m747` to reproduce these episodes.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
