@@ -1,5 +1,10 @@
 # m421 · A Boolean group with simultaneous Fréchet witnesses
 
+**Visual proof**
+
+- [m421: A nonmetrizable Fréchet Boolean group](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/21b7583f024b7c34af183046547d78b52ebea2ee/media/proof-series/m421-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 23 Q1, draft p. 202](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=212). Can the finite subsets of ω under symmetric difference carry a nonmetrizable Fréchet group topology?
 
 **Independent relative to ZFC.** In the [Hrušák–Ramos-García model](https://doi.org/10.1016/j.aim.2014.05.009) every countable Hausdorff Fréchet group is metrizable. This settles the negative side on precisely this group.
