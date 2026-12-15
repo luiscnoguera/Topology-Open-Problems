@@ -1,5 +1,10 @@
 # m1451 — Total hyperbolic volume cannot distinguish Cantor complements
 
+**Visual proof**
+
+- [m1451: Cantor ends force infinite hyperbolic volume](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3c3b1eab6ea60cb02885b9b7ded7ab3f81af2de0/media/proof-series/m1451-visual-proof.mp4)
+
+
 **Negative answer for complete hyperbolic metrics — project finite-separation proof and credited literature deduction.** Chapter 62, draft p.671, Q10. [Book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=681).
 
 Let C be a Cantor set in S³ and M=S³\C. The Freudenthal end space of M is homeomorphic to C; see Garity and Repovš, *Homogeneity groups of ends of open 3-manifolds*, [author manuscript](https://sites.science.oregonstate.edu/~garity/Research/AbelianHomogeneity.pdf), Introduction, p.1. In particular M has infinitely many ends.
