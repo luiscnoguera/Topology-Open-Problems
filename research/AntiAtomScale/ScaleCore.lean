@@ -56,7 +56,12 @@ theorem rank_partition_diagonal {X I : Type*}
     exact (Nat.ne_of_lt (hstrict _ _ he.1 hn)) he.2.2
   · intro he
     change e.1 = e.2 at he
-    exact ⟨by rw [he]; exact hrefl _, by simp [he]⟩
+    refine ⟨?_, ?_⟩
+    · change T e.1 e.2
+      rw [he]
+      exact hrefl _
+    · change block e.1 = block e.2 ∧ rank e.1 = rank e.2
+      simp [he]
 
 theorem discrete_of_rank_cut {X : Type*}
     (U : Filter (X × X)) (T P : Set (X × X))
