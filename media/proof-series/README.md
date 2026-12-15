@@ -265,8 +265,8 @@ Reproduce these episodes with `python render_final13.py m1398`.
 
 Reproduce these episodes with `python render_networks_14.py m53`.
 
-- [Ch49-Q5.3, Fidelity when prototypes are ambiguous](Ch49-Q5.3-visual-proof.mp4)
-- [Ch49-Q5.5, The exact stability radius of an interval mesh](Ch49-Q5.5-visual-proof.mp4)
+- [Chapter 49, Question 5.3: Fidelity when prototypes are ambiguous](Ch49-Q5.3-visual-proof.mp4)
+- [Chapter 49, Question 5.5: The exact stability radius of an interval mesh](Ch49-Q5.5-visual-proof.mp4)
 
 Reproduce these episodes with `python render_ch49.py Ch49-Q5.3`.
 
@@ -349,6 +349,6 @@ Reproduce these episodes with `python render_dimension_20.py m1359`.
 
 Reproduce these episodes with `python render_final21.py m1422`.
 
-[Numbered worklist](inventory.tsv): 261 numbered project solutions, covering the original 200 and the 61 added in the second round. The two unnumbered Chapter 49 episodes are listed above separately. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
+[Numbered worklist](inventory.tsv): 261 numbered project solutions, covering the original 200 and the 61 added in the second round. The two episodes listed separately above use the authors' question numbers: [Chapter 49, Question 5.3 (p. 513)](https://tpeters.engr.uconn.edu/ctop-prob.pdf#page=23) and [Question 5.5 (p. 514)](https://tpeters.engr.uconn.edu/ctop-prob.pdf#page=24). Neither has a separate marginal ID in the volume preprint. Shared folders can have multiple subquestions. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
