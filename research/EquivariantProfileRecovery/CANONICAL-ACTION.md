@@ -4,7 +4,7 @@
 
 ## 1. m1570: exact classification tests without quantifying over actions
 
-Let X be a nonempty Tychonoff space and K a Hausdorff compactification, identifying X with its dense copy. Define H=Homeo(K;X), the group of all homeomorphisms h of K with h(X)=X, with the subspace compact-open topology from Homeo(K). This is a Hausdorff topological group, and its evaluation action on K is continuous (the domain K is compact Hausdorff).
+Let X be a nonempty Tychonoff space and K a Hausdorff compactification, identifying X with its dense copy. The empty space has only its empty compactification, with all three properties trivially. Define H=Homeo(K;X), the group of all homeomorphisms h of K with h(X)=X, with the subspace compact-open topology from Homeo(K). This is a Hausdorff topological group, and its evaluation action on K is continuous (the domain K is compact Hausdorff).
 
 Order compactifications by domination: L≥K when a continuous map L→K fixes X. All such maps are automatically surjective and unique by density; if both are equivariant compactifications, the map is automatically equivariant by checking on X and using density.
 
@@ -59,7 +59,7 @@ Consequences:
 
 ## 3. m1561: two exact extension obstructions
 
-A continuous retraction r:G→X of a precompact Hausdorff group onto a compact subspace need not extend to its compact completion. If r is uniformly continuous for the two-sided uniformity, however, it extends to a continuous retraction of the completion by completeness of compact Hausdorff X. If G is pseudocompact, Comfort–Ross's theorem identifies βG with the compact group completion; every continuous map r into compact Hausdorff X extends by the Stone–Čech universal property. Thus the finite CW Mal'tsev counterexamples of Cauty to compact-group retrality (the reference [5] immediately preceding Q2.13) cannot be retracts of a pseudocompact group, or retracts by a uniformly continuous map of any precompact group. A hypothetical precompact witness must be nonpseudocompact and its retraction cannot be uniformly continuous. This does NOT rule out an arbitrary continuous precompact witness.
+A continuous retraction r:G→X of a precompact Hausdorff group onto a compact subspace need not extend to its compact completion. If r is uniformly continuous for the two-sided uniformity, however, it extends to a continuous retraction of the completion by completeness of compact Hausdorff X. If G is pseudocompact, Comfort–Ross's theorem identifies βG with the compact group completion; every continuous map r into compact Hausdorff X extends by the Stone–Čech universal property. Thus the compact Mal'tsev counterexamples of Cauty to compact-group retrality (the reference [5] immediately preceding Q2.13) cannot be retracts of a pseudocompact group, or retracts by a uniformly continuous map of any precompact group. A hypothetical precompact witness must be nonpseudocompact and its retraction cannot be uniformly continuous. This does NOT rule out an arbitrary continuous precompact witness.
 
 For contrast a continuous nonuniform retraction on a dense subgroup can occur even onto a finite compactum: in the dense rational subgroup Q/Z of the circle choose two distinct irrational endpoints, forming a clopen cut in Q/Z; map the two sides to one rational point in each side. This is a retraction onto a two-point set, not uniformly continuous because points on opposite sides approach a common irrational endpoint. The example does not disprove existence of another uniform retraction or compact witness.
 

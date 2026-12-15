@@ -20,17 +20,14 @@ theorem minimal_restrict {A : Type*} [Preorder A] (S T : Set A)
 theorem safe_pair_test {A : Type*} (C : Set (A × A) → Set (A × A))
     (adm : Set (A × A) → Prop) (R : Set (A × A))
     (hinc : ∀ S, S ⊆ C S)
-    (hmin : ∀ S T, adm T → S ⊆ T → C S ⊆ T)
-    (hdown : ∀ S T, S ⊆ T → adm T → adm S) :
+    (hsafe : ∀ (p : A × A) T, adm T → p ∈ T → adm (C {p})) :
     (∀ T, adm T → T ⊆ R) ↔
       ∀ p : A × A, adm (C {p}) → p ∈ R := by
   constructor
   · intro h p hp
     exact h (C {p}) hp (hinc {p} (by simp))
   · intro h T hT p hp
-    have hs : ({p} : Set (A × A)) ⊆ T := by
-      simpa using hp
-    exact h p (hdown _ T (hmin _ T hT hs) hT)
+    exact h p (hsafe p T hT hp)
 
 theorem singleton_fiber_transport {A B : Type*}
     (f : A → B) (u v : A → A) (t : B → B)
@@ -39,7 +36,11 @@ theorem singleton_fiber_transport {A B : Type*}
     (x : A) (hx : ∀ z, f z = f x → z = x)
     (y : A) (hy : f y = f (u x)) : y = u x := by
   have he : f (v y) = f x := by
-    rw [hf, hy, ← hf, hu]
+    calc
+      f (v y) = t (f y) := hf y
+      _ = t (f (u x)) := congrArg t hy
+      _ = f (v (u x)) := (hf (u x)).symm
+      _ = f x := congrArg f (hu x)
   have hz := hx (v y) he
   calc
     y = u (v y) := (hv y).symm
