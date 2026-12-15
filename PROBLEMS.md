@@ -1165,3 +1165,10 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - m1560: prior direct compact metrizable figure-eight counterexample located (Topology by Example TBE-OP-2456); manifold clause not settled.
 
 [Proofs](research/EquivariantProfileRecovery/SPLIT-RECOVERY.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565). Exact local regression: 117,186 reduced words and 4,500 coinduction cases. No marginal added; ledger stays at 291 project, 95 external, 1,227 pending.
+
+### 2026-12-15 — Local Lie detection and precompact recurrence
+
+- m980: affirmative for any locally compact group witness with arbitrary acting G, and for families of such point-separating witnesses. The earlier compact-word-stratum transfer for locally compact or k-omega acting groups is retained. General case pending.
+- m1561: the specified canonical retraction can fail continuity in the precompact free topology, even for a continuous operation on [0,1]. The existence of a precompact group retract for arbitrary Mal'tsev compacta remains pending.
+
+[Complete restricted proofs](research/EquivariantProfileRecovery/LOCAL-LIE-RECOVERY.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md). Local exact regressions: 202 alternating words and 2,730 odd binary lists. Audit [49612965597](undefined) at 0ee8144cc9a9e1ac1a530345ff0a44f41fdf5d4e: in_progress, no conclusion yet. No change to the numbered ledger.

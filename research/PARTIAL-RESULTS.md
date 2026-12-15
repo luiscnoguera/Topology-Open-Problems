@@ -401,3 +401,7 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 
 
 **Compact word-stratum transfer:** [SPLIT-RECOVERY.md](EquivariantProfileRecovery/SPLIT-RECOVERY.md#8-compactification-and-finite-word-strata-remove-the-k-omega-witness-hypothesis-in-m980) proves m980 for locally compact or k-omega acting groups alone, using equivariant compactification and Graev's compact strata. General case remains pending. Previous [audit 49600363565](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565) completed successfully; the new topological argument is written, not formally audited.
+
+### Local Lie detection and precompact recurrence (2026-12-15)
+
+[Proofs](EquivariantProfileRecovery/LOCAL-LIE-RECOVERY.md) · [tree](EquivariantProfileRecovery/POSSIBILITY-TREE.md). m980 is proved for all locally compact automorphic witnesses and arbitrary acting G by finite coset Lie detection and coinduction. General m980 pending. m1561: if m(b,a,b)=b for distinct points then the specified canonical r^m and R^m fail continuity in the precompact free topology; examples are the two-point compactum and the interval with clamped ternary subtraction. The general retract existence clause remains pending. Neither marginal counted. Audit [49612965597](undefined) at 0ee8144cc9a9e1ac1a530345ff0a44f41fdf5d4e: in_progress, no conclusion yet.

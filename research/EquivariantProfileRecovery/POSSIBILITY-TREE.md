@@ -36,6 +36,10 @@ flowchart TD
     A1 -.-> N4
     N --> L["Open-subgroup coinduction"]
     L --> L1["m980 compact group witnesses via Peter–Weyl — written"]
+    L1 --> L3["m980 all locally compact witnesses via stable Lie quotients — written"]
+    L3 -.-> N4
+    T2 --> PC["Power recurrence in precompact groups"]
+    PC --> PC1["m1561 specified canonical retraction can be discontinuous — partial"]
     L --> L2["m974 universal Stone G-space — written"]
     O2 --> H["Haar smoothing"]
     H --> H1["m974 locally compact acting group, all weights — written"]
@@ -75,3 +79,9 @@ flowchart TD
 
 
 **Compact word-stratum transfer:** [SPLIT-RECOVERY.md](SPLIT-RECOVERY.md#8-compactification-and-finite-word-strata-remove-the-k-omega-witness-hypothesis-in-m980) proves m980 for locally compact or k-omega acting groups alone, using equivariant compactification and Graev's compact strata. General case remains pending. Previous [audit 49600363565](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565) completed successfully; the new topological argument is written, not formally audited.
+
+## Local Lie and precompact recurrence update
+
+[Proofs](LOCAL-LIE-RECOVERY.md). Each finite word is detected after passing to a stable open almost connected subgroup of the locally compact witness, finitely many cosets and a word-dependent compact normal kernel. The quotient Lie group has finitely many components and locally compact automorphism group. The prior coinduction recovers the full acting group without assuming it is locally compact. The result also works for point-separating equivariant maps into locally compact witnesses. This extends m980 but does not close it generally.
+
+A different branch is recurrence of powers in precompact groups: if m(b,a,b)=b with a≠b, the canonical Mal'tsev retraction of (ba⁻¹)^n a is b for every positive n, but such words return arbitrarily close to a in every precompact topology. This disproves the specified-operation continuity clause of m1561, even on [0,1]. The existential retract clause remains unproved. Audit [49612965597](undefined) at 0ee8144cc9a9e1ac1a530345ff0a44f41fdf5d4e: in_progress, no conclusion yet.

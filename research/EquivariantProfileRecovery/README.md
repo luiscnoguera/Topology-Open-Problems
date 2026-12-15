@@ -52,3 +52,7 @@ This applies to the counterexamples in m979: their topology changes even though 
 ## Split recovery
 
 [Centralizing letters, open-subgroup coinduction, compact witnesses, and Haar smoothing](SPLIT-RECOVERY.md) extend the possibility tree. General m980 is now reduced in both directions to split centralizer amalgamation; no assertion that the latter is always Hausdorff.
+
+## Local Lie and precompact recurrence
+
+[Local Lie recovery](LOCAL-LIE-RECOVERY.md) reduces finite free words in locally compact automorphic witnesses to a locally compact affine action, then coinduces. The same note proves a two-letter obstruction to continuity of a specified canonical Mal'tsev retraction in the free precompact topology. Both numbered marginals remain pending in full.
