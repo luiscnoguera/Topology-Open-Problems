@@ -1178,3 +1178,13 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - [m969](solved/m969/README.md): negative external direct answer TBE-OP-1979; same grid extends to every nontrivial finite group.
 - [m1560](solved/m1560/README.md): Negative in ZFC for compact spaces, metrizable compacta and manifolds: odd-sphere stereographic translation and comparison of two distances give a separately continuous Mal'tsev operation on S^5; Adams's H-space obstruction excludes every jointly continuous one. [Five scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615).
 - Previous local Lie audit [49612965597](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49612965597) passed four declarations; m980 and the existential clause of m1561 remain pending. No duplicate count.
+
+### Canonical action and completion-saturated pairs (2026-12-15)
+
+- [m1570](solved/m1570/README.md): Necessary-and-sufficient tests for realizability as greatest, minimal or least equivariant compactification: eliminate all acting-group choices via Homeo(K;X), then use scalar oscillation and single-pair invariant equivalence saturation. The dense-isolated-point theorem gives a concrete class; all three criteria are proved in writing. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363).
+- m1568: exact precompact-acting-group criterion via local compactness of the completion-saturated orbit core; arbitrary groups pending.
+- m1569: equal completion-saturated cores in any common compactification imply natural semilattice isomorphism; general abstract isomorphisms pending.
+- m974 and m980: transfer of locally compact acting-group cases to groups with locally compact Raikov completion. General assertions pending.
+- m1561: any hypothetical precompact witness for Cauty's compact Mal'tsev counterexamples must be nonpseudocompact and have a nonuniform retraction. The existential clause remains pending.
+
+[Written proofs](research/EquivariantProfileRecovery/CANONICAL-ACTION.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md). Only m1570 counted.

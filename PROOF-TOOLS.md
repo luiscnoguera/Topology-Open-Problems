@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **135 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **136 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 [Elementary difference possibility tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md): the rule-level map links scalar differences, metric recovery, parity, noncommutative word detection and quotient obstructions.
 
@@ -109,6 +109,7 @@ This edition records **135 groups of documented proof tools**. It consolidates t
 - [Calibrating and completing free groups with two-letter differences](#calibrating-and-completing-free-groups-with-two-letter-differences)
 - [Recovering free-group retractions by pair cancellation and parity](#recovering-free-group-retractions-by-pair-cancellation-and-parity)
 - [Selecting pointed transport by comparing two distances](#selecting-pointed-transport-by-comparing-two-distances)
+- [Recovering extremal compactifications from their canonical action](#recovering-extremal-compactifications-from-their-canonical-action)
 - [Reindexing coarse covers with one scale budget per stage](#reindexing-coarse-covers-with-one-scale-budget-per-stage)
 - [Separating distant sets by a slowly oscillating ratio](#separating-distant-sets-by-a-slowly-oscillating-ratio)
 - [Bounding instability by the distance to the failure set](#bounding-instability-by-the-distance-to-the-failure-set)
@@ -2167,3 +2168,9 @@ The two-letter difference xy⁻¹ becomes the ternary operation xy⁻¹z when no
 **Used in the solution index:** [m1560](solved/m1560/README.md).
 
 Given a pointed deformation continuous except possibly at (y,y,1), compare a=d(x,y) and b=d(z,y). Transport the farther outer argument using the ratio of smaller to larger distance; at a tie return y. The branch seam away from the triple diagonal approaches parameter 1 with a distinct outer argument, and the three single-coordinate slices at the triple diagonal are identities. Stereographic translation on odd spheres supplies the deformation, and Adams excludes a continuous replacement on S^5. [Proof](research/EquivariantProfileRecovery/SPHERICAL-RECOVERY.md); [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615).
+
+## Recovering extremal compactifications from their canonical action
+
+**Used in the solution index:** [m1570](solved/m1570/README.md).
+
+Every action extending to a given compactification K factors continuously through Homeo(K;X). Restricting the order of admissible compactifications preserves greatest, minimal and least properties. The scalar oscillation test recognizes maximality, single-pair closed invariant equivalence saturation recognizes minimality, and cross-fiber pair saturation in the explicit RUC compactification recognizes leastness. Small transpositions suffice for all compactifications of spaces with dense isolated points. Completion of the acting group transports singleton fibers and recovers the saturated orbit core (partial m1568–m1569, m974 and m980). [Written proofs and credits](research/EquivariantProfileRecovery/CANONICAL-ACTION.md); [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363).

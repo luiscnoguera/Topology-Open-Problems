@@ -409,3 +409,7 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### Spherical pair selection (2026-12-15)
 
 m1560 now has a [complete registered sphere counterexample](../solved/m1560/README.md) with [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615); it is not a partial marginal. The previous local Lie audit [49612965597](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49612965597) passed four declarations; m980 and the existential clause of m1561 remain pending. m969 is a separate external answer.
+
+### Canonical actions and completion cores (2026-12-15)
+
+[Proofs](EquivariantProfileRecovery/CANONICAL-ACTION.md). m1570 has a [registered exact characterization](../solved/m1570/README.md). m1568 has a necessary-and-sufficient criterion for precompact acting groups using the orbit-completed core in any proper compactification. m1569 has a sufficient equal-core condition; general abstract semilattice isomorphisms remain pending. m974 and m980 transfer to acting groups with locally compact completion. For m1561, Cauty's counterexamples exclude uniformly continuous retractions and pseudocompact witnesses but not arbitrary precompact witnesses. [Five scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363); only m1570 counted.

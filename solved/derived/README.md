@@ -238,3 +238,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Split difference recovery](../../research/EquivariantProfileRecovery/SPLIT-RECOVERY.md): reversible m980 reduction and compact/k-omega witness cases; m974 restricted universality and total-variation obstruction; m1569 pair-atom reconstruction in the trivial-action case. No numbered closures. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49600363565).
 
 - [Spherical pair selection](../../research/EquivariantProfileRecovery/SPHERICAL-RECOVERY.md): m1560 on S^5, with [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615) and written topological proof.
+
+- [Canonical action recovery](../../research/EquivariantProfileRecovery/CANONICAL-ACTION.md): m1570, three exact extremality tests; completion-core transfers for m1568–m1569, m974 and m980; m1561 uniformity obstruction. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363). Only m1570 registered.

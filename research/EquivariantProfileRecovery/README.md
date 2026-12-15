@@ -60,3 +60,7 @@ This applies to the counterexamples in m979: their topology changes even though 
 ## Spherical pair selection
 
 [Proof and audit](SPHERICAL-RECOVERY.md) give a separately continuous Mal'tsev operation on all odd spheres. Adams excludes any continuous Mal'tsev operation on S^5; m1560 is counted. The [tree](POSSIBILITY-TREE.md) records the continuity boundary.
+
+## Canonical action and completion core
+
+[Proofs](CANONICAL-ACTION.md) eliminate the existential choice of an acting group in m1570 and give exact scalar and pair-closure criteria. The orbit-completed core is forced in every equivariant compactification. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363).

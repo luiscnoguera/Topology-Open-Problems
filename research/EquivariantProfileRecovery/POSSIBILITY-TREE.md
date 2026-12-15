@@ -91,3 +91,28 @@ A different branch is recurrence of powers in precompact groups: if m(b,a,b)=b w
 [Sphere proof](SPHERICAL-RECOVERY.md): compare d(x,y) and d(z,y), choose the farther outer point, and transport by their ratio. Joint continuity away from the triple diagonal and identity on its single-coordinate slices give separate continuity. Odd-sphere stereographic translation supplies the deformation; Adams excludes a jointly continuous replacement on S^5. [m1560](../../solved/m1560/README.md) registered with [five scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49614866615).
 
 [m969](../../solved/m969/README.md): direct external two-label obstruction to lifting orbit compactifications, extended to any nontrivial finite group. Independent row and column labels require |G|^2 points in one orbit. The [local Lie audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49612965597) passed, but m980 and the existential clause of m1561 remain pending.
+
+## Canonical action and completion-saturation update
+
+[Proofs](CANONICAL-ACTION.md) · [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49617573363).
+
+```mermaid
+flowchart TD
+    A["A specified compactification K of X"] --> H["Canonical group Homeo(K;X)"]
+    H --> O["Restriction of the compactification order"]
+    H --> M["Small homeomorphism differences"]
+    O --> P["Minimal: single-pair closure in K"]
+    O --> Q["Least: cross-fiber pair closure in RUC evaluation compactification"]
+    M --> R["Greatest: every RUC function extends"]
+    M --> D["Dense isolated points: transpositions suffice"]
+    P --> Z["m1570 registered"]
+    Q --> Z
+    R --> Z
+    B["Singleton fibers over X"] --> C["Transport through completed acting group"]
+    C --> E["m1568: local compactness of saturated core, precompact case"]
+    C --> F["m1569: equal saturated cores, sufficient condition"]
+    C --> G["m974 / m980: locally compact completion"]
+    U["Uniform continuity of retraction"] --> V["m1561: completion extension obstruction"]
+```
+
+General m1568, m1569, m974, m980 and the existential clause of m1561 stay pending. m1570 is an explicit necessary-and-sufficient test, not a finite algorithm. Four auxiliary declarations are axiom-free, one uses propext.
