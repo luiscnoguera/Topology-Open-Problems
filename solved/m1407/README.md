@@ -1,5 +1,10 @@
 # m1407 — scattered compacta and separately continuous means
 
+**Visual proof**
+
+- [m1407: A club collision rules out means](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3c3b1eab6ea60cb02885b9b7ded7ab3f81af2de0/media/proof-series/m1407-visual-proof.mp4)
+
+
 **Answer: no in ZFC. Project proof with a modified local-capture step; prior result credited to Banakh–Bonnet–Kubiś.**
 Book: Chapter 60, draft Question 3.2, marginal 1407, draft printed p.654, [PDF page 664](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=664). The published chapter uses the corresponding mean-operation question; the draft marginal is the unique counting key. The question does not assume associativity.
 
