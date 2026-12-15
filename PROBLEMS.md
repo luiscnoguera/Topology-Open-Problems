@@ -1188,3 +1188,14 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - m1561: any hypothetical precompact witness for Cauty's compact Mal'tsev counterexamples must be nonpseudocompact and have a nonuniform retraction. The existential clause remains pending.
 
 [Written proofs](research/EquivariantProfileRecovery/CANONICAL-ACTION.md); [tree](research/EquivariantProfileRecovery/POSSIBILITY-TREE.md). Only m1570 counted.
+
+### Proof Tools adaptive screening — rounds 1 and 2 (2026-12-15)
+
+- [m717](solved/m717/README.md): Affirmative in ZFC: the continuum hyperspace C(X) of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1.
+- [m718](solved/m718/README.md): Affirmative in ZFC: the nonempty compact hyperspace 2^X of a dendroid has the fixed point property. Cauty, 2007, Theorem 1 and Corollary 1.
+- [m719](solved/m719/README.md): Affirmative in ZFC: every finite symmetric product F_n(X) of a dendroid has the fixed point property, by Cauty's small tree retractions and Nadler's finite-tree case. Direct external solution TBE-OP-0508.
+- [m733](solved/m733/README.md): Negative in ZFC: a smooth dendroid with no mean has a rigid continuous selection. Charatonik (2003), Remarks 5.10(a), citing the 1997 example.
+- [m734](solved/m734/README.md): Negative in ZFC: the same smooth dendroid without a mean is hereditarily contractible. Charatonik (2003), Remarks 5.10(a), citing the 1997 example.
+- [m737](solved/m737/README.md): Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed.
+
+All six are direct literature decisions, not new project proofs. The earlier three fixed point answers use Cauty's small tree retraction theorem and Nadler's finite-tree result. [First report](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/TOP-TEN.md) · [Second report](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2.md) · [Adaptive ranking](https://github.com/luiscnoguera/Topology-Open-Problems/blob/da902fd685c607e39cb95f16ec32e0d28db19094/research/ProofToolsCommon/ROUND-2-RANK.tsv). The other second-round statements remain pending, including the unrestricted m724 and m731. No new Lean audit.
