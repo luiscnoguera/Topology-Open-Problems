@@ -2,7 +2,7 @@ import Mathlib
 
 namespace SignedPairDimension
 
-theorem signed_bound (a b u v : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem signed_bound (a b u v : ℝ) (ha : 0 ≤ a)
     (h : b ≤ a / 4) (hu : |u| ≤ a / 2) (hv : |v| ≤ b / 2) :
     |u - v| ≤ a - b := by
   have ht : |u - v| ≤ |u| + |v| := abs_sub u v
