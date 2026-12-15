@@ -1,5 +1,10 @@
 # m723 · Chapter 35, Problem 31
 
+**Visual proof**
+
+- [m723: One-layer hyperspace retraction](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3a53acd921fd8d3214d9a77389f77283491e257b/media/proof-series/m723-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 340](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=340) · project proof.
 
 **Hyperspace retractions characterized by finite subset colorings with prescribed singleton values.**
