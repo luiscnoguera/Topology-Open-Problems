@@ -1034,3 +1034,8 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1435](solved/m1435/README.md): Exact criterion: the ICO-profile space is TD and its basic ICO opens are compact. Necessity follows from a cofinite-fiber symmetry obstruction forcing the universal arrow to be surjective. Echi (2000) credited.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49457326474).
+
+
+## 2026-12-15 — Lipschitz cut compatibility (partial m1402)
+
+[Exact ten-point counterexample](research/LipschitzCutCompatibility/README.md): scalar extension constant 1 versus pseudometric extension constant 15/14, with [five audited Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49473760653) and exact rational checks. The conjectured universal equality is false. The [finite-domain inequality](research/LipschitzCutCompatibility/FINITE-DOMAIN-COMPARISON.md) is a written result. The book's broader comparison remains pending; the marginal ledger is unchanged. Repovš–Zarichnyi (2012) credited for the conjecture, no priority claim.

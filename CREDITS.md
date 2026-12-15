@@ -223,3 +223,8 @@ E. V. Shchepin's classical spectral theorem, Hilbert-cube embeddings and compact
 ### Binary reflection recovery
 
 Echi–Abdallahi (2011), Bouacida–Echi–Picavet–Salhi (2003), Ayache–Echi (2005), Echi (2000), and TBE-OP-4110/TBE-OP-4546 credited. [Complete attribution and proofs](solved/derived/BinaryReflectionRecovery/proof.md). No priority claim.
+
+
+### Lipschitz extension constants
+
+Repovš and Zarichnyi, *Nonexistence of linear operators extending Lipschitz (pseudo)metrics* (2012), [arXiv:1207.2952](https://arxiv.org/abs/1207.2952), Question 5.1, credited for the universal equality conjecture addressed by the project's [exact finite counterexample and cut certificate](research/LipschitzCutCompatibility/README.md). The broader comparison m1402 remains pending; no priority claim.
