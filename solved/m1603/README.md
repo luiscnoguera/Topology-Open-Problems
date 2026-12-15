@@ -1,5 +1,9 @@
 # m1603 · Movability is independent of the prescribed homotopy types
 
+**Visual proof**
+
+- [m1603 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1603-visual-proof.mp4)
+
 Luis Noguera · [Chapter 69, M. A. Morón, Problem 10, p. 734](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=744).
 
 A finite polyhedron P dominates infinitely many finite polyhedra of pairwise different homotopy types. Realize them as retracts of P × Q, Q the Hilbert cube, converging in the Hausdorff metric. What can be said about movability of the limit?
