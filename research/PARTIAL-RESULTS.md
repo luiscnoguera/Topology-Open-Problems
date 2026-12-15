@@ -429,3 +429,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Sixth adaptive Proof Tools round
 
 [Report](ProofToolsCommon/ROUND-6.md): finite-fibre dimension inequality m1543, norm-Baire reduction m1222–m1223, compact-lifting test m859–m860, null-wedge means m729, restricted m728, m730 and m1230. These nine marginals remain pending. m858 alone is counted as a complete credited deduction. Finite regression, no new Lean audit.
+
+### Seventh adaptive Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-7.md): finite GH distance-table strata, explicit failure of global permutation formula, closed convex GH class and sigma-compact polyhedron subclass, Hilbert additive-group division algebra obstruction, Wijsman ANR classification for discrete and compact carriers, finite-branch near-homeomorphism theorem, completion transfer of dimension coincidence, and Baire obstruction to strongly countable-dimensional infinite-dimensional homogeneous compacta. m1299 is provisional. m702 is external-only; no new project closure or Lean audit.

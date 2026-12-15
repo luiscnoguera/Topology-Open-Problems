@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 305 project resolutions, 98 external-only decisions, and 1,210 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 305 project resolutions, 99 external-only decisions, and 1,209 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -716,6 +716,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
+| [m702](solved/m702/README.md) — Ch. 35 Problem 14 | Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed. [Source](https://doi.org/10.1016/j.topol.2017.01.003). |
 | [m737](solved/m737/README.md) — Ch. 35 Problem 41(a) | Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532). |
 | [m742](solved/m742/README.md) — Ch. 35 Problem 44 | Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2 (Cauty, 2008); singleton exception explicit. Published abstract checked. [Source](https://doi.org/10.1016/j.topol.2006.11.012). |
 | [m808](solved/m808/README.md) — Ch. 38 Q1 | Yes: every SFSIN group is SIN. Peng–Xie–Yang (2026 preprint). |

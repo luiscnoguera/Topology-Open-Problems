@@ -1,0 +1,5 @@
+# m702 — Orbit classification of dendrites
+
+Chapter 35 Problem 14, [draft pp.334–335](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=334). **Direct published answer.** Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed.
+
+Gerardo Acosta and Yaziel Pacheco-Juarez, 1/3-homogeneous dendrites, Topology and its Applications 219 (2017), 55–77. [DOI](https://doi.org/10.1016/j.topol.2017.01.003). Subsequent papers explicitly confirm the complete classification. The arc has two nonempty order classes; any other nondegenerate dendrite has three, so the requested property is exactly three orbits. Singleton case trivial if admitted. We did not access the full classification list; consult the published article for it. [Round 7](../../research/ProofToolsCommon/ROUND-7.md) includes our separate proof for finite branch sets. No new Lean audit or claim of a complete independent proof.

@@ -1232,3 +1232,8 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 
 - [m858](solved/m858/README.md): Negative in ZFC: a common free ultrafilter would preserve countable compactness in every product, contradicting the 2021 ZFC two-group counterexample of Hrusak–van Mill–Ramos-Garcia–Shelah.
 - m1543: finite uniformly bounded fibres over arbitrary Tychonoff bases; m1223: positive for pseudocompact domains; m1222: bounded-function recovery with uniformly closed layers. m859–m860, m728–m730 and m1230 have restricted criteria. [Written report](research/ProofToolsCommon/ROUND-6.md). No new Lean audit.
+
+### Seventh adaptive Proof Tools round
+
+- [m702](solved/m702/README.md): Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed.
+- m1299: provisional 2026 Ishiki preprint, not counted. m1300/m1302/m1303/m1309/m1311, m703, m1370/m1375/m1376/m1318/m1379 have restricted results; m1217/m1220 scope rechecked. [Written report](research/ProofToolsCommon/ROUND-7.md). 758,063 finite correspondence computations, no new Lean audit.
