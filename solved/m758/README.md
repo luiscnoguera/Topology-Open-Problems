@@ -1,5 +1,10 @@
 # m758 · Chapter 36, Problem 3.18
 
+**Visual proof**
+
+- [m758: Two orbits of cut-free graphs](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m758-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 351](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=351) · project proof.
 
 **Cut-free two-orbit finite graphs classified by vertex and unoriented edge transitivity after reduction.**
