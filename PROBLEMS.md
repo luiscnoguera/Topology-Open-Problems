@@ -1092,3 +1092,6 @@ All five are external-only.
 - [m998](solved/m998/README.md): Ch. 43 Q7.8. Affirmative by countable reflection, a separated multiplication grid and binary recovery in an Asplund dual; uses the reconstructed Peng–Xie–Yang 2026 theorem. Written credited proof; scoped audit 49479983533.
 
 Complete written credited proofs; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). No claim of historical priority or full machine verification.
+
+
+- [m990](solved/m990/README.md): Affirmative in both variants: Homeo(Lelek fan) is a nontrivial totally disconnected Polish group, WAP-trivial by Ben Yaacov–Tsankov and SUC-trivial by Ibarlucía, Corollary 4.16. It cannot contain the path-connected interval homeomorphism group. External-only; no local Lean proof.

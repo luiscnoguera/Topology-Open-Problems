@@ -257,3 +257,8 @@ S. Ferri and J. Galindo, *Embedding a topological group into its WAP-compactific
 ### Asplund grid recovery and RN factors
 
 Avilés–Koszmider, [arXiv:1112.4152](https://arxiv.org/abs/1112.4152), supply the ordinary non-RN image used in m995. Peng–Xie–Yang, [arXiv:2608.12494v2](https://arxiv.org/abs/2608.12494), supply the countable FSIN-to-SIN step in m998 (recent preprint; finite-block proof reconstructed). Katětov uniform extension, Hernández–Itzkowitz, Protasov–Saryev and Bouziad–Troallic are credited in the shared manuscript, as are the standard Asplund dual facts. The separated multiplication grid, binary dual recovery and faithful-action transfer are project deductions; no historical priority claim. [Written proof](solved/derived/AsplundGridRecovery/README.md) · [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533).
+
+
+### Lelek fan and representation triviality
+
+Ben Yaacov–Tsankov explicitly answer the reflexive variant using Homeo(Lelek fan); Ibarlucía [Corollary 4.16](https://arxiv.org/abs/1405.4613) proves SUC-triviality of the same group. Bartošová–Kwiatkowska supply its structural properties. [m990](solved/m990/README.md) is literature-only.
