@@ -215,3 +215,7 @@ Zarichnyi (1987) for the ordinary normal-functor theorem; Papert Strauss for com
 ### Functor openness obstructions
 
 Topology by Example TBE-OP-0587 for the marked-compact-set mechanism; M. M. Zarichnyi, Spaces and maps of idempotent measures, Izvestiya Mathematics 74:3 (2010), 481–499, [DOI](https://doi.org/10.1070/IM2010v074n03ABEH002495), Proposition 2.12, Theorem 4.2 and Example 5.1 for the open but not open-bicommutative functor. [Project reconstructions](solved/derived/FunctorOpennessRecovery/README.md). No novelty claim.
+
+### One-object spectral recovery
+
+E. V. Shchepin's classical spectral theorem, Hilbert-cube embeddings and compact quotient theory are credited. [m1429](solved/m1429/README.md) gives the one-object kernel-inclusion transfer and a written categorical spectral counterpart; scoped [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). No priority claim.

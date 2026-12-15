@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 257 project resolutions, 73 external-only decisions, and 1,283 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 258 project resolutions, 73 external-only decisions, and 1,282 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -221,6 +221,7 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1422](solved/m1422/README.md) — Ch. 60 Q5.1 | Negative in ZFC: the normal bicommutative marked-compact-set functor fails openness on a discrete 3-to-2 surjection. TBE-OP-0587 credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993); written reconstruction. |
 | [m1423](solved/m1423/README.md) — Ch. 60 Q5.2 | Negative even for open normal functors: the idempotent-measure functor fails open-bicommutativity on a two-by-two product; Zarichnyi (2010), Example 5.1, credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993); written reconstruction. |
 | [m1428](solved/m1428/README.md) — Ch. 60 Q5.7: multiplicative τ-normal functors | Exactly power functors with index size ≤τ; equality at actual uncountable weight; literal upper-bound reading negative. Credited Boolean-algebra recovery; [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49450225742). |
+| [m1429](solved/m1429/README.md) — Ch. 60 Q5.8 | Affirmative counterpart of Shchepin's spectral theorem for generalized normal functors, with standard continuous surjective spectra, completeness and weight bounds; one Hilbert-cube probe removes bicommutativity. Classical spectral antecedent credited. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). |
 | [m1451](solved/m1451/README.md) — total hyperbolic volume of Cantor complements | Negative: independent finite clopen separator proof excludes a finite cusp exhaustion without invoking identification of the end space; classical cusp theorem credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49166251531). |
 | [m1452](solved/m1452/README.md) — Ch. 62 Q11 first clause: different dimensions of rigid Cantor sets | Affirmative in ZFC; every rigid ambient class in R³ realizes all dimensions in [1,3]. [Written proof and audited dimension kernel](solved/m1452/README.md). |
 | [m1453](solved/m1453/README.md) — Ch. 62 Q11 second clause: dimensional detection of rigidity | Exact global dimension spectrum: below 1 excludes rigidity; every s in [1,3] occurs both rigidly and nonrigidly, even among wild sets. [Written proof and audited dimension kernel](solved/m1452/README.md). |

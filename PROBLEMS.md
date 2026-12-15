@@ -1022,3 +1022,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m1423](solved/m1423/README.md): Negative even for open normal functors: the idempotent-measure functor fails open-bicommutativity on a two-by-two product; Zarichnyi (2010), Example 5.1, credited.
 
 [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49452094993). m1429 remains a restricted spectral theorem.
+
+## Chapter 60 Q5.8 — One-object spectral recovery
+
+- [m1429](solved/m1429/README.md): Affirmative counterpart of Shchepin's spectral theorem for generalized normal functors, with standard continuous surjective spectra, completeness and weight bounds; one Hilbert-cube probe removes bicommutativity. Classical spectral antecedent credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49455942066). Supersedes the earlier bicommutative restriction. m1425 and m1426 remain partial.
