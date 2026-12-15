@@ -1098,3 +1098,8 @@ Complete written credited proofs; [scoped audit](https://github.com/luiscnoguera
 
 
 - [m992](solved/m992/README.md): Affirmative in ZFC, even Asplund-trivial: lift double coordinate swaps to circle actions, kill a bilateral block shift, recover arbitrary block maps by one commutator, and approximate arbitrary Hilbert-cube homeomorphisms. Megrelishvili credited for the circle input. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811). m991/m993/m994/m996 remain pending.
+
+
+### Chapter 38 — uniform structures (2026-12-15)
+
+All 13 numbered marginals m808–m820 have recorded answers, with five credited transfers and eight literature-only decisions. [Shared manuscript](solved/derived/UniformEntourageRecovery/README.md) and [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). Preprint dependencies remain provisional; no full Lean formalization of FSIN=SIN. Unnumbered Q4 is also answered by the transport proof, outside the denominator.

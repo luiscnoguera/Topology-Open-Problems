@@ -267,3 +267,8 @@ Ben Yaacov–Tsankov explicitly answer the reflexive variant using Homeo(Lelek f
 ### Hilbert cube block commutator recovery
 
 Megrelishvili, [Orderable groups and semigroup compactifications](https://doi.org/10.1007/s00605-022-01787-x), Remark 7.3(2), credits earlier proofs of the Asplund-triviality of the orientation-preserving circle homeomorphism group. The radial four-coordinate lift, shift commutator and uniform approximation establish the project answer [m992](solved/m992/README.md). [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811); no priority claim.
+
+
+### Uniform structure transfers (Chapter 38)
+
+Peng, Xie and Yang, [September 2026 preprint](https://arxiv.org/abs/2609.07438v1), Theorem 3.8 and Corollary 3.9; [August 2026 preprint](https://arxiv.org/abs/2608.12494v2), Theorems 2.1, 2.3 and Corollary 2.4; [November 2026 preprint](https://arxiv.org/abs/2611.01802v1), Theorems A and B. Bouziad (2019), On proximal fineness of topological groups in their right uniformity, pp. 425–426; Hartman–Mycielski, Isbell and the classical invariant pseudometric construction are credited. [Shared manuscript](solved/derived/UniformEntourageRecovery/README.md). Project transfers are not independent priority claims.

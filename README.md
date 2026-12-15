@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 272 project resolutions, 85 external-only decisions, and 1,256 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 277 project resolutions, 93 external-only decisions, and 1,243 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -485,6 +485,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m851](solved/m851/README.md) — Ch. 40 Problem 3.4 | Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 | [m868](solved/m868/README.md) — Ch. 40 Problem 5.9 | Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). |
 
+### [Recovering uniform witnesses from conjugation-invariant neighborhoods](PROOF-TOOLS.md#recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods)
+
+| Problem | Result |
+|---|---|
+| [m811](solved/m811/README.md) — Ch. 38 Q5 | Yes: boundedness is unnecessary for an FSIN group to be SIN. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
+| [m814](solved/m814/README.md) — Ch. 38 Q7 | Yes: left uniformly discrete subsets of FSIN groups are right uniformly discrete. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
+| [m816](solved/m816/README.md) — Ch. 38 Q9 | Yes: the extra precompactness hypothesis is unnecessary for FSIN implies SIN. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
+| [m817](solved/m817/README.md) — Ch. 38 Q10 | Yes: every FSIN group embeds into a product of metrizable groups, even SIN factors. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
+| [m818](solved/m818/README.md) — Ch. 38 Q11 | Yes: the assumed product embedding is unnecessary for FSIN implies SIN. Credited 2026 preprint transfer. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941). |
+
 ### Tools with one indexed application
 
 
@@ -646,6 +656,14 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
+| [m808](solved/m808/README.md) — Ch. 38 Q1 | Yes: every SFSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
+| [m809](solved/m809/README.md) — Ch. 38 Q2 | Yes: every FSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
+| [m810](solved/m810/README.md) — Ch. 38 Q3 | Yes: SFSIN and FSIN coincide. Peng–Xie–Yang (2026 preprint). |
+| [m812](solved/m812/README.md) — Ch. 38 Q6 (injective) | No: an injective Polish group need not be FSIN. Peng–Xie–Yang (2026 preprint). |
+| [m813](solved/m813/README.md) — Ch. 38 Q6 (bounded) | No: bounded topological groups need not be FSIN. Bouziad (2019); also a 2026 preprint. |
+| [m815](solved/m815/README.md) — Ch. 38 Q8 | Yes: left and right precompact subsets of FSIN groups coincide. Peng–Xie–Yang (2026 preprint). |
+| [m819](solved/m819/README.md) — Ch. 38 Q12 | Yes: every omega-narrow FSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
+| [m820](solved/m820/README.md) — Ch. 38 Q13 | Yes: every countable FSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
 | [m861](solved/m861/README.md) — Ch. 40 Q5.5, Existence of a determining-weight threshold | Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups. |
 | [m862](solved/m862/README.md) — Ch. 40 Q5.5, Comparison of the threshold with non(N) | Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH. |
 | [m863](solved/m863/README.md) — Ch. 40 Q5.5, Identification of the threshold with ℵ₁ | Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁. |

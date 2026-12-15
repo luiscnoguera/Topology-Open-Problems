@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,256 numbered items retained out of 1,613**. Removed 272 recorded project items and 85 recorded externally answered items without double counting.
+**1,243 numbered items retained out of 1,613**. Removed 277 recorded project items and 93 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -51,7 +51,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 41 | m688–m690, m695–m696, m698, m702–m703, m706–m708, m710–m715, m717–m720, m724, m727–m731, m733–m734, m737–m746, m748–m749 |
 | [36. Half-homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=347) | 14 | m752, m755, m757, m759–m762, m765–m770, m772 |
 | [37. Thirty open problems in the theory of homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=357) | 32 | m775–m801, m803–m807 |
-| [38. Problems about the uniform structures of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=371) | 13 | m808–m820 |
+| [38. Problems about the uniform structures of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=371) | 0 | — |
 | [39. On some special classes of continuous maps](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=379) | 0 | — (all 14 recorded) |
 | [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 25 | m835–m845, m848, m852–m860, m866–m867, m869–m870 |
 | [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 62 | m871–m875, m877–m911, m914–m915, m917–m936 |

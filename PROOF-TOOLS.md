@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **128 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **129 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -76,6 +76,8 @@ This edition records **128 groups of documented proof tools**. It consolidates t
 - [Collapsing an endpoint variation by a closed equivalence relation](#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
 
 **Relations, metric extensions and quasi-uniformities**
+
+- [Recovering uniform witnesses from conjugation-invariant neighborhoods](#recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods)
 
 - [Recovering character topologies through annihilators and restricted kernels](#recovering-character-topologies-through-annihilators-and-restricted-kernels)
 
@@ -1034,6 +1036,15 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Recovering uniform witnesses from conjugation-invariant neighborhoods
+
+**Used in the solution index:** [m811](solved/m811/README.md), [m814](solved/m814/README.md), [m816](solved/m816/README.md), [m817](solved/m817/README.md), [m818](solved/m818/README.md).
+
+**Proof.** For a conjugation-invariant symmetric identity neighborhood W, xW=Wx. This preserves covers and disjointness without changing the witness set. A nested invariant sequence with U_(n+1)^3⊆U_n defines a bi-invariant chain pseudometric; zero-distance normal quotients give metric factors, and the diagonal map recovers the original topology. Apply the 2026 Peng–Xie–Yang FSIN=SIN theorem as an external dependency. Three indexed transfers are immediate consequences; two reconstruct the common witnesses explicitly. No independent proof of that theorem is asserted.
+
+[Written proofs and attribution](solved/derived/UniformEntourageRecovery/README.md) · [Four scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941).
+
 
 ### Recovering character topologies through annihilators and restricted kernels
 

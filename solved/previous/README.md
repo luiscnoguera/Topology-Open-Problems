@@ -67,6 +67,14 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m997](https://arxiv.org/abs/math/0606373), Ch. 43 Q7.7 — metrizable enveloping semigroups: Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book.
 
 - [m850](../m850/README.md), Ch. 40 Problem 3.2 (ATB): All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a).
+- [m808](../m808/README.md), Ch. 38 Q1: Yes: every SFSIN group is SIN. Peng–Xie–Yang (2026 preprint). 
+- [m809](../m809/README.md), Ch. 38 Q2: Yes: every FSIN group is SIN. Peng–Xie–Yang (2026 preprint). 
+- [m810](../m810/README.md), Ch. 38 Q3: Yes: SFSIN and FSIN coincide. Peng–Xie–Yang (2026 preprint). 
+- [m812](../m812/README.md), Ch. 38 Q6 (injective): No: an injective Polish group need not be FSIN. Peng–Xie–Yang (2026 preprint). 
+- [m813](../m813/README.md), Ch. 38 Q6 (bounded): No: bounded topological groups need not be FSIN. Bouziad (2019). 
+- [m815](../m815/README.md), Ch. 38 Q8: Yes: left and right precompact subsets of FSIN groups coincide. Peng–Xie–Yang (2026 preprint). 
+- [m819](../m819/README.md), Ch. 38 Q12: Yes: every omega-narrow FSIN group is SIN. Peng–Xie–Yang (2026 preprint). 
+- [m820](../m820/README.md), Ch. 38 Q13: Yes: every countable FSIN group is SIN. Peng–Xie–Yang (2026 preprint). 
 - [m861](../m861/README.md), Ch. 40 Q5.5: Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups.
 - [m862](../m862/README.md), Ch. 40 Q5.5: Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH.
 - [m863](../m863/README.md), Ch. 40 Q5.5: Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁.

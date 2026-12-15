@@ -469,6 +469,16 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m851](../m851/README.md) | Exact ZFC criterion: A and B belong to the same orbit under the pullback action of Aut(G). | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
 | [m868](../m868/README.md) | Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. | [Shared six-declaration kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540); full written deduction. |
 
+### [Recovering uniform witnesses from conjugation-invariant neighborhoods](../../PROOF-TOOLS.md#recovering-uniform-witnesses-from-conjugation-invariant-neighborhoods)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [m811](../m811/README.md) | Yes: boundedness is unnecessary for an FSIN group to be SIN. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
+| [m814](../m814/README.md) | Yes: left uniformly discrete subsets of FSIN groups are right uniformly discrete. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
+| [m816](../m816/README.md) | Yes: the extra precompactness hypothesis is unnecessary for FSIN implies SIN. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
+| [m817](../m817/README.md) | Yes: every FSIN group embeds into a product of metrizable groups, even SIN factors. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
+| [m818](../m818/README.md) | Yes: the assumed product embedding is unnecessary for FSIN implies SIN. Credited transfer. | [Four scoped declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49482630941); external theorem not formalized. |
+
 ### Tools with one indexed application
 
 
