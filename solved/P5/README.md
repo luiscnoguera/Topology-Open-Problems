@@ -1,5 +1,9 @@
 # P5 · Divisibility by open sets
 
+**Visual proof**
+
+- [m4 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m4-visual-proof.mp4)
+
 Luis Noguera · ZFC · Chapter 1 [printed Q4, P5](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=17) · [draft m4](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=14)
 
 **Theorem.** Use the [marked order, side test and directed families of P4](../P4/README.md). A GO-space is divisible by open sets iff it passes test 1 and every such family admits a countable coloring in which, for each color, the sources approached by an arm of targets of that color form a countable union of discrete subspaces. There is no bound on their cardinality.
