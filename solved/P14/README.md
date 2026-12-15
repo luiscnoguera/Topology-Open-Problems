@@ -1,5 +1,9 @@
 # P14 — monotone covering properties
 
+**Visual proof**
+
+- [m13 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6a28088c13ee06ebeb35b310827c30dab63fd5a2/media/proof-series/m13-visual-proof.mp4)
+
 Affirmative in ZFC: every subspace of a perfect monotonically Lindelöf GO-space is monotonically Lindelöf.
 
 [Shared proof, sources, and verification scope](../derived/RelationalCertificates/MonotoneCovering.md). Based on Gruenhage (2008), Theorem 5.1, and classical GO-space facts. [Lean-verified structural reductions](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48453759493); the complete published theorem and set-theoretic existence/independence facts are not formalized here.
