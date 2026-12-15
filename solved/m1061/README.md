@@ -1,5 +1,10 @@
 # m1061 · When does a deformation preserve linear equivalence?
 
+**Visual proof**
+
+- [m1061: Two-sided finite distance tests](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m1061-visual-proof.mp4)
+
+
 Luis Noguera research program · Clark, [Chapter 46 Q8, p.463](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=473). The definition is on p.461. Both the book's compact metric hulls and its single-orbit convention matter here.
 
 **Answer.** The following two-sided finite distance test is necessary and sufficient. It uses the two generating tilings alone. Even the alignment, the matrix and the matching of the target orbit may vary from trial to trial. It requires no substitution, no canonical choice of the image tiling and no conjugacy homotopic to the deformation. It is an infinite criterion, with no claim of decidability.
