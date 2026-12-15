@@ -71,3 +71,7 @@ This is a comparison for the augmented pair, not a proof of lambda(S,X)<=Lambda(
 - m1401/P1009 already recorded externally; no duplicate.
 - m1402 remains partial as to the broader comparison. No ledger changes. In particular no general inequality in either direction for the original pair is inferred from the marker comparison.
 - Lean checks the numerical lower-bound implications and the integer cut matrices, not the entire construction, symmetrization or cone decomposition.
+
+
+## Provenance correction
+The same ten-point exact value and proof kernel were already recorded in this repository under [P1010Equality](https://github.com/luiscnoguera/Topology-Open-Problems/tree/main/solved/derived/P1010Equality), CI 48395155343. The present audit 49448829841 is an independent rederivation and adds no marginal or novelty claim. The three-anchor comparison is in FREE-EXTENSION-OBSTRUCTION.md.
