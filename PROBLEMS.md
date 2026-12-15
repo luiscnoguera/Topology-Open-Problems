@@ -1039,3 +1039,14 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-15 — Lipschitz cut compatibility (partial m1402)
 
 [Exact ten-point counterexample](research/LipschitzCutCompatibility/README.md): scalar extension constant 1 versus pseudometric extension constant 15/14, with [five audited Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49473760653) and exact rational checks. The conjectured universal equality is false. The [finite-domain inequality](research/LipschitzCutCompatibility/FINITE-DOMAIN-COMPARISON.md) is a written result. The book's broader comparison remains pending; the marginal ledger is unchanged. Repovš–Zarichnyi (2012) credited for the conjecture, no priority claim.
+
+
+## Chapters 40–41: determining-weight threshold and categorical compactness
+
+- [m861](solved/m861/README.md): Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups.
+- [m862](solved/m862/README.md): Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH.
+- [m863](solved/m863/README.md): Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁.
+- [m912](solved/m912/README.md): Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a).
+- [m916](solved/m916/README.md): Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2.
+
+Published answers, external-only. [Related quotient reconstruction and countable-character argument](https://github.com/luiscnoguera/Topology-Open-Problems/blob/e9f054af1c3b2ffe79263346f3c5aa4468eb5d90/research/CategoricalQuotientRecovery/README.md). m913 is not counted in this commit pending local audit.

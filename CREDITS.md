@@ -228,3 +228,8 @@ Echi–Abdallahi (2011), Bouacida–Echi–Picavet–Salhi (2003), Ayache–Echi
 ### Lipschitz extension constants
 
 Repovš and Zarichnyi, *Nonexistence of linear operators extending Lipschitz (pseudo)metrics* (2012), [arXiv:1207.2952](https://arxiv.org/abs/1207.2952), Question 5.1, credited for the universal equality conjecture addressed by the project's [exact finite counterexample and cut certificate](research/LipschitzCutCompatibility/README.md). The broader comparison m1402 remains pending; no priority claim.
+
+
+### Determined groups and categorical compactness
+
+Hernández–Macario–Trigos-Arrieta (2008), Chasco and Außenhofer, and Dikranjan–Shakhmatov ([arXiv:0807.3846](https://arxiv.org/abs/0807.3846)) for m861–m863; Klyachko–Olshanskii–Osin (2013), [arXiv:1210.7895](https://arxiv.org/abs/1210.7895), for m912 and m916. Five external-only decisions, no priority claim.

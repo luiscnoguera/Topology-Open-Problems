@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 261 project resolutions, 73 external-only decisions, and 1,279 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 261 project resolutions, 78 external-only decisions, and 1,274 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -624,6 +624,11 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m876](https://arxiv.org/abs/1510.03604) — closed embeddings in finite-dimensional groups | Negative, Banakh–Zdomskyy. |
 | [P995](solved/P995/README.md) — equivariant compactifications | Negative, van Mill (2009) |
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
+| [m861](solved/m861/README.md) — Ch. 40 Q5.5, Existence of a determining-weight threshold | Affirmative in ZFC: the unique threshold is ℵ₁, by the published metrization theorem for determined compact abelian groups. |
+| [m862](solved/m862/README.md) — Ch. 40 Q5.5, Comparison of the threshold with non(N) | Independent relative to consistency of ZFC: the proposed equality holds iff non(N)=ℵ₁, true under CH and false under MA + ¬CH. |
+| [m863](solved/m863/README.md) — Ch. 40 Q5.5, Identification of the threshold with ℵ₁ | Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁. |
+| [m912](solved/m912/README.md) — Ch. 41 Problem 31(i), Categorical compactness versus compactness | Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a). |
+| [m916](solved/m916/README.md) — Ch. 41 Q34, Algebraic constraints on discrete categorically compact groups | Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2. |
 | [m1004](solved/m1004/README.md) — Ch. 44 Q6, Divisibility of Iso(U) | Negative in ZFC: an isometry has no n-th root for any integer n > 1. J. Melleray, Some geometric and dynamical properties of the Urysohn space, Topology and its Applications 155 (2008), 1531–1560, Theorem 5.3. |
 | [m1005](solved/m1005/README.md) — Ch. 44 Q7, Generic minimal almost periodicity | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is minimally almost periodic. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3. |
 | [m1006](solved/m1006/README.md) — Ch. 44 Q8, Generic extreme amenability | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3. |
