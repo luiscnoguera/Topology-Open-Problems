@@ -1,5 +1,10 @@
 # m1163 · Chapter 52, Question 13
 
+**Visual proof**
+
+- [m1163: Transporting few operators into bounded sequences](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1163-visual-proof.mp4)
+
+
 [Draft p. 573, PDF 583](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=583)
 
 **Yes in ZFC by Schlackow’s separable Koszmider compactum.**
