@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 283 project resolutions, 95 external-only decisions, and 1,235 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 284 project resolutions, 95 external-only decisions, and 1,234 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -42,6 +42,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P18](solved/P18/README.md) — off-diagonal separability | A compact lexicographic counterexample |
 | [P19](solved/P19/README.md) — Souslin spaces | Negative, using countable cuts off the diagonal |
 | [P20](solved/P20/README.md) — off-diagonal rectangular cover | Affirmative in ZFC, combining published results |
+| [m1544](solved/m1544/README.md) — Ch. 66 Q1.17 | Negative in ZFC for both clauses: pull back relative clopen neighborhoods of zero in the metric value set to a countable clopen uniformity base; Sipacheva's criterion and Kulesza's example contradict embeddability. Earlier direct Topology by Example answer credited. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726). |
 
 ### [Closure steps and counterexamples to admissibility](PROOF-TOOLS.md#closure-steps-and-counterexamples-to-admissibility)
 

@@ -1129,3 +1129,11 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - [m1546](solved/m1546/README.md): Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed.
 
 [Shared proof](research/EquivariantProfileRecovery/PAIR-TRANSFER.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998). The exact pair-domination criterion for free abelian and free SIN actions is a separate derived theorem, not an additional marginal. m980 remains pending in general.
+
+### 2026-12-15 — Signed pair calibration and clopen uniformity recovery
+
+- [m1544](solved/m1544/README.md): negative for both clauses, credited transfer from Sipacheva's embeddability criterion; prior direct answer recorded.
+- m1532: complete answer to the Graev-completion subquestion only, zero-dimensional iff the original pointed metric is uniformly discrete. General ind versus dim question pending.
+- m980: affirmative for compatible non-Archimedean uniform actions with local pair control, including Stone G-spaces and spaces embedded in non-Archimedean G-groups; general question pending.
+
+[Written manuscript](research/EquivariantProfileRecovery/SIGNED-PAIR-DIMENSION.md), [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726). Exact finite tests: 46,080 signed pair checks and 390,624 nonzero transportation vectors. Only m1544 counted.

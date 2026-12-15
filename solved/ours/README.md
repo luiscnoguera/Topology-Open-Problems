@@ -26,6 +26,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [P18](../P18/README.md) | A compact lexicographic counterexample | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48415253712) |
 | [P19](../P19/README.md) | No dense Lindelöf off-diagonal subspace of a Souslin space | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48414336678) |
 | [P20](../P20/README.md) | Affirmative in ZFC, combining two published results | [Lean](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48438080252) |
+| [m1544](../m1544/README.md) | Negative in ZFC for both clauses: pull back relative clopen neighborhoods of zero in the metric value set to a countable clopen uniformity base; Sipacheva's criterion and Kulesza's example contradict embeddability. Earlier direct Topology by Example answer credited. | [Scoped Lean clopen-pullback kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726); written transfer. |
 
 ### [Closure steps and counterexamples to admissibility](../../PROOF-TOOLS.md#closure-steps-and-counterexamples-to-admissibility)
 

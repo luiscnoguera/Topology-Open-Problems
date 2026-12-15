@@ -382,3 +382,7 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### Two-letter metric transfer, 2026-12-15
 
 [Shared manuscript](EquivariantProfileRecovery/PAIR-TRANSFER.md): m1545 and m1546 registered as complete written answers with [scoped metric/algebraic audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998). The action criterion for the free abelian and free SIN groups is exact in those categories; for the ordinary nonabelian Markov group it gives necessity only. No additional marginal, in particular no general m980 closure.
+
+### m1532 and m980 — signed pairs and equivalence quotients (2026-12-15)
+
+[Shared written theorem](EquivariantProfileRecovery/SIGNED-PAIR-DIMENSION.md): the ordinary Graev metric completion is zero-dimensional precisely for a uniformly discrete pointed generating metric, in both free and free abelian cases. This answers the specific completion clause of m1532, not the general unequal-dimensions question. For m980, finite-letter equivalence quotients separate every nontrivial reduced word under a compatible non-Archimedean locally controlled action; arbitrary automorphic actions remain pending. m1544 is a separate [complete counted answer](../solved/m1544/README.md). [Four scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49586141726).
