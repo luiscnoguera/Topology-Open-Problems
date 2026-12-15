@@ -1,5 +1,10 @@
 # m1141 · Nowhere joint continuity with two extremally disconnected factors
 
+**Visual proof**
+
+- [m1141: No joint continuity after Stone lifting](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1141-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 50 Q8.1, p. 553](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=563). Must a separately continuous real map on a Baire space times a compact Hausdorff space have a point of joint continuity?
 
 **No.** Mykhaylyuk and Pol, [On a problem of Talagrand concerning separately continuous functions](https://arxiv.org/abs/1809.05799), construct a binary separately continuous e:E × K→{0,1} with no joint continuity point, E Baire and K compact Hausdorff. This published theorem already answers the question.
