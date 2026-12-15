@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **131 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **132 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -56,6 +56,7 @@ This edition records **131 groups of documented proof tools**. It consolidates t
 - [Adding a faithful finite action to an obstruction](#adding-a-faithful-finite-action-to-an-obstruction)
 - [Recovering arbitrary block actions from a killed bilateral shift](#recovering-arbitrary-block-actions-from-a-killed-bilateral-shift)
 - [Recovering atomic supports and separating tail patterns](#recovering-atomic-supports-and-separating-tail-patterns)
+- [Detecting free-group obstructions with scalar differences](#detecting-free-group-obstructions-with-scalar-differences)
 - [Recovering binary patterns from separated product grids](#recovering-binary-patterns-from-separated-product-grids)
 
 - [Recovering continuous maps from finite tables](#recovering-continuous-maps-from-finite-tables)
@@ -747,6 +748,12 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 **Used in the solution index:** [m966](solved/m966/README.md), [m972](solved/m972/README.md).
 
 For real ℓ⁴, the quartic norm parallelogram defect is a nonnegative sum of coordinate overlap terms. Its vanishing detects disjoint support and recovers atoms as indecomposable vectors. An invariant supremum-norm observer then separates two weak-null unit-vector patterns, obstructing weak-ball maximality. Tail transpositions are uniformly small on finite strong-operator tests yet transport two-atom witnesses arbitrarily close to one-atom witnesses, defeating equivariant normality. Banach–Lamperti transports the latter support test to every exponent in Q3.5. The Hilbert-space clause uses distinct norms rather than atoms. Earlier negative answers and direct special-case proofs are credited, not claimed as new. [Shared written proof](research/EquivariantTailRecovery/README.md), [full exponent extension](solved/m972/README.md), [scoped algebraic audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358).
+
+### Detecting free-group obstructions with scalar differences
+
+**Used in the solution index:** [m979](solved/m979/README.md).
+
+The extension of a scalar observer f to a Markov free group sends the translated word xy⁻¹ to f(gx)−f(gy). A fixed nonzero difference on arbitrarily short two-letter witnesses contradicts joint continuity at the identity. The original R^N example has the identity (b+t)^2−b^2=2bt+t^2; a metric closed-discrete separation argument removes the polynomial and gives the same obstruction for every non-locally compact metrizable acting group. The scalar and shear identities passed [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413); the generalization is written. [Shared argument and boundaries](research/EquivariantProfileRecovery/README.md).
 
 ### Recovering arbitrary block actions from a killed bilateral shift
 

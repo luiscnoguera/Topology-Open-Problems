@@ -224,3 +224,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Dynamical product and common trapping block recovery](DynamicalProductRecovery/README.md): m1594 sufficient condition; m1596 marked-end cohomology and unbounded loss, partial. [Three scoped product/reversal declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49484100951).
 
 - [Equivariant tail recovery](../../research/EquivariantTailRecovery/README.md): m966 alternative negative proof and m972 credited all-exponent transfer; [three scoped algebraic declarations audited](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358), written topology.
+
+- [Two-letter scalar differences](../../research/EquivariantProfileRecovery/README.md): m979 and its metrizable-group extension, with [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413); restricted m974 and m980 results are not counted.

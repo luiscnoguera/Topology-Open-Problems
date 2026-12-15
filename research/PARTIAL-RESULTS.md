@@ -373,3 +373,8 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### m966 — alternative proof registered after audit
 
 [Equivariant tail recovery](EquivariantTailRecovery/README.md): a quartic disjoint-support test and an invariant observer distinguish weak-null sequences in the real ℓ⁴ sphere. Earlier negative answers exist. Superseded by the [registered project answer](../solved/m966/README.md) and [successful scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). m972 was reclassified as a credited transfer to all stated exponents. No additional count for the earlier direct external answers.
+
+
+### Equivariant free-group recovery (2026-12-15)
+
+[m979](../solved/m979/README.md) registered after [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413). [Shared manuscript](EquivariantProfileRecovery/README.md) also records the restricted cardinal construction for m974 and a proof of algebraic freeness for trivialized free actions X=G×Y (m980). Neither partial marginal is counted.

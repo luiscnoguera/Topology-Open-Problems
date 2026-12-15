@@ -287,3 +287,6 @@ I credit Vladimir Pestov for the direct existence answer to Chapter 43 Q2.2, and
 I also credit the classical Banach–Lamperti classification of sequence-space isometries for extending the m972 tail argument from the quartic case to every exponent specified in the book.
 
 I distinguish my project's alternative m966 proof and all-exponent m972 transfer from the earlier direct answers. The shared algebraic steps passed [audit 49577926358](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358); the full topological proofs remain written. I make no priority claim.
+
+
+I credit Markov's universal property, Graev's topological free-product theorem, and Michael Megrelishvili's 1996 theory of free topological G-groups for the [m979 argument](solved/m979/README.md) and the restricted m980 transfer. The two-letter obstruction and its metrizable-group extension are the project's deductions; [the audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413) certifies only the two original algebraic identities. No priority claim.

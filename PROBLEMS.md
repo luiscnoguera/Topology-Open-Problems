@@ -1116,3 +1116,9 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 - [m962](solved/m962/README.md): external existence answer (Pestov).
 - [m972](solved/m972/README.md): project credited transfer to all stated exponents, with earlier direct Hilbert and ℓ⁴ answers documented.
 - [m966](solved/m966/README.md): alternative complete written negative answer, registered under Our solutions after [scoped audit 49577926358](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358).
+
+
+### 2026-12-15 — Two-letter observer obstruction
+
+- [m979](solved/m979/README.md): negative in ZFC, with a counterexample for every non-locally compact metrizable acting group. Markov and Megrelishvili credited. [Two scoped algebraic declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413); generalization written.
+- m974 remains conditional on the cardinal equality in the [profile construction](research/EquivariantProfileRecovery/README.md); m980 remains pending in general. For a trivialized free action X=G×Y the ordinary algebraic free product gives an affirmative case, documented in the same note.

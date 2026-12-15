@@ -1,0 +1,7 @@
+# m979 — The natural map from the Markov free group need not be a homeomorphism
+
+Chapter 43, Q5.2, [draft PDF p.437](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=437). **Negative in ZFC; project proof.** The additive Polish group G=R^N acts by translation on X=G×N. A shear action embeds X equivariantly into a topological G-group, so X is G-automorphic. On the Markov free group, a continuous scalar observer assigns to a translated two-letter difference the value (b+t)^2−b^2; an unrestricted coordinate makes this greater than 1 although the word and group element lie in prescribed identity neighborhoods. Therefore the canonical map F(X)→F_G(X) cannot be a homeomorphism.
+
+[Complete written proof and generalization](../../research/EquivariantProfileRecovery/README.md): the obstruction extends to every non-locally compact metrizable G using closed-discrete pairs and a bounded continuous observer. The locally compact positive case is credited to Megrelishvili (1996). In the counterexamples the abstract group is nevertheless free, by a separate trivialized-action argument; this does not resolve general m980.
+
+[Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413) at `1a4501f8ef0d980c358ca183111ffac31a4d6426` passed both scalar and shear identities, with warnings as errors and standard axioms only. No end-to-end formalization or historical priority claim.

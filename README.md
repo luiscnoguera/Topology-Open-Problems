@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 280 project resolutions, 95 external-only decisions, and 1,238 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 281 project resolutions, 95 external-only decisions, and 1,237 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -507,6 +507,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 
 | Problem | Result | Proof tool |
 |---|---|---|
+| [m979](solved/m979/README.md) — Ch. 43 Q5.2 | Negative in ZFC: a two-letter scalar difference detects a discontinuous induced action on the ordinary free group; counterexamples for every non-locally compact metrizable acting group. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413). | [Detecting free-group obstructions with scalar differences](PROOF-TOOLS.md#detecting-free-group-obstructions-with-scalar-differences) |
 | [m992](solved/m992/README.md) — Ch. 43 Q6.16 | Affirmative in ZFC, even Asplund-trivial: lift double coordinate swaps to circle actions, kill a bilateral block shift, recover arbitrary block maps by one commutator, and approximate arbitrary Hilbert-cube homeomorphisms. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811). | [Recovering arbitrary block actions from a killed bilateral shift](PROOF-TOOLS.md#recovering-arbitrary-block-actions-from-a-killed-bilateral-shift) |
 | [m995](solved/m995/README.md) — Ch. 43 Q7.5 | Negative in ZFC, even for a faithful two-element group action: equivariant transfer of the Avilés–Koszmider non-RN image. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). | [Adding a faithful finite action to an obstruction](PROOF-TOOLS.md#adding-a-faithful-finite-action-to-an-obstruction) |
 | [m998](solved/m998/README.md) — Ch. 43 Q7.8 | Affirmative by countable reflection, a separated multiplication grid and binary recovery in an Asplund dual; uses the reconstructed Peng–Xie–Yang 2026 theorem. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49479983533). | [Recovering binary patterns from separated product grids](PROOF-TOOLS.md#recovering-binary-patterns-from-separated-product-grids) |
