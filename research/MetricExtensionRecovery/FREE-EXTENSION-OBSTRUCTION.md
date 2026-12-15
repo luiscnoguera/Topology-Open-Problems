@@ -33,3 +33,7 @@ For any metric pair S subset X with 2<=|S|<=3, Lambda(S,X)<=lambda(S,X), where t
 ## Sources and scope
 
 Q2.1 explicitly distinguishes left-invariant group metrics and the analogous norm question. The norm obstruction does not settle the former. Q2.3 comparison remains partial; the exact gap and three-anchor estimate are complementary transfers of the same cut representation. See Repovš–Zarichnyi (2012), https://arxiv.org/abs/1207.2952 . No new marginal counts for these partial results. Lean audit covers finite cut identity and the null-translation rule, not the full group topology.
+
+
+## Provenance correction
+The four-point negative norm and bi-invariant variants were already recorded under [P1008Vector](https://github.com/luiscnoguera/Topology-Open-Problems/tree/main/solved/derived/P1008Vector), with a stronger additivity-only seven-genuine-metric proof. Section 1 is a rederivation, not a first resolution. The additional contributions here are the two/three-point norm construction, the finite discrete left-invariant tree-of-cliques construction, and the three-anchor Lipschitz comparison. Audit 49450225742 checks the shared auxiliary kernel; no new marginal count for m1400 or m1402.
