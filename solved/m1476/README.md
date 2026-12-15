@@ -1,5 +1,10 @@
 # m1476 — A fixed null Cantor carrier and one interval suffice
 
+**Visual proof**
+
+- [m1476: One null Cantor carrier and one interval](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1476-visual-proof.mp4)
+
+
 Chapter 63, draft p.678, Question 2.6 (PDF page 688). [Original question](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=688). The question asks whether every poset realizable by subspaces of the real line under homeomorphic embeddability can be realized using a fixed nice family of subsets. The following gives an affirmative geometric answer, with a negative answer to the suggested Borel-only interpretation. No priority claim.
 
 ## Theorem (ZFC)
