@@ -1,5 +1,9 @@
 # m603 — Chapter 32 Problem 32
 
+**Visual proof**
+
+- [m603 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/d1341db78da2a870cbaf1735f6e557b1e843432c/media/proof-series/m603-visual-proof.mp4)
+
 [Original draft, printed p.286](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=296). **Affirmative in ZFC.** An indecomposable metric continuum can have a nonunicoherent second symmetric product.
 
 [Complete common-witness proof](../../research/CyclicCoverRecovery/README.md): take a tower of cyclic prime graph covers of a two-loop bouquet preserving a primitive circle degree. Fair scheduling of independent classes provides missing-edge covers forcing all proper subcontinua to be nowhere dense and phase-incompatibility covers forcing connected intersections. The resulting one-dimensional continuum satisfies both hypotheses. Primitivity implies aperiodicity; synchronized forward and reverse walks make product phase fibres connected at each stage. Compact inverse-limit recovery and the swap quotient give a monotone surjection F_2(X)→S¹. Preimages of two closed semicircles are connected, cover the space and have disconnected intersection. Thus F_2(X) is not unicoherent.
