@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 301 |
+| Project, including credited transfers and derived answers | 304 |
 | External only (no project answer counted) | 98 |
-| Not yet classified as resolved here | 1,214
+| Not yet classified as resolved here | 1,211
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -225,3 +225,5 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 - m844 (reconstructed known characterization) and m848 (exact written simultaneous ultrafilter criterion) counted once each as project deductions with credited classical inputs. No new Lean audit. Totals: 300 project, 97 external, 397 recorded, 1,216 retained. [Round 3](ProofToolsCommon/ROUND-3.md).
 
 - m854 counted once as a written sufficient-condition answer to Problem 4.2(a) for all three classes; m742 counted once as direct external Cauty (2008), with the nondegenerate hypothesis and singleton exception. [Round 4](ProofToolsCommon/ROUND-4.md). No new Lean audit. Totals: 301 project, 98 external, 399 recorded, 1,214 retained.
+
+- m855–m857 counted once each as written sufficient-condition answers to the explicitly open-ended Problems 4.2(b), 4.3(a) and 4.3(b), including nonabelian ZFC constant-tail examples, dense support witnesses and graph tests. [Round 5](ProofToolsCommon/ROUND-5.md). No new Lean audit or full classification claim. Totals: 304 project, 98 external, 402 recorded, 1,211 retained.

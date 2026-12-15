@@ -1219,3 +1219,11 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m854](solved/m854/README.md): Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption.
 - [m742](solved/m742/README.md): Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2, Cauty (2008); singleton exception explicit. Published abstract checked.
 - m841–m843, m631, m706–m707, m711–m713 and m853 remain pending with [written restrictions and transfers](research/ProofToolsCommon/ROUND-4.md). No new Lean audit.
+
+### Fifth adaptive Proof Tools round
+
+- [m855](solved/m855/README.md): A proper dense countably closed finite-index normal subgroup gives strict refinements preserving Omega, CC and TB; explicit ZFC constant-tail examples, even nonabelian.
+- [m856](solved/m856/README.md): Intermediate groups strictly containing a countable-support subgroup of a compact product have proper dense witnesses in Omega, CC, P and TB; compact target impossible.
+- [m857](solved/m857/README.md): Exact graph tests for compact-like refinements, necessary source-class obstruction and explicit sufficient constant-tail factor conditions for Omega, CC, P and TB. Compact strict refinement impossible.
+
+[Report](research/ProofToolsCommon/ROUND-5.md). m866, m870, m720, m738, m739, m775 and m8 remain pending. No new Lean audit.

@@ -246,3 +246,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Third adaptive Proof Tools round](../../research/ProofToolsCommon/ROUND-3.md): m844 and m848 complete written character-recovery deductions; nine partial routes. [Exact regression](../../research/ProofToolsCommon/round3_checks.py). No new Lean audit.
 
 - [Countable-support recovery and fourth-round transfers](../../research/ProofToolsCommon/ROUND-4.md): m854, sufficient-condition theorem; partial criteria for other questions. m742 is a direct literature answer. Written arguments and finite checks, no new formal audit.
+
+- [Constant-tail quotient and graph recovery](../../research/ProofToolsCommon/ROUND-5.md): m855–m857, three written sufficient-condition answers with explicit ZFC examples and exact graph tests; partial m866 and m8. Finite regression, no new Lean audit.

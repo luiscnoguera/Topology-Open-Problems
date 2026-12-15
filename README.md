@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 301 project resolutions, 98 external-only decisions, and 1,214 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 304 project resolutions, 98 external-only decisions, and 1,211 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -547,6 +547,9 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|
 | [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample |
 | [m854](solved/m854/README.md) — Ch. 40 Problem 4.2(a) | Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption. [Written proof](research/ProofToolsCommon/ROUND-4.md). |
+| [m855](solved/m855/README.md) — Ch. 40 Problem 4.2(b) | A proper dense countably closed finite-index normal subgroup gives strict refinements preserving Omega, CC and TB; explicit ZFC constant-tail examples, even nonabelian. [Written proof](research/ProofToolsCommon/ROUND-5.md). |
+| [m856](solved/m856/README.md) — Ch. 40 Problem 4.3(a) | Intermediate groups strictly containing a countable-support subgroup of a compact product have proper dense witnesses in Omega, CC, P and TB; compact target impossible. [Written proof](research/ProofToolsCommon/ROUND-5.md). |
+| [m857](solved/m857/README.md) — Ch. 40 Problem 4.3(b) | Exact graph tests for compact-like refinements, necessary source-class obstruction and explicit sufficient constant-tail factor conditions for Omega, CC, P and TB. Compact strict refinement impossible. [Written proof](research/ProofToolsCommon/ROUND-5.md). |
 
 ### Tools with one indexed application
 

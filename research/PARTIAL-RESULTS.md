@@ -421,3 +421,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Fourth adaptive Proof Tools round
 
 [Written report](ProofToolsCommon/ROUND-4.md): algebraic necessary conditions in m841, recent provisional preprints for m842–m843, monotone-tail criterion m631, finite branch obstruction m706, confluent finite-fiber obstruction m707, Helly intersection for m711–m712, quotient-homotopy gate m713, and finite-group ultrafilter graph witness for a subclass of m853. None of these is counted. m854 is registered as a sufficient-condition answer and m742 as a direct published answer. No new Lean audit.
+
+### Fifth adaptive Proof Tools round
+
+[Report](ProofToolsCommon/ROUND-5.md): m866 classified within the countable metrizable residually-p and residually-q class; m8 positive for compact zero-dimensional metrizable domains over arbitrary infinite homogeneous LOTS. m870, m720, m738–m739 and m775 receive restricted obstructions or scope checks. None of these seven is counted. m855–m857 registered as written sufficient-condition answers; no new Lean audit.

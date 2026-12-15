@@ -531,6 +531,9 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|---|
 | [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
 | [m854](../m854/README.md) | Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption. | [Written proof](../../research/ProofToolsCommon/ROUND-4.md); no new Lean audit. |
+| [m855](../m855/README.md) | A proper dense countably closed finite-index normal subgroup gives strict refinements preserving Omega, CC and TB; explicit ZFC constant-tail examples, even nonabelian. | [Written proof](../../research/ProofToolsCommon/ROUND-5.md); no new Lean audit. |
+| [m856](../m856/README.md) | Intermediate groups strictly containing a countable-support subgroup of a compact product have proper dense witnesses in Omega, CC, P and TB; compact target impossible. | [Written proof](../../research/ProofToolsCommon/ROUND-5.md); no new Lean audit. |
+| [m857](../m857/README.md) | Exact graph tests for compact-like refinements, necessary source-class obstruction and explicit sufficient constant-tail factor conditions for Omega, CC, P and TB. Compact strict refinement impossible. | [Written proof](../../research/ProofToolsCommon/ROUND-5.md); no new Lean audit. |
 
 ### Tools with one indexed application
 
