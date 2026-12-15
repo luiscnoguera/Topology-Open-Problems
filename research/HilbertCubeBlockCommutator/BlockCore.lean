@@ -36,9 +36,9 @@ theorem block_commutator (h : X ≃ X) (x : ℤ → X) (j : ℤ) :
   · subst j
     simp [halfAction, shift, unshift]
   · by_cases hp : 0 ≤ j
-    · have hp' : 0 ≤ j - 1 := by omega
+    · have hp' : 1 ≤ j := by omega
       simp [halfAction, shift, unshift, hj, hp, hp']
-    · have hp' : ¬ 0 ≤ j - 1 := by omega
+    · have hp' : ¬ 1 ≤ j := by omega
       simp [halfAction, shift, unshift, hj, hp, hp']
 
 theorem kernel_cancellation {G H : Type*} [Group G] [Group H]
