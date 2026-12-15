@@ -1,5 +1,10 @@
 # m1510 and m1511 — Finite binary observations on compact fibres
 
+**Visual proof**
+
+- [m1510: Binary fiber witnesses give a product factor](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1510-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 65, Problems 3.1 and 3.2, draft pp.695–696 ([PDF 705](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=705), [PDF 706](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=706)). The reference to Question 2.1 in Problem 3.2 is a cross-reference typo: the preceding sentence explicitly identifies 3.1 and 3.2 as equivalent. Use the hypotheses of 3.1.
 
 **Both answers are affirmative in ZFC.** Let f:X→Y be an open continuous surjection of metric spaces, Y a C-space and every fibre nonempty, compact and without isolated points. The proof does not need the optional zero-dimensionality of the fibres.
