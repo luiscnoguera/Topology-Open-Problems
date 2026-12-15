@@ -123,3 +123,7 @@ Encode a disjoint finite or discrete closed system by its union and the compleme
 ## Finite-support observer and Delta-system compatibility
 
 Injective single-coordinate observers give point-finite neighborhoods on finite-support vectors; agreeing finite binary patterns extend by zero. [m1349](../solved/m1349/README.md), [three-lemma audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560).
+
+## Boundary-free clopen recovery
+
+A countable base with lower inductive-rank boundaries splits a second-countable space into those boundaries and a zero-dimensional remainder. Transfinite induction recovers countable dimensionality. [Proof and audit](../solved/derived/TransfiniteBoundaryRecovery/README.md).

@@ -6,7 +6,7 @@ Entries in each section follow their order of appearance in the book; unnumbered
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 246 project resolutions, 71 external-only decisions, and 1,296 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 250 project resolutions, 71 external-only decisions, and 1,292 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -207,6 +207,10 @@ Project-developed proofs, distinct alternative arguments and verified reconstruc
 | [m1350](solved/m1350/README.md) — Ch. 58 Q11 | Affirmative: finite-dimensional collectionwise normal spaces are weak C-spaces by binary decoding of discrete closed systems. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1367](solved/m1367/README.md) — Ch. 58 Q26 | Affirmative: all weak transfinite dimensions coincide; compression preserves essential trees and is injective on each essential family. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
 | [m1368](solved/m1368/README.md) — Ch. 58 Q27 | Negative: dim_w2 = dim_w∞, by the same rank-preserving compression. Fedorchuk–Osipov credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226); written proof. |
+| [m1371](solved/m1371/README.md) — Ch. 58 Q30 | Affirmative for nonempty compact metric spaces: dim_infty X ≤ Ind X, via Fedorchuk (2008), Theorem 2.15, countable boundary recovery, and the chapter's Theorem 9. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
+| [m1372](solved/m1372/README.md) — Ch. 58 Q31 | Affirmative for every integer m≥3, not just some m: dim_m X ≤ Ind X for nonempty compact metric spaces, by the same credited transfer. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
+| [m1373](solved/m1373/README.md) — Ch. 58 Q32 | Affirmative: Ind_m X = Ind_(m+1) X for all m, including the undefined rank convention, via Fedorchuk (2008) and countable boundary recovery. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
+| [m1374](solved/m1374/README.md) — Ch. 58 Q33 | Affirmative: Ind X = Ind_infty X for all compact metrizable spaces, in the extended ordinal order. Fedorchuk (2008), Theorem 2.15, credited. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341); written credited deduction. |
 | [m1411](solved/m1411/README.md) — Ch. 60 Q3.6, countable-tightness groups | Negative in ZFC for both AM and AD, by embedding the van Douwen space in a countable abelian topological group; [audited transfer](solved/m1411/GroupTransfer.lean). |
 | [m1407](solved/m1407/README.md) — scattered compact means | Negative: project local-capture simplification replacing Claim 2's longer pigeonhole step; published Banakh–Bonnet–Kubiś result and club method credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49146560943). |
 | [m1414](solved/m1414/README.md) — Ch. 60 Q3.9, countable regular AM-spaces | Negative in ZFC via van Douwen's nodec space; [audited closure transfer](solved/m1414/NodecTransfer.lean). |

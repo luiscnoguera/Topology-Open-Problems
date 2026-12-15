@@ -128,3 +128,5 @@ A dependency alone is not a separate answer. In P54–P55 Schröder supplies the
 - m1345, m1367, m1368: Fedorchuk–Osipov (2008), credited; project reconstructs via binary separators and essential-tree rank preservation. [Shared written proof](../solved/derived/BinarySeparatorRecovery/README.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440355226).
 
 - m1349: Bing–Michael and TBE-OP-2915; [project reconstruction](../solved/m1349/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560).
+
+- m1371–m1374: Fedorchuk (2008), Theorem 2.15, credited; project reconstructs the countable boundary decomposition, extended-rank equality and covering inequalities. [Shared note](../solved/derived/TransfiniteBoundaryRecovery/README.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341).

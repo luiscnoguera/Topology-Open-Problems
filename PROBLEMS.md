@@ -980,3 +980,12 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 [Partial results](research/ProximityRigidity/README.md): m1496 arbitrary-support count-two characterization, exact product with a larger normal measure, and partition-chain maximum. m1501/m1502 single proximity class rigidity, finite-active exact counts and finite total active proximity principal selection. All three remain open in their original unrestricted scope. [Audit](research/ProximityRigidity/AUDIT.md). No ledger increment.
 
 - [m1349](solved/m1349/README.md): Negative in ZFC: Bing–Michael's zero-dimensional normal metacompact space fails property C; explicit reconstruction by finite-support observers and compatible Delta-system patterns. Bing, Michael and TBE-OP-2915 credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49440815560).
+
+## Chapter 58 — Transfinite boundary recovery
+
+- [m1371](solved/m1371/README.md): Affirmative for nonempty compact metric spaces: dim_infty X ≤ Ind X, via Fedorchuk (2008), Theorem 2.15, countable boundary recovery, and the chapter's Theorem 9.
+- [m1372](solved/m1372/README.md): Affirmative for every integer m≥3, not just some m: dim_m X ≤ Ind X for nonempty compact metric spaces, by the same credited transfer.
+- [m1373](solved/m1373/README.md): Affirmative: Ind_m X = Ind_(m+1) X for all m, including the undefined rank convention, via Fedorchuk (2008) and countable boundary recovery.
+- [m1374](solved/m1374/README.md): Affirmative: Ind X = Ind_infty X for all compact metrizable spaces, in the extended ordinal order. Fedorchuk (2008), Theorem 2.15, credited.
+
+[Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49442485341).

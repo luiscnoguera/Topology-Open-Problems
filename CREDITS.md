@@ -187,3 +187,7 @@ Fletcher–Lindgren, Quasi-Uniform Spaces: quasi-pseudometric generation. De Jag
 ### Finite-pattern recovery
 
 Bing–Michael Example G, E. Michael, Point-finite and locally finite coverings, Canadian J. Math. 7 (1955), 275–279, Example 2, and TBE-OP-2915. [m1349](solved/m1349/README.md) reconstructs the counterexample directly. No priority claim.
+
+### Transfinite inductive dimension
+
+V. V. Fedorchuk, Transfinite dimensions Ind_m, Topology Appl. 155 (2008), 1888–1908, Theorem 2.15 (statement confirmed by Tsuda's MathSciNet review MR2457892). Chapter 58 Theorem 9. Project contribution is the explicit boundary recovery and four deductions. [Shared proof](solved/derived/TransfiniteBoundaryRecovery/README.md).
