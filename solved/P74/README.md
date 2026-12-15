@@ -1,5 +1,9 @@
 # P74 · When does Z-harmonicity imply consonance?
 
+**Visual proof**
+
+- [m73 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m73-visual-proof.mp4)
+
 Luis Noguera · Chapter 3, Problem 14 · [printed p. 20, P74](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=33) · [draft p. 20, m73](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30)
 
 **Answer.** The exact condition on Z guaranteeing the implication for every space Y is that Z contain a Sierpiński subspace. Equivalently, there exist p and q such that every open containing q contains p, while some open contains p and omits q. Call this a strict specialization pair.

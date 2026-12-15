@@ -1,5 +1,9 @@
 # P1004 — affirmative uniform ordinal bound
 
+**Visual proof**
+
+- [m1396 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m1396-visual-proof.mp4)
+
 **Status:** internally reviewed mathematical proof and Lean-verified resolution; independent expert review remain pending. No optimality claim. Verified in main at commit c214701fcd307a74f8901e9417d4be1a4a528d13, [CI 48366703183](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48366703183).
 
 ## Statement

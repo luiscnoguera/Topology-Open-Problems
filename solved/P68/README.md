@@ -1,5 +1,9 @@
 # P68 · No universal target detects concordance
 
+**Visual proof**
+
+- [m67 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m67-visual-proof.mp4)
+
 Luis Noguera · Topology Open Problems
 
 **Answer to Chapter 3, Problem 10: negative in ZFC.** See Georgiou, Iliadis and Mynard, [draft p. 19, marginal 67](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=29) and [printed p. 19, marginal 68](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=32). The quantifier ranges over arbitrary domains. The example below is T₁ and non-Hausdorff. No historical priority claim is made.

@@ -1,5 +1,9 @@
 # P79 · Real harmonicity through one common presentation
 
+**Visual proof**
+
+- [m78 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m78-visual-proof.mp4)
+
 Chapter 3, Question 17, printed p. 20, real-harmonic clause (draft marginal 78). [Book draft](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30).
 
 A space X is real-harmonic if and only if there is a continuous surjection p:L→X from a regular locally compact space which is **both** a [return-patch map](../P80/README.md) and a rectangle-certificate map. The latter is exactly the map class used in the [cover-and-color characterization of P81](../P81/README.md).

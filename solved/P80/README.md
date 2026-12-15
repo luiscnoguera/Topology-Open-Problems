@@ -1,5 +1,9 @@
 # P80 · Real consonance by return-patch maps
 
+**Visual proof**
+
+- [m79 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m79-visual-proof.mp4)
+
 Chapter 3, Question 17, printed p. 20, real-consonant clause (draft marginal 79). [Book draft](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30).
 
 **Answer.** For an arbitrary topological space X, equality of the compact-open and Isbell topologies on C(X,ℝ) is equivalent to the existence of a continuous surjection p:L→X from a regular locally compact source satisfying the return-patch condition. No Hausdorff, quotient or compact-covering assumption is imposed on the destination or map.

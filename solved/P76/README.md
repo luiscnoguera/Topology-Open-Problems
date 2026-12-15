@@ -1,5 +1,9 @@
 # P76 — Sufficient domain conditions for detecting consonance
 
+**Visual proof**
+
+- [m75 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m75-visual-proof.mp4)
+
 Luis Noguera · *Open Problems in Topology II*, Chapter 3, Problem 16(1), printed p. 20, [draft marginal m75](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30).
 
 **Book question.** For a fixed target \(Z\), under what condition on the domain \(Y\) does \(Z\)-consonance imply consonance?

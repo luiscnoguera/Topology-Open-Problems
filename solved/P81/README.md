@@ -1,5 +1,9 @@
 # P81 · Real concordance by cover-and-color map certificates
 
+**Visual proof**
+
+- [m80 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/44b026ba30af4d3ece649f6e033cb5f0367049f6/media/proof-series/m80-visual-proof.mp4)
+
 Luis Noguera · *Open Problems in Topology II*, Chapter 3, Question 17, real-concordance clause, printed p. 20. [Printed p. 20](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=33) · [prepublication draft, p. 20](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30).
 
 **Answer.** For any topological space X, the Isbell topology on C(X,ℝ) equals the greatest splitting topology if and only if X admits a continuous surjection from a regular locally compact Hausdorff source satisfying the cover-and-color certificate. No separation, Lindelöfness, nonemptiness, or translation-invariance hypothesis is imposed on X. The map need not be quotient. This is a characterization by an explicit certificate class of maps, not an identification with a classical geometric or quotient class. No priority claim is made.
