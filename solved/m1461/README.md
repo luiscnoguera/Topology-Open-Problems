@@ -1,5 +1,10 @@
 # m1461 — Countable local trace criterion for separable universals
 
+**Visual proof**
+
+- [m1461: Finite local traces recover separable universals](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1461-visual-proof.mp4)
+
+
 Chapter 63 draft p.675, Q1.3. [Original question](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=685). The question asks for a characterization of Tychonoff spaces admitting a continuous function universal parametrized by a separable space. The following is an intrinsic finite-test characterization, with canonical zero-dimensional parameter space; it does not assert that the previously known co-SM necessary condition is sufficient. Complete written project characterization, with the independent kernel audit passed; no priority claim.
 
 ## The criterion
