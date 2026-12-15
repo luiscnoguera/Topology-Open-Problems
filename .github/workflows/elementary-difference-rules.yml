@@ -1,0 +1,28 @@
+name: Elementary difference rules audit
+on:
+  push:
+    branches: [research/elementary-difference-rules-20261215]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit kernels and finite tests
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+          lake env lean -DwarningAsError=true research/EquivariantProfileRecovery/DifferenceCore.lean | tee /tmp/difference.log
+          ! grep -E 'sorryAx|declaration uses' /tmp/difference.log
+          for name in compose_difference right_transport left_transport cancel_signed_pair degree_two_defect no_missing_factor nonzero_syllable_product; do
+            grep -F "ElementaryDifference.$name" /tmp/difference.log
+          done
+          python research/EquivariantProfileRecovery/pair_rules_checks.py
