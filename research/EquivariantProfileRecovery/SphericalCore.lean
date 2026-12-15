@@ -39,7 +39,7 @@ theorem inverse_distance_scalar (r : ℝ) (hr : 0 ≤ r) :
     ((r-1)/(r+1)-1)^2 + 4*r/(r+1)^2 = 4/(r+1) := by
   have hn : r+1 ≠ 0 := by linarith
   field_simp
-  <;> ring
+  ring
 
 #print axioms right_cancel
 #print axioms left_cancel
