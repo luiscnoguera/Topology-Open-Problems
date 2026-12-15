@@ -1,5 +1,9 @@
 # Stability of computational topology algorithms: failure radii, branch certificates, and an exact reconstruction example
 
+**Visual proof**
+
+- [Ch49-Q5.5 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/be798a5f14603bae7b6ba48907dcf832715d69de/media/proof-series/Ch49-Q5.5-visual-proof.mp4)
+
 > To rerun the historical experiments or regression commands below, use the [archived checkout](https://github.com/luiscnoguera/Topology-Open-Problems/tree/f6024053bd7a21b3e95c1b9d901e42650135f939). The Lean proof sources remain in `main`.
 
 ## Abstract

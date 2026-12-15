@@ -1,5 +1,9 @@
 # Chapter 49, Question 5.3 — certified fidelity and persistence with incomplete prototype information
 
+**Visual proof**
+
+- [Ch49-Q5.3 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/be798a5f14603bae7b6ba48907dcf832715d69de/media/proof-series/Ch49-Q5.3-visual-proof.mp4)
+
 **Scope.** A complete mathematical answer to the requested reformulation of (iii), not a universal identification/classification algorithm. The answer applies to the original category and the original directed shape relation. Constructive theorems below identify when the reformulation is achievable; counterexamples show why unconditional reconstruction is false.
 
 ## 1. Original question and terminology
