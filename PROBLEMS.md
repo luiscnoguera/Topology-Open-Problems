@@ -1122,3 +1122,10 @@ All 13 numbered marginals m808–m820 have recorded answers, with five credited 
 
 - [m979](solved/m979/README.md): negative in ZFC, with a counterexample for every non-locally compact metrizable acting group. Markov and Megrelishvili credited. [Two scoped algebraic declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413); generalization written.
 - m974 remains conditional on the cardinal equality in the [profile construction](research/EquivariantProfileRecovery/README.md); m980 remains pending in general. For a trivialized free action X=G×Y the ordinary algebraic free product gives an affirmative case, documented in the same note.
+
+## 2026-12-15 — Metric transfer of two-letter differences (m1545–m1546)
+
+- [m1545](solved/m1545/README.md): Complete possible-spectrum classification for ordinary completed Graev metrics: the full nonnegative ray or an additive submonoid with zero isolated. Uses the book's finite-stage spectrum fact; calibrated small-pair argument also works for free abelian groups.
+- [m1546](solved/m1546/README.md): Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed.
+
+[Shared proof](research/EquivariantProfileRecovery/PAIR-TRANSFER.md); [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998). The exact pair-domination criterion for free abelian and free SIN actions is a separate derived theorem, not an additional marginal. m980 remains pending in general.

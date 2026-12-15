@@ -378,3 +378,7 @@ m846/m847/m849/m851/m868 registered after audit 49477903540; m850 external/book-
 ### Equivariant free-group recovery (2026-12-15)
 
 [m979](../solved/m979/README.md) registered after [scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49580673413). [Shared manuscript](EquivariantProfileRecovery/README.md) also records the restricted cardinal construction for m974 and a proof of algebraic freeness for trivialized free actions X=G×Y (m980). Neither partial marginal is counted.
+
+### Two-letter metric transfer, 2026-12-15
+
+[Shared manuscript](EquivariantProfileRecovery/PAIR-TRANSFER.md): m1545 and m1546 registered as complete written answers with [scoped metric/algebraic audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998). The action criterion for the free abelian and free SIN groups is exact in those categories; for the ordinary nonabelian Markov group it gives necessity only. No additional marginal, in particular no general m980 closure.

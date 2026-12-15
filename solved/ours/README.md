@@ -486,6 +486,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m966](../m966/README.md) | Negative in ZFC: recover coordinate atoms from a quartic identity and distinguish two weak-null sphere sequences by an invariant observer. Alternative proof; Pestov, Ibarlucía–Megrelishvili and Topology by Example credited. | [Three algebraic declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358); written Banach-space and compactification proof. |
 | [m972](../m972/README.md) | Negative for both actions, for every stated exponent: tail transpositions defeat equivariant normality; Banach–Lamperti and earlier direct Hilbert/ℓ⁴ proofs credited. | [Shared algebraic kernel](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358); written general-exponent transfer. |
 
+### [Calibrating and completing free groups with two-letter differences](../../PROOF-TOOLS.md#calibrating-and-completing-free-groups-with-two-letter-differences)
+
+| Problem | Result | Verification |
+|---|---|---|
+| [m1545](../m1545/README.md) | Complete possible-spectrum classification for ordinary completed Graev metrics: the full nonnegative ray or an additive submonoid with zero isolated. Uses the book's finite-stage spectrum fact; calibrated small-pair argument also works for free abelian groups. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
+| [m1546](../m1546/README.md) | Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
+
 ### Tools with one indexed application
 
 

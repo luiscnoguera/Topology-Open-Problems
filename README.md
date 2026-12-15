@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 281 project resolutions, 95 external-only decisions, and 1,237 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 283 project resolutions, 95 external-only decisions, and 1,235 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -501,6 +501,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 |---|---|
 | [m966](solved/m966/README.md) — Ch. 43 Q2.5 | Negative in ZFC: recover coordinate atoms from a quartic identity and distinguish two weak-null sphere sequences by an invariant observer. Alternative proof; Pestov, Ibarlucía–Megrelishvili and Topology by Example credited. [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). |
 | [m972](solved/m972/README.md) — Ch. 43 Q3.5 | Negative for both actions, for every stated exponent: tail transpositions defeat equivariant normality; Banach–Lamperti and earlier direct Hilbert/ℓ⁴ proofs credited. [Shared scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49577926358). |
+
+### [Calibrating and completing free groups with two-letter differences](PROOF-TOOLS.md#calibrating-and-completing-free-groups-with-two-letter-differences)
+
+| Problem | Result | Verification |
+|---|---|---|
+| [m1545](solved/m1545/README.md) — Ch. 66 Q1.18 | Complete possible-spectrum classification for ordinary completed Graev metrics: the full nonnegative ray or an additive submonoid with zero isolated. Uses the book's finite-stage spectrum fact; calibrated small-pair argument also works for free abelian groups. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
+| [m1546](solved/m1546/README.md) — Ch. 66 Q1.19 | Explicit summable conjugated-pair codes for free and free abelian Graev completions, with finite matching distance estimates, equality criterion, product, and inverse; no unique normal form claimed. | [Scoped Lean audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998) |
 
 ### Tools with one indexed application
 

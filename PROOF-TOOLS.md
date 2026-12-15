@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **132 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **133 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -2131,3 +2131,9 @@ These indexes identify individual lemmas and variants within the families above.
 - [Project solution index](solved/ours/README.md)
 - [Partial results and their dependencies](research/PARTIAL-RESULTS.md)
 - [Proof attribution review](research/PROOF-ATTRIBUTION-REVIEW.md)
+
+## Calibrating and completing free groups with two-letter differences
+
+**Used in the solution index:** [m1545](solved/m1545/README.md), [m1546](solved/m1546/README.md).
+
+The scalar difference of [m979](solved/m979/README.md) becomes a metric calibration: a single 1-Lipschitz homomorphism attaining the norm of each small atom also attains the total norm of their nonnegative products. Arbitrarily small calibrated costs realize every real nonnegative cost in the completion. For arbitrary words, conjugated two-letter atoms and the Graev finite matching formula instead give summable codes, explicit tail bounds and group operations. The latter do not assert that a single scalar observer detects every word. [Shared written proof](research/EquivariantProfileRecovery/PAIR-TRANSFER.md); [five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49583756998). Graev, McShane, Ding–Gao and earlier abelian work of Chasco et al. are credited there.
