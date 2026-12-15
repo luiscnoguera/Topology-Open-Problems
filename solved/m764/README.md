@@ -1,5 +1,10 @@
 # m764 · Chapter 36, Problem 4.18
 
+**Visual proof**
+
+- [m764: Homology distinguishes the suspension poles](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m764-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 354](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=354) · project proof.
 
 **Suspensions of closed connected manifolds with intermediate mod-two homology have exactly two orbits.**
