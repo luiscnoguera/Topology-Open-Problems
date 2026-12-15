@@ -30,12 +30,12 @@ theorem max_not_min {Q : Type*} [PartialOrder Q] {a q : Q}
 below every nonisolated class, and dually, four distinct extrema exist. -/
 theorem four_extrema {Q : Type*} [PartialOrder Q]
     (q : Q) (hq : ¬ IsolatedClass q)
-    (hdown : ∀ x, ∃ a, IsMin a ∧ a ≤ x)
-    (hup : ∀ x, ∃ a, IsMax a ∧ x ≤ a)
-    (hmin : ∀ a, IsMin a → ¬ IsMax a →
-      ∃ x, ¬ IsolatedClass x ∧ ¬ a ≤ x)
-    (hmax : ∀ a, IsMax a → ¬ IsMin a →
-      ∃ x, ¬ IsolatedClass x ∧ ¬ x ≤ a) :
+    (hdown : ∀ x : Q, ∃ a : Q, IsMin a ∧ a ≤ x)
+    (hup : ∀ x : Q, ∃ a : Q, IsMax a ∧ x ≤ a)
+    (hmin : ∀ a : Q, IsMin a → ¬ IsMax a →
+      ∃ x : Q, ¬ IsolatedClass x ∧ ¬ a ≤ x)
+    (hmax : ∀ a : Q, IsMax a → ¬ IsMin a →
+      ∃ x : Q, ¬ IsolatedClass x ∧ ¬ x ≤ a) :
     ∃ a b c d : Q, IsMin a ∧ IsMin b ∧ IsMax c ∧ IsMax d ∧
       a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d := by
   obtain ⟨a,ha,haq⟩ := hdown q
