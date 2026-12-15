@@ -1,5 +1,10 @@
 # m1069 · A quiver detecting the topological point spectrum
 
+**Visual proof**
+
+- [m1069: A graded quiver detects the spectrum](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1069-visual-proof.mp4)
+
+
 Luis Noguera research program · [Clark, Chapter 46 Q16, p.465](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=475). **Yes**, using a translation-graded quiver with relations. Q16 imposes no finiteness, rhombus or ungraded-isomorphism requirement. The invariant will be read from the graded algebra alone, without distinguished choices of translation generators. We use the standard algebraic crossed product construction. For background on tiling algebras see J. Kellendonk, *Noncommutative geometry of tilings and gap labelling*. The claim here concerns an explicit quiver and its homogeneous commutation test, with no priority claim.
 
 ### Construction
