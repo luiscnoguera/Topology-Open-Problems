@@ -307,3 +307,7 @@ m1229 is now [resolved](../solved/m1229/README.md), superseding earlier restrict
 ## Chapter 64 — Obstruction round
 
 [ComplementObstructions](ComplementObstructions/README.md): exact count in no-selective-predecessor regime on countable sets, conditional finite Laflamme values, finite-degree transitivity obstruction, two total-boundedness reductions, counterexample to arbitrary principal coarsening, and complete kernel-cut classification. The independence statement concerns the universal maximum assertion, not the full m1496 question. Q6 is not refuted by the coarsening example. Q7 unrestricted spectrum remains open. Ten elementary Lean declarations audited; global proofs written. No additional marginal counted.
+
+## Chapter 64 — Anchor and profile round
+
+[ComplementRefutation](ComplementRefutation/README.md) records the four non-isolated point theorem, countable and arbitrary-cardinal locally finite regimes, partition semilattice bounds, and discrete-summand reflection. No counterexample to unrestricted m1501 found; neither unrestricted count question is decided. Eight elementary declarations pass Lean; reflection is written only. No increment to the resolution ledger.

@@ -167,3 +167,7 @@ De Jager–Künzi (2006), *Atoms, anti-atoms and complements in the lattice of q
 ## Complement obstruction continuation
 
 Laflamme (1989), *Forcing with filters and complete combinatorics*, and Dobrinen et al., [Ramsey degrees of ultrafilters](https://arxiv.org/abs/1911.09225), supply the RK chains and finite Ramsey degrees. Shelah's no-P-point consistency theorem and standard selective-ultrafilter results supply the independence inputs. De Jager–Künzi (2006, 2011) supply the preorder-complement and resolvable-space background. The [project proofs](research/ComplementObstructions/README.md) apply convex labels, finite colours and kernel cuts. No priority claim.
+
+## Anchor corridors and reflection
+
+De Jager–Künzi (2006, 2007, 2011): complementary quasi-uniformities, resolvability examples, and preservation under sums; standard quasi-pseudometric generation theorem (Fletcher–Lindgren). [Project proofs](research/ComplementRefutation/README.md) develop four-point corridor construction, permanent star colors, partition profiles and restriction reflection. No priority claim.

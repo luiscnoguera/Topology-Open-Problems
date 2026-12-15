@@ -103,3 +103,7 @@ Transport finite covers across small GH perturbations by closed shrinkings, pres
 ## Convex labels and finite-colour path compression
 
 [ComplementObstructions](ComplementObstructions/README.md): nested convex equivalence classes preserve the maximum/minimum of adjacent first-agreement/difference labels, yielding maximum anti-atom counts from infinite RK chains. Finite colour quotients recover a totally bounded principal complement; finite-cover separation compresses all simple paths by pigeonhole, giving a principal coarsening. Specialization-compatible cuts support kernel stars and reserve edges. [Audit](ComplementObstructions/AUDIT.md).
+
+## Anchor corridors and partition profiles
+
+[ComplementRefutation](ComplementRefutation/README.md): sources and sinks with two disjoint closure corridors give uniformly bounded nine-step connectivity. Permanent star colors and reserved rectangles produce maximum complement counts. Partition profiles embed the semilattice of equivalences modulo an ultrafilter into sets of minimal components. One-sided McShane extension gives discrete-summand reflection. [Audit](ComplementRefutation/AUDIT.md).
