@@ -1,5 +1,10 @@
 # m1566 — Stratifiability of a complement function space
 
+**Visual proof**
+
+- [m1566: A nonstratifiable complement function space](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1566-visual-proof.mp4)
+
+
 **Ch. 66 Question 4.1**, draft p. 726 (printed p. 716), marginal m1566. [Original locator](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=726).
 
 **Answer:** negative in ZFC for lambda-spaces. For the alternative bound |X| < b, the universal assertion is equivalent over ZFC to b = aleph_1 (hence relatively independent of ZFC).
