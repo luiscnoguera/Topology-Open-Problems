@@ -1,7 +1,7 @@
 name: Binary reflection recovery audit
 on:
   push:
-    branches: [main, main]
+    branches: [research/binary-reflection-recovery-20261214]
     paths:
       - 'research/BinaryReflectionRecovery/BinaryReflectionCore.lean'
       - '.github/workflows/binary-reflection-recovery.yml'
