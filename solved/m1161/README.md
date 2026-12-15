@@ -1,5 +1,10 @@
 # m1161 · Independent families with infinitely many prescribed witnesses
 
+**Visual proof**
+
+- [m1161: Independent branches in a Boolean algebra](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/2b664eb68e37e522c296e05aee1608ddf2f33683/media/proof-series/m1161-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 52 Q11, p. 572](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=582). Can an infinite Boolean algebra with subsequential completeness consistently have no independent family of size continuum?
 
 **No in ZFC.** The chapter works with infinite compacta and the paragraph immediately preceding Q11 already assumes the uncountable independence conclusion. If finite algebras were admitted they would satisfy the sequence condition vacuously and give a trivial affirmative answer to that different reading.
