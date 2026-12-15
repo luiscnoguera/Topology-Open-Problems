@@ -11,6 +11,7 @@ theorem recover_strict_increase {a b c d e r : ℝ}
     (hr : e/2 < r) (h : r < d-c) : a < b := by
   have h₁ := (abs_lt.mp ha).2
   have h₂ := (abs_lt.mp hb).1
+  have he := abs_nonneg (a-c)
   linarith
 
 theorem preserve_violation {a b c d e : ℝ}
