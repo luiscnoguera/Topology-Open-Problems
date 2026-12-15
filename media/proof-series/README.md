@@ -296,6 +296,19 @@ Reproduce these episodes with `python render_convergence_17.py m825`.
 
 Reproduce these episodes with `python render_structural16.py m512`.
 
+- [m1201, Locally convex dual layers](m1201-visual-proof.mp4)
+- [m1202, Weak linear dual layers](m1202-visual-proof.mp4)
+- [m1216, Metacompact is not Lindelof](m1216-visual-proof.mp4)
+- [m1218, A missing realcompact point](m1218-visual-proof.mp4)
+- [m1219, Uncountable tightness](m1219-visual-proof.mp4)
+- [m1225, Embed in a dyadic cube](m1225-visual-proof.mp4)
+- [m1226, Compact domain, non-Lindelof Cp](m1226-visual-proof.mp4)
+- [m1227, Tightness at the final point](m1227-visual-proof.mp4)
+- [m1228, A closed nonmetacompact witness](m1228-visual-proof.mp4)
+- [m1229, Uniform margins form closed layers](m1229-visual-proof.mp4)
+
+Reproduce these episodes with `python render_function_spaces_18.py m1201`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
