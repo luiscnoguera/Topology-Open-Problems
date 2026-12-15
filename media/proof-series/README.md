@@ -124,6 +124,19 @@ Run `python render_orbits_76.py m747` to reproduce these episodes.
 
 Run `python render_dynamics_86.py m773` to reproduce these episodes.
 
+- [m1066, Near-return phases test weak mixing](m1066-visual-proof.mp4)
+- [m1069, A graded quiver detects the spectrum](m1069-visual-proof.mp4)
+- [m1141, No joint continuity after Stone lifting](m1141-visual-proof.mp4)
+- [m1142, Open-set rows detect Namioka](m1142-visual-proof.mp4)
+- [m1143, Boolean partitions test co-Namioka](m1143-visual-proof.mp4)
+- [m1155, Finite lists test the Grothendieck property](m1155-visual-proof.mp4)
+- [m1159, Random signs separate gr and ncs](m1159-visual-proof.mp4)
+- [m1160, Random signs separate gr and p](m1160-visual-proof.mp4)
+- [m1161, Independent branches in a Boolean algebra](m1161-visual-proof.mp4)
+- [m1163, Transporting few operators into bounded sequences](m1163-visual-proof.mp4)
+
+Reproduce these episodes with `python render_dynamics_96.py m1066`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
