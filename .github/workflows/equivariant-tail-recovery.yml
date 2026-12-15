@@ -1,0 +1,25 @@
+name: Equivariant tail recovery audit
+on:
+  push:
+    branches: [research/equivariant-tail-audit-20261215]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and audit
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get
+          lake env lean -DwarningAsError=true research/EquivariantTailRecovery/TailCore.lean | tee /tmp/tail.log
+          ! grep -E 'sorryAx|declaration uses' /tmp/tail.log
+          grep -E 'EquivariantTail.quartic|EquivariantTail.separator_collision' /tmp/tail.log
