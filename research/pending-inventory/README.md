@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,205 numbered items retained out of 1,613**. Removed 307 recorded project items and 101 recorded externally answered items without double counting.
+**1,203 numbered items retained out of 1,613**. Removed 307 recorded project items and 103 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -30,7 +30,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [14. The fourth head of βN](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=145) | 7 | m335–m341 |
 | [15. Are stratifiable spaces M1 ?](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=153) | 9 | m342–m348, m350–m351 |
 | [16. Perfect compacta and basis problems in topology](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=161) | 18 | m352–m369 |
-| [17. Michael’s selection problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=171) | 11 | m372–m374, m377–m383, m385 |
+| [17. Michael’s selection problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=171) | 10 | m372–m374, m377–m378, m380–m383, m385 |
 | [18. Efimov’s problem](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=181) | 8 | m386–m393 |
 | [19. Completely separable MAD families](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=189) | 10 | m394–m403 |
 | [20. Good, splendid and Jakovlev](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=195) | 9 | m404–m412 |
@@ -53,7 +53,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [37. Thirty open problems in the theory of homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=357) | 32 | m775–m801, m803–m807 |
 | [38. Problems about the uniform structures of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=371) | 0 | — |
 | [39. On some special classes of continuous maps](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=379) | 0 | — (all 14 recorded) |
-| [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 17 | m835–m838, m840–m843, m845, m852–m853, m859–m860, m866–m867, m869–m870 |
+| [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 16 | m835–m838, m841–m843, m845, m852–m853, m859–m860, m866–m867, m869–m870 |
 | [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 62 | m871–m875, m877–m911, m914–m915, m917–m936 |
 | [42. Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=415) | 25 | m937–m961 |
 | [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 21 | m963–m965, m967–m968, m971, m973–m978, m980, m985–m987, m989, m991, m993–m994, m996 |

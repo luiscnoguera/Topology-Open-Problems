@@ -170,3 +170,7 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m690](../m690/README.md): Affirmative for nondegenerate dendrites: Wright (2011) characterizes monotonely homogeneous dendrites by containment of Omiljanowski's L0. Published abstract checked; full proof not accessed. [Published source](https://doi.org/10.1216/RMJ-2011-41-6-2057).
 
 - [m698](../m698/README.md): Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed. [Published source](https://doi.org/10.1016/j.topol.2008.09.002).
+
+- [m379](../m379/README.md): Affirmative in ZFC: Gutev–Nogura (2010), Example 4.4, constructs a Hausdorff non-zero-dimensional space with dense full Vietoris selection values; the chapter does not require regularity. Direct published answer. [Source](https://www.sciencedirect.com/science/article/pii/S0166864109002016).
+
+- [m840](../m840/README.md): Classical algebraic iff for compactifiable abelian groups: products of finite cyclic prime-power groups, Prüfer groups, p-adic integers and additive reals, with each Prüfer multiplicity bounded by the real multiplicity. Fuchs (1969), p.436; book Discussion 2.3(c). Direct published answer. [Source](https://doi.org/10.1017/S1446788700007369).

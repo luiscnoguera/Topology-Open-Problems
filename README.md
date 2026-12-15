@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 307 project resolutions, 101 external-only decisions, and 1,205 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 307 project resolutions, 103 external-only decisions, and 1,203 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -720,6 +720,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
 | [m690](solved/m690/README.md) — Ch. 35 Problem 3 | Affirmative for nondegenerate dendrites: Wright (2011) characterizes monotonely homogeneous dendrites by containment of Omiljanowski's L0. Published abstract checked; full proof not accessed. [Source](https://doi.org/10.1216/RMJ-2011-41-6-2057). |
 | [m698](solved/m698/README.md) — Ch. 35 Problem 10 | Affirmative: Wright (2009) proves discreteness of the branch set for a dendrite contained in all its monotone dendrite preimages. Published abstract checked; full proof not accessed. [Source](https://doi.org/10.1016/j.topol.2008.09.002). |
+| [m379](solved/m379/README.md) — Ch. 17 Q11 | Affirmative in ZFC: Gutev–Nogura (2010), Example 4.4, constructs a Hausdorff non-zero-dimensional space with dense full Vietoris selection values; the chapter does not require regularity. Direct published answer. [Source](https://www.sciencedirect.com/science/article/pii/S0166864109002016). |
 | [m702](solved/m702/README.md) — Ch. 35 Problem 14 | Published complete classification: the arc and all 1/3-homogeneous dendrites (Acosta–Pacheco-Juarez, 2017). Equivalence to the book's orbit condition checked; full classification list and proof not accessed. [Source](https://doi.org/10.1016/j.topol.2017.01.003). |
 | [m737](solved/m737/README.md) — Ch. 35 Problem 41(a) | Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532). |
 | [m742](solved/m742/README.md) — Ch. 35 Problem 44 | Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2 (Cauty, 2008); singleton exception explicit. Published abstract checked. [Source](https://doi.org/10.1016/j.topol.2006.11.012). |
@@ -741,6 +742,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m983](solved/m983/README.md) — Ch. 43 Q6.5 | Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007). |
 | [m984](solved/m984/README.md) — Ch. 43 Q6.7 | Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀. |
 | [m962](solved/m962/README.md) — Ch. 43 Q2.2 | Ch. 43 Q2.2. Existence: a continuous action of a countable metrizable group on the rationals has no nontrivial equivariant compactification (Pestov, arXiv:1601.03084). Published external answer. |
+| [m840](solved/m840/README.md) — Ch. 40 P2.2 (AC') | Classical algebraic iff for compactifiable abelian groups: products of finite cyclic prime-power groups, Prüfer groups, p-adic integers and additive reals, with each Prüfer multiplicity bounded by the real multiplicity. Fuchs (1969), p.436; book Discussion 2.3(c). Direct published answer. [Source](https://doi.org/10.1017/S1446788700007369). |
 | [m969](solved/m969/README.md) — Ch. 43 Q2.9 | Negative in ZFC: a free action of the two-element group has an orbit-space compactification that cannot be lifted. Direct external AI-assisted Lean solution TBE-OP-1979 (Topology by Example); no independent local replay. [Source](https://topologybyexample.com/lean/OpenProblems/Solutions/TbeOp1979.html). |
 | [m988](solved/m988/README.md) — Ch. 43 Q6.12 | Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5). |
 | [m990](solved/m990/README.md) — Ch. 43 Q6.14 | Affirmative in both variants: Homeo(Lelek fan) is a nontrivial totally disconnected Polish group, WAP-trivial by Ben Yaacov–Tsankov and SUC-trivial by Ibarlucía, Corollary 4.16. It cannot contain the path-connected interval homeomorphism group. |

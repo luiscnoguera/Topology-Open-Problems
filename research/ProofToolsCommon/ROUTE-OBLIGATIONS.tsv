@@ -1,0 +1,12 @@
+marginal	inciso	book_hypotheses	reused_lemma	missing_obligation	status	reason
+m379	17 Q11	Infinite Hausdorff space; full Vietoris selections	clopen pi-base / selection-value density	Check nonregular counterexample meets Hausdorff hypothesis	external-closed	Gutev-Nogura 2010 Example 4.4
+m840	40 P2.2 AC'	Abstract abelian group	classical compact abelian classification (not a project proof)	Check complete algebraic criterion rather than matrix restatement	external-closed	Fuchs 1969 p.436 preceding proof of Theorem 2; book Discussion 2.3(c)
+m380	17 Q12 (also unnumbered Q13)	Infinite Hausdorff totally disconnected (clopen separation); full Vietoris selection	density iff clopen pi-base	Derive a clopen pi-base without regularity/countable compactness	blocked	2013 Theorem 6.2 adds regular countable compactness; not enough
+m377	17 Q9	Infinite Hausdorff; full Vietoris selection	compatible order / minimum selection	Construct compatible order with minima and right local intervals	blocked	weak orderability alone does not suffice
+m378	17 Q10	Sequentially compact; full Vietoris selection	same order tool	Obtain required minima and right intervals from sequential compactness	blocked	no new full order theorem verified
+m120	5 Q12	Infinite gamma; closed A in X	known test classes for P(gamma,locally finite) and sigma-complete AR for point-finite	Find product C-extension testing class for point-finite	blocked	AR extension target is not automatically a product test space
+m123	5 Q15	sigma-locally compact paracompact X; closed A	Morita locally compact paracompact P-embedding theorem	Glue extensions for arbitrary product partner across closed locally compact layers	blocked	Michael line example in book not sufficient to verify stated class
+m124	5 Q16	paracompact sigma-space; closed A	Fujii stratifiable and Stares decreasing (G) cases	Remove extra stratifiability/decreasing (G) assumption	blocked	no such implication established
+m125	5 Q17	pi_M- and P-embedded A	partition-of-unity extension tests	Extend arbitrary locally finite partitions without countable restriction	blocked	point-finite extension is weaker
+m1607	70 P1	regular kappa; consistency with GCH	fixed-height universal LCS forcing theorem	One GCH model for every delta below kappa++	blocked	quantifier swap across forcing extensions invalid
+m1609	70 P3	consistency with GCH; all delta below omega3	fixed-height construction and isolated-point cardinal bound	Simultaneous realizations in one GCH model	blocked	single height omega3 is too large under GCH

@@ -441,3 +441,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Ninth adaptive Proof Tools round
 
 [Report](ProofToolsCommon/ROUND-9.md): exact representation-realization criteria m835–m838, negative clauses m743–m744, return-time gate m1062, full-support implication m1064/m1065, comparison-only obstruction m372. m68 external candidate unverified. Only m839 registered as a credited exact algebraic criterion; no new Lean audit.
+
+### Round 10 — obligation-first checkpoint
+
+[Report](ProofToolsCommon/ROUND-10.md) and [obligations](ProofToolsCommon/ROUTE-OBLIGATIONS.tsv). m377–m378/m380, m120/m123–m125 and m1607/m1609 remain pending. Fixed-height forcing does not give simultaneous consistency; the isolated-point cardinal bound rules out one tall-space shortcut under GCH. m835–m838 unchanged. m379/m840 direct external closures only.

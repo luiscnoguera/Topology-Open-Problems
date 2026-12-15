@@ -1250,3 +1250,10 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 
 - [m839](solved/m839/README.md): Exact algebraic characterization of Hausdorff totally bounded group topologizability by separating normalized positive-definite difference kernels of finite Gram rank (equivalently finite-rank positive forms on the complex group algebra).
 - m835–m838: exact matrix-realization tests; intrinsic structural classifications remain pending. m743–m744: negative clauses from Pol–Pol. Other top-ranked routes remain open. [Written report](research/ProofToolsCommon/ROUND-9.md). No new Lean audit.
+
+### Round 10: two direct literature closures
+
+- [m379](solved/m379/README.md): Affirmative in ZFC: Gutev–Nogura (2010), Example 4.4, constructs a Hausdorff non-zero-dimensional space with dense full Vietoris selection values; the chapter does not require regularity. Direct published answer.
+- [m840](solved/m840/README.md): Classical algebraic iff for compactifiable abelian groups: products of finite cyclic prime-power groups, Prüfer groups, p-adic integers and additive reals, with each Prüfer multiplicity bounded by the real multiplicity. Fuchs (1969), p.436; book Discussion 2.3(c). Direct published answer.
+
+[Obligation-first report](research/ProofToolsCommon/ROUND-10.md). No new project closure or Lean audit.
