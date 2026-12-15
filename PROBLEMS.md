@@ -948,3 +948,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## 2026-12-14 — Chapter 56 hyperspace dimension
 
 [m1301](solved/m1301/README.md): exact G_delta/non-F_sigma rank. [m1310](solved/m1310/README.md): no universal Borel rank, explicit continuous tree counterexample for each positive n. [Shared audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261) covers five finite metric declarations. [m1305](solved/m1305/README.md) is external only (Antonyan, 2020). m1299 remains a preprint lead, uncounted.
+
+## 2026-12-14 — Rectangular filters and anti-atom count continuation
+
+[Written partial results](research/ComplementGlobal/README.md): m1496 RK monotonicity, exact count two iff selective on a countable set, product lower bound. m1501/m1502 complete rectangular-filter classification, weighted selection with sup-separable function space, anti-atom complement spectrum and indiscrete-block sums. A counterexample rules out a single weighted metric envelope as a sufficient meet test. [Eleven-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49431371206). All three remain open in their original generality; no ledger increment.

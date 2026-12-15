@@ -159,3 +159,7 @@ De Jager–Künzi, *The lattice of quasi-uniformities*, posed Q1, Q6 and Q7, and
 ### Hyperspace dimension
 
 Classical compact covering-dimension theory, GH completeness and the ill-founded-tree theorem; R. Pol and E. Pol (2018), DOI 10.1007/s00605-018-1157-z, and G. Debs and J. Saint Raymond for prior non-Borel dimension phenomena. S. A. Antonyan (2020), DOI 10.1016/j.aim.2020.106977, is solely credited for m1305. [Project proofs and audit scope](solved/derived/HyperspaceDimension/README.md).
+
+## Rectangular-filter continuation
+
+De Jager–Künzi (2006), *Atoms, anti-atoms and complements in the lattice of quasi-uniformities*, and (2011), *More about complements of quasi-uniformities*, DOI 10.1016/j.topol.2011.06.028: anti-atom classification, noncomplementation, principal complement existence and cut-atom constructions. Standard selectivity and quasi-pseudometric generation theorems are also used. [Project written partial results](research/ComplementGlobal/README.md) provide rectangular compression, count estimates, and reserve constructions. No priority claim.

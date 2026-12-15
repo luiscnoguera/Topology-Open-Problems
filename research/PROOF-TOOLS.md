@@ -95,3 +95,7 @@ For increasing closed layers F_n covering A, refine the ambient cover augmented 
 ## Strict finite-cover margins and prefix distance recovery
 
 Transport finite covers across small GH perturbations by closed shrinkings, preserving mesh and excluding forbidden overlaps using positive margins. Encode ill-founded trees by terminated-node grids with an exact nearest-prefix Wijsman distance. [Shared proofs](../solved/derived/HyperspaceDimension/README.md), [five-declaration audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49429763261).
+
+## Rectangular compression and weighted witness selection
+
+[ComplementGlobal](ComplementGlobal/README.md): absorb repeated rectangle traversals into a single rectangle; use separation and all-vertex contact to force principal filter generators; reserve independent arcs to inject arbitrary proper filters into complement families. RK projection and vertical couplings give monotone anti-atom counts. Summable quasi-pseudometric costs select principal complements when the actual one-sided function space is sup-separable; a [metric counterexample](ComplementGlobal/PATH-ENVELOPE-COUNTEREXAMPLE.md) excludes the single-envelope shortcut. [Lean kernel audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49431371206).
