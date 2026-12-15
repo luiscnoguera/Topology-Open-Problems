@@ -1,5 +1,10 @@
 # P54 and P55 — negative in ZFC by a published sequential counterexample
 
+**Visual proof**
+
+- [m53 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m53-visual-proof.mp4)
+- [m54 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m54-visual-proof.mp4)
+
 ## Final Lean verification
 
 [`P54_book`](../../research/lean-completion/P54P55Book.lean#L113) and [`P55_book`](../../research/lean-completion/P54P55Book.lean#L119) verify the two negative answers using Schröder’s published counterexample (2009) as an explicit mathematical parameter. [Successful audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49137321902/job/151154004857).

@@ -1,5 +1,10 @@
 # P82 and P83: two resolutions on special networks
 
+**Visual proof**
+
+- [m81 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m81-visual-proof.mp4)
+- [m82 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m82-visual-proof.mp4)
+
 These are Problems 1 and 2 of Liu–Tanaka, printed pp. 23–24, marginal IDs 82 and 83 of [*Open Problems in Topology II*](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=37), under the chapter's regular T1 convention. Both answers are in ZFC.
 
 | Problem | Answer | Proof |

@@ -1,5 +1,10 @@
 # P72 and P73: two affirmative answers via the sequential fan
 
+**Visual proof**
+
+- [m71 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m71-visual-proof.mp4)
+- [m72 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m72-visual-proof.mp4)
+
 **Results (ZFC).** The countable sequential fan is completely regular and real-harmonic. At its vertex it has neither point-countable type (P72) nor the q-point property (P73). These are the second and third existence requests in printed p.20, Q13 of [*Open Problems in Topology II*](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=33). One space answers two numbered questions. This is a complete written proof with separately Lean-verified components; no claim of priority.
 
 ## The fan and its compact sets

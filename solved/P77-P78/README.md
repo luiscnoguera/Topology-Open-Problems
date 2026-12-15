@@ -1,5 +1,10 @@
 # P77 and P78 · Detecting concordance and harmonicity
 
+**Visual proof**
+
+- [m76 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m76-visual-proof.mp4)
+- [m77 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/5760d74cf555bfce042a5296e8310a86c4e29f0e/media/proof-series/m77-visual-proof.mp4)
+
 Luis Noguera · Chapter 3, Problem 16(2) and (3) · [printed p. 20, P77 and P78](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=33) · [draft p. 20, m76 and m77](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=30)
 
 Fix an arbitrary space Z. The two questions ask for conditions on Y under which Z-concordance implies concordance, or Z-harmonicity implies harmonicity. No separation, metrizability or nonemptiness assumptions are used.
