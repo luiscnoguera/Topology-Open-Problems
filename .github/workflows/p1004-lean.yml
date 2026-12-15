@@ -99,9 +99,6 @@ jobs:
 
       - name: Recheck archived solved and derived theorems
         run: |
-          set -o pipefail
+          set -euo pipefail
           lake build P1004
-          while IFS= read -r -d '' file; do
-            lake env lean -DwarningAsError=true "$file" | tee derived-audit.txt
-            if grep -E 'sorryAx|declaration uses .sorry.' derived-audit.txt; then exit 1; fi
-          done < <(find solved research/P1144TimeSeams.lean research/P1144FixedCells.lean research/P1144EndpointRelations.lean research/SIPKPPairClutching.lean -name '*.lean' ! -path 'solved/P1004/P1004.lean' -print0)
+          python3 .github/workflows/audit_lean_archive.py
