@@ -1,5 +1,10 @@
 # m704 — Chapter 35 Problem 16
 
+**Visual proof**
+
+- [m704: Isolation by finite branch recovery](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/863ace3fa72c4e3fed83ab3a756af421da2fcdd7/media/proof-series/m704-visual-proof.mp4)
+
+
 [Draft statement, printed p.325](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=335). **Answer in ZFC:** a dendrite is isolated with respect to monotone surjections exactly when it has finitely many branch points. This also answers the separate printed conjecture m705.
 
 [Complete shared proof](../../research/BranchSkeleton/README.md): for monotone-equivalent dendrites with finite branch sets, each target branch fibre contains a source branch point by the median argument. Both maps therefore induce bijections of the branch sets. The valence inequalities along finite cycles force equality, and arc betweenness is recovered in both directions. The finite branch skeleton and matching terminal arms determine the homeomorphism type; the arms form null families, so gluing is continuous even for infinite valence. The reverse direction uses the published Theorem 8.1 for arbitrary infinite branch sets.
