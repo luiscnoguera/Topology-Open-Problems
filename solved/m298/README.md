@@ -1,5 +1,10 @@
 # m298 · A group with the Borel γ-property in every finite power
 
+**Visual proof**
+
+- [m298: Simultaneous Borel gamma tests in integer groups](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/333a86f4c39842ff0638277697a0221e0e8a6368/media/proof-series/m298-visual-proof.mp4)
+
+
 Luis Noguera · [Chapter 9, Problem 10.7, p. 103](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=113). Does CH give a subgroup of ℤ^ω of size continuum satisfying S₁(BΩ,BΓ), or at least S₁(Ω,Γ)?
 
 **Yes to the Borel version.** Under CH we build one subgroup G for which every positive finite power has the Borel property. This is an existence proof, not a preservation theorem for arbitrary γ-sets.
