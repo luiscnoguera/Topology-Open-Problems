@@ -1073,3 +1073,14 @@ Published answers, external-only. [Related quotient reconstruction and countable
 - [m868](solved/m868/README.md): Ch. 40 Problem 5.9. Exact ZFC criterion: every kernel B with A/B nonzero cyclic of prime-power order or a Prüfer p-group is realized as an evaluation kernel. Written proof; shared scoped audit 49477903540.
 
 Five project reconstructions and one book-only answer. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49477903540). m848/m852 remain pending.
+
+
+## Chapter 43 — reflexive representation obstructions
+
+- [m981](solved/m981/README.md): Affirmative: the additive group of c₀ is not reflexively representable (Ferri–Galindo, 2009, Theorem 2.4).
+- [m982](solved/m982/README.md): Negative: the Banach space c₀ with its additive group topology is a counterexample (Ferri–Galindo, 2009).
+- [m983](solved/m983/README.md): Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007).
+- [m984](solved/m984/README.md): Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀.
+- [m988](solved/m988/README.md): Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5).
+
+All five are external-only.

@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 269 project resolutions, 79 external-only decisions, and 1,265 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 269 project resolutions, 84 external-only decisions, and 1,260 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -648,6 +648,11 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m863](solved/m863/README.md) — Ch. 40 Q5.5, Identification of the threshold with ℵ₁ | Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁. |
 | [m912](solved/m912/README.md) — Ch. 41 Problem 31(i), Categorical compactness versus compactness | Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a). |
 | [m916](solved/m916/README.md) — Ch. 41 Q34, Algebraic constraints on discrete categorically compact groups | Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2. |
+| [m981](solved/m981/README.md) — Ch. 43 Q6.3 | Affirmative: the additive group of c₀ is not reflexively representable (Ferri–Galindo, 2009, Theorem 2.4). |
+| [m982](solved/m982/README.md) — Ch. 43 Q6.4 | Negative: the Banach space c₀ with its additive group topology is a counterexample (Ferri–Galindo, 2009). |
+| [m983](solved/m983/README.md) — Ch. 43 Q6.5 | Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007). |
+| [m984](solved/m984/README.md) — Ch. 43 Q6.7 | Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀. |
+| [m988](solved/m988/README.md) — Ch. 43 Q6.12 | Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5). |
 | [m1004](solved/m1004/README.md) — Ch. 44 Q6, Divisibility of Iso(U) | Negative in ZFC: an isometry has no n-th root for any integer n > 1. J. Melleray, Some geometric and dynamical properties of the Urysohn space, Topology and its Applications 155 (2008), 1531–1560, Theorem 5.3. |
 | [m1005](solved/m1005/README.md) — Ch. 44 Q7, Generic minimal almost periodicity | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is minimally almost periodic. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3. |
 | [m1006](solved/m1006/README.md) — Ch. 44 Q8, Generic extreme amenability | Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is extremely amenable. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3. |

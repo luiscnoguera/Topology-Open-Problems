@@ -72,6 +72,11 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m863](../m863/README.md), Ch. 40 Q5.5: Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁.
 - [m912](../m912/README.md), Ch. 41 Problem 31(i): Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a).
 - [m916](../m916/README.md), Ch. 41 Q34: Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2.
+- [m981](../m981/README.md), Ch. 43 Q6.3: Affirmative: the additive group of c₀ is not reflexively representable (Ferri–Galindo, 2009, Theorem 2.4).
+- [m982](../m982/README.md), Ch. 43 Q6.4: Negative: the Banach space c₀ with its additive group topology is a counterexample (Ferri–Galindo, 2009).
+- [m983](../m983/README.md), Ch. 43 Q6.5: Negative: c₀ admits no uniform embedding into a reflexive Banach space (Kalton, 2007).
+- [m984](../m984/README.md), Ch. 43 Q6.7: Negative for both c₀ and C([0,1]); use the Ferri–Galindo obstruction and restriction to the isometric additive subgroup c₀.
+- [m988](../m988/README.md), Ch. 43 Q6.12: Negative: ℓ₁ is reflexively representable but has a quotient isomorphic to c₀, which is not (Ferri–Galindo, 2009, Remark 2.5).
 - [m1004](../m1004/README.md), Ch. 44 Q6: Negative in ZFC: an isometry has no n-th root for any integer n > 1. J. Melleray, Some geometric and dynamical properties of the Urysohn space, Topology and its Applications 155 (2008), 1531–1560, Theorem 5.3.
 
 - [m1005](../m1005/README.md), Ch. 44 Q7: Affirmative in ZFC: a generic closed cyclic subgroup of Iso(U) is minimally almost periodic. J. Melleray and T. Tsankov, Generic representations of abelian groups and extreme amenability, Israel Journal of Mathematics 198 (2013), Theorems 1.4 and 6.3.

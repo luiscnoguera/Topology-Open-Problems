@@ -247,3 +247,8 @@ The earlier five external decisions have exact direct antecedents: [m861/TBE-OP-
 ### Character annihilator recovery
 
 Comfort–Ross (1966), Pontryagin duality, and the chapter's Theorem 3.1 credited for m846/m847/m849/m851/m868. Chasco et al., *Duality properties of bounded torsion topological abelian groups*, J. Math. Anal. Appl. 448 (2017), 968–981, Proposition 2.3, already state the h-embeddedness criterion for pseudocompactness. [A Distinguished Subgroup of Compact Abelian Groups](https://www.mdpi.com/2075-1680/11/5/200) (2022) credits earlier quasi-p-torsion and total-density work. [Project reconstruction and precise audit scope](solved/derived/CharacterAnnihilatorRecovery/README.md). No priority claim or exhaustive literature review. m850 is expressly answered in the book itself.
+
+
+### Reflexive representation obstructions (Chapter 43)
+
+S. Ferri and J. Galindo, *Embedding a topological group into its WAP-compactification*, Studia Math. 193 (2009), 99–108, [DOI](https://doi.org/10.4064/sm193-2-1). N. J. Kalton, *Coarse and uniform embeddings into reflexive spaces*, Q. J. Math. 58 (2007), 393–414, [DOI](https://doi.org/10.1093/qmath/ham018). These published answers support m981/m982/m983/m984/m988. External-only; no project priority claim.
