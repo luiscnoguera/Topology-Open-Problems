@@ -1,5 +1,10 @@
 # m763 · Chapter 36, Problem 4.17
 
+**Visual proof**
+
+- [m763: A two-orbit cone from double suspension](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/72b37e6c76409679b618d5fe85f3c57453a43bae/media/proof-series/m763-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 354](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=354) · project proof.
 
 **Twice-coned nonsimply connected manifold homology spheres have two-orbit cones.**
