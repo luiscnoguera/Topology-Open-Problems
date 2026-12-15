@@ -309,6 +309,19 @@ Reproduce these episodes with `python render_structural16.py m512`.
 
 Reproduce these episodes with `python render_function_spaces_18.py m1201`.
 
+- [m1232, Finite sensitivity on a Cantor cube](m1232-visual-proof.mp4)
+- [m1233, Finite endpoint recovery](m1233-visual-proof.mp4)
+- [m1234, Rational ranks bound overlaps](m1234-visual-proof.mp4)
+- [m1235, The identity ordinal embedding](m1235-visual-proof.mp4)
+- [m1301, Exact Borel rank in GH space](m1301-visual-proof.mp4)
+- [m1310, Dimension detects an infinite branch](m1310-visual-proof.mp4)
+- [m1345, Decode a weak C family](m1345-visual-proof.mp4)
+- [m1348, Remove countably many collisions](m1348-visual-proof.mp4)
+- [m1349, Compatible tests defeat property C](m1349-visual-proof.mp4)
+- [m1350, Binary recovery for weak C](m1350-visual-proof.mp4)
+
+Reproduce these episodes with `python render_compression19.py m1232`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
