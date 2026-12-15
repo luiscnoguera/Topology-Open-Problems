@@ -1,5 +1,10 @@
 # m1463 — Uniform slices recover a sigma-locally finite base
 
+**Visual proof**
+
+- [m1463: Uniform slices force a metrizable base](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/6fefa5dc7617a21e14623461e824f54c3a20d456/media/proof-series/m1463-visual-proof.mp4)
+
+
 Complete written affirmative ZFC proof with independently audited formal kernels. Chapter 63, Q1.5, draft p.675 (PDF page 685); author manuscript marginal 1005 (not repository P1005). [Book](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=685). [Author manuscript](https://web.mat.bham.ac.uk/C.Good/research/pdfs/galway-opit.pdf#page=3). Tychonoff spaces as stipulated at the beginning of Section 1. No exact previous answer located in the targeted search; no priority claim.
 
 ## Statement and proof
