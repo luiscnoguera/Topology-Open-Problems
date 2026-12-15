@@ -1075,11 +1075,11 @@ The extension of a scalar observer f to a Markov free group sends the translated
 
 ### Preserving uniform displacement by finite distance profiles
 
-**Used in the solution index:** [m1007](solved/m1007/README.md), [m1009](solved/m1009/README.md), [m1010](solved/m1010/README.md).
+**Used in the solution index:** [m1007](solved/m1007/README.md), [m1008](solved/m1008/README.md), [m1009](solved/m1009/README.md), [m1010](solved/m1010/README.md).
 
 **Proof.** Extend a metric space of diameter at most one by its finitely supported Katětov distance profiles, with the sup metric. An isometry g acts on each profile by precomposition with its inverse. The 1-Lipschitz inequality bounds the sup displacement by that of g, and the embedded original space gives equality. Iterate and complete, obtaining the Urysohn sphere with the exact finite extension property. A two-point swap of arbitrarily small distance therefore gives a nontrivial small subgroup; Banach–Lie groups cannot have such subgroups.
 
-**How to use it.** Preserve a uniform displacement budget while extending finite or separable metric actions. This supplies three exact answers; it does not show that an arbitrary isometry belongs to a one-parameter subgroup. Credit Katětov, Uspenskij, Melleray and the related TBE-OP-3576 proof.
+**How to use it.** Preserve a uniform displacement budget while extending finite or separable metric actions. This supplies three exact answers. Round 15 combines the same displacement budget with Melleray's orbit amalgam: add horizontal edges of length r to each new integer orbit, while retaining a long-time lower bound min(1,r+dist(x,A)+dist(y,A)) for the marked r-equilateral integer orbit A. The marked orbit is intrinsically recognizable, so any commuting isometry restricts to an integer translation; this excludes every nontrivial root of the shift. The shift has uniform displacement exactly r. This gives the negative answer to m1008 for every positive radius. [Full proof of the extension](research/ProofToolsCommon/ROUND-15.md). Credit Katětov, Uspenskij, Melleray and the related TBE-OP-3576 proof.
 
 [Complete written proof and finite checks](research/ProofToolsCommon/ROUND-14.md). No new Lean audit.
 

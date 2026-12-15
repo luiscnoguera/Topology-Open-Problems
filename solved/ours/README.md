@@ -543,6 +543,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | Problem | Contribution | Verification |
 |---|---|---|
 | [m1007](../m1007/README.md) | Affirmative in ZFC: arbitrarily small nonidentity involutions of the Urysohn sphere give a nondiscrete uniform topology. | [Written proof](../../research/ProofToolsCommon/ROUND-14.md); credited inputs, no new Lean audit. |
+| [m1008](../m1008/README.md) | Negative in ZFC (written proof): arbitrarily small uniform isometries of the Urysohn sphere have no m-th root for any integer m>=2, by a bounded-displacement orbit amalgam preserving an intrinsically recognizable integer shift. | [Written proof](../../research/ProofToolsCommon/ROUND-15.md); credited adaptation, no new Lean audit. |
 | [m1009](../m1009/README.md) | Negative in ZFC: every uniform identity neighborhood contains a nontrivial two-element subgroup, by extending distance profiles without increasing displacement. | [Written proof](../../research/ProofToolsCommon/ROUND-14.md); credited inputs, no new Lean audit. |
 | [m1010](../m1010/README.md) | Negative in ZFC: the uniform isometry group has arbitrarily small nontrivial subgroups, whereas Banach–Lie groups have the no-small-subgroups property. | [Written proof](../../research/ProofToolsCommon/ROUND-14.md); credited inputs, no new Lean audit. |
 

@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 310 project resolutions, 105 external-only decisions, and 1,198 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 311 project resolutions, 105 external-only decisions, and 1,197 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -559,6 +559,7 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | Problem | Result |
 |---|---|
 | [m1007](solved/m1007/README.md) — Ch. 44 Q9 | Affirmative in ZFC: arbitrarily small nonidentity involutions of the Urysohn sphere give a nondiscrete uniform topology. [Written proof](research/ProofToolsCommon/ROUND-14.md). |
+| [m1008](solved/m1008/README.md) — Ch. 44 Q10 | Negative in ZFC (written proof): arbitrarily small uniform isometries of the Urysohn sphere have no m-th root for any integer m>=2, by a bounded-displacement orbit amalgam preserving an intrinsically recognizable integer shift. [Written proof](research/ProofToolsCommon/ROUND-15.md). |
 | [m1009](solved/m1009/README.md) — Ch. 44 Q11 | Negative in ZFC: every uniform identity neighborhood contains a nontrivial two-element subgroup, by extending distance profiles without increasing displacement. [Written proof](research/ProofToolsCommon/ROUND-14.md). |
 | [m1010](solved/m1010/README.md) — Ch. 44 Q12 | Negative in ZFC: the uniform isometry group has arbitrarily small nontrivial subgroups, whereas Banach–Lie groups have the no-small-subgroups property. [Written proof](research/ProofToolsCommon/ROUND-14.md). |
 

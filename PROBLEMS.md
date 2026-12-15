@@ -1272,3 +1272,9 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - [m1010](solved/m1010/README.md): Negative in ZFC: the uniform isometry group has arbitrarily small nontrivial subgroups, whereas Banach–Lie groups have the no-small-subgroups property.
 
 [Shared proof](research/ProofToolsCommon/ROUND-14.md). m1008, m1514, m1587, m901–m903 remain pending.
+
+### Fifteenth constructive round
+
+- [m1008](solved/m1008/README.md): Negative in ZFC (written proof): arbitrarily small uniform isometries of the Urysohn sphere have no m-th root for any integer m>=2, by a bounded-displacement orbit amalgam preserving an intrinsically recognizable integer shift.
+
+[Complete proof](research/ProofToolsCommon/ROUND-15.md). No new Lean audit; m1004 already recorded separately.
