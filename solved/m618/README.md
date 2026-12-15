@@ -1,5 +1,9 @@
 # m618 — Chapter 32 Problem 47
 
+**Visual proof**
+
+- [m618 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/ef28bcc856e35ea7dc92c13f3b383e96e932f055/media/proof-series/m618-visual-proof.mp4)
+
 [Draft, printed p.288](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=298). **Affirmative in ZFC**, in fact for n≥2. For each closed zero-dimensional A⊂F_n(X) and B outside A there is a subcontinuum of F_n(X) missing A and containing B in its interior.
 
 [Complete written proof](../../research/CrossingAvoidance/README.md): compact zero-dimensional sets in a product of two nondegenerate continua admit finite disjoint closed thickenings of arbitrarily small diameter. A two-coordinate crossing lemma (finite chains and Poincaré–Miranda) prevents such obstacles from separating opposite faces when the transverse factor has larger diameter. Boundary bumping supplies these transverse continua uniformly near the marked point. The resulting component of the compact complement contains a neighborhood and avoids the forbidden set. Apply this product theorem to X^n and transport through the finite-fibre quotient q:X^n→F_n(X). The preimage of the forbidden set is compact zero-dimensional; finitely many lifted continuum neighborhoods have connected union of images through B, and closedness of q gives an open neighborhood inside that union. The singleton X case is immediate.
