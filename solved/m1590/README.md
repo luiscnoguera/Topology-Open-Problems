@@ -1,5 +1,9 @@
 # m1590 — recovering a strong Sigma-space from a strong Sigma-star product
 
+**Visual proof**
+
+- [m1590 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/e180fa7f167223b7f07abd6ffca6cd397a71700d/media/proof-series/m1590-visual-proof.mp4)
+
 **Affirmative answer in ZFC; five Lean-audited kernel declarations.** No priority claim. Chapter 68, Question 10, draft p.728, marginal 1590 ([PDF page 738](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=738)): if X times [0,1] is a strong Sigma-star space, is X a strong Sigma-space? The exact PDF text was retrieved; page screenshot requests returned errors.
 
 A strong Sigma-star space has a cover by closed compact carriers and a sigma-HCP family of closed sets which is an outer network for those carriers. A strong Sigma-space has the same property with sigma-locally finite closed families. Use the regular T1 convention of generalized metrization; the argument below works already with T1 provided the stated closed carrier definition is used.
