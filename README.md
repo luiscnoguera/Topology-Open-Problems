@@ -6,7 +6,7 @@ Entries follow the order of appearance in the book. Chapter 49 Questions 5.3 and
 
 **Volume II progress · 1,613 numbered items in the complete prepublication**
 
-![Progress: 300 project resolutions, 97 external-only decisions, and 1,216 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
+![Progress: 301 project resolutions, 98 external-only decisions, and 1,214 with no closure recorded here, out of 1,613 numbered items](assets/progress.svg)
 
 <sub>[Pending questions](research/pending-inventory/README.md) · Project proofs with published antecedents appear under Our solutions; each marginal counts once. [Both-proof index](research/DUAL-SOLUTIONS.md). The blue segment includes questions not yet checked in the literature. [Counting method, edition limits, and statement crosswalk](research/PROGRESS-DENOMINATOR.md).</sub>
 
@@ -541,6 +541,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m734](solved/m734/README.md) | Ch. 35 Problem 39(b). Negative: scalar height contracts every subcontinuum of the credited smooth dendroid without a mean. |
 
 
+### [Transporting compact closure through a map](PROOF-TOOLS.md#transporting-compact-closure-through-a-map)
+
+| Problem | Result |
+|---|---|
+| [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample |
+| [m854](solved/m854/README.md) — Ch. 40 Problem 4.2(a) | Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption. [Written proof](research/ProofToolsCommon/ROUND-4.md). |
+
 ### Tools with one indexed application
 
 
@@ -563,7 +570,6 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [Ch. 49, Question 5.3 (p. 513): incomplete prototype information](solved/Ch49-Q5.3/README.md) | Complete reformulation of (iii): exact observable fidelity, persistence of possible types and of one reconstruction rule; sharp fixed-data characterization for compact prototypes, constructive regimes and impossibility results. Not universal reconstruction. | [Keeping every prototype compatible with the data](PROOF-TOOLS.md#keeping-every-prototype-compatible-with-the-data) |
 | [Ch. 49, Question 5.5 (p. 514): algorithm stability](solved/Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius, branch-complete margin certificates and effective tests for finite semialgebraic traces; adaptive interval-mesh reconstruction with sharp radius 1/40 and persistent stability. | [Bounding instability by the distance to the failure set](PROOF-TOOLS.md#bounding-instability-by-the-distance-to-the-failure-set) |
 | [P1011](solved/P1011/README.md) — compact inverse semigroups | (a) no; [(b)](solved/P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](solved/P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](solved/P1011/P1011d.md) no for all six classes | [Counting disjoint open sets with a finite Haar bound](PROOF-TOOLS.md#counting-disjoint-open-sets-with-a-finite-haar-bound) |
-| [P1012](solved/P1012/README.md) — WAC does not imply AC | A countably compact ordinal counterexample | [Transporting compact closure through a map](PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
 | [m117](solved/m117/README.md) — Ch. 5 Q9, countable-product C-embedding | Affirmative: dominated finite-coordinate approximations and uniform correction. [Audited Lean kernel](solved/m117/WeightedCylinder.lean) · [axioms](solved/m117/axioms.txt). | [Choosing a continuous truncation depth](PROOF-TOOLS.md#choosing-a-continuous-truncation-depth) |
 | [m129](solved/m129/README.md) — Ch. 6 Q1, double-arrow square | Affirmative in ZFC: exact rank 4, and finite powers have exact rank 2^r; [audited generic-fibre proof](solved/m129/GenericFibres.lean). | [Recovering all points of a fiber from its approach directions](PROOF-TOOLS.md#recovering-all-points-of-a-fiber-from-its-approach-directions) |
 | [m130](solved/m130/README.md) — Ch. 6 Q2, ordered square rank | Negative in ZFC: a compact LOTS of exact rank 3 has square in LΣ(≤7), not LΣ(9). [Lean kernel](solved/m130/GraphCarriers.lean) · [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159659705). | [Covering an uncountable square by countably many partial graphs](PROOF-TOOLS.md#covering-an-uncountable-square-by-countably-many-partial-graphs) |
@@ -707,6 +713,7 @@ Literature-only answers. For published antecedents to our project proofs, see [p
 | [m997](https://arxiv.org/abs/math/0606373) — Ch. 43 Q7.7 — metrizable enveloping semigroups | Affirmative, Glasner–Megrelishvili–Uspenskij; already cited in the book. |
 | [m850](solved/m850/README.md) — Ch. 40 Problem 3.2 (ATB) | All point-separating character subgroups A; explicitly answered in the book, Discussion 3.3(a). |
 | [m737](solved/m737/README.md) — Ch. 35 Problem 41(a) | Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532). |
+| [m742](solved/m742/README.md) — Ch. 35 Problem 44 | Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2 (Cauty, 2008); singleton exception explicit. Published abstract checked. [Source](https://doi.org/10.1016/j.topol.2006.11.012). |
 | [m808](solved/m808/README.md) — Ch. 38 Q1 | Yes: every SFSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
 | [m809](solved/m809/README.md) — Ch. 38 Q2 | Yes: every FSIN group is SIN. Peng–Xie–Yang (2026 preprint). |
 | [m810](solved/m810/README.md) — Ch. 38 Q3 | Yes: SFSIN and FSIN coincide. Peng–Xie–Yang (2026 preprint). |

@@ -417,3 +417,7 @@ m1560 now has a [complete registered sphere counterexample](../solved/m1560/READ
 ### Third adaptive round
 
 [Report](ProofToolsCommon/ROUND-3.md). m1236: cancel any totally path-disconnected factor using a closed dimension-preserving countable-arc extension. m746: three dendroid classes negative by hereditary transfer, fan classes pending. m233/m236 small-cardinal cases; m215 non-Menger finite-power obstruction; m748/m749 local-connectivity gate; m20 locally Lindelöf; m630 restricted critical-orbit obstruction. m844 and m848 are complete written deductions registered separately, not partial. No new audit.
+
+### Fourth adaptive Proof Tools round
+
+[Written report](ProofToolsCommon/ROUND-4.md): algebraic necessary conditions in m841, recent provisional preprints for m842–m843, monotone-tail criterion m631, finite branch obstruction m706, confluent finite-fiber obstruction m707, Helly intersection for m711–m712, quotient-homotopy gate m713, and finite-group ultrafilter graph witness for a subclass of m853. None of these is counted. m854 is registered as a sufficient-condition answer and m742 as a direct published answer. No new Lean audit.

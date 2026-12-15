@@ -1245,11 +1245,11 @@ The extension of a scalar observer f to a Markov free group sends the translated
 
 ### Transporting compact closure through a map
 
-**Used in the solution index:** [P1012](solved/P1012/README.md).
+**Used in the solution index:** [P1012](solved/P1012/README.md), [m854](solved/m854/README.md).
 
 **Proof.** A continuous map sends compact sets to compact sets and sends limits in a compact witness into limits in its image. For the reverse step use a closed map with compact fibers and saturated sets: a compact carrier pulls back to a compact carrier, and the closed map transports the corresponding saturated closure test. Finite fibers are additionally used in the hereditary compact-approximation step.
 
-**How to use it.** Use the proved transport statements to compare compact approximation under perfect maps, not to infer arbitrary lifting from continuity or openness. This is the source of the one-step-versus-iteration distinction used elsewhere.
+**How to use it.** Use the proved transport statements to compare compact approximation under perfect maps, not to infer arbitrary lifting from continuity or openness. This is the source of the one-step-versus-iteration distinction used elsewhere. For m854, a different sufficient mechanism replaces perfectness: the countable union of supports of a countable set lies in one closed coordinate subproduct. Pulling that subproduct back traps its full closure in the dense subgroup, so the ambient group's compact-like property is inherited. Openness is used only for density; no compact kernel is needed. [Written proof](research/ProofToolsCommon/ROUND-4.md#1-m854-proper-dense-countably-closed-subgroups-via-uncountably-many-coordinates).
 
 <details>
 <summary>Full proofs, examples and verification scope</summary>

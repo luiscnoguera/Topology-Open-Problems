@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,216 numbered items retained out of 1,613**. Removed 300 recorded project items and 97 recorded externally answered items without double counting.
+**1,214 numbered items retained out of 1,613**. Removed 301 recorded project items and 98 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -48,12 +48,12 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [32. Hyperspaces of continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=291) | 38 | m572–m580, m584–m602, m607–m609, m611–m612, m615–m617, m619–m620 |
 | [33. Inverse limits and dynamical systems](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=301) | 18 | m625–m632, m636, m638–m646 |
 | [34. Indecomposable continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=315) | 37 | m647–m648, m650–m652, m654–m656, m658–m663, m665–m687 |
-| [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 35 | m688–m690, m695–m696, m698, m702–m703, m706–m708, m710–m715, m720, m724, m727–m731, m738–m746, m748–m749 |
+| [35. Open problems on dendroids](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=331) | 34 | m688–m690, m695–m696, m698, m702–m703, m706–m708, m710–m715, m720, m724, m727–m731, m738–m741, m743–m746, m748–m749 |
 | [36. Half-homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=347) | 14 | m752, m755, m757, m759–m762, m765–m770, m772 |
 | [37. Thirty open problems in the theory of homogeneous continua](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=357) | 32 | m775–m801, m803–m807 |
 | [38. Problems about the uniform structures of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=371) | 0 | — |
 | [39. On some special classes of continuous maps](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=379) | 0 | — (all 14 recorded) |
-| [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 23 | m835–m843, m845, m852–m860, m866–m867, m869–m870 |
+| [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 22 | m835–m843, m845, m852–m853, m855–m860, m866–m867, m869–m870 |
 | [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 62 | m871–m875, m877–m911, m914–m915, m917–m936 |
 | [42. Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=415) | 25 | m937–m961 |
 | [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 21 | m963–m965, m967–m968, m971, m973–m978, m980, m985–m987, m989, m991, m993–m994, m996 |

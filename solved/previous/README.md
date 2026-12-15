@@ -162,3 +162,5 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 
 
 - [m737](../m737/README.md): Affirmative in ZFC: Naranjo-Murillo (2021) reports a planar contractible non-selectible dendroid that even admits a hyperspace retraction. Published abstract checked; full construction not independently replayed. [Source](https://doi.org/10.1016/j.topol.2020.107532).
+
+- [m742](../m742/README.md): Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2 (Cauty, 2008); singleton exception explicit. Published abstract checked. [Published source](https://doi.org/10.1016/j.topol.2006.11.012).

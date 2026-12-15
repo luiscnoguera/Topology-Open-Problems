@@ -525,6 +525,13 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [m734](../m734/README.md) | Ch. 35 Problem 39(b). Negative: scalar height contracts every subcontinuum of the credited smooth dendroid without a mean. | [Written proof, credited inputs](../../research/ProofToolsCommon/RECONSTRUCTED-DENDROID-PROOFS.md); no new Lean audit |
 
 
+### [Transporting compact closure through a map](../../PROOF-TOOLS.md#transporting-compact-closure-through-a-map)
+
+| Problem | Contribution | Verification |
+|---|---|---|
+| [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) |
+| [m854](../m854/README.md) | Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption. | [Written proof](../../research/ProofToolsCommon/ROUND-4.md); no new Lean audit. |
+
 ### Tools with one indexed application
 
 
@@ -547,7 +554,6 @@ Each group names the proof step used in those solutions. Follow its heading for 
 | [Ch. 49, Question 5.3 (p. 513)](../Ch49-Q5.3/README.md) | Complete reformulation of fidelity and persistence under incomplete prototype information | [Proof materials](../Ch49-Q5.3/README.md#8-proof-materials) | [Keeping every prototype compatible with the data](../../PROOF-TOOLS.md#keeping-every-prototype-compatible-with-the-data) |
 | [Ch. 49, Question 5.5 (p. 514)](../Ch49-Q5.5/README.md) | Joint data/tolerance stability, exact failure radius and effective branch certificates; sharp adaptive reconstruction example | Written proof and Lean core; [materials](../Ch49-Q5.5/README.md#appendix) | [Bounding instability by the distance to the failure set](../../PROOF-TOOLS.md#bounding-instability-by-the-distance-to-the-failure-set) |
 | [P1011](../P1011/README.md) — compact inverse semigroups | (a) no; [(b)](../P1011/P1011b.md) yes, without assuming Lawson or metrizability of the maximal groups; [(c)](../P1011/P1011c-hereditary.md) no, even in the hereditary variant; [(d)](../P1011/P1011d.md) no for all six classes | Lean: [(a) and ordinary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48490684882), [(b)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48607032133), [hereditary (c)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48595673240). For [(d)](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48587755082), the core is verified, and some classification steps have written proofs only. | [Counting disjoint open sets with a finite Haar bound](../../PROOF-TOOLS.md#counting-disjoint-open-sets-with-a-finite-haar-bound) |
-| [P1012](../P1012/README.md) | An ordinal counterexample: WAC does not imply AC | [Lean CI](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/48410176338) | [Transporting compact closure through a map](../../PROOF-TOOLS.md#transporting-compact-closure-through-a-map) |
 | [m117](../m117/README.md) | C-embedding follows from the finite-subproduct and U^ω-embedding hypotheses. | [Two audited Lean estimates](../m117/WeightedCylinder.lean) · [axioms](../m117/axioms.txt); full topology proof in writing. | [Choosing a continuous truncation depth](../../PROOF-TOOLS.md#choosing-a-continuous-truncation-depth) |
 | [m129](../m129/README.md) | Exact rank 4 of the double-arrow square in ZFC; all positive finite powers have rank 2^r | [Five Lean declarations and two detector replays](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159014987) | [Recovering all points of a fiber from its approach directions](../../PROOF-TOOLS.md#recovering-all-points-of-a-fiber-from-its-approach-directions) |
 | [m130](../m130/README.md) | Negative: compact LOTS of exact rank 3 with square in LΣ(≤7) | [Five Lean kernel declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49159659705); full topology proof in writing. | [Covering an uncountable square by countably many partial graphs](../../PROOF-TOOLS.md#covering-an-uncountable-square-by-countably-many-partial-graphs) |

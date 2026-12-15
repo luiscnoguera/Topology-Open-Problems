@@ -1213,3 +1213,9 @@ m717–m719 and m733–m734 are reclassified as project proofs with credited inp
 - m233, m236, m215: cardinal and finite-power obstructions; m748, m749: local connectivity transfer; m20: locally Lindelöf case; m630: tent-core critical-orbit obstruction. General questions pending.
 
 [Report](research/ProofToolsCommon/ROUND-3.md) · [Full rank matrix](research/ProofToolsCommon/ROUND-3-RANK.tsv) · [Candidate pairs](research/ProofToolsCommon/ROUND-3-CANDIDATES.tsv). 138 tools, 168,084 scored pairs, 6,765 retained, 48,413 exact finite checks. Two new ledger entries as written project deductions, no new Lean audit.
+
+### Fourth adaptive Proof Tools round
+
+- [m854](solved/m854/README.md): Sufficient condition for all Omega, CC and TB: pull back the countable-support subgroup of an uncountable product along an open continuous epimorphism; the resulting proper dense subgroup is countably closed. No compact-kernel assumption.
+- [m742](solved/m742/README.md): Affirmative for every nondegenerate dendrite: its selection space is homeomorphic to Hilbert space ell^2, Cauty (2008); singleton exception explicit. Published abstract checked.
+- m841–m843, m631, m706–m707, m711–m713 and m853 remain pending with [written restrictions and transfers](research/ProofToolsCommon/ROUND-4.md). No new Lean audit.
