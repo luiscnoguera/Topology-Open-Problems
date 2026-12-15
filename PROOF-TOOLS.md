@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **127 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **128 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -52,6 +52,7 @@ This edition records **127 groups of documented proof tools**. It consolidates t
 **Compact spaces, hyperspaces and dynamics**
 
 - [Adding a faithful finite action to an obstruction](#adding-a-faithful-finite-action-to-an-obstruction)
+- [Recovering arbitrary block actions from a killed bilateral shift](#recovering-arbitrary-block-actions-from-a-killed-bilateral-shift)
 - [Recovering binary patterns from separated product grids](#recovering-binary-patterns-from-separated-product-grids)
 
 - [Recovering continuous maps from finite tables](#recovering-continuous-maps-from-finite-tables)
@@ -724,6 +725,16 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Compact spaces, hyperspaces and dynamics
+
+### Recovering arbitrary block actions from a killed bilateral shift
+
+**Used in the solution index:** [m992](solved/m992/README.md).
+
+**Proof.** Pair disjoint coordinate transpositions. A four-coordinate radial conjugation realizes each pair as a half-turn in a continuous circle-homeomorphism action. Published Asplund triviality of that circle group kills the corresponding involutions. Two block reflections produce a bilateral shift T in the representation kernel. The half-space action P applying copies of h on blocks j≥0 then satisfies PTP⁻¹T⁻¹=h on block 0 and identity elsewhere. The kernel therefore contains all infinite co-infinite block actions. Coordinate reindexings fixing longer finite heads approximate arbitrary Hilbert-cube homeomorphisms uniformly, so closedness of the kernel completes recovery.
+
+**How to use it.** Replace a global simplicity argument by killing a specific shift, then use a commutator and density. The radial lift and finite-coordinate approximation must be proved for the chosen product space; abstract block algebra alone is insufficient.
+
+[Written proof and attribution](solved/derived/HilbertCubeBlockCommutator/README.md) · [Five scoped Lean declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811).
 
 ### Adding a faithful finite action to an obstruction
 

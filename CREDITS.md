@@ -262,3 +262,8 @@ Avilés–Koszmider, [arXiv:1112.4152](https://arxiv.org/abs/1112.4152), supply 
 ### Lelek fan and representation triviality
 
 Ben Yaacov–Tsankov explicitly answer the reflexive variant using Homeo(Lelek fan); Ibarlucía [Corollary 4.16](https://arxiv.org/abs/1405.4613) proves SUC-triviality of the same group. Bartošová–Kwiatkowska supply its structural properties. [m990](solved/m990/README.md) is literature-only.
+
+
+### Hilbert cube block commutator recovery
+
+Megrelishvili, [Orderable groups and semigroup compactifications](https://doi.org/10.1007/s00605-022-01787-x), Remark 7.3(2), credits earlier proofs of the Asplund-triviality of the orientation-preserving circle homeomorphism group. The radial four-coordinate lift, shift commutator and uniform approximation establish the project answer [m992](solved/m992/README.md). [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811); no priority claim.

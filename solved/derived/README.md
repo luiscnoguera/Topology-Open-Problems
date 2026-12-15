@@ -216,3 +216,5 @@ CI [48613010048](https://github.com/luiscnoguera/Topology-Open-Problems/actions/
 - [Q5.3 Common cloud components](RelationalCertificates/Ch49CloudComponents.md)
 - [Q5.3 Reach pair transport](RelationalCertificates/Ch49ReachPairTransport.md)
 - [Q5.3 Singular ideal transport](RelationalCertificates/Ch49IdealTransport.md)
+
+- [Hilbert cube block commutator recovery](HilbertCubeBlockCommutator/README.md): double transposition lift, bilateral shift and dense block-action kernel; m992 complete written proof with five audited algebraic declarations ([run 49481527811](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811)).

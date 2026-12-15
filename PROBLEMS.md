@@ -1095,3 +1095,6 @@ Complete written credited proofs; [scoped audit](https://github.com/luiscnoguera
 
 
 - [m990](solved/m990/README.md): Affirmative in both variants: Homeo(Lelek fan) is a nontrivial totally disconnected Polish group, WAP-trivial by Ben Yaacov–Tsankov and SUC-trivial by Ibarlucía, Corollary 4.16. It cannot contain the path-connected interval homeomorphism group. External-only; no local Lean proof.
+
+
+- [m992](solved/m992/README.md): Affirmative in ZFC, even Asplund-trivial: lift double coordinate swaps to circle actions, kill a bilateral block shift, recover arbitrary block maps by one commutator, and approximate arbitrary Hilbert-cube homeomorphisms. Megrelishvili credited for the circle input. [Scoped audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49481527811). m991/m993/m994/m996 remain pending.
