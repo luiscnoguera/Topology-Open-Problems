@@ -1,5 +1,10 @@
 # m716 · Chapter 35, Problem 26
 
+**Visual proof**
+
+- [m716: Connected samples and hereditary contraction](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/3a53acd921fd8d3214d9a77389f77283491e257b/media/proof-series/m716-visual-proof.mp4)
+
+
 Luis Noguera research program · [Draft PDF page 338](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=338) · project proof.
 
 **Hereditary contractibility characterized by stacks over Cauchy sequences of connected samples.**
