@@ -322,6 +322,19 @@ Reproduce these episodes with `python render_function_spaces_18.py m1201`.
 
 Reproduce these episodes with `python render_compression19.py m1232`.
 
+- [m1359, Two squares test hereditary classes](m1359-visual-proof.mp4)
+- [m1360, Singular heights split hereditary behavior](m1360-visual-proof.mp4)
+- [m1361, A triple-product witness forces a failed square](m1361-visual-proof.mp4)
+- [m1363, One-dimensional subspace, infinite-dimensional compacta](m1363-visual-proof.mp4)
+- [m1367, Compress essential trees without losing rank](m1367-visual-proof.mp4)
+- [m1368, Binary tests already see the infinite rank](m1368-visual-proof.mp4)
+- [m1371, From inductive rank to unrestricted cover rank](m1371-visual-proof.mp4)
+- [m1372, Use every finite arity, not just one](m1372-visual-proof.mp4)
+- [m1373, Adjacent inductive arities agree](m1373-visual-proof.mp4)
+- [m1374, Classical Ind equals unrestricted Ind](m1374-visual-proof.mp4)
+
+Reproduce these episodes with `python render_dimension_20.py m1359`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
