@@ -265,6 +265,11 @@ Reproduce these episodes with `python render_final13.py m1398`.
 
 Reproduce these episodes with `python render_networks_14.py m53`.
 
+- [Ch49-Q5.3, Fidelity when prototypes are ambiguous](Ch49-Q5.3-visual-proof.mp4)
+- [Ch49-Q5.5, The exact stability radius of an interval mesh](Ch49-Q5.5-visual-proof.mp4)
+
+Reproduce these episodes with `python render_ch49.py Ch49-Q5.3`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
