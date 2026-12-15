@@ -93,6 +93,8 @@ This is the literature-only catalog. Project-developed proofs are indexed exclus
 - [m1154](../m1154/README.md) — Ch. 52 Q6. Independent by Brech–Koszmider and the CH universality theorem.
 - [m1162](../m1162/README.md) — Ch. 52 Q12. No. Plebanek and Salguero Alarcón give a 1-complemented counterexample.
 - [m1164](../m1164/README.md) — Ch. 52 Q14. Yes. Koszmider’s clopen chain gives mutual complemented embeddings without isomorphism.
+- [m1419](../m1419/README.md), Ch. 60 Q4.5: exact value 12 by Banakh–Chervak (2011), Theorem 2(4).
+
 - [m1445](../m1445/README.md), Ch. 62 Q4: wild Cantor sets of arbitrary possible Hausdorff dimension: Affirmative in ZFC for n≥4 and all s∈[n−2,n], even with ambient homogeneity; Rushing (1992), Theorem 3.
 - [m1446](../m1446/README.md), Ch. 62 Q5: bounded local genus, rigid, simply connected complement: Affirmative in ZFC, with local and global genus 1; Garity–Repovš–Wright, Theorem 4.2 and Theorem 5.1.
 - [m1447](../m1447/README.md), Ch. 62 Q6: modified Bing–Whitehead construction giving rigid Cantor sets: Affirmative in ZFC by Garity–Repovš–Wright, Theorem 4.2.

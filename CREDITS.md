@@ -203,3 +203,7 @@ Topology by Example's SingularFibers construction, Erdos space dimension, Rubin 
 ### Exotic dimension decompositions
 
 Jan van Mill and Roman Pol (2010); Alexander Dranishnikov and Michael Levin (2014). Their published examples answer [m1332](solved/m1332/README.md). External-only credit; no project originality claimed.
+
+### Central subsets of the integer lattice
+
+Taras Banakh and Ostap Chervak (2011), Theorem 2(4), answer [m1419](solved/m1419/README.md). External-only; no project originality claimed.

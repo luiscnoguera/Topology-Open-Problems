@@ -1007,3 +1007,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 ## Chapter 57 Q17 — external resolution
 
 - [m1332](solved/m1332/README.md): Affirmative existence in ZFC: van Mill–Pol (2010) give a separable metric X with dim X=3 and dim(A×B)=1; Dranishnikov–Levin (2014) give compact metric counterexamples to the proposed upper bound as well. External-only.
+
+## Chapter 60 Q4.5 — external resolution
+
+- [m1419](solved/m1419/README.md): c(Z⁴)=12, Banakh–Chervak (2011), Theorem 2(4). External-only.
