@@ -335,6 +335,20 @@ Reproduce these episodes with `python render_compression19.py m1232`.
 
 Reproduce these episodes with `python render_dimension_20.py m1359`.
 
+- [m1422, Marked sets are not an open functor](m1422-visual-proof.mp4)
+- [m1423, Openness does not survive the square](m1423-visual-proof.mp4)
+- [m1428, Recovering a power functor](m1428-visual-proof.mp4)
+- [m1429, Spectral recovery from one object](m1429-visual-proof.mp4)
+- [m1433, The spectral reflection](m1433-visual-proof.mp4)
+- [m1434, The Jacobson spectral reflection](m1434-visual-proof.mp4)
+- [m1435, A profile criterion for reflection](m1435-visual-proof.mp4)
+- [m1497, A nontransitive anti-atom](m1497-visual-proof.mp4)
+- [m1498, Recognizing infima of anti-atoms](m1498-visual-proof.mp4)
+- [m1499, A non-anti-atom maximal avoider](m1499-visual-proof.mp4)
+- [m1500, Even walks obstruct anti-atom recovery](m1500-visual-proof.mp4)
+
+Reproduce these episodes with `python render_final21.py m1422`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
