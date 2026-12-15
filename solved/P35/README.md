@@ -1,5 +1,9 @@
 # P35 — Pseudocompact groups and double-star compactness
 
+**Visual proof**
+
+- [m34 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m34-visual-proof.mp4)
+
 **Status:** Complete written negative answer in ZFC, with central product theorem and continuous-image transfer verified in Lean. The application to general groups uses the two explicitly cited external classical theorems; not a fully internal formalization of the entire original question. Independent review remain unverified.
 
 ## Question and conclusion

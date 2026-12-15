@@ -1,5 +1,10 @@
 # P58 and P59 · Classification by explicit class intervals
 
+**Visual proof**
+
+- [m57 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m57-visual-proof.mp4)
+- [m58 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m58-visual-proof.mp4)
+
 These are derived characterizations, not new priority claims. The book (p. 17, Q5–6) asks for classes, not for a fixed topology already given by the greatest splitting construction. We use the independently audited ClassRecovery.P58_book and ClassRecovery.P59_book at 9f564e73568a810d4906ad7fbcdb8831bef71083, run 48952021108, job 150561251530. The dependency P56P57Certificates identifies the concrete rectangle condition with joint continuity. The following formulation removes the unknown greatest topology from the input and describes the admissible classes as a family of intervals with explicit hitting constraints.
 
 Fix arbitrary Y,Z and M=C(Y,Z). For a space X, a label g:X→M passes the rectangle test if for each x∈X, y∈Y and open W⊂Z with g(x)(y)∈W, there exist open neighborhoods O of x and V of y such that g(x')(V)⊂W for every x'∈O. This uses the original topology of X, Y, Z, not a topology on M. It is precisely joint continuity of (x,y)↦g(x)(y).

@@ -1,5 +1,11 @@
 # P65–P67 — negative answers to trivial concordance (literature-based reconstruction)
 
+**Visual proof**
+
+- [m64 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m64-visual-proof.mp4)
+- [m65 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m65-visual-proof.mp4)
+- [m66 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m66-visual-proof.mp4)
+
 ## Original questions and terminology
 
 D. N. Georgiou, S. D. Iliadis and F. Mynard, *Function space topologies*, in Elliott Pearl (ed.), *Open Problems in Topology II*, Elsevier 2007, printed pp.18–19, Problem 9, marginal 64–67. [Published-edition preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=31); screenshots of printed pp.18–19 inspected. With our numbering by order of the four variants, P64 asks about finite targets, P65 locally finite targets, P66 Alexandrov targets, P67 targets containing Sierpinski. Each asks whether the target makes Z-concordance trivial for all domains. They are not questions about consonance. In what follows X is the domain, Y and Z are targets (the book calls its domain Y).

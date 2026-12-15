@@ -1,5 +1,9 @@
 # P49 — a delta-set characterization of the restricted Niemytzki plane
 
+**Visual proof**
+
+- [m48 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m48-visual-proof.mp4)
+
 ## Statement and provenance
 
 Chapter 2, printed p. 12, Question 12, P49, *Open Problems in Topology II* (2007). The question asks for a characterization of the subsets X of the real line for which the restricted Niemytzki plane has property (a). Here N(X) consists of the entire open upper half-plane H together with X on its boundary. The usual tangent discs are the boundary neighborhoods; interior neighborhoods are Euclidean. Source: [publisher preview](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf), PDF page index 24 (printed p. 12). Property (a) means that for every open cover U and every dense D there is a closed discrete F contained in D whose star with respect to U is the whole space.

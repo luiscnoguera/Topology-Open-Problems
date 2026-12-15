@@ -1,5 +1,9 @@
 # P53 — direct description of the greatest splitting topology
 
+**Visual proof**
+
+- [m52 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m52-visual-proof.mp4)
+
 ## Statement and provenance
 
 Chapter 3, Georgiou–Iliadis–Mynard, Problem 1, margin 53, printed p. 16 of E. Pearl (ed.), Open Problems in Topology II (2007). The question requests a direct description of the greatest splitting topology on C(Y,Z) in terms of the topologies of Y and Z. The printed p. 15–16 and footnotes were checked against the publisher's preview: https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf#page=29 .

@@ -1,5 +1,9 @@
 # Rectangular certificates for test-space equivalence (P56 and P57)
 
+**Visual proof**
+
+- [m55 visual proof (MP4)](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/530d2cd4971eb8159ea7e01916bb6ca36aa58411/media/proof-series/m55-visual-proof.mp4)
+
 ## Scope and status
 
 D. N. Georgiou, S. D. Iliadis and F. Mynard, *Function space topologies*, in E. Pearl (ed.), Open Problems in Topology II (2007), pp. 15–22. Printed p.16 Problem 3 (marginal 56) asks for a characterization of the spaces X whose singleton class is equivalent to a given class of spaces. Printed p.17 Problem 4 (marginal 57) asks this for the class of all spaces. The [printed edition](https://api.pageplace.de/preview/DT0400.9780080475295_A23516535/preview-9780080475295_A23516535.pdf), PDF indices 27–29, fixes these locators and the definition of equivalence: both splitting and admissibility must agree for EVERY topology on C(Y,Z), with Y,Z fixed. No separation assumptions. We give a set-theoretic rectangular-certificate characterization, not a classification by familiar named classes of spaces. Both directions are proved, including empty spaces. This is a complete answer in the certificate-characterization sense; it is not a taxonomy of named topological properties. Independent peer review and novelty verification remain pending. The proof and formal scope are documented below.
