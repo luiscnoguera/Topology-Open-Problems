@@ -254,6 +254,17 @@ Reproduce these episodes with `python render_topology_12.py m67`.
 
 Reproduce these episodes with `python render_final13.py m1398`.
 
+- [m53, Regularity fails after sequentialization](m53-visual-proof.mp4)
+- [m54, A Tychonoff target does not preserve Tychonoffness](m54-visual-proof.mp4)
+- [m71, No compact countable outer base](m71-visual-proof.mp4)
+- [m72, No q-point at the fan vertex](m72-visual-proof.mp4)
+- [m76, Corecompactness detects concordance](m76-visual-proof.mp4)
+- [m77, Compact neighborhoods detect harmonicity](m77-visual-proof.mp4)
+- [m81, Essential covers lift compacta](m81-visual-proof.mp4)
+- [m82, Columns defeat synchronization](m82-visual-proof.mp4)
+
+Reproduce these episodes with `python render_networks_14.py m53`.
+
 [Numbered worklist](inventory.tsv): snapshot of the 200 project marginals registered on main when the series began. Shared folders can have multiple incisos. Check the public Our solutions table as well for verified complete unnumbered entries. Do not promote partial proofs to full answers.
 
 Run `python render_proof_series.py m1585` or `python render_proof_series.py m1591` with Python, Pillow, FFmpeg and DejaVu fonts. Use `--contact-sheet frames.png` and validate the MP4 with FFmpeg. For later episodes, read the original problem and the written proof, make the actual construction or obstruction the largest element, use short English captions on black, and mark all schematic embeddings as such.
