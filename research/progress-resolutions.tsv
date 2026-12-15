@@ -198,6 +198,7 @@ m862	external	m862	../solved/m862/README.md	Ch. 40 Q5.5. Independent relative to
 m863	external	m863	../solved/m863/README.md	Ch. 40 Q5.5. Affirmative in ZFC: determined compact abelian groups are exactly the metrizable ones, so κ=ℵ₁.
 m876	external		https://arxiv.org/abs/1510.03604	Banakh–Zdomskyy answer the closed-embedding question negatively; the printed chapter also explicitly flags the answer.
 m912	external	m912	../solved/m912/README.md	Ch. 41 Problem 31(i). Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a).
+m913	project	m913	../solved/m913/README.md	Ch. 41 Problem 31(ii). Negative in ZFC: an infinite discrete hereditarily non-topologizable group times the circle is nondiscrete, categorically compact and noncompact. Explicit quotient-fiber and product transfer; Klyachko–Olshanskii–Osin (2013) and Dikranjan–Uspenskij credited. Written proof; two algebraic Lean declarations, audit 49475679681.
 m916	external	m916	../solved/m916/README.md	Ch. 41 Q34. Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2.
 m970	external	P995	https://github.com/luiscnoguera/Topology-Open-Problems/blob/ae8cfbb296c04377bf6275540ccc7c7522c93c82/research/PROGRESS-DENOMINATOR.md	Previously recorded decision in the repository crosswalk.
 m997	external		https://arxiv.org/abs/math/0606373	Glasner–Megrelishvili–Uspenskij give the exact equivalence; already noted in the book footnote.

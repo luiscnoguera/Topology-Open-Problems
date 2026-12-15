@@ -1,6 +1,6 @@
 # Volume II — research queue excluding recorded resolutions
 
-**1,274 numbered items retained out of 1,613**. Removed 261 recorded project items and 78 recorded externally answered items without double counting.
+**1,273 numbered items retained out of 1,613**. Removed 262 recorded project items and 78 recorded externally answered items without double counting.
 
 [One row per retained item, with page links](remaining.tsv) · [Separate exclusion log and sources](excluded.tsv) · [Unnumbered Chapter 49 locators](unnumbered-ch49.tsv) · [Other unnumbered locators](unnumbered-other.tsv)
 
@@ -54,7 +54,7 @@ Base: [August 2006 full draft](https://carmamaths.org/resources/jon/Preprints/Bo
 | [38. Problems about the uniform structures of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=371) | 13 | m808–m820 |
 | [39. On some special classes of continuous maps](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=379) | 0 | — (all 14 recorded) |
 | [40. Dense subgroups of compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=389) | 33 | m835–m860, m864–m870 |
-| [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 63 | m871–m875, m877–m911, m913–m915, m917–m936 |
+| [41. Selected topics from the structure theory of topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=401) | 62 | m871–m875, m877–m911, m914–m915, m917–m936 |
 | [42. Recent results and open questions relating Chu duality and Bohr compactifications of locally compact groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=415) | 25 | m937–m961 |
 | [43. Topological transformation groups: selected topics](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=431) | 35 | m962–m969, m971–m996, m998 |
 | [44. Forty-plus annotated questions about large topological groups](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=447) | 38 | m999–m1003, m1007–m1024, m1027–m1030, m1032–m1041, m1043 |

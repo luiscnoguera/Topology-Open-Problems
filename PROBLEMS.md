@@ -1049,4 +1049,7 @@ The [attribution audit](research/PROOF-ATTRIBUTION-REVIEW.md) distinguishes proj
 - [m912](solved/m912/README.md): Negative in ZFC: infinite discrete categorically compact groups exist, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a).
 - [m916](solved/m916/README.md): Negative in ZFC in all four variants: finite, finitely generated, bounded exponent and countable, by Klyachko–Olshanskii–Osin (2013), Theorem 1.2.
 
-Published answers, external-only. [Related quotient reconstruction and countable-character argument](https://github.com/luiscnoguera/Topology-Open-Problems/blob/e9f054af1c3b2ffe79263346f3c5aa4468eb5d90/research/CategoricalQuotientRecovery/README.md). m913 is not counted in this commit pending local audit.
+Published answers, external-only. [Related quotient reconstruction and countable-character argument](https://github.com/luiscnoguera/Topology-Open-Problems/blob/e9f054af1c3b2ffe79263346f3c5aa4468eb5d90/research/CategoricalQuotientRecovery/README.md). m913 is now registered as a credited project transfer after the local algebraic audit.
+
+
+- [m913](solved/m913/README.md): Negative in ZFC: an infinite discrete hereditarily non-topologizable group times the circle is nondiscrete, categorically compact and noncompact. Explicit quotient-fiber and product transfer; Klyachko–Olshanskii–Osin (2013) and Dikranjan–Uspenskij credited. [Audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681).

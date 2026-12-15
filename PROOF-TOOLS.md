@@ -2,7 +2,7 @@
 
 While working through the questions in *Open Problems in Topology II*, we found proof steps that could do the same job in several different problems. This file records what those steps keep, why they work, and how to use them. Some were developed in our proofs; others are adaptations or reconstructions of published arguments. We credit those sources in the linked proofs and in [Credits](CREDITS.md).
 
-This edition records **122 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
+This edition records **123 groups of documented proof tools**. It consolidates the earlier tool index and adds methods from the solution manuscripts and auxiliary theorems. The short proofs below isolate the reusable step; the full hypothesis checks, longer constructions and precise Lean scope are in the sources. A proved lemma in a partial investigation is included only for its stated range. Software that proposes matches is not a proof tool in this mathematical sense.
 
 ## Index
 
@@ -72,6 +72,8 @@ This edition records **122 groups of documented proof tools**. It consolidates t
 - [Collapsing an endpoint variation by a closed equivalence relation](#collapsing-an-endpoint-variation-by-a-closed-equivalence-relation)
 
 **Relations, metric extensions and quasi-uniformities**
+
+- [Recovering closed subgroup projections from kernel quotients](#recovering-closed-subgroup-projections-from-kernel-quotients)
 
 - [Composing adjacent edges in a Stone space](#composing-adjacent-edges-in-a-stone-space)
 - [Using chromatic number and parity to control edge composition](#using-chromatic-number-and-parity-to-control-edge-composition)
@@ -1002,6 +1004,19 @@ Use distinct heights to isolate at most one free coordinate of a compact graph r
 </details>
 
 ## Relations, metric extensions and quasi-uniformities
+
+### Recovering closed subgroup projections from kernel quotients
+
+**Proof.** From a closed subgroup relation S ≤ G × H keep its two projections P,L and the kernel fiber N over the first identity. Equality of first coordinates forces the second coordinates to differ by N; conjugation preserves N. This gives a surjection P → L/N. When G is hereditarily non-topologizable, the dense subgroup L/N of the Hausdorff group closure(L)/N is discrete, hence is the entire group. The projection L is closed. An ordinary compact factor can then be eliminated by the usual closed projection theorem.
+
+**How to use it.** Transport discrete categorical compactness to nondiscrete examples without finding a new group construction. Do not infer minimality or the three-space property.
+
+<details>
+<summary>Full proofs, examples and verification scope</summary>
+
+[Shared proof and attribution](solved/derived/CategoricalQuotientRecovery/README.md) · [Two algebraic declarations](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681). Used in [m913](solved/m913/README.md).
+
+</details>
 
 ### Composing adjacent edges in a Stone space
 

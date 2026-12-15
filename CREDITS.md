@@ -233,3 +233,5 @@ Repovš and Zarichnyi, *Nonexistence of linear operators extending Lipschitz (ps
 ### Determined groups and categorical compactness
 
 Hernández–Macario–Trigos-Arrieta (2008), Chasco and Außenhofer, and Dikranjan–Shakhmatov ([arXiv:0807.3846](https://arxiv.org/abs/0807.3846)) for m861–m863; Klyachko–Olshanskii–Osin (2013), [arXiv:1210.7895](https://arxiv.org/abs/1210.7895), for m912 and m916. Five external-only decisions, no priority claim.
+
+- m913: the same Klyachko–Olshanskii–Osin existence theorem and Dikranjan–Uspenskij categorical compactness criterion/product theorem are credited; [explicit quotient transfer](solved/m913/README.md), [audit](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681).

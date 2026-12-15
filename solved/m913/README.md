@@ -1,0 +1,9 @@
+# m913 — Nondiscrete categorical compactness does not imply compactness
+
+Chapter 41, Problem 31(ii), [draft PDF p. 407](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=407).
+
+**Answer: negative in ZFC.** Let D be an infinite hereditarily non-topologizable group supplied by Klyachko–Olshanskii–Osin (2013), Theorem 1.2(a), with the discrete topology. The [shared reconstruction](../derived/CategoricalQuotientRecovery/README.md) proves that D is categorically compact by recovering each subgroup projection through the quotient of its first-coordinate image by the appropriate kernel. For every Hausdorff H and closed subgroup A of (D × T) × H, first project away D to obtain a closed subgroup of T × H, using categorical compactness of D. Next project away the compact circle T to obtain a closed subgroup of H, by ordinary compactness. Consequently D × T is categorically compact. It is not discrete because {1} × T is not discrete, and it is not compact because its projection onto the infinite discrete group D is continuous and surjective.
+
+The existence theorem is external: [arXiv:1210.7895](https://arxiv.org/abs/1210.7895), Topology and its Applications 160 (2013), 2104–2120. The general productivity theorem and categorical compactness criterion are credited to Dikranjan–Uspenskij. The project's contribution is the explicit quotient and product transfer to the precise nondiscrete clause. No priority claim.
+
+[Two algebraic Lean declarations](../derived/CategoricalQuotientRecovery/QuotientCore.lean) passed [audit 49475679681](https://github.com/luiscnoguera/Topology-Open-Problems/actions/runs/49475679681) at e9f054af1c3b2ffe79263346f3c5aa4468eb5d90, warnings as errors; only propext and Quot.sound. The topological deduction and external existence theorem are written, not formalized. No claim about connected groups, minimality or the three-space problem.

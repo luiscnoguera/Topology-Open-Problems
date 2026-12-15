@@ -27,9 +27,9 @@ The [resolution ledger](progress-resolutions.tsv) is the source of the totals be
 
 | Category | Count |
 |---|---:|
-| Project, including credited transfers and derived answers | 261 |
+| Project, including credited transfers and derived answers | 262 |
 | External only (no project answer counted) | 78 |
-| Not yet classified as resolved here | 1,274
+| Not yet classified as resolved here | 1,273
 | Total numbered draft items | 1,613 |
 
 ### Crosswalk checks
@@ -182,4 +182,4 @@ The 19 newly registered marginal numbers cover 16 printed problems. The three do
 
 - Chapter 61: m1433–m1435, audit 49457326474. Totals 261 project + 73 external = 334 distinct; 1279 retained.
 
-- Chapters 40–41: m861–m863 and m912/m916 are recorded as five external-only decisions, with the exact threshold, relative independence and all four algebraic variants retained. The related nondiscrete counterexample m913 has a written research transfer but is not counted in this commit pending the local audit.
+- Chapters 40–41: m861–m863 and m912/m916 are recorded as five external-only decisions, with the exact threshold, relative independence and all four algebraic variants retained. The related nondiscrete counterexample m913 is counted once as a project transfer after audit 49475679681 (two algebraic declarations, written topology).
