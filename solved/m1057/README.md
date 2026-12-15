@@ -1,5 +1,10 @@
 # m1057 and m1058 — A Penrose torus bundle outside the Kronecker homotopy classes
 
+**Visual proof**
+
+- [m1057: Penrose bundle outside Kronecker classes](https://raw.githubusercontent.com/luiscnoguera/Topology-Open-Problems/b559fea49bc132bfcc30cd46c323187929810e9e/media/proof-series/m1057-visual-proof.mp4)
+
+
 Luis Noguera research program. Chapter 46, Questions 4 and 5, draft pp. 462–463 (PDF pp. 472–473), marginal IDs 1057 and 1058. [Book draft](https://carmamaths.org/resources/jon/Preprints/Books/Open%20Probs%20in%20Top/open2.pdf#page=472); [Clark's manuscript](https://sites.math.unt.edu/~alexc/Clark.pdf#page=3). Both parsed texts explicitly state the questions: whether every Penrose torus bundle map, and more generally every torus bundle projection with totally disconnected fiber of a pure-point tiling space, is homotopic to a factor map for a Kronecker action. Screenshot endpoints returned errors; the original parsed marginal text and author manuscript agree.
 
 **Answer: negative to both in ZFC.** The same Penrose example works for both. The key is to add a non-eigenfunction integral cohomology class to a large multiple of an existing linear factor, while keeping leafwise displacement invertible. Here are the full written details; the four core declarations have passed strict Lean audit, and Clark–Sadun's prior close-to-linear bundle theorem is credited below. Independent review of the full written argument is welcome.
